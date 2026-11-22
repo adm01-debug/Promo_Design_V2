@@ -1,0 +1,25 @@
+feat: trocar gateway de IA da Lovable por OpenRouter e corrigir interpolacoes escapadas
+
+O gateway ai.gateway.lovable.dev exigia LOVABLE_API_KEY, que nunca foi
+configurada no projeto — por isso mockup-ai respondia 500, asset-ocr e
+brand-guidelines-infer nao tinham provedor e magic-up-jobs caia no
+placeholder.
+
+Alem da troca de provedor, 8 template literals em mockup-ai/index.ts
+estavam com o dolar escapado, ou seja viravam texto literal:
+- L190 e L274: o header ia literal, entao a chamada nunca autenticou,
+  mesmo com a chave correta configurada;
+- L165: o rate limit era global (featureKey literal) em vez de por acao;
+- L287: o modelo recebia o placeholder em vez do nome do produto.
+
+Modelos: google/gemini-2.0-flash-exp e google/gemini-1.5-flash NAO
+existem no catalogo do OpenRouter (verificado em /api/v1/models) e
+retornariam 404. Substituidos por slugs reais:
+- google/gemini-2.5-flash-image  (saida de imagem)
+- google/gemini-2.5-flash        (vision/tool call)
+- google/gemini-3-flash-preview  (vision de qualidade)
+
+Validado: deno check 4/4, eslint exit 0, tsc -b exit 0, vitest
+782/782 em 51 arquivos, 4/4 testes unitarios do helper.
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
