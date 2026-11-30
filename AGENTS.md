@@ -3,6 +3,18 @@
 Regras de ouro — Perfil Otimizado (Hermes Agent / multi-agente).
 Auto-carregado por agentes compatíveis (Hermes, Claude Code, Codex, OpenCode).
 
+## Onde fica o código nesta máquina (regra do dono)
+
+- Clone oficial: `~/projetos/Promo_Design_V2`. **Não trabalhe nele**: pode ser espelho da `main`, sobrescrito por rotina automática.
+- Trabalho local: **worktree em `~/projetos/_worktrees/Promo_Design_V2/<nome-curto>`**:
+  `git -C ~/projetos/Promo_Design_V2 worktree add ~/projetos/_worktrees/Promo_Design_V2/<nome> -b <branch> origin/main`
+- **Proibido** criar clone ou worktree em `/tmp` (some no reboot), `~/` solto, `~/work`, `~/tmp`,
+  `~/hermes-workspaces`, `C:\`, `C:\Temp`, `D:\` ou dentro de pastas de app (`.copilot`, `.codex`).
+  Pasta fora do lugar se perde ou faz outro agente refazer o trabalho. No Claude Code um hook recusa
+  esses comandos; um vigia diário resgata para o repo oficial o que ficar fora do lugar.
+- Ao terminar: push da branch, PR e `git worktree remove <pasta>`. Não deixe commit só local.
+- Sessão de nuvem (cada sessão com o próprio clone) não usa esta máquina: branch nova basta.
+
 ## Idioma
 
 **SEMPRE comunicar em Português do Brasil (pt-BR)** — respostas, comentários de código, mensagens de commit, descrições de PR e qualquer saída de texto em pt-BR. Nunca alternar para inglês.
@@ -28,7 +40,7 @@ Auto-carregado por agentes compatíveis (Hermes, Claude Code, Codex, OpenCode).
 # 1. Gerar ID único
 HERMES_BRANCH_ID="{{ h$(date +%s | tail -c 7) }}"
 BRANCH="fix/hermes-${HERMES_BRANCH_ID}-<descricao>"
-WORKSPACE="$HOME/hermes-workspaces/chat-${HERMES_BRANCH_ID}"
+WORKSPACE="$HOME/projetos/_worktrees/Promo_Design_V2/chat-${HERMES_BRANCH_ID}"
 
 # 2. Criar worktree
 git worktree add "$WORKSPACE" -b "$BRANCH" && cd "$WORKSPACE"
