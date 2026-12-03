@@ -143,25 +143,43 @@ Deno.test("eventsNeedingBlockedReason returns nothing when the queue is empty", 
 Deno.test("deliverEvent abre o breaker depois de 5 entregas com erro 5xx", async () => {
   const breaker = new CircuitBreaker(ERP_BREAKER_OPTIONS);
   for (let i = 0; i < 5; i++) {
-    await deliverEvent(EVENT, "https://erp.example/hook", "sekrit", async () => {
-      return new Response("boom", { status: 503 });
-    }, breaker);
+    await deliverEvent(
+      EVENT,
+      "https://erp.example/hook",
+      "sekrit",
+      async () => {
+        return new Response("boom", { status: 503 });
+      },
+      breaker,
+    );
   }
   assertEquals(breaker.getState(), "open");
   await assertRejects(
     () =>
-      deliverEvent(EVENT, "https://erp.example/hook", "sekrit", async () => {
-        throw new Error("nao deveria chamar o ERP com o breaker aberto");
-      }, breaker),
+      deliverEvent(
+        EVENT,
+        "https://erp.example/hook",
+        "sekrit",
+        async () => {
+          throw new Error("nao deveria chamar o ERP com o breaker aberto");
+        },
+        breaker,
+      ),
     BitrixCircuitOpenError,
   );
 });
 
 Deno.test("deliverEvent nao abre o breaker quando o ERP aceita", async () => {
   const breaker = new CircuitBreaker(ERP_BREAKER_OPTIONS);
-  const ok = await deliverEvent(EVENT, "https://erp.example/hook", "sekrit", async () => {
-    return new Response("ok", { status: 200 });
-  }, breaker);
+  const ok = await deliverEvent(
+    EVENT,
+    "https://erp.example/hook",
+    "sekrit",
+    async () => {
+      return new Response("ok", { status: 200 });
+    },
+    breaker,
+  );
   assertEquals(ok, true);
   assertEquals(breaker.getState(), "closed");
 });

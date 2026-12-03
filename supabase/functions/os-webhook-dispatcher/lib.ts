@@ -110,7 +110,8 @@ export async function deliverEvent(
       body,
       signal: controller.signal,
     });
-    res.ok ? breaker.recordSuccess() : breaker.recordFailure();
+    if (res.ok) breaker.recordSuccess();
+    else breaker.recordFailure();
     return res.ok;
   } catch (err) {
     breaker.recordFailure();
