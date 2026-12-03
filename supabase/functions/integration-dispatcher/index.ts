@@ -5,7 +5,6 @@
  * Nao existe ERP generico (decisao do dono, 2026-11-23):
  *   design.created / design.updated      -> Promo Champions (CRM dos vendedores)
  *   os.closed / os.completed             -> Fast Gravacoes (personalizacao)
- *                                         + Promo Supply  (compras)
  *
  * Cada destino tem URL e credencial proprias no env da function. Destino sem
  * configuracao e simplesmente ignorado (self-disable por destino), de forma
@@ -18,7 +17,8 @@
  */
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
+import { corsPreflight } from "../_shared/cors.ts";
+import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
 import {
   DESTINATIONS,
   type Destination,
@@ -78,7 +78,9 @@ async function deliverOne(
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
-  const corsHeaders = getCorsHeaders(req);
+  const requestId = requestIdFrom(req);
+  const json = jsonWith(req, requestId);
+  const log = logWith(requestId);
 
   const bearer = req.headers.get("Authorization") || "";
   const serviceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
@@ -88,10 +90,7 @@ serve(async (req) => {
     (serviceRole !== "" && bearer === `Bearer ${serviceRole}`) ||
     (cronSecret !== "" && cronHeader === cronSecret);
   if (!authorized) {
-    return new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({ error: "Unauthorized", requestId }, 401);
   }
 
   const admin = createClient(
@@ -113,7 +112,7 @@ serve(async (req) => {
       _limit: BATCH_LIMIT,
     });
     if (error) {
-      console.error(`dequeue_integration_events(${destination}) error:`, error.message);
+      log.error(`dequeue_integration_events(${destination}) error:`, error.message);
       continue;
     }
 
@@ -137,7 +136,7 @@ serve(async (req) => {
           summary[destination].failed += 1;
         }
       } catch (err) {
-        console.error(`[${ev.event_id}] dispatch failed:`, err);
+        log.error(`[${ev.event_id}] dispatch failed:`, err);
         await admin.rpc("mark_integration_failed", {
           _event_id: ev.event_id,
           _error: err instanceof Error ? err.message : String(err),
@@ -147,8 +146,5 @@ serve(async (req) => {
     }
   }
 
-  return new Response(JSON.stringify({ ok: true, summary }), {
-    status: 200,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
+  return json({ ok: true, summary, requestId });
 });
