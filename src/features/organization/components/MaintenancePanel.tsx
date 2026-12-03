@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,24 +20,16 @@ import {
   Database,
   Bell,
   History,
-  HardDrive,
   Clock,
   CheckCircle2,
   XCircle,
   AlertTriangle,
-  TrendingUp,
-  TrendingDown,
-  Camera,
-  Minus,
-  AlertCircle,
 } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { formatDistanceToNow, parseISO } from "date-fns";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import MiniSparkline from "@/components/MiniSparkline";
-import { SnapshotHistoryDialog } from "./SnapshotHistoryDialog";
+import { invokeMaintenance } from "@/features/organization/lib/invoke-maintenance";
+import { MaintenanceStorageSection } from "./MaintenanceStorageSection";
 import { MaintenanceFailuresPanel } from "./MaintenanceFailuresPanel";
 import { MaintenanceDurationPanel } from "./MaintenanceDurationPanel";
 import { RetentionSettingsPanel } from "./RetentionSettingsPanel";
@@ -92,41 +82,6 @@ interface MaintenanceRun {
   created_at: string;
 }
 
-interface TableSize {
-  table: string;
-  total_bytes: number;
-  table_bytes: number;
-  index_bytes: number;
-  row_estimate: number;
-}
-
-interface GrowthRow {
-  table: string;
-  current_bytes: number;
-  previous_bytes: number | null;
-  delta_bytes: number | null;
-  delta_pct: number | null;
-  current_rows: number;
-  previous_rows: number | null;
-  delta_rows: number | null;
-  latest_at: string;
-  previous_at: string | null;
-}
-
-async function invokeMaintenance<T>(body: Record<string, unknown>): Promise<T> {
-  const { data, error } = await supabase.functions.invoke("admin-maintenance", { body });
-  if (error) throw error;
-  if (data?.error) throw new Error(data.error);
-  return data as T;
-}
-
-function formatBytes(bytes: number): string {
-  if (!bytes) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
-}
-
 const STATUS_META: Record<
   MaintenanceRun["status"],
   { label: string; icon: typeof CheckCircle2; className: string }
@@ -139,10 +94,6 @@ const STATUS_META: Record<
 
 export function MaintenancePanel() {
   const qc = useQueryClient();
-  // Ancora o "agora" na montagem: `Date.now()` no render faria o alerta de
-  // staleness piscar a cada re-render mesmo com o snapshot inalterado.
-  const [nowMs] = useState(() => Date.now());
-
   const statsQuery = useQuery({
     queryKey: ["maintenance-stats"],
     staleTime: 60_000,
@@ -157,33 +108,6 @@ export function MaintenancePanel() {
         action: "history",
         history_limit: 10,
       }),
-  });
-
-  const sizesQuery = useQuery({
-    queryKey: ["maintenance-table-sizes"],
-    staleTime: 5 * 60_000,
-    queryFn: () => invokeMaintenance<{ ok: true; tables: TableSize[] }>({ action: "table_sizes" }),
-  });
-
-  const growthQuery = useQuery({
-    queryKey: ["maintenance-growth", 7],
-    staleTime: 5 * 60_000,
-    queryFn: () =>
-      invokeMaintenance<{ ok: true; growth: GrowthRow[]; days_back: number }>({
-        action: "growth",
-        growth_days_back: 7,
-      }),
-  });
-
-  const sizeHistoryQuery = useQuery({
-    queryKey: ["maintenance-size-history", 90],
-    staleTime: 5 * 60_000,
-    queryFn: () =>
-      invokeMaintenance<{
-        ok: true;
-        history: Array<{ table_name: string; total_bytes: number; captured_at: string }>;
-        days: number;
-      }>({ action: "size_history", size_history_days: 90 }),
   });
 
   const cleanupMutation = useMutation({
@@ -204,40 +128,8 @@ export function MaintenancePanel() {
     onError: (e: Error) => toast.error(`Falha na limpeza: ${e.message}`),
   });
 
-  const snapshotMutation = useMutation({
-    mutationFn: () =>
-      invokeMaintenance<{ ok: true; result: { inserted?: number; skipped?: boolean } }>({
-        action: "capture_snapshot",
-      }),
-    onSuccess: (data) => {
-      if (data.result?.skipped) {
-        toast.info("Snapshot em andamento por outro processo");
-      } else {
-        toast.success(`Snapshot capturado (${data.result?.inserted ?? 0} tabelas)`);
-      }
-      qc.invalidateQueries({ queryKey: ["maintenance-growth", 7] });
-      qc.invalidateQueries({ queryKey: ["maintenance-table-sizes"] });
-      qc.invalidateQueries({ queryKey: ["maintenance-size-history", 90] });
-    },
-    onError: (e: Error) => toast.error(`Falha no snapshot: ${e.message}`),
-  });
-
   const stats = statsQuery.data?.stats;
   const history = historyQuery.data?.history ?? [];
-  const tables = sizesQuery.data?.tables ?? [];
-  const growth = growthQuery.data?.growth ?? [];
-  const maxBytes = tables.reduce((m, t) => Math.max(m, t.total_bytes), 0);
-
-  // Group size history by table into an ordered series of total_bytes values.
-  const sizeSeriesByTable = (() => {
-    const map = new Map<string, number[]>();
-    for (const row of sizeHistoryQuery.data?.history ?? []) {
-      const arr = map.get(row.table_name) ?? [];
-      arr.push(row.total_bytes);
-      map.set(row.table_name, arr);
-    }
-    return map;
-  })();
 
   const rows = [
     {
@@ -266,15 +158,9 @@ export function MaintenancePanel() {
   const refetchAll = () => {
     statsQuery.refetch();
     historyQuery.refetch();
-    sizesQuery.refetch();
-    growthQuery.refetch();
   };
 
-  const isFetchingAny =
-    statsQuery.isFetching ||
-    historyQuery.isFetching ||
-    sizesQuery.isFetching ||
-    growthQuery.isFetching;
+  const isFetchingAny = statsQuery.isFetching || historyQuery.isFetching;
 
   return (
     <Card>
@@ -378,164 +264,7 @@ export function MaintenancePanel() {
           </AlertDialog>
         </div>
 
-        {/* Alerta de staleness de snapshot */}
-        {(() => {
-          const hist = sizeHistoryQuery.data?.history ?? [];
-          if (hist.length === 0) return null;
-          const latest = hist.reduce(
-            (m, r) => (r.captured_at > m ? r.captured_at : m),
-            hist[0].captured_at,
-          );
-          const ageMs = nowMs - new Date(latest).getTime();
-          if (ageMs < 24 * 60 * 60 * 1000) return null;
-          return (
-            <Alert
-              variant="destructive"
-              className="border-amber-500/40 bg-amber-500/5 text-foreground"
-            >
-              <AlertCircle className="h-4 w-4 text-amber-500" />
-              <AlertTitle className="text-sm">Snapshot desatualizado</AlertTitle>
-              <AlertDescription className="text-xs">
-                Último snapshot capturado há{" "}
-                {formatDistanceToNow(parseISO(latest), { locale: ptBR })}. O cron pode estar
-                falhando — verifique o painel de diagnóstico abaixo ou execute uma captura manual.
-              </AlertDescription>
-            </Alert>
-          );
-        })()}
-
-        {/* Crescimento semanal */}
-        <div className="space-y-3 pt-4 border-t">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-muted-foreground" /> Crescimento (últimos 7 dias)
-            </h3>
-            <div className="flex items-center gap-2">
-              <SnapshotHistoryDialog />
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => snapshotMutation.mutate()}
-                disabled={snapshotMutation.isPending}
-                className="gap-1.5 h-7 text-xs"
-                title="Captura um snapshot manual do tamanho atual"
-              >
-                {snapshotMutation.isPending ? (
-                  <Loader2 className="h-3 w-3 animate-spin" />
-                ) : (
-                  <Camera className="h-3 w-3" />
-                )}
-                Capturar snapshot
-              </Button>
-            </div>
-          </div>
-          {growthQuery.isLoading ? (
-            <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-              <Loader2 className="h-4 w-4 animate-spin" /> Calculando delta…
-            </div>
-          ) : growth.length === 0 ? (
-            <p className="text-xs text-muted-foreground">
-              Nenhum snapshot histórico. Clique em "Capturar snapshot" para iniciar a coleta de
-              métricas.
-            </p>
-          ) : (
-            <div className="space-y-1.5">
-              {growth.map((g) => {
-                const hasBaseline = g.delta_bytes !== null && g.previous_bytes !== null;
-                const positive = (g.delta_bytes ?? 0) > 0;
-                const negative = (g.delta_bytes ?? 0) < 0;
-                const Icon = !hasBaseline
-                  ? Minus
-                  : positive
-                    ? TrendingUp
-                    : negative
-                      ? TrendingDown
-                      : Minus;
-                const color = !hasBaseline
-                  ? "text-muted-foreground"
-                  : positive
-                    ? "text-amber-500"
-                    : negative
-                      ? "text-emerald-500"
-                      : "text-muted-foreground";
-                return (
-                  <div
-                    key={g.table}
-                    className="flex items-center justify-between p-2 rounded-md border text-xs"
-                  >
-                    <span className="font-mono text-muted-foreground truncate">{g.table}</span>
-                    <div className="flex items-center gap-2 font-mono">
-                      <span className="text-muted-foreground">{formatBytes(g.current_bytes)}</span>
-                      <Icon className={`h-3 w-3 ${color}`} />
-                      <span className={`${color} min-w-[70px] text-right`}>
-                        {!hasBaseline
-                          ? "—"
-                          : `${positive ? "+" : ""}${formatBytes(Math.abs(g.delta_bytes ?? 0))}${g.delta_pct !== null ? ` (${g.delta_pct > 0 ? "+" : ""}${g.delta_pct}%)` : ""}`}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Uso em disco */}
-        <div className="space-y-3 pt-4 border-t">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold flex items-center gap-2">
-              <HardDrive className="h-4 w-4 text-muted-foreground" /> Uso em disco por tabela
-            </h3>
-            <span className="text-[10px] text-muted-foreground">
-              Sparkline: evolução em 90 dias
-            </span>
-          </div>
-          {sizesQuery.isLoading ? (
-            <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-              <Loader2 className="h-4 w-4 animate-spin" /> Medindo tabelas…
-            </div>
-          ) : tables.length === 0 ? (
-            <p className="text-xs text-muted-foreground">Sem dados disponíveis.</p>
-          ) : (
-            <div className="space-y-1.5">
-              {tables.map((t) => {
-                const pct = maxBytes > 0 ? (t.total_bytes / maxBytes) * 100 : 0;
-                const series = sizeSeriesByTable.get(t.table) ?? [];
-                return (
-                  <div key={t.table} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs gap-2">
-                      <span className="font-mono text-muted-foreground truncate">{t.table}</span>
-                      <span className="flex items-center gap-2 shrink-0">
-                        {series.length >= 2 ? (
-                          <MiniSparkline data={series} width={72} height={18} />
-                        ) : (
-                          <span
-                            className="text-[10px] text-muted-foreground/60"
-                            title="Aguardando snapshots (mínimo 2 pontos)"
-                          >
-                            —
-                          </span>
-                        )}
-                        <span className="text-[10px] text-muted-foreground">
-                          ~{t.row_estimate.toLocaleString("pt-BR")} linhas
-                        </span>
-                        <Badge variant="outline" className="font-mono text-[10px]">
-                          {formatBytes(t.total_bytes)}
-                        </Badge>
-                      </span>
-                    </div>
-                    <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-primary/70 transition-all"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        <MaintenanceStorageSection />
 
         {/* Histórico de execuções */}
         <div className="space-y-3 pt-4 border-t">
