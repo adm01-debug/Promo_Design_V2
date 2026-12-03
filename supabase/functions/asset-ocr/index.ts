@@ -292,10 +292,6 @@ serve(async (req) => {
     );
   } catch (e) {
     console.error(`[${requestId}] asset-ocr fatal error:`, e);
-    return jsonResponse(
-      { error: e instanceof Error ? e.message : "Erro desconhecido", requestId },
-      500,
-      req,
-    );
+    return jsonResponse({ error: "Erro interno", requestId }, 500, req);
   }
 });

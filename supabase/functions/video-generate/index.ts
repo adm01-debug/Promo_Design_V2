@@ -16,6 +16,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { sanitizeDbError } from "../_shared/db-error.ts";
 import {
   AI_MODELS,
   AI_NOT_CONFIGURED_STATUS,
@@ -251,7 +252,7 @@ Deno.serve(async (req) => {
       )
       .eq("id", body.videoId)
       .maybeSingle();
-    if (error) return json(req, { error: error.message }, 400);
+    if (error) return json(req, sanitizeDbError(error, requestId), 400);
     if (!data) return json(req, { error: "Vídeo não encontrado." }, 404);
 
     const apiKey = getAiApiKey();
@@ -329,7 +330,7 @@ Deno.serve(async (req) => {
       .in("status", ["queued", "generating"])
       .select("id,status")
       .maybeSingle();
-    if (error) return json(req, { error: error.message }, 400);
+    if (error) return json(req, sanitizeDbError(error, requestId), 400);
     if (!data) return json(req, { error: "Job não está mais cancelável." }, 409);
     return json(req, { job: data });
   }

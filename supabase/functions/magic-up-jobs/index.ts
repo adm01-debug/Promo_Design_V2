@@ -10,6 +10,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { sanitizeDbError } from "../_shared/db-error.ts";
 import {
   AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
@@ -166,7 +167,7 @@ Deno.serve(async (req) => {
       .select("*")
       .eq("organization_id", body.organizationId)
       .order("created_at", { ascending: false });
-    if (error) return json(req, { error: error.message }, 400);
+    if (error) return json(req, sanitizeDbError(error, requestId), 400);
     return json(req, { jobs: data ?? [] });
   }
 
@@ -175,7 +176,7 @@ Deno.serve(async (req) => {
       _job_id: body.jobId,
       _user_id: userId,
     });
-    if (error) return json(req, { error: error.message }, 400);
+    if (error) return json(req, sanitizeDbError(error, requestId), 400);
     return json(req, { job: data });
   }
 

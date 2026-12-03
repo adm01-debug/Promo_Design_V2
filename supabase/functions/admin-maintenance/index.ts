@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
+import { sanitizeDbError } from "../_shared/db-error.ts";
 
 const BodySchema = z.object({
   action: z.enum([
@@ -130,7 +131,7 @@ serve(async (req) => {
 
     if (params.action === "stats") {
       const { data, error } = await admin.rpc("get_maintenance_stats");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, stats: data, requestId });
     }
 
@@ -141,13 +142,13 @@ serve(async (req) => {
         .select("*")
         .order("created_at", { ascending: false })
         .limit(limit);
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, history: data ?? [], requestId });
     }
 
     if (params.action === "table_sizes") {
       const { data, error } = await admin.rpc("get_table_sizes");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, tables: data, requestId });
     }
 
@@ -155,7 +156,7 @@ serve(async (req) => {
       const { data, error } = await admin.rpc("get_table_growth", {
         _days_back: params.growth_days_back ?? 7,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, {
         ok: true,
         growth: data,
@@ -167,7 +168,7 @@ serve(async (req) => {
     if (params.action === "capture_snapshot") {
       console.log(`[${requestId}] snapshot capture requested by ${userData.user.id}`);
       const { data, error } = await admin.rpc("capture_table_size_snapshot");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
     if (params.action === "size_history") {
@@ -178,7 +179,7 @@ serve(async (req) => {
         .select("table_name,total_bytes,captured_at")
         .gte("captured_at", since)
         .order("captured_at", { ascending: true });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, history: data ?? [], days, requestId });
     }
 
@@ -201,7 +202,7 @@ serve(async (req) => {
       if (params.snapshots_to) query = query.lte("captured_at", params.snapshots_to);
 
       const { data, count, error } = await query;
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
 
       // Distinct table names for filter dropdown (small dataset, fetch top 200)
       const { data: distinctRows } = await admin
@@ -418,13 +419,13 @@ serve(async (req) => {
         _source: "manual_per_org",
         _triggered_by: userData.user.id,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
     if (params.action === "db_health") {
       const { data, error } = await admin.rpc("get_db_health");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, health: data, requestId });
     }
 
@@ -432,7 +433,7 @@ serve(async (req) => {
       const { data, error } = await admin.rpc("get_slow_queries", {
         _limit: params.slow_queries_limit ?? 15,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
@@ -440,13 +441,13 @@ serve(async (req) => {
       const { data, error } = await admin.rpc("get_unused_indexes", {
         _min_size_kb: params.unused_indexes_min_kb ?? 64,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
     if (params.action === "bloat_health") {
       const { data, error } = await admin.rpc("get_table_bloat_health");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
@@ -460,25 +461,25 @@ serve(async (req) => {
       const { data, error } = await admin.rpc("run_manual_analyze", {
         _table_name: params.analyze_table,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
     if (params.action === "top_writers") {
       const { data, error } = await admin.rpc("get_top_writers");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
     if (params.action === "cache_hit") {
       const { data, error } = await admin.rpc("get_cache_hit_stats");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
     if (params.action === "live_activity") {
       const { data, error } = await admin.rpc("get_live_activity");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
@@ -494,7 +495,7 @@ serve(async (req) => {
         _pid: params.kill_pid,
         _mode: mode,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
@@ -506,19 +507,19 @@ serve(async (req) => {
       const { data, error } = await admin.rpc("check_lock_alerts", {
         _threshold_ms: threshold,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
     if (params.action === "replication_status") {
       const { data, error } = await admin.rpc("get_replication_status");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
     if (params.action === "vacuum_health") {
       const { data, error } = await admin.rpc("get_vacuum_health");
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
@@ -534,7 +535,7 @@ serve(async (req) => {
         _table_name: params.vacuum_table,
         _mode: mode,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
@@ -543,7 +544,7 @@ serve(async (req) => {
       const { data, error } = await admin.rpc("check_replication_slot_alerts", {
         _max_retained_bytes: 1073741824,
       });
-      if (error) return json(req, { error: error.message, requestId }, 500);
+      if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
     }
 
@@ -556,14 +557,10 @@ serve(async (req) => {
       _source: "manual",
       _triggered_by: userData.user.id,
     });
-    if (error) return json(req, { error: error.message, requestId }, 500);
+    if (error) return json(req, sanitizeDbError(error, requestId), 500);
     return json(req, { ok: true, result: data, requestId });
   } catch (e) {
     console.error(`[${requestId}] fatal:`, e);
-    return json(
-      req,
-      { error: e instanceof Error ? e.message : "Erro desconhecido", requestId },
-      500,
-    );
+    return json(req, { error: "Erro interno", requestId }, 500);
   }
 });

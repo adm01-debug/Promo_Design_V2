@@ -19,6 +19,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
+import { sanitizeDbError } from "../_shared/db-error.ts";
 import {
   blockedReason,
   deliverEvent,
@@ -111,7 +112,7 @@ serve(async (req) => {
   });
   if (error) {
     log.error("dequeue_os_webhooks error:", error);
-    return json({ error: error.message, requestId }, 500);
+    return json(sanitizeDbError(error, requestId), 500);
   }
 
   let delivered = 0;
