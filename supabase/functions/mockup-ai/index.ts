@@ -9,25 +9,7 @@ import {
   aiNotConfiguredPayload,
   getAiApiKey,
 } from "../_shared/ai.ts";
-
-const ALLOWED_ORIGINS = [
-  "https://id-preview--5da5ba25-dbc3-474e-b521-f7c17b3151a4.lovable.app",
-  "https://lovable.app",
-];
-
-function getCorsHeaders(req: Request) {
-  const origin = req.headers.get("Origin") || "";
-  const isAllowed = ALLOWED_ORIGINS.some(
-    (allowed) => origin === allowed || origin.endsWith(".lovable.app"),
-  );
-
-  return {
-    "Access-Control-Allow-Origin": isAllowed ? origin : ALLOWED_ORIGINS[0],
-    "Access-Control-Allow-Headers":
-      "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-  };
-}
+import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 
 function jsonResponse(data: unknown, status: number, req: Request) {
   return new Response(JSON.stringify(data), {
@@ -82,7 +64,7 @@ const RequestSchema = z.discriminatedUnion("action", [RemoveBgSchema, SuggestPla
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: getCorsHeaders(req) });
+    return corsPreflight(req);
   }
 
   const requestId = req.headers.get("X-Request-Id") || crypto.randomUUID();
