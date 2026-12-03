@@ -437,7 +437,7 @@ const MagicUpHistory = () => {
                         mode="single"
                         selected={dateFrom}
                         onSelect={setDateFrom}
-                        initialFocus
+                        autoFocus
                         className={cn("p-3 pointer-events-auto")}
                       />
                     </PopoverContent>
@@ -466,7 +466,7 @@ const MagicUpHistory = () => {
                         mode="single"
                         selected={dateTo}
                         onSelect={setDateTo}
-                        initialFocus
+                        autoFocus
                         className={cn("p-3 pointer-events-auto")}
                       />
                     </PopoverContent>

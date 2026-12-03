@@ -120,7 +120,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               mode="single"
               selected={state.from}
               onSelect={(d) => onChange({ ...state, from: d ?? undefined })}
-              initialFocus
+              autoFocus
               className={cn("p-3 pointer-events-auto")}
             />
           </PopoverContent>
@@ -143,7 +143,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               mode="single"
               selected={state.to}
               onSelect={(d) => onChange({ ...state, to: d ?? undefined })}
-              initialFocus
+              autoFocus
               className={cn("p-3 pointer-events-auto")}
             />
           </PopoverContent>
