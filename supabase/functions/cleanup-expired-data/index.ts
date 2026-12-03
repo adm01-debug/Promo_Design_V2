@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
+import { sanitizeDbError } from "../_shared/db-error.ts";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
@@ -47,7 +48,7 @@ serve(async (req) => {
 
     if (error) {
       console.error(`[${requestId}] cleanup_expired_data error:`, error);
-      return new Response(JSON.stringify({ error: error.message, requestId }), {
+      return new Response(JSON.stringify(sanitizeDbError(error, requestId)), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -62,9 +63,9 @@ serve(async (req) => {
     });
   } catch (e) {
     console.error(`[${requestId}] fatal:`, e);
-    return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error", requestId }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
+    return new Response(JSON.stringify({ error: "Erro interno", requestId }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });

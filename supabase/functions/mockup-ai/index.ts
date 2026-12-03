@@ -351,10 +351,6 @@ serve(async (req) => {
     return jsonResponse({ error: "Ação desconhecida" }, 400, req);
   } catch (e) {
     console.error(`[${requestId}] mockup-ai fatal error:`, e);
-    return jsonResponse(
-      { error: e instanceof Error ? e.message : "Unknown error", requestId },
-      500,
-      req,
-    );
+    return jsonResponse({ error: "Erro interno", requestId }, 500, req);
   }
 });
