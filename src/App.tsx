@@ -107,11 +107,12 @@ const App = () => (
                       />
                       <Route
                         path="/brand/public/:token"
-                        element={
+                        element={guard(
+                          "Brand Share",
                           <Suspense fallback={<LoadingScreen />}>
                             <BrandSharePublicPage />
-                          </Suspense>
-                        }
+                          </Suspense>,
+                        )}
                       />
                       <Route
                         element={
