@@ -9,7 +9,8 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
+import { corsPreflight } from "../_shared/cors.ts";
+import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
 import { CreateSchema, isValidToken, parseJwtSub } from "./lib.ts";
 
 const SHARE_BASE = Deno.env.get("APP_BASE_URL") || "https://promo-design-v2.vercel.app";
@@ -22,16 +23,13 @@ function makeClient(serviceRole: string) {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
-  const corsHeaders = getCorsHeaders(req);
-  const json = (body: unknown, status = 200) =>
-    new Response(JSON.stringify(body), {
-      status,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+  const requestId = requestIdFrom(req);
+  const json = jsonWith(req, requestId);
+  const log = logWith(requestId);
 
   const serviceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   if (!serviceRole) {
-    return json({ error: "Serviço não configurado" }, 503);
+    return json({ error: "Serviço não configurado", requestId }, 503);
   }
   const sb = makeClient(serviceRole);
 
@@ -41,15 +39,15 @@ serve(async (req) => {
     // GET -> lookup publico
     if (req.method === "GET") {
       const token = url.searchParams.get("token") ?? "";
-      if (!isValidToken(token)) return json({ error: "Link inválido" }, 400);
+      if (!isValidToken(token)) return json({ error: "Link inválido", requestId }, 400);
       const { data, error } = await sb.rpc("get_brand_share_by_token", { _token: token });
       if (error) {
-        console.error("[brand-share] lookup:", error.message);
-        return json({ error: "Erro ao consultar manual compartilhado" }, 500);
+        log.error("[brand-share] lookup:", error.message);
+        return json({ error: "Erro ao consultar manual compartilhado", requestId }, 500);
       }
       const row = data as Record<string, unknown> | null;
-      if (!row) return json({ error: "Link inválido ou expirado" }, 404);
-      return json({ share: row });
+      if (!row) return json({ error: "Link inválido ou expirado", requestId }, 404);
+      return json({ share: row, requestId });
     }
 
     const body = await req.json().catch(() => null);
@@ -60,7 +58,7 @@ serve(async (req) => {
       const authHeader = req.headers.get("Authorization") || "";
       const jwt = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
       const userId = parseJwtSub(jwt);
-      if (!userId) return json({ error: "Não autorizado" }, 401);
+      if (!userId) return json({ error: "Não autorizado", requestId }, 401);
 
       const { data: created, error: createError } = await sb.rpc("create_brand_share_token", {
         _brand_guideline_id: create.data.brand_guideline_id,
@@ -69,16 +67,16 @@ serve(async (req) => {
         _valid_days: create.data.valid_days ?? 30,
       });
       if (createError) {
-        console.error("[brand-share] create:", createError.message);
-        return json({ error: "Erro ao criar link de compartilhamento" }, 500);
+        log.error("[brand-share] create:", createError.message);
+        return json({ error: "Erro ao criar link de compartilhamento", requestId }, 500);
       }
-      if (!created) return json({ error: "Sem permissão" }, 403);
-      return json({ token: created, url: `${SHARE_BASE}/brand/public/${created}` });
+      if (!created) return json({ error: "Sem permissão", requestId }, 403);
+      return json({ token: created, url: `${SHARE_BASE}/brand/public/${created}`, requestId });
     }
 
-    return json({ error: "Payload inválido" }, 400);
+    return json({ error: "Payload inválido", requestId }, 400);
   } catch (err) {
-    console.error("[brand-share] unexpected:", err);
-    return json({ error: "Erro interno" }, 500);
+    log.error("[brand-share] unexpected:", err);
+    return json({ error: "Erro interno", requestId }, 500);
   }
 });

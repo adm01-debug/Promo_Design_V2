@@ -1,4 +1,4 @@
-﻿/**
+/**
  * os-webhook-dispatcher — drains the durable os_webhook_queue and forwards
  * each event to the ERP endpoint with an HMAC-SHA256 signature, idempotent
  * per event_id.
@@ -17,7 +17,8 @@
  */
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
+import { corsPreflight } from "../_shared/cors.ts";
+import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
 import {
   blockedReason,
   deliverEvent,
@@ -36,7 +37,9 @@ const BATCH_LIMIT = 25;
 async function annotateBlocked(
   admin: ReturnType<typeof createClient>,
   reason: string,
+  requestId: string,
 ): Promise<number> {
+  const log = logWith(requestId);
   try {
     const { data, error } = await admin
       .from("os_webhook_queue")
@@ -44,7 +47,7 @@ async function annotateBlocked(
       .eq("status", "pending")
       .eq("attempts", 0);
     if (error) {
-      console.error("annotateBlocked read error:", error);
+      log.error("annotateBlocked read error:", error);
       return 0;
     }
     const eventIds = eventsNeedingBlockedReason(data ?? [], reason);
@@ -55,19 +58,21 @@ async function annotateBlocked(
       .update({ last_error: reason })
       .in("event_id", eventIds);
     if (writeError) {
-      console.error("annotateBlocked write error:", writeError);
+      log.error("annotateBlocked write error:", writeError);
       return 0;
     }
     return eventIds.length;
   } catch (err) {
-    console.error("annotateBlocked failed:", err);
+    log.error("annotateBlocked failed:", err);
     return 0;
   }
 }
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
-  const corsHeaders = getCorsHeaders(req);
+  const requestId = requestIdFrom(req);
+  const json = jsonWith(req, requestId);
+  const log = logWith(requestId);
 
   // Only internal callers (cron, service-role) may drain the queue.
   const auth = req.headers.get("Authorization") || "";
@@ -75,10 +80,7 @@ serve(async (req) => {
   const cronSecret = req.headers.get("x-cron-secret") || "";
   const expectedCron = Deno.env.get("CRON_SECRET") || "";
   if (auth !== `Bearer ${expected}` && !(expectedCron && cronSecret === expectedCron)) {
-    return new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({ error: "Unauthorized", requestId }, 401);
   }
 
   const url = Deno.env.get("ERP_WEBHOOK_URL") || "";
@@ -93,31 +95,23 @@ serve(async (req) => {
   if (disabledReason) {
     // Feature not configured yet — self-disable without failing the cron, but
     // leave the reason on record so the queue panel is not silent about it.
-    const blocked = await annotateBlocked(admin, disabledReason);
-    return new Response(
-      JSON.stringify({
-        ok: true,
-        disabled: true,
-        delivered: 0,
-        blocked,
-        reason: disabledReason,
-      }),
-      {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      },
-    );
+    const blocked = await annotateBlocked(admin, disabledReason, requestId);
+    return json({
+      ok: true,
+      disabled: true,
+      delivered: 0,
+      blocked,
+      reason: disabledReason,
+      requestId,
+    });
   }
 
   const { data: events, error } = await admin.rpc("dequeue_os_webhooks", {
     _limit: BATCH_LIMIT,
   });
   if (error) {
-    console.error("dequeue_os_webhooks error:", error);
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    log.error("dequeue_os_webhooks error:", error);
+    return json({ error: error.message, requestId }, 500);
   }
 
   let delivered = 0;
@@ -136,7 +130,7 @@ serve(async (req) => {
         failed += 1;
       }
     } catch (err) {
-      console.error(`[${ev.event_id}] dispatch failed:`, err);
+      log.error(`[${ev.event_id}] dispatch failed:`, err);
       await admin.rpc("mark_os_webhook_failed", {
         _event_id: ev.event_id,
         _error: err instanceof Error ? err.message : String(err),
@@ -145,8 +139,5 @@ serve(async (req) => {
     }
   }
 
-  return new Response(JSON.stringify({ ok: true, delivered, failed }), {
-    status: 200,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
+  return json({ ok: true, delivered, failed, requestId });
 });
