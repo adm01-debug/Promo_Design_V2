@@ -7,6 +7,8 @@ import { toast } from "sonner";
 interface ArtUploadFieldProps {
   artFile: string;
   artFileDataUrl: string;
+  /** URL resolvida para exibição (assinatura nova, blob local ou base64 legado). */
+  previewUrl?: string;
   onUpload: (file: File) => void;
   onRemove: () => void;
   uploading?: boolean;
@@ -18,12 +20,16 @@ const MAX_FILE_SIZE = 2 * 1024 * 1024;
 const ArtUploadField = ({
   artFile,
   artFileDataUrl,
+  previewUrl,
   onUpload,
   onRemove,
   uploading,
   onPickFromDam,
 }: ArtUploadFieldProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewSrc = previewUrl || artFileDataUrl;
+  // Sem URL resolvida (assinatura expirada) nem base64: não quebra <img> com o caminho.
+  const showPreview = previewSrc.startsWith("data:") || /^(https?:|blob:)/i.test(previewSrc);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -75,11 +81,19 @@ const ArtUploadField = ({
         <div className="relative rounded-lg border border-border bg-muted/30 p-3">
           <div className="flex items-start gap-4">
             <div className="w-32 h-32 rounded-lg border border-border bg-background flex items-center justify-center overflow-hidden shrink-0">
-              <img src={artFileDataUrl} alt="Arte" className="w-full h-full object-contain" />
+              {showPreview ? (
+                <img src={previewSrc} alt="Arte" className="w-full h-full object-contain" />
+              ) : (
+                <FileImage className="w-8 h-8 text-muted-foreground" />
+              )}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-foreground truncate">{artFile}</p>
-              <p className="text-[10px] text-muted-foreground mt-1">Preview da arte carregada</p>
+              <p className="text-[10px] text-muted-foreground mt-1">
+                {showPreview
+                  ? "Preview da arte carregada"
+                  : "Arte no Storage (preview indisponível)"}
+              </p>
               <div className="flex gap-2 mt-3">
                 <Button
                   variant="outline"
