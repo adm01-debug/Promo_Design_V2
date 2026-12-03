@@ -14,3 +14,10 @@ verify_jwt = false
 # rodar e nenhum evento sai da integration_queue.
 [functions.integration-dispatcher]
 verify_jwt = false
+
+# Dispatcher chamado pelo cron run_os_webhook_dispatcher via pg_net com o header
+# x-cron-secret (e sem JWT). Sem esta entrada o gateway responde 401 antes do
+# codigo rodar e a os_webhook_queue nunca e drenada, mesmo com os secrets do ERP
+# configurados. A funcao autentica o chamador: service_role OU CRON_SECRET.
+[functions.os-webhook-dispatcher]
+verify_jwt = false
