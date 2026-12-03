@@ -401,7 +401,7 @@ const ServiceOrderList = () => {
                   mode="single"
                   selected={dateFrom}
                   onSelect={handleDateFromChange}
-                  initialFocus
+                  autoFocus
                   className="p-3 pointer-events-auto"
                 />
               </PopoverContent>
@@ -430,7 +430,7 @@ const ServiceOrderList = () => {
                   mode="single"
                   selected={dateTo}
                   onSelect={handleDateToChange}
-                  initialFocus
+                  autoFocus
                   className="p-3 pointer-events-auto"
                 />
               </PopoverContent>
