@@ -4,6 +4,8 @@
  * starting an HTTP listener. index.ts wires it into the edge runtime.
  */
 
+import { CircuitBreaker } from "../_shared/bitrix.ts";
+
 export interface QueuedOsEvent {
   event_id: string;
   os_id: string;
@@ -13,6 +15,17 @@ export interface QueuedOsEvent {
 }
 
 export const POST_TIMEOUT_MS = 15_000;
+
+/**
+ * Breaker do endpoint do ERP: depois de 5 entregas seguidas com falha o
+ * dispatcher para de tentar por 30s em vez de esgotar as tentativas de todos
+ * os eventos da fila durante uma queda do ERP.
+ */
+export const ERP_BREAKER_OPTIONS = {
+  failureThreshold: 5,
+  cooldownMs: 30_000,
+  successThreshold: 2,
+};
 
 /** Minimal shape read from os_webhook_queue to decide what to annotate. */
 export interface QueueRowForReason {
@@ -72,7 +85,9 @@ export async function deliverEvent(
   url: string,
   secret: string,
   fetchImpl: typeof fetch = fetch,
+  breaker: CircuitBreaker = new CircuitBreaker(ERP_BREAKER_OPTIONS),
 ): Promise<boolean> {
+  breaker.assertCanRequest();
   const body = JSON.stringify({
     event_id: event.event_id,
     event: event.event,
@@ -95,7 +110,11 @@ export async function deliverEvent(
       body,
       signal: controller.signal,
     });
+    res.ok ? breaker.recordSuccess() : breaker.recordFailure();
     return res.ok;
+  } catch (err) {
+    breaker.recordFailure();
+    throw err;
   } finally {
     clearTimeout(timer);
   }

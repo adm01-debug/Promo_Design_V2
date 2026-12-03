@@ -20,9 +20,11 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
+import { CircuitBreaker } from "../_shared/bitrix.ts";
 import {
   blockedReason,
   deliverEvent,
+  ERP_BREAKER_OPTIONS,
   eventsNeedingBlockedReason,
   type QueuedOsEvent,
 } from "./lib.ts";
@@ -117,9 +119,12 @@ serve(async (req) => {
 
   let delivered = 0;
   let failed = 0;
+  // Um breaker por invocacao: abriu, o resto do lote volta para a fila sem
+  // consumir tentativa, preservando o backoff do ERP.
+  const breaker = new CircuitBreaker(ERP_BREAKER_OPTIONS);
   for (const ev of (events ?? []) as QueuedOsEvent[]) {
     try {
-      const ok = await deliverEvent(ev, url, secret);
+      const ok = await deliverEvent(ev, url, secret, fetch, breaker);
       if (ok) {
         await admin.rpc("mark_os_webhook_delivered", { _event_id: ev.event_id });
         delivered += 1;
