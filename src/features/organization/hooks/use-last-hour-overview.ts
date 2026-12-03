@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { typedRpc } from "../lib/typed-rpc";
 import { useVisibilityPolling } from "@/hooks/use-visibility-polling";
 
 export interface OverviewMaintenanceError {
@@ -83,12 +83,9 @@ export function parseOverviewPayload(raw: unknown): LastHourOverviewPayload {
 }
 
 async function fetchOverview(minutes: number): Promise<LastHourOverviewPayload> {
-  const { data, error } = await (
-    supabase.rpc as unknown as (
-      fn: string,
-      args: Record<string, unknown>,
-    ) => Promise<{ data: unknown; error: { message: string } | null }>
-  )("get_last_hour_overview", { _minutes: minutes });
+  const { data, error } = await typedRpc<unknown>("get_last_hour_overview", {
+    _minutes: minutes,
+  });
   if (error) throw new Error(error.message);
   return parseOverviewPayload(data);
 }

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { typedRpc } from "../lib/typed-rpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Hash } from "lucide-react";
@@ -26,12 +26,9 @@ export function SequenceSaturationPanel() {
     queryKey: ["sequence-saturation"],
     staleTime: 5 * 60_000,
     queryFn: async () => {
-      const { data, error } = await (
-        supabase.rpc as unknown as (
-          fn: string,
-          args: Record<string, unknown>,
-        ) => Promise<{ data: SequenceRow[] | null; error: Error | null }>
-      )("get_sequence_saturation", { _min_pct: 0 });
+      const { data, error } = await typedRpc<SequenceRow[]>("get_sequence_saturation", {
+        _min_pct: 0,
+      });
       if (error) throw error;
       return (data ?? []).sort((a, b) => b.used_pct - a.used_pct);
     },
