@@ -30,5 +30,8 @@ Deno.test("cors: nao ecoa origem desconhecida", () => {
 Deno.test("cors: preflight responde 200 com o header do pedido", () => {
   const res = corsPreflight(reqWithOrigin("https://promo-design-v2.vercel.app"));
   assertEquals(res.status, 200);
-  assertEquals(res.headers.get("Access-Control-Allow-Origin"), "https://promo-design-v2.vercel.app");
+  assertEquals(
+    res.headers.get("Access-Control-Allow-Origin"),
+    "https://promo-design-v2.vercel.app",
+  );
 });
