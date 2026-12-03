@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { typedRpc } from "../lib/typed-rpc";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,12 +45,9 @@ interface Payload {
 }
 
 async function fetchTxns(minSeconds: number): Promise<Payload> {
-  const { data, error } = await (
-    supabase.rpc as unknown as (
-      fn: string,
-      args: Record<string, unknown>,
-    ) => Promise<{ data: Payload | null; error: Error | null }>
-  )("get_long_running_txns", { _min_seconds: minSeconds });
+  const { data, error } = await typedRpc<Payload>("get_long_running_txns", {
+    _min_seconds: minSeconds,
+  });
   if (error) throw error;
   return (data ?? {
     threshold_seconds: minSeconds,
@@ -83,12 +80,10 @@ export function LongRunningTxnsPanel() {
     setTerminatingPid(pid);
     try {
       type TerminateRes = { ok?: boolean; user?: string; elapsed_seconds?: number } | null;
-      const { data: res, error: err } = await (
-        supabase.rpc as unknown as (
-          fn: string,
-          args: Record<string, unknown>,
-        ) => Promise<{ data: TerminateRes; error: Error | null }>
-      )("terminate_backend", { _pid: pid, _reason: reason.trim() || null });
+      const { data: res, error: err } = await typedRpc<TerminateRes>("terminate_backend", {
+        _pid: pid,
+        _reason: reason.trim() || null,
+      });
       if (err) throw err;
       const okRes = res;
       toast({

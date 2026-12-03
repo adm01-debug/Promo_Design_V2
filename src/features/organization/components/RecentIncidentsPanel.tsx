@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { typedRpc } from "../lib/typed-rpc";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -86,12 +86,9 @@ const WINDOW_OPTIONS = [
 ];
 
 async function fetchIncidents(minutes: number): Promise<IncidentsPayload> {
-  const { data, error } = await (
-    supabase.rpc as unknown as (
-      fn: string,
-      args: Record<string, unknown>,
-    ) => Promise<{ data: IncidentsPayload | null; error: Error | null }>
-  )("get_recent_incidents", { _minutes: minutes });
+  const { data, error } = await typedRpc<IncidentsPayload>("get_recent_incidents", {
+    _minutes: minutes,
+  });
   if (error) throw error;
   return (data ?? {}) as IncidentsPayload;
 }

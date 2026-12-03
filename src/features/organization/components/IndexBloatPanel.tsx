@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { typedRpc } from "../lib/typed-rpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Database } from "lucide-react";
@@ -29,12 +29,10 @@ export function IndexBloatPanel() {
     queryKey: ["index-bloat-estimate"],
     staleTime: 5 * 60_000,
     queryFn: async () => {
-      const { data, error } = await (
-        supabase.rpc as unknown as (
-          fn: string,
-          args: Record<string, unknown>,
-        ) => Promise<{ data: IndexBloatRow[] | null; error: Error | null }>
-      )("get_index_bloat_estimate", { _min_bytes: 1048576, _limit: 30 });
+      const { data, error } = await typedRpc<IndexBloatRow[]>("get_index_bloat_estimate", {
+        _min_bytes: 1048576,
+        _limit: 30,
+      });
       if (error) throw error;
       return (data as IndexBloatRow[]) ?? [];
     },
