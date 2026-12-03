@@ -1,7 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 
-import { useFileUpload } from "@/hooks/use-file-upload";
+import {
+  useFileUpload,
+  artStoragePathFromValue,
+  resolveArtSignedUrl,
+  isInlineArt,
+} from "@/hooks/use-file-upload";
 import { motion } from "framer-motion";
 import { useServiceOrders, type OsStatus } from "@/features/service-orders";
 import { ProductPicker } from "@/features/catalog";
@@ -65,6 +70,9 @@ const ServiceOrder = () => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [damPickerOpen, setDamPickerOpen] = useState(false);
   const logoRef = useRef<string | undefined>(undefined);
+  // URL exibida (assinatura 1h ou base64 na abertura da OS). O formulario guarda o
+  // CAMINHO no Storage (ou o base64 legado) e o PDF recebe esta URL resolvida.
+  const [artPreviewUrl, setArtPreviewUrl] = useState("");
 
   useEffect(() => {
     getLogoDataUrl()
@@ -97,7 +105,7 @@ const ServiceOrder = () => {
         artColors: existingOrder.artColors,
         artDpi: existingOrder.artDpi,
         artFile: existingOrder.artFile,
-        artFileDataUrl: existingOrder.artFileDataUrl || "",
+        artFileDataUrl: artStoragePathFromValue(existingOrder.artFileDataUrl) ?? "",
         artAssetId: (existingOrder as { artAssetId?: string | null }).artAssetId ?? null,
         quantity: existingOrder.quantity,
         deliveryDate: existingOrder.deliveryDate,
@@ -180,7 +188,7 @@ const ServiceOrder = () => {
         artColors: existingOrder.artColors,
         artDpi: existingOrder.artDpi,
         artFile: existingOrder.artFile,
-        artFileDataUrl: existingOrder.artFileDataUrl || "",
+        artFileDataUrl: artStoragePathFromValue(existingOrder.artFileDataUrl) ?? "",
         artAssetId: (existingOrder as { artAssetId?: string | null }).artAssetId ?? null,
         quantity: existingOrder.quantity,
         deliveryDate: existingOrder.deliveryDate,
@@ -232,6 +240,20 @@ const ServiceOrder = () => {
 
   const [currentStatus, setCurrentStatus] = useState<OsStatus>(existingOrder?.status || "aberta");
 
+  // A assinatura do Storage expira em 1h: renova ao abrir a OS e ao trocar de arte.
+  useEffect(() => {
+    const value = form.artFileDataUrl;
+    if (!value || isInlineArt(value)) {
+      setArtPreviewUrl(value);
+      return;
+    }
+    if (/^https?:\/\//i.test(value)) {
+      // URL assinada legada gravada antes da correcao: troca por uma nova.
+      setArtPreviewUrl("");
+      resolveArtSignedUrl(value).then((signed) => setArtPreviewUrl(signed ?? ""));
+    }
+  }, [form.artFileDataUrl]);
+
   const maskPhone = (v: string) => {
     const numbers = v.replace(/\D/g, "");
     if (numbers.length <= 10) return numbers.replace(/(\d{2})(\d{4})(\d{4})/, "($1) $2-$3");
@@ -252,13 +274,15 @@ const ServiceOrder = () => {
     async (file: File, opts?: { keepAssetId?: boolean }) => {
       setUploading(true);
       try {
-        const publicUrl = await uploadFile(file, "art-files");
-        if (publicUrl) {
+        const storagePath = await uploadFile(file, "art-files");
+        if (storagePath) {
           const isImage = file.type.startsWith("image/");
+          // Preview imediato com blob local; no formulario fica o caminho do Storage.
+          if (isImage) setArtPreviewUrl(URL.createObjectURL(file));
           setForm((prev) => ({
             ...prev,
             artFile: file.name,
-            artFileDataUrl: isImage ? publicUrl : "",
+            artFileDataUrl: isImage ? storagePath : "",
             ...(opts?.keepAssetId ? {} : { artAssetId: null }),
           }));
           setSaved(false);
@@ -278,6 +302,7 @@ const ServiceOrder = () => {
           reader.onload = (e) => {
             const dataUrl = e.target?.result;
             if (typeof dataUrl === "string") {
+              setArtPreviewUrl(dataUrl);
               setForm((prev) => ({
                 ...prev,
                 artFile: file.name,
@@ -301,6 +326,7 @@ const ServiceOrder = () => {
   );
 
   const removeArt = () => {
+    setArtPreviewUrl("");
     setForm((prev) => ({ ...prev, artFile: "", artFileDataUrl: "", artAssetId: null }));
     setSaved(false);
   };
@@ -357,6 +383,12 @@ const ServiceOrder = () => {
     }
   }, [form, editId, currentStatus, updateOrder, addOrder, navigate]);
 
+  // PDF recebe a URL resolvida (assinatura nova), nunca o caminho cru do Storage.
+  const artResolvedForm = useCallback(
+    (): ServiceOrderData => ({ ...form, artFileDataUrl: artPreviewUrl || form.artFileDataUrl }),
+    [form, artPreviewUrl],
+  );
+
   const getValidatedPdfBlob = useCallback(
     (actionLabel: "visualizar" | "gerar") => {
       const validationErrors = validateForm(form);
@@ -365,9 +397,9 @@ const ServiceOrder = () => {
         toast.error(`Preencha os campos obrigatórios antes de ${actionLabel} o PDF`);
         return null;
       }
-      return generateServiceOrderPdf(form, logoRef.current).output("blob");
+      return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
     },
-    [form],
+    [form, artResolvedForm],
   );
 
   const handlePreviewPdf = useCallback(() => {
@@ -391,10 +423,10 @@ const ServiceOrder = () => {
       toast.error("Preencha os campos obrigatórios antes de gerar a arte final");
       return;
     }
-    const doc = generateFinalArtPdf(form);
+    const doc = generateFinalArtPdf(artResolvedForm());
     doc.save(`ARTE_FINAL_${form.osNumber}.pdf`);
     toast.success("Arte Final gerada com sucesso!");
-  }, [form]);
+  }, [form, artResolvedForm]);
 
   const handlePrint = useCallback(() => {
     const validationErrors = validateForm(form);
@@ -403,7 +435,7 @@ const ServiceOrder = () => {
       toast.error("Preencha os campos obrigatórios antes de imprimir");
       return;
     }
-    const doc = generateServiceOrderPdf(form, logoRef.current);
+    const doc = generateServiceOrderPdf(artResolvedForm(), logoRef.current);
     const blob = doc.output("blob");
     const url = URL.createObjectURL(blob);
     const w = window.open(url);
@@ -421,7 +453,7 @@ const ServiceOrder = () => {
       URL.revokeObjectURL(url);
       toast.error("Habilite popups para imprimir a OS");
     }
-  }, [form]);
+  }, [form, artResolvedForm]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -693,6 +725,7 @@ const ServiceOrder = () => {
               <ArtUploadField
                 artFile={form.artFile}
                 artFileDataUrl={form.artFileDataUrl}
+                previewUrl={artPreviewUrl}
                 onUpload={handleArtUpload}
                 onRemove={removeArt}
                 uploading={uploading}
