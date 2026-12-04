@@ -135,8 +135,9 @@ export function useCatalog(params: CatalogQueryParams = {}) {
       imageUrl?: string;
       categoryId?: string;
     }) => {
+      if (!user) throw new Error("Sessao ausente");
       const { error } = await supabase.from("catalog_products").insert({
-        user_id: user!.id,
+        user_id: user.id,
         name: p.name,
         sku: p.sku || null,
         material: p.material || null,
@@ -187,8 +188,9 @@ export function useCatalog(params: CatalogQueryParams = {}) {
 
   const addCategory = useMutation({
     mutationFn: async (c: { name: string; description?: string }) => {
+      if (!user) throw new Error("Sessao ausente");
       const { error } = await supabase.from("product_categories").insert({
-        user_id: user!.id,
+        user_id: user.id,
         name: c.name,
         description: c.description || null,
       });

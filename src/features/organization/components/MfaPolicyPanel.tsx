@@ -69,14 +69,15 @@ export function MfaPolicyPanel() {
   const toggle = (role: AppRole) =>
     setSelected((prev) => (prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]));
 
+  const savedRoles = query.data ?? [];
   const dirty =
     !!query.data &&
-    (selected.length !== query.data.length || selected.some((r) => !query.data!.includes(r)));
+    (selected.length !== savedRoles.length || selected.some((r) => !savedRoles.includes(r)));
 
   // Quem tem papel exigido e esta em AAL1 perde escrita nas tabelas sensiveis
   // (assets, brand_guidelines, service_orders) ate verificar o segundo fator.
   const selfAffected =
-    isMfaStrong === false && dirty === false && query.data?.length ? query.data.length > 0 : false;
+    isMfaStrong === false && dirty === false && savedRoles.length > 0;
 
   return (
     <Card>

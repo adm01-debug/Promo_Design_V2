@@ -15,10 +15,11 @@ export function useOrgMembers(organizationId: string | null) {
     queryKey: ["org-members", organizationId],
     enabled: !!organizationId,
     queryFn: async () => {
+      if (!organizationId) return [];
       const { data, error } = await supabase
         .from("organization_members")
         .select("id, user_id, role, created_at")
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order("created_at", { ascending: true });
       if (error) throw error;
       return data ?? [];

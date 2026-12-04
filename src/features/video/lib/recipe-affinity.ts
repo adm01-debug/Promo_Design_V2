@@ -125,7 +125,7 @@ export function rankRecipesForClient(
   rec: DesignRecommendation | null | undefined,
   recipes: readonly InspirationRecipe[] = INSPIRATION_RECIPES,
 ): RecipeAffinity[] {
-  const confidence = isFiniteInRange(rec?.confidence, 0, 1) ? rec!.confidence : 0;
+  const confidence = isFiniteInRange(rec?.confidence, 0, 1) ? (rec?.confidence ?? 0) : 0;
   const prefs = rec && confidence > 0 ? collectPreferences(rec) : [];
 
   const ranked = recipes.map((recipe, index) => {

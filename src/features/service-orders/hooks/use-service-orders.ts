@@ -259,10 +259,11 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
         "id" | "status" | "createdAt" | "updatedAt" | "lockVersion" | "deletedAt"
       >,
     ) => {
+      if (!user) throw new Error("Sessao ausente");
       const { data, error } = await supabase
         .from("service_orders")
         .insert({
-          user_id: user!.id,
+          user_id: user.id,
           os_number: order.osNumber,
           date: order.date || new Date().toISOString().split("T")[0],
           delivery_date: order.deliveryDate || null,

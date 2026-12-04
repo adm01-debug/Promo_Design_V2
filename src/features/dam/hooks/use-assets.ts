@@ -180,9 +180,10 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
 
   const create = useMutation({
     mutationFn: async (input: AssetInsert) => {
+      if (!user) throw new Error("Sessao ausente");
       const { data, error } = await supabase
         .from("assets")
-        .insert({ ...input, created_by: user!.id })
+        .insert({ ...input, created_by: user.id })
         .select()
         .single();
       if (error) throw error;

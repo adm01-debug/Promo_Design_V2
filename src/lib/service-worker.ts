@@ -30,10 +30,11 @@ export function shouldRegisterServiceWorker(env: ServiceWorkerEnvironment): bool
 export async function registerServiceWorker(
   env: ServiceWorkerEnvironment,
 ): Promise<ServiceWorkerRegistration | null> {
-  if (!shouldRegisterServiceWorker(env)) return null;
+  const container = env.serviceWorker;
+  if (!shouldRegisterServiceWorker(env) || !container) return null;
 
   try {
-    const registration = await env.serviceWorker!.register(SERVICE_WORKER_URL, {
+    const registration = await container.register(SERVICE_WORKER_URL, {
       scope: "/",
     });
     return registration;
