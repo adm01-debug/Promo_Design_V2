@@ -3,12 +3,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
 
+import { createLogger } from "../_shared/logger.ts";
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
   const corsHeaders = getCorsHeaders(req);
 
   const requestId = crypto.randomUUID();
-  console.log(`[${requestId}] cleanup-expired-data started`);
+
+  const logger = createLogger(requestId);
+  logger.info("cleanup-expired-data started");
 
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -23,7 +26,7 @@ serve(async (req) => {
     const isCronCall = expectedSecret.length > 0 && cronSecret === expectedSecret;
 
     if (!isServiceRole && !isCronCall) {
-      console.warn(`[${requestId}] Unauthorized cleanup attempt`);
+      logger.warn("Unauthorized cleanup attempt");
       return new Response(JSON.stringify({ error: "Unauthorized", requestId }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -47,7 +50,7 @@ serve(async (req) => {
     });
 
     if (error) {
-      console.error(`[${requestId}] cleanup_expired_data error:`, error);
+      logger.error("cleanup_expired_data error:", { detail: error });
       return new Response(JSON.stringify(sanitizeDbError(error, requestId)), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -55,14 +58,14 @@ serve(async (req) => {
     }
 
     const durationMs = Date.now() - started;
-    console.log(`[${requestId}] cleanup completed in ${durationMs}ms`, data);
+    logger.info("cleanup completed", { durationMs, data });
 
     return new Response(JSON.stringify({ ok: true, result: data, durationMs, requestId }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
-    console.error(`[${requestId}] fatal:`, e);
+    logger.error("fatal:", { detail: e });
     return new Response(JSON.stringify({ error: "Erro interno", requestId }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
