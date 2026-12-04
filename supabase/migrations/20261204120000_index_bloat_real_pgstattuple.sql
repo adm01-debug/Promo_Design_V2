@@ -22,7 +22,13 @@
 
 create extension if not exists pgstattuple with schema extensions;
 
-create or replace function public.get_index_bloat_estimate(
+-- A assinatura ganha a coluna is_estimated, e CREATE OR REPLACE nao muda o
+-- tipo de retorno: sem o DROP o apply em producao falha com 42P13. O revoke
+-- logo depois garante que a janela entre drop e create nao deixe a funcao
+-- com o default de PUBLIC.
+drop function if exists public.get_index_bloat_estimate(bigint, integer);
+
+create function public.get_index_bloat_estimate(
   _min_bytes bigint default 1048576,
   _limit int default 30
 )
@@ -81,6 +87,10 @@ begin
   join pg_am am on am.oid = i.relam
   left join pg_stat_user_indexes s on s.indexrelid = ix.indexrelid
   where n.nspname in ('public', 'auth')
+    -- Indice particionado (relkind 'I') e so o no pai: nao tem storage proprio,
+    -- pgstatindex nele falha com "is not a btree index". As folhas aparecem
+    -- sozinhas porque sao membros com relkind 'i' e nome proprio.
+    and i.relkind = 'i'
     and pg_relation_size(i.oid) >= _min_bytes;
 
   if _tem_pgstattuple then
@@ -91,12 +101,22 @@ begin
     )::bigint
     where b.index_method = 'btree';
 
+    -- GIN nao e suportado por pgstattuple ("not supported"); pgstatginindex
+    -- devolve so paginas/tuplas pendentes e nao mede folga. O tamanho das
+    -- paginas pendentes e o unico bloat fisico legivel aqui.
+    update _bloat b
+    set dead_bytes = (extensions.pgstatginindex(b.index_oid)).pending_pages * _bloco
+    where b.index_method = 'gin';
+
+    -- gist/spgist/hash: pgstattuple mede dead_tuple_len + free_space. brin nao
+    -- e suportado ("not supported") e nao tem bloat por tupla; fica em null e
+    -- is_estimated diz ao painel que aquele indice nao foi medido.
     update _bloat b
     set dead_bytes = (
       (extensions.pgstattuple(b.index_oid)).dead_tuple_len
         + (extensions.pgstattuple(b.index_oid)).free_space
     )::bigint
-    where b.index_method <> 'btree';
+    where b.index_method in ('gist', 'spgist', 'hash');
   end if;
 
   return query
@@ -116,6 +136,10 @@ begin
     b.is_primary,
     case
       when b.dead_bytes is null then 'unknown'
+      -- Indice de 1-2 paginas nunca preenche a primeira folha, entao a sobra
+      -- vira "50% de bloat" sem significar nada. Abaixo de 1 MB o percentual
+      -- nao decide severidade: o ganho de um rebuild nao paga o lock.
+      when b.index_size_bytes < 1048576 then 'ok'
       when b.dead_bytes > b.index_size_bytes * 0.30 then 'critical'
       when b.index_size_bytes > 52428800 and coalesce(b.index_scans, 0) < 10 then 'warning'
       else 'ok'
