@@ -2509,12 +2509,13 @@ export type Database = {
       get_index_bloat_estimate: {
         Args: { _limit: number; _min_bytes: number }
         Returns: {
-          estimated_bloat_bytes: number
-          estimated_bloat_pct: number
+          estimated_bloat_bytes: number | null
+          estimated_bloat_pct: number | null
           index_name: string
           index_scans: number
           index_size_bytes: number
           index_size_pretty: string
+          is_estimated: boolean
           is_primary: boolean
           is_unique: boolean
           schema_name: string
