@@ -1,13 +1,17 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { parseResponse } from "@/lib/parse-response";
 
-export interface RequeueIntegrationEventResult {
-  ok: boolean;
-  event_id: string;
-  status: string;
-  destination: string;
-}
+const requeueIntegrationEventSchema = z.object({
+  ok: z.boolean(),
+  event_id: z.string(),
+  status: z.string(),
+  destination: z.string(),
+});
+
+export type RequeueIntegrationEventResult = z.infer<typeof requeueIntegrationEventSchema>;
 
 const ERROR_MESSAGES: Record<string, string> = {
   ERR_EVENT_NOT_FOUND: "Este evento nao existe mais na fila.",
@@ -31,7 +35,7 @@ export function useRequeueIntegrationEvent() {
       });
 
       if (error) throw error;
-      return data as unknown as RequeueIntegrationEventResult;
+      return parseResponse(requeueIntegrationEventSchema, data, "requeue_integration_event");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["integration-queue"] });
