@@ -127,7 +127,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
         if (typeof filters.maxSize === "number") rpcArgs._max_size = filters.maxSize;
         const { data, error } = await supabase.rpc("search_assets_ranked", rpcArgs);
         if (error) throw error;
-        const rows = (data ?? []) as unknown as (Asset & { total_count: number; rank: number })[];
+        const rows = data ?? [];
         const filteredRows = filters.archivedOnly ? rows.filter((r) => r.is_archived) : rows;
         return {
           rows: filteredRows as unknown as Asset[],
