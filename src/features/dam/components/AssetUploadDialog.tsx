@@ -27,13 +27,14 @@ import { TagChipsInput } from "./TagChipsInput";
 import { TagCounter } from "@/components/ui/tag-counter";
 import { buildAutoSuggestions } from "../lib/tag-suggestions";
 import { useAssetUploadDraft, clearDraft } from "../hooks/use-asset-upload-draft";
+import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 import { useAssetUploadEntries } from "../hooks/use-asset-upload-entries";
 import { AssetUploadList } from "./AssetUploadList";
 import { AssetUploadAutoSuggestions } from "./AssetUploadAutoSuggestions";
 import { PdfPageSelectorDialog } from "./PdfPageSelectorDialog";
 
 const MAX_FILES = 10;
-const MAX_SIZE_MB = 20;
+
 const ACCEPTED = "image/*,application/pdf,.svg,.ai,.psd";
 const MAX_TAGS = 20;
 
@@ -67,7 +68,7 @@ export function AssetUploadDialog({
   const { entries, setEntries, addFiles, removeEntry, changePdfPage } = useAssetUploadEntries(
     isVersionMode,
     MAX_FILES,
-    MAX_SIZE_MB,
+    MAX_UPLOAD_MB,
   );
 
   const { clientId, setClientId, assetType, setAssetType, tags, setTags, tagError, persistKey } =
