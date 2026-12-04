@@ -10,7 +10,7 @@ interface IndexBloatRow {
   index_name: string;
   index_size_bytes: number;
   index_size_pretty: string;
-  estimated_bloat_bytes: number;
+  estimated_bloat_bytes: number | null;
   estimated_bloat_pct: number | null;
   index_scans: number;
   is_unique: boolean;
