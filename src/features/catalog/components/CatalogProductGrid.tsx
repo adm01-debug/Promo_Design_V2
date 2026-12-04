@@ -14,6 +14,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import type { CatalogProduct } from "@/features/catalog";
+import ProgressiveImage from "@/components/ProgressiveImage";
 
 interface CatalogProductGridProps {
   filtered: CatalogProduct[];
@@ -80,12 +81,11 @@ const CatalogProductGrid = ({
           >
             <div className="flex items-start gap-3">
               {p.imageUrl ? (
-                <img
+                <ProgressiveImage
                   src={p.imageUrl}
                   alt={p.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-14 h-14 rounded-lg object-cover shrink-0 bg-muted"
+                  wrapperClassName="w-14 h-14 rounded-lg shrink-0"
+                  className="w-14 h-14 object-cover shrink-0"
                 />
               ) : (
                 <div className="w-14 h-14 rounded-lg bg-muted flex items-center justify-center shrink-0">
