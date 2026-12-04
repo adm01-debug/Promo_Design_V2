@@ -9,7 +9,7 @@
 //   cancel  -> cancela um job ainda não finalizado (RPC SECURITY DEFINER).
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
 import { z } from "npm:zod@4.6.7";
-import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
 import { createLogger } from "../_shared/logger.ts";

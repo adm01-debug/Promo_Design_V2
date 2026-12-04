@@ -9,7 +9,7 @@ import {
   aiNotConfiguredPayload,
   getAiApiKey,
 } from "../_shared/ai.ts";
-import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 
 import { createLogger, logger as rootLogger } from "../_shared/logger.ts";
