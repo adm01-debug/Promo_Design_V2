@@ -99,7 +99,7 @@ Mesma condição em `cleanup_expired_data(int,int,int)` vs `cleanup_expired_data
 | 2     | Revogar `is_any_org_admin` e `check_ai_quota` de `authenticated`; migrar edge function `mockup-ai` para `service_role` client | Alta       | 30min   | ✅ Concluído                                                          |
 | 3     | Índice parcial em `notifications(user_id, created_at DESC) WHERE read=false`                                                  | Baixa      | 15min   | ✅ Concluído (`idx_notifications_user_unread`)                        |
 | 4     | ADR-0009 documentando modelo de privilégios                                                                                   | Baixa      | 30min   | ✅ Concluído                                                          |
-| 5     | Deprecar overloads `check_ai_quota`/`cleanup_expired_data`                                                                    | Média      | 30min   | 🟡 Próxima janela                                                     |
+| 5     | Deprecar overloads `check_ai_quota`/`cleanup_expired_data`                                                                    | Média      | 30min   | ✅ Concluído (só resta a assinatura nova)                             |
 | 6     | Dashboard consolidado "últimos 60min"                                                                                         | Baixa      | 2h      | ✅ Concluído (`LastHourOverviewPanel` + RPC `get_last_hour_overview`) |
 
 ---
@@ -124,3 +124,33 @@ Mesma condição em `cleanup_expired_data(int,int,int)` vs `cleanup_expired_data
 - [Supabase Linter 0029](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable)
 - [PostgreSQL SECURITY DEFINER best practices](https://www.postgresql.org/docs/current/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY)
 - CVE-2018-1058 — search_path hijacking.
+
+---
+
+## 6. Estado real (revalidado 2026-12-04 na producao `fygxlswpkjtjpcefjfty`)
+
+Este relatorio foi escrito em 2026-07. Cada item foi conferido contra o banco e o codigo em
+2026-12-04; abaixo o que estava desatualizado e qual foi a correcao.
+
+- **2.1.1 SECURITY DEFINER expostas.** O hardening de `20261128140000` cobria apenas
+  `has_role(uuid, text)` e `tg_integration_technique_map_normalize()`. Tres trigger functions
+  nasceram depois sem revoke: `record_audit_event()`, `fn_magic_up_job_para_historico()` e
+  `tg_os_webhook_enqueue()`. Fechado na migration
+  `20261204020000_revoke_trigger_functions_execute.sql`, que varre **todas** as funcoes
+  `RETURNS trigger` SECDEF em vez de listar nomes — trigger function futura entra na regra sozinha.
+- **2.1.2 Overloads duplicados.** Nao existem mais em producao. `check_ai_quota` so tem a
+  assinatura `(uuid, numeric)` e `cleanup_expired_data` so a de 5 argumentos. O unico nome com
+  dois overloads e `has_role`, o que e intencional: `has_role(uuid, text)` fica sem grant para
+  `authenticated` (ver `20261128140000`).
+- **2.2 Indice de busca.** `search_assets_ranked` usa `pg_trgm`, e `idx_assets_name_trgm`,
+  `idx_assets_description_trgm` e `idx_assets_ocr_text_trgm` **existem** em producao. O indice
+  parcial `notifications(user_id, created_at DESC) WHERE read = false` tambem
+  (`idx_notifications_user_unread`).
+- **2.3 Type-safety das RPCs.** Zero `as any` em `src/` (grep sem match). `admin-maintenance`
+  passou a usar os tipos gerados e o PR #205 colocou validacao Zod na resposta das RPCs.
+- **2.4 Dashboard de erros.** Entregue em PND-08: `LastHourOverviewPanel` + RPC
+  `get_last_hour_overview`.
+- **2.5 Custos.** Reordenacao dos crons e retencao de `table_size_snapshots` em 30 dias
+  (o snapshot e semanal, 30 dias mantem ~4 pontos para a curva de crescimento).
+
+Nenhum item do roadmap (§3) segue aberto em codigo.
