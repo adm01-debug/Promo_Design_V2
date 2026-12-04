@@ -98,7 +98,7 @@ export function useBrandGuidelinesInferHistory(clientId: string | null, limit = 
       const { data, error } = await supabase
         .from("brand_guidelines_infer_history")
         .select("*")
-        .eq("client_id", clientId!)
+        .eq("client_id", clientId)
         .order("created_at", { ascending: false })
         .limit(limit);
       if (error) throw error;

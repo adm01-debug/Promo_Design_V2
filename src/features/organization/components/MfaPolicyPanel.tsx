@@ -37,7 +37,7 @@ export function MfaPolicyPanel() {
       const { data, error } = await supabase
         .from("organizations")
         .select("mfa_required_roles")
-        .eq("id", currentOrgId!)
+        .eq("id", currentOrgId)
         .maybeSingle();
       if (error) throw error;
       return parseRoles(data?.mfa_required_roles);
@@ -76,8 +76,7 @@ export function MfaPolicyPanel() {
 
   // Quem tem papel exigido e esta em AAL1 perde escrita nas tabelas sensiveis
   // (assets, brand_guidelines, service_orders) ate verificar o segundo fator.
-  const selfAffected =
-    isMfaStrong === false && dirty === false && savedRoles.length > 0;
+  const selfAffected = isMfaStrong === false && dirty === false && savedRoles.length > 0;
 
   return (
     <Card>

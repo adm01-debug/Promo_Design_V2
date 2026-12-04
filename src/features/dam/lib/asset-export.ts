@@ -271,7 +271,7 @@ export function buildManifestPdf(opts: ManifestPdfOptions): Blob {
     for (const r of opts.rows) {
       const t = r.asset.asset_type || "other";
       if (!groups.has(t)) groups.set(t, []);
-      groups.get(t)!.push(r);
+      groups.get(t)?.push(r);
     }
     for (const [type, rows] of groups) {
       drawSectionHeader(`${type.toUpperCase()} — ${rows.length} item(s)`);
@@ -481,7 +481,7 @@ export async function downloadAssetsZipsByType(
     bucket.rows.push(row);
     globalRows.push([...rowFor(asset, clientName(asset, map)), status, zipPath]);
     if (!perTypePdfRows.has(type)) perTypePdfRows.set(type, []);
-    perTypePdfRows.get(type)!.push({ asset, status, zipPath: status === "ok" ? candidate : "" });
+    perTypePdfRows.get(type)?.push({ asset, status, zipPath: status === "ok" ? candidate : "" });
     globalPdfRows.push({ asset, status, zipPath });
     onProgress?.(i + 1, assets.length);
   }

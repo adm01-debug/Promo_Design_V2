@@ -58,7 +58,7 @@ export function useAuditAlertRules(organizationId: string | null) {
       const { data, error } = await supabase
         .from("audit_alert_rules")
         .select("*")
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []).map(alertRuleRow);

@@ -39,7 +39,7 @@ export function useClients(organizationId: string | null) {
       const { data, error } = await supabase
         .from("clients")
         .select("*")
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order("name");
       if (error) throw error;
       return (data ?? []) as Client[];

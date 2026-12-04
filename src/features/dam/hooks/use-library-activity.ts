@@ -28,7 +28,7 @@ export function useLibraryActivity(organizationId: string | null, limit = 50) {
       const { data, error } = await supabase
         .from("audit_log")
         .select("id, record_id, action, user_id, created_at, old_values, new_values")
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .eq("table_name", "assets")
         .order("created_at", { ascending: false })
         .limit(limit);

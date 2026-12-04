@@ -48,7 +48,7 @@ export function useBrandGuidelines(organizationId: string | null, clientId: stri
       const { data, error } = await supabase
         .from("brand_guidelines")
         .select("*")
-        .eq("client_id", clientId!)
+        .eq("client_id", clientId)
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;

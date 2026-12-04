@@ -46,7 +46,7 @@ export function useAuditSavedViews(organizationId: string | null) {
       const { data, error } = await supabase
         .from("audit_saved_views")
         .select("*")
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []).map(savedViewRow);

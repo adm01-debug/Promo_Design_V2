@@ -83,7 +83,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
       const { data, error } = await supabase
         .from("character_profiles")
         .select("id, name, avatar, style, traits, outfits, poses, favorite, created_at")
-        .eq("organization_id", currentOrgId!)
+        .eq("organization_id", currentOrgId)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []).map(rowToProfile);
@@ -94,7 +94,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
   const migrate = useMutation({
     mutationFn: async (profiles: CharacterProfile[]) => {
       const rows = profiles.map((p) => ({
-        organization_id: currentOrgId!,
+        organization_id: currentOrgId,
         name: p.name.slice(0, 80),
         avatar: p.avatar,
         style: p.style,
@@ -128,7 +128,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
       const { data, error } = await supabase
         .from("character_profiles")
         .insert({
-          organization_id: currentOrgId!,
+          organization_id: currentOrgId,
           name: character.name.slice(0, 80),
           avatar: character.avatar,
           style: character.style,

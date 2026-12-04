@@ -73,7 +73,7 @@ export function RetentionSettingsPanel() {
       const { data, error } = await supabase
         .from("organizations")
         .select("audit_retention_days,notifications_retention_days,status_audit_retention_days")
-        .eq("id", currentOrgId!)
+        .eq("id", currentOrgId)
         .maybeSingle();
       if (error) throw error;
       return {

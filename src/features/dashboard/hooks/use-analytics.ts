@@ -39,7 +39,7 @@ export function useAnalytics(organizationId: string | null | undefined) {
         const { data, error } = await supabase
           .from("ai_usage_log")
           .select("feature_name, model_name, tokens_in, tokens_out, cost_estimate, created_at")
-          .eq("organization_id", organizationId!)
+          .eq("organization_id", organizationId)
           .gte("created_at", monthStart.toISOString())
           .order("created_at", { ascending: true })
           .order("id", { ascending: true })

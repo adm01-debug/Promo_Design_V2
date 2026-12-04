@@ -91,7 +91,7 @@ export function useRemixPopularity(organizationId: string | null, days = 30) {
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<RemixPopularity> => {
       const { data, error } = await supabase.rpc("get_remix_popularity", {
-        _org_id: organizationId!,
+        _org_id: organizationId,
         _days: days,
       });
       if (error) throw error;

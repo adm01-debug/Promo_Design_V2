@@ -107,7 +107,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
         const limit = hasPagination ? pageSize : 1000;
         const offset = hasPagination ? (page - 1) * pageSize : 0;
         const rpcArgs: Database["public"]["Functions"]["search_assets_ranked"]["Args"] = {
-          _org_id: organizationId!,
+          _org_id: organizationId,
           _query: effectiveSearch,
           _tags_mode: filters.tagsMode ?? "all",
           _include_archived: filters.archivedOnly ? true : (filters.includeArchived ?? false),
@@ -138,7 +138,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
       let q = supabase
         .from("assets")
         .select("*", hasPagination ? { count: "exact" } : {})
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order(sortBy === "relevance" ? "created_at" : sortBy, { ascending: sortDir === "asc" });
       if (filters.archivedOnly) {
         q = q.eq("is_archived", true);
@@ -354,7 +354,7 @@ export function useLatestAssetVersion(assetId: string | null) {
       const { data: current, error: e1 } = await supabase
         .from("assets")
         .select("*")
-        .eq("id", assetId!)
+        .eq("id", assetId)
         .maybeSingle();
       if (e1) throw e1;
       if (!current) return { current: null, latest: null, hasUpdate: false };

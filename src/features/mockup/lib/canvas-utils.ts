@@ -1,4 +1,5 @@
 /**
+import { get2dContext } from "./canvas-context";
  * Canvas utilities for mockup composition
  */
 
@@ -40,7 +41,7 @@ export async function detectProductBounds(
   img: HTMLImageElement,
 ): Promise<{ x: number; y: number; width: number; height: number }> {
   const canvas = new OffscreenCanvas(img.width, img.height);
-  const ctx = canvas.getContext("2d")!;
+  const ctx = get2dContext(canvas);
   ctx.drawImage(img, 0, 0);
   const data = ctx.getImageData(0, 0, img.width, img.height).data;
 
@@ -72,7 +73,7 @@ export function processLogoForLaser(
   const canvas = document.createElement("canvas");
   canvas.width = img.width;
   canvas.height = img.height;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = get2dContext(canvas);
 
   ctx.drawImage(img, 0, 0);
   const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -100,7 +101,7 @@ export function countUniqueColors(img: HTMLImageElement, threshold: number = 30)
   const canvas = document.createElement("canvas");
   canvas.width = img.width;
   canvas.height = img.height;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = get2dContext(canvas);
   ctx.drawImage(img, 0, 0);
   const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
 
@@ -133,12 +134,15 @@ export async function convertToPng(file: File): Promise<Blob> {
   const canvas = document.createElement("canvas");
   canvas.width = img.width;
   canvas.height = img.height;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = get2dContext(canvas);
   ctx.drawImage(img, 0, 0);
   URL.revokeObjectURL(url);
 
-  return new Promise((resolve) => {
-    canvas.toBlob((blob) => resolve(blob!), "image/png");
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error("canvas_to_blob_failed"))),
+      "image/png",
+    );
   });
 }
 
@@ -284,7 +288,7 @@ export function composeMockup(
   const canvas = document.createElement("canvas");
   canvas.width = outputWidth;
   canvas.height = Math.round(productImg.height * scale);
-  const ctx = canvas.getContext("2d")!;
+  const ctx = get2dContext(canvas);
 
   // Draw product
   ctx.drawImage(productImg, 0, 0, canvas.width, canvas.height);

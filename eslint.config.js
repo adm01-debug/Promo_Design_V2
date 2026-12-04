@@ -39,6 +39,9 @@ export default tseslint.config(
       // - shadcn/ui internal components (upstream code)
       // TypeScript strictNullChecks já protege contra o resto. Manter como "off"
       // evita ruído estilístico sem perda de segurança runtime.
+      // ADR-0008: a regra sai de "off" para "warn" no codigo do app.
+      // Edge Functions continuam "off" no override abaixo, porque Deno.env.get()!
+      // e fail-fast idiomatico e o gate roda `eslint . --max-warnings 0`.
       "@typescript-eslint/no-non-null-assertion": "warn",
       "react-hooks/exhaustive-deps": "error",
       // set-state-in-effect: sincronizar estado derivado de prop dentro de
@@ -51,6 +54,21 @@ export default tseslint.config(
       // os acessos estao dentro de useEffect, que roda apos o render, quando
       // os hooks ja foram inicializados.
       "react-hooks/immutability": "off",
+    },
+  },
+  {
+    files: [
+      "supabase/functions/**/*.ts",
+      "e2e/**/*.ts",
+      "src/**/__tests__/**/*.{ts,tsx}",
+      "src/**/*.test.{ts,tsx}",
+      "src/test/**/*.{ts,tsx}",
+    ],
+    rules: {
+      // Deno.env.get(...)! e fail-fast idiomatico (ADR-0008). Em testes, o `!`
+      // e a forma normal de estreitar fixtures e elementos do DOM; o gate roda
+      // `eslint . --max-warnings 0` e nao ha ganho de seguranca em reescrever.
+      "@typescript-eslint/no-non-null-assertion": "off",
     },
   },
 );
