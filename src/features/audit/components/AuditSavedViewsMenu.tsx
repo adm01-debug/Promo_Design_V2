@@ -91,7 +91,11 @@ export function resolveSaveAction(
   views: AuditSavedView[],
   activeView: AuditSavedView | null,
   name: string,
-): { kind: "update"; view: AuditSavedView } | { kind: "create" } | { kind: "name_taken" } | { kind: "limit" } {
+):
+  | { kind: "update"; view: AuditSavedView }
+  | { kind: "create" }
+  | { kind: "name_taken" }
+  | { kind: "limit" } {
   const trimmed = name.trim();
   const sameName = views.find((v) => v.name.toLowerCase() === trimmed.toLowerCase());
   if (sameName && sameName.id !== activeView?.id) return { kind: "name_taken" };
