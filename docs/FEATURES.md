@@ -72,8 +72,14 @@ Mapa de referência das features do app Promo Design — rota exata e arquivo pr
 
 ## 5. Catálogo & Clientes
 
-| Brand Guidelines — versionamento | `/clients/:clientId/brand/history` | `src/features/dam/pages/BrandHistoryPage.tsx` | ✅ | Histórico em `brand_guidelines_history` (snapshot + trigger + RLS), diff A/B e restaurar versão. |
-| Brand Guidelines — share público | `/brand/public/:token` | `src/features/dam/pages/BrandSharePublicPage.tsx` | ✅ | Link temporário público via `brand_share_tokens` + edge `brand-share` (PR #72). |
+| Funcionalidade                   | Rota                               | Arquivo principal                                      | Status | Observação                                                                                       |
+| -------------------------------- | ---------------------------------- | ------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------ |
+| Catálogo de produtos             | `/catalog`                         | `src/features/catalog/pages/CatalogPage.tsx`           | ✅     | CRUD, filtros por categoria, ativar/inativar e placeholder progressivo (LQIP) nos cards.         |
+| Clientes                         | `/clients`                         | `src/features/clients/pages/ClientsPage.tsx`           | ✅     | Cadastro e vínculo de assets/OS por organização.                                                 |
+| Brand Guidelines por cliente     | `/clients/:clientId/brand`         | `src/features/dam/pages/BrandGuidelinesPage.tsx`       | ✅     | Edição do guia de marca do cliente (cores, fontes, restrições).                                  |
+| Brand Guidelines — versionamento | `/clients/:clientId/brand/history` | `src/features/dam/pages/BrandHistoryPage.tsx`          | ✅     | Histórico em `brand_guidelines_history` (snapshot + trigger + RLS), diff A/B e restaurar versão. |
+| Brand Guidelines — share público | `/brand/public/:token`             | `src/features/dam/pages/BrandSharePublicPage.tsx`      | ✅     | Link temporário público via `brand_share_tokens` + edge `brand-share` (PR #72).                  |
+| Integrações                      | `/integrations`                    | `src/features/integrations/pages/IntegrationsPage.tsx` | ✅     | Fila de integrações, reprocessamento e diagnóstico de webhooks por organização.                  |
 
 ## 6. DAM (Digital Asset Management)
 

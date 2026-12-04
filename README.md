@@ -36,8 +36,7 @@ Você também pode acessar a documentação diretamente na aplicação através 
 
 ---
 
-33:
-34: ## Visão Geral
+## Visão Geral
 
 Promo Design é uma aplicação SPA construída com React 18 e TypeScript, focada no fluxo de trabalho de personalização de brindes promocionais:
 
@@ -72,13 +71,13 @@ Promo Design é uma aplicação SPA construída com React 18 e TypeScript, focad
 
 ### Padrões Adotados
 
-| Padrão                     | Descrição                                                            |
-| -------------------------- | -------------------------------------------------------------------- |
-| **Feature Folders**        | Cada módulo em `src/features/<nome>/` com pages, hooks, components   |
-| **State Machine**          | Status de OS com transições controladas (`STATUS_TRANSITIONS`)       |
-| **Server-Side Pagination** | Queries paginadas via `range()` com contagem `exact`                 |
-| **Audit Trail**            | Trigger automático registra mudanças de status em `status_audit_log` |
-| **RLS**                    | Isolamento total de dados por `auth.uid() = user_id`                 |
+| Padrão                     | Descrição                                                                                    |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| **Feature Folders**        | Cada módulo em `src/features/<nome>/` com pages, hooks, components                           |
+| **State Machine**          | Status de OS com transições controladas (`STATUS_TRANSITIONS`)                               |
+| **Server-Side Pagination** | Queries paginadas via `range()` com contagem `exact`                                         |
+| **Audit Trail**            | Trigger automático registra mudanças de status em `status_audit_log`                         |
+| **RLS**                    | Isolamento por organização (`is_member_of(organization_id)`) + dono (`auth.uid() = user_id`) |
 
 ## Módulos
 
@@ -196,11 +195,11 @@ supabase/
 
 ### Índices Estratégicos
 
-- `idx_so_user_status` — (user_id, status)
-- `idx_so_user_created` — (user_id, created_at DESC)
+- `idx_service_orders_user_status` — (user_id, status)
+- `idx_service_orders_user_created` — (user_id, created_at DESC)
 - `UNIQUE(user_id, os_number)` — Unicidade de número da OS por usuário
-- `idx_catalog_user`, `idx_magicup_user_created`, `idx_drafts_user`
-- `idx_notifications_user` — (user_id, read)
+- `idx_catalog_products_user`, `idx_mockup_drafts_user`
+- `idx_notifications_user_read` — (user_id, read)
 - `idx_audit_log_*` — service_order_id, user_id, changed_at
 
 ## Segurança

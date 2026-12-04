@@ -93,20 +93,20 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 
 ### 4.3 `docs/senior-frontend-audit.md`
 
-| Item                                           | Estado | Evidência                                                                                    |
-| ---------------------------------------------- | ------ | -------------------------------------------------------------------------------------------- |
-| i18n com `react-i18next`                       | 🔴     | Dependência ausente; textos fixos em pt-BR.                                                  |
-| Tirar sessão/dados sensíveis do `localStorage` | 🔴     | `src/integrations/supabase/client.ts:23` usa `storage: localStorage` para o token de sessão. |
-| LQIP (carregamento progressivo) no catálogo    | 🔴     | Só `loading="lazy"` (`CatalogProductGrid.tsx:86`); nenhum blur/placeholder progressivo.      |
-| Refatoração mobile-first do grid               | 🟡     | Canvas responsivo feito (PND-03); não há refatoração geral de layout documentada.            |
+| Item                                           | Estado | Evidência                                                                                                                     |
+| ---------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| i18n com `react-i18next`                       | 🔴     | Dependência ausente; textos fixos em pt-BR.                                                                                   |
+| Tirar sessão/dados sensíveis do `localStorage` | ✅     | `session-storage.ts`: `sessionStorage` por padrão, `localStorage` só com "Lembrar neste dispositivo" no login (PR #219).      |
+| LQIP (carregamento progressivo) no catálogo    | ✅     | `ProgressiveImage` gera miniatura 16px via canvas e usa como blur-up (PR #218); fallback para fade quando o CDN não tem CORS. |
+| Refatoração mobile-first do grid               | 🟡     | Canvas responsivo feito (PND-03); não há refatoração geral de layout documentada.                                             |
 
 ### 4.4 `docs/enterprise-audit-report.md` — matriz de riscos e lacunas
 
-| Item                                       | Estado | Evidência                                                                                                                                                           |
-| ------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Forçar AAL2 (MFA) para administradores     | 🔴     | `ProtectedRoute.tsx:45-48` só exige AAL2 de quem **já** cadastrou fator. `is_mfa_authenticated()` existe no banco mas não é usada por nenhuma policy, edge ou tela. |
-| Chunked/resumable upload para artes >50 MB | 🔴     | Só `storage.upload()` simples (`use-file-upload.ts:15`, `use-asset-upload.ts`); nenhum TUS/resumable.                                                               |
-| Webhooks de saída para ERP (lacuna 3)      | 🟡     | Código completo (PND-10); entrega real depende de secrets do dono e de PRs em outros repositórios (seção 6).                                                        |
+| Item                                       | Estado | Evidência                                                                                                                                                                                                                                                                     |
+| ------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Forçar AAL2 (MFA) para administradores     | ✅     | Migration `20261204100000_mfa_obrigatorio_por_papel.sql`: `organizations.mfa_required_roles` + `mfa_policy_satisfied(_org_id)` nas policies de escrita de `assets`, `brand_guidelines` e `service_orders`. UI: `MfaPolicyPanel` + enrollment TOTP em Configurações (PR #217). |
+| Chunked/resumable upload para artes >50 MB | 🔴     | Só `storage.upload()` simples (`use-file-upload.ts:15`, `use-asset-upload.ts`); nenhum TUS/resumable.                                                                                                                                                                         |
+| Webhooks de saída para ERP (lacuna 3)      | 🟡     | Código completo (PND-10); entrega real depende de secrets do dono e de PRs em outros repositórios (seção 6).                                                                                                                                                                  |
 
 ## 5. Decisões de ADR não refletidas no código
 
@@ -114,7 +114,7 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 | ---- | ---------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
 | 0002 | "Toda tabela tem 4 policies (SELECT/INSERT/UPDATE/DELETE)"                   | 🟡     | `prod-readiness.md` registra 118 policies para 44 relações (média < 3); filas e logs têm só SELECT de propósito. |
 | 0003 | `index.ts` (barrel) por feature                                              | 🟡     | Sem `index.ts`: `src/features/audit`, `clients`, `integrations`, `organization`.                                 |
-| 0006 | Administradores podem exigir MFA por papel; RLS usa `is_mfa_authenticated()` | 🔴     | Ver 4.4.                                                                                                         |
+| 0006 | Administradores podem exigir MFA por papel; RLS usa `is_mfa_authenticated()` | ✅     | `mfa_policy_satisfied(uuid)` chama `is_mfa_authenticated()` em 9 policies de escrita; ver 4.4.                   |
 | 0007 | Logs estruturados em JSON com `requestId` em todas as camadas                | 🟡     | Edges logam string `[${requestId}] ...` (nenhum `JSON.stringify({level,...})`); 4 functions sem requestId (4.1). |
 | 0008 | `no-non-null-assertion` como `warn`                                          | 📄     | `eslint.config.js:42` está `off`.                                                                                |
 
@@ -133,10 +133,12 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 | `prod-readiness.md` #12        | Advisors do Supabase sem ERROR + diff migrations × banco: marcado **BLOQUEADO** no doc (há 177 arquivos de migration hoje vs. 169 auditados em 26/11) | 🟡                                                                                             |
 | `prod-readiness.md` #19        | Secret scanning do GitHub desabilitado (exige Dashboard)                                                                                              | 🔴                                                                                             |
 | `QUALITY_GATE.md`              | Proteção de branch exigindo o check `Quality Gate`                                                                                                    | 🔴 — `GET /branches/main/protection` → `404 Branch not protected`                              |
-| `CORS_FIX_INSTRUCTIONS.md`     | Liberar localhost/produção em todas as functions                                                                                                      | 🟡 — helper compartilhado corrigido, mas `mockup-ai` e `asset-ocr` não o usam (1.2/1.3)        |
+| `CORS_FIX_INSTRUCTIONS.md`     | Liberar localhost/produção em todas as functions                                                                                                      | ✅ — `mockup-ai` e `asset-ocr` já importam `_shared/cors.ts` (revalidado 2026-12-04)           |
 | `.lovable/plan/migrate-helper` | Reescrever `migrate-helper` como exportador seguro                                                                                                    | Descartado — função removida (PR #119); `export_public_schema()` ficou no banco sem consumidor |
 
-## 7. Divergências só de documentação (📄)
+## 7. Divergências só de documentação (📄) — **TODAS CORRIGIDAS em 2026-12-04**
+
+Itens 1 a 7 e 9 corrigidos (ver bloco de status no fim do arquivo); itens 8 e 10 eram afirmações incorretas sobre o próprio código e seguem como referência.
 
 1. `ARCHITECTURE.md` se intitula "Guia de Arquitetura - Freight Quest" (outro projeto) e documenta `external-db-bridge`, que não existe.
 2. `README.md`: tabela de índices cita `idx_so_user_status`, `idx_so_user_created`, `idx_catalog_user`, `idx_drafts_user` — os nomes reais são `idx_service_orders_user_status`, `idx_service_orders_user_created`, `idx_catalog_products_user`, `idx_mockup_drafts_user`.
@@ -152,3 +154,19 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 ## 8. Itens conferidos e implementados (sem lacuna)
 
 Rotas de `FEATURES.md` §1–9 (todas registradas em `src/App.tsx` e com arquivo existente); PND-01 (Web Worker de warp), PND-02 (ARIA no editor), PND-03 (canvas com `ResizeObserver`), PND-04 (revoke de object URL), PND-05 (Undo/Redo nos dois editores), PND-06 (índice parcial de notificações), PND-07 (overloads deprecados), PND-08 (painel da última hora), PND-09 (service worker); aprovação pública de mockup, share público de brand, coleções e lixeira do DAM, saved searches, quick preview, Magic Up jobs/styles/favorites (UI), templates e comparador de mockup, brand history, widgets e analytics (com a ressalva 3.2); notificações por polling de 15 s; optimistic locking em `assets` e `service_orders`; particionamento de `audit_log`; trigram em `assets`; rate limit de IA; PDF de OS com logo; exportação em lote; banner de versão de arte do DAM; `DiagnosticsPanel` em Settings; CI com os jobs do `QUALITY_GATE.md` e `concurrency`.
+
+## 9. Status de implementação (2026-12-04)
+
+Fechado nesta rodada, com evidência:
+
+| Item                                            | Onde                                                                                                                | Evidência                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| MFA obrigatório por papel (4.4 e ADR-0006)      | migration `20261204100000_mfa_obrigatorio_por_papel.sql`, `MfaPolicyPanel`, `use-mfa.ts`                            | PR #217; migration validada em `BEGIN … ROLLBACK` na produção; vitest 865/865.   |
+| LQIP no catálogo (4.3)                          | `src/components/ProgressiveImage.tsx`                                                                               | PR #218; 4 testes novos.                                                         |
+| Sessão fora do `localStorage` (4.3)             | `src/integrations/supabase/session-storage.ts`                                                                      | PR #219; 8 testes novos.                                                         |
+| CORS em `mockup-ai`/`asset-ocr` (seção 6)       | `supabase/functions/_shared/cors.ts`                                                                                | Ambos já importavam o helper; a linha da matriz estava desatualizada.            |
+| Divergências de documentação (§7 itens 1–7 e 9) | `ARCHITECTURE.md`, `README.md`, `docs/API.md`, `docs/FEATURES.md`, `docs/prod-readiness.md`, `REPORT_VALIDATION.md` | `ARCHITECTURE.md` reescrito para o projeto real (era o guia do "Freight Quest"). |
+
+Não acionável por código (segue 🔴, depende do dono): `OPENROUTER_API_KEY`, `ERP_WEBHOOK_URL`/`ERP_WEBHOOK_SECRET`, rotação do `service_role`, secret scanning e branch protection (exigem dashboard/settings do GitHub), webhooks em `Promo_Champions_V2.1`/`Promo_Supply_V2`/`Fast_Gravacoes_V2`.
+
+Não aplicável: chunked/resumable upload — o limite do produto é 20 MB (`AssetUploadDialog.tsx:36`), abaixo do ponto em que TUS compensa.
