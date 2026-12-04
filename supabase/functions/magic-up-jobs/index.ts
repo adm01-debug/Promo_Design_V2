@@ -7,8 +7,8 @@
 //              sem imagem, que a UI exibiria como "Concluído".
 //   list    -> jobs da organização atual (RLS do usuário).
 //   cancel  -> cancela um job ainda não finalizado (RPC SECURITY DEFINER).
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { z } from "npm:zod@3.23.8";
+import { createClient } from "npm:@supabase/supabase-js@2.112.4";
+import { z } from "npm:zod@4.6.7";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
 import {
