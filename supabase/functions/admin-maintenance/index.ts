@@ -87,7 +87,6 @@ serve(async (req) => {
 
   const requestId = crypto.randomUUID();
 
-
   const logger = createLogger(requestId);
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
