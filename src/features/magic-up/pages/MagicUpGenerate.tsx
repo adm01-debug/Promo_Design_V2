@@ -11,28 +11,7 @@ import MagicUpLeftPanel from "@/features/magic-up/components/MagicUpLeftPanel";
 import MagicUpProductPickerModal from "@/features/magic-up/components/MagicUpProductPickerModal";
 import MagicUpResultsGrid from "@/features/magic-up/components/MagicUpResultsGrid";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-
-function buildSmartPrompt(product: DbProduct, style: string, customText: string): string {
-  const colors = product.colors?.length ? product.colors.join(", ") : "";
-  const material = product.engraving_type || "";
-  const shape = product.shape_type || "";
-  const styleMap: Record<string, string> = {
-    premium: `Professional product photography of "${product.name}" on a dark executive desk, warm ambient lighting, shallow depth of field, premium corporate feel, photorealistic`,
-    flatlay: `Clean flat lay product photography of "${product.name}" on white marble surface, centered with minimal props, soft natural overhead light, e-commerce ready, ultra sharp`,
-    lifestyle: `Modern lifestyle scene with "${product.name}" in daily use, natural environment, authentic feel, bokeh background, Instagram-worthy composition`,
-    corporate: `Corporate gift set arrangement featuring "${product.name}", elegant presentation, branded items, professional studio lighting, catalog quality`,
-    ecommerce: `E-commerce product photo of "${product.name}" on pure white background, centered, even lighting, high resolution, Amazon/Shopify ready`,
-    social: `Eye-catching social media post featuring "${product.name}", vibrant colors, modern design, trending aesthetic, square format`,
-    outdoor: `${product.name} photographed in outdoor natural setting, golden hour lighting, depth of field, lifestyle brand aesthetic`,
-    minimal: `Minimalist product shot of "${product.name}", negative space, single accent color, editorial magazine style`,
-  };
-  let base = styleMap[style] || styleMap["premium"];
-  if (colors) base += `, product colors: ${colors}`;
-  if (material) base += `, customization: ${material}`;
-  if (shape) base += `, ${shape} shape`;
-  if (customText) base += `. ${customText}`;
-  return base;
-}
+import { buildSmartPrompt } from "@/features/magic-up/lib/prompt-builder";
 
 const MagicUpGenerate = () => {
   const [prompt, setPrompt] = useState("");
