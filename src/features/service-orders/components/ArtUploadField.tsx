@@ -3,6 +3,7 @@ import { Upload, X, FileImage, Loader2, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { UPLOAD_TOO_LARGE_MESSAGE, exceedsUploadLimit } from "@/lib/upload-limits";
 
 interface ArtUploadFieldProps {
   artFile: string;
@@ -14,8 +15,6 @@ interface ArtUploadFieldProps {
   uploading?: boolean;
   onPickFromDam?: () => void;
 }
-
-const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
 const ArtUploadField = ({
   artFile,
@@ -34,8 +33,8 @@ const ArtUploadField = ({
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (f) {
-      if (f.size > MAX_FILE_SIZE) {
-        toast.error("Arquivo muito grande. Use uma arte de até 2MB.");
+      if (exceedsUploadLimit(f)) {
+        toast.error(UPLOAD_TOO_LARGE_MESSAGE);
         return;
       }
       onUpload(f);
@@ -47,8 +46,8 @@ const ArtUploadField = ({
     e.preventDefault();
     const f = e.dataTransfer.files[0];
     if (f) {
-      if (f.size > MAX_FILE_SIZE) {
-        toast.error("Arquivo muito grande. Use uma arte de até 2MB.");
+      if (exceedsUploadLimit(f)) {
+        toast.error(UPLOAD_TOO_LARGE_MESSAGE);
         return;
       }
       onUpload(f);
