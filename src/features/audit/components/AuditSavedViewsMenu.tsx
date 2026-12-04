@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bookmark, BookmarkPlus, Check, Loader2, Trash2 } from "lucide-react";
+import { Bookmark, BookmarkPlus, Check, Loader2, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,6 +24,7 @@ import {
   useAuditSavedViews,
   useCreateAuditSavedView,
   useDeleteAuditSavedView,
+  useUpdateAuditSavedView,
   type AuditSavedView,
   type AuditSavedViewFilters,
 } from "../hooks/use-audit-views";
@@ -82,6 +83,23 @@ function filtersEqual(a: AuditSavedViewFilters, b: AuditSavedViewFilters): boole
   return JSON.stringify(strip(a)) === JSON.stringify(strip(b));
 }
 
+/**
+ * Decide se salvar os filtros atuais cria uma vista nova ou sobrescreve a
+ * vista ativa (quando os filtros atuais ja batem com ela).
+ */
+export function resolveSaveAction(
+  views: AuditSavedView[],
+  activeView: AuditSavedView | null,
+  name: string,
+): { kind: "update"; view: AuditSavedView } | { kind: "create" } | { kind: "name_taken" } | { kind: "limit" } {
+  const trimmed = name.trim();
+  const sameName = views.find((v) => v.name.toLowerCase() === trimmed.toLowerCase());
+  if (sameName && sameName.id !== activeView?.id) return { kind: "name_taken" };
+  if (activeView) return { kind: "update", view: activeView };
+  if (views.length >= MAX_VIEWS) return { kind: "limit" };
+  return { kind: "create" };
+}
+
 function hasActiveFilters(s: AuditFilterState): boolean {
   return (
     !!s.from ||
@@ -116,6 +134,7 @@ export function AuditSavedViewsMenu({
   const { data: views = [], isLoading } = useAuditSavedViews(organizationId);
   const create = useCreateAuditSavedView();
   const remove = useDeleteAuditSavedView();
+  const update = useUpdateAuditSavedView();
 
   const [saveOpen, setSaveOpen] = useState(false);
   const [name, setName] = useState("");
@@ -130,6 +149,10 @@ export function AuditSavedViewsMenu({
   );
 
   const canSave = hasActiveFilters(currentFilters);
+  // Ja existe vista com exatamente estes filtros: salvar sobrescreve em vez de
+  // criar duplicata (o nome e o que muda).
+  const saveTarget = activeView ?? null;
+  const isSaving = create.isPending || update.isPending;
 
   const handleSave = async () => {
     const trimmed = name.trim();
@@ -137,7 +160,8 @@ export function AuditSavedViewsMenu({
       toast({ title: "Dê um nome para a vista", variant: "destructive" });
       return;
     }
-    if (views.length >= MAX_VIEWS) {
+    const action = resolveSaveAction(views, saveTarget, trimmed);
+    if (action.kind === "limit") {
       toast({
         title: "Limite atingido",
         description: `Você já tem ${MAX_VIEWS} vistas salvas.`,
@@ -145,22 +169,30 @@ export function AuditSavedViewsMenu({
       });
       return;
     }
-    if (views.some((v) => v.name.toLowerCase() === trimmed.toLowerCase())) {
+    if (action.kind === "name_taken") {
       toast({ title: "Já existe uma vista com esse nome", variant: "destructive" });
       return;
     }
     try {
-      await create.mutateAsync({
-        organization_id: organizationId,
-        name: trimmed,
-        filters: currentPayload,
-      });
-      toast({ title: "Vista salva", description: trimmed });
+      if (action.kind === "update") {
+        await update.mutateAsync({
+          id: action.view.id,
+          patch: { name: trimmed, filters: currentPayload },
+        });
+        toast({ title: "Vista atualizada", description: trimmed });
+      } else {
+        await create.mutateAsync({
+          organization_id: organizationId,
+          name: trimmed,
+          filters: currentPayload,
+        });
+        toast({ title: "Vista salva", description: trimmed });
+      }
       setName("");
       setSaveOpen(false);
     } catch (err) {
       toast({
-        title: "Erro ao salvar vista",
+        title: action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista",
         description: (err as Error).message,
         variant: "destructive",
       });
@@ -202,8 +234,8 @@ export function AuditSavedViewsMenu({
             disabled={!canSave}
             data-testid="audit-views-save-current"
           >
-            <BookmarkPlus className="h-4 w-4" />
-            Salvar filtros atuais…
+            {saveTarget ? <RefreshCw className="h-4 w-4" /> : <BookmarkPlus className="h-4 w-4" />}
+            {saveTarget ? "Atualizar vista ativa…" : "Salvar filtros atuais…"}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           {isLoading ? (
@@ -258,9 +290,11 @@ export function AuditSavedViewsMenu({
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
         <DialogContent className="max-w-sm" data-testid="audit-views-save-dialog">
           <DialogHeader>
-            <DialogTitle>Salvar vista</DialogTitle>
+            <DialogTitle>{saveTarget ? "Atualizar vista" : "Salvar vista"}</DialogTitle>
             <DialogDescription>
-              Reaplique os filtros atuais a qualquer momento com um clique.
+              {saveTarget
+                ? "Estes filtros já correspondem a uma vista salva. Salvar sobrescreve o nome e os filtros dela."
+                : "Reaplique os filtros atuais a qualquer momento com um clique."}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
@@ -268,10 +302,10 @@ export function AuditSavedViewsMenu({
             <Input
               id="audit-view-name"
               data-testid="audit-views-save-name"
-              value={name}
+              value={name || saveTarget?.name || ""}
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && !create.isPending) handleSave();
+                if (e.key === "Enter" && !isSaving) handleSave();
               }}
               placeholder="Ex.: DELETEs em service_orders"
               maxLength={120}
@@ -279,16 +313,12 @@ export function AuditSavedViewsMenu({
             />
           </div>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setSaveOpen(false)} disabled={create.isPending}>
+            <Button variant="ghost" onClick={() => setSaveOpen(false)} disabled={isSaving}>
               Cancelar
             </Button>
-            <Button
-              onClick={handleSave}
-              disabled={create.isPending}
-              data-testid="audit-views-save-submit"
-            >
-              {create.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-              Salvar
+            <Button onClick={handleSave} disabled={isSaving} data-testid="audit-views-save-submit">
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
+              {saveTarget ? "Atualizar" : "Salvar"}
             </Button>
           </DialogFooter>
         </DialogContent>
