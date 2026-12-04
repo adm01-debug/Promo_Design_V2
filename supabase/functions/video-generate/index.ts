@@ -15,7 +15,7 @@
 // nunca fica preso em 'generating', o que travaria o polling do cliente.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.112.4";
 import { z } from "npm:zod@4.6.7";
-import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
 import {
