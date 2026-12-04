@@ -94,10 +94,16 @@ begin
     and pg_relation_size(i.oid) >= _min_bytes;
 
   if _tem_pgstattuple then
+    -- empty_pages e deleted_pages ficam em 0 na pratica: o espaco vira
+    -- pagina meia-cheia nos splits e nunca entra nessas colunas (teste com
+    -- 200k linhas e 117 paginas perdidas devolveu zero nas duas). O que
+    -- sobra de fato e o tamanho do indice menos as folhas vivas - inclui
+    -- internas, meta e paginas totalmente vazias.
     update _bloat b
-    set dead_bytes = (
-      ((extensions.pgstatindex(b.index_oid)).deleted_pages
-        + (extensions.pgstatindex(b.index_oid)).empty_pages) * _bloco
+    set dead_bytes = greatest(
+      0,
+      b.index_size_bytes
+        - (extensions.pgstatindex(b.index_oid)).leaf_pages * _bloco
     )::bigint
     where b.index_method = 'btree';
 
