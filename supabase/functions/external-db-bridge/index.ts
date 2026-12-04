@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
-import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { createLogger } from "../_shared/logger.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
@@ -62,7 +62,11 @@ serve(async (req) => {
 
   const shapeError = validateRequestShape(parsed.data);
   if (shapeError) {
-    return fail(shapeError, `Action ${parsed.data.action} not allowed for ${parsed.data.table}`, 400);
+    return fail(
+      shapeError,
+      `Action ${parsed.data.action} not allowed for ${parsed.data.table}`,
+      400,
+    );
   }
 
   const { action, table, params } = parsed.data;
@@ -81,10 +85,7 @@ serve(async (req) => {
       if (error) {
         logger.error("fetch_inventory failed", { error });
         const safe = sanitizeDbError(error, requestId);
-        return respond(
-          { success: false, error: { code: safe.code, message: safe.error } },
-          500,
-        );
+        return respond({ success: false, error: { code: safe.code, message: safe.error } }, 500);
       }
       logger.info("fetch_inventory ok", { table, rows: data?.length ?? 0 });
       return respond(
@@ -110,10 +111,7 @@ serve(async (req) => {
     if (error) {
       logger.error("write failed", { action, table, error });
       const safe = sanitizeDbError(error, requestId);
-      return respond(
-        { success: false, error: { code: safe.code, message: safe.error } },
-        500,
-      );
+      return respond({ success: false, error: { code: safe.code, message: safe.error } }, 500);
     }
     if (!data || data.length === 0) {
       return fail("NOT_FOUND", `No ${table} row with id ${params.id}`, 404);

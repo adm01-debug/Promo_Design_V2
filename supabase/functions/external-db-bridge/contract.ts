@@ -50,11 +50,7 @@ export const ACTION_RULES: Record<BridgeAction, { tables: BridgeTable[]; write: 
   update_status: { tables: ["service_orders", "audit_logs"], write: true },
 };
 
-export type BridgeErrorCode =
-  | "INVALID_PAYLOAD"
-  | "ACTION_NOT_ALLOWED"
-  | "NOT_FOUND"
-  | "INTERNAL";
+export type BridgeErrorCode = "INVALID_PAYLOAD" | "ACTION_NOT_ALLOWED" | "NOT_FOUND" | "INTERNAL";
 
 /** Valida a combinacao acao × tabela × params depois do parse do schema. */
 export function validateRequestShape(req: BridgeRequest): BridgeErrorCode | null {
