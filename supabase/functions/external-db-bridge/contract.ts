@@ -4,7 +4,7 @@
  * Fonte unica do formato request/response, importada tanto pela function
  * quanto pelo teste de contrato — antes o schema vivia so dentro do teste.
  */
-import { z } from "npm:zod@4.6.7";
+import { z } from "https://esm.sh/zod@3.23.8";
 
 export const BRIDGE_ACTIONS = ["sync_order", "fetch_inventory", "update_status"] as const;
 export const BRIDGE_TABLES = ["catalog_products", "service_orders", "audit_logs"] as const;
