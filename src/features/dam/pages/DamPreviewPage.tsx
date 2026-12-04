@@ -279,15 +279,18 @@ export default function DamPreviewPage() {
   useEffect(() => {
     if (assets.length === 0) return;
 
-    // (1) init once
+    // (1) init once — prioridade: ?asset= na URL > último asset visto na sessão > 0
     if (!didInitRef.current) {
       didInitRef.current = true;
-      if (!assetIdParam) {
-        setActiveIndex(0);
-        return;
+      const candidates = [assetIdParam, readLastPreviewAsset()].filter(Boolean) as string[];
+      for (const candidate of candidates) {
+        const idx = assets.findIndex((a) => a.id === candidate);
+        if (idx >= 0) {
+          setActiveIndex(idx);
+          return;
+        }
       }
-      const idx = assets.findIndex((a) => a.id === assetIdParam);
-      setActiveIndex(idx >= 0 ? idx : 0);
+      setActiveIndex(0);
       return;
     }
 
