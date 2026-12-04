@@ -4,7 +4,15 @@ import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { createLogger } from "../_shared/logger.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
-import { BridgeRequestSchema, type BridgeResponse, validateRequestShape } from "./contract.ts";
+import {
+  BridgeRequestSchema,
+  BridgeResponseSchema,
+  type BridgeAction,
+  type BridgeErrorCode,
+  type BridgeResponse,
+  type BridgeTable,
+  validateRequestShape,
+} from "./contract.ts";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
@@ -13,13 +21,40 @@ serve(async (req) => {
   const logger = createLogger(requestId);
   const startedAt = Date.now();
 
-  const respond = (body: BridgeResponse, status: number) =>
-    new Response(JSON.stringify(body), {
+  const respond = (body: BridgeResponse, status: number) => {
+    // Contrato de resposta (BACKEND_AUDIT §4.4): nunca devolver fora do schema.
+    const checked = BridgeResponseSchema.safeParse(body);
+    if (!checked.success) {
+      logger.error("response does not match the bridge contract", { body });
+      return new Response(
+        JSON.stringify({ success: false, error: { code: "INTERNAL", message: "Bridge failed" } }),
+        { status: 500, headers: jsonHeadersWithRequestId(req, requestId) },
+      );
+    }
+    return new Response(JSON.stringify(checked.data), {
       status,
       headers: jsonHeadersWithRequestId(req, requestId),
     });
+  };
 
-  const fail = (code: string, message: string, status: number) => {
+  const succeed = (
+    action: BridgeAction,
+    table: BridgeTable,
+    data: Record<string, unknown>[],
+    status: number,
+  ) =>
+    respond(
+      {
+        success: true,
+        action,
+        table,
+        data,
+        metadata: { execution_time_ms: Date.now() - startedAt },
+      },
+      status,
+    );
+
+  const fail = (code: BridgeErrorCode, message: string, status: number) => {
     logger.warn("bridge request rejected", { code, status });
     return respond({ success: false, error: { code, message } }, status);
   };
@@ -84,18 +119,14 @@ serve(async (req) => {
       const { data, error } = await query;
       if (error) {
         logger.error("fetch_inventory failed", { error });
-        const safe = sanitizeDbError(error, requestId);
-        return respond({ success: false, error: { code: safe.code, message: safe.error } }, 500);
+        sanitizeDbError(error, requestId); // loga o detalhe, nunca devolve
+        return respond(
+          { success: false, error: { code: "INTERNAL", message: "Database operation failed" } },
+          500,
+        );
       }
       logger.info("fetch_inventory ok", { table, rows: data?.length ?? 0 });
-      return respond(
-        {
-          success: true,
-          data: (data ?? []) as Record<string, unknown>[],
-          metadata: { execution_time_ms: Date.now() - startedAt },
-        },
-        200,
-      );
+      return succeed(action, table, (data ?? []) as Record<string, unknown>[], 200);
     }
 
     // sync_order / update_status: escrita sempre filtrada por id.
@@ -110,22 +141,18 @@ serve(async (req) => {
 
     if (error) {
       logger.error("write failed", { action, table, error });
-      const safe = sanitizeDbError(error, requestId);
-      return respond({ success: false, error: { code: safe.code, message: safe.error } }, 500);
+      sanitizeDbError(error, requestId); // loga o detalhe, nunca devolve
+      return respond(
+        { success: false, error: { code: "INTERNAL", message: "Database operation failed" } },
+        500,
+      );
     }
     if (!data || data.length === 0) {
       return fail("NOT_FOUND", `No ${table} row with id ${params.id}`, 404);
     }
 
     logger.info("write ok", { action, table, id: params.id });
-    return respond(
-      {
-        success: true,
-        data: data as Record<string, unknown>[],
-        metadata: { execution_time_ms: Date.now() - startedAt },
-      },
-      200,
-    );
+    return succeed(action, table, data as Record<string, unknown>[], 200);
   } catch (e) {
     logger.error("bridge fatal", { error: e });
     return respond({ success: false, error: { code: "INTERNAL", message: "Bridge failed" } }, 500);

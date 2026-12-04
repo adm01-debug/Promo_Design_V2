@@ -9,6 +9,16 @@ import { z } from "npm:zod@4.6.7";
 export const BRIDGE_ACTIONS = ["sync_order", "fetch_inventory", "update_status"] as const;
 export const BRIDGE_TABLES = ["catalog_products", "service_orders", "audit_logs"] as const;
 
+export const BRIDGE_ERROR_CODES = [
+  "INVALID_PAYLOAD",
+  "ACTION_NOT_ALLOWED",
+  "NOT_FOUND",
+  "UNAUTHORIZED",
+  "INTERNAL",
+] as const;
+
+export type BridgeErrorCode = (typeof BRIDGE_ERROR_CODES)[number];
+
 export const BridgeRequestSchema = z.object({
   action: z.enum(BRIDGE_ACTIONS),
   table: z.enum(BRIDGE_TABLES),
@@ -21,13 +31,15 @@ export const BridgeRequestSchema = z.object({
 
 export const BridgeSuccessSchema = z.object({
   success: z.literal(true),
+  action: z.enum(BRIDGE_ACTIONS),
+  table: z.enum(BRIDGE_TABLES),
   data: z.array(z.unknown()).or(z.record(z.string(), z.unknown())),
-  metadata: z.object({ execution_time_ms: z.number() }),
+  metadata: z.object({ execution_time_ms: z.number().nonnegative() }),
 });
 
 export const BridgeErrorSchema = z.object({
   success: z.literal(false),
-  error: z.object({ code: z.string(), message: z.string() }),
+  error: z.object({ code: z.enum(BRIDGE_ERROR_CODES), message: z.string() }),
 });
 
 export const BridgeResponseSchema = z.discriminatedUnion("success", [
@@ -49,8 +61,6 @@ export const ACTION_RULES: Record<BridgeAction, { tables: BridgeTable[]; write: 
   fetch_inventory: { tables: ["catalog_products"], write: false },
   update_status: { tables: ["service_orders", "audit_logs"], write: true },
 };
-
-export type BridgeErrorCode = "INVALID_PAYLOAD" | "ACTION_NOT_ALLOWED" | "NOT_FOUND" | "INTERNAL";
 
 /** Valida a combinacao acao × tabela × params depois do parse do schema. */
 export function validateRequestShape(req: BridgeRequest): BridgeErrorCode | null {

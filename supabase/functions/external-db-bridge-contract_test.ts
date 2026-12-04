@@ -26,8 +26,37 @@ Deno.test("external-db-bridge contract validation", async (t) => {
   });
 
   await t.step("should validate a successful response format", () => {
-    const validResponse = { success: true, data: [], metadata: { execution_time_ms: 100 } };
+    const validResponse = {
+      success: true,
+      action: "fetch_inventory",
+      table: "catalog_products",
+      data: [],
+      metadata: { execution_time_ms: 100 },
+    };
     assertEquals(BridgeResponseSchema.safeParse(validResponse).success, true);
+  });
+
+  await t.step("rejects success response without action/table echoed back", () => {
+    const missingEcho = { success: true, data: [], metadata: { execution_time_ms: 1 } };
+    assertEquals(BridgeResponseSchema.safeParse(missingEcho).success, false);
+  });
+
+  await t.step("rejects success response with negative execution time", () => {
+    const badTiming = {
+      success: true,
+      action: "sync_order",
+      table: "service_orders",
+      data: [],
+      metadata: { execution_time_ms: -1 },
+    };
+    assertEquals(BridgeResponseSchema.safeParse(badTiming).success, false);
+  });
+
+  await t.step("rejects error response without code", () => {
+    assertEquals(
+      BridgeResponseSchema.safeParse({ success: false, error: { message: "x" } }).success,
+      false,
+    );
   });
 
   await t.step("should validate an error response format", () => {
