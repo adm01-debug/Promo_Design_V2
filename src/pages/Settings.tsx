@@ -11,6 +11,7 @@ import {
   Shield,
   QrCode,
   Smartphone,
+  Loader2,
 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,19 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { ErrorLogger, type LogEntry } from "@/lib/error-logger";
 import { usePollingMetrics } from "@/hooks/use-visibility-polling";
 import { useAuth } from "@/hooks/use-auth";
+import { useMfa } from "@/hooks/use-mfa";
+import { Input } from "@/components/ui/input";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 const levelColor: Record<string, string> = {
   debug: "bg-muted text-muted-foreground",
@@ -221,6 +235,150 @@ function PollingMetricsPanel() {
   );
 }
 
+function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
+  const {
+    enrollment,
+    pendingFactorId,
+    enroll,
+    verify,
+    unenroll,
+    resetEnrollment,
+    hasVerifiedFactor,
+  } = useMfa();
+  const [code, setCode] = useState("");
+
+  const factorId = enrollment?.factorId ?? pendingFactorId;
+
+  return (
+    <div className="mt-3 space-y-3">
+      {factorId && !isMfaStrong && (
+        <div className="rounded-lg border border-border bg-background/50 p-3 space-y-2">
+          {enrollment && (
+            <>
+              <p className="text-xs text-muted-foreground">
+                Escaneie o QR code com Google Authenticator, Authy ou 1Password e digite o código de
+                6 dígitos.
+              </p>
+              <img
+                src={enrollment.qrCode}
+                alt="QR code para configurar o autenticador"
+                className="h-40 w-40 rounded-md border border-border bg-white p-1"
+              />
+              <p className="text-[10px] text-muted-foreground">
+                Não consegue escanear? Use a chave:{" "}
+                <span className="font-mono break-all text-foreground">{enrollment.secret}</span>
+              </p>
+            </>
+          )}
+          {!enrollment && (
+            <p className="text-xs text-muted-foreground">
+              Você já tem 2FA configurado nesta conta. Informe o código do autenticador para elevar
+              esta sessão a AAL2.
+            </p>
+          )}
+          <div className="flex items-end gap-2">
+            <div className="flex-1">
+              <Label htmlFor="mfa-code" className="text-xs">
+                Código de 6 dígitos
+              </Label>
+              <Input
+                id="mfa-code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                placeholder="000000"
+                className="h-8 text-xs font-mono tracking-widest"
+              />
+            </div>
+            <Button
+              size="sm"
+              className="h-8 text-xs"
+              disabled={code.length !== 6 || verify.isPending}
+              onClick={() => {
+                if (!factorId) return;
+                verify.mutate({ factorId, code }, { onSuccess: () => setCode("") });
+              }}
+            >
+              {verify.isPending && <Loader2 className="w-3 h-3 mr-1.5 animate-spin" />}
+              Verificar
+            </Button>
+            {enrollment && (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-8 text-xs"
+                onClick={() => {
+                  setCode("");
+                  resetEnrollment();
+                }}
+              >
+                Cancelar
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {!isMfaStrong && !factorId && (
+        <Button
+          size="sm"
+          className="h-8 text-xs gap-2"
+          disabled={enroll.isPending}
+          onClick={() => enroll.mutate()}
+        >
+          {enroll.isPending ? (
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          ) : (
+            <QrCode className="w-3.5 h-3.5" />
+          )}
+          Configurar 2FA
+        </Button>
+      )}
+
+      {isMfaStrong && hasVerifiedFactor && (
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              size="sm"
+              variant="outline"
+              className="h-8 text-xs gap-2 text-destructive"
+              disabled={unenroll.isPending}
+            >
+              {unenroll.isPending ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Shield className="w-3.5 h-3.5" />
+              )}
+              Desativar 2FA
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Desativar autenticação de dois fatores?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Sua conta volta a depender apenas da senha. Se a organização exigir MFA para o seu
+                papel, você perde a permissão de gravar em ativos, brand guidelines e ordens de
+                serviço até reativar.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                onClick={() => unenroll.mutate()}
+              >
+                Desativar
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
+    </div>
+  );
+}
+
 const Settings = () => {
   const { isMfaStrong, aal } = useAuth();
 
@@ -278,23 +436,7 @@ const Settings = () => {
                     ? "Sua conta está protegida com autenticação de múltiplos fatores (AAL2)."
                     : "Adicione uma camada extra de segurança à sua conta usando um aplicativo de autenticação (Google Authenticator, Authy, etc.)."}
                 </p>
-                <div className="mt-3 flex gap-2">
-                  <Button
-                    size="sm"
-                    variant={isMfaStrong ? "outline" : "default"}
-                    className="h-8 text-xs gap-2"
-                    asChild
-                  >
-                    <a
-                      href="https://supabase.com/dashboard/project/_/auth/users"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <QrCode className="w-3.5 h-3.5" />{" "}
-                      {isMfaStrong ? "Gerenciar 2FA" : "Configurar 2FA"}
-                    </a>
-                  </Button>
-                </div>
+                <MfaEnrollmentPanel isMfaStrong={isMfaStrong} />
                 {!isMfaStrong && (
                   <p className="text-[10px] text-muted-foreground mt-2 italic">
                     Nível de segurança atual: <span className="font-mono">{aal}</span>

@@ -1892,6 +1892,7 @@ export type Database = {
           created_at: string
           created_by: string
           id: string
+          mfa_required_roles: Database["public"]["Enums"]["app_role"][]
           name: string
           notifications_retention_days: number
           slug: string
@@ -1904,6 +1905,7 @@ export type Database = {
           created_at?: string
           created_by: string
           id?: string
+          mfa_required_roles?: Database["public"]["Enums"]["app_role"][]
           name: string
           notifications_retention_days?: number
           slug: string
@@ -1916,6 +1918,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           id?: string
+          mfa_required_roles?: Database["public"]["Enums"]["app_role"][]
           name?: string
           notifications_retention_days?: number
           slug?: string
@@ -2607,6 +2610,7 @@ export type Database = {
         Returns: boolean
       }
       is_mfa_authenticated: { Args: never; Returns: boolean }
+      mfa_policy_satisfied: { Args: { _org_id: string }; Returns: boolean }
       kill_backend: { Args: { _mode?: string; _pid: number }; Returns: Json }
       mark_integration_delivered: {
         Args: { _event_id: string }

@@ -40,6 +40,7 @@ import { LastHourOverviewPanel } from "../components/LastHourOverviewPanel";
 import { BrandRecommendationPanel } from "../components/BrandRecommendationPanel";
 import { EndpointTelemetryPanel } from "../components/EndpointTelemetryPanel";
 import { RemixOriginPanel } from "../components/RemixOriginPanel";
+import { MfaPolicyPanel } from "../components/MfaPolicyPanel";
 
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -172,6 +173,7 @@ const OrganizationPage = () => {
       {currentOrgId && canManage && <BrandRecommendationPanel />}
       {currentOrgId && canManage && <EndpointTelemetryPanel />}
       {currentOrgId && canManage && <RemixOriginPanel />}
+      {currentOrgId && canManage && <MfaPolicyPanel />}
 
       {currentOrgId && canManage && <MaintenancePanel />}
 
