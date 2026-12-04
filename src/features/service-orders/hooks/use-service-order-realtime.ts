@@ -12,6 +12,10 @@ const POLL_INTERVAL = 10_000; // 10 seconds
  * Polls for service_orders changes with visibility-aware rate limiting.
  * Pauses when the tab is hidden and slows down when blurred,
  * avoiding unnecessary DB load during long idle sessions.
+ *
+ * O filtro e por organizacao (policy `Org members can view service orders`),
+ * nao por `user_id`: sem ele as OS criadas ou movidas por outro membro da
+ * equipe nunca chegavam ao painel.
  */
 export function useServiceOrderRealtime() {
   const { user } = useAuth();
@@ -28,7 +32,6 @@ export function useServiceOrderRealtime() {
     const { data } = await supabase
       .from("service_orders")
       .select("os_number, product_name, status, updated_at")
-      .eq("user_id", user.id)
       .gt("updated_at", since);
 
     if (data && data.length > 0) {
