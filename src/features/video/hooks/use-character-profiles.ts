@@ -1,4 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useOrganizations } from "@/hooks/use-organization";
+import { toast } from "sonner";
 
 export interface CharacterProfile {
   id: string;
@@ -12,14 +16,15 @@ export interface CharacterProfile {
   favorite: boolean;
 }
 
+/** Chave legada: personagens gravados antes da tabela existir. */
 const STORAGE_KEY = "character-studio-characters";
 
-function readStored(): CharacterProfile[] | null {
+function readStored(): CharacterProfile[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return null;
+    if (!Array.isArray(parsed)) return [];
     return parsed.filter(
       (c): c is CharacterProfile =>
         !!c &&
@@ -31,36 +36,158 @@ function readStored(): CharacterProfile[] | null {
         Array.isArray(c.poses),
     );
   } catch {
-    return null;
+    return [];
   }
 }
 
+function rowToProfile(r: {
+  id: string;
+  name: string;
+  avatar: string;
+  style: string;
+  traits: string[];
+  outfits: string[];
+  poses: string[];
+  favorite: boolean;
+  created_at: string;
+}): CharacterProfile {
+  return {
+    id: r.id,
+    name: r.name,
+    avatar: r.avatar,
+    style: r.style,
+    traits: r.traits ?? [],
+    outfits: r.outfits ?? [],
+    poses: r.poses ?? [],
+    favorite: r.favorite,
+    createdAt: r.created_at,
+  };
+}
+
 /**
- * Personagens do Character Studio persistidos no localStorage.
- * `seed` é usado apenas quando não há nada salvo (primeira visita).
+ * Personagens do Character Studio da organizacao atual.
+ *
+ * Vivem em `public.character_profiles` (RLS por `is_member_of`), portanto
+ * aparecem em qualquer dispositivo do time. O `localStorage` antigo e lido uma
+ * unica vez: o que existir la e migrado para a tabela e a chave e apagada, para
+ * que dois navegadores nao ressuscitem perfis ja removidos no servidor.
  */
-export function useCharacterProfiles(seed: CharacterProfile[]) {
-  const [characters, setCharacters] = useState<CharacterProfile[]>(() => readStored() ?? seed);
+export function useCharacterProfiles(seed: CharacterProfile[] = []) {
+  const qc = useQueryClient();
+  const { currentOrgId } = useOrganizations();
+
+  const query = useQuery({
+    queryKey: ["character-profiles", currentOrgId],
+    enabled: !!currentOrgId,
+    queryFn: async (): Promise<CharacterProfile[]> => {
+      const { data, error } = await supabase
+        .from("character_profiles")
+        .select("id, name, avatar, style, traits, outfits, poses, favorite, created_at")
+        .eq("organization_id", currentOrgId!)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []).map(rowToProfile);
+    },
+  });
+
+  // Migracao unica do que estava so no navegador.
+  const migrate = useMutation({
+    mutationFn: async (profiles: CharacterProfile[]) => {
+      const rows = profiles.map((p) => ({
+        organization_id: currentOrgId!,
+        name: p.name.slice(0, 80),
+        avatar: p.avatar,
+        style: p.style,
+        traits: p.traits,
+        outfits: p.outfits,
+        poses: p.poses,
+        favorite: p.favorite,
+      }));
+      const { error } = await supabase.from("character_profiles").insert(rows);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      localStorage.removeItem(STORAGE_KEY);
+      void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
+    },
+    // Migracao e melhor-esforco: sem permissao de escrita o localStorage fica
+    // intacto e nada se perde.
+    onError: () => {},
+  });
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(characters));
-    } catch {
-      // Quota cheia ou storage indisponível: estado em memória segue válido.
-    }
-  }, [characters]);
+    if (!currentOrgId || !query.isSuccess || migrate.isPending || migrate.isSuccess) return;
+    const legacy = readStored();
+    if (legacy.length === 0) return;
+    migrate.mutate(legacy);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentOrgId, query.isSuccess, migrate.isPending, migrate.isSuccess]);
 
-  const add = useCallback((character: CharacterProfile) => {
-    setCharacters((prev) => [character, ...prev]);
-  }, []);
+  const add = useMutation({
+    mutationFn: async (character: CharacterProfile) => {
+      const { data, error } = await supabase
+        .from("character_profiles")
+        .insert({
+          organization_id: currentOrgId!,
+          name: character.name.slice(0, 80),
+          avatar: character.avatar,
+          style: character.style,
+          traits: character.traits,
+          outfits: character.outfits,
+          poses: character.poses,
+          favorite: character.favorite,
+        })
+        .select("id")
+        .single();
+      if (error) throw error;
+      return data.id as string;
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
+    },
+    onError: (e: Error) => toast.error(`Nao foi possivel salvar o personagem: ${e.message}`),
+  });
 
-  const remove = useCallback((id: string) => {
-    setCharacters((prev) => prev.filter((c) => c.id !== id));
-  }, []);
+  const remove = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("character_profiles").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
+    },
+    onError: (e: Error) => toast.error(`Nao foi possivel excluir o personagem: ${e.message}`),
+  });
 
-  const toggleFavorite = useCallback((id: string) => {
-    setCharacters((prev) => prev.map((c) => (c.id === id ? { ...c, favorite: !c.favorite } : c)));
-  }, []);
+  const toggleFavorite = useMutation({
+    mutationFn: async ({ id, favorite }: { id: string; favorite: boolean }) => {
+      const { error } = await supabase
+        .from("character_profiles")
+        .update({ favorite: !favorite, updated_at: new Date().toISOString() })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
+    },
+    onError: (e: Error) => toast.error(`Nao foi possivel favoritar: ${e.message}`),
+  });
 
-  return { characters, add, remove, toggleFavorite };
+  const characters = query.isSuccess ? (query.data ?? []) : seed;
+
+  return {
+    characters,
+    isLoading: query.isLoading,
+    error: query.error as Error | null,
+    add: useCallback((c: CharacterProfile) => add.mutate(c), [add]),
+    remove: useCallback((id: string) => remove.mutate(id), [remove]),
+    toggleFavorite: useCallback(
+      (id: string) => {
+        const current = (query.data ?? []).find((c) => c.id === id);
+        toggleFavorite.mutate({ id, favorite: current?.favorite ?? false });
+      },
+      [query.data, toggleFavorite],
+    ),
+    isSaving: add.isPending,
+  };
 }

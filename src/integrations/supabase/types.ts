@@ -1357,6 +1357,59 @@ export type Database = {
           },
         ]
       }
+      character_profiles: {
+        Row: {
+          avatar: string
+          created_at: string
+          created_by: string | null
+          favorite: boolean
+          id: string
+          name: string
+          organization_id: string
+          outfits: string[]
+          poses: string[]
+          style: string
+          traits: string[]
+          updated_at: string
+        }
+        Insert: {
+          avatar?: string
+          created_at?: string
+          created_by?: string | null
+          favorite?: boolean
+          id?: string
+          name: string
+          organization_id: string
+          outfits?: string[]
+          poses?: string[]
+          style?: string
+          traits?: string[]
+          updated_at?: string
+        }
+        Update: {
+          avatar?: string
+          created_at?: string
+          created_by?: string | null
+          favorite?: boolean
+          id?: string
+          name?: string
+          organization_id?: string
+          outfits?: string[]
+          poses?: string[]
+          style?: string
+          traits?: string[]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_profiles_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dam_collections: {
         Row: {
           cover_asset_id: string | null
