@@ -236,14 +236,14 @@ serve(async (req) => {
         .gte("created_at", since)
         .order("created_at", { ascending: false })
         .limit(limit);
-      if (failuresErr) return json(req, { error: failuresErr.message, requestId }, 500);
+      if (failuresErr) return json(req, sanitizeDbError(failuresErr, requestId), 500);
 
       // Aggregate counts by status × source in the window
       const { data: allRuns, error: allErr } = await admin
         .from("maintenance_runs")
         .select("source,status")
         .gte("created_at", since);
-      if (allErr) return json(req, { error: allErr.message, requestId }, 500);
+      if (allErr) return json(req, sanitizeDbError(allErr, requestId), 500);
 
       const totals: Record<string, number> = { success: 0, error: 0, skipped: 0, partial: 0 };
       const bySource: Record<string, Record<string, number>> = {};
