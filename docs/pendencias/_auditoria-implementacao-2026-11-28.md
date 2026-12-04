@@ -86,7 +86,7 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 
 | Item                                                                    | Estado | Evidência                                                                                               |
 | ----------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| SLO documentado para funções admin síncronas (`run_manual_vacuum FULL`) | 🔴     | Nenhum doc de SLO em `docs/`.                                                                           |
+| SLO documentado para funções admin síncronas (`run_manual_vacuum FULL`) | ✅     | `docs/SLO-admin-maintenance.md` (mergeado em #208): latência alvo/teto por ação, incluindo `manual_vacuum mode='full'` com o bloqueio `ACCESS EXCLUSIVE` e a regra de `pg_repack` acima de ~2 GB. |
 | Distribuir minutos dos crons                                            | 🟡     | Ainda há colisões: `check-idle-in-txn` e `check-replication-slots` em `*/10`; três jobs em `* * * * *`. |
 | Reduzir retenção de `table_size_snapshots` de 90 para 30 dias           | 🔴     | Funções de snapshot mantêm "keep last 90 days".                                                         |
 | Remover `as any` do `admin-maintenance`                                 | ✅     | 0 ocorrências em `supabase/functions/*/index.ts`.                                                       |
