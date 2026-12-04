@@ -1,12 +1,16 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { parseResponse } from "@/lib/parse-response";
 
-export interface RequeueOsWebhookResult {
-  ok: boolean;
-  event_id: string;
-  status: string;
-}
+const requeueOsWebhookSchema = z.object({
+  ok: z.boolean(),
+  event_id: z.string(),
+  status: z.string(),
+});
+
+export type RequeueOsWebhookResult = z.infer<typeof requeueOsWebhookSchema>;
 
 const ERROR_MESSAGES: Record<string, string> = {
   ERR_EVENT_NOT_FOUND: "Este evento nao existe mais na fila.",
@@ -30,7 +34,7 @@ export function useRequeueOsWebhook() {
       });
 
       if (error) throw error;
-      return data as unknown as RequeueOsWebhookResult;
+      return parseResponse(requeueOsWebhookSchema, data, "requeue_os_webhook");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["os-webhook-queue"] });
