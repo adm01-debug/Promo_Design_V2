@@ -1,194 +1,101 @@
-# Guia de Arquitetura - Freight Quest
+# Guia de Arquitetura — Promo Design V2
 
-Este documento descreve a arquitetura técnica, o fluxo de dados e os contratos de integração do projeto Freight Quest.
+Este documento descreve a arquitetura técnica, o fluxo de dados e os contratos de integração do **Promo Design V2** — plataforma de criação de mockups de brindes com biblioteca de ativos (DAM), catálogo de produtos, ordens de serviço e automações de IA.
 
-## 1. Diagrama de Sequência: Fluxo de Dados (Frontend para Edge Function)
+## 1. Stack
 
-O diagrama abaixo ilustra como uma ação do usuário (ex: sugestão de IA ou processamento pesado) trafega do componente até a Edge Function e retorna para a interface.
+| Camada             | Tecnologia                                                               |
+| ------------------ | ------------------------------------------------------------------------ |
+| Front-end          | React 18 + TypeScript 5.8 + Vite 8                                       |
+| Roteamento         | `react-router-dom` 7                                                     |
+| UI                 | Tailwind CSS 3.4 + shadcn/ui + framer-motion                             |
+| Estado de servidor | `@tanstack/react-query` 5                                                |
+| Back-end           | Supabase (Postgres + Auth + Storage + Realtime + Edge Functions em Deno) |
+| Deploy do front    | Vercel (SPA)                                                             |
 
-```mermaid
-sequenceDiagram
-    participant UI as Componente (React)
-    participant Hook as Custom Hook (React Query)
-    participant Client as Supabase Client
-    participant EF as Edge Function (Deno)
-    participant DB as Banco de Dados (PostgreSQL)
+## 2. Fluxo de dados
 
-    UI->>Hook: Chama função de ação (ex: handleSuggest)
-    Hook->>Hook: Define estado isLoading = true
-    Hook->>Client: supabase.functions.invoke('mockup-ai', { body })
-    Client->>EF: Requisição HTTP POST (Auth JWT)
-
-    Note over EF: Validação de Payload
-    Note over EF: Processamento (IA/Lógica)
-
-    EF->>DB: Query de suporte (se necessário)
-    DB-->>EF: Retorno de dados
-
-    EF-->>Client: Response (JSON + Status 200/400/500)
-    Client-->>Hook: Retorno da Promise
-
-    alt Sucesso
-        Hook->>UI: Atualiza cache e exibe toast de sucesso
-    else Erro
-        Hook->>UI: Dispara erro e exibe toast de falha
-    end
-
-    Hook->>UI: Define estado isLoading = false
+```
+Navegador (React SPA)
+   │
+   ├── supabase-js ────────────► PostgREST (RLS por organização)   ─► Postgres
+   ├── supabase-js .functions ─► Edge Function (Deno)             ─► Postgres / IA / Storage
+   └── Realtime ───────────────► canais por organização           ◄─ Postgres
 ```
 
----
+- **Leitura e escrita de dados de negócio** vão direto pelo PostgREST; a autorização é feita no banco (RLS), nunca no cliente.
+- **Edge Functions** existem apenas para o que o banco não faz: chamadas de IA, geração de arte, disparo de webhooks e manutenção agendada.
+- **Realtime** é usado para atualizar listas sem polling em telas colaborativas (OS, DAM, notificações).
 
-## 2. Mapa do Projeto e Responsabilidades
+## 3. Modelo de multi-tenancy
 
-A estrutura do projeto segue um padrão de **Feature-based Architecture**, facilitando a escalabilidade.
+Toda entidade de negócio carrega `organization_id`. As policies usam `is_member_of(organization_id)` para leitura e escrita compartilhada e `auth.uid() = user_id` para linhas de autoria individual (rascunhos de mockup, preferências).
 
-### Estrutura de Pastas
+Papéis (`app_role`): `owner`, `admin` e `viewer` (enum vivo nas migrations; `manager` e `member` foram avaliados e não existem no schema atual). `organizations.mfa_required_roles` permite exigir segundo fator (AAL2) para papéis específicos — a checagem vive em `mfa_policy_satisfied(organization_id)`.
 
-- `src/features/`: Módulos independentes por domínio de negócio.
-  - `[feature-name]/components/`: Componentes específicos da feature.
-  - `[feature-name]/hooks/`: Lógica de estado e chamadas à API (React Query).
-  - `[feature-name]/pages/`: Telas principais da feature.
-  - `[feature-name]/lib/`: Utilitários puros da feature.
-- `src/components/ui/`: Biblioteca de componentes base (Shadcn/UI).
-- `src/hooks/`: Hooks globais (Auth, Theme, Mobile detection).
-- `src/integrations/`: Configurações de serviços externos (Supabase).
-- `supabase/functions/`: Código das Edge Functions (Backend Serverless).
+## 4. Funcionalidades (front)
 
-### Camadas de Responsabilidade
+| Feature           | Pasta                         | Responsabilidade                                                             |
+| ----------------- | ----------------------------- | ---------------------------------------------------------------------------- |
+| Dashboard         | `src/features/dashboard`      | Métricas, widgets e visão do dia.                                            |
+| Catálogo          | `src/features/catalog`        | Produtos, categorias, imagens com placeholder progressivo.                   |
+| Clientes          | `src/features/clients`        | Cadastro de clientes e vínculo com assets/OS.                                |
+| DAM               | `src/features/dam`            | Biblioteca de ativos com versões, coleções, lixeira, brand guidelines e OCR. |
+| Mockup            | `src/features/mockup`         | Editor de mockup, templates, aprovação pública e comparador.                 |
+| Ordens de serviço | `src/features/service-orders` | Ciclo de vida da OS, arte, PDF e webhooks.                                   |
+| Magic Up          | `src/features/magic-up`       | Jobs de IA assíncronos (upscale, remoção de fundo, estilos).                 |
+| Vídeo             | `src/features/video`          | Geração e listagem de vídeos promocionais.                                   |
+| Integrações       | `src/features/integrations`   | Fila de integração, reprocessamento e diagnóstico.                           |
+| Organização       | `src/features/organization`   | Membros, convites, política de IA e de MFA.                                  |
+| Auditoria         | `src/features/audit`          | Leitura do audit log com filtros salvos.                                     |
 
-1.  **View (Componentes):** Preocupam-se apenas com a renderização e interação do usuário.
-2.  **Controller (Hooks):** Gerenciam o estado local, cache do servidor (React Query) e efeitos colaterais.
-3.  **Service (Supabase Client):** Interface de comunicação com o backend e persistência.
-4.  **Backend (Edge Functions):** Lógica complexa que não deve rodar no cliente (segurança, IA, integrações pesadas).
+## 5. Edge Functions
 
----
+| Function                      | Papel                                                       | Auth                 |
+| ----------------------------- | ----------------------------------------------------------- | -------------------- |
+| `mockup-ai`                   | Remoção de fundo e sugestão de posicionamento da gravação.  | JWT + rate limit     |
+| `asset-ocr`                   | Extração de texto de imagens para busca.                    | JWT + rate limit     |
+| `brand-guidelines-infer`      | Infere cores e fontes a partir de um site/arquivo de marca. | JWT                  |
+| `brand-share`                 | Entrega o guia de marca por token público.                  | token                |
+| `mockup-approval`             | Aprovação de mockup por token público.                      | token                |
+| `magic-up-jobs`               | Cria e processa jobs de IA.                                 | JWT                  |
+| `video-generate`              | Geração de vídeo promocional.                               | JWT                  |
+| `integration-dispatcher`      | Entrega eventos para ERPs configurados.                     | `ERP_WEBHOOK_SECRET` |
+| `os-webhook-dispatcher`       | Notifica sistemas externos sobre mudança de OS.             | `ERP_WEBHOOK_SECRET` |
+| `admin-maintenance`           | Rotinas administrativas (retenção, limpeza).                | service role / cron  |
+| `cleanup-expired-data`        | Expurgo de dados vencidos.                                  | service role / cron  |
+| `external-db-bridge-contract` | Contrato tipado do bridge externo (teste compartilhado).    | —                    |
 
-## 3. Exemplos de Chamadas Reais
+Todas usam o helper `_shared/cors.ts` (allowlist de origens). `asset-ocr`, `magic-up-jobs`, `mockup-ai` e `video-generate` devolvem `X-Request-Id` para rastreio; as demais registram o id apenas no log (dívida conhecida do ADR-0007).
 
-### Chamada de Busca (Query)
+## 6. Máquina de estados da OS
 
-```typescript
-const { data, isLoading } = useQuery({
-  queryKey: ["catalog-products"],
-  queryFn: async () => {
-    const { data, error } = await supabase.from("catalog_products").select("*");
-    if (error) throw error;
-    return data;
-  },
-});
+```
+aberta ──► aprovada ──► em_producao ──► pronta ──► entregue ──► concluida
+   │           │             │
+   ▼           ▼             ▼
+cancelada   cancelada     cancelada ──► aberta (reabertura)
 ```
 
-### Chamada de Ação (Mutation + Edge Function)
+Fonte única: `STATUS_TRANSITIONS` em `src/features/service-orders/hooks/use-service-orders.ts`; o banco valida o mesmo conjunto por `CHECK` em `service_orders.status`.
 
-```typescript
-const { mutateAsync } = useMutation({
-  mutationFn: async (payload) => {
-    const { data, error } = await supabase.functions.invoke("mockup-ai", {
-      body: { action: "suggest-placement", ...payload },
-    });
-    if (error) throw error;
-    return data;
-  },
-});
-```
+## 7. Segurança
 
----
+- **RLS obrigatória** em toda tabela de `public`; nenhuma policy para `anon` em dados de negócio.
+- **Sessão**: o token fica em `sessionStorage` por padrão e só vai para `localStorage` com "lembrar neste dispositivo" (`src/integrations/supabase/session-storage.ts`).
+- **MFA**: `mfa_policy_satisfied(organization_id)` aplicada nas policies de escrita de `assets`, `brand_guidelines` e `service_orders`.
+- **Segredos**: apenas `Deno.env` nas edge functions; nenhum valor em código.
+- **Storage**: buckets privados com URL assinada de curta duração.
 
-## 4. Contrato da Edge Function: `external-db-bridge`
+## 8. Qualidade
 
-Esta função atua como um middleware de segurança e padronização para comunicação com sistemas externos (ERP/DB legados).
+- `tsc --noEmit`, `eslint`, `prettier` e `vitest` no CI; `npm run build` precisa passar.
+- Migrations versionadas em `supabase/migrations` — DDL nasce como arquivo e sobe pelo caminho do repo.
+- `QUALITY_GATE.md` descreve os jobs obrigatórios antes do merge.
 
-### Formato de Requisição (Request)
+## 9. Padrões de código
 
-- **Método:** `POST`
-- **Headers:** `Authorization: Bearer <JWT>`, `Content-Type: application/json`
-- **Payload:**
-
-```json
-{
-  "action": "sync_order" | "fetch_inventory" | "update_status",
-  "table": "orders" | "products" | "shipments",
-  "params": {
-    "id": "UUID",
-    "filter": {},
-    "data": {}
-  }
-}
-```
-
-### Formato de Resposta (Response)
-
-- **Sucesso (200 OK):**
-
-```json
-{
-  "success": true,
-  "data": [],
-  "metadata": { "execution_time_ms": 120 }
-}
-```
-
-- **Erro (400/500):**
-
-```json
-{
-  "success": false,
-  "error": {
-    "code": "INSUFFICIENT_PERMISSIONS" | "EXTERNAL_SERVICE_TIMEOUT" | "INVALID_PAYLOAD",
-    "message": "Descrição amigável do erro"
-  }
-}
-```
-
-### Tabelas Suportadas
-
-- `catalog_products`: Sincronização de catálogo com o dashboard.
-- `service_orders`: Gestão de ordens de serviço e status de produção.
-- `audit_logs`: Registro centralizado de eventos críticos para compliance.
-
----
-
-## 5. Padrões Obrigatórios: `external-db-bridge`
-
-Para garantir a consistência e segurança, todos os novos módulos que integrarem com sistemas externos devem seguir estas regras:
-
-### Regras de Ouro
-
-1. **Validação com Zod:** Toda entrada deve ser validada usando esquemas Zod discriminados pela `action`.
-2. **Tratamento de Erros:** Nunca retorne erros crus do banco. Use o objeto de erro padronizado (ver seção 4).
-3. **Logs com Request ID:** Todas as operações devem logar o `requestId` para rastreabilidade.
-4. **Idempotência:** Ações de `sync_order` devem ser seguras para repetição (UPSERT).
-
-### Exemplo de Request (Sync Order)
-
-```json
-{
-  "action": "sync_order",
-  "table": "service_orders",
-  "params": {
-    "data": {
-      "os_number": "OS-2024-001",
-      "client_name": "ACME Corp",
-      "status": "aberta"
-    }
-  }
-}
-```
-
-### Exemplo de Response (Erro de Validação)
-
-```json
-{
-  "success": false,
-  "error": {
-    "code": "INVALID_PAYLOAD",
-    "message": "O campo 'os_number' é obrigatório e deve seguir o padrão OS-YYYY-NNN"
-  }
-}
-```
-
-## 6. Padrões de Tratamento de Erro
-
-- **Frontend:** Uso de `ErrorBoundary` para falhas críticas de renderização e `Sonner/Toast` para falhas de mutação.
-- **Backend:** Validação rigorosa de payload com Zod (ou similar) e logs estruturados em cada etapa do processamento na Edge Function.
+- Uma feature por pasta em `src/features/<feature>` com `components/`, `hooks/` e `pages/`. `catalog`, `dam`, `mockup`, `service-orders`, `magic-up`, `video` e `dashboard` têm `index.ts` como barrel; `audit`, `clients`, `integrations` e `organization` ainda não (ADR-0003).
+- Hooks de dados sempre retornam `{ data, isLoading, error }` e tratam erro de RLS como vazio, não como quebra.
+- Componentes de UI reutilizáveis ficam em `src/components`; nada de lógica de negócio ali.
+- Textos em pt-BR; datas em `date-fns` com locale `ptBR`.

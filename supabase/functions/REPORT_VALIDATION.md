@@ -8,7 +8,7 @@
   - `ai_usage_log`: INSERT (tokens, custo, metadados)
 - **Bucket Storage**: `assets` (createSignedUrl)
 - **Variáveis de Ambiente**:
-  - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `LOVABLE_API_KEY`
+  - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `OPENROUTER_API_KEY`
 - **Validação**: Zod Schema (assetId, filePath, mimeType)
 - **Resiliência**: Fetch with Retry (Max 3, Exponential Backoff)
 
@@ -21,7 +21,7 @@
 - **RPCs**:
   - `check_ai_quota`: Chamado antes de processar
 - **Variáveis de Ambiente**:
-  - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `LOVABLE_API_KEY`
+  - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `OPENROUTER_API_KEY`
 - **Validação**: Zod Discriminated Union (remove-bg, suggest-placement)
 - **Resiliência**: Fetch with Retry (Max 3, Exponential Backoff)
 
