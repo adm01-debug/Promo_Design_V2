@@ -39,7 +39,7 @@ export default tseslint.config(
       // - shadcn/ui internal components (upstream code)
       // TypeScript strictNullChecks já protege contra o resto. Manter como "off"
       // evita ruído estilístico sem perda de segurança runtime.
-      "@typescript-eslint/no-non-null-assertion": "off",
+      "@typescript-eslint/no-non-null-assertion": "warn",
       "react-hooks/exhaustive-deps": "error",
       // set-state-in-effect: sincronizar estado derivado de prop dentro de
       // useEffect e idioma React valido e nao gera loop nos 48 arquivos
