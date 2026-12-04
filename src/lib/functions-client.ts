@@ -5,6 +5,8 @@
  * Em produção, usa o URL direto do Supabase.
  */
 
+import { readPersistedAccessToken } from "@/integrations/supabase/session-storage";
+
 const SUPABASE_FUNCTIONS_BASE = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1";
 
 /**
@@ -33,14 +35,7 @@ const AUTH_STORAGE_KEY = "sb-fygxlswpkjtjpcefjfty-auth-token";
 /** Extrai so o `access_token` da sessao persistida pelo supabase-js. */
 function readStoredAccessToken(): string | undefined {
   if (typeof window === "undefined") return undefined;
-  const raw = window.localStorage?.getItem(AUTH_STORAGE_KEY);
-  if (!raw) return undefined;
-  try {
-    const parsed = JSON.parse(raw) as { access_token?: unknown };
-    return typeof parsed?.access_token === "string" ? parsed.access_token : undefined;
-  } catch {
-    return undefined;
-  }
+  return readPersistedAccessToken(AUTH_STORAGE_KEY);
 }
 
 /**

@@ -117,8 +117,15 @@ describe("invokeFunction — Authorization", () => {
       refresh_token: "r",
       token_type: "bearer",
     });
-    vi.stubGlobal("localStorage", { getItem: () => session });
-    vi.stubGlobal("window", { localStorage: { getItem: () => session } });
+    // A sessao vive em sessionStorage ate o usuario marcar "lembrar neste dispositivo".
+    const store = {
+      getItem: (k: string) => (k.endsWith("-auth-token") ? session : null),
+      setItem: () => undefined,
+      removeItem: () => undefined,
+    };
+    vi.stubGlobal("localStorage", store);
+    vi.stubGlobal("sessionStorage", store);
+    vi.stubGlobal("window", { localStorage: store, sessionStorage: store });
     const fetchSpy = vi.fn(async (_url: string, _init?: RequestInit) => new Response("{}"));
     vi.stubGlobal("fetch", fetchSpy);
 
@@ -131,7 +138,17 @@ describe("invokeFunction — Authorization", () => {
 
   it("nao inventa Authorization quando a sessao esta corrompida", async () => {
     vi.stubEnv("DEV", false);
-    vi.stubGlobal("window", { localStorage: { getItem: () => "{nao-e-json" } });
+    const corrupt = {
+      getItem: () => "{nao-e-json",
+      setItem: () => undefined,
+      removeItem: () => undefined,
+    };
+    vi.stubGlobal("sessionStorage", corrupt);
+    vi.stubGlobal("localStorage", { ...corrupt, getItem: () => null });
+    vi.stubGlobal("window", {
+      localStorage: { ...corrupt, getItem: () => null },
+      sessionStorage: corrupt,
+    });
     const fetchSpy = vi.fn(async (_url: string, _init?: RequestInit) => new Response("{}"));
     vi.stubGlobal("fetch", fetchSpy);
 
