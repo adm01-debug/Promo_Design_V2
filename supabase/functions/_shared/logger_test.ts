@@ -23,13 +23,16 @@ Deno.test("buildLogEntry embrulha contexto primitivo em value", () => {
 });
 
 Deno.test("normalizeContext serializa Error e bigint", () => {
-  const normalized = normalizeContext({ err: new Error("boom"), n: 10n }) as Record<string, unknown>;
+  const normalized = normalizeContext({ err: new Error("boom"), n: 10n }) as Record<
+    string,
+    unknown
+  >;
   assertStringIncludes(JSON.stringify(normalized), "boom");
-  assertStringIncludes(JSON.stringify(normalized), "\"10\"");
+  assertStringIncludes(JSON.stringify(normalized), '"10"');
 });
 
 Deno.test("buildLogEntry produz JSON de uma linha", () => {
   const line = JSON.stringify(buildLogEntry("debug", "r3", "multilinha\nquebrado"));
   assertEquals(line.includes("\n"), false);
-  assertStringIncludes(line, "\"level\":\"debug\"");
+  assertStringIncludes(line, '"level":"debug"');
 });

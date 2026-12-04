@@ -286,7 +286,10 @@ serve(async (req) => {
     }
 
     const executionTimeMs = Date.now() - startTimestamp;
-    logger.info("asset-ocr completed", { textLength: finalText?.length ?? 0, durationMs: executionTimeMs });
+    logger.info("asset-ocr completed", {
+      textLength: finalText?.length ?? 0,
+      durationMs: executionTimeMs,
+    });
     return jsonResponse(
       { ok: true, length: finalText?.length ?? 0, hasText, requestId, executionTimeMs },
       200,
