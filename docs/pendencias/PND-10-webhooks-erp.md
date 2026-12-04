@@ -1,7 +1,7 @@
 ---
 ID: PND-10
 Titulo: Webhooks de saida das OS para os sistemas internos (Champions e Fast Gravacoes)
-Estado: EM IMPLEMENTACAO - codigo e migrations prontos, PRs abertas aguardando o dono (DDL em producao)
+Estado: DONE - fluxo multi-destino ativo em producao (Champions e Supply recebendo; ver §Estado real)
 Fonte: docs/enterprise-audit-report.md [lacuna]
 Data: 2026-11-23
 ---
@@ -116,19 +116,19 @@ valor** de `os_webhook_cron_secret`, senao o dispatcher responde 401 no proprio 
 
 ## PRs da integracao (regra 8: DDL em producao)
 
-| Repo                 | PR   | Conteudo                                                 | Estado           |
-| -------------------- | ---- | -------------------------------------------------------- | ---------------- |
-| Promo_Design_V2      | #136 | fila multi-destino, triggers, dispatcher e os 3 adapters | mergeada         |
-| Fast_Gravacoes_V2    | #272 | `technique_id` TEXT + `external_ref` + migration         | mergeada         |
-| Fast_Gravacoes_V2    | #277 | `erp_api_keys` recriada (tabela ausente em producao)     | aberta (regra 8) |
-| Promo_Design_V2      | #138 | mapa de tecnicas com os ids reais do destino             | mergeada         |
-| Fast_Gravacoes_V2    | #280 | `erp-api` responde 400 (nao 500) em dado invalido        | aberta (CI)      |
-| Promo_Champions_V2.1 | #686 | workflow que publica `DESIGN_SYNC_WEBHOOK_SECRET`        | aberta (regra 8) |
-| Promo_Supply_V2      | #352 | workflow que publica `PROMO_DESIGN_WEBHOOK_SECRET`       | aberta (regra 8) |
-| Promo_Supply_V2      | #326 | `receive-os-sync`, mapeamento e migration                | mergeada         |
-| Promo_Supply_V2      | #345 | `receive-os-sync` com `verify_jwt = false`               | mergeada         |
-| Promo_Champions_V2.1 | #674 | `receive-design-sync`, `designs_inbound` e pagina admin  | mergeada         |
-| Promo_Champions_V2.1 | #678 | `receive-design-sync` com `verify_jwt = false`           | mergeada         |
+| Repo                 | PR   | Conteudo                                                 | Estado   |
+| -------------------- | ---- | -------------------------------------------------------- | -------- |
+| Promo_Design_V2      | #136 | fila multi-destino, triggers, dispatcher e os 3 adapters | mergeada |
+| Fast_Gravacoes_V2    | #272 | `technique_id` TEXT + `external_ref` + migration         | mergeada |
+| Fast_Gravacoes_V2    | #277 | `erp_api_keys` recriada (tabela ausente em producao)     | mergeada |
+| Promo_Design_V2      | #138 | mapa de tecnicas com os ids reais do destino             | mergeada |
+| Fast_Gravacoes_V2    | #280 | `erp-api` responde 400 (nao 500) em dado invalido        | mergeada |
+| Promo_Champions_V2.1 | #686 | workflow que publica `DESIGN_SYNC_WEBHOOK_SECRET`        | mergeada |
+| Promo_Supply_V2      | #352 | workflow que publica `PROMO_DESIGN_WEBHOOK_SECRET`       | mergeada |
+| Promo_Supply_V2      | #326 | `receive-os-sync`, mapeamento e migration                | mergeada |
+| Promo_Supply_V2      | #345 | `receive-os-sync` com `verify_jwt = false`               | mergeada |
+| Promo_Champions_V2.1 | #674 | `receive-design-sync`, `designs_inbound` e pagina admin  | mergeada |
+| Promo_Champions_V2.1 | #678 | `receive-design-sync` com `verify_jwt = false`           | mergeada |
 
 A falha que a #674 herdou do `main` (3 asserts do `winloss-webhook-dispatcher`) foi corrigida no
 `main` pelo PR #677 (`fix: testes do dispatcher Win/Loss acompanham a assinatura HMAC`). Com o
@@ -203,37 +203,48 @@ receptores Champions/Supply (item 1 de "O que falta").
   `sublimacao` para `Sublimacao - Caneca` (o destino nao distingue caneca de copo termico:
   tem uma unica tecnica `sublimacao`). Varredura global: `os_corrompidas = 0` de 20.
 
-## O que falta
+## Estado real (verificado 2026-12-03 em producao)
 
-1. **Dois PRs de regra 8 aguardando aprovacao** - cada um adiciona um workflow de dispatch
-   manual (inerte ate ser executado) que publica o segredo do receptor pela Management API,
-   lendo o valor do secret do repositorio:
-   - Promo_Champions_V2.1 **#686** -> `DESIGN_SYNC_WEBHOOK_SECRET`
-   - Promo_Supply_V2 **#352** -> `PROMO_DESIGN_WEBHOOK_SECRET`
+Todas as quatro PRs cruzadas que estavam abertas foram **mergeadas**, os dois workflows de
+provisionamento foram executados com `confirmacao=APLICAR` e o fluxo esta **entregando**:
 
-   Os dois secrets de repositorio ja estao cadastrados e conferidos por hash contra o valor que
-   o Promo Design usa (rotacionado nesta sessao). Depois do merge, disparar o workflow com
-   `confirmacao=APLICAR`; a prova e o receptor sair de `503` para `401 hmac_missing` (sem
-   assinatura) e `200` no corpo assinado.
+| Prova                                                                     | Resultado                                                                                                                                                                                                   |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Promo_Champions_V2.1 #686 (workflow `provisionar-secret-design-sync.yml`) | mergeada; run `45371411550` success, `CONFIRMACAO: APLICAR`                                                                                                                                                 |
+| Promo_Supply_V2 #352 (workflow `provisionar-secret-design-sync.yml`)      | mergeada; run `45370240438` success, `CONFIRMACAO: APLICAR`                                                                                                                                                 |
+| `POST /functions/v1/receive-design-sync` sem assinatura                   | **401** (era 503) - secret ativo, fail-closed correto                                                                                                                                                       |
+| `POST /functions/v1/receive-os-sync` sem assinatura                       | **401** (era 503) - secret ativo, fail-closed correto                                                                                                                                                       |
+| `integration_queue` em producao                                           | `champions / delivered = 1`, `supply / delivered = 1`, 0 pendentes                                                                                                                                          |
+| Secrets do Promo Design                                                   | `CHAMPIONS_WEBHOOK_URL`, `CHAMPIONS_WEBHOOK_SECRET`, `SUPPLY_WEBHOOK_URL`, `SUPPLY_WEBHOOK_SECRET`, `FAST_GRAVACOES_API_URL`, `FAST_GRAVACOES_API_KEY`, `FAST_GRAVACOES_ANON_KEY` e `CRON_SECRET` presentes |
+| Cron                                                                      | `integration-dispatcher-every-minute` active; `os-webhook-dispatcher-every-minute` active                                                                                                                   |
 
-2. **Fast_Gravacoes_V2 #280** (CI vermelha, nao e do PR) - `erp-api` passa a responder 400 em
-   dado invalido em vez de 500, o que corta o retry infinito. A CI falha em tres testes
-   herdados de data (`useSchedulingData.test.tsx`), que quebram entre 00:00 e 03:00 UTC porque
-   `vitest.config.ts` fixa `TZ=America/Sao_Paulo` e os fixtures usam `new Date().toISOString()`.
-   Reproduzido em codigo nao modificado; nao corrigido por ser debito do `main`.
-3. **Fast_Gravacoes_V2 #277** (regra 8, DDL) - migration idempotente que garante
-   `public.erp_api_keys` em ambiente novo. Producao ja tem a tabela; o PR evita repetir o
-   `42P01` em clone/preview branch.
-4. **Ponto de disparo do Supply (resolvido)**: o Supply deixou de ser destino do Design. A
-   trigger agora so enfileira para o Fast Gravacoes e usa `entregue` no lugar do inexistente
+### Itens da lista anterior - situacao
+
+1. **PRs de provisionamento de secret (resolvido).** #686 e #352 mergeadas e os workflows
+   executados. Os receptores sairam de `503` para `401 hmac_missing`, como previsto.
+2. **Fast_Gravacoes_V2 #280 (resolvido).** Mergeada com a CI inteira verde - o flake de data
+   descrito nao se repetiu na execucao final.
+3. **Fast_Gravacoes_V2 #277 (resolvido).** Mergeada com Quality Gate e RLS Regression verdes.
+4. **Ponto de disparo do Supply (resolvido).** O Supply deixou de ser destino do Design. A
+   trigger so enfileira para o Fast Gravacoes e usa `entregue` no lugar do inexistente
    `concluida`. O disparo do Supply passa a ser responsabilidade do Promo Champions quando o
    orcamento vira pedido.
-5. **Debito de seguranca da #272**: `jobs.external_ref` e gravavel por operador pela RLS de
-   `jobs`. Endurecer exige trigger/RPC ou policy restrita a `service_role` - DDL, regra 8.
-6. **Tecnicas sem par no Fast Gravacoes (resolvido)**: `embossing`, `corte`, `decalque` e
-   `hot stamp` foram cadastradas em `public.techniques` do Fast Gravacoes
+5. **Debito de seguranca da #272 - `jobs.external_ref` gravavel por operador (ABERTO).**
+   `technique_id` foi migrado de `uuid` para `text` e `external_ref` ganhou indice unico parcial,
+   mas a RLS de `jobs` continua permitindo que um operador grave `external_ref`, o que permite
+   sequestrar a chave de idempotencia ponta a ponta. Depende de DDL (trigger que normaliza o
+   valor ou policy restrita a `service_role`), por isso **regra 8**: fica para o dono decidir
+   se abre PR.
+6. **Tecnicas sem par no Fast Gravacoes (resolvido).** `embossing`, `corte`, `decalque` e
+   `hot stamp` cadastradas em `public.techniques` do Fast Gravacoes
    (`20261124111000_add_techniques_personalizacao.sql`) e mapeadas no Design
    (`corte midia` -> `corte`, `decalque forno` -> `decalque`, `hot stamping` -> `hotstamp`).
+
+### Bloqueio do dono remanescente
+
+- `OPENROUTER_API_KEY` continua ausente nos secrets do Promo Design. Com isso `mockup-ai`
+  responde `aiNotConfiguredPayload` (`supabase/functions/mockup-ai/index.ts:83-86`) e o Magic Up
+  enfileira jobs que nao geram imagem. **Nao e codigo**: falta a chave da conta OpenRouter.
 
 ### Runbook do dia da liberacao (nesta ordem)
 
