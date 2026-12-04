@@ -105,7 +105,7 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 | Item                                       | Estado | Evidência                                                                                                                                                                                                                                                                     |
 | ------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Forçar AAL2 (MFA) para administradores     | ✅     | Migration `20261204100000_mfa_obrigatorio_por_papel.sql`: `organizations.mfa_required_roles` + `mfa_policy_satisfied(_org_id)` nas policies de escrita de `assets`, `brand_guidelines` e `service_orders`. UI: `MfaPolicyPanel` + enrollment TOTP em Configurações (PR #217). |
-| Chunked/resumable upload para artes >50 MB | 🔴     | Só `storage.upload()` simples (`use-file-upload.ts:15`, `use-asset-upload.ts`); nenhum TUS/resumable.                                                                                                                                                                         |
+| Upload de artes >50 MB (chunked/resumable) | ⏸      | Fora de escopo por decisão: o teto efetivo é o do plano Supabase (50 MB) — TUS não eleva esse limite, só adiciona resiliência. Limite do produto unificado em 20 MB (`src/lib/upload-limits.ts`, PR #224); o item segue como decisão pendente do dono, não como defeito.      |
 | Webhooks de saída para ERP (lacuna 3)      | 🟡     | Código completo (PND-10); entrega real depende de secrets do dono e de PRs em outros repositórios (seção 6).                                                                                                                                                                  |
 
 ## 5. Decisões de ADR não refletidas no código
@@ -113,9 +113,9 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 | ADR  | Decisão                                                                      | Estado | Evidência                                                                                                        |
 | ---- | ---------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
 | 0002 | "Toda tabela tem 4 policies (SELECT/INSERT/UPDATE/DELETE)"                   | 🟡     | `prod-readiness.md` registra 118 policies para 44 relações (média < 3); filas e logs têm só SELECT de propósito. |
-| 0003 | `index.ts` (barrel) por feature                                              | 🟡     | Sem `index.ts`: `src/features/audit`, `clients`, `integrations`, `organization`.                                 |
+| 0003 | `index.ts` (barrel) por feature                                              | ✅     | Barrels criados em `src/features/audit`, `clients`, `integrations` e `organization` (PR #221).                   |
 | 0006 | Administradores podem exigir MFA por papel; RLS usa `is_mfa_authenticated()` | ✅     | `mfa_policy_satisfied(uuid)` chama `is_mfa_authenticated()` em 9 policies de escrita; ver 4.4.                   |
-| 0007 | Logs estruturados em JSON com `requestId` em todas as camadas                | 🟡     | Edges logam string `[${requestId}] ...` (nenhum `JSON.stringify({level,...})`); 4 functions sem requestId (4.1). |
+| 0007 | Logs estruturados em JSON com `requestId` em todas as camadas                | ✅     | `_shared/logger.ts` emite `{timestamp,level,message,requestId,context}`; 60 `console.*` migrados (PR #225).      |
 | 0008 | `no-non-null-assertion` como `warn`                                          | 📄     | `eslint.config.js:42` está `off`.                                                                                |
 
 ## 6. Pendências explícitas ainda abertas nos próprios docs
