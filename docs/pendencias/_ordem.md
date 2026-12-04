@@ -5,17 +5,20 @@ Ultima revisao do estado de producao: 2026-11-23 (Management API, projeto `fygxl
 
 ## Bloqueios do dono (nao sao BR)
 
-Apenas dois bloqueios continuam abertos, e ambos dependem de credencial que so o dono possui:
+Dois bloqueios continuam abertos, e ambos dependem de acao que so o dono pode tomar:
 
 - [DONO] Secret `OPENROUTER_API_KEY` na Edge Function `mockup-ai`. Sem ela a funcao responde
-  **HTTP 500** `"Configuracao do servidor incompleta"` (`supabase/functions/mockup-ai/index.ts:94`)
-  e o Magic Up nunca gera imagem. Este e o unico item que impede a geracao real de arte.
-- [DONO] Secrets `ERP_WEBHOOK_URL` + `ERP_WEBHOOK_SECRET` da edge `os-webhook-dispatcher`. Sem elas
-  a funcao roda em modo self-disable e responde `{"ok":true,"disabled":true,"delivered":0}`
-  (`supabase/functions/os-webhook-dispatcher/index.ts:41`). Toda a infraestrutura esta pronta e
-  provada: fila, triggers, cron, assinatura HMAC e 19/19 chamadas com HTTP 200.
+  **HTTP 503** via `aiNotConfiguredPayload()` (`supabase/functions/_shared/ai.ts:34`), lida em
+  `supabase/functions/mockup-ai/index.ts:83-86`, e o Magic Up nunca gera imagem. Este e o unico
+  item que impede a geracao real de arte.
 - [DONO] Rotacionar a service_role do projeto. O access token e a `SUPABASE_SECRET_KEY` foram
   expostos no chat; o token da controle total do projeto.
+
+Resolvido, nao repetir: o fluxo multi-destino (PND-10) esta **ativo em producao**. Os secrets
+`CHAMPIONS_WEBHOOK_*` e `SUPPLY_WEBHOOK_*` do Design existem, os receptores Champions e Supply
+respondem **401** (nao mais 503) e `integration_queue` ja registra 1 evento `delivered` para cada
+destino. O `os-webhook-dispatcher` continua em self-disable de proposito: o destino do Design agora
+e o Fast Gravacoes, via `integration-dispatcher` (`ERP_WEBHOOK_*` deixou de ser necessario).
 
 ## Bloqueios resolvidos (nao repetir)
 
