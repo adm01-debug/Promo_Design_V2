@@ -109,6 +109,7 @@ export function useAuditDistinctTables(organizationId: string | null) {
     enabled: !!organizationId,
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<string[]> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_log")
         .select("table_name")
@@ -144,6 +145,7 @@ export function useAuditEvent(eventId: string | undefined) {
     queryKey: ["audit-event", eventId],
     enabled: !!eventId,
     queryFn: async (): Promise<AuditEntryFull> => {
+      if (!eventId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_log")
         .select(
@@ -166,6 +168,7 @@ export function useAuditRecordHistory(
     queryKey: ["audit-record-history", tableName, recordId],
     enabled: !!tableName && !!recordId,
     queryFn: async (): Promise<AuditEntry[]> => {
+      if (!tableName || !recordId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_log")
         .select("id, user_id, table_name, record_id, action, created_at, old_values, new_values")

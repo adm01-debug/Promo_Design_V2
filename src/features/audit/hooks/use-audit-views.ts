@@ -43,6 +43,7 @@ export function useAuditSavedViews(organizationId: string | null) {
     queryKey: ["audit-saved-views", organizationId],
     enabled: !!organizationId,
     queryFn: async (): Promise<AuditSavedView[]> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_saved_views")
         .select("*")

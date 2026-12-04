@@ -90,6 +90,7 @@ export function useRemixPopularity(organizationId: string | null, days = 30) {
     enabled: !!organizationId,
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<RemixPopularity> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase.rpc("get_remix_popularity", {
         _org_id: organizationId,
         _days: days,

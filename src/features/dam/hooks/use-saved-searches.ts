@@ -93,6 +93,7 @@ export function useSavedSearches(orgId: string | null, userId: string | null) {
     queryKey,
     enabled,
     queryFn: async (): Promise<SavedSearch[]> => {
+      if (!orgId || !userId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("dam_saved_searches")
         .select("*")

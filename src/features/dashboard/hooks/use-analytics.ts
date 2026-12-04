@@ -27,6 +27,7 @@ export function useAnalytics(organizationId: string | null | undefined) {
     enabled: !!organizationId,
     staleTime: 60_000,
     queryFn: async () => {
+      if (!organizationId) throw new Error("missing_scope");
       const monthStart = new Date();
       monthStart.setDate(1);
       monthStart.setHours(0, 0, 0, 0);

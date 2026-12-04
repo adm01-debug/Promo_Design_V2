@@ -45,6 +45,7 @@ export function useBrandGuidelines(organizationId: string | null, clientId: stri
     queryKey: ["brand_guidelines", clientId],
     enabled: !!organizationId && !!clientId,
     queryFn: async () => {
+      if (!clientId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("brand_guidelines")
         .select("*")

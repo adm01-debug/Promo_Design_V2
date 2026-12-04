@@ -27,6 +27,7 @@ export function useMagicUpStyles() {
     queryKey,
     enabled,
     queryFn: async (): Promise<MagicUpStyle[]> => {
+      if (!currentOrgId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("magic_up_styles")
         .select("*")

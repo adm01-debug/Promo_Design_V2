@@ -36,6 +36,7 @@ export function useClients(organizationId: string | null) {
     queryKey: ["clients", organizationId],
     enabled: !!organizationId,
     queryFn: async (): Promise<Client[]> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("clients")
         .select("*")

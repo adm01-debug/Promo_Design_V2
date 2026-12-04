@@ -55,6 +55,7 @@ export function useAuditAlertRules(organizationId: string | null) {
     queryKey: ["audit-alert-rules", organizationId],
     enabled: !!organizationId,
     queryFn: async (): Promise<AuditAlertRule[]> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_alert_rules")
         .select("*")

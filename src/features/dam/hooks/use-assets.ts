@@ -93,6 +93,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
     gcTime: 5 * 60_000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
+      if (!organizationId) throw new Error("missing_scope");
       const sortBy = filters.sortBy ?? "created_at";
       const sortDir = filters.sortDir ?? "desc";
       const hasPagination = typeof filters.pageSize === "number" && filters.pageSize > 0;
@@ -351,6 +352,7 @@ export function useLatestAssetVersion(assetId: string | null) {
     queryKey: ["asset-latest", assetId],
     enabled: !!assetId,
     queryFn: async () => {
+      if (!assetId) throw new Error("missing_scope");
       const { data: current, error: e1 } = await supabase
         .from("assets")
         .select("*")

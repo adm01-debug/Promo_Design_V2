@@ -80,6 +80,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     queryKey: ["character-profiles", currentOrgId],
     enabled: !!currentOrgId,
     queryFn: async (): Promise<CharacterProfile[]> => {
+      if (!currentOrgId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("character_profiles")
         .select("id, name, avatar, style, traits, outfits, poses, favorite, created_at")
@@ -93,6 +94,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
   // Migracao unica do que estava so no navegador.
   const migrate = useMutation({
     mutationFn: async (profiles: CharacterProfile[]) => {
+      if (!currentOrgId) throw new Error("missing_scope");
       const rows = profiles.map((p) => ({
         organization_id: currentOrgId,
         name: p.name.slice(0, 80),
@@ -125,6 +127,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
 
   const add = useMutation({
     mutationFn: async (character: CharacterProfile) => {
+      if (!currentOrgId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("character_profiles")
         .insert({

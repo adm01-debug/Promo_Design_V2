@@ -1,7 +1,7 @@
 /**
-import { get2dContext } from "./canvas-context";
  * Canvas utilities for mockup composition
  */
+import { get2dContext } from "./canvas-context";
 
 /** Load image with CORS fallback (fetch → Blob URL) */
 export async function loadImageWithFallback(src: string): Promise<HTMLImageElement> {

@@ -95,6 +95,7 @@ export function useBrandGuidelinesInferHistory(clientId: string | null, limit = 
     queryKey: ["brand_guidelines_infer_history", clientId, limit],
     enabled: !!clientId,
     queryFn: async (): Promise<InferHistoryRow[]> => {
+      if (!clientId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("brand_guidelines_infer_history")
         .select("*")

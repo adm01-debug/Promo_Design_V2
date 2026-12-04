@@ -1,10 +1,10 @@
 /**
-import { get2dContext } from "./canvas-context";
  * Mesh Warp Worker
  *
  * Handles heavy image processing (warping, shading, transformations)
  * outside the main thread to prevent UI freezing.
  */
+import { get2dContext } from "./canvas-context";
 
 self.onmessage = async (e: MessageEvent) => {
   const { type, payload } = e.data;

@@ -70,6 +70,7 @@ export function RetentionSettingsPanel() {
     queryKey: ["org-retention", currentOrgId],
     enabled: !!currentOrgId,
     queryFn: async (): Promise<RetentionRow> => {
+      if (!currentOrgId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("organizations")
         .select("audit_retention_days,notifications_retention_days,status_audit_retention_days")

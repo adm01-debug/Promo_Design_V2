@@ -25,6 +25,7 @@ export function useLibraryActivity(organizationId: string | null, limit = 50) {
     enabled: !!organizationId,
     staleTime: 30_000,
     queryFn: async (): Promise<LibraryActivityEntry[]> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_log")
         .select("id, record_id, action, user_id, created_at, old_values, new_values")

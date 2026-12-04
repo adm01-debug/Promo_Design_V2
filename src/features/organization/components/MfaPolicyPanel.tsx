@@ -34,6 +34,7 @@ export function MfaPolicyPanel() {
     queryKey: ["org-mfa-policy", currentOrgId],
     enabled: !!currentOrgId,
     queryFn: async (): Promise<AppRole[]> => {
+      if (!currentOrgId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("organizations")
         .select("mfa_required_roles")

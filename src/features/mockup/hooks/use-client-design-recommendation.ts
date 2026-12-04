@@ -78,6 +78,7 @@ export function useClientDesignRecommendation(
     enabled: !!organizationId,
     staleTime: 5 * 60 * 1000, // 5min — muda apenas via recompute
     queryFn: async (): Promise<DesignRecommendation> => {
+      if (!organizationId) throw new Error("missing_scope");
       const orgId = organizationId;
 
       // 1) Preferência: padrão do cliente específico
