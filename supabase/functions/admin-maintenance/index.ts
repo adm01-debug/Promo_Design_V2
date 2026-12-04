@@ -4,6 +4,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
 
+import { createLogger } from "../_shared/logger.ts";
 const BodySchema = z.object({
   action: z.enum([
     "stats",
@@ -86,6 +87,7 @@ serve(async (req) => {
 
   const requestId = crypto.randomUUID();
 
+  const logger = createLogger(requestId);
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -111,7 +113,7 @@ serve(async (req) => {
       .limit(1);
 
     if (mErr) {
-      console.error(`[${requestId}] membership check error:`, mErr);
+      logger.error("membership check error:", { detail: mErr });
       return json(req, { error: "Falha na verificação de permissão", requestId }, 500);
     }
     if (!memberships || memberships.length === 0) {
@@ -166,7 +168,7 @@ serve(async (req) => {
     }
 
     if (params.action === "capture_snapshot") {
-      console.log(`[${requestId}] snapshot capture requested by ${userData.user.id}`);
+      logger.info("snapshot capture requested", { userId: userData.user.id });
       const { data, error } = await admin.rpc("capture_table_size_snapshot");
       if (error) return json(req, sanitizeDbError(error, requestId), 500);
       return json(req, { ok: true, result: data, requestId });
@@ -411,9 +413,7 @@ serve(async (req) => {
       if (!orgRole || orgRole.length === 0) {
         return json(req, { error: "Permissão negada nesta organização", requestId }, 403);
       }
-      console.log(
-        `[${requestId}] per-org cleanup by ${userData.user.id} org=${params.organization_id}`,
-      );
+      logger.info("per-org cleanup", { userId: userData.user.id, orgId: params.organization_id });
       const { data, error } = await admin.rpc("cleanup_expired_data_for_org", {
         _org_id: params.organization_id,
         _source: "manual_per_org",
@@ -455,9 +455,7 @@ serve(async (req) => {
       if (!params.analyze_table) {
         return json(req, { error: "analyze_table é obrigatório", requestId }, 400);
       }
-      console.log(
-        `[${requestId}] manual analyze by ${userData.user.id} table=${params.analyze_table}`,
-      );
+      logger.info("manual analyze", { userId: userData.user.id, table: params.analyze_table });
       const { data, error } = await admin.rpc("run_manual_analyze", {
         _table_name: params.analyze_table,
       });
@@ -488,9 +486,7 @@ serve(async (req) => {
         return json(req, { error: "kill_pid é obrigatório", requestId }, 400);
       }
       const mode = params.kill_mode ?? "cancel";
-      console.log(
-        `[${requestId}] kill_backend pid=${params.kill_pid} mode=${mode} by ${userData.user.id}`,
-      );
+      logger.info("kill_backend", { pid: params.kill_pid, mode, userId: userData.user.id });
       const { data, error } = await admin.rpc("kill_backend", {
         _pid: params.kill_pid,
         _mode: mode,
@@ -501,9 +497,7 @@ serve(async (req) => {
 
     if (params.action === "check_lock_alerts") {
       const threshold = params.lock_threshold_ms ?? 30_000;
-      console.log(
-        `[${requestId}] check_lock_alerts threshold=${threshold}ms by ${userData.user.id}`,
-      );
+      logger.info("check_lock_alerts", { thresholdMs: threshold, userId: userData.user.id });
       const { data, error } = await admin.rpc("check_lock_alerts", {
         _threshold_ms: threshold,
       });
@@ -528,9 +522,7 @@ serve(async (req) => {
         return json(req, { error: "vacuum_table é obrigatório", requestId }, 400);
       }
       const mode = params.vacuum_mode ?? "standard";
-      console.log(
-        `[${requestId}] manual_vacuum table=${params.vacuum_table} mode=${mode} by ${userData.user.id}`,
-      );
+      logger.info("manual_vacuum", { table: params.vacuum_table, mode, userId: userData.user.id });
       const { data, error } = await admin.rpc("run_manual_vacuum", {
         _table_name: params.vacuum_table,
         _mode: mode,
@@ -540,7 +532,7 @@ serve(async (req) => {
     }
 
     if (params.action === "check_replication_slot_alerts") {
-      console.log(`[${requestId}] check_replication_slot_alerts by ${userData.user.id}`);
+      logger.info("check_replication_slot_alerts", { userId: userData.user.id });
       const { data, error } = await admin.rpc("check_replication_slot_alerts", {
         _max_retained_bytes: 1073741824,
       });
@@ -549,7 +541,7 @@ serve(async (req) => {
     }
 
     // cleanup
-    console.log(`[${requestId}] manual cleanup requested by ${userData.user.id}`);
+    logger.info("manual cleanup requested", { userId: userData.user.id });
     const { data, error } = await admin.rpc("cleanup_expired_data", {
       _audit_retention_days: params.audit_retention_days ?? 180,
       _notifications_read_retention_days: params.notifications_read_retention_days ?? 90,
@@ -560,7 +552,7 @@ serve(async (req) => {
     if (error) return json(req, sanitizeDbError(error, requestId), 500);
     return json(req, { ok: true, result: data, requestId });
   } catch (e) {
-    console.error(`[${requestId}] fatal:`, e);
+    logger.error("fatal:", { detail: e });
     return json(req, { error: "Erro interno", requestId }, 500);
   }
 });

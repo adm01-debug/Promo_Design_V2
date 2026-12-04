@@ -12,6 +12,7 @@ import {
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 
+import { createLogger, logger as rootLogger } from "../_shared/logger.ts";
 const BodySchema = z.object({
   assetId: z.string().uuid(),
   filePath: z.string().min(1),
@@ -44,10 +45,10 @@ async function fetchWithRetry(
       if (response.ok || (response.status < 500 && response.status !== 429)) {
         return response;
       }
-      console.warn(`Fetch attempt ${i + 1} failed with status ${response.status}. Retrying...`);
+      rootLogger.warn("fetch attempt failed", { attempt: i + 1, status: response.status });
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
-      console.warn(`Fetch attempt ${i + 1} threw error: ${lastError.message}. Retrying...`);
+      rootLogger.warn("fetch attempt threw", { attempt: i + 1, error: lastError.message });
     }
     if (i < maxRetries - 1) {
       const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
@@ -61,13 +62,15 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
 
   const requestId = req.headers.get("X-Request-Id") || crypto.randomUUID();
-  console.log(`[${requestId}] asset-ocr started`);
+
+  const logger = createLogger(requestId);
+  logger.info("asset-ocr started");
 
   try {
     // Auth
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      console.warn(`[${requestId}] Unauthorized: missing bearer token`);
+      logger.warn("Unauthorized: missing bearer token");
       return jsonResponse({ error: "Não autorizado", requestId }, 401, req);
     }
 
@@ -75,7 +78,7 @@ serve(async (req) => {
     const raw = await req.json().catch(() => null);
     const parsed = BodySchema.safeParse(raw);
     if (!parsed.success) {
-      console.warn(`[${requestId}] Invalid parameters:`, parsed.error.flatten());
+      logger.warn("Invalid parameters:", { detail: parsed.error.flatten() });
       return jsonResponse(
         { error: "Parâmetros inválidos", details: parsed.error.flatten(), requestId },
         400,
@@ -89,7 +92,7 @@ serve(async (req) => {
     const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const aiApiKey = getAiApiKey();
     if (!aiApiKey) {
-      console.error(`[${requestId}] OPENROUTER_API_KEY is missing`);
+      logger.error("OPENROUTER_API_KEY is missing");
       return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
     }
 
@@ -99,7 +102,7 @@ serve(async (req) => {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) {
-      console.warn(`[${requestId}] Invalid session:`, userErr);
+      logger.warn("Invalid session:", { detail: userErr });
       return jsonResponse({ error: "Sessão inválida", requestId }, 401, req);
     }
 
@@ -113,12 +116,12 @@ serve(async (req) => {
       .eq("id", assetId)
       .maybeSingle();
     if (assetErr || !asset) {
-      console.warn(`[${requestId}] Asset not found or permission denied: ${assetId}`, assetErr);
+      logger.warn("Asset not found or permission denied", { assetId, error: assetErr });
       return jsonResponse({ error: "Asset não encontrado ou sem permissão", requestId }, 404, req);
     }
 
     if (!mimeType.startsWith("image/")) {
-      console.log(`[${requestId}] Skipping non-image mime type: ${mimeType}`);
+      logger.info("Skipping non-image mime type", { mimeType });
       await adminClient
         .from("assets")
         .update({ ocr_status: "skipped", ocr_text: null })
@@ -149,16 +152,14 @@ serve(async (req) => {
       .createSignedUrl(filePath, 60 * 60);
 
     if (signErr || !signed) {
-      console.error(`[${requestId}] Failed to generate signed URL:`, signErr);
+      logger.error("Failed to generate signed URL:", { detail: signErr });
       await adminClient.from("assets").update({ ocr_status: "failed" }).eq("id", assetId);
       return jsonResponse({ error: "Falha ao gerar URL assinada", requestId }, 500, req);
     }
 
     const imgRes = await fetchWithRetry(signed.signedUrl);
     if (!imgRes.ok) {
-      console.error(
-        `[${requestId}] Failed to download image from signed URL. Status: ${imgRes.status}`,
-      );
+      logger.error("Failed to download image from signed URL", { status: imgRes.status });
       await adminClient.from("assets").update({ ocr_status: "failed" }).eq("id", assetId);
       return jsonResponse({ error: "Falha ao baixar imagem", requestId }, 500, req);
     }
@@ -219,7 +220,7 @@ serve(async (req) => {
 
     if (!aiRes.ok) {
       const errText = await aiRes.text().catch(() => "");
-      console.error(`[${requestId}] AI gateway error:`, aiRes.status, errText);
+      logger.error("AI gateway error:", { detail: aiRes.status, errText });
       await adminClient.from("assets").update({ ocr_status: "failed" }).eq("id", assetId);
       if (aiRes.status === 429) {
         return jsonResponse(
@@ -267,7 +268,7 @@ serve(async (req) => {
         extractedText = typeof args.text === "string" ? args.text : "";
         hasText = Boolean(args.has_text) && extractedText.trim().length > 0;
       } catch (e) {
-        console.error("Falha ao parsear tool_call args:", e);
+        logger.error("Falha ao parsear tool_call args", { error: e });
       }
     }
 
@@ -279,22 +280,23 @@ serve(async (req) => {
       .update({ ocr_text: finalText, ocr_status: "done" })
       .eq("id", assetId);
     if (updErr) {
-      console.error(`[${requestId}] Failed to save OCR:`, updErr);
+      logger.error("Failed to save OCR:", { detail: updErr });
       await adminClient.from("assets").update({ ocr_status: "failed" }).eq("id", assetId);
       return jsonResponse({ error: "Falha ao salvar texto extraído", requestId }, 500, req);
     }
 
     const executionTimeMs = Date.now() - startTimestamp;
-    console.log(
-      `[${requestId}] asset-ocr completed successfully. Text length: ${finalText?.length ?? 0}. Duration: ${executionTimeMs}ms`,
-    );
+    logger.info("asset-ocr completed", {
+      textLength: finalText?.length ?? 0,
+      durationMs: executionTimeMs,
+    });
     return jsonResponse(
       { ok: true, length: finalText?.length ?? 0, hasText, requestId, executionTimeMs },
       200,
       req,
     );
   } catch (e) {
-    console.error(`[${requestId}] asset-ocr fatal error:`, e);
+    logger.error("asset-ocr fatal error:", { detail: e });
     return jsonResponse({ error: "Erro interno", requestId }, 500, req);
   }
 });

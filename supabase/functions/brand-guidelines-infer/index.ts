@@ -7,6 +7,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
 import { z } from "npm:zod@4.6.7";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { createLogger } from "../_shared/logger.ts";
 import {
   AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
@@ -52,6 +53,7 @@ function jsonResponse(body: unknown, status: number, req: Request): Response {
 Deno.serve(async (req) => {
   const requestId = crypto.randomUUID();
 
+  const logger = createLogger(requestId);
   if (req.method === "OPTIONS") return corsPreflight(req);
   if (req.method !== "POST")
     return jsonResponse({ error: "Method not allowed", requestId }, 405, req);
@@ -166,7 +168,7 @@ Deno.serve(async (req) => {
 
     const apiKey = getAiApiKey();
     if (!apiKey) {
-      console.error(`[${requestId}] OPENROUTER_API_KEY missing`);
+      logger.error("OPENROUTER_API_KEY missing");
       return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
     }
 
@@ -201,7 +203,7 @@ Deno.serve(async (req) => {
 
     if (!aiResp.ok) {
       const errBody = await aiResp.text();
-      console.error(`[${requestId}] AI gateway error [${aiResp.status}]: ${errBody}`);
+      logger.error("AI gateway error", { status: aiResp.status, body: errBody });
       const status = aiResp.status === 402 ? 402 : aiResp.status === 429 ? 429 : 502;
       return jsonResponse(
         { error: "AI request failed", status: aiResp.status, details: errBody, requestId },
@@ -218,13 +220,13 @@ Deno.serve(async (req) => {
     try {
       proposalRaw = JSON.parse(rawContent);
     } catch {
-      console.error(`[${requestId}] AI returned non-JSON:`, rawContent.slice(0, 200));
+      logger.error("AI returned non-JSON:", { detail: rawContent.slice(0, 200) });
       return jsonResponse({ error: "IA retornou formato inválido", requestId }, 502, req);
     }
 
     const proposal = ProposalSchema.safeParse(proposalRaw);
     if (!proposal.success) {
-      console.error(`[${requestId}] Proposal validation failed:`, proposal.error.flatten());
+      logger.error("Proposal validation failed:", { detail: proposal.error.flatten() });
       return jsonResponse(
         {
           error: "Proposta da IA falhou validação",
@@ -247,7 +249,7 @@ Deno.serve(async (req) => {
         cost_usd: 0,
       })
       .then(({ error: e }: { error: { message: string } | null }) => {
-        if (e) console.warn(`[${requestId}] ai_usage_log insert failed:`, e.message);
+        if (e) logger.warn("ai_usage_log insert failed:", { detail: e.message });
       });
 
     // Snapshot das guidelines atuais + diff/confidence para o histórico
@@ -358,7 +360,7 @@ Deno.serve(async (req) => {
       req,
     );
   } catch (err) {
-    console.error(`[${requestId}] Unhandled error:`, err);
+    logger.error("Unhandled error:", { detail: err });
     const message = err instanceof Error ? err.message : "Unknown error";
     return jsonResponse({ error: "Erro interno", details: message, requestId }, 500, req);
   }

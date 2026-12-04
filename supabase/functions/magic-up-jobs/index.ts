@@ -12,6 +12,7 @@ import { z } from "npm:zod@4.6.7";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
+import { createLogger } from "../_shared/logger.ts";
 import {
   AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
@@ -129,6 +130,7 @@ Deno.serve(async (req) => {
 
   // Correlation-id: o mesmo id aparece no log e na resposta 429/erro (BACKEND_AUDIT_REPORT 4.2).
   const requestId = req.headers.get("X-Request-Id") || crypto.randomUUID();
+  const logger = createLogger(requestId);
   if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
 
   const authHeader = req.headers.get("Authorization");
@@ -268,7 +270,7 @@ Deno.serve(async (req) => {
     } catch (err) {
       status = "failed";
       errorMessage = err instanceof Error ? err.message : "Falha desconhecida ao gerar imagem";
-      console.error(`[${requestId}] magic-up job ${job.id} falhou: ${errorMessage}`);
+      logger.error("magic-up job falhou", { jobId: job.id, error: errorMessage });
       errorMessage = err instanceof Error ? err.message : "Falha desconhecida ao gerar imagem";
     }
 
