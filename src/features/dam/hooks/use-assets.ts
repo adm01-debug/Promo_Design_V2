@@ -93,6 +93,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
     gcTime: 5 * 60_000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
+      if (!organizationId) throw new Error("missing_scope");
       const sortBy = filters.sortBy ?? "created_at";
       const sortDir = filters.sortDir ?? "desc";
       const hasPagination = typeof filters.pageSize === "number" && filters.pageSize > 0;
@@ -107,7 +108,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
         const limit = hasPagination ? pageSize : 1000;
         const offset = hasPagination ? (page - 1) * pageSize : 0;
         const rpcArgs: Database["public"]["Functions"]["search_assets_ranked"]["Args"] = {
-          _org_id: organizationId!,
+          _org_id: organizationId,
           _query: effectiveSearch,
           _tags_mode: filters.tagsMode ?? "all",
           _include_archived: filters.archivedOnly ? true : (filters.includeArchived ?? false),
@@ -138,7 +139,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
       let q = supabase
         .from("assets")
         .select("*", hasPagination ? { count: "exact" } : {})
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order(sortBy === "relevance" ? "created_at" : sortBy, { ascending: sortDir === "asc" });
       if (filters.archivedOnly) {
         q = q.eq("is_archived", true);
@@ -180,9 +181,10 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
 
   const create = useMutation({
     mutationFn: async (input: AssetInsert) => {
+      if (!user) throw new Error("Sessao ausente");
       const { data, error } = await supabase
         .from("assets")
-        .insert({ ...input, created_by: user!.id })
+        .insert({ ...input, created_by: user.id })
         .select()
         .single();
       if (error) throw error;
@@ -350,10 +352,11 @@ export function useLatestAssetVersion(assetId: string | null) {
     queryKey: ["asset-latest", assetId],
     enabled: !!assetId,
     queryFn: async () => {
+      if (!assetId) throw new Error("missing_scope");
       const { data: current, error: e1 } = await supabase
         .from("assets")
         .select("*")
-        .eq("id", assetId!)
+        .eq("id", assetId)
         .maybeSingle();
       if (e1) throw e1;
       if (!current) return { current: null, latest: null, hasUpdate: false };

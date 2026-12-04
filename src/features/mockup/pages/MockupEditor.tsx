@@ -263,7 +263,7 @@ const MockupEditor = () => {
   }, []);
 
   const currentPlacement = placements[activeView] || INITIAL_PLACEMENT;
-  const currentView = VIEWS.find((v) => v.id === activeView)!;
+  const currentView = VIEWS.find((v) => v.id === activeView) ?? VIEWS[0];
   const viewAreaW = (currentView.areaPercent.w / 100) * VIRTUAL_CANVAS_SIZE;
   const viewAreaH = (currentView.areaPercent.h / 100) * VIRTUAL_CANVAS_SIZE;
 

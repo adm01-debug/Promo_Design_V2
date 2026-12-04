@@ -65,8 +65,9 @@ export function useRemixOriginTimeseries(organizationId: string | null, days = 3
     enabled: !!organizationId,
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<RemixOriginSeries> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase.rpc("get_remix_origin_timeseries", {
-        _org_id: organizationId!,
+        _org_id: organizationId,
         _days: days,
       });
       if (error) throw error;

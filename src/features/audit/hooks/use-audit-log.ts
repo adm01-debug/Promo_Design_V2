@@ -47,7 +47,7 @@ interface AuditQueryBuilder {
 
 function applyFilters<Q>(query: Q, f: AuditFilters): Q {
   let q = query as unknown as AuditQueryBuilder;
-  q = q.eq("organization_id", f.organizationId!);
+  q = q.eq("organization_id", f.organizationId);
   if (f.from) q = q.gte("created_at", f.from);
   if (f.to) q = q.lte("created_at", f.to);
   if (f.actions && f.actions.length > 0 && f.actions.length < 3) {
@@ -109,10 +109,11 @@ export function useAuditDistinctTables(organizationId: string | null) {
     enabled: !!organizationId,
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<string[]> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_log")
         .select("table_name")
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order("table_name", { ascending: true })
         .limit(2000);
       if (error) throw error;
@@ -144,12 +145,13 @@ export function useAuditEvent(eventId: string | undefined) {
     queryKey: ["audit-event", eventId],
     enabled: !!eventId,
     queryFn: async (): Promise<AuditEntryFull> => {
+      if (!eventId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_log")
         .select(
           "id, organization_id, user_id, table_name, record_id, action, created_at, old_values, new_values, ip_address, user_agent",
         )
-        .eq("id", eventId!)
+        .eq("id", eventId)
         .maybeSingle();
       if (error) throw error;
       if (!data) throw new Error("Evento não encontrado");
@@ -166,11 +168,12 @@ export function useAuditRecordHistory(
     queryKey: ["audit-record-history", tableName, recordId],
     enabled: !!tableName && !!recordId,
     queryFn: async (): Promise<AuditEntry[]> => {
+      if (!tableName || !recordId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("audit_log")
         .select("id, user_id, table_name, record_id, action, created_at, old_values, new_values")
-        .eq("table_name", tableName!)
-        .eq("record_id", recordId!)
+        .eq("table_name", tableName)
+        .eq("record_id", recordId)
         .order("created_at", { ascending: false })
         .limit(20);
       if (error) throw error;

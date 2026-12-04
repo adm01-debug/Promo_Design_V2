@@ -222,7 +222,8 @@ const AuditLogPage = () => {
                 setFilters(s);
                 if (opts?.pageSize) setPageSize(opts.pageSize);
                 if (typeof opts?.page === "number" && opts.page > 0) {
-                  setTimeout(() => setPage(opts.page!), 0);
+                  const nextPage = opts.page;
+                  setTimeout(() => setPage(nextPage), 0);
                 }
               }}
             />
@@ -369,7 +370,7 @@ const AuditLogPage = () => {
                       <TableCell>
                         {e.record_id ? (
                           <button
-                            onClick={() => copyId(e.record_id!)}
+                            onClick={() => e.record_id && copyId(e.record_id)}
                             className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
                             title="Copiar ID"
                           >

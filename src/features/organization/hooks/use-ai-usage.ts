@@ -24,6 +24,7 @@ export function useAiUsage(organizationId: string | null | undefined) {
     enabled: !!organizationId,
     staleTime: 60_000,
     queryFn: async () => {
+      if (!organizationId) throw new Error("missing_scope");
       const monthStart = new Date();
       monthStart.setDate(1);
       monthStart.setHours(0, 0, 0, 0);
@@ -32,13 +33,13 @@ export function useAiUsage(organizationId: string | null | undefined) {
         supabase
           .from("ai_usage_log")
           .select("feature_name, model_name, tokens_in, tokens_out, cost_estimate, created_at")
-          .eq("organization_id", organizationId!)
+          .eq("organization_id", organizationId)
           .gte("created_at", monthStart.toISOString())
           .order("created_at", { ascending: true }),
         supabase
           .from("organizations")
           .select("ai_monthly_quota")
-          .eq("id", organizationId!)
+          .eq("id", organizationId)
           .maybeSingle(),
       ]);
 

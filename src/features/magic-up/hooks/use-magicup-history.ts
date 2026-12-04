@@ -51,8 +51,9 @@ export function useMagicUpHistory() {
 
   const addMutation = useMutation({
     mutationFn: async (entry: Omit<MagicUpHistoryItem, "id" | "createdAt" | "favorite">) => {
+      if (!user) throw new Error("Sessao ausente");
       const { error } = await supabase.from("magicup_history").insert({
-        user_id: user!.id,
+        user_id: user.id,
         prompt: entry.prompt,
         image_url: entry.imageUrl,
         product_name: entry.productName || null,

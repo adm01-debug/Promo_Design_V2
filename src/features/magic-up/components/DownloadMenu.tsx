@@ -36,7 +36,7 @@ async function downloadAs(url: string, fileName: string, format: "png" | "jpg") 
     await new Promise<void>((resolve, reject) => {
       img.onload = () => resolve();
       img.onerror = () => reject(new Error("image_load_failed"));
-      img.src = srcObjectUrl!;
+      if (srcObjectUrl) img.src = srcObjectUrl;
     });
 
     canvas.width = img.naturalWidth;

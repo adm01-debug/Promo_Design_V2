@@ -221,7 +221,9 @@ const AuditEventDetailPage = () => {
                     variant="ghost"
                     className="h-6 w-6 shrink-0"
                     aria-label="Copiar record id"
-                    onClick={() => navigator.clipboard.writeText(event.record_id!)}
+                    onClick={() =>
+                      event.record_id && navigator.clipboard.writeText(event.record_id)
+                    }
                   >
                     <Copy className="h-3 w-3" />
                   </Button>

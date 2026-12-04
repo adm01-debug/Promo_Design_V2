@@ -93,11 +93,12 @@ export function useSavedSearches(orgId: string | null, userId: string | null) {
     queryKey,
     enabled,
     queryFn: async (): Promise<SavedSearch[]> => {
+      if (!orgId || !userId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("dam_saved_searches")
         .select("*")
-        .eq("organization_id", orgId!)
-        .eq("user_id", userId!)
+        .eq("organization_id", orgId)
+        .eq("user_id", userId)
         .order("is_pinned", { ascending: false })
         .order("created_at", { ascending: false });
       if (error) throw error;

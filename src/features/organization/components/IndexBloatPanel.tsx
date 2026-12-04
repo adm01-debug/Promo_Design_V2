@@ -68,7 +68,7 @@ export function IndexBloatPanel() {
           </p>
         ) : (
           <div className="space-y-1.5">
-            {query.data!.map((r) => (
+            {(query.data ?? []).map((r) => (
               <div
                 key={`${r.schema_name}.${r.index_name}`}
                 className="flex items-center justify-between gap-2 p-2 rounded-md border text-xs"
@@ -114,7 +114,7 @@ export function IndexBloatPanel() {
               </div>
             ))}
             <p className="text-[10px] text-muted-foreground pt-2">
-              {query.data!.some((r) => r.is_estimated)
+              {(query.data ?? []).some((r) => r.is_estimated)
                 ? "Medição real indisponível (extensão pgstattuple ausente); os valores aparecem como “não medido”."
                 : "Medido via pgstattuple/pgstatindex: páginas mortas e espaço livre por índice. Rode "}
               <code className="font-mono">REINDEX INDEX CONCURRENTLY</code> em índices grandes com

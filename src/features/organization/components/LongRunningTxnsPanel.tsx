@@ -175,7 +175,7 @@ export function LongRunningTxnsPanel() {
         </div>
       ) : (
         <div className="space-y-2 max-h-[500px] overflow-y-auto">
-          {data!.transactions.map((t) => (
+          {(data?.transactions ?? []).map((t) => (
             <div
               key={t.pid}
               className={`p-3 rounded-md border ${

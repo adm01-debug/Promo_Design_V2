@@ -86,7 +86,8 @@ export function useVideoGeneration() {
       return data;
     },
     onSuccess: (data) => {
-      const job = data.job!;
+      const job = data.job;
+      if (!job) throw new Error("job_missing");
       setJobId(job.id);
       setAttempt(0);
       queryClient.invalidateQueries({ queryKey: ["videos"] });

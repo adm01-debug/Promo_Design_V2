@@ -141,10 +141,11 @@ export function CompareGrid({ assets, onRemove }: Props) {
   };
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
-      if (!dragRef.current) return;
-      const dx = e.clientX - dragRef.current.x;
-      const dy = e.clientY - dragRef.current.y;
-      setTransform((t) => ({ ...t, tx: dragRef.current!.tx + dx, ty: dragRef.current!.ty + dy }));
+      const drag = dragRef.current;
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      setTransform((t) => ({ ...t, tx: drag.tx + dx, ty: drag.ty + dy }));
     };
     const onUp = () => {
       dragRef.current = null;

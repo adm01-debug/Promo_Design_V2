@@ -152,7 +152,7 @@ export function AssetUploadDialog({
 
       const pages =
         !isVersionMode && entry.kind === "pdf" && (entry.pdfPages?.length ?? 0) > 1
-          ? entry.pdfPages!
+          ? (entry.pdfPages ?? [])
           : [entry.pdfPage ?? 1];
 
       try {

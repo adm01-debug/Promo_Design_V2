@@ -1,5 +1,6 @@
 import { loadImageWithFallback } from "./canvas-utils";
 import { generateApprovalPdf } from "./pdf-export";
+import { get2dContext } from "./canvas-context";
 
 export type ExportFormat = "png" | "jpeg" | "webp";
 export type BlendMode = "normal" | "multiply" | "screen" | "overlay" | "darken" | "color-burn";
@@ -69,7 +70,7 @@ export async function renderMultiViewCanvas(options: ExportOptions): Promise<HTM
 
   canvas.width = size * 2;
   canvas.height = size * 2;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = get2dContext(canvas);
 
   // High quality settings
   ctx.imageSmoothingEnabled = true;

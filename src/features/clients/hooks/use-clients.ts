@@ -36,10 +36,11 @@ export function useClients(organizationId: string | null) {
     queryKey: ["clients", organizationId],
     enabled: !!organizationId,
     queryFn: async (): Promise<Client[]> => {
+      if (!organizationId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("clients")
         .select("*")
-        .eq("organization_id", organizationId!)
+        .eq("organization_id", organizationId)
         .order("name");
       if (error) throw error;
       return (data ?? []) as Client[];

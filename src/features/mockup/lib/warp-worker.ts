@@ -4,6 +4,7 @@
  * Handles heavy image processing (warping, shading, transformations)
  * outside the main thread to prevent UI freezing.
  */
+import { get2dContext } from "./canvas-context";
 
 self.onmessage = async (e: MessageEvent) => {
   const { type, payload } = e.data;
@@ -28,7 +29,7 @@ self.onmessage = async (e: MessageEvent) => {
 
       // 1. Initial transformations (Rotate/Flip)
       const tempCanvas = new OffscreenCanvas(width, height);
-      const tempCtx = tempCanvas.getContext("2d")!;
+      const tempCtx = get2dContext(tempCanvas);
       tempCtx.save();
       tempCtx.translate(width / 2, height / 2);
       tempCtx.rotate((rotation * Math.PI) / 180);

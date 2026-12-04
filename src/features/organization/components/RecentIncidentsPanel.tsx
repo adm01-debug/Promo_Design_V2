@@ -185,7 +185,7 @@ export function RecentIncidentsPanel() {
 
           {Object.keys(data?.counts_by_type ?? {}).length > 0 && (
             <div className="flex flex-wrap gap-2 pt-2">
-              {Object.entries(data!.counts_by_type).map(([type, count]) => (
+              {Object.entries(data?.counts_by_type ?? {}).map(([type, count]) => (
                 <Badge key={type} variant="outline" className={EVENT_TONE[type] ?? ""}>
                   {EVENT_LABELS[type] ?? type}: {count}
                 </Badge>
@@ -199,7 +199,7 @@ export function RecentIncidentsPanel() {
                 Falhas de manutenção
               </h4>
               <div className="space-y-1.5 max-h-64 overflow-y-auto">
-                {data!.maintenance_errors.map((row) => (
+                {(data?.maintenance_errors ?? []).map((row) => (
                   <div
                     key={row.id}
                     className="flex items-start justify-between gap-3 p-2.5 rounded-md border border-destructive/20 bg-destructive/5"
@@ -236,10 +236,10 @@ export function RecentIncidentsPanel() {
           {(data?.alerts.length ?? 0) > 0 && (
             <div className="space-y-2 pt-2">
               <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                Alertas ({data!.alerts.length})
+                Alertas ({data?.alerts.length ?? 0})
               </h4>
               <div className="space-y-1.5 max-h-64 overflow-y-auto">
-                {data!.alerts.map((row) => (
+                {(data?.alerts ?? []).map((row) => (
                   <div
                     key={row.id}
                     className="flex items-start justify-between gap-3 p-2.5 rounded-md border bg-card/50"

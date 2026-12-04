@@ -130,7 +130,7 @@ const MagicUpHistory = () => {
   const clearFavoritesFilter = useCallback(() => setFilterFavorites(false), []);
 
   const productNames = useMemo(
-    () => Array.from(new Set(items.filter((i) => i.productName).map((i) => i.productName!))).sort(),
+    () => Array.from(new Set(items.flatMap((i) => (i.productName ? [i.productName] : [])))).sort(),
     [items],
   );
 

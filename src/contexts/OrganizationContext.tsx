@@ -62,10 +62,12 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
     queryKey: ["org-memberships", user?.id],
     enabled: !!user,
     queryFn: async (): Promise<OrgMembership[]> => {
+      const userId = user?.id;
+      if (!userId) return [];
       const { data, error } = await supabase
         .from("organization_members")
         .select("id, organization_id, user_id, role, created_at, organizations(*)")
-        .eq("user_id", user!.id);
+        .eq("user_id", userId);
       if (error) throw error;
       return (data ?? []) as unknown as OrgMembership[];
     },

@@ -140,7 +140,8 @@ export function StorageProjectionPanel() {
                     </Badge>
                     {alertClose && (
                       <Badge variant="destructive" className="text-[9px] h-4 px-1 shrink-0 gap-0.5">
-                        <AlertTriangle className="h-2.5 w-2.5" /> 1GB em {Math.round(p.daysTo1GB!)}d
+                        <AlertTriangle className="h-2.5 w-2.5" /> 1GB em{" "}
+                        {Math.round(p.daysTo1GB ?? 0)}d
                       </Badge>
                     )}
                   </div>

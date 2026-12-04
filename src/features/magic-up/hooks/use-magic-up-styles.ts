@@ -27,10 +27,11 @@ export function useMagicUpStyles() {
     queryKey,
     enabled,
     queryFn: async (): Promise<MagicUpStyle[]> => {
+      if (!currentOrgId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("magic_up_styles")
         .select("*")
-        .eq("organization_id", currentOrgId!)
+        .eq("organization_id", currentOrgId)
         .order("name", { ascending: true })
         .limit(MAGIC_UP_STYLE_LIMIT);
       if (error) throw error;

@@ -27,10 +27,11 @@ export function useClientContacts(clientId: string | null, organizationId: strin
     queryKey,
     enabled: !!clientId,
     queryFn: async (): Promise<ClientContact[]> => {
+      if (!clientId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("client_contacts")
         .select("*")
-        .eq("client_id", clientId!)
+        .eq("client_id", clientId)
         .order("is_primary", { ascending: false })
         .order("name");
       if (error) throw error;
@@ -43,10 +44,11 @@ export function useClientContacts(clientId: string | null, organizationId: strin
   // A tabela nao tem constraint de unicidade para `is_primary`, entao a
   // exclusividade do contato principal e garantida aqui antes de marcá-lo.
   const clearOtherPrimaries = async (keepId: string | null) => {
+    if (!clientId) throw new Error("missing_scope");
     const zeros = supabase
       .from("client_contacts")
       .update({ is_primary: false })
-      .eq("client_id", clientId!)
+      .eq("client_id", clientId)
       .eq("is_primary", true);
     const { error } = keepId ? await zeros.neq("id", keepId) : await zeros;
     if (error) throw error;

@@ -21,6 +21,7 @@ import {
   BLEND_MODES,
 } from "./use-mockup-editor-types";
 import { useMockupAIActions } from "./use-mockup-ai-actions";
+import { get2dContext } from "@/features/mockup/lib/canvas-context";
 
 export { INITIAL_PLACEMENT, BLEND_MODES };
 export type { Placement, HistoryEntry, BlendMode, ExportFormat };
@@ -377,7 +378,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
         const canvas = document.createElement("canvas");
         canvas.width = 2400;
         canvas.height = 2400;
-        const ctx = canvas.getContext("2d")!;
+        const ctx = get2dContext(canvas);
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, 2400, 2400);
         const scale = 2400 / Math.max(productImg.width, productImg.height);

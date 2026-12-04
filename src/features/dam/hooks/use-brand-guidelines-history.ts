@@ -70,12 +70,13 @@ export function useBrandGuidelinesHistory(organizationId: string | null, clientI
     queryKey: ["brand_history", clientId],
     enabled: !!organizationId && !!clientId,
     queryFn: async () => {
+      if (!clientId) throw new Error("missing_scope");
       const { data, error } = await supabase
         .from("brand_guidelines_history")
         .select(
           "id, brand_guideline_id, organization_id, client_id, snapshot, change_summary, version, created_at",
         )
-        .eq("client_id", clientId!)
+        .eq("client_id", clientId)
         .order("version", { ascending: false });
       if (error) throw error;
       return (data ?? []).map((r) => ({ ...r, guidelines: parseSnapshot(r.snapshot) }));
@@ -89,7 +90,7 @@ export function useBrandGuidelinesHistory(organizationId: string | null, clientI
       const { data: rows, error: readErr } = await supabase
         .from("brand_guidelines_history")
         .select("snapshot")
-        .eq("client_id", clientId!)
+        .eq("client_id", clientId)
         .eq("version", version)
         .maybeSingle();
       if (readErr) throw readErr;
@@ -106,8 +107,8 @@ export function useBrandGuidelinesHistory(organizationId: string | null, clientI
           logo_asset_id: snap.logo_asset_id,
           notes: snap.notes,
         })
-        .eq("client_id", clientId!)
-        .eq("organization_id", organizationId!);
+        .eq("client_id", clientId)
+        .eq("organization_id", organizationId);
       if (error) throw error;
     },
     onSuccess: () => {

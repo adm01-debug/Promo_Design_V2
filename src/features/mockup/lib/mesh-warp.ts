@@ -7,6 +7,7 @@
  */
 
 import type { SurfaceType } from "./canvas-utils";
+import { get2dContext } from "./canvas-context";
 
 export interface WarpConfig {
   /** Number of vertical strips (more = smoother, slower) */
@@ -96,7 +97,7 @@ export function applyMeshWarp(
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
-    const ctx = canvas.getContext("2d")!;
+    const ctx = get2dContext(canvas);
     ctx.drawImage(source, 0, 0, width, height);
     return canvas;
   }
@@ -104,7 +105,7 @@ export function applyMeshWarp(
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = get2dContext(canvas);
 
   const strips = config.strips;
   const stripW = width / strips;
@@ -286,7 +287,7 @@ export function getWarpedPreview(
       const tempCanvas = document.createElement("canvas");
       tempCanvas.width = width;
       tempCanvas.height = height;
-      const tempCtx = tempCanvas.getContext("2d")!;
+      const tempCtx = get2dContext(tempCanvas);
 
       tempCtx.save();
       tempCtx.translate(width / 2, height / 2);
@@ -355,7 +356,7 @@ export async function getWarpedPreviewWorker(
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext("2d")!;
+        const ctx = get2dContext(canvas);
         ctx.drawImage(resultBitmap, 0, 0);
         const dataUrl = canvas.toDataURL("image/png");
 
