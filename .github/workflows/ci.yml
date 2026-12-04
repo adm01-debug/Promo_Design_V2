@@ -281,12 +281,16 @@ jobs:
           sudo apt-get install -y pandoc texlive-latex-base texlive-fonts-recommended texlive-extra-utils texlive-latex-extra
       - name: Generate PDF from Markdown
         run: |
-          mkdir -p docs
-          if [ -f docs/enterprise-audit-report.md ]; then
-            pandoc docs/enterprise-audit-report.md -o docs/audit_report.pdf --pdf-engine=pdflatex
-          else
-            echo "docs/enterprise-audit-report.md not found — skipping PDF generation."
+          set -euo pipefail
+          if [ ! -f docs/enterprise-audit-report.md ]; then
+            echo "docs/enterprise-audit-report.md not found - skipping PDF generation."
+            exit 0
           fi
+          # pdflatex nao aceita emoji nem PT-BR cru: scripts/build-audit-pdf.sh
+          # troca os simbolos por texto (o markdown fica intacto) e injeta
+          # inputenc/fontenc no preamble, sem alterar o documento fonte.
+          bash scripts/build-audit-pdf.sh docs/enterprise-audit-report.md docs/audit_report.pdf
+
       - name: Commit and push PDF
         run: |
           if [ ! -f docs/audit_report.pdf ]; then exit 0; fi
