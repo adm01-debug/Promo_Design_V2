@@ -1,4 +1,4 @@
-import { useState, useMemo, useDeferredValue } from "react";
+import { useState, useEffect, useDeferredValue } from "react";
 import { motion } from "framer-motion";
 import { Package, Plus, Search, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,8 +19,21 @@ import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 
 const CatalogPage = () => {
+  const [search, setSearch] = useState("");
+  const [catFilter, setCatFilter] = useState("all");
+  const [page, setPage] = useState(1);
+  const deferredSearch = useDeferredValue(search);
+  const deferredCatFilter = useDeferredValue(catFilter);
+
+  // Filtro e busca rodam no banco; a pagina volta a 1 quando o filtro muda.
+  useEffect(() => {
+    setPage(1);
+  }, [deferredSearch, deferredCatFilter]);
+
   const {
     products,
+    total,
+    pageCount,
     categories,
     isLoading,
     addProduct,
@@ -28,9 +41,11 @@ const CatalogPage = () => {
     deleteProduct,
     addCategory,
     deleteCategory,
-  } = useCatalog();
-  const [search, setSearch] = useState("");
-  const [catFilter, setCatFilter] = useState("all");
+  } = useCatalog({
+    search: deferredSearch,
+    categoryId: deferredCatFilter,
+    page,
+  });
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
@@ -38,16 +53,8 @@ const CatalogPage = () => {
   const [newCatName, setNewCatName] = useState("");
   const [newCatDesc, setNewCatDesc] = useState("");
 
-  const deferredSearch = useDeferredValue(search);
-  const deferredCatFilter = useDeferredValue(catFilter);
-  const filtered = useMemo(() => {
-    const q = deferredSearch.toLowerCase();
-    return products
-      .filter((p) => deferredCatFilter === "all" || p.categoryId === deferredCatFilter)
-      .filter(
-        (p) => p.name.toLowerCase().includes(q) || (p.sku && p.sku.toLowerCase().includes(q)),
-      );
-  }, [products, deferredSearch, deferredCatFilter]);
+  // A busca e a categoria ja vem filtradas do banco; nao re-filtra no cliente.
+  const filtered = products;
 
   const openNew = () => {
     setEditingId(null);
@@ -153,8 +160,8 @@ const CatalogPage = () => {
             Catálogo de Produtos
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            {products.length} produto{products.length !== 1 ? "s" : ""} cadastrado
-            {products.length !== 1 ? "s" : ""}
+            {total} produto{total !== 1 ? "s" : ""} cadastrado{total !== 1 ? "s" : ""}
+            {pageCount > 1 ? ` · página ${page} de ${pageCount}` : ""}
           </p>
         </div>
         <div className="flex gap-2">
@@ -208,6 +215,30 @@ const CatalogPage = () => {
         onDelete={handleDelete}
         onToggleActive={handleToggleActive}
       />
+
+      {pageCount > 1 && (
+        <div className="flex items-center justify-center gap-3">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={page <= 1}
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+          >
+            Anterior
+          </Button>
+          <span className="text-sm text-muted-foreground">
+            {page} / {pageCount}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={page >= pageCount}
+            onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+          >
+            Próxima
+          </Button>
+        </div>
+      )}
 
       <ProductFormDialog
         open={dialogOpen}
