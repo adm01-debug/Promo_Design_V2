@@ -10,6 +10,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
 import {
   AI_CHAT_COMPLETIONS_URL,
@@ -64,7 +65,7 @@ type Json = Record<string, unknown>;
 function json(req: Request, body: Json, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...getCorsHeaders(req), "Content-Type": "application/json" },
+    headers: jsonHeadersWithRequestId(req, resolveRequestId(req)),
   });
 }
 

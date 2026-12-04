@@ -27,3 +27,20 @@ export function jsonWith(req: Request, requestId: string) {
       },
     });
 }
+
+/**
+ * Headers de resposta com `Content-Type` e `x-request-id`, para as functions
+ * que ja geram o proprio `requestId` e so precisam devolve-lo ao chamador.
+ */
+export function jsonHeadersWithRequestId(req: Request, requestId: string): Record<string, string> {
+  return {
+    ...getCorsHeaders(req),
+    "Content-Type": "application/json",
+    "x-request-id": requestId,
+  };
+}
+
+/** Le o `x-request-id` do request (aceita o header legado `X-Request-Id`) ou gera um UUID. */
+export function resolveRequestId(req: Request): string {
+  return req.headers.get("x-request-id")?.trim() || crypto.randomUUID();
+}

@@ -10,6 +10,7 @@ import {
   getAiApiKey,
 } from "../_shared/ai.ts";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 
 const BodySchema = z.object({
   assetId: z.string().uuid(),
@@ -18,10 +19,12 @@ const BodySchema = z.object({
 });
 
 function jsonResponse(data: unknown, status = 200, req?: Request) {
-  const headers = req ? getCorsHeaders(req) : { "Access-Control-Allow-Origin": "*" };
+  const headers = req
+    ? jsonHeadersWithRequestId(req, resolveRequestId(req))
+    : { "Access-Control-Allow-Origin": "*" };
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...headers, "Content-Type": "application/json" },
+    headers,
   });
 }
 
