@@ -11,6 +11,7 @@ import {
 } from "../_shared/ai.ts";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
+import { createLogger, logger as rootLogger } from "../_shared/logger.ts";
 
 function jsonResponse(data: unknown, status: number, req: Request) {
   const requestId = resolveRequestId(req);
@@ -35,10 +36,10 @@ async function fetchWithRetry(
       if (response.ok || (response.status < 500 && response.status !== 429)) {
         return response;
       }
-      console.warn(`Fetch attempt ${i + 1} failed with status ${response.status}. Retrying...`);
+      rootLogger.warn("fetch attempt failed", { attempt: i + 1, status: response.status });
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
-      console.warn(`Fetch attempt ${i + 1} threw error: ${lastError.message}. Retrying...`);
+      rootLogger.warn("fetch attempt threw", { attempt: i + 1, error: lastError.message });
     }
     if (i < maxRetries - 1) {
       const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
@@ -70,21 +71,22 @@ serve(async (req) => {
   }
 
   const requestId = req.headers.get("X-Request-Id") || crypto.randomUUID();
+  const logger = createLogger(requestId);
   const startTimestamp = Date.now();
-  console.log(`[${requestId}] mockup-ai started`);
+  logger.info("mockup-ai started");
 
   try {
     // ─── Auth check ────────────────────────────────────────
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      console.warn(`[${requestId}] Unauthorized: missing bearer token`);
+      logger.warn("Unauthorized: missing bearer token");
       return jsonResponse({ error: "Unauthorized", requestId }, 401, req);
     }
 
     // ─── API Key check early ───────────────────────────────
     const aiApiKey = getAiApiKey();
     if (!aiApiKey) {
-      console.error(`[${requestId}] OPENROUTER_API_KEY is missing`);
+      logger.error("OPENROUTER_API_KEY is missing");
       return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
     }
 
@@ -98,7 +100,7 @@ serve(async (req) => {
 
     const parsed = RequestSchema.safeParse(rawBody);
     if (!parsed.success) {
-      console.warn(`[${requestId}] Validation failed:`, parsed.error.flatten().fieldErrors);
+      logger.warn("Validation failed:", { detail: parsed.error.flatten().fieldErrors });
       return jsonResponse(
         { error: "Validação falhou", details: parsed.error.flatten().fieldErrors, requestId },
         400,
@@ -115,7 +117,7 @@ serve(async (req) => {
 
     const { data: userData, error: userErr } = await supabase.auth.getUser();
     if (userErr || !userData?.user) {
-      console.warn(`[${requestId}] Invalid session:`, userErr);
+      logger.warn("Invalid session:", { detail: userErr });
       return jsonResponse({ error: "Unauthorized", requestId }, 401, req);
     }
 
@@ -144,7 +146,7 @@ serve(async (req) => {
         _required_cost: 0,
       });
       if (hasQuota === false) {
-        console.warn(`[${requestId}] Quota exceeded for org ${orgId}`);
+        logger.warn("Quota exceeded", { orgId });
         return jsonResponse(
           { error: "Quota de IA da organização atingida para este mês.", requestId },
           403,
@@ -162,7 +164,7 @@ serve(async (req) => {
       _limit_per_min: limitPerMin,
     });
     if (rl && (rl as { allowed?: boolean }).allowed === false) {
-      console.warn(`[${requestId}] Rate limit hit for user ${userData.user.id} on ${featureKey}`);
+      logger.warn("Rate limit hit", { userId: userData.user.id, featureKey });
       return jsonResponse(
         {
           error: "Muitas requisições em pouco tempo. Aguarde alguns segundos e tente novamente.",
@@ -202,7 +204,7 @@ serve(async (req) => {
 
       if (!response.ok) {
         const t = await response.text().catch(() => "");
-        console.error(`[${requestId}] AI gateway error (remove-bg):`, response.status, t);
+        logger.error("AI gateway error (remove-bg):", { detail: response.status, t });
         if (response.status === 429) {
           return jsonResponse(
             {
@@ -246,12 +248,12 @@ serve(async (req) => {
       }
 
       if (!resultImage) {
-        console.warn(`[${requestId}] AI did not return a processed image`);
+        logger.warn("AI did not return a processed image");
         return jsonResponse({ error: "IA não retornou imagem processada", requestId }, 500, req);
       }
 
       const executionTimeMs = Date.now() - startTimestamp;
-      console.log(`[${requestId}] remove-bg completed successfully in ${executionTimeMs}ms`);
+      logger.info("remove-bg completed", { executionTimeMs });
       return jsonResponse({ imageBase64: resultImage, requestId, executionTimeMs }, 200, req);
     }
 
@@ -317,7 +319,7 @@ serve(async (req) => {
 
       if (!response.ok) {
         const t = await response.text().catch(() => "");
-        console.error(`[${requestId}] AI gateway error (suggest-placement):`, response.status, t);
+        logger.error("AI gateway error (suggest-placement):", { detail: response.status, t });
         return jsonResponse({ error: "Erro no serviço de IA", requestId }, 500, req);
       }
 
@@ -344,15 +346,13 @@ serve(async (req) => {
 
       const suggestion = JSON.parse(toolCall.function.arguments);
       const executionTimeMs = Date.now() - startTimestamp;
-      console.log(
-        `[${requestId}] suggest-placement completed successfully in ${executionTimeMs}ms`,
-      );
+      logger.info("suggest-placement completed", { executionTimeMs });
       return jsonResponse({ ...suggestion, requestId, executionTimeMs }, 200, req);
     }
 
     return jsonResponse({ error: "Ação desconhecida" }, 400, req);
   } catch (e) {
-    console.error(`[${requestId}] mockup-ai fatal error:`, e);
+    logger.error("mockup-ai fatal error:", { detail: e });
     return jsonResponse({ error: "Erro interno", requestId }, 500, req);
   }
 });

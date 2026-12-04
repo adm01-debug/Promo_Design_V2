@@ -18,6 +18,7 @@ import { z } from "npm:zod@4.6.7";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
+import { createLogger, logger as rootLogger } from "../_shared/logger.ts";
 import {
   AI_MODELS,
   AI_NOT_CONFIGURED_STATUS,
@@ -186,7 +187,7 @@ async function archiveVideo(
       signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
     });
     if (!res.ok) {
-      console.error(`archive: download ${res.status} for job ${job.id}`);
+      rootLogger.error("archive: download falhou", { status: res.status, jobId: job.id });
       return null;
     }
     const bytes = new Uint8Array(await res.arrayBuffer());
@@ -195,12 +196,12 @@ async function archiveVideo(
       .from(VIDEO_BUCKET)
       .upload(path, bytes, { contentType: "video/mp4", upsert: true });
     if (error) {
-      console.error(`archive: upload failed for job ${job.id}:`, error.message);
+      rootLogger.error("archive: upload falhou", { jobId: job.id, error: error.message });
       return null;
     }
     return path;
   } catch (err) {
-    console.error(`archive: failed for job ${job.id}:`, err);
+    rootLogger.error("archive: falhou", { jobId: job.id, error: err });
     return null;
   }
 }
@@ -211,6 +212,7 @@ Deno.serve(async (req) => {
 
   // Correlation-id: o mesmo id aparece no log e na resposta 429 (BACKEND_AUDIT_REPORT 4.2).
   const requestId = req.headers.get("X-Request-Id") || crypto.randomUUID();
+  const logger = createLogger(requestId);
   if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
 
   const authHeader = req.headers.get("Authorization");
@@ -270,8 +272,8 @@ Deno.serve(async (req) => {
     } catch (err) {
       // Falha transitória de rede: devolve o estado atual e deixa o cliente
       // tentar de novo no próximo poll em vez de matar o job.
-      console.error(`[${requestId}] status: provider poll failed for ${data.id}:`, err);
-      console.error(`status: provider poll failed for ${data.id}:`, err);
+      logger.error("status: provider poll failed", { providerId: data.id, error: err });
+      logger.error("status: poll do provider falhou", { providerId: data.id, error: err });
       return json(req, { job: data, stale: true });
     }
 
@@ -316,8 +318,8 @@ Deno.serve(async (req) => {
       .maybeSingle();
 
     if (updateError) {
-      console.error(`[${requestId}] status: update failed for ${data.id}:`, updateError.message);
-      console.error(`status: update failed for ${data.id}:`, updateError.message);
+      logger.error("status: update failed", { providerId: data.id, error: updateError.message });
+      logger.error("status: update falhou", { providerId: data.id, error: updateError.message });
       return json(req, { job: data, stale: true });
     }
     return json(req, { job: updated ?? data });
