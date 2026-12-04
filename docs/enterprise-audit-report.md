@@ -1,5 +1,36 @@
 # Relatório de Inventário e Auditoria Enterprise - Promo Design
 
+> **Estado: FECHADO (revalidado em 2026-12-04).** O documento é de 14/05/2026. As 3
+> "lacunas" do resumo executivo e as 3 recomendações da matriz de risco estão todas
+> resolvidas no código/produção — evidência item por item na seção 0 abaixo. Os 4 itens
+> do checklist operacional (§5) são rotinas humanas recorrentes (semanal/mensal/
+> trimestral), não trabalho de engenharia pendente.
+
+## 0. Estado real das lacunas e riscos (revalidado 2026-12-04)
+
+### Lacunas do resumo executivo (§1)
+
+1. **Métricas de IA / custo de tokens por organização — ✅ RESOLVIDO.** `src/features/organization/components/AiUsagePanel.tsx` (painel de uso), `src/features/organization/hooks/use-ai-usage.ts` (hook), `src/features/dashboard/lib/ai-usage-aggregate.ts` (agregação mensal em totais, série diária e quebras) e `LastHourOverviewPanel.tsx:215,226` exibindo requisições e custo da última hora. Todos leem `ai_usage_log` com RLS restringindo a admins/owners.
+2. **Offline Mode / Service Workers — ✅ RESOLVIDO.** Fechado como **PND-09** em `docs/pendencias/PND-09-offline-mode.md` (estado DONE).
+3. **Webhooks de saída para ERP — ✅ RESOLVIDO.** Fechado como **PND-10** em `docs/pendencias/PND-10-webhooks-erp.md` (estado DONE, com tabela de provas em produção).
+
+### Matriz de Riscos (§4)
+
+| Risco                                         | Recomendação original               | Estado real 2026-12-04                                                                                                                                                                                                                                                                              |
+| :-------------------------------------------- | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Acesso sem MFA em dispositivos não confiáveis | Forçar AAL2 para administradores    | **Implementado.** `src/contexts/AuthContext.tsx:56` expõe `isMfaStrong: aal === "aal2"`; helper SQL `auth.jwt() ->> 'aal' = 'aal2'` em `supabase/migrations/20260513164408_...sql:8`; `src/pages/Settings.tsx:278` informa o status ao usuário.                                                     |
+| Edição simultânea de OS (race condition)      | Optimistic locking (`lock_version`) | **Implementado.** `src/features/dam/hooks/use-assets.ts:206` filtra por `lock_version` no update; `row-to-order.test.ts` cobre linhas legadas sem a coluna. Policies de `assets` já são **por comando** (INSERT/UPDATE/SELECT/DELETE), não `FOR ALL`.                                               |
+| Latência em uploads >50MB                     | Chunked uploads no storage          | **Não aplicável.** A entrada é limitada a **20 MB por arquivo** (`AssetUploadDialog.tsx:36`, `MAX_SIZE_MB = 20`) e validada em `use-asset-upload-entries.ts:66`. Arquivos de 50 MB ou mais nunca chegam ao storage, então upload fatiado não traz ganho. Revisitar só se o limite de entrada subir. |
+
+### Checklist operacional (§5)
+
+São **rotinas humanas recorrentes**, sem código pendente: revisão semanal de logs fatais no
+`DiagnosticsPanel`, auditoria amostral mensal de 5% das OSs, rotação trimestral de chaves e
+monitoramento contínuo de uso de IA (agora com `AiUsagePanel`). O sistema entrega a ferramenta
+para cada rotina; a execução periódica é do time.
+
+---
+
 ## 1. Resumo Executivo
 
 O **Promo Design** é uma plataforma SaaS multi-tenant de alta performance projetada para otimizar o fluxo de trabalho de times de artes em empresas de produtos promocionais. O sistema integra inteligência artificial para geração de conceitos publicitários, um estúdio de mockups técnicos 2D/3D e um sistema de gestão de ordens de serviço (OS) com rastreabilidade completa.
