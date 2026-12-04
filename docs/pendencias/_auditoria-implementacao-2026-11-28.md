@@ -95,7 +95,7 @@ Legenda: 🔴 não implementado · 🟡 parcial · ⚠️ implementado com defei
 
 | Item                                           | Estado | Evidência                                                                                                                     |
 | ---------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| i18n com `react-i18next`                       | 🔴     | Dependência ausente; textos fixos em pt-BR.                                                                                   |
+| i18n com `react-i18next`                       | ⏸ descartado        | `docs/senior-frontend-audit.md:41` registra a decisão: operação 100% PT-BR, cliente único — recomendação descartada conscientemente.                                                                                       |
 | Tirar sessão/dados sensíveis do `localStorage` | ✅     | `session-storage.ts`: `sessionStorage` por padrão, `localStorage` só com "Lembrar neste dispositivo" no login (PR #219).      |
 | LQIP (carregamento progressivo) no catálogo    | ✅     | `ProgressiveImage` gera miniatura 16px via canvas e usa como blur-up (PR #218); fallback para fade quando o CDN não tem CORS. |
 | Refatoração mobile-first do grid               | 🟡     | Canvas responsivo feito (PND-03); não há refatoração geral de layout documentada.                                             |
