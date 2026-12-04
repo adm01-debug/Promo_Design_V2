@@ -3,7 +3,8 @@
  */
 export { default as AuditLogPage } from "./pages/AuditLogPage";
 export { default as AuditEventDetailPage } from "./pages/AuditEventDetailPage";
-export { AuditDiffView, AuditDiffDialog, changedKeys } from "./components/AuditDiffView";
+export { AuditDiffView, changedKeys } from "./components/AuditDiffView";
+export type { AuditDiffViewProps } from "./components/AuditDiffView";
 export { AuditFilters } from "./components/AuditFilters";
 export type { AuditFilterState } from "./components/AuditFilters";
 export { AuditTableSkeleton } from "./components/AuditTableSkeleton";
