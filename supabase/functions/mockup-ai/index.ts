@@ -10,11 +10,13 @@ import {
   getAiApiKey,
 } from "../_shared/ai.ts";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
+import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 
 function jsonResponse(data: unknown, status: number, req: Request) {
+  const requestId = resolveRequestId(req);
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...getCorsHeaders(req), "Content-Type": "application/json" },
+    headers: jsonHeadersWithRequestId(req, requestId),
   });
 }
 
