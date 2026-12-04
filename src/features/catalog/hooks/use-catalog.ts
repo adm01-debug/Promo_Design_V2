@@ -53,9 +53,37 @@ function rowToCategory(row: Tables<"product_categories">): ProductCategory {
   };
 }
 
-export function useCatalog() {
+export const CATALOG_PAGE_SIZE = 24;
+
+export interface CatalogQueryParams {
+  /** Busca case-insensitive por nome ou SKU (feita no banco). */
+  search?: string;
+  /** `"all"` ou o id da categoria. */
+  categoryId?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface CatalogPageResult {
+  products: CatalogProduct[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+}
+
+/** Escapa `%`, `_` e `,` para uso dentro de um filtro `or(...)` do PostgREST. */
+function escapeLike(term: string): string {
+  return term.replace(/[\\%_,]/g, (c) => `\\${c}`);
+}
+
+export function useCatalog(params: CatalogQueryParams = {}) {
   const { user } = useAuth();
   const qc = useQueryClient();
+  const page = Math.max(1, params.page ?? 1);
+  const pageSize = Math.max(1, params.pageSize ?? CATALOG_PAGE_SIZE);
+  const search = params.search?.trim() ?? "";
+  const categoryId = params.categoryId && params.categoryId !== "all" ? params.categoryId : null;
 
   const categoriesQuery = useQuery({
     queryKey: ["catalog-categories", user?.id],
@@ -68,13 +96,33 @@ export function useCatalog() {
   });
 
   const productsQuery = useQuery({
-    queryKey: ["catalog-products", user?.id],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("catalog_products").select("*").order("name");
+    queryKey: ["catalog-products", user?.id, { search, categoryId, page, pageSize }],
+    queryFn: async (): Promise<CatalogPageResult> => {
+      const from = (page - 1) * pageSize;
+      let query = supabase
+        .from("catalog_products")
+        .select("*", { count: "exact" })
+        .order("name")
+        .range(from, from + pageSize - 1);
+      if (categoryId) query = query.eq("category_id", categoryId);
+      if (search) {
+        const term = escapeLike(search);
+        query = query.or(`name.ilike.%${term}%,sku.ilike.%${term}%`);
+      }
+      const { data, error, count } = await query;
       if (error) throw error;
-      return (data ?? []).map((r) => rowToProduct(r, categoriesQuery.data));
+      const total = count ?? data?.length ?? 0;
+      return {
+        products: (data ?? []).map((r) => rowToProduct(r, categoriesQuery.data)),
+        total,
+        page,
+        pageSize,
+        pageCount: Math.max(1, Math.ceil(total / pageSize)),
+      };
     },
     enabled: !!user && categoriesQuery.isSuccess,
+    // Sem isso, trocar de pagina limparia a lista e o grid piscaria vazio.
+    placeholderData: (prev) => prev,
   });
 
   // --- Mutations ---
@@ -163,10 +211,17 @@ export function useCatalog() {
     },
   });
 
+  const result = productsQuery.data;
+
   return {
-    products: productsQuery.data ?? [],
+    products: result?.products ?? [],
+    total: result?.total ?? 0,
+    page: result?.page ?? page,
+    pageSize: result?.pageSize ?? pageSize,
+    pageCount: result?.pageCount ?? 1,
     categories: categoriesQuery.data ?? [],
     isLoading: productsQuery.isLoading || categoriesQuery.isLoading,
+    isFetching: productsQuery.isFetching,
     addProduct,
     updateProduct,
     deleteProduct,
