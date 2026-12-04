@@ -250,8 +250,14 @@ const ServiceOrder = () => {
     if (/^https?:\/\//i.test(value)) {
       // URL assinada legada gravada antes da correcao: troca por uma nova.
       setArtPreviewUrl("");
-      resolveArtSignedUrl(value).then((signed) => setArtPreviewUrl(signed ?? ""));
+      const path = artStoragePathFromValue(value);
+      if (path) resolveArtSignedUrl(path).then((signed) => setArtPreviewUrl(signed ?? ""));
+      return;
     }
+    // Formato atual: caminho do objeto no bucket privado (ex.: <uid>/art-files/x.png).
+    // Sem assinar, o <img> recebe um caminho relativo e a arte nao aparece na OS.
+    setArtPreviewUrl("");
+    resolveArtSignedUrl(value).then((signed) => setArtPreviewUrl(signed ?? ""));
   }, [form.artFileDataUrl]);
 
   const maskPhone = (v: string) => {
