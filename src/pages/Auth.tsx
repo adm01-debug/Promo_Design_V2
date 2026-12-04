@@ -12,6 +12,11 @@ import { useAuth } from "@/hooks/use-auth";
 import { Navigate, useNavigate } from "react-router-dom";
 import AuthLeftPanel from "@/components/AuthLeftPanel";
 import MfaChallenge from "@/components/MfaChallenge";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  isRememberDeviceEnabled,
+  setRememberDevice,
+} from "@/integrations/supabase/session-storage";
 
 type AuthMode = "login" | "forgot";
 
@@ -22,6 +27,11 @@ const Auth = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberDevice, setRemember] = useState(isRememberDeviceEnabled);
+  const toggleRemember = (checked: boolean) => {
+    setRemember(checked);
+    setRememberDevice(checked);
+  };
   const [loading, setLoading] = useState(false);
   const [touched, setTouched] = useState<{ email?: boolean; password?: boolean }>({});
   const { toast } = useToast();
@@ -229,6 +239,27 @@ const Auth = () => {
                       </motion.div>
                     )}
                   </AnimatePresence>
+                  {mode === "login" && (
+                    <div className="flex items-start gap-2 pt-1">
+                      <Checkbox
+                        id="remember-device"
+                        checked={rememberDevice}
+                        onCheckedChange={(v) => toggleRemember(v === true)}
+                        className="mt-0.5"
+                      />
+                      <div className="flex-1">
+                        <Label
+                          htmlFor="remember-device"
+                          className="text-sm font-normal leading-tight cursor-pointer"
+                        >
+                          Lembrar neste dispositivo
+                        </Label>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          Sem esta opção a sessão é encerrada ao fechar o navegador.
+                        </p>
+                      </div>
+                    </div>
+                  )}
                   <Button
                     type="submit"
                     disabled={loading}
