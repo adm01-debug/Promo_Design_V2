@@ -14,7 +14,7 @@
 // Sem OPENROUTER_API_KEY o job é marcado como 'failed' com mensagem explícita —
 // nunca fica preso em 'generating', o que travaria o polling do cliente.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.112.4";
-import { z } from "npm:zod@4.6.7";
+import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
