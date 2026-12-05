@@ -56,6 +56,8 @@ export function useMagicUpJobs() {
   const enqueueBatch = useMutation({
     mutationFn: async (input: {
       prompt: string;
+      /** Prompt especifico de um estilo; vence `prompt` para os estilos listados. */
+      stylePrompts?: Record<string, string>;
       productName?: string;
       productSku?: string;
       styles: string[];
@@ -68,6 +70,7 @@ export function useMagicUpJobs() {
             action: "enqueue",
             organizationId: currentOrgId,
             prompt: input.prompt,
+            stylePrompts: input.stylePrompts,
             productName: input.productName ?? null,
             productSku: input.productSku ?? null,
             styles: input.styles,
