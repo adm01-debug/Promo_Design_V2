@@ -44,7 +44,8 @@ const MagicUpGenerate = () => {
   const products = productsData?.products || [];
   const colorVariants = (variants || []).filter((v) => v.color_hex);
 
-  // Estilos disponíveis = padrões do sistema + presets da organização (Feature 8).
+  // Estilos da organização (Feature 8) substituem o preset embutido de mesmo slug:
+  // o preset some da lista, para o cartão mostrar o mesmo prompt que o job usa.
   const allStyles = useMemo(() => {
     const custom = (customStyles ?? []).map((s) => ({
       id: s.slug,
@@ -52,9 +53,13 @@ const MagicUpGenerate = () => {
       emoji: s.emoji,
       prompt: s.prompt,
     }));
+    const customSlugs = new Set(custom.map((s) => s.id));
     // Defaults não têm prompt próprio; aplicam o smart prompt do estilo.
     return [
-      ...DEFAULT_STYLE_OPTIONS.map((s) => ({ ...s, prompt: undefined as string | undefined })),
+      ...DEFAULT_STYLE_OPTIONS.filter((s) => !customSlugs.has(s.id)).map((s) => ({
+        ...s,
+        prompt: undefined as string | undefined,
+      })),
       ...custom,
     ];
   }, [customStyles]);
@@ -75,6 +80,8 @@ const MagicUpGenerate = () => {
     enqueueBatch.mutate(
       {
         prompt: finalPrompt,
+        // O campo da tela mostra o prompt DESTE estilo; a edge recebe o mesmo texto.
+        stylePrompts: { [selectedStyle]: finalPrompt },
         productName: selectedProduct?.name,
         productSku: selectedProduct?.sku,
         styles: [selectedStyle],
@@ -94,6 +101,15 @@ const MagicUpGenerate = () => {
     enqueueBatch.mutate(
       {
         prompt: finalPrompt,
+        // Cada variação recebe o smart prompt do seu próprio estilo.
+        stylePrompts: selectedProduct
+          ? Object.fromEntries(
+              VARIATION_STYLES.map((style) => [
+                style,
+                buildSmartPrompt(selectedProduct, style, ""),
+              ]),
+            )
+          : undefined,
         productName: selectedProduct?.name,
         productSku: selectedProduct?.sku,
         styles: VARIATION_STYLES,

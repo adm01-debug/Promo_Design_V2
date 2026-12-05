@@ -354,7 +354,6 @@ Deno.serve(async (req) => {
   });
   if (rl && (rl as { allowed?: boolean }).allowed === false) {
     return json(req, { error: "Muitas requisições. Aguarde alguns segundos.", requestId }, 429);
-    return json(req, { error: "Muitas requisições. Aguarde alguns segundos." }, 429);
   }
 
   const { data: created, error: insertError } = await supabase

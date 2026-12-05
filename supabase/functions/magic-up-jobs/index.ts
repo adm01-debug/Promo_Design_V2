@@ -44,6 +44,9 @@ const EnqueueSchema = z.object({
   action: z.literal("enqueue"),
   organizationId: z.string().uuid(),
   prompt: z.string().trim().min(5).max(4000),
+  // Prompt pedido pelo usuário para UM estilo especifico (o que o campo da tela
+  // mostra quando o estilo troca). Ausente = o mesmo `prompt` para todo o lote.
+  stylePrompts: z.record(STYLE_ENUM, z.string().trim().min(5).max(4000)).optional(),
   productName: z.string().trim().max(300).nullable().optional(),
   productSku: z.string().trim().max(120).nullable().optional(),
   styles: z.array(STYLE_ENUM).min(1).max(ALLOWED_STYLES),
@@ -205,7 +208,6 @@ Deno.serve(async (req) => {
   });
   if (rl && (rl as { allowed?: boolean }).allowed === false) {
     return json(req, { error: "Muitas requisições. Aguarde alguns segundos.", requestId }, 429);
-    return json(req, { error: "Muitas requisições. Aguarde alguns segundos." }, 429);
   }
 
   const { data: created, error: enqueueError } = await userClient.rpc("enqueue_magic_up_jobs", {
@@ -254,7 +256,8 @@ Deno.serve(async (req) => {
 
     const stylePrompt = customPromptMap[job.style] ?? STYLE_PROMPT[job.style] ?? "";
     try {
-      resultImageUrl = await generateImage(apiKey, `${body.prompt}\n\n${stylePrompt}`.trim());
+      const basePrompt = body.stylePrompts?.[job.style] ?? body.prompt;
+      resultImageUrl = await generateImage(apiKey, `${basePrompt}\n\n${stylePrompt}`.trim());
       // Consome o orcamento do rate limit so quando a imagem foi de fato gerada:
       // a RPC check_and_consume_ai_rate_limit conta linhas desta tabela.
       await admin.from("ai_usage_log").insert({
