@@ -5,7 +5,7 @@
 // O usuário revisa e aplica pelo hook `useBrandGuidelines.upsert` existente.
 
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
-import { z } from "npm:zod@4.6.7";
+import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/logger.ts";
 import {
