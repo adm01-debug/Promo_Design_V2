@@ -18,4 +18,11 @@ export { default as PromptGenerator } from "./components/PromptGenerator";
 export { default as DownloadMenu } from "./components/DownloadMenu";
 export { useMagicUpStyles, STYLE_SLUG_RE, MAGIC_UP_STYLE_LIMIT } from "./hooks/use-magic-up-styles";
 export type { MagicUpStyle } from "./hooks/use-magic-up-styles";
+export {
+  useMagicUpPrompts,
+  normalizeTags,
+  MAGIC_UP_PROMPT_LIMIT,
+  PROMPT_TAG_LIMIT,
+} from "./hooks/use-magic-up-prompts";
+export type { MagicUpPrompt, MagicUpPromptInput } from "./hooks/use-magic-up-prompts";
 export { STYLE_OPTIONS as DEFAULT_STYLE_OPTIONS } from "./components/MagicUpLeftPanel";
