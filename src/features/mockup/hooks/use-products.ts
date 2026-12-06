@@ -10,6 +10,13 @@ import type {
   DbProductVariant,
 } from "../lib/db-types";
 
+/**
+ * `catalog_products` guarda só produtos de demonstração (dezenas de linhas, quase nenhuma
+ * com imagem). Ligar isso traz de volta a vitrine falsa; deixar desligado faz a tela mostrar
+ * estado vazio honesto quando o catálogo real (externo) está fora do ar.
+ */
+const CATALOG_PLACEHOLDER_ENABLED = false;
+
 /** Colunas lidas de `product_variants` — a tabela com mais dados do catálogo externo. */
 const VARIANT_COLUMNS =
   "id,product_id,sku,name,color_name,color_hex,size_code,stock_quantity,images,selected_thumbnail";
@@ -105,12 +112,65 @@ function variantRowsToProducts(rows: ExternalVariantListing[]): DbProduct[] {
  *
  * Retorna `null` quando o projeto externo não responde, para o caller cair no fallback.
  */
+/**
+ * Lê páginas de `product_variants` até `target` linhas distintas.
+ *
+ * A chave anônima não lê `products.name`, `products.category_id` nem `products.images`;
+ * a única coluna de produto legível em `products` é o `id`. Por isso a vitrine é montada
+ * a partir das variações — que trazem nome, SKU, cores, galeria e estoque — e o filtro de
+ * relevância é feito aqui: primeiro as variações com imagem, que é o que a UI mostra.
+ */
+async function fetchVariantRows(opts: {
+  search?: string;
+  onlyWithImages?: boolean;
+  target: number;
+}): Promise<ExternalVariantListing[] | null> {
+  const { search = "", onlyWithImages = false, target } = opts;
+  const pageSize = Math.min(Math.max(target * 2, 40), 400);
+  const collected: ExternalVariantListing[] = [];
+  const seenProducts = new Set<string>();
+
+  for (let offset = 0; offset < 2000; offset += pageSize) {
+    let query = externalSupabase
+      .from("product_variants")
+      .select(VARIANT_COLUMNS)
+      .eq("is_active", true)
+      .order("sku")
+      .range(offset, offset + pageSize - 1);
+    if (search) query = query.ilike("name", `%${search}%`);
+    if (onlyWithImages) query = query.not("selected_thumbnail", "is", null);
+
+    const { data, error } = await query;
+    if (error) {
+      console.warn("[useProducts] Variações do catálogo externo indisponíveis:", error.message);
+      return null;
+    }
+    collected.push(...(data ?? []));
+    for (const row of data ?? []) {
+      if (row.product_id) seenProducts.add(row.product_id);
+    }
+    if (!data || data.length < pageSize || seenProducts.size >= target) break;
+  }
+
+  if (collected.length === 0) return collected;
+
+  // Uma página de produtos = uma página de linhas distintas: sem isso a última
+  // linha de um produto podia cair na próxima página e o produto desaparecia.
+  const ordered: string[] = [];
+  for (const row of collected) {
+    if (row.product_id && !ordered.includes(row.product_id)) ordered.push(row.product_id);
+  }
+  const allowed = new Set(ordered.slice(0, target));
+  return collected.filter((row) => row.product_id && allowed.has(row.product_id));
+}
+
 async function fetchExternalProducts(opts: {
   search?: string;
   page?: number;
   pageSize?: number;
+  onlyWithImages?: boolean;
 }): Promise<{ products: DbProduct[]; total: number } | null> {
-  const { search = "", page = 0, pageSize = 20 } = opts;
+  const { search = "", page = 0, pageSize = 20, onlyWithImages = false } = opts;
   const from = page * pageSize;
 
   let ids: string[];
@@ -119,12 +179,15 @@ async function fetchExternalProducts(opts: {
   if (search) {
     // `products.name` é ilegível; a busca acontece nas variações e devolve os produtos
     // que têm ao menos uma cor/variante casando com o termo.
+    // `limit` alto porque o mesmo produto aparece em várias variações e o corte de
+    // página é feito sobre os `product_id` distintos.
     const { data: hits, error } = await externalSupabase
       .from("product_variants")
       .select("product_id")
       .ilike("name", `%${search}%`)
       .eq("is_active", true)
-      .limit(200);
+      .order("product_id")
+      .limit(1000);
     if (error) {
       console.warn("[useProducts] Busca no catálogo externo falhou:", error.message);
       return null;
@@ -132,6 +195,14 @@ async function fetchExternalProducts(opts: {
     const unique = Array.from(new Set(hits.map((r) => r.product_id).filter(Boolean)));
     total = unique.length;
     ids = unique.slice(from, from + pageSize);
+  } else if (onlyWithImages) {
+    // O filtro `image_url is not null` não existe em `products` para esta chave:
+    // a seleção por imagem é feita nas variações, com a mesma paginação da grade.
+    const rows = await fetchVariantRows({ onlyWithImages: true, target: from + pageSize });
+    if (!rows) return null;
+    const products = variantRowsToProducts(rows);
+    const withImage = products.filter((p) => Boolean(p.primary_image_url || p.image_url));
+    return { products: withImage.slice(from, from + pageSize), total: withImage.length };
   } else {
     const {
       data: idRows,
@@ -169,6 +240,18 @@ async function fetchExternalProducts(opts: {
   const byId = new Map(products.map((p) => [p.id, p]));
   const ordered = ids.map((id) => byId.get(id)).filter((p): p is DbProduct => Boolean(p));
 
+  // Página só com produtos que não têm variação ativa (ex.: primeira página em `order=id`):
+  // refaz a seleção a partir das variações, que é onde estão nome, imagem e estoque.
+  if (ordered.length === 0 && ids.length > 0) {
+    const rows = await fetchVariantRows({ search, target: from + pageSize });
+    if (!rows) return null;
+    const fallbackProducts = variantRowsToProducts(rows);
+    return {
+      products: fallbackProducts.slice(from, from + pageSize),
+      total: Math.max(total, fallbackProducts.length),
+    };
+  }
+
   return { products: ordered, total };
 }
 
@@ -200,8 +283,8 @@ async function fetchProductsWithFallback(opts: {
     if (result.products.length === 0 && !result.total) {
       return fallbackToMain(opts);
     }
-    // `onlyWithImages` é aplicado aqui porque o filtro no banco dependia de
-    // `products.primary_image_url`, coluna que a chave anônima não lê.
+    // `onlyWithImages` é aplicado na seleção das variações, porque o filtro no banco
+    // dependeria de `products.primary_image_url`, coluna que a chave anônima não lê.
     const products = onlyWithImages
       ? result.products.filter((p) => Boolean(p.primary_image_url || p.image_url))
       : result.products;
@@ -217,7 +300,12 @@ async function fetchProductsWithFallback(opts: {
 }
 
 /**
- * Fallback: buscar produtos do Supabase principal (catalog_products)
+ * Último recurso: `catalog_products` do projeto principal.
+ *
+ * Essa tabela é só uma amostra de demonstração (dezenas de linhas, quase nenhuma com
+ * imagem). Por isso a vitrine devolve lista vazia com `total: 0` em vez de mostrar
+ * produto de exemplo quando o catálogo real não responde — a UI exibe o estado
+ * "catálogo indisponível", que não engana o vendedor.
  */
 async function fallbackToMain(opts: {
   search?: string;
@@ -227,6 +315,7 @@ async function fallbackToMain(opts: {
   onlyWithImages?: boolean;
 }): Promise<{ products: DbProduct[]; total: number }> {
   const { search = "", page = 0, pageSize = 20, onlyWithImages = false } = opts;
+  if (!CATALOG_PLACEHOLDER_ENABLED) return { products: [], total: 0 };
   try {
     let q = supabase
       .from("catalog_products")
@@ -493,6 +582,8 @@ export function useCategories() {
     queryKey: ["categories"],
     queryFn: async () => {
       try {
+        // Só os nós-folha (filhos diretos das raízes) têm `products_count` real; os pais
+        // agregam os filhos. Ordenar por volume coloca o que vende no topo do filtro.
         const { data, error } = await externalSupabase
           .from("categories")
           .select(
@@ -500,7 +591,8 @@ export function useCategories() {
           )
           .eq("is_active", true)
           .gt("products_count", 0)
-          .order("name");
+          .order("products_count", { ascending: false })
+          .limit(300);
         if (!error && data) return data;
       } catch {
         // Fallback abaixo
