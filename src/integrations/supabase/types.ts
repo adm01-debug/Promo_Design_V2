@@ -1623,6 +1623,47 @@ export type Database = {
           },
         ]
       }
+      magic_up_prompts: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          organization_id: string
+          prompt: string
+          tags: string[]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          organization_id: string
+          prompt: string
+          tags?: string[]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          organization_id?: string
+          prompt?: string
+          tags?: string[]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "magic_up_prompts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       magic_up_styles: {
         Row: {
           created_at: string
