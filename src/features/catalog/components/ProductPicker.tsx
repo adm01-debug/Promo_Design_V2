@@ -1,9 +1,8 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Package, X, Check } from "lucide-react";
+import { Search, Package, X, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -11,43 +10,60 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useCatalog, type CatalogProduct } from "@/features/catalog";
+import { useProducts } from "@/features/mockup/hooks/use-products";
 
 interface ProductPickerProps {
   value: { name: string; sku: string; material: string; colors: string };
   onChange: (product: { name: string; sku: string; material: string; colors: string }) => void;
 }
 
+const PAGE_SIZE = 20;
+
+/**
+ * Seletor de produto da OS ligado ao catalogo REAL (Promo Gifts V4).
+ *
+ * Antes ele lia `catalog_products` — a tabela local de demonstracao, com 36 brinquedos
+ * ficticios — e o operador escolhia produto inexistente para a ordem de servico.
+ * `material` e `colors` nao existem na origem do catalogo: continuam preenchidos a mao.
+ */
 const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const { products, isLoading } = useCatalog();
+  const [page, setPage] = useState(0);
 
-  const filtered = useMemo(() => {
-    const q = search.toLowerCase();
-    return products
-      .filter((p) => p.active)
-      .filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          (p.sku && p.sku.toLowerCase().includes(q)) ||
-          (p.categoryName && p.categoryName.toLowerCase().includes(q)),
-      );
-  }, [products, search]);
+  const { data, isLoading } = useProducts({
+    search: search.trim(),
+    page,
+    pageSize: PAGE_SIZE,
+  });
+  const products = data?.products ?? [];
+  const total = data?.total ?? 0;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  const handleSelect = (p: CatalogProduct) => {
+  const handleSelect = (p: { name: string; sku: string | null }) => {
     onChange({
       name: p.name,
       sku: p.sku || "",
-      material: p.material || "",
-      colors: p.colors || "",
+      // Material e cor nao vem do catalogo: preserva o que a OS ja tinha.
+      material: value.material,
+      colors: value.colors,
     });
     setOpen(false);
     setSearch("");
+    setPage(0);
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o);
+        if (!o) {
+          setSearch("");
+          setPage(0);
+        }
+      }}
+    >
       <DialogTrigger asChild>
         <Button type="button" variant="outline" size="sm" className="gap-2 text-xs">
           <Package className="w-3.5 h-3.5" />
@@ -65,16 +81,23 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Buscar por nome, SKU ou categoria..."
+            placeholder="Buscar por nome ou SKU..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(0);
+            }}
             className="pl-9"
             autoFocus
           />
           {search && (
             <button
-              onClick={() => setSearch("")}
+              onClick={() => {
+                setSearch("");
+                setPage(0);
+              }}
               className="absolute right-3 top-1/2 -translate-y-1/2"
+              type="button"
             >
               <X className="w-4 h-4 text-muted-foreground" />
             </button>
@@ -84,18 +107,18 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
         <div className="flex-1 overflow-y-auto min-h-0 space-y-1 pr-1">
           {isLoading ? (
             <p className="text-sm text-muted-foreground text-center py-8">Carregando...</p>
-          ) : filtered.length === 0 ? (
+          ) : products.length === 0 ? (
             <div className="text-center py-8">
               <Package className="w-10 h-10 mx-auto text-muted-foreground/40 mb-2" />
               <p className="text-sm text-muted-foreground">
-                {products.length === 0
-                  ? "Nenhum produto cadastrado. Acesse o Catálogo para criar."
-                  : "Nenhum produto encontrado."}
+                {search
+                  ? "Nenhum produto encontrado para esta busca."
+                  : "Catálogo indisponível no momento. Digite o nome do produto manualmente."}
               </p>
             </div>
           ) : (
             <AnimatePresence>
-              {filtered.map((p) => {
+              {products.map((p) => {
                 const selected = value.name === p.name && value.sku === (p.sku || "");
                 return (
                   <motion.button
@@ -111,10 +134,11 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
                         : "hover:bg-accent border border-transparent"
                     }`}
                   >
-                    {p.imageUrl ? (
+                    {p.primary_image_url ? (
                       <img
-                        src={p.imageUrl}
+                        src={p.primary_image_url}
                         alt={p.name}
+                        loading="lazy"
                         className="w-10 h-10 rounded-md object-cover shrink-0"
                       />
                     ) : (
@@ -124,18 +148,9 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
                     )}
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{p.name}</p>
-                      <div className="flex items-center gap-2 mt-0.5">
-                        {p.sku && (
-                          <span className="text-[11px] text-muted-foreground font-mono">
-                            {p.sku}
-                          </span>
-                        )}
-                        {p.categoryName && (
-                          <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
-                            {p.categoryName}
-                          </Badge>
-                        )}
-                      </div>
+                      {p.sku && (
+                        <span className="text-[11px] text-muted-foreground font-mono">{p.sku}</span>
+                      )}
                     </div>
                     {selected && <Check className="w-4 h-4 text-primary shrink-0" />}
                   </motion.button>
@@ -144,6 +159,32 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
             </AnimatePresence>
           )}
         </div>
+
+        {pageCount > 1 && (
+          <div className="flex items-center justify-between pt-2 border-t border-border shrink-0">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              disabled={page === 0}
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+            <span className="text-xs text-muted-foreground">
+              {page + 1} de {pageCount} · {total} produtos
+            </span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              disabled={page + 1 >= pageCount}
+              onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );
