@@ -12,7 +12,9 @@
  *     Gravacoes usa ids curtos (`laser`, `sublimacao`, `tampografia`...), nao
  *     os slugs da migration antiga. O mapa `integration_technique_map` foi
  *     corrigido para esses ids (migration 20261125180000) e o erp-api passou
- *     a responder 400 em dado invalido (Fast_Gravacoes_V2#280).
+ *     a responder 400 em dado invalido (Fast_Gravacoes_V2#280). Desde
+ *     20261206210000 (RB-059) o mapa e 1:1 e usa tambem ids especificos
+ *     (`fiber-laser`, `laser-co2`...) que o Fast precisa ter cadastrado antes.
  *  2. `quantity` exige numero positivo; OS sem quantidade nao vira job.
  *  3. O `erp-api` e publicado com `verify_jwt = true`: o gateway do projeto do
  *     Fast Gravacoes responde 401 `UNAUTHORIZED_NO_AUTH_HEADER` antes do
