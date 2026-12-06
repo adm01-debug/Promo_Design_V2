@@ -109,7 +109,7 @@ Esta função atua como um middleware de segurança e padronização para comuni
 \`\`\`json
 {
   "action": "sync_order" | "fetch_inventory" | "update_status",
-  "table": "orders" | "products" | "shipments",
+  "table": "catalog_products" | "service_orders" | "audit_logs",
   "params": {
     "id": "UUID",
     "filter": {},
@@ -123,6 +123,8 @@ Esta função atua como um middleware de segurança e padronização para comuni
 \`\`\`json
 {
   "success": true,
+  "action": "sync_order",
+  "table": "service_orders",
   "data": [],
   "metadata": { "execution_time_ms": 120 }
 }
@@ -132,16 +134,16 @@ Esta função atua como um middleware de segurança e padronização para comuni
 {
   "success": false,
   "error": {
-    "code": "INSUFFICIENT_PERMISSIONS" | "EXTERNAL_SERVICE_TIMEOUT" | "INVALID_PAYLOAD",
+    "code": "INVALID_PAYLOAD" | "ACTION_NOT_ALLOWED" | "NOT_FOUND" | "UNAUTHORIZED" | "INTERNAL",
     "message": "Descrição amigável do erro"
   }
 }
 \`\`\`
 
 ### Tabelas Suportadas
-- \`catalog_products\`: Sincronização de catálogo com o dashboard.
-- \`service_orders\`: Gestão de ordens de serviço e status de produção.
-- \`audit_logs\`: Registro centralizado de eventos críticos para compliance.
+- \`catalog_products\`: leitura de estoque (acao \`fetch_inventory\`).
+- \`service_orders\`: ordens de servico (\`sync_order\`, \`update_status\`).
+- \`audit_logs\`: trilha de auditoria (\`update_status\`).
 
 ---
 
