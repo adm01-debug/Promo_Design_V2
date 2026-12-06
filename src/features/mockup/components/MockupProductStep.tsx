@@ -59,6 +59,13 @@ const MockupProductStep = ({
         <div className="flex flex-col items-center justify-center py-20">
           <Package className="w-10 h-10 text-muted-foreground mb-2" />
           <p className="text-sm text-muted-foreground">Nenhum produto encontrado</p>
+          {search ? (
+            <p className="mt-1 text-xs text-muted-foreground">Tente outro nome ou SKU.</p>
+          ) : (
+            <p className="mt-1 max-w-xs text-center text-xs text-muted-foreground">
+              O catálogo de produtos está indisponível agora. Tente novamente em instantes.
+            </p>
+          )}
         </div>
       ) : (
         <>

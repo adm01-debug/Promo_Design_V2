@@ -224,3 +224,21 @@ describe("usePrintAreaTechniques — colunas liberadas e campos nulos", () => {
     expect(rows.map((r) => r.max_width)).toEqual([8, 6]);
   });
 });
+
+describe("useProducts — nunca mostrar produto de exemplo", () => {
+  it("devolve lista vazia com total 0 quando o catálogo real não responde", async () => {
+    // Simula o externo fora do ar: `useProducts` recai em `fallbackToMain`, que antes
+    // despejava as 36 linhas fictícias de `catalog_products`.
+    const external = await import("@/lib/external-supabase");
+    const spy = vi.spyOn(external.externalSupabase, "from").mockImplementation(() => {
+      throw new Error("network down");
+    });
+
+    const { result } = renderHook(() => useProducts({ pageSize: 20 }), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data?.products).toHaveLength(0);
+    expect(result.current.data?.total).toBe(0);
+
+    spy.mockRestore();
+  });
+});
