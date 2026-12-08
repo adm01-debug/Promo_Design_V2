@@ -3,6 +3,7 @@
 // anterior quebrou (20261125180000: tecnicas fundidas e 4 tecnicas apagadas).
 import migrationSql from "../../../supabase/migrations/20261206210000_mapa_tecnicas_fast_1a1.sql?raw";
 import migrationEspecificaSql from "../../../supabase/migrations/20261206210500_mapa_tecnicas_fast_especificas.sql?raw";
+import migrationSemDestinoSql from "../../../supabase/migrations/20261208210000_mapa_tecnicas_sem_destino.sql?raw";
 import { TECHNIQUES } from "./types";
 
 // Mesma regra de integration_norm_technique(): sem U+FFFD, minusculo, sem
@@ -34,6 +35,8 @@ function parseMap(sql: string): Map<string, string> {
 // entao ele vence nas chaves repetidas.
 const map = parseMap(migrationSql);
 for (const [key, id] of parseMap(migrationEspecificaSql)) map.set(key, id);
+// Lote que fecha as 3 tecnicas que antes ficavam sem mapa.
+for (const [key, id] of parseMap(migrationSemDestinoSql)) map.set(key, id);
 const fg = (texto: string) => map.get(norm(texto));
 
 // Ids que existem em public.techniques do Fast (producao em 01/12/2026) e os
@@ -66,16 +69,18 @@ const FAST_CARTAO = [
   "sublimation-mug",
   "dtf-uv-application",
 ];
-// Tecnicas do Design sem tecnica no Fast: ficam sem mapa (skipped com motivo)
-// ate o Fast cadastrar; nenhum id e inventado.
-const SEM_TECNICA_NO_FAST = ["Digital UV", "Adesivo Resinado", "Filme de Recorte"];
+// Tecnicas do Design que antes nao tinham mapa: sem linha o evento caia em
+// 'skipped' e nenhum job nascia no Fast. Agora apontam para a maquina que
+// executa a tecnica, reusando ids que o Fast ja tem (nenhum id e inventado).
+const EX_SEM_DESTINO = [
+  ["Digital UV", "uv"],
+  ["Adesivo Resinado", "uv"],
+  ["Filme de Recorte", "corte"],
+] as const;
 
 describe("mapa de tecnicas Design -> Fast (RB-059)", () => {
   it("toda tecnica da lista da OS mapeia para exatamente um id do Fast", () => {
-    for (const t of TECHNIQUES) {
-      if (SEM_TECNICA_NO_FAST.includes(t)) continue;
-      expect(fg(t), t).toBeDefined();
-    }
+    for (const t of TECHNIQUES) expect(fg(t), t).toBeDefined();
   });
 
   it("so usa ids que existem no Fast (producao ou cartao do Fast)", () => {
@@ -85,8 +90,8 @@ describe("mapa de tecnicas Design -> Fast (RB-059)", () => {
     }
   });
 
-  it("nao inventa id para tecnica que o Fast nao tem", () => {
-    for (const t of SEM_TECNICA_NO_FAST) expect(fg(t), t).toBeUndefined();
+  it("tecnicas antes sem destino apontam para a maquina que as executa", () => {
+    for (const [texto, esperado] of EX_SEM_DESTINO) expect(fg(texto), texto).toBe(esperado);
   });
 
   it("nao funde Fiber, CO2 e Laser UV", () => {
