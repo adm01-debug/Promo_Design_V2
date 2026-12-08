@@ -1,14 +1,13 @@
 -- RB-059: Mapa de tecnicas Design -> Fast: separacao fina dos ids especificos.
 --
--- PRE-REQUISITO DE PRODUCAO: o Fast Gravacoes precisa cadastrar em
--- `public.techniques` os ids usados abaixo. Sao eles: fiber-laser, laser-co2,
--- laser-uv, silk-textile, silk-vinyl-flat, silk-vinyl-rotative, silk-decal,
--- decal-oven, thermal-press, sublimation-mug, dtf-uv-application.
+-- PRE-REQUISITO CUMPRIDO: o Fast Gravacoes cadastrou em `public.techniques` os
+-- 11 ids usados abaixo (migration 20261206213000 do repo Fast_Gravacoes_V2,
+-- PR #588). Sao eles: fiber-laser, laser-co2, laser-uv, silk-textile,
+-- silk-vinyl-flat, silk-vinyl-rotative, silk-decal, decal-oven, thermal-press,
+-- sublimation-mug, dtf-uv-application.
 --
--- Antes desse cadastro o erp-api responde 400 (technique_id inexistente) e o
--- evento de integracao cai em 'failed'. Por isso esta migration e separada da
--- parte segura (20261206210000) e so deve ser aplicada em producao depois do
--- cartao do Fast.
+-- Aplicada depois do lote seguro (20261206210000), que resolve para os ids
+-- genericos que sempre existiram; aqui cada tecnica fina ganha o seu id.
 --
 -- Em ambiente novo (sem Fast) ela e inofensiva: apenas popula o mapa.
 
