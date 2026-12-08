@@ -6,7 +6,11 @@ import MockupListItem from "@/components/MockupListItem";
 import EmptyState from "@/components/EmptyState";
 import { LayoutPopover } from "@/components/LayoutPopover";
 import type { ColumnCount } from "@/components/ColumnSelector";
-import { StatCardSkeleton } from "@/components/DashboardSkeleton";
+import {
+  StatCardSkeleton,
+  ProjectCardSkeleton,
+  ChartSkeleton,
+} from "@/components/DashboardSkeleton";
 import type { WidgetId } from "@/hooks/use-widget-layout";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -90,61 +94,66 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
     </div>
   ),
 
-  "activity-chart": ({ weeklyData, hasActivity }) => (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.3 }}
-      className="mb-6 sm:mb-8 rounded-xl bg-card border border-border p-4"
-      data-tour="activity-chart"
-    >
-      <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">
-        Atividade Semanal
-      </h2>
-      {hasActivity ? (
-        <ResponsiveContainer width="100%" height={180}>
-          <BarChart data={weeklyData} barGap={2}>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-            <XAxis
-              dataKey="label"
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
-              axisLine={false}
-              tickLine={false}
-            />
-            <YAxis
-              allowDecimals={false}
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
-              axisLine={false}
-              tickLine={false}
-              width={24}
-            />
-            <Tooltip
-              contentStyle={{
-                background: "hsl(var(--card))",
-                border: "1px solid hsl(var(--border))",
-                borderRadius: 8,
-                fontSize: 11,
-              }}
-              labelStyle={{ color: "hsl(var(--foreground))" }}
-            />
-            <Bar dataKey="os" name="Ordens" fill="hsl(var(--primary))" radius={[3, 3, 0, 0]} />
-            <Bar
-              dataKey="mockups"
-              name="Mockups"
-              fill="hsl(var(--secondary))"
-              radius={[3, 3, 0, 0]}
-            />
-            <Bar dataKey="ia" name="Magic Up" fill="hsl(var(--accent))" radius={[3, 3, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      ) : (
-        <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
-          <BarChart3 className="w-8 h-8 mb-2 opacity-30" />
-          <p className="text-xs">Crie mockups, ordens ou imagens para ver sua atividade aqui</p>
-        </div>
-      )}
-    </motion.div>
-  ),
+  "activity-chart": ({ weeklyData, hasActivity, isLoading }) =>
+    isLoading ? (
+      <div className="mb-6 sm:mb-8" data-tour="activity-chart">
+        <ChartSkeleton />
+      </div>
+    ) : (
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="mb-6 sm:mb-8 rounded-xl bg-card border border-border p-4"
+        data-tour="activity-chart"
+      >
+        <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">
+          Atividade Semanal
+        </h2>
+        {hasActivity ? (
+          <ResponsiveContainer width="100%" height={180}>
+            <BarChart data={weeklyData} barGap={2}>
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+              <XAxis
+                dataKey="label"
+                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis
+                allowDecimals={false}
+                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                axisLine={false}
+                tickLine={false}
+                width={24}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: "hsl(var(--card))",
+                  border: "1px solid hsl(var(--border))",
+                  borderRadius: 8,
+                  fontSize: 11,
+                }}
+                labelStyle={{ color: "hsl(var(--foreground))" }}
+              />
+              <Bar dataKey="os" name="Ordens" fill="hsl(var(--primary))" radius={[3, 3, 0, 0]} />
+              <Bar
+                dataKey="mockups"
+                name="Mockups"
+                fill="hsl(var(--secondary))"
+                radius={[3, 3, 0, 0]}
+              />
+              <Bar dataKey="ia" name="Magic Up" fill="hsl(var(--accent))" radius={[3, 3, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
+            <BarChart3 className="w-8 h-8 mb-2 opacity-30" />
+            <p className="text-xs">Crie mockups, ordens ou imagens para ver sua atividade aqui</p>
+          </div>
+        )}
+      </motion.div>
+    ),
 
   heatmap: ({ heatmapData }) => {
     const WEEKDAY_LABELS = ["D", "S", "T", "Q", "Q", "S", "S"];
@@ -228,7 +237,14 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
     );
   },
 
-  "recent-projects": ({ recentProjects, viewMode, setViewMode, gridColumns, setGridColumns }) => (
+  "recent-projects": ({
+    recentProjects,
+    isLoading,
+    viewMode,
+    setViewMode,
+    gridColumns,
+    setGridColumns,
+  }) => (
     <div>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
@@ -241,7 +257,16 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
           setGridColumns={setGridColumns}
         />
       </div>
-      {recentProjects.length === 0 ? (
+      {isLoading ? (
+        <div
+          className={`grid ${columnClasses[gridColumns] || columnClasses[4]} gap-3 sm:gap-4`}
+          aria-busy="true"
+        >
+          {Array.from({ length: 4 }).map((_, i) => (
+            <ProjectCardSkeleton key={i} />
+          ))}
+        </div>
+      ) : recentProjects.length === 0 ? (
         <EmptyState
           icon={FolderOpen}
           title="Nenhum projeto recente"
