@@ -19,8 +19,8 @@ describe("generateOsNumber", () => {
 });
 
 describe("TECHNIQUES", () => {
-  it("should contain all 17 techniques from the real gabarito", () => {
-    expect(TECHNIQUES).toHaveLength(17);
+  it("should contain all 38 techniques from the real gabarito", () => {
+    expect(TECHNIQUES).toHaveLength(38);
   });
 
   const expectedTechniques = [

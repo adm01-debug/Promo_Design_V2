@@ -263,8 +263,8 @@ describe("ServiceOrder – generateOsNumber", () => {
 });
 
 describe("TECHNIQUES constant", () => {
-  it("has 17 techniques", () => {
-    expect(TECHNIQUES).toHaveLength(17);
+  it("has 38 techniques", () => {
+    expect(TECHNIQUES).toHaveLength(38);
   });
 
   it("contains Laser Fiber", () => {

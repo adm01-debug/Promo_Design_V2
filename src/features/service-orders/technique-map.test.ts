@@ -4,6 +4,7 @@
 import migrationSql from "../../../supabase/migrations/20261206210000_mapa_tecnicas_fast_1a1.sql?raw";
 import migrationEspecificaSql from "../../../supabase/migrations/20261206210500_mapa_tecnicas_fast_especificas.sql?raw";
 import migrationSemDestinoSql from "../../../supabase/migrations/20261208210000_mapa_tecnicas_sem_destino.sql?raw";
+import migrationCatalogoSql from "../../../supabase/migrations/20261208192200_mapa_tecnicas_catalogo_vision360.sql?raw";
 import { TECHNIQUES } from "./types";
 
 // Mesma regra de integration_norm_technique(): sem U+FFFD, minusculo, sem
@@ -37,6 +38,8 @@ const map = parseMap(migrationSql);
 for (const [key, id] of parseMap(migrationEspecificaSql)) map.set(key, id);
 // Lote que fecha as 3 tecnicas que antes ficavam sem mapa.
 for (const [key, id] of parseMap(migrationSemDestinoSql)) map.set(key, id);
+// Lote que fecha as 21 tecnicas do catalogo oficial que nao existiam na lista.
+for (const [key, id] of parseMap(migrationCatalogoSql)) map.set(key, id);
 const fg = (texto: string) => map.get(norm(texto));
 
 // Ids que existem em public.techniques do Fast (producao em 01/12/2026) e os
@@ -76,6 +79,33 @@ const EX_SEM_DESTINO = [
   ["Digital UV", "uv"],
   ["Adesivo Resinado", "uv"],
   ["Filme de Recorte", "corte"],
+] as const;
+
+// As 21 tecnicas do catalogo oficial (Vision360 - "Cadastro - Tecnicas -
+// Tipos") que nao existiam na lista da OS. O terceiro item e o codigo oficial,
+// para a conferencia ficar rastreavel contra a planilha.
+const EX_CATALOGO_VISION360 = [
+  ["Adesivo Vinil", "uv", "AV"],
+  ["Bordado Termocolante (Patch)", "bordado", "BRT"],
+  ["Bordado Termocolante Alta Definição (Patch)", "bordado", "BRTA"],
+  ["Decalque Porcelana", "decalque", "DP"],
+  ["Decalque Vidro", "decalque", "DV"],
+  ["Digital UV Circular", "uv", "DUR"],
+  ["Emborrachado Termocolante", "embossing", "ET"],
+  ["Filme de Recorte Holográfico", "corte", "FRH"],
+  ["Filme de Recorte Glitter", "corte", "FRG"],
+  ["Filme de Recorte Metalizado", "corte", "FRM"],
+  ["Filme de Recorte Perfurado", "corte", "FRP"],
+  ["Filme de Recorte Alto Relevo 3D Espuma", "corte", "FRAE"],
+  ["Filme de Recorte Alto Relevo 3D Puff", "corte", "FRAP"],
+  ["Filme de Recorte Alto Relevo", "corte", "FRA"],
+  ["Filme de Recorte Alto Relevo Flocado", "corte", "FRAF"],
+  ["Heat Transfer", "thermal-press", "HT"],
+  ["Laser Co2 Rotativo", "laser-co2", "LCR"],
+  ["Laser Fiber Rotativo", "fiber-laser", "LFR"],
+  ["Laser UV Rotativo", "laser-uv", "LUR"],
+  ["Serigrafia Têxtil Alto Relevo", "silk-textile", "STA"],
+  ["Transfer Cilíndrico Rotativo", "thermal-press", "TDR"],
 ] as const;
 
 describe("mapa de tecnicas Design -> Fast (RB-059)", () => {
@@ -143,6 +173,18 @@ describe("mapa de tecnicas Design -> Fast (RB-059)", () => {
     const producao = new Set(FAST_PRODUCAO);
     for (const id of new Set(parseMap(migrationSql).values())) {
       expect(producao.has(id), `${id} exige cadastro no Fast`).toBe(true);
+    }
+  });
+
+  it("cada tecnica do catalogo oficial Vision360 tem destino no Fast", () => {
+    for (const [texto, esperado] of EX_CATALOGO_VISION360) {
+      expect(fg(texto), texto).toBe(esperado);
+    }
+  });
+
+  it("nenhuma das 21 tecnicas do catalogo ficou fora de TECHNIQUES", () => {
+    for (const [texto, , codigo] of EX_CATALOGO_VISION360) {
+      expect(TECHNIQUES.includes(texto as never), `${codigo} ${texto}`).toBe(true);
     }
   });
 
