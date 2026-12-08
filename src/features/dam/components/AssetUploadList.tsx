@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FileImage, FileType, Loader2, X, Layers } from "lucide-react";
 import type { FileEntry } from "../hooks/use-asset-upload-entries";
+import { UPLOAD_PHASE_LABELS } from "../hooks/use-asset-upload";
 import { formatPagesString } from "../lib/pdf-pages";
 
 interface Props {
@@ -92,7 +93,30 @@ export function AssetUploadList({
               </div>
               <div className="text-xs text-muted-foreground">
                 {(e.file.size / 1024).toFixed(1)} KB
+                {e.status === "uploading" && e.phase && (
+                  <span className="ml-1.5 text-[11px]">{UPLOAD_PHASE_LABELS[e.phase]}</span>
+                )}
               </div>
+
+              {e.status === "uploading" && (
+                <div
+                  className="mt-1 h-1 w-full overflow-hidden rounded bg-muted"
+                  role="progressbar"
+                  aria-valuenow={Math.round(e.progress)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={
+                    e.phase
+                      ? `${UPLOAD_PHASE_LABELS[e.phase]} — ${Math.round(e.progress)}%`
+                      : `Enviando ${Math.round(e.progress)}%`
+                  }
+                >
+                  <div
+                    className="h-full bg-primary transition-all"
+                    style={{ width: `${Math.min(100, Math.max(0, e.progress))}%` }}
+                  />
+                </div>
+              )}
 
               {e.kind === "pdf" && e.status !== "done" && e.status !== "uploading" && (
                 <div className="mt-1 space-y-0.5">
