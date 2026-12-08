@@ -2,6 +2,7 @@
 // O teste le a migration que grava o mapa e confere as regras que o defeito
 // anterior quebrou (20261125180000: tecnicas fundidas e 4 tecnicas apagadas).
 import migrationSql from "../../../supabase/migrations/20261206210000_mapa_tecnicas_fast_1a1.sql?raw";
+import migrationPendenteSql from "../../../supabase/migrations-pendentes/20261206210500_mapa_tecnicas_fast_especificas.sql?raw";
 import { TECHNIQUES } from "./types";
 
 // Mesma regra de integration_norm_technique(): sem U+FFFD, minusculo, sem
@@ -28,7 +29,12 @@ function parseMap(sql: string): Map<string, string> {
   return map;
 }
 
+// O mapa completo vive em dois arquivos: o lote que resolve para ids que ja
+// existem em producao no Fast (`supabase/migrations/`) e a separacao fina nos
+// ids que o Fast ainda precisa cadastrar (`supabase/migrations-pendentes/`).
+// O lote pendente e aplicado depois, entao ele vence nas chaves repetidas.
 const map = parseMap(migrationSql);
+for (const [key, id] of parseMap(migrationPendenteSql)) map.set(key, id);
 const fg = (texto: string) => map.get(norm(texto));
 
 // Ids que existem em public.techniques do Fast (producao em 01/12/2026) e os
@@ -127,5 +133,24 @@ describe("mapa de tecnicas Design -> Fast (RB-059)", () => {
     expect(fg("Sublimação")).toBe("sublimacao");
     expect(fg("Sublima��o - Caneca")).toBe("sublimation-mug");
     expect(fg("Tampografia")).toBe("tampografia");
+  });
+
+  it("o lote que aplica em producao so usa ids que o Fast ja tem", () => {
+    const producao = new Set(FAST_PRODUCAO);
+    for (const id of new Set(parseMap(migrationSql).values())) {
+      expect(producao.has(id), `${id} exige cadastro no Fast`).toBe(true);
+    }
+  });
+
+  it("os ids do cartao do Fast ficam no arquivo pendente, fora de migrations/", () => {
+    const pendente = new Set(parseMap(migrationPendenteSql).values());
+    const producao = new Set(FAST_PRODUCAO);
+    for (const id of FAST_CARTAO) {
+      expect(pendente.has(id), id).toBe(true);
+      expect(producao.has(id), id).toBe(false);
+    }
+    for (const id of parseMap(migrationSql).values()) {
+      expect(FAST_CARTAO.includes(id), id).toBe(false);
+    }
   });
 });
