@@ -12,6 +12,27 @@
 --   * `tags` é text[] com limite de 5 itens de até 24 caracteres.
 --   * RLS fechado: membros da org (is_member_of) gerenciam os próprios prompts.
 
+-- `CHECK` no Postgres nao aceita subquery (SQLSTATE 0A000), por isso a regra
+-- de tamanho das tags vive numa funcao IMMUTABLE. `SET search_path = ''` evita
+-- herdar o path do chamador dentro do CHECK.
+CREATE OR REPLACE FUNCTION public.magic_up_tags_valid(tags text[])
+RETURNS boolean
+LANGUAGE sql
+IMMUTABLE
+PARALLEL SAFE
+SET search_path = ''
+AS $fn$
+  SELECT pg_catalog.cardinality(tags) <= 5
+     AND NOT EXISTS (
+       SELECT 1
+       FROM pg_catalog.unnest(tags) AS t
+       WHERE pg_catalog.char_length(t) = 0 OR pg_catalog.char_length(t) > 24
+     );
+$fn$;
+
+REVOKE ALL ON FUNCTION public.magic_up_tags_valid(text[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.magic_up_tags_valid(text[]) TO authenticated, service_role;
+
 CREATE TABLE IF NOT EXISTS public.magic_up_prompts (
   id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   organization_id uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
@@ -22,12 +43,7 @@ CREATE TABLE IF NOT EXISTS public.magic_up_prompts (
   created_at      timestamptz NOT NULL DEFAULT now(),
   updated_at      timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT uq_magic_up_prompts_org_title UNIQUE (organization_id, title),
-  CONSTRAINT ck_magic_up_prompts_tags_len CHECK (cardinality(tags) <= 5),
-  CONSTRAINT ck_magic_up_prompts_tag_size CHECK (
-    NOT EXISTS (
-      SELECT 1 FROM unnest(tags) AS t WHERE char_length(t) = 0 OR char_length(t) > 24
-    )
-  )
+  CONSTRAINT ck_magic_up_prompts_tags CHECK (public.magic_up_tags_valid(tags))
 );
 
 CREATE INDEX IF NOT EXISTS idx_magic_up_prompts_org_created
