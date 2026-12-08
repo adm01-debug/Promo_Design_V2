@@ -93,8 +93,8 @@ describe("generateOsNumber — stress", () => {
 // TECHNIQUES — exhaustive
 // ============================================================
 describe("TECHNIQUES", () => {
-  it("has exactly 17 techniques", () => {
-    expect(TECHNIQUES).toHaveLength(17);
+  it("has exactly 38 techniques", () => {
+    expect(TECHNIQUES).toHaveLength(38);
   });
 
   it("all techniques are non-empty strings", () => {

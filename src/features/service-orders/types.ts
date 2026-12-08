@@ -91,6 +91,30 @@ export const TECHNIQUES = [
   "Bordado",
   "Decalque",
   "Filme de Recorte",
+  // Catalogo oficial de personalizacao (Vision360 - "Cadastro - Tecnicas -
+  // Tipos"): as 21 tecnicas que faltavam aqui. Sem elas a OS dessas tecnicas
+  // nao tinha como ser classificada e o evento chegava ao Fast sem id.
+  "Adesivo Vinil",
+  "Bordado Termocolante (Patch)",
+  "Bordado Termocolante Alta Definição (Patch)",
+  "Decalque Porcelana",
+  "Decalque Vidro",
+  "Digital UV Circular",
+  "Emborrachado Termocolante",
+  "Filme de Recorte Holográfico",
+  "Filme de Recorte Glitter",
+  "Filme de Recorte Metalizado",
+  "Filme de Recorte Perfurado",
+  "Filme de Recorte Alto Relevo 3D Espuma",
+  "Filme de Recorte Alto Relevo 3D Puff",
+  "Filme de Recorte Alto Relevo",
+  "Filme de Recorte Alto Relevo Flocado",
+  "Heat Transfer",
+  "Laser Co2 Rotativo",
+  "Laser Fiber Rotativo",
+  "Laser UV Rotativo",
+  "Serigrafia Têxtil Alto Relevo",
+  "Transfer Cilíndrico Rotativo",
 ] as const;
 
 export const generateOsNumber = () => {

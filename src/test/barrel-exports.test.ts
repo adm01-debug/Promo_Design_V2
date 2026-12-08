@@ -13,7 +13,7 @@ describe("Feature barrel: service-orders", () => {
 
   it("re-exports TECHNIQUES", async () => {
     const mod = await import("@/features/service-orders");
-    expect(mod.TECHNIQUES).toHaveLength(17);
+    expect(mod.TECHNIQUES).toHaveLength(38);
   });
 
   it("re-exports validateForm", async () => {
