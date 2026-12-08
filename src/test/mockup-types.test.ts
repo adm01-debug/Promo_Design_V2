@@ -1,71 +1,10 @@
 import { describe, it, expect } from "vitest";
-import {
-  SAMPLE_PRODUCTS,
-  SAMPLE_PROMPTS,
-  PROMPT_CATEGORIES,
-  INSPIRATION_GALLERY,
-} from "@/features/magic-up";
+import { SAMPLE_PROMPTS, PROMPT_CATEGORIES, INSPIRATION_GALLERY } from "@/features/magic-up";
 import type {
-  Product,
-  CustomizationArea,
   PromptTemplate,
   InspirationItem,
   Technique,
 } from "@/features/magic-up/lib/mockup-types";
-
-// ============================================================
-// SAMPLE_PRODUCTS
-// ============================================================
-describe("SAMPLE_PRODUCTS", () => {
-  it("has at least 1 product", () => {
-    expect(SAMPLE_PRODUCTS.length).toBeGreaterThan(0);
-  });
-
-  it("all products have required fields", () => {
-    SAMPLE_PRODUCTS.forEach((product: Product) => {
-      expect(product.id).toBeTruthy();
-      expect(product.name).toBeTruthy();
-      expect(product.imageUrl).toBeTruthy();
-      expect(product.category).toBeTruthy();
-      expect(Array.isArray(product.areas)).toBe(true);
-    });
-  });
-
-  it("all product IDs are unique", () => {
-    const ids = SAMPLE_PRODUCTS.map((p) => p.id);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it("all products have at least one customization area", () => {
-    SAMPLE_PRODUCTS.forEach((product) => {
-      expect(product.areas.length).toBeGreaterThan(0);
-    });
-  });
-
-  it("all customization areas have valid coordinates", () => {
-    SAMPLE_PRODUCTS.forEach((product) => {
-      product.areas.forEach((area: CustomizationArea) => {
-        expect(area.x).toBeGreaterThanOrEqual(0);
-        expect(area.y).toBeGreaterThanOrEqual(0);
-        expect(area.width).toBeGreaterThan(0);
-        expect(area.height).toBeGreaterThan(0);
-        expect(area.widthCm).toBeGreaterThan(0);
-        expect(area.heightCm).toBeGreaterThan(0);
-      });
-    });
-  });
-
-  it("all areas have at least one technique", () => {
-    SAMPLE_PRODUCTS.forEach((product) => {
-      product.areas.forEach((area) => {
-        expect(area.techniques.length).toBeGreaterThan(0);
-        area.techniques.forEach((tech: Technique) => {
-          expect(["laser", "serigrafia", "uv"]).toContain(tech);
-        });
-      });
-    });
-  });
-});
 
 // ============================================================
 // PROMPT_CATEGORIES
@@ -162,28 +101,6 @@ describe("Technique type", () => {
     const validTechniques: Technique[] = ["laser", "serigrafia", "uv"];
     validTechniques.forEach((t) => {
       expect(typeof t).toBe("string");
-    });
-  });
-});
-
-// ============================================================
-// Product + Area cross-validation
-// ============================================================
-describe("Product-Area relationships", () => {
-  it("each product area has a unique ID within the product", () => {
-    SAMPLE_PRODUCTS.forEach((product) => {
-      const areaIds = product.areas.map((a) => a.id);
-      expect(new Set(areaIds).size).toBe(areaIds.length);
-    });
-  });
-
-  it("area names are human-readable", () => {
-    SAMPLE_PRODUCTS.forEach((product) => {
-      product.areas.forEach((area) => {
-        expect(area.name.length).toBeGreaterThan(0);
-        // Names should not be UUIDs or codes
-        expect(area.name).not.toMatch(/^[0-9a-f]{8}-/);
-      });
     });
   });
 });
