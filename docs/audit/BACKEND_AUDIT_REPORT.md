@@ -9,20 +9,20 @@
 > foi executada depois. Antes de reabrir um item, compare com a tabela abaixo — ela foi medida contra
 > o código da `main` nesta data.
 
-| Item do §7 | Estado hoje | Evidência |
-| --- | --- | --- |
-| P0 Rate limit em edge functions AI | ✅ Feito | `check_and_consume_ai_rate_limit` em `mockup-ai/index.ts:161` (429 em `:174`) e nas outras 4 funções com IA (`asset-ocr`, `magic-up-jobs`, `video-generate`, `brand-guidelines-infer`) |
-| P0 Circuit breaker Bitrix + DLQ | ✅ Feito | `_shared/bitrix.ts` (breaker + backoff, usado por `os-webhook-dispatcher`); DLQ real em `os_webhook_queue` com `status 'dead'`, `attempts` e `next_attempt_at` |
-| P0 Revogar EXECUTE de `anon` nas 2 funções expostas | ✅ Feito | `20261126190000_revoke_anon_helpers_definer.sql` e `20261204020000_revoke_trigger_functions_execute.sql` |
-| P1 Particionamento de `audit_log` por mês | ✅ Feito | `20260712224516_...sql:43` `PARTITION BY RANGE (created_at)`, com criação (`:138`) e detach (`:225`) automáticos |
-| P1 Consolidar `write_audit_log` + `audit_trigger_func` | 🟡 Parcial | `audit_trigger_func` foi redefinida em `20261203213000_record_audit_event.sql:125`, mas triggers antigas ainda apontam para `write_audit_log` |
-| P1 HMAC em webhooks | ✅ Feito | `os-webhook-dispatcher/index.ts:3` assina cada evento com HMAC-SHA256 |
-| P1 Correlation-id em edge functions | ✅ Feito | `_shared/request-id.ts` + `createLogger(requestId)` em todas as funções |
-| P1 Índice `notifications(event_type, created_at)` | ⚪ Não aplicável | O índice que a query real usa é `(user_id, created_at DESC)` + parcial de não lidas; `event_type` não entra no filtro da UI |
-| P1 Refatorar `MaintenancePanel.tsx` | 🟡 Parcial | Já dividido em `MaintenanceStorageSection`, `MaintenanceDurationPanel` e `MaintenanceFailuresPanel`; o arquivo original continua existindo |
-| P2 Ativar HIBP no Auth | ⛔ Bloqueio de plano | `PATCH /config/auth` responde 402 `entitlement_required` (recurso Pro+) — registrado em `pendencias/_auditoria-implementacao-2026-11-28.md` |
-| P2 CSP/HSTS | ✅ Feito | `vercel.json:8` (HSTS) e `:16` (CSP) |
-| `SECURITY DEFINER` expostas | ✅ De 34 para 27 lints | Os 27 restantes são chamados por policy (`has_role`, `is_member_of`, `has_any_role`) ou pela UI (`count_collection_assets`, `get_remix_*`, painéis de diagnóstico) — revogar quebra RLS ou feature. Ver ADR-0009 |
+| Item do §7                                             | Estado hoje            | Evidência                                                                                                                                                                                                        |
+| ------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0 Rate limit em edge functions AI                     | ✅ Feito               | `check_and_consume_ai_rate_limit` em `mockup-ai/index.ts:161` (429 em `:174`) e nas outras 4 funções com IA (`asset-ocr`, `magic-up-jobs`, `video-generate`, `brand-guidelines-infer`)                           |
+| P0 Circuit breaker Bitrix + DLQ                        | ✅ Feito               | `_shared/bitrix.ts` (breaker + backoff, usado por `os-webhook-dispatcher`); DLQ real em `os_webhook_queue` com `status 'dead'`, `attempts` e `next_attempt_at`                                                   |
+| P0 Revogar EXECUTE de `anon` nas 2 funções expostas    | ✅ Feito               | `20261126190000_revoke_anon_helpers_definer.sql` e `20261204020000_revoke_trigger_functions_execute.sql`                                                                                                         |
+| P1 Particionamento de `audit_log` por mês              | ✅ Feito               | `20260712224516_...sql:43` `PARTITION BY RANGE (created_at)`, com criação (`:138`) e detach (`:225`) automáticos                                                                                                 |
+| P1 Consolidar `write_audit_log` + `audit_trigger_func` | 🟡 Parcial             | `audit_trigger_func` foi redefinida em `20261203213000_record_audit_event.sql:125`, mas triggers antigas ainda apontam para `write_audit_log`                                                                    |
+| P1 HMAC em webhooks                                    | ✅ Feito               | `os-webhook-dispatcher/index.ts:3` assina cada evento com HMAC-SHA256                                                                                                                                            |
+| P1 Correlation-id em edge functions                    | ✅ Feito               | `_shared/request-id.ts` + `createLogger(requestId)` em todas as funções                                                                                                                                          |
+| P1 Índice `notifications(event_type, created_at)`      | ⚪ Não aplicável       | O índice que a query real usa é `(user_id, created_at DESC)` + parcial de não lidas; `event_type` não entra no filtro da UI                                                                                      |
+| P1 Refatorar `MaintenancePanel.tsx`                    | 🟡 Parcial             | Já dividido em `MaintenanceStorageSection`, `MaintenanceDurationPanel` e `MaintenanceFailuresPanel`; o arquivo original continua existindo                                                                       |
+| P2 Ativar HIBP no Auth                                 | ⛔ Bloqueio de plano   | `PATCH /config/auth` responde 402 `entitlement_required` (recurso Pro+) — registrado em `pendencias/_auditoria-implementacao-2026-11-28.md`                                                                      |
+| P2 CSP/HSTS                                            | ✅ Feito               | `vercel.json:8` (HSTS) e `:16` (CSP)                                                                                                                                                                             |
+| `SECURITY DEFINER` expostas                            | ✅ De 34 para 27 lints | Os 27 restantes são chamados por policy (`has_role`, `is_member_of`, `has_any_role`) ou pela UI (`count_collection_assets`, `get_remix_*`, painéis de diagnóstico) — revogar quebra RLS ou feature. Ver ADR-0009 |
 
 **Risco residual que sobrou (decisão de produto, não defeito pontual):** o gate de `admin-maintenance`
 (`admin-maintenance/index.ts:110-124`) exige `owner`/`admin` **de qualquer organização** e expõe ações
@@ -39,7 +39,7 @@ de papéis globais), o que é mudança de arquitetura e depende de decisão do d
 
 O sistema está em **nível de maturidade alto** — RLS ativa em 100% das tabelas públicas, cron jobs de manutenção, snapshots de tamanho, painel de saúde de banco, auditoria imutável, MFA suportado, verificação de bloat, saturação de sequências e alertas de idle-in-transaction. A base é sólida.
 
-Entretanto, o **linter Supabase reporta 34 findings `WARN`** (todos sobre `SECURITY DEFINER` exposto), há **falhas sistêmicas em observabilidade de edge functions**, **acoplamento excessivo entre camada de UI e RPCs específicos**, e **ausência de circuit breaker em integrações externas (Bitrix24, n8n)**. Também há **gaps de teste automatizado end-to-end** e ausência de **rate limit** em endpoints AI. *(Circuit breaker, rate limit AI e correlação por request-id foram implementados depois desta auditoria — ver o Estado reconciliado abaixo.)*
+Entretanto, o **linter Supabase reporta 34 findings `WARN`** (todos sobre `SECURITY DEFINER` exposto), há **falhas sistêmicas em observabilidade de edge functions**, **acoplamento excessivo entre camada de UI e RPCs específicos**, e **ausência de circuit breaker em integrações externas (Bitrix24, n8n)**. Também há **gaps de teste automatizado end-to-end** e ausência de **rate limit** em endpoints AI. _(Circuit breaker, rate limit AI e correlação por request-id foram implementados depois desta auditoria — ver o Estado reconciliado abaixo.)_
 
 ### Nota consolidada por dimensão
 
@@ -295,7 +295,7 @@ OK para MVP, mas para escala considerar Supabase Realtime ou Server-Sent Events.
 | Particionamento      | ✅ Sim       | 30%                           |
 | Trace correlation    | ✅ Sim       | 40%                           |
 
-**Conclusão:** o projeto está **acima da média** em observabilidade de banco e segurança de dados. As duas frentes que estavam abaixo da média nesta medição (resiliência de integrações e abuso de custo AI) foram fechadas depois de 12/07 — ver o *Estado reconciliado* no topo. O que sobra não é bug: definir um admin de plataforma próprio (hoje o painel usa `is_any_org_admin`) e consolidar os dois caminhos de auditoria.
+**Conclusão:** o projeto está **acima da média** em observabilidade de banco e segurança de dados. As duas frentes que estavam abaixo da média nesta medição (resiliência de integrações e abuso de custo AI) foram fechadas depois de 12/07 — ver o _Estado reconciliado_ no topo. O que sobra não é bug: definir um admin de plataforma próprio (hoje o painel usa `is_any_org_admin`) e consolidar os dois caminhos de auditoria.
 
 ---
 
