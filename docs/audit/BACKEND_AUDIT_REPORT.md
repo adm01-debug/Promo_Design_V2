@@ -262,12 +262,14 @@ Falhas de integração são apenas logadas. Criar tabela `integration_dlq(id, pr
 
 Presente em `IndexBloatPanel.tsx` e `SequenceSaturationPanel.tsx`. Sinal de tipos regenerados sem os novos RPCs. **Correção:** aguardar regeneração automática de `src/integrations/supabase/types.ts` após a migração e substituir por `supabase.rpc('get_index_bloat_estimate', ...)` tipado.
 
-### 6.2 🟡 IMPORTANTE — `MaintenancePanel.tsx` com > 550 linhas
+### 6.2 🟡 IMPORTANTE — `MaintenancePanel.tsx` ainda concentra o orquestramento
 
-Violação da regra dos 400 linhas em memória. Extrair para:
-
-- `useMaintenanceData()` hook
-- `MaintenanceHeader`, `MaintenanceRetention`, `MaintenanceGrowth`, `MaintenanceDisk`
+O arquivo tem **354 linhas** (medido em `origin/main`), abaixo do alvo de 550 desta
+auditoria e abaixo da regra de 400. O que restou de concentracao e o orquestramento
+das secoes, nao a renderizacao: tres blocos ja sairam para componentes proprios —
+`MaintenanceStorageSection.tsx` (244), `MaintenanceDurationPanel.tsx` (193) e
+`MaintenanceFailuresPanel.tsx` (353). O que ainda cabe extrair e o hook de dados
+(`useMaintenanceData()`) e os blocos de retencao/crescimento/disco.
 
 ### 6.3 🟢 BAIXA — Polling de 15s em `notifications`
 
