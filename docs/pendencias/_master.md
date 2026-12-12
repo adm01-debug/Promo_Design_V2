@@ -6,13 +6,18 @@
 
 ## Estado do main
 
-- Head verificado: `86869d5b` (PR #295), com os 8 merges de 2026-12-12 dentro. A org `adm01-debug`
-  esta sem runner do Actions desde 12/12: nenhum run concluiu, entao os merges #284..#295 foram
-  feitos com `--admin` depois de typecheck, eslint, prettier e os 911 testes locais.
-  success no mesmo head.
-- 206 migrations aplicadas em producao (`schema_migrations`), topo `20261212201000`.
-- Auditoria de backend (`docs/audit/BACKEND_AUDIT_REPORT.md`): **15 secoes OK, 0 vermelhas, 0
-  amarelas**.
+- Head verificado: `c7d09386` (PR #296), que e a `main` publicada em producao: o deploy do Vercel
+  (`8503834532`) esta `success`.
+- GitHub Actions: a org `adm01-debug` esta sem runner desde 12/12 (runs em `queued`/`pending`, nenhum
+  `in_progress`). Por isso os merges #284..#296 foram feitos com `--admin`, cada um depois de
+  typecheck, eslint, prettier e os 911 testes locais.
+- 207 migrations aplicadas em producao (`schema_migrations`), topo `20261212220000` (`with_check_explicito_em_update`, #284).
+- Zero drift: os 207 arquivos de `supabase/migrations` batem 1:1 com `schema_migrations`, sem versao
+  sobrando de um lado nem do outro.
+- Advisors remedidos depois do #284: **performance 80** (todos `unused_index`) e **security 26**
+  (20 `definer` explicados na 2.2, 3 helpers de `anon` por desenho, 2 RLS sem policy e HIBP).
+- Auditoria de backend (`docs/audit/BACKEND_AUDIT_REPORT.md`): **15 ✅, 4 🟢, 1 ⚪,
+  0 vermelhas e 0 amarelas**.
 
 ## Amarelas do relatorio de auditoria
 
