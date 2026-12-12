@@ -288,7 +288,7 @@ serve(async (req) => {
         .not("duration_ms", "is", null)
         .gte("created_at", since)
         .order("created_at", { ascending: true });
-      if (rErr) return json(req, { error: rErr.message, requestId }, 500);
+      if (rErr) return json(req, sanitizeDbError(rErr, requestId), 500);
 
       const bySource = new Map<string, number[]>();
       const timeline: Array<{ created_at: string; duration_ms: number; source: string }> = [];
@@ -343,7 +343,7 @@ serve(async (req) => {
         .eq("status", "success")
         .not("duration_ms", "is", null)
         .gte("created_at", baselineSince);
-      if (bErr) return json(req, { error: bErr.message, requestId }, 500);
+      if (bErr) return json(req, sanitizeDbError(bErr, requestId), 500);
 
       const p95 = (arr: number[]): number | null => {
         if (arr.length === 0) return null;
@@ -409,7 +409,7 @@ serve(async (req) => {
         .eq("organization_id", params.organization_id)
         .in("role", ["owner", "admin"])
         .limit(1);
-      if (orgRoleErr) return json(req, { error: orgRoleErr.message, requestId }, 500);
+      if (orgRoleErr) return json(req, sanitizeDbError(orgRoleErr, requestId), 500);
       if (!orgRole || orgRole.length === 0) {
         return json(req, { error: "Permissão negada nesta organização", requestId }, 403);
       }
