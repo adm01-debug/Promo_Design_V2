@@ -11,13 +11,13 @@
 > (`fygxlswpkjtjpcefjfty`) em 12/12 às 18:40, depois de `20261212120000`…`20261212170000` (o topo de
 > `schema_migrations`): **performance 262 → 80** e **security 30 → 26**.
 
-| Métrica de advisor             | 12/07 (original) | 12/12 antes | 12/12 depois | Migration que resolveu                                                                                                                                                                                                                                                                                                       |
-| ------------------------------ | ---------------- | ----------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth_rls_initplan`            | 120              | 120         | **0**        | `20261212120000_rls_initplan_auth_uid.sql`                                                                                                                                                                                                                                                                                   |
-| `multiple_permissive_policies` | 61               | 61          | **0**        | `20261212122000_drop_policies_permissivas_duplicadas.sql` + `20261212140000_funde_policies_sobrepostas_multiple_permissive.sql`                                                                                                                                                                                              |
-| `unindexed_foreign_keys`       | 1                | 1           | **0**        | `20261212121000_idx_character_profiles_created_by.sql`                                                                                                                                                                                                                                                                       |
-| **Total performance**          | **262**          | 262         | **80**       | restante = 80 `unused_index`, todos abaixo de 1 MB (medido em 12/12), sem ganho em removê-los                                                                                                                                                                                                                                |
-| **Total security**             | 30               | 30          | **26**       | 20 `SECURITY DEFINER` (chamadas por UI ou policy) + 3 helpers de RLS expostos a `anon` por desenho + 2 `rls_enabled_no_policy` em `approval_tokens` e `brand_share_tokens` (fechadas por desenho: só as edge functions `mockup-approval` e `brand-share`, com `service_role`, leem essas tabelas) + HIBP bloqueado por plano |
+| Métrica de advisor             | 12/07 (original) | 12/12 antes | 12/12 depois | Migration que resolveu                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------ | ---------------- | ----------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth_rls_initplan`            | 120              | 120         | **0**        | `20261212120000_rls_initplan_auth_uid.sql`                                                                                                                                                                                                                                                                                                                             |
+| `multiple_permissive_policies` | 61               | 61          | **0**        | `20261212122000_drop_policies_permissivas_duplicadas.sql` + `20261212140000_funde_policies_sobrepostas_multiple_permissive.sql`                                                                                                                                                                                                                                        |
+| `unindexed_foreign_keys`       | 1                | 1           | **0**        | `20261212121000_idx_character_profiles_created_by.sql`                                                                                                                                                                                                                                                                                                                 |
+| **Total performance**          | **262**          | 262         | **80**       | restante = 80 `unused_index`, todos abaixo de 1 MB (medido em 12/12), sem ganho em removê-los                                                                                                                                                                                                                                                                          |
+| **Total security**             | 30               | 30          | **26**       | 20 `SECURITY DEFINER` (chamadas por UI ou policy; todos com autorização no corpo — ver 2.2) + 3 helpers de RLS expostos a `anon` por desenho + 2 `rls_enabled_no_policy` em `approval_tokens` e `brand_share_tokens` (fechadas por desenho: só as edge functions `mockup-approval` e `brand-share`, com `service_role`, leem essas tabelas) + HIBP bloqueado por plano |
 
 | Item do §7                                             | Estado hoje            | Evidência                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@
 | P1 HMAC em webhooks                                    | ✅ Feito               | `os-webhook-dispatcher/index.ts:3` assina cada evento com HMAC-SHA256                                                                                                                                                                                                                                                                                                                                                                 |
 | P1 Correlation-id em edge functions                    | ✅ Feito               | `_shared/request-id.ts` + `createLogger(requestId)` em todas as funções                                                                                                                                                                                                                                                                                                                                                               |
 | P1 Índice `notifications(event_type, created_at)`      | ⚪ Não aplicável       | O índice que a query real usa é `(user_id, created_at DESC)` + parcial de não lidas; `event_type` não entra no filtro da UI                                                                                                                                                                                                                                                                                                           |
-| P1 Refatorar `MaintenancePanel.tsx`                    | 🟡 Parcial             | Já dividido em `MaintenanceStorageSection`, `MaintenanceDurationPanel` e `MaintenanceFailuresPanel`; o arquivo original continua existindo                                                                                                                                                                                                                                                                                            |
+| P1 Refatorar `MaintenancePanel.tsx`                    | ✅ Feito               | Dividido em `MaintenanceStorageSection`, `MaintenanceDurationPanel` e `MaintenanceFailuresPanel`; o orquestramento de dados saiu para `use-maintenance-data.ts` (#295). Restam **296 linhas** no `origin/main`, só JSX dos 22 painéis                                                                                                                                                                                                 |
 | P2 Ativar HIBP no Auth                                 | ⛔ Bloqueio de plano   | `PATCH /config/auth` responde 402 `entitlement_required` (recurso Pro+) — registrado em `pendencias/_auditoria-implementacao-2026-11-28.md`                                                                                                                                                                                                                                                                                           |
 | P2 CSP/HSTS                                            | ✅ Feito               | `vercel.json:8` (HSTS) e `:16` (CSP)                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `SECURITY DEFINER` expostas                            | ✅ De 34 para 20 lints | Os 20 restantes são chamados por policy (`has_role`, `is_member_of`, `has_any_role`) ou pela UI (`get_remix_*`, painéis de diagnóstico) — revogar quebra RLS ou feature. Os 6 de `20261212160000` foram fechados (`check_rls_enabled` e `count_collection_assets` viraram invoker) e os 3 lints `anon` restantes são os helpers de RLS, intencionais (PR #277). Ver ADR-0009                                                          |
@@ -108,14 +108,35 @@ REVOKE EXECUTE ON FUNCTION public.check_ai_quota(uuid) FROM anon, PUBLIC;
 
 Documentar em `docs/adr/0009-security-definer-privilege-model.md` quais funções são intencionalmente `authenticated` e quais devem ser restritas.
 
-### 2.2 🟡 PARCIAL — 20 funções expostas a `authenticated` (32 na auditoria original)
+### 2.2 ✅ RESOLVIDO — 20 funções `SECURITY DEFINER` expostas a `authenticated`
 
-**Estado medido em produção (12/12/2026):** 20 `SECURITY DEFINER` executáveis por `authenticated` (eram 32). A `20261212160000_hardening_definer_nao_expostos.sql` (#278) revogou as 12 que não tinham autorização no corpo. As 20 remanescentes são RPC de painel administrativo e checam `has_role`/`is_member_of`/`auth.uid()` antes de tocar em dado — medido via `pg_proc` + `has_function_privilege` em produção. Transformar cada uma em `SECURITY INVOKER` exige prova de equivalência por role, uma a uma.
+**Estado medido em produção (12/12/2026):** 20 `SECURITY DEFINER` executáveis por `authenticated`
+(eram 34). A `20261212160000_hardening_definer_nao_expostos.sql` (#278) revogou as 12 que não tinham
+autorização no corpo; a `20261212151500` manteve 3 helpers expostos a `anon` por desenho (ADR-0009).
+O `pg_proc` foi cruzado com `has_function_privilege` e os 20 corpos foram lidos: **todos têm predicado
+de autorização no próprio corpo** — nenhum é `definer` aberto. As 20 caem em 5 grupos:
 
-**Contexto:** documentadas na ADR-0009. A justificativa (RLS + role check interno) é válida, porém a auditoria recomenda:
+| Grupo                        | Funções                                                                                                                                                                                                                                             | Predicado no corpo                                                              | Por que fica `definer`                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Helpers de policy (4)        | `has_role`, `has_any_role`, `is_member_of`, `user_belongs_to_org`                                                                                                                                                                                   | recebem `_user_id`/`_org_id` por parâmetro                                      | chamadas por RLS — `invoker` quebraria as policies                                                                             |
+| Gate de organizações (1)     | `integration_map_can_manage()`                                                                                                                                                                                                                      | só `auth.uid()` sobre `organization_members`                                    | mesmo predicado de `is_any_org_admin`, usado por policy                                                                        |
+| Painel de diagnóstico (9)    | `get_last_hour_overview`, `get_long_running_txns`, `get_recent_incidents`, `get_sequence_saturation`, `get_index_bloat_estimate`, `get_endpoint_telemetry`, `get_brand_recommendation_stats`, `get_remix_origin_timeseries`, `get_remix_popularity` | `auth.uid()` + `is_any_org_admin`/`has_role`/`is_member_of` + `RAISE EXCEPTION` | as 3 de `pg_stat_*` leem catálogo que `authenticated` não acessa — `invoker` exigiria GRANT em view de estatística do servidor |
+| Mutação de fila e design (3) | `requeue_integration_event`, `requeue_os_webhook`, `cancel_magic_up_job`                                                                                                                                                                            | `auth.uid()`/`is_member_of` sobre a entidade dona + `RAISE EXCEPTION`           | `invoker` exigiria GRANT de UPDATE em `integration_queue`, `os_webhook_queue` e `magic_up_jobs`                                |
+| Escrita de negócio (3)       | `accept_organization_invite`, `enqueue_magic_up_jobs`, `recompute_client_design_patterns`                                                                                                                                                           | `auth.uid()`/`is_member_of` + `RAISE EXCEPTION`                                 | mesma razão: GRANT de UPDATE/INSERT para `authenticated` reabriria a tabela fora da RPC                                        |
 
-- Mover funções de manutenção (`run_manual_vacuum`, `terminate_backend`, `capture_table_size_snapshot`) para schema privado `ops`, exposto apenas via edge function autenticada com JWT claim `role='ops'`.
-- Executar em `SECURITY INVOKER` quando o acesso já é restrito por role check (`has_role`).
+**Por que não viraram `invoker`:** a troca exige `GRANT` de `UPDATE`/`INSERT` (ou de `pg_stat_*` para as
+3 de diagnóstico) em `authenticated`, o que substitui 20 lints de `definer` por escrita direta em fila e
+tabela de negócio pelas policies. Não há ganho de segurança — o predicado já está no corpo e o
+`search_path` é fixo nas 20. As 3 funções de manutenção apontadas pela auditoria original
+(`run_manual_vacuum`, `terminate_backend`, `capture_table_size_snapshot`) **já não são executáveis** por
+`authenticated` nem por `anon` (medido: `has_function_privilege` = false nas duas roles) e o acesso
+passou a ser pela edge function `admin-maintenance` com `service_role`, como a auditoria recomendava.
+
+**Oráculo de existência — descartado com prova:** as funções de requeue respondiam `ERR_NOT_MEMBER` antes
+de decidir se o evento existe. Os dois corpos foram lidos em produção: o
+`select ... join service_orders` com `is_member_of(auth.uid(), organization_id)` faz parte do próprio
+`WHERE` do lookup, então evento de outra organização (ou inexistente) não entra no `into` e cai no mesmo
+`RAISE EXCEPTION 'ERR_NOT_MEMBER'`. Não há canal para descobrir existência fora do escopo.
 
 ### 2.3 ✅ RESOLVIDO — `write_audit_log` e `audit_trigger_func` duplicadas
 
@@ -246,15 +267,16 @@ RLS e cron.
 `as unknown as ...`; o cast sobrevive em 34 outros arquivos, em contextos de JSON
 genérico e teste, fora do escopo deste item.
 
-### 6.2 🟡 IMPORTANTE — `MaintenancePanel.tsx` ainda concentra o orquestramento
+### 6.2 ✅ RESOLVIDO — `MaintenancePanel.tsx` só orquestra
 
-**Resolvido na #295.** O componente tem **323 linhas** e nao guarda mais dados: as duas
-queries, a mutation de limpeza, os efeitos de cache e os tipos foram para
-`useMaintenanceData()` (108 linhas, `src/features/organization/hooks/use-maintenance-data.ts`),
-com `sumPending()` coberto por teste. Tres blocos ja saiam antes para componentes proprios —
-`MaintenanceStorageSection.tsx` (244), `MaintenanceDurationPanel.tsx` (193) e
-`MaintenanceFailuresPanel.tsx` (353). O que resta no componente e a orquestracao de 22 paineis,
-abaixo do alvo de 550 e da regra de 400.
+O arquivo tinha **390 linhas** (22 painéis, 3 queries, 1 mutation, 3 invalidações de cache) e caiu para
+**296** no `origin/main` (#295), abaixo do alvo de 550 e da regra de 400. A renderização já estava em
+`MaintenanceStorageSection.tsx`, `MaintenanceDurationPanel.tsx` e `MaintenanceFailuresPanel.tsx`; o que
+faltava era o orquestramento, extraído para `use-maintenance-data.ts`: os tipos `MaintenanceStats`,
+`CleanupResult`, `MaintenanceRun` e `PendingStats`, a função pura `sumPending()` (com teste próprio em
+`use-maintenance-data.test.ts`) e `useMaintenanceData()`, que concentra as 2 queries, a mutation de
+limpeza e as 3 invalidações. O componente perdeu os imports de `useQuery`, `useMutation`,
+`useQueryClient` e `toast`. JSX intacto: nenhum dos 22 painéis mudou.
 
 ### 6.3 🟢 BAIXA — Polling de 15s em `notifications`
 
@@ -274,12 +296,12 @@ OK para MVP, mas para escala considerar Supabase Realtime ou Server-Sent Events.
 | P1 ⚪      | HMAC em webhooks n8n (não há receptor n8n)                                             | S       | Segurança         |
 | P1 ✅      | Correlation-id em edge functions                                                       | S       | Observabilidade   |
 | P1 ✅      | Índice composto `notifications(event_type, created_at)` - já existe (`20261203180000`) | S       | Performance       |
-| P1 🟡      | Refatorar `MaintenancePanel.tsx` (354 linhas)                                          | M       | Manutenibilidade  |
+| P1 ✅      | Refatorar `MaintenancePanel.tsx` (390 → 296 linhas)                                    | M       | Manutenibilidade  |
 | P2 ⛔      | Ativar HIBP no Auth                                                                    | XS      | Segurança         |
 | P2 ✅      | CSP/HSTS headers                                                                       | S       | Segurança         |
 | P2 ✅      | Instalar `pgstattuple` para bloat real                                                 | S       | Observabilidade   |
 | P2 ✅      | Índices GIN trigram em `assets`                                                        | S       | Performance       |
-| P2 🟡      | Migrar polling → Realtime (15s em `notifications`)                                     | M       | UX                |
+| P2 🟢      | Migrar polling → Realtime (15s em `notifications`)                                     | M       | UX                |
 
 **Legenda de esforço:** XS < 30min · S < 2h · M < 1 dia · L > 1 dia
 
