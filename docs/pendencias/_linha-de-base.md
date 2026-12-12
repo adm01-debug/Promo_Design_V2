@@ -76,6 +76,26 @@ da `main` (migration reescrita por PR posterior), chave por chave nas tabelas de
 | copilot/docs-findings-intencionais-121212-2115        | #283 | Integrada              | mergeada hoje; branch local ainda existe (removida junto com o worktree).                                                                                                                                                                                         |
 | copilot/fix-policy-tenant-121212-2150                 | #284 | Ativa                  | WITH CHECK explicito em 3 policies de UPDATE; aguardando autorizacao por ser DDL.                                                                                                                                                                                 |
 
+## PRs fechadas sem merge (veredito em 12/12/2026)
+
+Varredura de todas as PRs fechadas da `main` (`gh pr list --state closed`): 200 entradas,
+11 fechadas **sem** merge. Nenhuma delas perdeu trabalho — o conteudo foi absorvido por
+outra via ou foi superado por uma versao mais nova:
+
+| PR   | Branch                                                    | Situacao  | Verificacao                                                                                                                                             |
+| ---- | --------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #112 | `claude/infra-supabase-deploy-261123-0940`                | Absorvida | `.github/workflows/deploy-supabase.yml` existe na `main` com 156 linhas (a PR tinha 161); `.gitignore` tambem foi incorporado.                          |
+| #116 | `claude/fix-log-generic-change-261123-1400`               | Integrada | As duas migrations estao na `main`: `20261123100000_fix_log_generic_change.sql` e `20261123100500_fix_service_orders_lock_version.sql`.                 |
+| #170 | `claude/chore-alinhar-docs-auditoria-261128-1600`         | Integrada | `deploy-supabase.yml:80` e `:127` fixam o CLI em `3.4.0`, exatamente o pin que a PR propunha.                                                           |
+| #242 | `copilot/chore-adr0008-non-null-warn-261204-1930`         | Integrada | `eslint.config.js:45` esta `"@typescript-eslint/no-non-null-assertion": "warn"` e as 15 correcoes de non-null assertion estao na `main`.                |
+| #243 | `copilot/docs-audit-sync-261204-1950`                     | Integrada | Os 3 ajustes de `_auditoria-implementacao-2026-11-28.md` estao na `main`: linha 2.10 ✅ (PR #239), ADR-0008 🟡 (PR #242) e PND-10 "✅ nao e pendencia". |
+| #88  | `dependabot/npm_and_yarn/sentry/react-11.14.0`            | Superada  | `@sentry/react` esta em `^11.16.0` — versao mais nova que a proposta.                                                                                   |
+| #89  | `dependabot/npm_and_yarn/sentry/browser-11.14.0`          | Superada  | `@sentry/browser` esta em `^11.16.0`.                                                                                                                   |
+| #90  | `dependabot/npm_and_yarn/eslint-plugin-react-hooks-7.1.1` | Superada  | `eslint-plugin-react-hooks` esta em `^7.1.1` (mesma versao), atualizada por outra via.                                                                  |
+| #176 | `dependabot/npm_and_yarn/multi-75c0a8599d`                | Superada  | `react-dom ^18.3.1` e `@types/react-dom ^18.3.7` ja estao no `package.json`.                                                                            |
+| #178 | `dependabot/npm_and_yarn/react-day-picker-10.0.2`         | Superada  | `react-day-picker` esta em `^10.0.2`.                                                                                                                   |
+| #250 | `dependabot/npm_and_yarn/react-resizable-panels-4.27.0`   | Superada  | `react-resizable-panels` esta em `^4.27.0`.                                                                                                             |
+
 Conclusao: nenhuma branch carrega codigo, teste, migration ou documento que nao exista na `main`.
 As 18 branches ja mergeadas podem ser apagadas do disco sem perda (cada uma tem tag `arquivo/`
 apontando para o commit). A unica pendente de decisao e a #284.
