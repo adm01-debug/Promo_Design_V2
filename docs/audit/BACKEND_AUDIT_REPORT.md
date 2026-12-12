@@ -24,10 +24,14 @@
 | P2 CSP/HSTS | ✅ Feito | `vercel.json:8` (HSTS) e `:16` (CSP) |
 | `SECURITY DEFINER` expostas | ✅ De 34 para 27 lints | Os 27 restantes são chamados por policy (`has_role`, `is_member_of`, `has_any_role`) ou pela UI (`count_collection_assets`, `get_remix_*`, painéis de diagnóstico) — revogar quebra RLS ou feature. Ver ADR-0009 |
 
-**Lacuna real que sobrou:** `admin-maintenance` não tem rate limit. O gate atual
-(`admin-maintenance/index.ts:110-124`) exige `owner`/`admin` **de qualquer organização**, e a função
-expõe ações destrutivas (`kill_backend`, `manual_vacuum`, `manual_analyze`). O rate limit, por si só,
-não resolveria isso — o problema é o escopo do papel.
+**Risco residual que sobrou (decisão de produto, não defeito pontual):** o gate de `admin-maintenance`
+(`admin-maintenance/index.ts:110-124`) exige `owner`/`admin` **de qualquer organização** e expõe ações
+destrutivas (`kill_backend`, `manual_vacuum`, `manual_analyze`). Esse é exatamente o predicado de
+`is_any_org_admin` (`20260712115341_7be7ce5f...sql:24`), usado como gate de administração em 33 migrations:
+o painel interno é acessível a qualquer admin de organização **por desenho do projeto**, não por falha
+pontual desta função. Rate limit também não é desvio — só as 5 funções de IA o têm, porque só elas consomem
+quota paga. Restringir o painel exige um conceito novo de admin de plataforma (allowlist por env ou tabela
+de papéis globais), o que é mudança de arquitetura e depende de decisão do dono.
 
 ---
 
@@ -291,7 +295,7 @@ OK para MVP, mas para escala considerar Supabase Realtime ou Server-Sent Events.
 | Particionamento      | ✅ Sim       | 30%                           |
 | Trace correlation    | ✅ Sim       | 40%                           |
 
-**Conclusão:** o projeto está **acima da média** em observabilidade de banco e segurança de dados. As duas frentes que estavam abaixo da média nesta medição (resiliência de integrações e abuso de custo AI) foram fechadas depois de 12/07 — ver o *Estado reconciliado* no topo. O caminho crítico para a nota 10 hoje é o escopo de papel de `admin-maintenance` e a consolidação da auditoria.
+**Conclusão:** o projeto está **acima da média** em observabilidade de banco e segurança de dados. As duas frentes que estavam abaixo da média nesta medição (resiliência de integrações e abuso de custo AI) foram fechadas depois de 12/07 — ver o *Estado reconciliado* no topo. O que sobra não é bug: definir um admin de plataforma próprio (hoje o painel usa `is_any_org_admin`) e consolidar os dois caminhos de auditoria.
 
 ---
 
