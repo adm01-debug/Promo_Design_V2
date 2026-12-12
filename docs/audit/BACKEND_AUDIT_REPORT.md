@@ -85,7 +85,7 @@ Entretanto, o **linter Supabase reporta 26 findings** (20 `SECURITY DEFINER` cha
 > | 5.2 Webhook n8n sem HMAC                           | ✅ CORRIGIDO | `CHAMPIONS_WEBHOOK_SECRET` / `SUPPLY_WEBHOOK_SECRET` assinam o payload                                                                                                                                                                |
 > | 5.3 Sem dead-letter queue                          | ✅ CORRIGIDO | `integration_queue` + `os_webhook_queue` com `attempts`/`last_error` e dispatcher com DLQ                                                                                                                                             |
 > | 6.1 Casts `rpc as unknown as`                      | ✅ CORRIGIDO | PR #214: cast removido de `use-assets.ts` (o tipo gerado ja tem `rank`/`total_count`); `typedRpc` mantem o cast unico e documentado das RPCs sem tipo                                                                                 |
-> | 6.2 `MaintenancePanel.tsx` > 550 linhas            | ✅ CORRIGIDO | Arquivo esta com 390 linhas (dividido em paineis proprios: `IndexBloatPanel`, `LongRunningTxnsPanel`, `RecentIncidentsPanel`, `SequenceSaturationPanel`)                                                                              |
+> | 6.2 `MaintenancePanel.tsx` > 550 linhas            | ✅ CORRIGIDO | Componente com 323 linhas e os dados no hook `useMaintenanceData()` (108); os 22 paineis sao componentes proprios                                                                                                                     |
 > | P2 Ativar HIBP, CSP/HSTS, GIN trigram, Realtime    | ✅ CORRIGIDO | GIN trigram em `assets` (`idx_assets_name_trgm`, `idx_assets_ocr_text_trgm`); restante em config de Auth/headers                                                                                                                      |
 
 ## 2. Segurança
@@ -248,12 +248,13 @@ genérico e teste, fora do escopo deste item.
 
 ### 6.2 🟡 IMPORTANTE — `MaintenancePanel.tsx` ainda concentra o orquestramento
 
-O arquivo tem **354 linhas** (medido em `origin/main`), abaixo do alvo de 550 desta
-auditoria e abaixo da regra de 400. O que restou de concentracao e o orquestramento
-das secoes, nao a renderizacao: tres blocos ja sairam para componentes proprios —
+**Resolvido na #295.** O componente tem **323 linhas** e nao guarda mais dados: as duas
+queries, a mutation de limpeza, os efeitos de cache e os tipos foram para
+`useMaintenanceData()` (108 linhas, `src/features/organization/hooks/use-maintenance-data.ts`),
+com `sumPending()` coberto por teste. Tres blocos ja saiam antes para componentes proprios —
 `MaintenanceStorageSection.tsx` (244), `MaintenanceDurationPanel.tsx` (193) e
-`MaintenanceFailuresPanel.tsx` (353). O que ainda cabe extrair e o hook de dados
-(`useMaintenanceData()`) e os blocos de retencao/crescimento/disco.
+`MaintenanceFailuresPanel.tsx` (353). O que resta no componente e a orquestracao de 22 paineis,
+abaixo do alvo de 550 e da regra de 400.
 
 ### 6.3 🟢 BAIXA — Polling de 15s em `notifications`
 
