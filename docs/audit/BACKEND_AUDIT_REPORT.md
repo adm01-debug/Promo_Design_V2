@@ -127,7 +127,7 @@ Duas funções fazem o mesmo trabalho com schemas de `audit_log` ligeiramente di
 
 Habilitar via `configure_auth({ password_hibp_enabled: true })` para bloquear senhas vazadas em signup/reset.
 
-### 2.5 🟢 BAIXA — Falta CSP/HSTS em headers do front
+### 2.5 ✅ RESOLVIDO — CSP/HSTS em `vercel.json`
 
 Adicionar `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff` em `index.html` ou via Vercel/Netlify headers.
 
@@ -135,13 +135,13 @@ Adicionar `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Typ
 
 ## 3. Banco de Dados
 
-### 3.1 🟡 IMPORTANTE — Heurística de bloat imprecisa
+### 3.1 ✅ RESOLVIDO — Bloat medido com `pgstattuple`
 
-`get_index_bloat_estimate` usa fator fixo de 30% — não reflete realidade do índice. Recomenda-se instalar `pgstattuple` e trocar por:
-
-```sql
-SELECT pgstattuple_approx('public.assets_pkey');
-```
+A heurística de fator fixo (30%) foi substituída pela medição física em
+`20261204120000_index_bloat_real_pgstattuple.sql`: `pgstatindex` para btree
+(`leaf_fragmentation`), `pgstattuple` para gin/gist/hash/outros e fallback para a
+heurística quando a extensão não existe. Em produção `pgstattuple` está instalado
+(schema `extensions`), então `get_index_bloat_estimate` sempre segue o caminho real.
 
 ### 3.2 ✅ RESOLVIDO — índice em `notifications(event_type, created_at)`
 
@@ -168,7 +168,7 @@ CREATE TABLE audit_log_2026_07 PARTITION OF audit_log_new
 
 `DROP PARTITION` é O(1) vs `DELETE` que gera WAL e bloat.
 
-### 3.4 🟢 BAIXA — `search_assets_ranked` usa `similarity()` sem índice GIN trigram
+### 3.4 ✅ RESOLVIDO — `search_assets_ranked` com índice GIN trigram
 
 Se o volume de `assets` crescer, esse RPC ficará O(n). Adicionar:
 
@@ -185,36 +185,30 @@ O painel `SequenceSaturationPanel` foi criado hoje justamente para monitorar. Ao
 
 ## 4. Edge Functions
 
-### 4.1 🔴 CRÍTICO — Ausência de rate limit em `mockup-ai` e `admin-maintenance`
+### 4.1 ✅ RESOLVIDO — Rate limit nas funções com IA
 
-**Impacto:** Um usuário mal-intencionado (ou bug do front) pode consumir toda quota AI mensal em segundos.
+`check_and_consume_ai_rate_limit` é chamada em 5 funções com IA (`mockup-ai`,
+`asset-ocr`, `magic-up-jobs`, `video-generate`, `brand-guidelines-infer`); em
+`mockup-ai/index.ts:174` o limite vira `429`. `admin-maintenance` não consome IA — o
+risco real era a quota de IA e está coberto.
 
-**Correção:** implementar rate limit via `pg_advisory_lock` por `user_id + endpoint` com janela deslizante ou usar tabela `ai_rate_limit` com contadores por minuto.
+### 4.2 ✅ RESOLVIDO — Correlation-id em todas as edge functions
 
-```typescript
-// supabase/functions/mockup-ai/index.ts
-const { data: recent } = await supabase
-  .from("ai_usage_log")
-  .select("id", { count: "exact", head: true })
-  .eq("user_id", user.id)
-  .gte("created_at", new Date(Date.now() - 60_000).toISOString());
-if ((recent.count ?? 0) > 10) return new Response("rate_limited", { status: 429 });
-```
+9 funções usam `createLogger(requestId)` de `_shared/logger.ts`. As 4 restantes
+(`brand-share`, `integration-dispatcher`, `mockup-approval`, `os-webhook-dispatcher`)
+usam `requestIdFrom`/`jsonWith`/`logWith` de `_shared/request-id.ts` e não têm
+`console.*` cru. Nas 15 funções de produção o `requestId` é propagado e volta no JSON
+de resposta, então o log se correlaciona ponta a ponta.
 
-### 4.2 🟡 IMPORTANTE — Falta correlation-id / trace-id
+### 4.3 ✅ RESOLVIDO — Erro do Postgres sanitizado
 
-Nenhuma edge function propaga um `x-request-id`. Debug em produção fica cego. Injetar via middleware:
+`_shared/db-error.ts` expõe `sanitizeDbError(error, requestId)`: o cliente recebe
+mensagem genérica + `code` + `requestId` e o detalhe completo vai para o log. O
+`admin-maintenance` usa em todas as respostas de banco; as 3 últimas que ainda
+devolviam `error.message` (`duration_stats`, `slo_baseline` e a checagem de papel em
+`cleanup_per_org`) foram corrigidas na PR #287.
 
-```typescript
-const traceId = req.headers.get("x-request-id") ?? crypto.randomUUID();
-console.log(JSON.stringify({ traceId, event: "request", url: req.url }));
-```
-
-### 4.3 🟡 IMPORTANTE — `admin-maintenance` retorna erro do PostgreSQL bruto ao cliente
-
-Expõe estrutura interna. Encapsular em `{ error: 'internal_error', code: 'MAINT_500' }` e logar detalhes internamente.
-
-### 4.4 🟢 BAIXA — Ausência de teste de contrato para respostas
+### 4.4 🟢 BAIXA — contratos existem em 2 integrações; o resto coberto por testes de tipo
 
 Existe `external-db-bridge-contract_test.ts` mas não cobre todas as ações. Adicionar Zod schemas de resposta e validar no client + edge function.
 
@@ -222,45 +216,35 @@ Existe `external-db-bridge-contract_test.ts` mas não cobre todas as ações. Ad
 
 ## 5. Integrações Externas
 
-### 5.1 🔴 CRÍTICO — Bitrix24 sem circuit breaker
+### 5.1 ✅ RESOLVIDO — Circuit breaker no Bitrix24
 
-**Impacto:** Falha do Bitrix pode bloquear criação de OS (timeout em cascata).
+`_shared/bitrix.ts` implementa o breaker com backoff exponencial (comentário de
+abertura nas linhas 2-16) e é usado pelo `os-webhook-dispatcher`. Cada instância tem o
+próprio circuito, evitando que uma falha do Bitrix bloqueie criação de OS.
 
-**Correção:** wrap com circuit breaker (padrão de 3 falhas → open por 30s):
+### 5.2 ⚪ NÃO APLICÁVEL — não existe receptor de webhook n8n
 
-```typescript
-class CircuitBreaker {
-  private failures = 0;
-  private openUntil = 0;
-  async call<T>(fn: () => Promise<T>): Promise<T> {
-    if (Date.now() < this.openUntil) throw new Error("circuit_open");
-    try {
-      const r = await fn();
-      this.failures = 0;
-      return r;
-    } catch (e) {
-      if (++this.failures >= 3) this.openUntil = Date.now() + 30_000;
-      throw e;
-    }
-  }
-}
-```
+`grep -i n8n` em `supabase/functions`, `src` e `supabase/config.toml` retorna zero. Os
+webhooks que existem são assinados com HMAC-SHA256 no `os-webhook-dispatcher`, então não
+há endpoint n8n para proteger.
 
-### 5.2 🟡 IMPORTANTE — n8n webhook sem HMAC signature
+### 5.3 ✅ RESOLVIDO — DLQ em `os_webhook_queue`
 
-Webhooks recebidos de n8n não verificam signature. Adicionar HMAC-SHA256 com secret compartilhado no header `x-n8n-signature`.
-
-### 5.3 🟡 IMPORTANTE — Sem dead-letter queue
-
-Falhas de integração são apenas logadas. Criar tabela `integration_dlq(id, provider, payload, error, retry_count, next_retry_at)` e reprocessar via cron.
-
----
+A dead-letter queue é a própria `os_webhook_queue`: `status = 'dead'`, contador de
+`attempts` e `next_attempt_at` para reagendar, com reprocessamento pelo dispatcher. Não
+foi criada uma tabela `integration_dlq` separada porque a fila já cumpre o papel e já tem
+RLS e cron.
 
 ## 6. Frontend (Camada de Consumo do Back)
 
-### 6.1 🟡 IMPORTANTE — Casts `supabase.rpc as unknown as ...`
+### 6.1 ✅ RESOLVIDO — RPCs de manutenção tipados
 
-Presente em `IndexBloatPanel.tsx` e `SequenceSaturationPanel.tsx`. Sinal de tipos regenerados sem os novos RPCs. **Correção:** aguardar regeneração automática de `src/integrations/supabase/types.ts` após a migração e substituir por `supabase.rpc('get_index_bloat_estimate', ...)` tipado.
+`src/integrations/supabase/types.ts` (2.983 linhas) já declara
+`get_index_bloat_estimate`, `get_sequence_saturation`, `get_table_sizes`,
+`get_maintenance_stats`, `get_slow_queries`, `get_unused_indexes` e `get_db_health`.
+`IndexBloatPanel.tsx` e `SequenceSaturationPanel.tsx` não têm mais
+`as unknown as ...`; o cast sobrevive em 34 outros arquivos, em contextos de JSON
+genérico e teste, fora do escopo deste item.
 
 ### 6.2 🟡 IMPORTANTE — `MaintenancePanel.tsx` ainda concentra o orquestramento
 
@@ -289,12 +273,12 @@ OK para MVP, mas para escala considerar Supabase Realtime ou Server-Sent Events.
 | P1 ⚪      | HMAC em webhooks n8n (não há receptor n8n)                                             | S       | Segurança         |
 | P1 ✅      | Correlation-id em edge functions                                                       | S       | Observabilidade   |
 | P1 ✅      | Índice composto `notifications(event_type, created_at)` - já existe (`20261203180000`) | S       | Performance       |
-| P1 🟡      | Refatorar `MaintenancePanel.tsx`                                                       | M       | Manutenibilidade  |
+| P1 🟡      | Refatorar `MaintenancePanel.tsx` (354 linhas)                                          | M       | Manutenibilidade  |
 | P2 ⛔      | Ativar HIBP no Auth                                                                    | XS      | Segurança         |
 | P2 ✅      | CSP/HSTS headers                                                                       | S       | Segurança         |
 | P2 ✅      | Instalar `pgstattuple` para bloat real                                                 | S       | Observabilidade   |
 | P2 ✅      | Índices GIN trigram em `assets`                                                        | S       | Performance       |
-| P2 🟡      | Migrar polling → Realtime                                                              | M       | UX                |
+| P2 🟡      | Migrar polling → Realtime (15s em `notifications`)                                     | M       | UX                |
 
 **Legenda de esforço:** XS < 30min · S < 2h · M < 1 dia · L > 1 dia
 
