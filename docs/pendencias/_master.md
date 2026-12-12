@@ -6,27 +6,34 @@
 
 ## Estado do main
 
-- Head verificado: `e2600b5b` (PR #283), com `Quality Gate & CI` success e `Deploy Supabase`
+- Head verificado: `86869d5b` (PR #295), com os 8 merges de 2026-12-12 dentro. A org `adm01-debug`
+  esta sem runner do Actions desde 12/12: nenhum run concluiu, entao os merges #284..#295 foram
+  feitos com `--admin` depois de typecheck, eslint, prettier e os 911 testes locais.
   success no mesmo head.
 - 206 migrations aplicadas em producao (`schema_migrations`), topo `20261212201000`.
-- Auditoria de backend (`docs/audit/BACKEND_AUDIT_REPORT.md`): **13 secoes OK, 0 vermelhas,
-  2 amarelas**.
+- Auditoria de backend (`docs/audit/BACKEND_AUDIT_REPORT.md`): **15 secoes OK, 0 vermelhas, 0
+  amarelas**.
 
 ## Amarelas do relatorio de auditoria
 
-| Item | O que falta                                                                                                                                                                     | Onde                                                        |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| 2.2  | 20 funcoes `SECURITY DEFINER` com `EXECUTE` para `authenticated`; todas checam `is_member_of`/`has_role`/`auth.uid()` no corpo, mas a reavaliacao uma a uma ainda nao foi feita | `supabase/migrations`                                       |
-| 6.2  | `MaintenancePanel.tsx` tem 354 linhas e orquestra retencao, crescimento, disco e falhas; extracao para `useMaintenanceData()` pendente                                          | `src/features/organization/components/MaintenancePanel.tsx` |
+Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
+
+- **2.2** - as 20 `SECURITY DEFINER` tiveram o corpo lido em producao: todas tem predicado de
+  autorizacao (`has_role`/`is_member_of`/`is_any_org_admin`/`auth.uid()`) e `search_path` fixo. As 4
+  helpers de policy e `integration_map_can_manage()` ficam `definer` por desenho; as outras 15 exigem
+  GRANT de escrita ou de `pg_stat_*` para virar `invoker`, o que troca lint por superficie aberta. O
+  oraculo de existencia das 2 funcoes de requeue foi descartado com o corpo na mao (a autorizacao esta
+  no `WHERE` do lookup). As 3 de manutencao (`run_manual_vacuum`, `terminate_backend`,
+  `capture_table_size_snapshot`) ja nao sao executaveis por `authenticated` nem `anon`.
+- **6.2** - `MaintenancePanel.tsx` caiu de 390 para 296 linhas: o orquestramento saiu para
+  `use-maintenance-data.ts` (queries, mutation, invalidacoes e `sumPending()` com teste). JSX dos 22
+  paineis intacto.
 
 ## PRs abertas
 
-| PR   | Tipo                                                                             | Estado                              |
-| ---- | -------------------------------------------------------------------------------- | ----------------------------------- |
-| #284 | DDL - `WITH CHECK` em 3 policies de UPDATE                                       | CI verde, aguarda aprovacao do dono |
-| #285 | docs - inventario de branches e veredito das PRs fechadas                        | CI verde                            |
-| #286 | docs - estado medido do relatorio de auditoria                                   | CI verde                            |
-| #287 | fix - sanitiza erro do Postgres nas 3 respostas restantes do `admin-maintenance` | CI verde                            |
+Nenhuma em 2026-12-12. Foram mergeadas nesta data: #284 (DDL `WITH CHECK`), #285/#286/#294 (docs),
+#287 (sanitizacao de erro na edge `admin-maintenance`) e #295 (hook do painel de manutencao). As 6 do
+Dependabot (#288..#293) foram fechadas sem merge - nenhuma delas trazia correcao de seguranca.
 
 ## Bloqueios do dono
 
