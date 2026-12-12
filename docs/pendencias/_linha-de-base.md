@@ -1,4 +1,4 @@
-﻿# Linha de Base - Promo Design V2
+# Linha de Base - Promo Design V2
 
 > Baseline registrado em 2026-11-21 com o proposito do GOAL: zero regressao e zero perda de trabalho de agentes de IA. Qualquer mudanca futura deve ser validada contra esta foto.
 
@@ -44,3 +44,38 @@
 ## Inventario de branches (22/11)
 
 Todas as branches `claude/*` verificadas byte-a-byte e encerradas. As 6 branches do backlog (#69-#74) foram incorporadas em `main` via #78 (squash `fa7e0f42`); verificacao: todos os 67 arquivos existem em `main` e nao ha linha de feature perdida. PRs fechadas sem merge para evitar duplicacao de commit. Nenhum trabalho de agente pendente ou perdido.
+
+## Inventario de branches locais (12/12/2026) - veredito byte-a-byte
+
+19 branches `claude/*` e `copilot/*` sobreviveram no disco depois dos merges do dia. Nenhuma foi
+excluida: todas estao arquivadas como tag `arquivo/2026-12-12/<nome-da-branch>` no remoto (22 tags,
+cobrindo tambem as branches de DDL perf e a de catalogo Vision360, ja apagadas). Metodo de
+comparacao: `merge-base` com `origin/main`, diff restrito aos arquivos que a branch alterou desde a
+base e, quando o diff nao era vazio, comparacao do conteudo final da branch contra o conteudo final
+da `main` (migration reescrita por PR posterior), chave por chave nas tabelas de mapa.
+
+| Branch                                                | PR   | Situacao               | Verificacao                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------- | ---- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| claude/fix-mapa-tecnicas-fast-261206-2053             | #261 | Superada por #265/#266 | 44 chaves de `integration_technique_map`: 0 ausentes e 0 com destino diferente no mapa final da `main` (68 chaves); ids especificos (`fiber-laser`, `silk-*`, `thermal-press`, `sublimation-mug`) foram para `20261206210500_mapa_tecnicas_fast_especificas.sql`. |
+| copilot/feat-banco-prompts-crud-2612070200            | #260 | Superada por #265      | `20261204180000_magic_up_prompts.sql` sem divergencia contra a `main`.                                                                                                                                                                                            |
+| copilot/feat-lote-tecnicas-especificas-261208-1130    | #266 | Integrada              | So `technique-map.test.ts`; asserts contidos nos da `main`.                                                                                                                                                                                                       |
+| copilot/fix-tecnicas-sem-destino-261208-1737          | #268 | Integrada              | So `technique-map.test.ts`; asserts contidos nos da `main`.                                                                                                                                                                                                       |
+| copilot/docs-numeros-auditoria-261212-1140            | #275 | Superada por #281/#283 | `docs/audit/BACKEND_AUDIT_REPORT.md` reescrito depois com os numeros medidos.                                                                                                                                                                                     |
+| copilot/chore-consolidar-auditoria-261212-1105        | #274 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/feat-auditoria-cobertura-261212-1300          | #279 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/feat-hardening-definer-261212-1600            | #278 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/fix-anon-helpers-rls-261212-1515              | #277 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/chore-funde-policies-sobrepostas-261212-1435  | #276 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/chore-docs-estado-verificado-261212-1330      | #280 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/fix-catalogo-produtos-placeholder-2612072300  | #257 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/fix-cleanup-source-2612072330                 | #258 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/feat-upload-fase-progresso-2612081100         | #263 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/fix-dashboard-skeletons-2612080723            | #262 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/infra-cancela-runs-parados-261208-1310        | #267 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/fix-os-productpicker-catalogo-real-2612061728 | #259 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
+| copilot/docs-findings-intencionais-121212-2115        | #283 | Integrada              | mergeada hoje; branch local ainda existe (removida junto com o worktree).                                                                                                                                                                                         |
+| copilot/fix-policy-tenant-121212-2150                 | #284 | Ativa                  | WITH CHECK explicito em 3 policies de UPDATE; aguardando autorizacao por ser DDL.                                                                                                                                                                                 |
+
+Conclusao: nenhuma branch carrega codigo, teste, migration ou documento que nao exista na `main`.
+As 18 branches ja mergeadas podem ser apagadas do disco sem perda (cada uma tem tag `arquivo/`
+apontando para o commit). A unica pendente de decisao e a #284.
