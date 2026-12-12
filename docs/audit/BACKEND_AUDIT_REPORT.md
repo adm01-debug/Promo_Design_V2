@@ -90,7 +90,9 @@ Entretanto, o **linter Supabase reporta 26 findings** (20 `SECURITY DEFINER` cha
 
 ## 2. Segurança
 
-### 2.1 🔴 CRÍTICO — 2 funções `SECURITY DEFINER` executáveis por `anon`
+### 2.1 ✅ RESOLVIDO — 2 funções `SECURITY DEFINER` executáveis por `anon`
+
+**Estado medido em produção (12/12/2026):** `get_maintenance_stats()` e `check_ai_quota(uuid)` **não** são mais executáveis por `anon` (`has_function_privilege('anon', oid, 'EXECUTE') = false`). As 3 funções `SECURITY DEFINER` que seguem acessíveis a `anon` são os helpers de RLS `has_role`, `has_any_role` e `is_member_of`, concedidos de propósito pela `20261212151500` para as policies de leitura pública — são `STABLE`, só leem `user_roles`/`organization_members` do próprio usuário e não devolvem dado de outra org.
 
 **Evidência:** Linter Supabase, findings `0028` (WARN 1 e WARN 2).
 
@@ -106,7 +108,9 @@ REVOKE EXECUTE ON FUNCTION public.check_ai_quota(uuid) FROM anon, PUBLIC;
 
 Documentar em `docs/adr/0009-security-definer-privilege-model.md` quais funções são intencionalmente `authenticated` e quais devem ser restritas.
 
-### 2.2 🟡 IMPORTANTE — 32 funções expostas a `authenticated`
+### 2.2 🟡 PARCIAL — 20 funções expostas a `authenticated` (32 na auditoria original)
+
+**Estado medido em produção (12/12/2026):** 20 `SECURITY DEFINER` executáveis por `authenticated` (eram 32). A `20261212160000_hardening_definer_nao_expostos.sql` (#278) revogou as 12 que não tinham autorização no corpo. As 20 remanescentes são RPC de painel administrativo e checam `has_role`/`is_member_of`/`auth.uid()` antes de tocar em dado — medido via `pg_proc` + `has_function_privilege` em produção. Transformar cada uma em `SECURITY INVOKER` exige prova de equivalência por role, uma a uma.
 
 **Contexto:** documentadas na ADR-0009. A justificativa (RLS + role check interno) é válida, porém a auditoria recomenda:
 
@@ -139,7 +143,9 @@ Adicionar `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Typ
 SELECT pgstattuple_approx('public.assets_pkey');
 ```
 
-### 3.2 🟡 IMPORTANTE — Ausência de índice em `notifications(event_type, created_at)`
+### 3.2 ✅ RESOLVIDO — índice em `notifications(event_type, created_at)`
+
+`20261203180000_notifications_event_type_index.sql` criou `idx_notifications_event_type_created (event_type, created_at DESC)` — exatamente o índice que esta seção pedia. **Medição em produção (12/12/2026):** a tabela tem 7 índices e **todos com `idx_scan = 0`**, porque a tabela não tem volume. Criar outro índice aqui seria duplicata ociosa; o item está fechado e não há ação pendente.
 
 `check_connection_saturation_alerts` e `check_idle_in_txn_alerts` fazem dedup queries filtrando por `event_type` + `created_at`. Sem índice composto, cada verificação faz seq scan.
 
@@ -148,7 +154,9 @@ CREATE INDEX CONCURRENTLY notifications_event_type_created_at_idx
   ON public.notifications (event_type, created_at DESC);
 ```
 
-### 3.3 🟡 IMPORTANTE — `audit_log` cresce sem particionamento
+### 3.3 ✅ RESOLVIDO — `audit_log` particionada por mês
+
+`20260712224516_ae439171-5e25-47ad-bddf-c925e516c7f7.sql` criou `audit_log` com `PARTITION BY RANGE (created_at)`. **Estado medido em produção (12/12/2026):** `relkind = 'p'`, 10 partições, 284 linhas. A retenção usa `DROP PARTITION` (O(1)), sem `DELETE` em cascata e sem bloat. O exemplo de DDL abaixo fica como registro da proposta original.
 
 Retenção de 180 dias ajuda, mas para orgs de alto volume o `DELETE` em cascata via cron pode causar bloat. Migrar para **partitioned table** por mês:
 
@@ -269,22 +277,22 @@ OK para MVP, mas para escala considerar Supabase Realtime ou Server-Sent Events.
 
 ## 7. Roadmap para 10/10
 
-| Prioridade | Item                                                    | Esforço | Categoria         |
-| ---------- | ------------------------------------------------------- | ------- | ----------------- |
-| P0 🔴      | Rate limit em edge functions AI                         | M       | Segurança / Custo |
-| P0 🔴      | Circuit breaker Bitrix + DLQ                            | M       | Confiabilidade    |
-| P0 🔴      | Revogar EXECUTE de `anon` nas 2 funções expostas        | S       | Segurança         |
-| P1 🟡      | Particionamento de `audit_log` por mês                  | L       | Performance       |
-| P1 🟡      | Consolidar `write_audit_log` + `audit_trigger_func`     | M       | Manutenibilidade  |
-| P1 🟡      | HMAC em webhooks n8n                                    | S       | Segurança         |
-| P1 🟡      | Correlation-id em edge functions                        | S       | Observabilidade   |
-| P1 🟡      | Índice composto `notifications(event_type, created_at)` | S       | Performance       |
-| P1 🟡      | Refatorar `MaintenancePanel.tsx`                        | M       | Manutenibilidade  |
-| P2 🟢      | Ativar HIBP no Auth                                     | XS      | Segurança         |
-| P2 🟢      | CSP/HSTS headers                                        | S       | Segurança         |
-| P2 🟢      | Instalar `pgstattuple` para bloat real                  | S       | Observabilidade   |
-| P2 🟢      | Índices GIN trigram em `assets`                         | S       | Performance       |
-| P2 🟢      | Migrar polling → Realtime                               | M       | UX                |
+| Prioridade | Item                                                                                   | Esforço | Categoria         |
+| ---------- | -------------------------------------------------------------------------------------- | ------- | ----------------- |
+| P0 ✅      | Rate limit em edge functions AI                                                        | M       | Segurança / Custo |
+| P0 ✅      | Circuit breaker Bitrix + DLQ                                                           | M       | Confiabilidade    |
+| P0 ✅      | Revogar EXECUTE de `anon` nas 2 funções expostas                                       | S       | Segurança         |
+| P1 ✅      | Particionamento de `audit_log` por mês                                                 | L       | Performance       |
+| P1 ✅      | Consolidar `write_audit_log` + `audit_trigger_func`                                    | M       | Manutenibilidade  |
+| P1 ⚪      | HMAC em webhooks n8n (não há receptor n8n)                                             | S       | Segurança         |
+| P1 ✅      | Correlation-id em edge functions                                                       | S       | Observabilidade   |
+| P1 ✅      | Índice composto `notifications(event_type, created_at)` - já existe (`20261203180000`) | S       | Performance       |
+| P1 🟡      | Refatorar `MaintenancePanel.tsx`                                                       | M       | Manutenibilidade  |
+| P2 ⛔      | Ativar HIBP no Auth                                                                    | XS      | Segurança         |
+| P2 ✅      | CSP/HSTS headers                                                                       | S       | Segurança         |
+| P2 ✅      | Instalar `pgstattuple` para bloat real                                                 | S       | Observabilidade   |
+| P2 ✅      | Índices GIN trigram em `assets`                                                        | S       | Performance       |
+| P2 🟡      | Migrar polling → Realtime                                                              | M       | UX                |
 
 **Legenda de esforço:** XS < 30min · S < 2h · M < 1 dia · L > 1 dia
 
