@@ -180,6 +180,18 @@ para tras":
   referenciadas em `src/`. Zero tabela com dado sem tela; as unicas ausentes do schema interno
   (`categories`, `print_area_techniques`, `product_variants`, `products`) vivem no catalogo externo
   (secao propria abaixo).
+- **Colunas sem referencia no front/edge:** 427 colunas em `public` (excluindo particoes) cruzadas
+  com `src/` e `supabase/functions/` por nome de coluna inteira. **Zero** coluna orfa: nenhuma
+  coluna criada por migration ficou sem leitura ou escrita no codigo. As colunas de sistema
+  (`id`, `created_at`, `updated_at`, `org_id`, `deleted_at`, `lock_version`) foram excluidas da conta
+  por serem transversais.
+- **Arquivos do `src/` sem import:** 450 arquivos `.ts`/`.tsx` de produto e teste, resolvendo o
+  alias `@/` e os barrels `index.ts`: 13 sem import, **todos explicados**. 12 sao componentes
+  `shadcn/ui` do kit (`accordion`, `aspect-ratio`, `avatar`, `carousel`, `chart`, `drawer`, `form`,
+  `hover-card`, `menubar`, `navigation-menu`, `radio-group`, `use-toast`) mantidos para uso futuro;
+  o 13o, `src/features/mockup/lib/warp-worker.ts`, **e usado** por
+  `mesh-warp.ts:322` via `new Worker(new URL("./warp-worker.ts", import.meta.url))`, padrao que um
+  grep de `import` nao enxerga. Zero componente de produto criado por agente e deixado sem uso.
 - **PRs e issues abertas:** 1 PR (#302) e 2 issues (#264 rotacao da `service_role`, #233 secret da
   IA). Nenhuma PR de outro agente em andamento; nenhum trabalho parcial esperando merge.
 - **Advisors:** security 26 (20 `definer` ja explicados, 3 helpers de `anon` por desenho, 2 RLS sem
