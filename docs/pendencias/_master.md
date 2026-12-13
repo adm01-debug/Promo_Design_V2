@@ -6,8 +6,11 @@
 
 ## Estado do main
 
-- Head verificado: `55a61788` (PR #298), que e a `main` publicada em producao: o deploy do Vercel
-  (`FBXcjCSbFegiuwrXpC86viT7qhWK`) esta `success`.
+- Head verificado: o topo de `origin/main` nesta data - o commit status do Vercel esta `success` em
+  cada head desta rodada. O `Quality Gate & CI` da `main` fica preso na fila da conta (bullet abaixo):
+  o ultimo head com esse gate **concluido** e `8c984e60` (`success`) e os runs seguintes seguem
+  `queued`. Por isso os PRs de documentacao desta rodada entraram com `--admin`, sempre depois de
+  `format:check` verde e de ler o diff.
 - GitHub Actions: nao ha bloqueio de minutos - `adm01-debug` e conta de usuario com os 30
   repositorios publicos, onde o Actions e gratuito. A espera vem da **concorrencia da conta**,
   compartilhada entre os repositorios: medido em 13/12 as 14:10 havia ~867 runs `queued` na conta
