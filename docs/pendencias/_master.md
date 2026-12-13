@@ -1,16 +1,20 @@
 # Painel Mestre de Pendencias - Promo Design V2
 
-> Documento autoritativo do estado do projeto em 2026-12-12. Substitui a leitura isolada de
+> Documento autoritativo do estado do projeto, medido em 2026-12-13. Substitui a leitura isolada de
 > `_ordem.md` e `_linha-de-base.md`, que sao registros historicos e ja contem afirmacoes
 > superadas. Toda linha abaixo foi medida nesta data.
 
 ## Estado do main
 
-- Head verificado: `c7d09386` (PR #296), que e a `main` publicada em producao: o deploy do Vercel
-  (`8503834532`) esta `success`.
-- GitHub Actions: a org `adm01-debug` esta sem runner desde 12/12 (runs em `queued`/`pending`, nenhum
-  `in_progress`). Por isso os merges #284..#296 foram feitos com `--admin`, cada um depois de
-  typecheck, eslint, prettier e os 911 testes locais.
+- Head verificado: `8c984e60` (PR #297), que e a `main` publicada em producao: o deploy do Vercel
+  (`8503958884`) esta `success` e o `Quality Gate & CI` desse head tambem.
+- GitHub Actions: a fila travou entre 22:40 e 23:25 de 12/12 (17 runs presos em `queued`, nenhum
+  `in_progress`), o que forcou os merges #284..#295 com `--admin`. **O runner voltou as 23:25**: os
+  runs seguintes concluiram (`Quality Gate & CI` da `main` em `8c984e60` = success e o
+  `Deploy Supabase` de `c2090bfc` = success). Medido em 13/12 as 10:58: **0 runs `queued` e 0
+  `in_progress`**. Nao ha bloqueio de minutos: o repositorio e publico, onde o Actions e gratuito.
+  O `cancel-stale-runs.yml` (cron de 6h) cancela o que passar de 6h em `queued`, para um run travado
+  nao segurar a `concurrency` dos proximos.
 - 207 migrations aplicadas em producao (`schema_migrations`), topo `20261212220000` (`with_check_explicito_em_update`, #284).
 - Zero drift: os 207 arquivos de `supabase/migrations` batem 1:1 com `schema_migrations`, sem versao
   sobrando de um lado nem do outro.
