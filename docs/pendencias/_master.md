@@ -45,13 +45,14 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
 
 ## PRs abertas
 
-Nenhuma em 2026-12-13 (medido as 14:10). Mergeadas nesta data, todas de documentacao: #296 (fecha
-as secoes 2.2 e 6.2 da auditoria), #297 (este painel com os numeros medidos) e #298 (corrige a
-afirmacao sobre o Actions). Em 2026-12-12: #284 (DDL `WITH CHECK`), #285/#286/#294 (docs), #287
-(sanitizacao de erro na edge `admin-maintenance`) e #295 (hook do painel de manutencao). As 6 do
-Dependabot (#288..#293) foram fechadas sem merge - nenhuma delas trazia correcao de seguranca; o bot
-recriou 4 branches (`github-script-9`, `eslint/js-10.0.1`, `prettier-3.10.2`, `recharts-3.11.3`)
-sem PR aberta.
+Uma em 2026-12-13 (medido as 16:40): **#302** - `actions/github-script` de v7 para v9. Workflow e item
+de regra 8, entao fica aberta aguardando o dono; `actionlint` limpo e nenhum dos tres breaking changes
+do v9.0.0 atinge o script de `cancel-stale-runs`.
+
+Mergeadas nesta data: #296 (fecha as secoes 2.2 e 6.2 da auditoria), #297 (este painel), #298/#299/#300
+(Actions, painel e remocao do SHA fixo), #291 (`recharts` 3.11.3), #301/#303 (bump e reversao do
+`@eslint/js`) e #304 (SDK Sentry em 11.27.0). Em 2026-12-12: #284 (DDL `WITH CHECK`), #285/#286/#294
+(docs), #287 (sanitizacao de erro na edge `admin-maintenance`) e #295 (hook do painel de manutencao).
 
 ## Bloqueios do dono
 
@@ -61,6 +62,23 @@ sem PR aberta.
 
 Nao existe bloqueio de Actions: o Actions e gratuito nos repositorios publicos e o runner aparece -
 a espera e a concorrencia da conta descrita acima, que nenhuma mudanca deste repositorio resolve.
+
+## Veredito do lote Dependabot (#288..#293)
+
+As 6 PRs do Dependabot foram fechadas em 2026-12-12 para liberar a fila de CI, com a promessa de
+avaliacao em lote. Avaliadas uma a uma em 2026-12-13:
+
+| PR   | Bump                              | Veredito                                                                                                                                                          |
+| ---- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #288 | `prettier` 3.9.6 -> 3.10.2        | aplicado - `format:check` verde em todo o repo, nenhum arquivo a reformatar                                                                                       |
+| #289 | `@sentry/browser` 11.16 -> 11.27  | aplicado em #304 junto com `@sentry/react`: subir so o browser criava duas copias do SDK no bundle                                                                |
+| #290 | `react` + `@types/react` 18 -> 19 | recusado - major com migracao propria pelos mesmos motivos de #176                                                                                                |
+| #291 | `recharts` 2.15.4 -> 3.11.3       | aplicado - `tsc`, `lint`, `build` e 913 testes verdes                                                                                                             |
+| #292 | `@eslint/js` 9.39.5 -> 10.0.1     | aplicado e **revertido** em #303: o achado `no-useless-assignment` ficou corrigido no codigo, mas o preset 10 declara peer `eslint ^10` e quebrava `npm ci` limpo |
+| #293 | `actions/github-script` 7 -> 9    | retomado na #302, aberta (workflow e item de regra 8)                                                                                                             |
+
+Nenhuma delas trazia correcao de seguranca; as aplicadas sao higiene de dependencia. Recharts major
+nao tem cobertura visual automatizada: os graficos devem ser olhados no preview/producao apos deploy.
 
 ## Veredito das 11 PRs fechadas sem merge
 
@@ -73,6 +91,12 @@ e as 6 do Dependabot estao em `main` em versao igual ou superior. Detalhe em `_l
 As 18 branches ja mergeadas foram apagadas em 2026-12-12 depois de confirmar que cada tag
 `arquivo/2026-12-12/<branch>` aponta para o mesmo commit da ponta da branch (22 tags conferidas no
 remoto). Nenhuma branch sem tag foi removida.
+
+Em 2026-12-13 as 5 branches locais restantes foram conferidas arquivo a arquivo contra `origin/main`
+antes de apagar: `docs-inventario-branches` (100% das linhas ja na main), `docs-painel-mestre-numeros`
+(58%, o resto foi substituido pelo painel de #298..#300), `fix-policy-tenant` (migration 100% presente),
+`fix-sanitize-db-error-restante` (100%) e `refactor-hook-manutencao` (hook, teste e consumidor 100%; a
+secao 6.2 da auditoria foi reescrita em #296). Nenhuma tinha conteudo exclusivo.
 
 ## Fora do escopo deste repositorio
 
