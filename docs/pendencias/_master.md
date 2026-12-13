@@ -144,6 +144,24 @@ para tras":
 - **Secrets do projeto:** 15, e **`OPENROUTER_API_KEY` continua ausente** — reconfirmado por API
   nesta data. A geracao de IA segue bloqueada por acao do dono, nao por codigo.
 
+## Tabelas do front que nao existem no Supabase da Promo (investigado 2026-12-13 17:30)
+
+A varredura `from("...")` do front contra `information_schema.tables` de `public` no projeto
+`fygxlswpkjtjpcefjfty` apontou 4 nomes ausentes: `categories`, `print_area_techniques`, `product_variants` e
+`products`. **Nao e funcionalidade quebrada**: as 4 so sao consultadas com `externalSupabase`
+(`src/lib/external-supabase.ts`, projeto `doufsxqlfjyuvxuezpln` — o catalogo espelhado), nunca com o
+`supabase` interno. Medido agora via REST do catalogo externo com a chave anon do proprio bundle:
+
+| Tabela                  | HTTP | Observacao                                  |
+| ----------------------- | ---- | ------------------------------------------- |
+| `product_variants`      | 200  | 21.200 linhas (`content-range 0-999/21200`) |
+| `products`              | 200  | responde                                    |
+| `categories`            | 200  | responde                                    |
+| `print_area_techniques` | 200  | responde                                    |
+
+Ou seja: as 4 existem no projeto correto e o app usa o cliente correto. Qualquer varredura futura que
+compare o front so com o projeto interno vai repetir esse falso positivo — excluir esses nomes da conta.
+
 ## Pendencias de UI medidas (nao implementadas de proposito)
 
 - **Grid responsivo:** 81 arquivos `.tsx` com `grid-cols-*`; 55 tem variante responsiva; 25 de
