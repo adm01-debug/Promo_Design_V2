@@ -11,12 +11,16 @@
   o ultimo head com esse gate **concluido** e `8c984e60` (`success`) e os runs seguintes seguem
   `queued`. Por isso os PRs de documentacao desta rodada entraram com `--admin`, sempre depois de
   `format:check` verde e de ler o diff.
-- **Nenhum run da `main` executou o lote Dependabot.** O `ci.yml` declara
-  `concurrency: cancel-in-progress: true` com grupo por `ref` (`ci.yml:22-24`): cada merge novo na
-  `main` cancela o run anterior da mesma branch. Como #301, #303, #304, #305 e #306 entraram em
-  sequencia no mesmo dia, os runs de `a9740e08`, `1af227aa` e `7786eb6c` aparecem `cancelled`, e o
-  primeiro head que vai exercitar o lote inteiro de fato e `6f128155`. Ate ele concluir, a unica
-  prova de que a combinacao funciona e a validacao local abaixo.
+- **Todo run da `main` sai `cancelled` — causa confirmada.** O `ci.yml` declara
+  `concurrency: cancel-in-progress: true` com grupo por `ref` (`ci.yml:22-24`): todo merge na `main`
+  produz a mesma ref, entao cada merge novo cancela o run anterior. Medido em 2026-12-13 21:00:
+  `7786eb6c`, `bef3e0db`, `6f128155`, `0e5f49e5` e `0e841b21` terminaram **todos** `cancelled`, e
+  `952cff26` seguia `queued`. Runs de branch no mesmo intervalo concluiram normalmente (`d2106e11`,
+  `bb82853c`, `4d65d6df`, `c6a6338a`, `fdc669f1` = `success`, ~25 min cada), o que isola a causa no
+  `cancel-in-progress` e nao em falta de runner. Correcao proposta em **#311**
+  (`cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}`, `actionlint` sem achados) —
+  e workflow, entao aguarda aprovacao do dono. Enquanto #311 nao entrar, **nenhum** head da `main`
+  tem veredito de CI publicado; a prova de cada head e a validacao local abaixo.
 - Validacao local do head `6f128155` (2026-12-13 17:00, no clone de `~/projetos/Promo_Design_V2`):
   `rm -rf node_modules && npm ci` exit 0 (**sem** `--legacy-peer-deps`), `npm run lint` exit 0,
   `npx tsc -p tsconfig.app.json --noEmit` exit 0, `npm run build` exit 0, `npm test` = **77
@@ -30,9 +34,12 @@
   No #298 o job de instalacao rodou em 13s e os outros 6 do Quality Gate ficaram `queued` por
   8+ min, entao o merge saiu com `--admin`. Entre 22:40 e 23:25 de 12/12 a fila ficou 45 min
   parada e voltou sozinha. O `cancel-stale-runs.yml` (cron de 6h) cancela o que passar de 6h em
-  `queued`, para um run travado nao segurar a `concurrency` dos proximos. Medido em 13/12 as 17:05
-  **neste repositorio** a fila ja era curta: 2 runs `queued` e 0 `in_progress`, com o head
-  `6f128155` criado as 16:57 e ainda `queued` — a espera real agora e de minutos, nao de horas.
+  `queued`, para um run travado nao segurar a `concurrency` dos proximos. Remedido em 13/12 as 21:00 **neste repositorio**: os runs de 20:14 concluiram com `success`
+  (`c6a6338a`, `fdc669f1`) e a fila parou de novo em seguida — 4 runs `queued` e **0
+  `in_progress`**, o mais antigo (`6673b511`, 20:35) ainda esperando as 21:00. Consumo de minutos nao
+  pode ser confirmado por API (`/orgs/adm01-debug/settings/billing/actions` resposta 404 e o token
+  nao tem o escopo `user`), entao "minutos esgotados" segue **NAO VERIFICADO**; o que esta medido e
+  fila parada sem runner atribuido.
 - 207 migrations aplicadas em producao (`schema_migrations`), topo `20261212220000` (`with_check_explicito_em_update`, #284).
 - Zero drift: os 207 arquivos de `supabase/migrations` batem 1:1 com `schema_migrations`, sem versao
   sobrando de um lado nem do outro.
