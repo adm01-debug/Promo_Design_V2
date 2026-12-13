@@ -99,3 +99,77 @@ Fonte única: `STATUS_TRANSITIONS` em `src/features/service-orders/hooks/use-ser
 - Hooks de dados sempre retornam `{ data, isLoading, error }` e tratam erro de RLS como vazio, não como quebra.
 - Componentes de UI reutilizáveis ficam em `src/components`; nada de lógica de negócio ali.
 - Textos em pt-BR; datas em `date-fns` com locale `ptBR`.
+
+## 10. Fluxo de uma ação de IA (sequência)
+
+```
+Componente (React)
+   └─ Hook (React Query) ── isLoading = true
+        └─ supabase.functions.invoke("<function>", { body })
+             └─ Edge Function (Deno): parse + auth + rate limit
+                  ├─ Postgres (suporte, sob RLS)
+                  └─ provedor de IA (OPENROUTER_API_KEY em Deno.env)
+             ◄─ JSON (200/400/500) + X-Request-Id
+        ◄─ React Query atualiza cache, toast de sucesso ou de falha
+```
+
+Regra: hook nunca chama o provedor de IA direto; a chave vive só no `Deno.env` da function.
+
+## 11. Estrutura de pastas
+
+```
+src/features/<feature>/   components/ · hooks/ · pages/ · lib/
+src/components/ui/        biblioteca base (shadcn/ui)
+src/hooks/                hooks globais (auth, tema, mobile)
+src/integrations/         cliente Supabase e storage de sessão
+supabase/functions/       edge functions (Deno) + _shared/
+supabase/migrations/      DDL versionado
+docs/pendencias/          painel de pendências (fonte de status)
+```
+
+Camadas: **View** (componentes, só renderização e interação), **Controller** (hooks, estado e cache de servidor), **Service** (cliente Supabase), **Backend** (edge functions para o que o banco não faz).
+
+## 12. Exemplos de chamada
+
+```typescript
+// Leitura: direto no PostgREST, autorização pela RLS
+const { data, error } = await supabase
+  .from("catalog_products")
+  .select("id,name,thumbnail_url")
+  .eq("organization_id", orgId);
+if (error) throw error;
+
+// Ação de IA: sempre pela edge function
+const { data, error } = await supabase.functions.invoke("mockup-ai", {
+  body: { action: "suggest-placement", productId, assetId },
+});
+if (error) throw error;
+```
+
+## 13. Contrato da `external-db-bridge`
+
+Bridge para sistemas externos (ERP/banco legado) com ações e tabelas fechadas em enum. Fonte única:
+`supabase/functions/external-db-bridge/contract.ts` (importado pela function e pelo teste de contrato).
+
+| Ação              | Tabelas aceitas                | Exige `params.data` | Exige `params.id` |
+| ----------------- | ------------------------------ | ------------------- | ----------------- |
+| `sync_order`      | `service_orders`               | sim                 | não               |
+| `fetch_inventory` | `catalog_products`             | não                 | não               |
+| `update_status`   | `service_orders`, `audit_logs` | sim                 | sim               |
+
+Requisição: `POST` com `Authorization: Bearer <JWT>` e `{ action, table, params: { id?, filter?, data? } }`.
+Resposta de sucesso: `{ success: true, action, table, data, metadata: { execution_time_ms } }`.
+Resposta de erro: `{ success: false, error: { code, message } }`, com `code` em
+`INVALID_PAYLOAD`, `ACTION_NOT_ALLOWED`, `NOT_FOUND`, `UNAUTHORIZED`, `INTERNAL`. Combinação ação × tabela
+fora da tabela acima devolve `ACTION_NOT_ALLOWED` antes de tocar o banco.
+
+## 14. Tratamento de erro
+
+- **Front**: `ErrorBoundary` para falha de renderização, toast (sonner) para falha de mutação, e erro de RLS
+  tratado como lista vazia — nunca como tela quebrada.
+- **Edge function**: payload validado por Zod antes de qualquer efeito, `X-Request-Id` propagado no header e
+  no corpo, e código de erro em enum fechado (sem stack trace na resposta).
+- **Banco**: falha de escrita volta com `SQLSTATE`; o cliente traduz para mensagem de negócio em pt-BR.
+
+> Esta página (`/docs`) renderiza este arquivo direto (`?raw`) — o markdown aqui é a fonte única; não há
+> cópia embutida no componente.
