@@ -19,8 +19,16 @@
   `bb82853c`, `4d65d6df`, `c6a6338a`, `fdc669f1` = `success`, ~25 min cada), o que isola a causa no
   `cancel-in-progress` e nao em falta de runner. Correcao proposta em **#311**
   (`cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}`, `actionlint` sem achados) —
-  e workflow, entao aguarda aprovacao do dono. Enquanto #311 nao entrar, **nenhum** head da `main`
-  tem veredito de CI publicado; a prova de cada head e a validacao local abaixo.
+  e workflow, entao aguarda aprovacao do dono.
+- **O CI da `main` funciona quando o run nao e cancelado ? provado em `ff1ee3b4`.** Depois que os
+  merges de documentacao pararam, o run de `ff1ee3b4` (main, 21:08) rodou inteiro: `Install
+dependencies`, `Edge Functions (Deno)`, `Typecheck`, `Lint (ESLint)`, `Format (Prettier)`,
+  `Build (Vite)` e `Tests (Vitest)` = `success`, e o check agregado **`Quality Gate` = `success`**.
+  Isso fecha o diagnostico por experimento: nao era falta de runner nem codigo vermelho, era o
+  `cancel-in-progress` matando o run a cada merge. Os tres jobs que so rodam em push para a `main`
+  (`Load tests`, `E2E (Playwright)`, `Generate audit PDF`) seguiam `queued` as 22:30 por fila da
+  conta, entao o run completo ainda nao tem conclusao ? o veredito publicado ate agora e o do
+  `Quality Gate`, que e o check obrigatorio.
 - Validacao local do head `6f128155` (2026-12-13 17:00, no clone de `~/projetos/Promo_Design_V2`):
   `rm -rf node_modules && npm ci` exit 0 (**sem** `--legacy-peer-deps`), `npm run lint` exit 0,
   `npx tsc -p tsconfig.app.json --noEmit` exit 0, `npm run build` exit 0, `npm test` = **77
