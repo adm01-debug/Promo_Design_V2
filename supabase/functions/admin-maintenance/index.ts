@@ -371,7 +371,7 @@ serve(async (req) => {
         const baselineP95 = p95(baseArr);
         const recentP95 = p95(recentArr);
         const ratio = baselineP95 && recentP95 && baselineP95 > 0 ? recentP95 / baselineP95 : null;
-        let status: "ok" | "warning" | "critical" | "insufficient_data" = "insufficient_data";
+        let status: "ok" | "warning" | "critical" | "insufficient_data";
         if (baseArr.length < 5 || recentArr.length < 3) status = "insufficient_data";
         else if (ratio == null) status = "insufficient_data";
         else if (ratio >= threshold) status = "critical";
