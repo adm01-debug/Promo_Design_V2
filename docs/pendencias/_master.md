@@ -11,6 +11,17 @@
   o ultimo head com esse gate **concluido** e `8c984e60` (`success`) e os runs seguintes seguem
   `queued`. Por isso os PRs de documentacao desta rodada entraram com `--admin`, sempre depois de
   `format:check` verde e de ler o diff.
+- **Nenhum run da `main` executou o lote Dependabot.** O `ci.yml` declara
+  `concurrency: cancel-in-progress: true` com grupo por `ref` (`ci.yml:22-24`): cada merge novo na
+  `main` cancela o run anterior da mesma branch. Como #301, #303, #304, #305 e #306 entraram em
+  sequencia no mesmo dia, os runs de `a9740e08`, `1af227aa` e `7786eb6c` aparecem `cancelled`, e o
+  primeiro head que vai exercitar o lote inteiro de fato e `6f128155`. Ate ele concluir, a unica
+  prova de que a combinacao funciona e a validacao local abaixo.
+- Validacao local do head `6f128155` (2026-12-13 17:00, no clone de `~/projetos/Promo_Design_V2`):
+  `rm -rf node_modules && npm ci` exit 0 (**sem** `--legacy-peer-deps`), `npm run lint` exit 0,
+  `npx tsc -p tsconfig.app.json --noEmit` exit 0, `npm run build` exit 0, `npm test` = **77
+  arquivos e 913 testes verdes**, `npx prettier --check .` = "All matched files use Prettier code
+  style!". O status do Vercel no mesmo head esta `success`.
 - GitHub Actions: nao ha bloqueio de minutos - `adm01-debug` e conta de usuario com os 30
   repositorios publicos, onde o Actions e gratuito. A espera vem da **concorrencia da conta**,
   compartilhada entre os repositorios: medido em 13/12 as 14:10 havia ~867 runs `queued` na conta
@@ -19,7 +30,9 @@
   No #298 o job de instalacao rodou em 13s e os outros 6 do Quality Gate ficaram `queued` por
   8+ min, entao o merge saiu com `--admin`. Entre 22:40 e 23:25 de 12/12 a fila ficou 45 min
   parada e voltou sozinha. O `cancel-stale-runs.yml` (cron de 6h) cancela o que passar de 6h em
-  `queued`, para um run travado nao segurar a `concurrency` dos proximos.
+  `queued`, para um run travado nao segurar a `concurrency` dos proximos. Medido em 13/12 as 17:05
+  **neste repositorio** a fila ja era curta: 2 runs `queued` e 0 `in_progress`, com o head
+  `6f128155` criado as 16:57 e ainda `queued` — a espera real agora e de minutos, nao de horas.
 - 207 migrations aplicadas em producao (`schema_migrations`), topo `20261212220000` (`with_check_explicito_em_update`, #284).
 - Zero drift: os 207 arquivos de `supabase/migrations` batem 1:1 com `schema_migrations`, sem versao
   sobrando de um lado nem do outro.
