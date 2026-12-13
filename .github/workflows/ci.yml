@@ -19,9 +19,14 @@ on:
 
 # Cancel in-flight runs for the same PR when a new commit is pushed — saves
 # CI minutes and always reports the freshest verdict.
+#
+# On main we never cancel: every merge starts the only run that can prove the
+# published commit is healthy, and cancelling it leaves the branch with no
+# verdict at all (measured 2026-12-13: 0e5f49e5, 0e841b21, 6f128155, bef3e0db and
+# 7786eb6c all ended as `cancelled` because a newer merge superseded them).
 concurrency:
   group: quality-gate-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
