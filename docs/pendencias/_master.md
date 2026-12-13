@@ -143,6 +143,35 @@ para tras":
   conteudo virou #304) foram apagadas depois de conferir que o conteudo de cada uma esta na `main`
   ou foi substituido por PR posterior.
 - **Tags:** 96 `arquivo/*` no remoto — nenhuma branch apagada ficou sem copia.
+- **Tags (auditoria de conteudo):** as 96 `arquivo/*` foram comparadas com `origin/main` arquivo a
+  arquivo (`git diff --unified=0 <tag> origin/main -- src supabase/functions supabase/migrations`,
+  ignorando linhas triviais como imports, pontuacao e JSX). A primeira passada acusou "perda
+  liquida" em 179 arquivos; a leitura de cada um mostrou que **nenhuma e trabalho perdido**:
+
+  | Arquivo com perda aparente                | O que aconteceu de fato                                                            |
+  | ----------------------------------------- | ---------------------------------------------------------------------------------- |
+  | `MaintenancePanel.tsx` (661 para 323)     | virou 22 componentes `Maintenance*Panel.tsx` na mesma pasta (melhoria)             |
+  | `use-analytics.ts` (100 para 58)          | paginacao e agregacao sairam para `lib/ai-usage-aggregate.ts` (ja na `main`)       |
+  | `mockup-types.ts` (434 para 338)          | `SAMPLE_PRODUCTS` removido de proposito; zero referencia na `main`                 |
+  | `ProductPicker`, `MagicUpPrompts`, testes | versao da `main` e maior e mais nova que a da tag                                  |
+  | `asset-ocr` / `mockup-ai` (edge)          | retry existe em `_shared` com logger estruturado no lugar de `console.warn`        |
+  | `external-db-bridge-contract_test.ts`     | schema saiu do teste para `contract.ts` (fonte unica)                              |
+  | `20261206210000_mapa_tecnicas_fast_1a1`   | arquivo **existe** na `main`; na tag ainda nao existia, o texto final veio na #265 |
+  | `components/ui/calendar.tsx`              | biblioteca shadcn, 13 tags apontam para a mesma versao                             |
+
+  Veredito: nenhum codigo, UI, funcao, regra de negocio ou migration de outro agente se perdeu nas
+  tags. As duas regressoes reais encontradas na varredura (`/docs` servindo o markdown de outro
+  produto e 4 grades fixas em telas de celular) foram corrigidas em #309 e #310.
+
+- **Funcoes e objetos em producao:** 113 funcoes em `public` no projeto `fygxlswpkjtjpcefjfty`,
+  **todas** referenciadas no repo (front, edge function ou cron). 46 objetos em `public`: 6 nao
+  aparecem em nenhuma migration porque sao particoes criadas em runtime
+  (`audit_log_y2026m06/08/09/10/11` e `audit_log_y2027m02`), por desenho do
+  `ensure_audit_log_partitions` (cron `0 3 25 * *`).
+- **Tabelas com dados x front:** 36 tabelas com pelo menos uma linha em producao, **todas**
+  referenciadas em `src/`. Zero tabela com dado sem tela; as unicas ausentes do schema interno
+  (`categories`, `print_area_techniques`, `product_variants`, `products`) vivem no catalogo externo
+  (secao propria abaixo).
 - **PRs e issues abertas:** 1 PR (#302) e 2 issues (#264 rotacao da `service_role`, #233 secret da
   IA). Nenhuma PR de outro agente em andamento; nenhum trabalho parcial esperando merge.
 - **Advisors:** security 26 (20 `definer` ja explicados, 3 helpers de `anon` por desenho, 2 RLS sem
