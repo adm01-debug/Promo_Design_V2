@@ -131,7 +131,7 @@ const MockupCompare = () => {
         Compare duas versões lado a lado para revisão A/B.
       </p>
 
-      <div className="grid grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-muted-foreground uppercase">Versão A</label>
           {selector(leftId, setLeftId, selectedIds)}
