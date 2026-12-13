@@ -102,3 +102,44 @@ secao 6.2 da auditoria foi reescrita em #296). Nenhuma tinha conteudo exclusivo.
 
 - Fast Gravacoes (`uoujzvpecohinketylud`): Postgres `UNHEALTHY` na Management API. Sem banco nao ha
   como aplicar as migrations paradas daquele projeto; exige ticket Supabase ou troca de compute.
+
+## Varredura de perda de trabalho — remedida em 2026-12-13 16:50
+
+Nova medicao, toda por API/producao nesta data, para fechar o ciclo de "nada de outro agente ficou
+para tras":
+
+- **Producao x repositorio:** 207 arquivos em `supabase/migrations` contra 207 versoes em
+  `schema_migrations` (topo `20261212220000`), **zero** sobrando de cada lado. Nenhuma migration
+  escrita e nao aplicada, nenhuma aplicada e ausente do repo.
+- **Edge functions:** 12 pastas no repo contra 12 slugs em producao, todas `ACTIVE`, sem funcao orfa
+  nos dois sentidos (`external-db-bridge` v1, `integration-dispatcher` v126). `verify_jwt=false` so
+  nas 4 publicas, todas com autenticacao propria no corpo (`x-cron-secret` ou Bearer do
+  service_role) e declaradas em `supabase/config.toml`.
+- **Branches remotas:** 4 no total — `main`, a minha `copilot/infra-github-script-v9` (#302 aberta)
+  e 2 `dependabot/*` orfas (`github_actions/actions/github-script-9` e
+  `npm_and_yarn/eslint/js-10.0.1`), cujos bumps ja tem veredito (retomado em #302 e revertido em
+  #303). Sao branches do Dependabot, nao minhas: nao foram apagadas, ficam para o dono decidir.
+- **Branches locais:** so `main` e a do #302. As 12 da sessao (11 mergeadas + 1 abandonada cujo
+  conteudo virou #304) foram apagadas depois de conferir que o conteudo de cada uma esta na `main`
+  ou foi substituido por PR posterior.
+- **Tags:** 96 `arquivo/*` no remoto — nenhuma branch apagada ficou sem copia.
+- **PRs e issues abertas:** 1 PR (#302) e 2 issues (#264 rotacao da `service_role`, #233 secret da
+  IA). Nenhuma PR de outro agente em andamento; nenhum trabalho parcial esperando merge.
+- **Advisors:** security 26 (20 `definer` ja explicados, 3 helpers de `anon` por desenho, 2 RLS sem
+  policy e HIBP) e performance 80 (`unused_index`, todos ja classificados como intencionais ou
+  operacionais).
+- **Secrets do projeto:** 15, e **`OPENROUTER_API_KEY` continua ausente** — reconfirmado por API
+  nesta data. A geracao de IA segue bloqueada por acao do dono, nao por codigo.
+
+## Pendencias de UI medidas (nao implementadas de proposito)
+
+- **Grid responsivo:** 81 arquivos `.tsx` com `grid-cols-*`; 55 tem variante responsiva; 25 de
+  produto nao tem. Desses 25, 19 sao desktop-first por desenho (editor de mockup, drawers e dialogs
+  do DAM, paineis de video). As **6 telas de uso no celular** ficam com grid fixo em 2 a 4 colunas
+  em qualquer largura: `MagicUpGenerate`, `MagicUpJobs`, `MockupCompare`, `CharacterStudio`,
+  `VideoCinema` e `Settings`. Como nao existe cobertura visual automatizada, cada uma precisa de
+  conferencia no preview; alterar sem isso seria chute, por isso ficou registrado e nao aplicado.
+- **`no-non-null-assertion`:** o item 0008 do `_auditoria-implementacao` estava marcado 🟡 por
+  leitura antiga. Hoje `eslint.config.js:45` esta `warn` no codigo de produto e o gate do CI
+  (`.github/workflows/ci.yml:100`) roda `npx eslint . --max-warnings=0`, ou seja, um aviso novo
+  quebra o CI. Marcado ✅ nesta rodada.
