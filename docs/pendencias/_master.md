@@ -192,8 +192,13 @@ para tras":
   o 13o, `src/features/mockup/lib/warp-worker.ts`, **e usado** por
   `mesh-warp.ts:322` via `new Worker(new URL("./warp-worker.ts", import.meta.url))`, padrao que um
   grep de `import` nao enxerga. Zero componente de produto criado por agente e deixado sem uso.
-- **PRs e issues abertas:** 1 PR (#302) e 2 issues (#264 rotacao da `service_role`, #233 secret da
-  IA). Nenhuma PR de outro agente em andamento; nenhum trabalho parcial esperando merge.
+- **Contrato de tipos (`types.ts`) x producao:** `src/integrations/supabase/types.ts` lista 46
+  objetos e cruza **1:1** com o schema real ? as 36 tabelas de producao estao todas la, e cada
+  coluna de `information_schema.columns` existe no `Row` da tabela correspondente (**0
+  divergencia**). Nenhum tipo gerado ficou para tras de uma migration.
+- **PRs e issues abertas:** 2 PRs (#311 concurrency do `ci.yml`, #302 `actions/github-script` v7
+  para v9) e 2 issues (#264 rotacao da `service_role`, #233 secret da IA). As duas PRs sao de
+  workflow, entao aguardam aprovacao do dono pela regra 8; nenhuma tem trabalho de outro agente.
 - **Advisors:** security 26 (20 `definer` ja explicados, 3 helpers de `anon` por desenho, 2 RLS sem
   policy e HIBP) e performance 80 (`unused_index`, todos ja classificados como intencionais ou
   operacionais).
