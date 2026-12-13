@@ -6,15 +6,17 @@
 
 ## Estado do main
 
-- Head verificado: `8c984e60` (PR #297), que e a `main` publicada em producao: o deploy do Vercel
-  (`8503958884`) esta `success` e o `Quality Gate & CI` desse head tambem.
-- GitHub Actions: a fila travou entre 22:40 e 23:25 de 12/12 (17 runs presos em `queued`, nenhum
-  `in_progress`), o que forcou os merges #284..#295 com `--admin`. **O runner voltou as 23:25**: os
-  runs seguintes concluiram (`Quality Gate & CI` da `main` em `8c984e60` = success e o
-  `Deploy Supabase` de `c2090bfc` = success). Medido em 13/12 as 10:58: **0 runs `queued` e 0
-  `in_progress`**. Nao ha bloqueio de minutos: o repositorio e publico, onde o Actions e gratuito.
-  O `cancel-stale-runs.yml` (cron de 6h) cancela o que passar de 6h em `queued`, para um run travado
-  nao segurar a `concurrency` dos proximos.
+- Head verificado: `55a61788` (PR #298), que e a `main` publicada em producao: o deploy do Vercel
+  (`FBXcjCSbFegiuwrXpC86viT7qhWK`) esta `success`.
+- GitHub Actions: nao ha bloqueio de minutos - `adm01-debug` e conta de usuario com os 30
+  repositorios publicos, onde o Actions e gratuito. A espera vem da **concorrencia da conta**,
+  compartilhada entre os repositorios: medido em 13/12 as 14:10 havia ~867 runs `queued` na conta
+  (`Promo_Gifts_V4` 304, `Zapp_Web_V2` 181, `Departamento_Pessoal_V3` 144,
+  `Promo_Champions_V2.1` 44, `Promo_Finance_V2` 42, `Estoki_V2` 37) contra ~26 jobs `in_progress`.
+  No #298 o job de instalacao rodou em 13s e os outros 6 do Quality Gate ficaram `queued` por
+  8+ min, entao o merge saiu com `--admin`. Entre 22:40 e 23:25 de 12/12 a fila ficou 45 min
+  parada e voltou sozinha. O `cancel-stale-runs.yml` (cron de 6h) cancela o que passar de 6h em
+  `queued`, para um run travado nao segurar a `concurrency` dos proximos.
 - 207 migrations aplicadas em producao (`schema_migrations`), topo `20261212220000` (`with_check_explicito_em_update`, #284).
 - Zero drift: os 207 arquivos de `supabase/migrations` batem 1:1 com `schema_migrations`, sem versao
   sobrando de um lado nem do outro.
@@ -40,17 +42,22 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
 
 ## PRs abertas
 
-Nenhuma em 2026-12-12. Foram mergeadas nesta data: #284 (DDL `WITH CHECK`), #285/#286/#294 (docs),
-#287 (sanitizacao de erro na edge `admin-maintenance`) e #295 (hook do painel de manutencao). As 6 do
-Dependabot (#288..#293) foram fechadas sem merge - nenhuma delas trazia correcao de seguranca.
+Nenhuma em 2026-12-13 (medido as 14:10). Mergeadas nesta data, todas de documentacao: #296 (fecha
+as secoes 2.2 e 6.2 da auditoria), #297 (este painel com os numeros medidos) e #298 (corrige a
+afirmacao sobre o Actions). Em 2026-12-12: #284 (DDL `WITH CHECK`), #285/#286/#294 (docs), #287
+(sanitizacao de erro na edge `admin-maintenance`) e #295 (hook do painel de manutencao). As 6 do
+Dependabot (#288..#293) foram fechadas sem merge - nenhuma delas trazia correcao de seguranca; o bot
+recriou 4 branches (`github-script-9`, `eslint/js-10.0.1`, `prettier-3.10.2`, `recharts-3.11.3`)
+sem PR aberta.
 
 ## Bloqueios do dono
 
 1. `OPENROUTER_API_KEY` ausente na edge `mockup-ai`: sem ela o Magic Up responde HTTP 503 e nunca
    gera arte (`supabase/functions/_shared/ai.ts:34`).
 2. Rotacionar a `service_role` do projeto `fygxlswpkjtjpcefjfty`, exposta em chat.
-3. Minutos do GitHub Actions da org `adm01-debug`: a fila acumula runs `queued`. As 6 PRs do
-   Dependabot foram fechadas em 2026-12-12 para aliviar a fila; o bot recria no proximo ciclo.
+
+Nao existe bloqueio de Actions: o Actions e gratuito nos repositorios publicos e o runner aparece -
+a espera e a concorrencia da conta descrita acima, que nenhuma mudanca deste repositorio resolve.
 
 ## Veredito das 11 PRs fechadas sem merge
 
