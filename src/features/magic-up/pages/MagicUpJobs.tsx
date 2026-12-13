@@ -107,7 +107,7 @@ const MagicUpJobs = () => {
 
       {/* Resumo + filtros */}
       <div className="px-4 py-3 border-b border-border">
-        <div className="grid grid-cols-5 gap-2 mb-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3">
           {(Object.keys(counts) as MagicUpJob["status"][]).map((s) => (
             <button
               key={s}

@@ -164,12 +164,15 @@ compare o front so com o projeto interno vai repetir esse falso positivo — exc
 
 ## Pendencias de UI medidas (nao implementadas de proposito)
 
-- **Grid responsivo:** 81 arquivos `.tsx` com `grid-cols-*`; 55 tem variante responsiva; 25 de
-  produto nao tem. Desses 25, 19 sao desktop-first por desenho (editor de mockup, drawers e dialogs
-  do DAM, paineis de video). As **6 telas de uso no celular** ficam com grid fixo em 2 a 4 colunas
-  em qualquer largura: `MagicUpGenerate`, `MagicUpJobs`, `MockupCompare`, `CharacterStudio`,
-  `VideoCinema` e `Settings`. Como nao existe cobertura visual automatizada, cada uma precisa de
-  conferencia no preview; alterar sem isso seria chute, por isso ficou registrado e nao aplicado.
+- **Grid responsivo (remedido 2026-12-13 18:10):** 81 arquivos `.tsx` com `grid-cols-*`; 55 tem variante
+  responsiva. Dos 25 de produto sem variante, 19 sao desktop-first por desenho. As 6 telas de celular
+  foram triadas uma a uma e **4 receberam variante** (so `sm:` muda, entao >=640px fica identico):
+  `MagicUpGenerate` (cards de prompt: 1 coluna no celular), `MagicUpJobs` (5 cards de status:
+  `grid-cols-2 sm:grid-cols-5`), `MockupCompare` (seletores A/B: 1 coluna) e `CharacterStudio`
+  (Figurinos x Presets: 1 coluna). As outras 2 continuam fixas de proposito: `Settings` mostra 3
+  numeros curtos (`grid-cols-3` cabe em 375px) e `VideoCinema` usa cards de preset com emoji e
+  paleta, que ja truncam. Dois grids de 2 colunas tambem ficam como estao por desenho: a comparacao
+  A/B lado a lado de `MockupCompare` e os 2 botoes de `CharacterStudio`.
 - **`no-non-null-assertion`:** o item 0008 do `_auditoria-implementacao` estava marcado 🟡 por
   leitura antiga. Hoje `eslint.config.js:45` esta `warn` no codigo de produto e o gate do CI
   (`.github/workflows/ci.yml:100`) roda `npx eslint . --max-warnings=0`, ou seja, um aviso novo
