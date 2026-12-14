@@ -34,6 +34,31 @@
 | P2 CSP/HSTS                                            | ✅ Feito               | `vercel.json:8` (HSTS) e `:16` (CSP)                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `SECURITY DEFINER` expostas                            | ✅ De 34 para 20 lints | Os 20 restantes são chamados por policy (`has_role`, `is_member_of`, `has_any_role`) ou pela UI (`get_remix_*`, painéis de diagnóstico) — revogar quebra RLS ou feature. Os 6 de `20261212160000` foram fechados (`check_rls_enabled` e `count_collection_assets` viraram invoker) e os 3 lints `anon` restantes são os helpers de RLS, intencionais (PR #277). Ver ADR-0009                                                          |
 
+> **Medição de 14/12/2026 (advisors reconsultados via Management API).** Security **26**: 20
+> `authenticated_security_definer_function_executable`, 3
+> `anon_security_definer_function_executable`, 2 `rls_enabled_no_policy` (`approval_tokens`,
+> `brand_share_tokens`) e 1 `auth_leaked_password_protection` (plano). Performance **80**, todos
+> `unused_index` de nível INFO.
+>
+> **Correção das duas tabelas acima.** As linhas `Total security` e `SECURITY DEFINER expostas`
+> afirmam que os 3 lints `anon` são "por desenho". A medição de 14/12 mostra o contrário:
+> `pg_policies.roles` não concede **nenhuma** policy ao papel `anon` em `public`, então o `EXECUTE`
+> desses três helpers não serve a nada e funciona como oráculo de pertencimento —
+> `is_member_of(<uuid>, <org>)` responde a um visitante anônimo se aquele usuário é daquela
+> organização. A única chamada RPC de `is_member_of` no código é a edge `brand-guidelines-infer`,
+> com client de `service_role`. Revogação em **#320**; o total de security cai de 26 para 23.
+>
+> **Varredura de sobreposição de policies (mesma data).** 118 policies em `public` (34 `SELECT`, 28
+> `INSERT`, 24 `DELETE`, 22 `UPDATE`, 10 `ALL`); **zero** grupos com mais de uma policy permissiva
+> no mesmo comando para o mesmo role (expandindo `ALL` nos quatro comandos e `{}` como `PUBLIC`); e
+> nenhum predicado trivial de concessão (`USING (true)` / `WITH CHECK (true)`).
+>
+> **Achado novo no mesmo passo.** Três partições de `audit_log` (`y2026m12`, `y2027m01`, `y2027m02`)
+> nasceram com `deny_direct_partition_access` **PERMISSIVE**: `20261124170000` recriou a policy sem
+> `AS RESTRICTIVE`, e o default do Postgres é PERMISSIVE. A negação ficava inerte caso aparecesse
+> qualquer policy permissiva nova na partição. Corrigido em **#321**, junto com a função
+> `create_audit_log_partition`, que passa a emitir a policy restritiva.
+
 **Risco residual que sobrou (decisão de produto, não defeito pontual):** o gate de `admin-maintenance`
 (`admin-maintenance/index.ts:110-124`) exige `owner`/`admin` **de qualquer organização** e expõe ações
 destrutivas (`kill_backend`, `manual_vacuum`, `manual_analyze`). Esse é exatamente o predicado de
