@@ -6,10 +6,10 @@
 
 ## Estado do main
 
-- Head verificado: o topo de `origin/main` nesta data e `fac93941` - o commit status do Vercel esta
+- Head verificado: o topo de `origin/main` nesta data e `15b7e0c5` - o commit status do Vercel esta
   `success` em cada head desta rodada. O `Quality Gate & CI` da `main` **conclui `success`** desde
   `1c09fbc6` (medido em 2026-12-14 as 02:00: `1c09fbc6` e `7b1019eb` = `success`, contra `b09444c2`
-  = `cancelled` antes da correcao). Antes disso o gate ficava preso na fila da conta e o ultimo head
+  = `cancelled` antes da correcao; remedido as 12:50: `fac93941`, run 49285795784 = `success`). Antes disso o gate ficava preso na fila da conta e o ultimo head
   com gate concluido era `8c984e60`; os PRs de documentacao daquela rodada entraram com `--admin`.
 - **Todo run da `main` sai `cancelled` — causa confirmada.** O `ci.yml` declara
   `concurrency: cancel-in-progress: true` com grupo por `ref` (`ci.yml:22-24`): todo merge na `main`
@@ -74,7 +74,7 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
 
 ## PRs abertas
 
-**Duas, ambas DDL e aguardando `APROVADO`** (medido em 2026-12-14 as 12:05):
+**Tres, todas DDL e aguardando `APROVADO`** (medido em 2026-12-14 as 13:05):
 
 - **#320** `fix(rls): revoga EXECUTE de anon nos tres helpers de policy` - `is_member_of(uuid,uuid)`,
   `has_any_role(uuid,uuid,app_role[])` e `has_role(uuid,uuid,app_role)` tinham `anon=X` no `proacl`
@@ -90,6 +90,15 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
   particoes sao `false`. A migration recria as tres como RESTRICTIVE e corrige a funcao
   `create_audit_log_partition` para emitir a policy restritiva nas proximas particoes. Validado
   em transacao revertida: as 10 particoes passam a `polpermissive=false`.
+- **#324** `fix(rls): revoga EXECUTE de authenticated em user_belongs_to_org` - a funcao e
+  `SECURITY DEFINER` (owner `postgres`) e nao checa `auth.uid()` no corpo: aceita qualquer
+  `user_id` e confirma vinculo com a organizacao. O grant vinha de
+  `20261126190000_revoke_anon_helpers_definer.sql`, que liberou `authenticated` e
+  `service_role`. Nenhuma policy usa a funcao; o unico caller interno
+  (`get_brand_recommendation_stats`) tambem e definer e roda como `postgres`. Provado em
+  transacao revertida: com `set local role authenticated` e claims de um membro real, a RPC
+  responde igual antes e depois do revoke, e a chamada direta passa a dar
+  `42501 permission denied`.
 
 As duas ultimas PRs de infraestrutura foram mergeadas com aprovacao do dono: **#311**
 (`1c09fbc6`, concurrency do `ci.yml`) e **#302** (`848a49e1`, `actions/github-script` v7 para v9 -
@@ -132,6 +141,32 @@ projeto `fygxlswpkjtjpcefjfty`, o numero **nao se confirma**:
   o mesmo role.
 
 Conclusao: nao ha `OR` concorrente a unir. O item sai da lista de pendencias de seguranca.
+
+## Definer executaveis e drift de migrations (medido em 2026-12-14)
+
+- 96 funcoes `SECURITY DEFINER` em `public`; **20 executaveis por `authenticated`**. Destas, 19
+  checam autorizacao no corpo (`is_member_of`, `has_role`, `auth.uid()`) e 1 e helper sem checagem
+  textual: `user_belongs_to_org(uuid, uuid)`, que so faz `EXISTS` em `organization_members`. Nenhuma
+  policy usa a funcao e o unico caller interno e a RPC `get_brand_recommendation_stats`, tambem
+  definer; por isso o `EXECUTE` de `authenticated` foi revogado em **#324** sem perda
+  de funcionalidade. O grant de `authenticated` que existia ali vinha de
+  `20261126190000_revoke_anon_helpers_definer.sql`.
+- 41 definer escrevem (`insert`/`update`/`delete` no corpo). Classificacao medida em 2026-12-14:
+  29 tem `auth.uid()` ou helper de role no corpo; dos 12 sem checagem textual, **7 sao trigger**
+  (`add_creator_as_owner`, `fn_magic_up_job_para_historico`, os quatro `notify_*` e
+  `tg_os_webhook_enqueue`) e **5 sao RPC interna** (`create_approval_token`, `decide_approval`,
+  `enqueue_os_webhook`, `integration_enqueue`, `run_scheduled_cleanup_per_org`), chamadas por edge
+  function com `service_role` ou por outra funcao. **Nenhuma das 41 tem `EXECUTE` para
+  `authenticated` nem para `anon`** (`has_function_privilege` medido), ou seja: nao existe funcao
+  de escrita definer alcancavel por usuario logado sem autorizacao propria. Frente encerrada.
+- Drift repo x banco: **207 migrations no repositorio e 207 aplicadas** no projeto
+  `fygxlswpkjtjpcefjfty`, com o mesmo topo `20261212220000` dos dois lados. Fora do banco ficam
+  apenas as migrations das PRs abertas (#320, #321, #324), que entram pelo deploy.
+- O caminho de aplicacao e `.github/workflows/deploy-supabase.yml`: dispara no push que toca
+  `supabase/migrations/**`, tem pre-flight que falha se faltar `SUPABASE_ACCESS_TOKEN` ou
+  `SUPABASE_DB_PASSWORD` (para nao passar verde sem aplicar nada), guard de 14 migrations pendentes
+  (`MAX_PENDING_MIGRATIONS`) e job de verificacao das funcoes depois do deploy. Ultimo run medido:
+  `a9740e08` = `success`.
 
 ## Veredito do lote Dependabot (#288..#293)
 
