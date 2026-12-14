@@ -335,6 +335,14 @@ para tras":
   e a do Dependabot foram apagadas apos conferir que o conteudo ja estava na `main`; a unica branch
   que nao havia sido mergeada (bump isolado do `@eslint/js`) ficou preservada na tag
   `arquivo/2026-12-14/dependabot-eslint-js-10` -> `2ba33f4f` antes da remocao.
+- **UI morta:** 529 arquivos `.ts`/`.tsx` em `src/` varridos em 2026-12-14: **zero** `TODO:`/`FIXME`
+  pendente, **zero** handler vazio (`onClick={() => {}}`) e **zero** `disabled={true}` fixo. As 37 paginas
+  de `src/features/*/pages` estao todas registradas em `App.tsx`; nenhuma tela, botao ou componente de
+  produto ficou sem consumidor. Os 23 modulos sem import sao entradas (`main.tsx`), barrels `index.ts`,
+  `vite-env.d.ts`, `shadcn/ui` e `warp-worker.ts` (instanciado por `new Worker(new URL(...))`).
+- **PRs abertas x `main`:** as 3 DDL pendentes (#320, #321, #324) conferidas por `git merge-tree` contra
+  `2980cad7`: **zero conflito**, 1 commit e 1 arquivo cada. O `mergeable=UNKNOWN` do GitHub e efeito da
+  conta sem minutos de Actions, nao de conflito.
 
 ## Tabelas do front que nao existem no Supabase da Promo (investigado 2026-12-13 17:30)
 
