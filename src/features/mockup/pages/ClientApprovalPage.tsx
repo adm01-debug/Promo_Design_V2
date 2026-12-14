@@ -18,6 +18,7 @@ import { ptBR } from "date-fns/locale";
 import { getWarpedPreview } from "@/features/mockup/lib/mesh-warp";
 import type { SurfaceType } from "@/features/mockup";
 import type { Placement } from "@/features/mockup/hooks/use-mockup-editor-state";
+import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-approval";
 
@@ -93,8 +94,18 @@ const ClientApprovalPage = () => {
   const logoPreview = (editorState?.logoPreview as string | undefined) ?? null;
   const surfaceType = ((editorState?.surfaceType as SurfaceType | undefined) ??
     "flat") as SurfaceType;
-  const placement = editorState?.placement as Placement | undefined;
+  const placements =
+    (editorState?.placements as Record<string, Placement> | undefined | null) ?? null;
   const thumbnail = data?.mockup?.thumbnail_url ?? null;
+
+  // O editor persiste um placement por face; o cliente so precisa das faces aprovadas.
+  const availableViews = useMemo(
+    () => resolveApprovalViews(placements, editorState?.approvedViews),
+    [editorState, placements],
+  );
+  const [activeViewId, setActiveViewId] = useState("");
+  const currentView = availableViews.find((view) => view.id === activeViewId) ?? availableViews[0];
+  const placement = placements?.[currentView.id];
 
   // Recompor a arte warpada (mesma engine do editor) quando há logo e superfície curva.
   useEffect(() => {
@@ -288,6 +299,29 @@ const ClientApprovalPage = () => {
                   </Button>
                 </div>
               </div>
+              {availableViews.length > 1 && (
+                <div
+                  className="flex items-center gap-1.5 px-4 py-2 border-b border-border overflow-x-auto"
+                  role="group"
+                  aria-label="Face do produto"
+                >
+                  {availableViews.map((view) => (
+                    <Button
+                      key={view.id}
+                      variant={view.id === currentView.id ? "secondary" : "ghost"}
+                      size="sm"
+                      className="h-7 text-xs shrink-0"
+                      aria-pressed={view.id === currentView.id}
+                      onClick={() => setActiveViewId(view.id)}
+                    >
+                      <span aria-hidden="true" className="mr-1">
+                        {view.icon}
+                      </span>
+                      {view.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
               <div
                 className="flex items-center justify-center overflow-auto p-6"
                 style={{
@@ -310,36 +344,47 @@ const ClientApprovalPage = () => {
                     <div
                       className="absolute"
                       style={{
-                        left: placement.x,
-                        top: placement.y,
-                        width: `${placement.scale * 100}%`,
-                        transform: `scale(${zoom / 100})`,
-                        transformOrigin: "top left",
+                        left: `${currentView.areaPercent.x}%`,
+                        top: `${currentView.areaPercent.y}%`,
+                        width: `${currentView.areaPercent.w}%`,
+                        height: `${currentView.areaPercent.h}%`,
                       }}
                     >
-                      <img
-                        src={warpUrl && surfaceType !== "flat" ? warpUrl : logoPreview}
-                        alt="Arte aplicada"
-                        className="w-full h-full object-contain"
+                      <div
+                        className="absolute"
                         style={{
-                          mixBlendMode:
-                            (editorState?.blendMode as React.CSSProperties["mixBlendMode"]) ??
-                            "normal",
-                          opacity: ((editorState?.logoOpacity as number | undefined) ?? 100) / 100,
-                          filter: editorState?.shadowEnabled
-                            ? `drop-shadow(3px 3px ${Math.round(
-                                ((editorState?.shadowIntensity as number | undefined) ?? 0) / 5,
-                              )}px rgba(0,0,0,${
-                                ((editorState?.shadowIntensity as number | undefined) ?? 0) / 100
-                              }))`
-                            : undefined,
-                          ...(surfaceType === "flat"
-                            ? {
-                                transform: `rotate(${placement.rotation}deg) scaleX(${placement.flipH ? -1 : 1}) scaleY(${placement.flipV ? -1 : 1})`,
-                              }
-                            : {}),
+                          left: placement.x,
+                          top: placement.y,
+                          width: `${placement.scale * 100}%`,
+                          transform: `scale(${zoom / 100})`,
+                          transformOrigin: "top left",
                         }}
-                      />
+                      >
+                        <img
+                          src={warpUrl && surfaceType !== "flat" ? warpUrl : logoPreview}
+                          alt="Arte aplicada"
+                          className="w-full h-full object-contain"
+                          style={{
+                            mixBlendMode:
+                              (editorState?.blendMode as React.CSSProperties["mixBlendMode"]) ??
+                              "normal",
+                            opacity:
+                              ((editorState?.logoOpacity as number | undefined) ?? 100) / 100,
+                            filter: editorState?.shadowEnabled
+                              ? `drop-shadow(3px 3px ${Math.round(
+                                  ((editorState?.shadowIntensity as number | undefined) ?? 0) / 5,
+                                )}px rgba(0,0,0,${
+                                  ((editorState?.shadowIntensity as number | undefined) ?? 0) / 100
+                                }))`
+                              : undefined,
+                            ...(surfaceType === "flat"
+                              ? {
+                                  transform: `rotate(${placement.rotation}deg) scaleX(${placement.flipH ? -1 : 1}) scaleY(${placement.flipV ? -1 : 1})`,
+                                }
+                              : {}),
+                          }}
+                        />
+                      </div>
                     </div>
                   )}
                   {data.expires_at && (
