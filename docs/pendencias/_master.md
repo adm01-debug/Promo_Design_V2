@@ -151,16 +151,19 @@ Medicao que encerra a pergunta "sobrou trabalho de outro agente em branch ou PR?
 1. `OPENROUTER_API_KEY` ausente na edge `mockup-ai`: sem ela o Magic Up responde HTTP 503 e nunca
    gera arte (`supabase/functions/_shared/ai.ts:34`).
 2. Rotacionar a `service_role` do projeto `fygxlswpkjtjpcefjfty`, exposta em chat.
-3. Aprovar as tres migrations de RLS de 14/12: **#320** (revoga `EXECUTE` de `anon` nos tres
-   helpers), **#321** (recria as tres `deny_direct_partition_access` como `RESTRICTIVE`) e **#324**
-   (revoga `EXECUTE` de `authenticated` em `user_belongs_to_org`, cujo grant permitia enumerar vinculos).
-   Remedidas em 2026-12-14 19:10 e as tres continuam necessarias: `has_any_role`, `has_role(uuid, uuid)`
-   e `is_member_of` tem `anon=X` no `proacl`; `user_belongs_to_org` tem `authenticated=X`; e
-   `deny_direct_partition_access` esta `PERMISSIVE` em `audit_log_y2026m12`, `_y2027m01` e `_y2027m02`
-   (nas outras 7 particoes ja e `RESTRICTIVE`).
+3. ~~Aprovar as tres migrations de RLS de 14/12~~ — **integradas em 2026-12-14**: #320 (`a9aee762`),
+   #321 (`075e502e`) e #324 (`cbcfd342`). Verificado em producao no mesmo dia: `has_any_role`,
+   `has_role(uuid, uuid)` e `is_member_of` sem `anon` no `proacl`; `user_belongs_to_org` sem
+   `authenticated` (chamada direta devolve 42501); `deny_direct_partition_access` `RESTRICTIVE` nas 10
+   particoes; e `create_audit_log_partition` emite `AS RESTRICTIVE` nas particoes futuras. As tres versoes
+   constam em `supabase_migrations.schema_migrations` com os `statements` aplicados.
 
-Nao existe bloqueio de Actions: o Actions e gratuito nos repositorios publicos e o runner aparece -
-a espera e a concorrencia da conta descrita acima, que nenhuma mudanca deste repositorio resolve.
+Nao existe bloqueio de minutos de Actions: o repositorio e publico (medido em 2026-12-14) e o Actions
+e gratuito. O que existe e **fila de runner**: o run `a33f7c68` levou 41 minutos de parede enquanto a
+soma dos jobs foi de ~4 minutos (`Install dependencies` 0,3 min, `Tests` 0,8 min, `Lint` 0,6 min), ou
+seja, ~37 minutos esperando runner hospedado. Efeito pratico: o check da PR demora tanto que as PRs
+aparecem `BLOCKED` e o merge precisa de `--admin`. Nenhuma mudanca deste repositorio encurta essa fila;
+reduzir merges em sequencia e o unico caminho gratuito.
 
 ## Policies: varredura de sobreposicao (medida em 2026-12-14)
 
@@ -168,9 +171,10 @@ A pendencia herdada falava em "59 policies permissivas sobrepostas". Refeita a m
 projeto `fygxlswpkjtjpcefjfty`, o numero **nao se confirma**:
 
 - 118 policies em `public`: 34 `SELECT`, 28 `INSERT`, 24 `DELETE`, 22 `UPDATE` e 10 `ALL`.
-- Das 10 `ALL`, **todas** sao `deny_direct_partition_access` nas particoes de `audit_log` -
-  7 `RESTRICTIVE` (corretas desde `20260712235229`) e 3 `PERMISSIVE` (defeito de
-  `20261124170000`, corrigido em #321). Nao existe nenhuma policy `ALL` de concessao.
+- Das 10 `ALL`, **todas** sao `deny_direct_partition_access` nas particoes de `audit_log` e **todas
+  `RESTRICTIVE`** desde #321 (`075e502e`) — as 3 que nasceram `PERMISSIVE` por defeito de
+  `20261124170000` foram recriadas e a funcao que gera particoes futuras passou a emitir `AS RESTRICTIVE`.
+  Nao existe nenhuma policy `ALL` de concessao.
 - Nenhum predicado trivial de concessao: nenhuma policy permissiva tem `USING (true)` ou
   `WITH CHECK (true)` em `public`.
 - Sobreposicao por `(tabela, comando efetivo, role individual)` - expandindo `ALL` nos quatro
