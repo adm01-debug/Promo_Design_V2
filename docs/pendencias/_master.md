@@ -6,26 +6,27 @@
 
 ## Estado do main
 
-- Head verificado: o topo de `origin/main` nesta data - o commit status do Vercel esta `success` em
-  cada head desta rodada. O `Quality Gate & CI` da `main` fica preso na fila da conta (bullet abaixo):
-  o ultimo head com esse gate **concluido** e `8c984e60` (`success`) e os runs seguintes seguem
-  `queued`. Por isso os PRs de documentacao desta rodada entraram com `--admin`, sempre depois de
-  `format:check` verde e de ler o diff.
+- Head verificado: o topo de `origin/main` nesta data e `8e421266` - o commit status do Vercel esta
+  `success` em cada head desta rodada. O `Quality Gate & CI` da `main` **conclui `success`** desde
+  `1c09fbc6` (medido em 2026-12-14 as 02:00: `1c09fbc6` e `7b1019eb` = `success`, contra `b09444c2`
+  = `cancelled` antes da correcao). Antes disso o gate ficava preso na fila da conta e o ultimo head
+  com gate concluido era `8c984e60`; os PRs de documentacao daquela rodada entraram com `--admin`.
 - **Todo run da `main` sai `cancelled` — causa confirmada.** O `ci.yml` declara
   `concurrency: cancel-in-progress: true` com grupo por `ref` (`ci.yml:22-24`): todo merge na `main`
   produz a mesma ref, entao cada merge novo cancela o run anterior. Medido em 2026-12-13 21:00:
   `7786eb6c`, `bef3e0db`, `6f128155`, `0e5f49e5` e `0e841b21` terminaram **todos** `cancelled`, e
   `952cff26` seguia `queued`. Runs de branch no mesmo intervalo concluiram normalmente (`d2106e11`,
   `bb82853c`, `4d65d6df`, `c6a6338a`, `fdc669f1` = `success`, ~25 min cada), o que isola a causa no
-  `cancel-in-progress` e nao em falta de runner. Correcao proposta em **#311**
-  (`cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}`, `actionlint` sem achados) —
-  e workflow, entao aguarda aprovacao do dono.
+  `cancel-in-progress` e nao em falta de runner. Correcao **mergeada** em #311 (`1c09fbc6`):
+  `cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}` (`ci.yml:29`), `actionlint` sem
+  achados. O primeiro run da `main` gerado depois disso ja concluiu `success` - bullet abaixo.
 - **O CI da `main` funciona quando o run nao e cancelado ? provado em `ff1ee3b4`.** Depois que os
   merges de documentacao pararam, o run de `ff1ee3b4` (main, 21:08) rodou inteiro: `Install
 dependencies`, `Edge Functions (Deno)`, `Typecheck`, `Lint (ESLint)`, `Format (Prettier)`,
   `Build (Vite)` e `Tests (Vitest)` = `success`, e o check agregado **`Quality Gate` = `success`**.
   Isso fecha o diagnostico por experimento: nao era falta de runner nem codigo vermelho, era o
-  `cancel-in-progress` matando o run a cada merge. Os tres jobs que so rodam em push para a `main`
+  `cancel-in-progress` matando o run a cada merge. Com a #311 aplicada o run de `1c09fbc6` (main,
+  02:00) tambem concluiu `success` nos dois workflows (`Quality Gate & CI` e `Cancelar runs parados`). Os tres jobs que so rodam em push para a `main`
   (`Load tests`, `E2E (Playwright)`, `Generate audit PDF`) seguiam `queued` as 22:30 por fila da
   conta, entao o run completo ainda nao tem conclusao ? o veredito publicado ate agora e o do
   `Quality Gate`, que e o check obrigatorio.
@@ -73,9 +74,10 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
 
 ## PRs abertas
 
-Uma em 2026-12-13 (medido as 16:40): **#302** - `actions/github-script` de v7 para v9. Workflow e item
-de regra 8, entao fica aberta aguardando o dono; `actionlint` limpo e nenhum dos tres breaking changes
-do v9.0.0 atinge o script de `cancel-stale-runs`.
+**Nenhuma** em 2026-12-14 as 02:20 - as duas ultimas PRs de infraestrutura foram mergeadas com
+aprovacao do dono: **#311** (`1c09fbc6`, concurrency do `ci.yml`) e **#302** (`848a49e1`,
+`actions/github-script` v7 para v9 - `actionlint` limpo e nenhum dos tres breaking changes do v9.0.0
+atinge o script de `cancel-stale-runs`).
 
 Mergeadas nesta data: #296 (fecha as secoes 2.2 e 6.2 da auditoria), #297 (este painel), #298/#299/#300
 (Actions, painel e remocao do SHA fixo), #291 (`recharts` 3.11.3), #301/#303 (bump e reversao do
@@ -96,14 +98,14 @@ a espera e a concorrencia da conta descrita acima, que nenhuma mudanca deste rep
 As 6 PRs do Dependabot foram fechadas em 2026-12-12 para liberar a fila de CI, com a promessa de
 avaliacao em lote. Avaliadas uma a uma em 2026-12-13:
 
-| PR   | Bump                              | Veredito                                                                                                                                                          |
-| ---- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #288 | `prettier` 3.9.6 -> 3.10.2        | aplicado - `format:check` verde em todo o repo, nenhum arquivo a reformatar                                                                                       |
-| #289 | `@sentry/browser` 11.16 -> 11.27  | aplicado em #304 junto com `@sentry/react`: subir so o browser criava duas copias do SDK no bundle                                                                |
-| #290 | `react` + `@types/react` 18 -> 19 | recusado - major com migracao propria pelos mesmos motivos de #176                                                                                                |
-| #291 | `recharts` 2.15.4 -> 3.11.3       | aplicado - `tsc`, `lint`, `build` e 913 testes verdes                                                                                                             |
-| #292 | `@eslint/js` 9.39.5 -> 10.0.1     | aplicado e **revertido** em #303: o achado `no-useless-assignment` ficou corrigido no codigo, mas o preset 10 declara peer `eslint ^10` e quebrava `npm ci` limpo |
-| #293 | `actions/github-script` 7 -> 9    | retomado na #302, aberta (workflow e item de regra 8)                                                                                                             |
+| PR   | Bump                              | Veredito                                                                                                                                                                                                                           |
+| ---- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #288 | `prettier` 3.9.6 -> 3.10.2        | aplicado - `format:check` verde em todo o repo, nenhum arquivo a reformatar                                                                                                                                                        |
+| #289 | `@sentry/browser` 11.16 -> 11.27  | aplicado em #304 junto com `@sentry/react`: subir so o browser criava duas copias do SDK no bundle                                                                                                                                 |
+| #290 | `react` + `@types/react` 18 -> 19 | recusado - major com migracao propria pelos mesmos motivos de #176                                                                                                                                                                 |
+| #291 | `recharts` 2.15.4 -> 3.11.3       | aplicado - `tsc`, `lint`, `build` e 913 testes verdes                                                                                                                                                                              |
+| #292 | `@eslint/js` 9.39.5 -> 10.0.1     | concluido em #317 (`8e421266`): revertido em #303 porque o preset 10 declara peer `eslint ^10`, mas `typescript-eslint` 8.73, `react-hooks` 7.1.1 e `react-refresh` 0.5.8 ja aceitam `eslint ^10` - #317 sobe `eslint` junto limpo |
+| #293 | `actions/github-script` 7 -> 9    | aplicado em #302 (`848a49e1`)                                                                                                                                                                                                      |
 
 Nenhuma delas trazia correcao de seguranca; as aplicadas sao higiene de dependencia. Recharts major
 nao tem cobertura visual automatizada: os graficos devem ser olhados no preview/producao apos deploy.
@@ -196,14 +198,25 @@ para tras":
   objetos e cruza **1:1** com o schema real ? as 36 tabelas de producao estao todas la, e cada
   coluna de `information_schema.columns` existe no `Row` da tabela correspondente (**0
   divergencia**). Nenhum tipo gerado ficou para tras de uma migration.
-- **PRs e issues abertas:** 2 PRs (#311 concurrency do `ci.yml`, #302 `actions/github-script` v7
-  para v9) e 2 issues (#264 rotacao da `service_role`, #233 secret da IA). As duas PRs sao de
-  workflow, entao aguardam aprovacao do dono pela regra 8; nenhuma tem trabalho de outro agente.
+- **PRs e issues abertas:** nenhuma PR e 2 issues (#264 rotacao da `service_role`, #233 secret da IA). #311 e #302 foram mergeadas em
+  2026-12-14 (`1c09fbc6`, `848a49e1`); nenhuma delas tinha trabalho de outro agente.
 - **Advisors:** security 26 (20 `definer` ja explicados, 3 helpers de `anon` por desenho, 2 RLS sem
   policy e HIBP) e performance 80 (`unused_index`, todos ja classificados como intencionais ou
   operacionais).
 - **Secrets do projeto:** 15, e **`OPENROUTER_API_KEY` continua ausente** — reconfirmado por API
-  nesta data. A geracao de IA segue bloqueada por acao do dono, nao por codigo.
+  nesta data. A chave tambem nao existe em nenhum arquivo de credencial do dono: `grep -ri
+"openrouter"` e `grep -rho "sk-or-v1-..."` sobre os 25 arquivos de `projetos/.00 - Credenciais`
+  devolvem zero. A geracao de IA segue bloqueada por acao do dono (criar a chave na conta
+  OpenRouter), nao por codigo: as 5 funcoes devolvem 503 com payload explicativo
+  (`supabase/functions/_shared/ai.ts:34`).
+- **ESLint 10 na `main`** desde #317 (`8e421266`): `eslint` 9.39.5 -> 10.17.0 e `@eslint/js`
+  9.39.5 -> 10.0.1 no mesmo commit. Verificado com `npm ci` limpo no worktree e no CI do PR
+  (`Lint (ESLint)` = `SUCCESS` com v10), mais `tsc --noEmit`, `prettier --check` e 913 testes
+  verdes. Os 49 pacotes alterados no lockfile pertencem todos a arvore do ESLint.
+- **Branches remotas:** so `main` em 2026-12-14 as 02:20. As duas de infraestrutura (`#311`, `#302`)
+  e a do Dependabot foram apagadas apos conferir que o conteudo ja estava na `main`; a unica branch
+  que nao havia sido mergeada (bump isolado do `@eslint/js`) ficou preservada na tag
+  `arquivo/2026-12-14/dependabot-eslint-js-10` -> `2ba33f4f` antes da remocao.
 
 ## Tabelas do front que nao existem no Supabase da Promo (investigado 2026-12-13 17:30)
 
