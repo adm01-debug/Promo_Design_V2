@@ -93,7 +93,7 @@ O **Promo Design** é uma plataforma SaaS multi-tenant de alta performance proje
 
 ### Módulo de Segurança e Governança
 
-- **RLS Policies:** 54 políticas SQL implementadas para isolamento total de dados.
+- **RLS Policies:** 118 policies em producao (111 `PERMISSIVE` + 7 `RESTRICTIVE`, medido em 2026-12-14) para isolamento total de dados.
 - **Audit Engine:** Triggers no PostgreSQL que alimentam a tabela `audit_log` de forma imutável.
 - **MfaChallenge.tsx:** Componente de desafio para escalonamento de privilégios.
 
