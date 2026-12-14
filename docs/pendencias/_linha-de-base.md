@@ -34,12 +34,24 @@
 | CI no main                         | pass           | run 44948436765 head fa7e0f42: 11/11 jobs success (Install, Edge, Format, Lint, Tests, Build, Typecheck, Quality Gate, Generate audit PDF, E2E, Load tests) |
 | Producao                           | deploy success | smoke HTTP 200 em /, /dam/collections, /magicup/jobs, /magicup/styles, /brand/public/:token, /mockup/approve/:token (https://promo-design-v2.vercel.app)    |
 
-## Regressoes conhecidas (baseline)
+## Regressoes conhecidas (baseline) - todas encerradas em 2026-12-14
 
-1. migrate-helper ainda deployada em producao (HTTP 401) - codigo ja usa env var (MIGRATE_HELPER_ACCESS_KEY), ACCESS_KEY vazada rejeitada em runtime. Remocao exige Dashboard.
-2. Itens BLOQUEADOS em prod-readiness #12 (advisor sem ERROR - depende de acesso admin) e #19 (scan/segredos - aguarda rotacao no Dashboard).
-3. **`verify_jwt = false`** declarado em `supabase/config.toml` para `mockup-approval` e `brand-share` (links publicos por token) - sem efeito ate as functions serem deployadas.
-4. 7 migrations do repo nao aplicadas em producao: as features backend (aprovacao cliente, colecoes DAM, brand history, brand share, Magic Up jobs/styles, webhooks ERP) estao **completas em codigo e validadas em Postgres 17**, mas retornam erro de tabela inexistente ate a aplicacao.
+Os 4 itens registrados no baseline de 2026-11-21 foram remedidos e nao representam mais o estado do
+sistema. Evidencia medida em 2026-12-14: `GET /v1/projects/fygxlswpkjtjpcefjfty/functions` devolve **12**
+funcoes ativas e nenhuma de migracao; sonda direta em producao da `migrate-helper` e da `migrate-push`
+responde **HTTP 404**; `supabase_migrations.schema_migrations` tem **207** versoes contra **207** arquivos
+em `supabase/migrations` (deriva zero nos dois sentidos); Dependabot com **0** alertas abertos.
+
+1. ~~migrate-helper ainda deployada em producao~~ - resolvido: as duas funcoes de migracao foram removidas
+   da producao (HTTP 404) e do repositorio (PRs #119 e #124).
+2. ~~Itens BLOQUEADOS em prod-readiness #12 e #19~~ - resolvido: #12 tem deriva zero de migrations e
+   nenhum advisor `ERROR`; #19 tem Dependabot zerado, `npm audit` sem vulnerabilidade e secret scanning
+   com push protection habilitados.
+3. ~~`verify_jwt = false` sem efeito ate o deploy~~ - resolvido: `mockup-approval` e `brand-share` estao
+   **ACTIVE** em producao com `verify_jwt = false` por desenho (links publicos por token).
+4. ~~7 migrations nao aplicadas em producao~~ - resolvido: todas as migrations do repositorio estao
+   aplicadas e as features backend (aprovacao cliente, colecoes DAM, brand history, brand share, Magic Up
+   jobs/styles, webhooks ERP) estao em producao.
 
 ## Inventario de branches (22/11)
 
