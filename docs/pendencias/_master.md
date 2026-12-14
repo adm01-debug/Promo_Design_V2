@@ -154,6 +154,10 @@ Medicao que encerra a pergunta "sobrou trabalho de outro agente em branch ou PR?
 3. Aprovar as tres migrations de RLS de 14/12: **#320** (revoga `EXECUTE` de `anon` nos tres
    helpers), **#321** (recria as tres `deny_direct_partition_access` como `RESTRICTIVE`) e **#324**
    (revoga `EXECUTE` de `authenticated` em `user_belongs_to_org`, cujo grant permitia enumerar vinculos).
+   Remedidas em 2026-12-14 19:10 e as tres continuam necessarias: `has_any_role`, `has_role(uuid, uuid)`
+   e `is_member_of` tem `anon=X` no `proacl`; `user_belongs_to_org` tem `authenticated=X`; e
+   `deny_direct_partition_access` esta `PERMISSIVE` em `audit_log_y2026m12`, `_y2027m01` e `_y2027m02`
+   (nas outras 7 particoes ja e `RESTRICTIVE`).
 
 Nao existe bloqueio de Actions: o Actions e gratuito nos repositorios publicos e o runner aparece -
 a espera e a concorrencia da conta descrita acima, que nenhuma mudanca deste repositorio resolve.
@@ -262,8 +266,12 @@ para tras":
 - **Branches locais:** so `main` e a do #302. As 12 da sessao (11 mergeadas + 1 abandonada cujo
   conteudo virou #304) foram apagadas depois de conferir que o conteudo de cada uma esta na `main`
   ou foi substituido por PR posterior.
-- **Tags:** 96 `arquivo/*` no remoto — nenhuma branch apagada ficou sem copia.
-- **Tags (auditoria de conteudo):** as 96 `arquivo/*` foram comparadas com `origin/main` arquivo a
+- **Tags:** 99 `arquivo/*` no remoto — nenhuma branch apagada ficou sem copia. As 3 criadas em
+  2026-12-14 foram comparadas por conteudo: `docs-backend-audit-261214-1230` e
+  `docs-policies-scan-261214-1205` so carregam o estado anterior da secao 2.3 e do bloco de bloqueios
+  (ja superado na `main` pela #333 e por tres PRs de RLS, nao duas) e `dependabot-eslint-js-10` e o
+  bump revertido em #303. Nenhuma perda.
+- **Tags (auditoria de conteudo):** as 96 anteriores foram comparadas com `origin/main` arquivo a
   arquivo (`git diff --unified=0 <tag> origin/main -- src supabase/functions supabase/migrations`,
   ignorando linhas triviais como imports, pontuacao e JSX). A primeira passada acusou "perda
   liquida" em 179 arquivos; a leitura de cada um mostrou que **nenhuma e trabalho perdido**:
