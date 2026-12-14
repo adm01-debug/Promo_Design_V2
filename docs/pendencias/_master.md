@@ -6,7 +6,7 @@
 
 ## Estado do main
 
-- Head verificado: o topo de `origin/main` nesta data e `8e421266` - o commit status do Vercel esta
+- Head verificado: o topo de `origin/main` nesta data e `fac93941` - o commit status do Vercel esta
   `success` em cada head desta rodada. O `Quality Gate & CI` da `main` **conclui `success`** desde
   `1c09fbc6` (medido em 2026-12-14 as 02:00: `1c09fbc6` e `7b1019eb` = `success`, contra `b09444c2`
   = `cancelled` antes da correcao). Antes disso o gate ficava preso na fila da conta e o ultimo head
@@ -74,13 +74,29 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
 
 ## PRs abertas
 
-**Nenhuma** em 2026-12-14 as 02:20 - as duas ultimas PRs de infraestrutura foram mergeadas com
-aprovacao do dono: **#311** (`1c09fbc6`, concurrency do `ci.yml`) e **#302** (`848a49e1`,
-`actions/github-script` v7 para v9 - `actionlint` limpo e nenhum dos tres breaking changes do v9.0.0
-atinge o script de `cancel-stale-runs`). O v9 foi **exercitado em producao** no mesmo dia: um
-`workflow_dispatch` do `cancel-stale-runs` sobre `aa820cc2` (run 49282348338, 12:15Z) concluiu
-`success` e o log registrou `Runs cancelados: 0 de 1 em queued` - o `github.paginate` do script roda
-normalmente no v9.
+**Duas, ambas DDL e aguardando `APROVADO`** (medido em 2026-12-14 as 12:05):
+
+- **#320** `fix(rls): revoga EXECUTE de anon nos tres helpers de policy` - `is_member_of(uuid,uuid)`,
+  `has_any_role(uuid,uuid,app_role[])` e `has_role(uuid,uuid,app_role)` tinham `anon=X` no `proacl`
+  sem nenhuma policy concedida ao papel `anon` em `public`: o grant so servia de oraculo de
+  pertencimento. Validado em producao numa transacao revertida (`begin; revoke...;`
+  `select has_function_privilege(...); rollback;`): `anon=false` nas tres, `authenticated` e
+  `service_role` seguem `true`, e o `anon` voltou a `true` depois do rollback.
+- **#321** `fix(rls): recria deny_direct_partition_access como RESTRICTIVE` - a migration
+  `20261124170000` criou a policy de negacao sem `AS RESTRICTIVE`, e o default do Postgres e
+  PERMISSIVE. Tres particoes nasceram com a negacao inerte: `audit_log_y2026m12`,
+  `audit_log_y2027m01` e `audit_log_y2027m02`. Hoje o acesso direto ainda devolve 0 linhas
+  (`set local role anon` e `authenticated` + rollback), mas so porque todas as policies dessas
+  particoes sao `false`. A migration recria as tres como RESTRICTIVE e corrige a funcao
+  `create_audit_log_partition` para emitir a policy restritiva nas proximas particoes. Validado
+  em transacao revertida: as 10 particoes passam a `polpermissive=false`.
+
+As duas ultimas PRs de infraestrutura foram mergeadas com aprovacao do dono: **#311**
+(`1c09fbc6`, concurrency do `ci.yml`) e **#302** (`848a49e1`, `actions/github-script` v7 para v9 -
+`actionlint` limpo e nenhum dos tres breaking changes do v9.0.0 atinge o script de
+`cancel-stale-runs`). O v9 foi **exercitado em producao** no mesmo dia: um `workflow_dispatch` do
+`cancel-stale-runs` sobre `aa820cc2` (run 49282348338, 12:15Z) concluiu `success` e o log registrou
+`Runs cancelados: 0 de 1 em queued` - o `github.paginate` do script roda normalmente no v9.
 
 Mergeadas nesta data: #296 (fecha as secoes 2.2 e 6.2 da auditoria), #297 (este painel), #298/#299/#300
 (Actions, painel e remocao do SHA fixo), #291 (`recharts` 3.11.3), #301/#303 (bump e reversao do
@@ -92,9 +108,30 @@ Mergeadas nesta data: #296 (fecha as secoes 2.2 e 6.2 da auditoria), #297 (este 
 1. `OPENROUTER_API_KEY` ausente na edge `mockup-ai`: sem ela o Magic Up responde HTTP 503 e nunca
    gera arte (`supabase/functions/_shared/ai.ts:34`).
 2. Rotacionar a `service_role` do projeto `fygxlswpkjtjpcefjfty`, exposta em chat.
+3. Aprovar as duas migrations de RLS de 14/12: **#320** (revoga `EXECUTE` de `anon` nos tres
+   helpers) e **#321** (recria as tres `deny_direct_partition_access` como `RESTRICTIVE`).
 
 Nao existe bloqueio de Actions: o Actions e gratuito nos repositorios publicos e o runner aparece -
 a espera e a concorrencia da conta descrita acima, que nenhuma mudanca deste repositorio resolve.
+
+## Policies: varredura de sobreposicao (medida em 2026-12-14)
+
+A pendencia herdada falava em "59 policies permissivas sobrepostas". Refeita a medicao no
+projeto `fygxlswpkjtjpcefjfty`, o numero **nao se confirma**:
+
+- 118 policies em `public`: 34 `SELECT`, 28 `INSERT`, 24 `DELETE`, 22 `UPDATE` e 10 `ALL`.
+- Das 10 `ALL`, **todas** sao `deny_direct_partition_access` nas particoes de `audit_log` -
+  7 `RESTRICTIVE` (corretas desde `20260712235229`) e 3 `PERMISSIVE` (defeito de
+  `20261124170000`, corrigido em #321). Nao existe nenhuma policy `ALL` de concessao.
+- Nenhum predicado trivial de concessao: nenhuma policy permissiva tem `USING (true)` ou
+  `WITH CHECK (true)` em `public`.
+- Sobreposicao por `(tabela, comando efetivo, role individual)` - expandindo `ALL` nos quatro
+  comandos, `{}` como `PUBLIC` e os arrays de role: **zero grupos com mais de uma policy
+  permissiva**. Os conjuntos de role diferentes (`{authenticated}` vs
+  `{authenticated, service_role}`) existem, mas nunca geram duas policies no mesmo comando para
+  o mesmo role.
+
+Conclusao: nao ha `OR` concorrente a unir. O item sai da lista de pendencias de seguranca.
 
 ## Veredito do lote Dependabot (#288..#293)
 
