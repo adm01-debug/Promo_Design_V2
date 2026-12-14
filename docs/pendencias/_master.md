@@ -111,14 +111,49 @@ Mergeadas nesta data: #296 (fecha as secoes 2.2 e 6.2 da auditoria), #297 (este 
 (Actions, painel e remocao do SHA fixo), #291 (`recharts` 3.11.3), #301/#303 (bump e reversao do
 `@eslint/js`) e #304 (SDK Sentry em 11.27.0). Em 2026-12-12: #284 (DDL `WITH CHECK`), #285/#286/#294
 (docs), #287 (sanitizacao de erro na edge `admin-maintenance`) e #295 (hook do painel de manutencao).
+Em 2026-12-14, na frente de retomada de trabalho parcial: #325 (fecha a classificacao dos 41 `definer`
+com escrita), #326 (`MockupCompare` no celular), #327 (**bug real**: a pagina publica de aprovacao lia
+`editor_state.placement` quando o editor grava `placements` por face, entao o cliente aprovava sem ver a
+arte aplicada), #328 (itens de auditoria ja verificados em producao) e #329 (remove estado obsoleto de
+migrations e de `export_public_schema`).
+
+## Frente de branches e PRs encerradas (fechada em 2026-12-14)
+
+Medicao que encerra a pergunta "sobrou trabalho de outro agente em branch ou PR?":
+
+- **Branches no remoto: 4** - `main` e as tres DDL abertas (#320, #321, #324). Nenhuma branch de agente
+  sobrevivente. As 99 tags `arquivo/...` guardam o conteudo das que foram removidas.
+- **PRs: 326 no total** - 300 mergeadas, 3 abertas (as DDL) e **23 fechadas sem merge**. As 23 foram
+  conferidas uma a uma nesta data, por conteudo e nao por historico:
+  - #69-#74 (aprovacao de cliente, colecoes DAM, brand history, brand share, Magic Up jobs e styles)
+    entraram em `main` pelo squash `fa7e0f42` (#78).
+  - #116 - as duas migrations que ela criava (`20261123100000_fix_log_generic_change`,
+    `20261123100500_fix_service_orders_lock_version`) **existem** em `supabase/migrations`.
+  - #112 - o `deploy-supabase.yml` existe em `main` e evoluiu depois (+26/-16 linhas sobre a versao
+    da PR); #170 - o CLI esta pinado em `version: 3.4.0` nas duas etapas do workflow.
+  - #242 - `eslint.config.js` tem `"@typescript-eslint/no-non-null-assertion": "warn"`; #243 e #30 -
+    documentacao superada pelas rodadas seguintes.
+  - #1 - sincronizacao de `package-lock.json`, refeita em todas as instalacoes desde entao.
+  - #88/#89/#90/#176/#178/#250/#289/#290/#292/#293 (Dependabot) - todas **superadas** pelas versoes
+    atuais: `@sentry/browser` e `@sentry/react` `^11.27.0`, `react-day-picker` `^10.0.2`,
+    `react-resizable-panels` `^4.27.0`, `@eslint/js` `^10.0.1`, `eslint-plugin-react-hooks` `^7.1.1`,
+    `react`/`react-dom` `^18.3.1`, `actions/github-script@v9`.
+- **Codigo orfao em `src/`:** varredura por page/component/hook/lib sem consumidor em todas as features
+  (`mockup`, `dam`, `video`, `magic-up`, `organization`, `audit`, `integrations`, `service-orders`,
+  `dashboard`) = **zero**. Rotas sem entrada na UI: so as tres que sao links externos por token
+  (`/mockup/approve/:token`, `/brand/public/:token`, `/reset-password`) e tres aliases de redirecionamento
+  (`/templates`, `/editor`, `/video/gallery`).
+- **Edge functions:** 12 deployadas e 12 diretorios no repo - nenhuma sobrando de um lado ou do outro;
+  `migrate-helper` e `migrate-push` respondem HTTP 404 (removidas).
 
 ## Bloqueios do dono
 
 1. `OPENROUTER_API_KEY` ausente na edge `mockup-ai`: sem ela o Magic Up responde HTTP 503 e nunca
    gera arte (`supabase/functions/_shared/ai.ts:34`).
 2. Rotacionar a `service_role` do projeto `fygxlswpkjtjpcefjfty`, exposta em chat.
-3. Aprovar as duas migrations de RLS de 14/12: **#320** (revoga `EXECUTE` de `anon` nos tres
-   helpers) e **#321** (recria as tres `deny_direct_partition_access` como `RESTRICTIVE`).
+3. Aprovar as tres migrations de RLS de 14/12: **#320** (revoga `EXECUTE` de `anon` nos tres
+   helpers), **#321** (recria as tres `deny_direct_partition_access` como `RESTRICTIVE`) e **#324**
+   (revoga `EXECUTE` de `authenticated` em `user_belongs_to_org`, cujo grant permitia enumerar vinculos).
 
 Nao existe bloqueio de Actions: o Actions e gratuito nos repositorios publicos e o runner aparece -
 a espera e a concorrencia da conta descrita acima, que nenhuma mudanca deste repositorio resolve.
