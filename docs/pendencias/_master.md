@@ -275,8 +275,24 @@ Verificacao de conteudo, duas provas por branch:
   registrada (#329, #330, #336, #338, #322), o que fecha a conta: o que sobrou na branch e estado
   antigo do documento, nao trabalho exclusivo.
 
-As branches locais podem ser removidas a qualquer momento com `git branch -D`, porque nada existe so
-no disco - toda ponta esta em tag no GitHub.
+Auditoria final antes da exclusao, em cinco camadas, todas sobre `origin/main` = `ff49bcdc`:
+
+1. `git cherry origin/main <branch>`: 19 das 21 sem nenhum commit `+`.
+2. Patch reverso: 16 das 21 aplicam inteiro.
+3. Linha a linha nas 5 divergentes: **0, 2, 3, 4, 2 e 7** linhas ausentes - todas estado obsoleto do
+   documento. As do `prod-readiness` sao as linhas 8 e 16 da tabela, ja atualizadas na `main`
+   (linha 58 com data 2026-12-14, linha 66 "12/12 em 2026-12-14"); as da `_master` sao o item
+   "aprovar 3 migrations", hoje riscado na linha 164, e frases superadas pela consolidacao do CI.
+4. Migrations tocadas por qualquer branch: exatamente as **3 ja aplicadas** em producao
+   (`20261214100000`, `20261214110000`, `20261214120000`). Zero migration exclusiva.
+5. Arquivos nao-doc, 100% das linhas presentes na `main`: `mockup-views.ts` (49 linhas),
+   `ClientApprovalPage.tsx` (72), `MockupEditor.tsx` (2), `mockup-views.test.ts` (27),
+   `MockupCompare.tsx` (70). `types.ts` identico. O `ci.yml` da `infra-ci-main-concurrency` foi
+   superado pela consolidacao de #339, que contem a linha `cancel-in-progress` (`ci.yml:32`).
+
+As **22 branches locais foram removidas** em 2026-12-14 16:45 (`git branch -D`), incluindo a da PR
+#341 (`claude/chore-arquiva-branches-superadas-16150000`), arquivada antes. O clone ficou so com
+`main` e `git worktree list` so com o clone principal. `git ls-remote --heads origin` = 1 head.
 
 ## Fora do escopo deste repositorio
 
