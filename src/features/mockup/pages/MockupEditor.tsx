@@ -28,6 +28,7 @@ import { clearWarpCache } from "@/features/mockup";
 import { useMockupDrafts } from "../hooks/use-mockup-drafts";
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
+import { MOCKUP_VIEWS } from "../lib/mockup-views";
 import { useMockupEditorAI } from "../hooks/use-mockup-editor-ai";
 import { useMockupEditorExports } from "../hooks/use-mockup-editor-exports";
 import { useMockupEditorShortcuts } from "../hooks/use-mockup-editor-shortcuts";
@@ -77,28 +78,7 @@ import { Copy, CheckCircle2 } from "lucide-react";
  * and keyboard-friendly UI.
  */
 
-const VIEWS: {
-  id: string;
-  label: string;
-  icon: string;
-  areaPercent: { x: number; y: number; w: number; h: number };
-  bgRotation?: number;
-}[] = [
-  { id: "front", label: "Frente", icon: "🟦", areaPercent: { x: 30, y: 20, w: 40, h: 45 } },
-  { id: "back", label: "Costas", icon: "🟧", areaPercent: { x: 25, y: 15, w: 50, h: 50 } },
-  {
-    id: "side-left",
-    label: "Lateral Esq.",
-    icon: "◀",
-    areaPercent: { x: 35, y: 30, w: 30, h: 40 },
-  },
-  {
-    id: "side-right",
-    label: "Lateral Dir.",
-    icon: "▶",
-    areaPercent: { x: 35, y: 30, w: 30, h: 40 },
-  },
-];
+const VIEWS = MOCKUP_VIEWS;
 
 type BlendMode = "normal" | "multiply" | "screen" | "overlay" | "darken" | "color-burn";
 type ExportFormat = "png" | "jpeg" | "webp";
