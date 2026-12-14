@@ -257,6 +257,27 @@ antes de apagar: `docs-inventario-branches` (100% das linhas ja na main), `docs-
 `fix-sanitize-db-error-restante` (100%) e `refactor-hook-manutencao` (hook, teste e consumidor 100%; a
 secao 6.2 da auditoria foi reescrita em #296). Nenhuma tinha conteudo exclusivo.
 
+### Arquivamento de 2026-12-14
+
+Medido nesta data, com o remoto reduzido a `main`: as **21 branches locais** que sobravam no clone
+(`claude/*` e `copilot/*` das rodadas anteriores) foram todas arquivadas como
+`arquivo/2026-12-14/<branch>` e enviadas ao GitHub - 23 refs `arquivo/2026-12-14/*` no remoto contando
+as duas de `copilot/docs-backend-audit-261214-1230` e `dependabot-eslint-js-10`, cujas branches ja
+tinham sido apagadas antes. Nenhuma branch foi apagada nesta rodada.
+
+Verificacao de conteudo, duas provas por branch:
+
+- Patch reverso (`git diff merge-base..branch | git apply -R --check` sobre `origin/main`): **16 das 21**
+  aplicam inteiro, ou seja, o conteudo da branch esta integralmente na `main`.
+- As **5 restantes** divergem so em documentacao (`_master.md`, `_linha-de-base.md`, `prod-readiness.md`,
+  `senior-backend-audit-2026-07.md`) e `types.ts`, sempre com a `main` a frente (ex.: `_master.md` da
+  `docs-ddl-aplicadas` tem 13 insercoes e 2 remocoes sobre a branch). Cada uma tem PR **MERGED**
+  registrada (#329, #330, #336, #338, #322), o que fecha a conta: o que sobrou na branch e estado
+  antigo do documento, nao trabalho exclusivo.
+
+As branches locais podem ser removidas a qualquer momento com `git branch -D`, porque nada existe so
+no disco - toda ponta esta em tag no GitHub.
+
 ## Fora do escopo deste repositorio
 
 - Fast Gravacoes (`uoujzvpecohinketylud`): Postgres `UNHEALTHY` na Management API. Sem banco nao ha
