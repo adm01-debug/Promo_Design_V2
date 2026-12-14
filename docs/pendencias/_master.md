@@ -77,7 +77,10 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
 **Nenhuma** em 2026-12-14 as 02:20 - as duas ultimas PRs de infraestrutura foram mergeadas com
 aprovacao do dono: **#311** (`1c09fbc6`, concurrency do `ci.yml`) e **#302** (`848a49e1`,
 `actions/github-script` v7 para v9 - `actionlint` limpo e nenhum dos tres breaking changes do v9.0.0
-atinge o script de `cancel-stale-runs`).
+atinge o script de `cancel-stale-runs`). O v9 foi **exercitado em producao** no mesmo dia: um
+`workflow_dispatch` do `cancel-stale-runs` sobre `aa820cc2` (run 49282348338, 12:15Z) concluiu
+`success` e o log registrou `Runs cancelados: 0 de 1 em queued` - o `github.paginate` do script roda
+normalmente no v9.
 
 Mergeadas nesta data: #296 (fecha as secoes 2.2 e 6.2 da auditoria), #297 (este painel), #298/#299/#300
 (Actions, painel e remocao do SHA fixo), #291 (`recharts` 3.11.3), #301/#303 (bump e reversao do
