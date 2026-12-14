@@ -151,6 +151,14 @@ Conclusao: nao ha `OR` concorrente a unir. O item sai da lista de pendencias de 
   definer; por isso o `EXECUTE` de `authenticated` foi revogado em **#324** sem perda
   de funcionalidade. O grant de `authenticated` que existia ali vinha de
   `20261126190000_revoke_anon_helpers_definer.sql`.
+- 41 definer escrevem (`insert`/`update`/`delete` no corpo). Classificacao medida em 2026-12-14:
+  29 tem `auth.uid()` ou helper de role no corpo; dos 12 sem checagem textual, **7 sao trigger**
+  (`add_creator_as_owner`, `fn_magic_up_job_para_historico`, os quatro `notify_*` e
+  `tg_os_webhook_enqueue`) e **5 sao RPC interna** (`create_approval_token`, `decide_approval`,
+  `enqueue_os_webhook`, `integration_enqueue`, `run_scheduled_cleanup_per_org`), chamadas por edge
+  function com `service_role` ou por outra funcao. **Nenhuma das 41 tem `EXECUTE` para
+  `authenticated` nem para `anon`** (`has_function_privilege` medido), ou seja: nao existe funcao
+  de escrita definer alcancavel por usuario logado sem autorizacao propria. Frente encerrada.
 - Drift repo x banco: **207 migrations no repositorio e 207 aplicadas** no projeto
   `fygxlswpkjtjpcefjfty`, com o mesmo topo `20261212220000` dos dois lados. Fora do banco ficam
   apenas as migrations das PRs abertas (#320, #321, #324), que entram pelo deploy.
