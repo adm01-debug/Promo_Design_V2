@@ -116,17 +116,17 @@ Promo Design é uma aplicação SPA construída com React 18 e TypeScript, focad
 
 ## Stack Tecnológica
 
-| Camada          | Tecnologias                                               |
-| --------------- | --------------------------------------------------------- |
-| **UI**          | React 18, TypeScript 5, Tailwind CSS 3, shadcn/ui         |
-| **Estado**      | TanStack Query (server state), Zustand (client state)     |
-| **Animações**   | Framer Motion                                             |
-| **Gráficos**    | Recharts                                                  |
-| **Drag & Drop** | @dnd-kit                                                  |
-| **PDF**         | jsPDF                                                     |
-| **Backend**     | Lovable Cloud — PostgreSQL, Auth, Storage, Edge Functions |
-| **Testes**      | Vitest, React Testing Library, Playwright (E2E)           |
-| **Build**       | Vite 5                                                    |
+| Camada          | Tecnologias                                           |
+| --------------- | ----------------------------------------------------- |
+| **UI**          | React 18, TypeScript 5, Tailwind CSS 3, shadcn/ui     |
+| **Estado**      | TanStack Query (server state), Zustand (client state) |
+| **Animações**   | Framer Motion                                         |
+| **Gráficos**    | Recharts                                              |
+| **Drag & Drop** | @dnd-kit                                              |
+| **PDF**         | jsPDF                                                 |
+| **Backend**     | Supabase — PostgreSQL, Auth, Storage, Edge Functions  |
+| **Testes**      | Vitest, React Testing Library, Playwright (E2E)       |
+| **Build**       | Vite 5                                                |
 
 ## Setup Local
 
@@ -135,8 +135,10 @@ Promo Design é uma aplicação SPA construída com React 18 e TypeScript, focad
 git clone <repo-url> && cd promo-design
 npm install
 
-# 2. Variáveis de ambiente (auto-geradas pelo Lovable Cloud)
-# .env já contém VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
+# 2. Variáveis de ambiente — crie o .env na raiz (não versionado)
+# VITE_SUPABASE_URL=https://<ref>.supabase.co
+# VITE_SUPABASE_PUBLISHABLE_KEY=<anon key>
+# Opcionais: VITE_SENTRY_DSN, VITE_FORCE_PROXY=true (proxy local das Edge Functions)
 
 # 3. Desenvolvimento
 npm run dev          # http://localhost:5173
@@ -152,9 +154,15 @@ src/
 ├── components/          # Compartilhados (UI, layout, navigation)
 │   └── ui/              # shadcn/ui primitives
 ├── features/            # Feature folders (domínio de negócio)
+│   ├── audit/           # Trilha de auditoria
 │   ├── catalog/         # Catálogo de produtos
+│   ├── clients/         # Clientes e brand guidelines
+│   ├── dam/             # DAM (biblioteca de assets)
+│   ├── dashboard/       # Painel, analytics e widgets
+│   ├── integrations/    # Filas e telemetria de integração
 │   ├── magic-up/        # Geração IA
 │   ├── mockup/          # Mockup Studio
+│   ├── organization/    # Organização, membros e convites
 │   ├── service-orders/  # Ordens de Serviço
 │   └── video/           # Video Studio
 ├── hooks/               # Hooks globais (auth, theme, shortcuts, toast)
@@ -164,15 +172,22 @@ src/
 └── test/                # Suítes de teste
 
 supabase/
-├── config.toml          # Configuração do projeto
-├── functions/           # Edge Functions (Deno)
-│   └── mockup-ai/       # Geração de mockups via IA
-└── migrations/          # Migrações SQL versionadas
+├── config.toml          # Configuração do projeto (verify_jwt das funções públicas)
+├── functions/           # 12 Edge Functions (Deno), uma pasta por função + _shared/
+└── migrations/          # Migrações SQL versionadas (207 aplicadas)
 ```
 
 ## Banco de Dados
 
+Estado medido em producao (2026-12-14): **35 tabelas + 10 particoes de `audit_log`** em `public`, **118
+policies**, **114 funcoes** e **76 triggers**, todas as 45 relacoes com RLS ligado; **207 migrations
+versionadas no repo e 207 aplicadas** (drift zero). A lista completa por modulo esta em
+[`docs/FEATURES.md`](docs/FEATURES.md) e o mapa de relacoes em
+[`ARCHITECTURE.md`](ARCHITECTURE.md).
+
 ### Dicionário de Dados
+
+Recorte das tabelas centrais do fluxo de OS e mockup:
 
 | Tabela               | Descrição            | Campos Principais                                                 |
 | -------------------- | -------------------- | ----------------------------------------------------------------- |
@@ -186,21 +201,26 @@ supabase/
 
 ### Triggers
 
-| Trigger                   | Tabela         | Ação                                     |
-| ------------------------- | -------------- | ---------------------------------------- |
-| `trg_log_status_change`   | service_orders | Registra mudanças de status no audit log |
-| `notify_os_created`       | service_orders | Cria notificação ao criar OS             |
-| `notify_os_status_change` | service_orders | Cria notificação ao mudar status         |
-| `validate_service_order`  | service_orders | Valida quantity ≥ 1 e limites de string  |
+| Trigger                                | Tabela         | Ação                                                |
+| -------------------------------------- | -------------- | --------------------------------------------------- |
+| `trg_log_status_change`                | service_orders | Registra mudanças de status no audit log            |
+| `trg_notify_os_created`                | service_orders | Cria notificação ao criar OS                        |
+| `trg_notify_os_status_change`          | service_orders | Cria notificação ao mudar status                    |
+| `validate_service_order_trigger`       | service_orders | Valida quantity ≥ 1 e limites de string             |
+| `audit_service_orders_trigger`         | service_orders | Trilha genérica de auditoria (`record_audit_event`) |
+| `tr_service_orders_optimistic_locking` | service_orders | Bloqueio otimista por `lock_version`                |
+
+`service_orders` tem 11 triggers; os demais cobrem enfileiramento de integração/webhook, guarda de edição e
+`updated_at`.
 
 ### Índices Estratégicos
 
 - `idx_service_orders_user_status` — (user_id, status)
 - `idx_service_orders_user_created` — (user_id, created_at DESC)
-- `UNIQUE(user_id, os_number)` — Unicidade de número da OS por usuário
-- `idx_catalog_products_user`, `idx_mockup_drafts_user`
-- `idx_notifications_user_read` — (user_id, read)
-- `idx_audit_log_*` — service_order_id, user_id, changed_at
+- `service_orders_user_os_number_unique` — UNIQUE(user_id, os_number)
+- `idx_catalog_products_user`, `idx_mockup_drafts_user_updated`
+- `idx_notifications_user_unread`, `idx_notifications_read_created`
+- `idx_audit_log_changed_at`, `idx_audit_log_service_order`, `idx_audit_log_user`
 
 ## Segurança
 
@@ -218,8 +238,8 @@ supabase/
 ## Testes
 
 ```bash
-npm test                    # Vitest (444+ testes)
-npx playwright test         # E2E
+npm test                    # Vitest (917 testes)
+npm run test:e2e            # Playwright (E2E)
 npm test -- --coverage      # Cobertura
 ```
 
@@ -228,16 +248,20 @@ npm test -- --coverage      # Cobertura
 
 ## Deploy
 
-Deploy automático via **Lovable Cloud**:
+**Front-end — Vercel**: deploy automático a cada push na `main`; `vercel.json` define o rewrite da SPA
+(deep-link), os headers de segurança (HSTS, CSP, `X-Frame-Options`) e as origens permitidas para o Supabase.
+
+**Back-end — GitHub Actions** (`.github/workflows/deploy-supabase.yml`): roda só em push para `main` que
+toque `supabase/migrations/**`, `supabase/functions/**` ou `supabase/config.toml` (ou por
+`workflow_dispatch`). Aplica as migrations pendentes com guard de contagem e faz deploy das Edge Functions.
+Exige os secrets `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD` no repositório; sem eles o
+`Pre-flight` falha com `::error::` em vez de terminar verde sem aplicar nada.
 
 1. Build otimizado com Vite (tree-shaking, code-splitting, lazy loading)
-2. Assets via CDN global
-3. Edge Functions deployadas automaticamente
-4. Migrações aplicadas na pipeline
-
-Para publicar: abra o projeto no Lovable → Share → Publish.
-
-Para domínio customizado: Project → Settings → Domains → Connect Domain.
+2. Assets via CDN da Vercel
+3. Edge Functions e migrations pelo workflow `Deploy Supabase` no merge da PR
+4. Segredos das funções (`OPENROUTER_API_KEY`, `ERP_WEBHOOK_*`, `CRON_SECRET`) ficam no projeto Supabase,
+   nunca no repositório
 
 ---
 
