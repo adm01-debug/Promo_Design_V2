@@ -229,12 +229,14 @@ provisionamento foram executados com `confirmacao=APLICAR` e o fluxo esta **entr
    trigger so enfileira para o Fast Gravacoes e usa `entregue` no lugar do inexistente
    `concluida`. O disparo do Supply passa a ser responsabilidade do Promo Champions quando o
    orcamento vira pedido.
-5. **Debito de seguranca da #272 - `jobs.external_ref` gravavel por operador (ABERTO).**
-   `technique_id` foi migrado de `uuid` para `text` e `external_ref` ganhou indice unico parcial,
-   mas a RLS de `jobs` continua permitindo que um operador grave `external_ref`, o que permite
-   sequestrar a chave de idempotencia ponta a ponta. Depende de DDL (trigger que normaliza o
-   valor ou policy restrita a `service_role`), por isso **regra 8**: fica para o dono decidir
-   se abre PR.
+5. **Debito de seguranca da #272 - `jobs.external_ref` gravavel por operador (RESOLVIDO).**
+   Fechado no repo do destino pela etapa 034 (`Fast_Gravacoes_V2/supabase/migrations/20261204060100_f034_jobs_update_por_coluna.sql`):
+   `REVOKE UPDATE ON TABLE public.jobs FROM authenticated` e `GRANT UPDATE` apenas nas colunas
+   operacionais listadas, com `external_ref`, `order_number`, `client`, `product`, `quantity`,
+   `technique_id`, `priority`, `estimated_duration` e `created_at` fora da lista. Um operador
+   nao consegue mais escrever a chave de idempotencia. **Nao verificado no banco**: o projeto
+   `uoujzvpecohinketylud` esta sem Postgres `UNHEALTHY` e o token desta sessao nao tem acesso ao
+   projeto (HTTP 403 na Management API); a prova disponivel e a migration versionada.
 6. **Tecnicas sem par no Fast Gravacoes (resolvido).** `embossing`, `corte`, `decalque` e
    `hot stamp` cadastradas em `public.techniques` do Fast Gravacoes
    (`20261124111000_add_techniques_personalizacao.sql`) e mapeadas no Design
