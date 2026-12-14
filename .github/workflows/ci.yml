@@ -1,12 +1,15 @@
 name: Quality Gate & CI
 
-# Every PR runs the full quality gate in parallel jobs so each check appears
-# as its own status on the pull request. Any regression fails merge.
+# Every PR runs the full quality gate; any regression fails merge.
 #
 # Design principles:
-#   * Parallel jobs → fastest feedback, isolated failures.
-#   * `install` runs once and caches `node_modules`; downstream jobs reuse it.
-#   * Fail-fast disabled at matrix level; each gate must be independently green.
+#   * Todos os gates de PR rodam num unico job (`checks`), cada um com
+#     `continue-on-error` + desfecho reportado no step final: o diagnostico
+#     por gate continua, mas o PR ocupa 2 slots da fila em vez de 7.
+#     Medido em 2026-12-14: a conta tinha 50 runs simultaneos em 17 projetos
+#     e um run de 41 min de parede executava apenas ~4 min de jobs.
+#   * `node_modules` vem do cache; `npm ci` roda so em cache miss.
+#   * `Quality Gate` continua sendo o unico check exigido pela protecao da main.
 #   * Heavy jobs (load, e2e, PDF generation) only run on push to main so PRs
 #     stay fast and don't need production secrets.
 
@@ -35,14 +38,21 @@ jobs:
   # -------------------------------------------------------------
   # Shared setup: install once, cache node_modules for every gate.
   # -------------------------------------------------------------
-  install:
-    name: Install dependencies
+  # -------------------------------------------------------------
+  # Gates — todos num unico job. Medido em 2026-12-14: a conta tem
+  # 50 runs simultaneos em 17 repositorios e cada job extra espera
+  # runner (o run a33f7c68 levou 41 min de parede para ~4 min de
+  # execucao). Cada gate ainda reporta seu proprio desfecho e o step
+  # final reprova o job se qualquer um falhar, preservando o
+  # diagnostico que os jobs separados davam.
+  # -------------------------------------------------------------
+  checks:
+    name: Checks (typecheck, lint, format, testes, build, deno)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -58,97 +68,26 @@ jobs:
         if: steps.cache-node-modules.outputs.cache-hit != 'true'
         run: npm ci --no-audit --no-fund
 
-  # -------------------------------------------------------------
-  # Gate 1 — TypeScript strict compile.
-  # -------------------------------------------------------------
-  typecheck:
-    name: Typecheck
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-          cache: npm
-      - uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Install (cache miss fallback)
-        run: |
-          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
       - name: TypeScript --noEmit
+        id: typecheck
+        continue-on-error: true
         run: npx tsc --noEmit -p tsconfig.app.json
 
-  # -------------------------------------------------------------
-  # Gate 2 — ESLint (zero warnings tolerated).
-  # -------------------------------------------------------------
-  lint:
-    name: Lint (ESLint)
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-          cache: npm
-      - uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Install (cache miss fallback)
-        run: |
-          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
       - name: ESLint (max-warnings = 0)
+        id: lint
+        continue-on-error: true
         run: npx eslint . --max-warnings=0
 
-  # -------------------------------------------------------------
-  # Gate 3 — Prettier formatting check.
-  # -------------------------------------------------------------
-  format:
-    name: Format (Prettier)
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-          cache: npm
-      - uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Install (cache miss fallback)
-        run: |
-          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
       - name: Prettier --check
+        id: format
+        continue-on-error: true
         run: npm run format:check
 
-  # -------------------------------------------------------------
-  # Gate 4 — Unit + integration tests (Vitest).
-  # -------------------------------------------------------------
-  test:
-    name: Tests (Vitest)
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-          cache: npm
-      - uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Install (cache miss fallback)
-        run: |
-          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
       - name: Vitest
+        id: test
+        continue-on-error: true
         run: npm test -- --reporter=default --reporter=junit --outputFile=./test-results/junit.xml
+
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v7
@@ -157,42 +96,18 @@ jobs:
           path: test-results/junit.xml
           if-no-files-found: ignore
 
-  # -------------------------------------------------------------
-  # Gate 5 — Vite production build (catches build-time regressions
-  # that pure typecheck / lint can miss, e.g. dynamic import errors).
-  # -------------------------------------------------------------
-  build:
-    name: Build (Vite)
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-          cache: npm
-      - uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Install (cache miss fallback)
-        run: |
-          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
       - name: Vite build
+        id: build
+        continue-on-error: true
         run: npm run build
 
-  # -------------------------------------------------------------
-  # Gate 6 — Deno tests for edge function shared modules.
-  # -------------------------------------------------------------
-  deno-test:
-    name: Edge Functions (Deno)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+
       - name: Deno test
+        id: deno
+        continue-on-error: true
         run: |
           mapfile -t test_files < <(find supabase/functions -name "*_test.ts" -type f 2>/dev/null || true)
           if [ ${#test_files[@]} -eq 0 ]; then
@@ -201,6 +116,31 @@ jobs:
           fi
           echo "Running Deno tests: ${test_files[*]}"
           deno test --allow-net --allow-env --allow-read "${test_files[@]}"
+
+      - name: Resumo dos gates
+        if: always()
+        run: |
+          echo "typecheck : ${{ steps.typecheck.outcome }}"
+          echo "lint      : ${{ steps.lint.outcome }}"
+          echo "format    : ${{ steps.format.outcome }}"
+          echo "test      : ${{ steps.test.outcome }}"
+          echo "build     : ${{ steps.build.outcome }}"
+          echo "deno      : ${{ steps.deno.outcome }}"
+          failed=0
+          for outcome in \
+            "${{ steps.typecheck.outcome }}" \
+            "${{ steps.lint.outcome }}" \
+            "${{ steps.format.outcome }}" \
+            "${{ steps.test.outcome }}" \
+            "${{ steps.build.outcome }}" \
+            "${{ steps.deno.outcome }}"; do
+            [ "$outcome" = "success" ] || failed=1
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::One or more quality gates failed — merge is blocked."
+            exit 1
+          fi
+          echo "All gates passed in this job ✓"
 
   # -------------------------------------------------------------
   # Aggregate gate — a single required check for branch protection.
@@ -211,22 +151,12 @@ jobs:
     name: Quality Gate
     if: always()
     runs-on: ubuntu-latest
-    needs: [typecheck, lint, format, test, build, deno-test]
+    needs: [checks]
     steps:
       - name: Verify all gates passed
         run: |
-          echo "typecheck : ${{ needs.typecheck.result }}"
-          echo "lint      : ${{ needs.lint.result }}"
-          echo "format    : ${{ needs.format.result }}"
-          echo "test      : ${{ needs.test.result }}"
-          echo "build     : ${{ needs.build.result }}"
-          echo "deno-test : ${{ needs.deno-test.result }}"
-          if [ "${{ needs.typecheck.result }}" != "success" ] \
-             || [ "${{ needs.lint.result }}" != "success" ] \
-             || [ "${{ needs.format.result }}" != "success" ] \
-             || [ "${{ needs.test.result }}" != "success" ] \
-             || [ "${{ needs.build.result }}" != "success" ] \
-             || [ "${{ needs.deno-test.result }}" != "success" ]; then
+          echo "checks : ${{ needs.checks.result }}"
+          if [ "${{ needs.checks.result }}" != "success" ]; then
             echo "::error::One or more quality gates failed — merge is blocked."
             exit 1
           fi
