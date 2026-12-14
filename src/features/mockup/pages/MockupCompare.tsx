@@ -1,8 +1,42 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { GitCompareArrows, Loader2, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { format } from "date-fns";
+
+const CANVAS_SIZE = 500;
+
+/** Escala o canvas de tamanho fixo para caber na largura disponivel (mesma tecnica de MockupCanvas). */
+const ScaledCanvas = ({ children }: { children: React.ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const compute = () => setScale(Math.min(1, el.getBoundingClientRect().width / CANVAS_SIZE));
+    compute();
+    const ro = new ResizeObserver(compute);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="w-full" style={{ height: CANVAS_SIZE * scale }}>
+      <div
+        className="mx-auto"
+        style={{
+          width: CANVAS_SIZE,
+          height: CANVAS_SIZE,
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 /** Comparador A/B de versões de mockup — revisão entre iterações. */
 const MockupCompare = () => {
@@ -59,39 +93,40 @@ const MockupCompare = () => {
     const s = (draft.editorState ?? {}) as Record<string, unknown>;
     const p = (s.placement ?? {}) as Record<string, unknown>;
     return (
-      <div
-        className="relative overflow-hidden rounded-lg bg-muted/30"
-        style={{
-          width: 500,
-          height: 500,
-          margin: "0 auto",
-        }}
-      >
-        {draft.thumbnailUrl ? (
-          <img
-            src={draft.thumbnailUrl}
-            alt={draft.name}
-            className="absolute inset-0 w-full h-full object-contain"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Package className="w-12 h-12 text-muted-foreground/40" />
-          </div>
-        )}
-        {s.logoPreview ? (
-          <img
-            src={s.logoPreview as string}
-            alt="Logo aplicado"
-            className="absolute"
-            style={{
-              left: Number(p.x ?? 50),
-              top: Number(p.y ?? 50),
-              width: `${Number(p.scale ?? 0.6) * 100}%`,
-              transform: `rotate(${Number(p.rotation ?? 0)}deg)`,
-            }}
-          />
-        ) : null}
-      </div>
+      <ScaledCanvas>
+        <div
+          className="relative overflow-hidden rounded-lg bg-muted/30"
+          style={{
+            width: CANVAS_SIZE,
+            height: CANVAS_SIZE,
+          }}
+        >
+          {draft.thumbnailUrl ? (
+            <img
+              src={draft.thumbnailUrl}
+              alt={draft.name}
+              className="absolute inset-0 w-full h-full object-contain"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Package className="w-12 h-12 text-muted-foreground/40" />
+            </div>
+          )}
+          {s.logoPreview ? (
+            <img
+              src={s.logoPreview as string}
+              alt="Logo aplicado"
+              className="absolute"
+              style={{
+                left: Number(p.x ?? 50),
+                top: Number(p.y ?? 50),
+                width: `${Number(p.scale ?? 0.6) * 100}%`,
+                transform: `rotate(${Number(p.rotation ?? 0)}deg)`,
+              }}
+            />
+          ) : null}
+        </div>
+      </ScaledCanvas>
     );
   };
 
@@ -168,7 +203,7 @@ const MockupCompare = () => {
           </p>
         </motion.div>
       ) : (
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {[left, right].map((d, i) => (
             <div key={i} className="rounded-xl border border-border bg-card p-4">
               <div className="flex items-center justify-between mb-3">
