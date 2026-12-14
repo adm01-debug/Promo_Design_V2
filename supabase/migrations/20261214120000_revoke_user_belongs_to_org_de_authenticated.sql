@@ -1,0 +1,22 @@
+-- Motivo: user_belongs_to_org(uuid, uuid) e SECURITY DEFINER (owner postgres) e nao tem
+-- checagem interna de auth.uid(): aceita qualquer user_id e responde se ele pertence a
+-- organization_id. Com EXECUTE aberto a `authenticated`, qualquer usuario logado podia
+-- sondar vinculo user x organization alheio - mesmo padrao de oraculo de existencia
+-- corrigido em 20261212201000_requeue_autorizacao_antes_do_lookup.sql.
+--
+-- Medido em 14/12 em producao (transacao revertida):
+--   prosecdef = true, owner = postgres, ACL = {postgres, authenticated, service_role}
+--   0 policies usam a funcao (pg_policies)
+--   unico caller interno: get_brand_recommendation_stats(uuid, integer, uuid), tambem
+--   SECURITY DEFINER, roda como postgres e continua com EXECUTE.
+--
+-- Prova depois do revoke (transacao revertida, mesma sessao):
+--   set local role authenticated + claims do proprio membro:
+--     get_brand_recommendation_stats(<org>, 30, null) -> ok (identico ao estado anterior)
+--   chamada direta de user_belongs_to_org(<uid>, <org>) -> 42501 permission denied
+--
+-- `service_role` mantem EXECUTE para jobs administrativos. O termo de concessao que
+-- `authenticated` tinha vem de 20261126190000_revoke_anon_helpers_definer.sql, que liberou
+-- os dois papeis; aqui o escopo e reduzido ao que o codigo realmente usa.
+
+revoke execute on function public.user_belongs_to_org(uuid, uuid) from authenticated;
