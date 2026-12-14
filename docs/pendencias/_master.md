@@ -30,6 +30,16 @@ dependencies`, `Edge Functions (Deno)`, `Typecheck`, `Lint (ESLint)`, `Format (P
   (`Load tests`, `E2E (Playwright)`, `Generate audit PDF`) seguiam `queued` as 22:30 por fila da
   conta, entao o run completo ainda nao tem conclusao ? o veredito publicado ate agora e o do
   `Quality Gate`, que e o check obrigatorio.
+- **Gates de PR consolidados num job unico - #339 (`368d4b4e`).** O `ci.yml` tinha `install` mais
+  `typecheck`, `lint`, `format`, `test`, `build` e `deno-test` como jobs separados: 8 jobs por PR, cada um
+  esperando runner proprio na fila da conta. Agora um unico job `checks` roda os 13 steps na mesma maquina,
+  cada gate com `continue-on-error` e um step final que reprova se o `outcome` de algum nao for `success`.
+  `quality-gate.needs` passou a `[checks]`, entao o check obrigatorio nao mudou. Medido: run `49352598802`
+  (PR) = **2 jobs, `Checks` 1,6 min + `Quality Gate` 0,1 min, parede 7,9 min**; run `49358631750` (main,
+  `368d4b4e`) = **5 jobs, todos `success`, parede 12,8 min** - contra 8 jobs por PR e 41 min de parede no
+  `a33f7c68`. `actionlint` exit 0, `act -j checks -n` montou os 13 steps, `prettier --check` passou e os
+  comandos de cada gate nao foram alterados.
+
 - Validacao local do head `6f128155` (2026-12-13 17:00, no clone de `~/projetos/Promo_Design_V2`):
   `rm -rf node_modules && npm ci` exit 0 (**sem** `--legacy-peer-deps`), `npm run lint` exit 0,
   `npx tsc -p tsconfig.app.json --noEmit` exit 0, `npm run build` exit 0, `npm test` = **77
@@ -162,8 +172,9 @@ Nao existe bloqueio de minutos de Actions: o repositorio e publico (medido em 20
 e gratuito. O que existe e **fila de runner**: o run `a33f7c68` levou 41 minutos de parede enquanto a
 soma dos jobs foi de ~4 minutos (`Install dependencies` 0,3 min, `Tests` 0,8 min, `Lint` 0,6 min), ou
 seja, ~37 minutos esperando runner hospedado. Efeito pratico: o check da PR demora tanto que as PRs
-aparecem `BLOCKED` e o merge precisa de `--admin`. Nenhuma mudanca deste repositorio encurta essa fila;
-reduzir merges em sequencia e o unico caminho gratuito.
+aparecem `BLOCKED` e o merge precisa de `--admin`. O unico caminho gratuito era reduzir o numero de jobs
+que disputam a fila - feito em #339 (`368d4b4e`): 8 jobs por PR viraram 2, e o run da `main` caiu de 11
+para 5 jobs (12,8 min de parede contra 41 min). Reduzir merges em sequencia continua ajudando.
 
 ## Policies: varredura de sobreposicao (medida em 2026-12-14)
 
