@@ -4,7 +4,7 @@
 
 ## Sistema
 
-- Repo: ad01-debug/Promo_Design_V2 - SPA React 18 + Vite + Shadcn UI + TanStack Query + Supabase (PostgreSQL + RLS + Auth MFA + Edge Functions Deno) + Vercel.
+- Repo: adm01-debug/Promo_Design_V2 - SPA React 18 + Vite + Shadcn UI + TanStack Query + Supabase (PostgreSQL + RLS + Auth MFA + Edge Functions Deno) + Vercel.
 - Head do main neste baseline: `fa7e0f42` (CI 11/11 green, run 44948436765). Baseline anterior: `246e410c` (run 44901004005).
 - Project ref Supabase: fygxlswpkjtjpcefjfty.
 
@@ -14,7 +14,7 @@
 
 ## Inventario de Edge Functions (supabase/functions)
 
-11 funcoes: mockup-ai, asset-ocr, video-generate, cleanup-expired-data, admin-maintenance, brand-guidelines-infer, migrate-helper, migrate-push, mockup-approval, brand-share, magic-up-jobs, os-webhook-dispatcher (+ _shared/). **Deployadas em producao:** mockup-ai, asset-ocr, video-generate, cleanup-expired-data, admin-maintenance, brand-guidelines-infer, migrate-helper (todas HTTP 401 sem JWT = protegidas). **Nao deployadas (HTTP 404):** mockup-approval, brand-share, magic-up-jobs, os-webhook-dispatcher.
+12 funcoes: mockup-ai, asset-ocr, video-generate, cleanup-expired-data, admin-maintenance, brand-guidelines-infer, migrate-helper, migrate-push, mockup-approval, brand-share, magic-up-jobs, os-webhook-dispatcher (+ _shared/). **Deployadas em producao:** mockup-ai, asset-ocr, video-generate, cleanup-expired-data, admin-maintenance, brand-guidelines-infer, migrate-helper (todas HTTP 401 sem JWT = protegidas). **Deployadas depois do baseline:** as 4 que respondiam HTTP 404 aqui (mockup-approval, brand-share, magic-up-jobs, os-webhook-dispatcher) estao ACTIVE em producao desde 2026-12-14 - `GET /v1/projects/fygxlswpkjtjpcefjfty/functions` devolve 12 funcoes ativas.
 
 ## Inventario do banco (supabase/migrations, 148 arquivos)
 
@@ -86,7 +86,7 @@ da `main` (migration reescrita por PR posterior), chave por chave nas tabelas de
 | copilot/infra-cancela-runs-parados-261208-1310        | #267 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
 | copilot/fix-os-productpicker-catalogo-real-2612061728 | #259 | Integrada              | diff vazio contra `origin/main`.                                                                                                                                                                                                                                  |
 | copilot/docs-findings-intencionais-121212-2115        | #283 | Integrada              | mergeada hoje; branch local ainda existe (removida junto com o worktree).                                                                                                                                                                                         |
-| copilot/fix-policy-tenant-121212-2150                 | #284 | Ativa                  | WITH CHECK explicito em 3 policies de UPDATE; aguardando autorizacao por ser DDL.                                                                                                                                                                                 |
+| copilot/fix-policy-tenant-121212-2150                 | #284 | Integrada              | Mergeada em 2026-12-12; `20261212220000_with_check_explicito_em_update.sql` esta na `main`.                                                                                                                                                                       |
 
 ## PRs fechadas sem merge (veredito em 12/12/2026)
 
@@ -109,5 +109,6 @@ outra via ou foi superado por uma versao mais nova:
 | #250 | `dependabot/npm_and_yarn/react-resizable-panels-4.27.0`   | Superada  | `react-resizable-panels` esta em `^4.27.0`.                                                                                                             |
 
 Conclusao: nenhuma branch carrega codigo, teste, migration ou documento que nao exista na `main`.
-As 18 branches ja mergeadas podem ser apagadas do disco sem perda (cada uma tem tag `arquivo/`
-apontando para o commit). A unica pendente de decisao e a #284.
+As 19 branches ja mergeadas podem ser apagadas do disco sem perda (cada uma tem tag `arquivo/`
+apontando para o commit). Nenhuma pendente de decisao nesta frente: a #284 foi mergeada em
+2026-12-12.
