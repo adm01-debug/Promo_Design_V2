@@ -247,25 +247,30 @@ e as 6 do Dependabot estao em `main` em versao igual ou superior. Detalhe em `_l
 
 ## Branches locais
 
-As 18 branches ja mergeadas foram apagadas em 2026-12-12 depois de confirmar que cada tag
-`arquivo/2026-12-12/<branch>` aponta para o mesmo commit da ponta da branch (22 tags conferidas no
-remoto). Nenhuma branch sem tag foi removida.
+**Estado atual (2026-12-14): nenhuma branch local alem da `main`.** `git branch` = `main`;
+`git worktree list` = apenas o clone principal; `git ls-remote --heads origin` = 1 head. Os numeros
+que aparecem abaixo sao historico de cada rodada de exclusao - nao descrevem o presente.
 
-Em 2026-12-13 as 5 branches locais restantes foram conferidas arquivo a arquivo contra `origin/main`
-antes de apagar: `docs-inventario-branches` (100% das linhas ja na main), `docs-painel-mestre-numeros`
-(58%, o resto foi substituido pelo painel de #298..#300), `fix-policy-tenant` (migration 100% presente),
-`fix-sanitize-db-error-restante` (100%) e `refactor-hook-manutencao` (hook, teste e consumidor 100%; a
-secao 6.2 da auditoria foi reescrita em #296). Nenhuma tinha conteudo exclusivo.
+Toda rodada apagou so depois de provar que o conteudo ja estava na `main`, e toda ponta apagada esta
+em tag `arquivo/<data>/<branch>` no GitHub (recuperavel por checkout da tag).
 
-### Arquivamento de 2026-12-14
+| Data       | Apagadas | Prova resumida                                                                                                             |
+| ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-12 | 18       | Tag `arquivo/2026-12-12/<branch>` conferida apontando para a ponta (22 tags no remoto); nenhuma branch sem tag             |
+| 2026-12-13 | 5        | Arquivo a arquivo contra `origin/main`: 100% das linhas na `main`, exceto 58% do painel (resto substituido por #298..#300) |
+| 2026-12-14 | 22       | Auditoria em 5 camadas sobre `origin/main` = `ff49bcdc` (detalhe abaixo)                                                   |
 
-Medido nesta data, com o remoto reduzido a `main`: as **21 branches locais** que sobravam no clone
-(`claude/*` e `copilot/*` das rodadas anteriores) foram todas arquivadas como
-`arquivo/2026-12-14/<branch>` e enviadas ao GitHub - 23 refs `arquivo/2026-12-14/*` no remoto contando
-as duas de `copilot/docs-backend-audit-261214-1230` e `dependabot-eslint-js-10`, cujas branches ja
-tinham sido apagadas antes. Nenhuma branch foi apagada nesta rodada.
+Detalhe de 2026-12-13 - as 5 eram `docs-inventario-branches`, `docs-painel-mestre-numeros`,
+`fix-policy-tenant`, `fix-sanitize-db-error-restante` e `refactor-hook-manutencao` (a secao 6.2 da
+auditoria foi reescrita em #296). Nenhuma tinha conteudo exclusivo.
 
-Verificacao de conteudo, duas provas por branch:
+Arquivamento de 2026-12-14: as 21 branches que sobravam foram arquivadas como
+`arquivo/2026-12-14/<branch>` e enviadas ao GitHub - 24 refs `arquivo/2026-12-14/*` no remoto,
+contando as duas de `copilot/docs-backend-audit-261214-1230` e `dependabot-eslint-js-10`, cujas
+branches ja tinham sido apagadas antes. A 22a (`claude/chore-arquiva-branches-superadas-16150000`, da
+PR #341) nao tinha tag e foi arquivada antes da exclusao.
+
+Duas provas por branch, na rodada de arquivamento:
 
 - Patch reverso (`git diff merge-base..branch | git apply -R --check` sobre `origin/main`): **16 das 21**
   aplicam inteiro, ou seja, o conteudo da branch esta integralmente na `main`.
@@ -290,9 +295,8 @@ Auditoria final antes da exclusao, em cinco camadas, todas sobre `origin/main` =
    `MockupCompare.tsx` (70). `types.ts` identico. O `ci.yml` da `infra-ci-main-concurrency` foi
    superado pela consolidacao de #339, que contem a linha `cancel-in-progress` (`ci.yml:32`).
 
-As **22 branches locais foram removidas** em 2026-12-14 16:45 (`git branch -D`), incluindo a da PR
-#341 (`claude/chore-arquiva-branches-superadas-16150000`), arquivada antes. O clone ficou so com
-`main` e `git worktree list` so com o clone principal. `git ls-remote --heads origin` = 1 head.
+As **22 branches locais foram removidas** em 2026-12-14 16:45 com `git branch -D`, o que produziu o
+estado atual descrito no inicio desta secao.
 
 ## Fora do escopo deste repositorio
 
@@ -315,9 +319,9 @@ para tras":
   e 2 `dependabot/*` orfas (`github_actions/actions/github-script-9` e
   `npm_and_yarn/eslint/js-10.0.1`), cujos bumps ja tem veredito (retomado em #302 e revertido em
   #303). Sao branches do Dependabot, nao minhas: nao foram apagadas, ficam para o dono decidir.
-- **Branches locais:** so `main` e a do #302. As 12 da sessao (11 mergeadas + 1 abandonada cujo
-  conteudo virou #304) foram apagadas depois de conferir que o conteudo de cada uma esta na `main`
-  ou foi substituido por PR posterior.
+- **Branches locais:** naquele momento, so `main` e a do #302 (hoje so `main`). As 12 da sessao (11
+  mergeadas + 1 abandonada cujo conteudo virou #304) foram apagadas depois de conferir que o conteudo
+  de cada uma esta na `main` ou foi substituido por PR posterior.
 - **Tags:** 99 `arquivo/*` no remoto — nenhuma branch apagada ficou sem copia. As 3 criadas em
   2026-12-14 foram comparadas por conteudo: `docs-backend-audit-261214-1230` e
   `docs-policies-scan-261214-1205` so carregam o estado anterior da secao 2.3 e do bloco de bloqueios
