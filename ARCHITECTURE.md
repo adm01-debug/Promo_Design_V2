@@ -51,22 +51,24 @@ Papéis (`app_role`): `owner`, `admin` e `viewer` (enum vivo nas migrations; `ma
 
 ## 5. Edge Functions
 
-| Function                      | Papel                                                       | Auth                 |
-| ----------------------------- | ----------------------------------------------------------- | -------------------- |
-| `mockup-ai`                   | Remoção de fundo e sugestão de posicionamento da gravação.  | JWT + rate limit     |
-| `asset-ocr`                   | Extração de texto de imagens para busca.                    | JWT + rate limit     |
-| `brand-guidelines-infer`      | Infere cores e fontes a partir de um site/arquivo de marca. | JWT                  |
-| `brand-share`                 | Entrega o guia de marca por token público.                  | token                |
-| `mockup-approval`             | Aprovação de mockup por token público.                      | token                |
-| `magic-up-jobs`               | Cria e processa jobs de IA.                                 | JWT                  |
-| `video-generate`              | Geração de vídeo promocional.                               | JWT                  |
-| `integration-dispatcher`      | Entrega eventos para ERPs configurados.                     | `ERP_WEBHOOK_SECRET` |
-| `os-webhook-dispatcher`       | Notifica sistemas externos sobre mudança de OS.             | `ERP_WEBHOOK_SECRET` |
-| `admin-maintenance`           | Rotinas administrativas (retenção, limpeza).                | service role / cron  |
-| `cleanup-expired-data`        | Expurgo de dados vencidos.                                  | service role / cron  |
-| `external-db-bridge-contract` | Contrato tipado do bridge externo (teste compartilhado).    | —                    |
+| Function                 | Papel                                                       | Auth                 |
+| ------------------------ | ----------------------------------------------------------- | -------------------- |
+| `mockup-ai`              | Remoção de fundo e sugestão de posicionamento da gravação.  | JWT + rate limit     |
+| `asset-ocr`              | Extração de texto de imagens para busca.                    | JWT + rate limit     |
+| `brand-guidelines-infer` | Infere cores e fontes a partir de um site/arquivo de marca. | JWT                  |
+| `brand-share`            | Entrega o guia de marca por token público.                  | token                |
+| `mockup-approval`        | Aprovação de mockup por token público.                      | token                |
+| `magic-up-jobs`          | Cria e processa jobs de IA.                                 | JWT                  |
+| `video-generate`         | Geração de vídeo promocional.                               | JWT                  |
+| `integration-dispatcher` | Entrega eventos para ERPs configurados.                     | `ERP_WEBHOOK_SECRET` |
+| `os-webhook-dispatcher`  | Notifica sistemas externos sobre mudança de OS.             | `ERP_WEBHOOK_SECRET` |
+| `admin-maintenance`      | Rotinas administrativas (retenção, limpeza).                | service role / cron  |
+| `cleanup-expired-data`   | Expurgo de dados vencidos.                                  | service role / cron  |
+| `external-db-bridge`     | Leitura/escrita tipada em banco externo (contrato + teste). | JWT (RLS do usuário) |
 
-Todas usam o helper `_shared/cors.ts` (allowlist de origens). `asset-ocr`, `magic-up-jobs`, `mockup-ai` e `video-generate` devolvem `X-Request-Id` para rastreio; as demais registram o id apenas no log (dívida conhecida do ADR-0007).
+Todas usam o helper `_shared/cors.ts` (allowlist de origens). `asset-ocr`, `magic-up-jobs`, `mockup-ai`,
+`video-generate` e `external-db-bridge` devolvem `X-Request-Id` para rastreio; as demais registram o id apenas
+no log (dívida conhecida do ADR-0007).
 
 ## 6. Máquina de estados da OS
 
