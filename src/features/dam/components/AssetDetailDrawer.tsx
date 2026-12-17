@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,7 @@ import {
   Check,
   X,
   FolderPlus,
+  Eye,
 } from "lucide-react";
 import { useAssets, type Asset } from "../hooks/use-assets";
 import { toast } from "sonner";
@@ -42,6 +44,8 @@ interface Props {
 }
 
 export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }: Props) {
+  const { pathname } = useLocation();
+  const isOnPreviewPage = pathname === "/dam/preview";
   const { currentOrgId, can } = useOrganizations();
   const { archive, restore, remove, update, assets } = useAssets(currentOrgId);
   const { isFavorite, toggleFavorite } = useAssetFavorites(currentOrgId);
@@ -242,6 +246,14 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
             <Separator />
 
             <div className="flex flex-wrap gap-2">
+              {!isOnPreviewPage && (
+                <Button variant="outline" size="sm" asChild>
+                  <Link to={`/dam/preview?asset=${asset.id}`} onClick={onClose}>
+                    <Eye className="w-4 h-4 mr-2" />
+                    Abrir no Preview
+                  </Link>
+                </Button>
+              )}
               {url && (
                 <Button variant="outline" size="sm" asChild>
                   <a href={url} download={asset.name}>

@@ -86,6 +86,7 @@ const modules = [
       { label: "Clientes", path: "/clients", icon: Users },
       { label: "Biblioteca (DAM)", path: "/dam", icon: FolderArchive },
       { label: "Coleções", path: "/dam/collections", icon: Folder },
+      { label: "Preview de Assets", path: "/dam/preview", icon: Eye },
       { label: "Lixeira", path: "/dam/trash", icon: Trash2 },
       { label: "Histórico", path: "/mockup/history", icon: History },
     ],
