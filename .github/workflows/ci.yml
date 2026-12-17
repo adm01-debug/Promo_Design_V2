@@ -101,6 +101,11 @@ jobs:
         continue-on-error: true
         run: npm run build
 
+      - name: Gate de orfaos em src/
+        id: orfaos
+        continue-on-error: true
+        run: node scripts/scan-orfaos.mjs --gate
+
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
@@ -126,6 +131,7 @@ jobs:
           echo "test      : ${{ steps.test.outcome }}"
           echo "build     : ${{ steps.build.outcome }}"
           echo "deno      : ${{ steps.deno.outcome }}"
+          echo "orfaos    : ${{ steps.orfaos.outcome }}"
           failed=0
           for outcome in \
             "${{ steps.typecheck.outcome }}" \
@@ -133,7 +139,8 @@ jobs:
             "${{ steps.format.outcome }}" \
             "${{ steps.test.outcome }}" \
             "${{ steps.build.outcome }}" \
-            "${{ steps.deno.outcome }}"; do
+            "${{ steps.deno.outcome }}" \
+            "${{ steps.orfaos.outcome }}"; do
             [ "$outcome" = "success" ] || failed=1
           done
           if [ "$failed" -ne 0 ]; then

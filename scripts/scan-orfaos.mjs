@@ -238,3 +238,53 @@ console.log("\n--- orfaos (" + orphans.length + ") ---");
 console.log(out.orphans.join("\n"));
 console.log("\n--- so usados por teste ---");
 console.log(out.orphansUsedOnlyByTests.join("\n"));
+
+/**
+ * Orfaos tolerados, com o motivo de cada grupo. Qualquer orfao fora desta lista
+ * reprova `node scripts/scan-orfaos.mjs --gate`, que e um gate do CI.
+ *
+ * Para tirar um arquivo daqui: ligue-o ao sistema ou remova-o. Para botar um novo,
+ * explique na PR por que ele nasce sem consumidor.
+ */
+const ORFAOS_PERMITIDOS = [
+  // Primitivos do shadcn vendorizados pelo template (commit 732c726a) e
+  // gerenciados por components.json: o CLI do shadcn os reinstala.
+  "src/components/ui/accordion.tsx",
+  "src/components/ui/aspect-ratio.tsx",
+  "src/components/ui/avatar.tsx",
+  "src/components/ui/carousel.tsx",
+  "src/components/ui/chart.tsx",
+  "src/components/ui/drawer.tsx",
+  "src/components/ui/form.tsx",
+  "src/components/ui/hover-card.tsx",
+  "src/components/ui/menubar.tsx",
+  "src/components/ui/navigation-menu.tsx",
+  "src/components/ui/radio-group.tsx",
+  // Barrel publico de feature, exigido por docs/adr/0003-feature-folders.md:19.
+  // Re-export em index nao conta como uso, entao barrel sem consumidor e esperado.
+  "src/features/audit/index.ts",
+  "src/features/clients/index.ts",
+  "src/features/integrations/index.ts",
+  "src/features/organization/index.ts",
+  "src/features/video/index.ts",
+];
+
+if (process.argv.includes("--gate")) {
+  const permitidos = new Set(ORFAOS_PERMITIDOS);
+  const novos = out.orphans.filter((f) => !permitidos.has(f));
+  const sumiram = ORFAOS_PERMITIDOS.filter((f) => !out.orphans.includes(f));
+  if (sumiram.length) {
+    console.log("\n--- ja nao sao orfaos, tire de ORFAOS_PERMITIDOS (" + sumiram.length + ") ---");
+    console.log(sumiram.join("\n"));
+  }
+  if (novos.length) {
+    console.error("\n--- ORFAO NOVO (" + novos.length + ") ---");
+    console.error(novos.join("\n"));
+    console.error(
+      "\nArquivo de src/ que exporta algo e nao e alcancavel a partir de src/main.tsx." +
+        "\nLigue-o ao sistema, remova-o, ou justifique em ORFAOS_PERMITIDOS de scripts/scan-orfaos.mjs.",
+    );
+    process.exit(1);
+  }
+  console.log("\nGate de orfaos: ok — nenhum orfao fora da lista permitida.");
+}
