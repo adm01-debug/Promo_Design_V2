@@ -97,7 +97,7 @@ Fonte única: `STATUS_TRANSITIONS` em `src/features/service-orders/hooks/use-ser
 
 ## 9. Padrões de código
 
-- Uma feature por pasta em `src/features/<feature>` com `components/`, `hooks/` e `pages/`. `catalog`, `dam`, `mockup`, `service-orders`, `magic-up`, `video` e `dashboard` têm `index.ts` como barrel; `audit`, `clients`, `integrations` e `organization` ainda não (ADR-0003).
+- Uma feature por pasta em `src/features/<feature>` com `components/`, `hooks/` e `pages/`. As 11 features têm `index.ts` como barrel, conforme o ADR-0003: `audit`, `catalog`, `clients`, `dam`, `dashboard`, `integrations`, `magic-up`, `mockup`, `organization`, `service-orders` e `video` (as quatro últimas a ganhar barrel foram `audit`, `clients`, `integrations` e `organization`, na #221). Um barrel sem consumidor não é código órfão: ele é a API pública da feature.
 - Hooks de dados sempre retornam `{ data, isLoading, error }` e tratam erro de RLS como vazio, não como quebra.
 - Componentes de UI reutilizáveis ficam em `src/components`; nada de lógica de negócio ali.
 - Textos em pt-BR; datas em `date-fns` com locale `ptBR`.
