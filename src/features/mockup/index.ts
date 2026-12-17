@@ -20,7 +20,6 @@ export {
   cmToPx,
   pxToCm,
   countUniqueColors,
-  composeMockup,
   calculateAutoFit,
   detectSurfaceType,
   PERSPECTIVE_PRESETS,
