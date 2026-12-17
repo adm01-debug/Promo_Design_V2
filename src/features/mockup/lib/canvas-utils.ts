@@ -36,66 +36,6 @@ export function pxToCm(px: number, dpi: number = 300): number {
   return (px * 2.54) / dpi;
 }
 
-/** Detect product bounds from an image (transparent background) */
-export async function detectProductBounds(
-  img: HTMLImageElement,
-): Promise<{ x: number; y: number; width: number; height: number }> {
-  const canvas = new OffscreenCanvas(img.width, img.height);
-  const ctx = get2dContext(canvas);
-  ctx.drawImage(img, 0, 0);
-  const data = ctx.getImageData(0, 0, img.width, img.height).data;
-
-  let minX = img.width,
-    minY = img.height,
-    maxX = 0,
-    maxY = 0;
-
-  for (let y = 0; y < img.height; y++) {
-    for (let x = 0; x < img.width; x++) {
-      const alpha = data[(y * img.width + x) * 4 + 3];
-      if (alpha > 10) {
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
-    }
-  }
-
-  return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
-}
-
-/** Process logo for laser technique (monochrome silhouette) */
-export function processLogoForLaser(
-  img: HTMLImageElement,
-  color: string = "#000000",
-): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = img.width;
-  canvas.height = img.height;
-  const ctx = get2dContext(canvas);
-
-  ctx.drawImage(img, 0, 0);
-  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const data = imageData.data;
-
-  // Parse hex color
-  const r = parseInt(color.slice(1, 3), 16);
-  const g = parseInt(color.slice(3, 5), 16);
-  const b = parseInt(color.slice(5, 7), 16);
-
-  for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] > 10) {
-      data[i] = r;
-      data[i + 1] = g;
-      data[i + 2] = b;
-    }
-  }
-
-  ctx.putImageData(imageData, 0, 0);
-  return canvas;
-}
-
 /** Count unique colors in an image (for Pantone mapping) */
 export function countUniqueColors(img: HTMLImageElement, threshold: number = 30): string[] {
   const canvas = document.createElement("canvas");
@@ -125,25 +65,6 @@ export function countUniqueColors(img: HTMLImageElement, threshold: number = 30)
       const [r, g, b] = key.split(",").map(Number);
       return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`;
     });
-}
-
-/** Convert SVG/WebP to PNG via Canvas */
-export async function convertToPng(file: File): Promise<Blob> {
-  const url = URL.createObjectURL(file);
-  const img = await loadImageWithFallback(url);
-  const canvas = document.createElement("canvas");
-  canvas.width = img.width;
-  canvas.height = img.height;
-  const ctx = get2dContext(canvas);
-  ctx.drawImage(img, 0, 0);
-  URL.revokeObjectURL(url);
-
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error("canvas_to_blob_failed"))),
-      "image/png",
-    );
-  });
 }
 
 /** Perspective presets for different product surface types */
@@ -275,32 +196,4 @@ export function calculateAutoFit(
   const y = (areaHeight - logoDisplayH) / 2;
 
   return { x, y, scale: fitScale };
-}
-
-/** Compose logo onto product image at given position */
-export function composeMockup(
-  productImg: HTMLImageElement,
-  logoCanvas: HTMLCanvasElement | HTMLImageElement,
-  position: { x: number; y: number; width: number; height: number },
-  outputWidth: number = 1200,
-): HTMLCanvasElement {
-  const scale = outputWidth / productImg.width;
-  const canvas = document.createElement("canvas");
-  canvas.width = outputWidth;
-  canvas.height = Math.round(productImg.height * scale);
-  const ctx = get2dContext(canvas);
-
-  // Draw product
-  ctx.drawImage(productImg, 0, 0, canvas.width, canvas.height);
-
-  // Draw logo at position
-  ctx.drawImage(
-    logoCanvas,
-    position.x * scale,
-    position.y * scale,
-    position.width * scale,
-    position.height * scale,
-  );
-
-  return canvas;
 }
