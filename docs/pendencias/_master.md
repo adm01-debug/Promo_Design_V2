@@ -433,3 +433,30 @@ compare o front so com o projeto interno vai repetir esse falso positivo — exc
   leitura antiga. Hoje `eslint.config.js:45` esta `warn` no codigo de produto e o gate do CI
   (`.github/workflows/ci.yml:100`) roda `npx eslint . --max-warnings=0`, ou seja, um aviso novo
   quebra o CI. Marcado ✅ nesta rodada.
+
+## Varredura de perda de trabalho — remedida em 2026-12-21
+
+Medicao sobre `origin/main` = `5e5a7386` (21/12), depois das PRs #353..#359 (Dependabot, descomissiona
+do Bitrix, IA no DeepSeek).
+
+- **Tags `arquivo/*` (121 no remoto):** 69 de 2026-12-05, 4 de 20261207, 23 de 2026-12-12, 24 de
+  2026-12-14 e 1 de 2026-12-21. As 96 primeiras sao as ja auditadas na secao anterior; as 24 de
+  14/12 sao as branches arquivadas na rodada de 14/12. A unica nova,
+  `arquivo/2026-12-21/auditoria-para-sempre-261215-1243` (`d774a265`), e o squash da #344
+  (`8a13c62a`): a migration `20261215160000_auditoria_guardada_para_sempre.sql` e o `_master.md` da
+  tag tem blob identico ao da `main` (`d13a925f` e `39f07dfa`). Varredura de nomes das 121 tags
+  contra a `main`: os unicos arquivos que existem em tag e nao existem na `main` sao os que a propria
+  `main` removeu em limpezas posteriores (`_shared/bitrix.ts`, `_shared/bitrix_test.ts`,
+  `ui/sidebar/*` e `ui/use-toast.ts` nas #358 e #349, `ui/resizable.tsx` no bump da v4 e os 4
+  `src/assets/product-*.png` do catalogo ficticio). Zero arquivo exclusivo de agente fora da `main`.
+- **Branches remotas (5 alem da `main`):**
+  - `computador_local` (`13da086e`) e ancestral da `main` (0 commits a frente).
+  - `claude/feat-ia-deepseek-261221-1241` (`5414ef62`) entrou por squash na #359.
+  - `dependabot/npm_and_yarn/jspdf-autotable-5.0.9` (#357),
+    `dependabot/npm_and_yarn/lovable-tagger-1.3.7` (#354) e
+    `dependabot/npm_and_yarn/radix-ui/react-hover-card-1.3.0` (#356): os bumps estao no `package.json`
+    da `main` (`^5.0.9`, `^1.3.7`, `^1.3.0`).
+  Nenhuma tem trabalho exclusivo; a exclusao das refs remotas fica a criterio do dono.
+- **PRs abertas:** zero. **Issues abertas:** #233 (`OPENROUTER_API_KEY`), #264 (rotacao da
+  `service_role`) e #360 (incidente de infraestrutura: `fygxlswkpjtjpcefjfty.supabase.co` em NXDOMAIN
+  desde 21/12 ~15:55 UTC; nada no repositorio resolve).
