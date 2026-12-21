@@ -3,10 +3,7 @@
  *
  * Fake fetch + fake sleep keep these deterministic: no real network.
  */
-import {
-  assertEquals,
-  assertRejects,
-} from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 import { bitrixCall } from "./bitrix-call.ts";
 import { CircuitBreaker, CircuitBreakerOpenError } from "./circuit-breaker.ts";
