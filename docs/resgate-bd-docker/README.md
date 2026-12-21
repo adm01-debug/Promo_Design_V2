@@ -10,6 +10,6 @@ caso, transformar em migration propria.
 
 Backup completo (esquema + dados logicos de todos os bancos auditados): `D:\Backups\docker-db-dumps-20261221`.
 
-| Arquivo (hash do esquema) | Bancos que o continham | Objetos |
-|---|---|---|
-| `21069706ebd5.sql` | 1 | FUNCTION:f_named, FUNCTION:f_named2, FUNCTION:f_pos |
+| Arquivo (hash do esquema) | Bancos que o continham | Objetos                                             |
+| ------------------------- | ---------------------- | --------------------------------------------------- |
+| `21069706ebd5.sql`        | 1                      | FUNCTION:f_named, FUNCTION:f_named2, FUNCTION:f_pos |
