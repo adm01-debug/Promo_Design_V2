@@ -1,5 +1,5 @@
 /**
- * Unit tests for the Bitrix24 circuit-breaker + retry helper.
+ * Unit tests for the circuit-breaker + retry helper.
  *
  * These tests inject fake timers, fake RNG, and a fake fetch so we can
  * exercise the state machine deterministically — no real network, no
@@ -12,14 +12,13 @@ import {
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 import {
-  bitrixCall,
-  BitrixCircuitOpenError,
-  BitrixRequestError,
+  CircuitBreakerOpenError,
+  CircuitBreakerRequestError,
   CircuitBreaker,
   computeBackoffDelay,
   isRetryableError,
   retryWithBackoff,
-} from "./bitrix.ts";
+} from "./circuit-breaker.ts";
 
 // -- CircuitBreaker ----------------------------------------------------
 
@@ -38,7 +37,7 @@ Deno.test("breaker opens after failureThreshold consecutive failures", () => {
   assertEquals(cb.getState(), "open");
 });
 
-Deno.test("assertCanRequest throws BitrixCircuitOpenError when open", () => {
+Deno.test("assertCanRequest throws CircuitBreakerOpenError when open", () => {
   const now = 1000;
   const cb = new CircuitBreaker({ failureThreshold: 1, cooldownMs: 5000, now: () => now });
   cb.recordFailure();
@@ -46,8 +45,8 @@ Deno.test("assertCanRequest throws BitrixCircuitOpenError when open", () => {
     cb.assertCanRequest();
     throw new Error("should have thrown");
   } catch (e) {
-    assertStrictEquals(e instanceof BitrixCircuitOpenError, true);
-    if (e instanceof BitrixCircuitOpenError) {
+    assertStrictEquals(e instanceof CircuitBreakerOpenError, true);
+    if (e instanceof CircuitBreakerOpenError) {
       assertEquals(e.retryAfterMs, 5000);
     }
   }
@@ -109,13 +108,13 @@ Deno.test("a success resets the consecutive-failure counter", () => {
 // -- isRetryableError --------------------------------------------------
 
 Deno.test("isRetryableError: 5xx and 408/429 are retryable, other 4xx are not", () => {
-  assertEquals(isRetryableError(new BitrixRequestError(500, null)), true);
-  assertEquals(isRetryableError(new BitrixRequestError(502, null)), true);
-  assertEquals(isRetryableError(new BitrixRequestError(408, null)), true);
-  assertEquals(isRetryableError(new BitrixRequestError(429, null)), true);
-  assertEquals(isRetryableError(new BitrixRequestError(400, null)), false);
-  assertEquals(isRetryableError(new BitrixRequestError(401, null)), false);
-  assertEquals(isRetryableError(new BitrixRequestError(404, null)), false);
+  assertEquals(isRetryableError(new CircuitBreakerRequestError(500, null)), true);
+  assertEquals(isRetryableError(new CircuitBreakerRequestError(502, null)), true);
+  assertEquals(isRetryableError(new CircuitBreakerRequestError(408, null)), true);
+  assertEquals(isRetryableError(new CircuitBreakerRequestError(429, null)), true);
+  assertEquals(isRetryableError(new CircuitBreakerRequestError(400, null)), false);
+  assertEquals(isRetryableError(new CircuitBreakerRequestError(401, null)), false);
+  assertEquals(isRetryableError(new CircuitBreakerRequestError(404, null)), false);
 });
 
 Deno.test("isRetryableError: network TypeError is retryable", () => {
@@ -129,7 +128,7 @@ Deno.test("isRetryableError: AbortError is retryable", () => {
 });
 
 Deno.test("isRetryableError: circuit-open is NOT retryable inside retry loop", () => {
-  assertEquals(isRetryableError(new BitrixCircuitOpenError(1000)), false);
+  assertEquals(isRetryableError(new CircuitBreakerOpenError(1000)), false);
 });
 
 // -- computeBackoffDelay ----------------------------------------------
@@ -176,7 +175,7 @@ Deno.test("retryWithBackoff retries on retryable error until success", async () 
   const result = await retryWithBackoff(
     async () => {
       calls++;
-      if (calls < 3) throw new BitrixRequestError(503, null);
+      if (calls < 3) throw new CircuitBreakerRequestError(503, null);
       return "ok";
     },
     {
@@ -201,11 +200,11 @@ Deno.test("retryWithBackoff throws non-retryable errors on the first attempt", a
       retryWithBackoff(
         async () => {
           calls++;
-          throw new BitrixRequestError(400, { error: "bad input" });
+          throw new CircuitBreakerRequestError(400, { error: "bad input" });
         },
         { maxAttempts: 4, baseDelayMs: 10, maxDelayMs: 100, sleep: async () => {} },
       ),
-    BitrixRequestError,
+    CircuitBreakerRequestError,
   );
   assertEquals(calls, 1);
 });
@@ -217,86 +216,11 @@ Deno.test("retryWithBackoff surfaces the last error after exhausting attempts", 
       retryWithBackoff(
         async () => {
           calls++;
-          throw new BitrixRequestError(502, null);
+          throw new CircuitBreakerRequestError(502, null);
         },
         { maxAttempts: 3, baseDelayMs: 1, maxDelayMs: 10, sleep: async () => {}, rng: () => 0 },
       ),
-    BitrixRequestError,
+    CircuitBreakerRequestError,
   );
   assertEquals(calls, 3);
-});
-
-// -- bitrixCall integration ------------------------------------------
-
-function jsonResponse(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
-Deno.test("bitrixCall returns parsed JSON on success", async () => {
-  const breaker = new CircuitBreaker();
-  const fakeFetch: typeof fetch = async () => jsonResponse(200, { result: { id: 42 } });
-  const data = await bitrixCall<{ result: { id: number } }>({
-    webhookBase: "https://portal.bitrix24.com/rest/1/tok/",
-    method: "crm.lead.add",
-    breaker,
-    fetchImpl: fakeFetch,
-    retry: { maxAttempts: 1, baseDelayMs: 1, maxDelayMs: 1, sleep: async () => {} },
-  });
-  assertEquals(data.result.id, 42);
-});
-
-Deno.test("bitrixCall records failures against the breaker on retryable errors", async () => {
-  const breaker = new CircuitBreaker({ failureThreshold: 2, cooldownMs: 10_000 });
-  const fakeFetch: typeof fetch = async () => jsonResponse(503, { error: "boom" });
-  await assertRejects(() =>
-    bitrixCall({
-      webhookBase: "https://portal.bitrix24.com/rest/1/tok/",
-      method: "crm.lead.add",
-      breaker,
-      fetchImpl: fakeFetch,
-      retry: { maxAttempts: 2, baseDelayMs: 1, maxDelayMs: 1, sleep: async () => {}, rng: () => 0 },
-    }),
-  );
-  // 2 attempts × 1 retryable failure each = 2 breaker failures → open
-  assertEquals(breaker.getState(), "open");
-});
-
-Deno.test("bitrixCall does NOT count non-retryable 4xx against the breaker", async () => {
-  const breaker = new CircuitBreaker({ failureThreshold: 1, cooldownMs: 10_000 });
-  const fakeFetch: typeof fetch = async () => jsonResponse(400, { error: "bad" });
-  await assertRejects(() =>
-    bitrixCall({
-      webhookBase: "https://portal.bitrix24.com/rest/1/tok/",
-      method: "crm.lead.add",
-      breaker,
-      fetchImpl: fakeFetch,
-      retry: { maxAttempts: 1, baseDelayMs: 1, maxDelayMs: 1, sleep: async () => {} },
-    }),
-  );
-  assertEquals(breaker.getState(), "closed");
-});
-
-Deno.test("bitrixCall short-circuits when breaker is open", async () => {
-  const breaker = new CircuitBreaker({ failureThreshold: 1, cooldownMs: 10_000 });
-  breaker.recordFailure(); // force open
-  let fetchCalls = 0;
-  const fakeFetch: typeof fetch = async () => {
-    fetchCalls++;
-    return jsonResponse(200, {});
-  };
-  await assertRejects(
-    () =>
-      bitrixCall({
-        webhookBase: "https://portal.bitrix24.com/rest/1/tok/",
-        method: "crm.lead.add",
-        breaker,
-        fetchImpl: fakeFetch,
-        retry: { maxAttempts: 3, baseDelayMs: 1, maxDelayMs: 1, sleep: async () => {} },
-      }),
-    BitrixCircuitOpenError,
-  );
-  assertEquals(fetchCalls, 0); // fetch was never invoked
 });

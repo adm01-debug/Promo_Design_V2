@@ -20,7 +20,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
-import { CircuitBreaker } from "../_shared/bitrix.ts";
+import { CircuitBreaker } from "../_shared/circuit-breaker.ts";
 import {
   blockedReason,
   deliverEvent,

@@ -16,7 +16,7 @@ Todas em `supabase/functions/`. Contagem e `verify_jwt` conferidos em `supabase/
 | `external-db-bridge`     | Leitura/escrita tipada em banco externo, sob o contrato de `contract.ts`. | JWT do usuario (RLS aplica)            |
 | `mockup-approval`        | Aprovacao/rejeicao do mockup pelo cliente.                                | Token do link (`verify_jwt = false`)   |
 | `brand-share`            | Compartilhamento do manual de marca por link.                             | Token do link (`verify_jwt = false`)   |
-| `integration-dispatcher` | Drena a `integration_queue` para o Bitrix24.                              | `x-cron-secret` (`verify_jwt = false`) |
+| `integration-dispatcher` | Drena a `integration_queue` para os destinos do ecossistema.              | `x-cron-secret` (`verify_jwt = false`) |
 | `os-webhook-dispatcher`  | Entrega os webhooks de OS da fila `os_webhook_queue`.                     | `x-cron-secret` (`verify_jwt = false`) |
 | `cleanup-expired-data`   | Expurgo diario de dados vencidos (`cleanup-expired-data-daily`).          | service role / `pg_cron`               |
 

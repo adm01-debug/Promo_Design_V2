@@ -1,11 +1,11 @@
 /**
- * Bitrix24 HTTP client with circuit breaker + exponential backoff.
+ * Circuit breaker + exponential backoff for outbound HTTP calls.
  *
  * Design goals
  * ------------
  * 1. **Prevent failure cascades**: after N consecutive failures the breaker
- *    "opens" and short-circuits new requests for a cool-down window, so a
- *    Bitrix24 outage never fans out into 1000 hanging edge invocations.
+ *    "opens" and short-circuits new requests for a cool-down window, so an
+ *    upstream outage never fans out into 1000 hanging edge invocations.
  * 2. **Recover automatically**: once the cool-down expires the breaker moves
  *    to `half-open`. A single probe request decides whether to close again.
  * 3. **Retry idempotent failures**: transient errors (network, 5xx, 429,
@@ -19,21 +19,21 @@
 
 // --- Errors ------------------------------------------------------------
 
-export class BitrixCircuitOpenError extends Error {
+export class CircuitBreakerOpenError extends Error {
   readonly retryAfterMs: number;
   constructor(retryAfterMs: number) {
-    super(`Bitrix24 circuit breaker is OPEN; retry in ${retryAfterMs}ms`);
-    this.name = "BitrixCircuitOpenError";
+    super(`Circuit breaker is OPEN; retry in ${retryAfterMs}ms`);
+    this.name = "CircuitBreakerOpenError";
     this.retryAfterMs = retryAfterMs;
   }
 }
 
-export class BitrixRequestError extends Error {
+export class CircuitBreakerRequestError extends Error {
   readonly status: number;
   readonly body: unknown;
   constructor(status: number, body: unknown, message?: string) {
-    super(message ?? `Bitrix24 request failed with status ${status}`);
-    this.name = "BitrixRequestError";
+    super(message ?? `Request failed with status ${status}`);
+    this.name = "CircuitBreakerRequestError";
     this.status = status;
     this.body = body;
   }
@@ -89,7 +89,7 @@ export class CircuitBreaker {
     const state = this.getState();
     if (state === "open") {
       const remaining = this.opts.cooldownMs - (this.opts.now() - this.openedAt);
-      throw new BitrixCircuitOpenError(Math.max(0, remaining));
+      throw new CircuitBreakerOpenError(Math.max(0, remaining));
     }
   }
 
@@ -150,8 +150,8 @@ export const DEFAULT_RETRY_OPTIONS: RetryOptions = {
  * responses do not.
  */
 export function isRetryableError(err: unknown): boolean {
-  if (err instanceof BitrixCircuitOpenError) return false;
-  if (err instanceof BitrixRequestError) {
+  if (err instanceof CircuitBreakerOpenError) return false;
+  if (err instanceof CircuitBreakerRequestError) {
     return err.status === 408 || err.status === 429 || err.status >= 500;
   }
   // TypeError from fetch (network failure, DNS, abort) → retryable.
@@ -197,82 +197,4 @@ export async function retryWithBackoff<T>(
   }
   // Unreachable — loop either returns or throws — but satisfies TS.
   throw lastError;
-}
-
-// --- Bitrix call wiring ------------------------------------------------
-
-export interface BitrixCallOptions {
-  /** Bitrix webhook base URL (e.g. https://portal.bitrix24.com/rest/1/xxxx/). */
-  webhookBase: string;
-  /** Bitrix REST method, e.g. "crm.lead.add". */
-  method: string;
-  /** JSON payload (Bitrix POSTs are form-encoded but accept JSON too). */
-  payload?: Record<string, unknown>;
-  /** Per-request timeout in ms. */
-  timeoutMs?: number;
-  /** Retry overrides. */
-  retry?: Partial<RetryOptions>;
-  /** Circuit breaker instance. Callers should reuse the same one. */
-  breaker: CircuitBreaker;
-  /** Injected fetch for tests. */
-  fetchImpl?: typeof fetch;
-}
-
-/**
- * Execute a Bitrix24 REST call guarded by the circuit breaker and retry
- * policy. Throws `BitrixCircuitOpenError` if the breaker is open, or
- * `BitrixRequestError` after retries are exhausted.
- */
-export async function bitrixCall<T = unknown>(opts: BitrixCallOptions): Promise<T> {
-  const {
-    webhookBase,
-    method,
-    payload,
-    timeoutMs = 15_000,
-    retry,
-    breaker,
-    fetchImpl = fetch,
-  } = opts;
-
-  const url = `${webhookBase.replace(/\/+$/, "")}/${method}.json`;
-
-  return await retryWithBackoff(async () => {
-    breaker.assertCanRequest();
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetchImpl(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: payload ? JSON.stringify(payload) : "{}",
-        signal: controller.signal,
-      });
-
-      if (!res.ok) {
-        let body: unknown = null;
-        try {
-          body = await res.json();
-        } catch {
-          /* body may be empty */
-        }
-        const err = new BitrixRequestError(res.status, body);
-        if (isRetryableError(err)) breaker.recordFailure();
-        // Non-retryable errors don't count against the breaker: they're
-        // deterministic client mistakes, not signs of Bitrix being sick.
-        throw err;
-      }
-
-      const data = (await res.json()) as T;
-      breaker.recordSuccess();
-      return data;
-    } catch (err) {
-      if (!(err instanceof BitrixRequestError) && isRetryableError(err)) {
-        breaker.recordFailure();
-      }
-      throw err;
-    } finally {
-      clearTimeout(timer);
-    }
-  }, retry);
 }
