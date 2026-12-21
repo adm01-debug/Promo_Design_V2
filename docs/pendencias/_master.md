@@ -456,7 +456,7 @@ do Bitrix, IA no DeepSeek).
     `dependabot/npm_and_yarn/lovable-tagger-1.3.7` (#354) e
     `dependabot/npm_and_yarn/radix-ui/react-hover-card-1.3.0` (#356): os bumps estao no `package.json`
     da `main` (`^5.0.9`, `^1.3.7`, `^1.3.0`).
-  Nenhuma tem trabalho exclusivo; a exclusao das refs remotas fica a criterio do dono.
+    Nenhuma tem trabalho exclusivo; a exclusao das refs remotas fica a criterio do dono.
 - **PRs abertas:** zero. **Issues abertas:** #233 (`OPENROUTER_API_KEY`), #264 (rotacao da
   `service_role`) e #360 (incidente de infraestrutura: `fygxlswkpjtjpcefjfty.supabase.co` em NXDOMAIN
   desde 21/12 ~15:55 UTC; nada no repositorio resolve).
