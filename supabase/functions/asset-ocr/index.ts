@@ -2,12 +2,13 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { z } from "https://esm.sh/zod@3.23.8";
 import {
-  AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
   AI_NOT_CONFIGURED_STATUS,
+  AI_TEXT_COMPLETIONS_URL,
+  AI_TEXT_DEFAULTS,
   aiHeaders,
   aiNotConfiguredPayload,
-  getAiApiKey,
+  getAiTextApiKey,
 } from "../_shared/ai.ts";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
@@ -90,9 +91,9 @@ serve(async (req) => {
     const startTimestamp = Date.now();
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const aiApiKey = getAiApiKey();
+    const aiApiKey = getAiTextApiKey();
     if (!aiApiKey) {
-      logger.error("OPENROUTER_API_KEY is missing");
+      logger.error("DEEPSEEK_API_KEY is missing");
       return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
     }
 
@@ -173,11 +174,12 @@ serve(async (req) => {
     const base64 = btoa(binary);
     const dataUrl = `data:${mimeType};base64,${base64}`;
 
-    // Call OpenRouter com structured tool
-    const aiRes = await fetchWithRetry(AI_CHAT_COMPLETIONS_URL, {
+    // DeepSeek com structured tool
+    const aiRes = await fetchWithRetry(AI_TEXT_COMPLETIONS_URL, {
       method: "POST",
       headers: aiHeaders(aiApiKey),
       body: JSON.stringify({
+        ...AI_TEXT_DEFAULTS,
         model: AI_MODELS.visionPlus,
         messages: [
           {
@@ -256,7 +258,7 @@ serve(async (req) => {
       tokens_in: usage.prompt_tokens || 0,
       tokens_out: usage.completion_tokens || 0,
       cost_estimate:
-        (usage.prompt_tokens || 0) * 0.000000075 + (usage.completion_tokens || 0) * 0.0000003, // Approximate
+        (usage.prompt_tokens || 0) * 0.00000015 + (usage.completion_tokens || 0) * 0.0000006, // Approximate
       metadata: { assetId },
     });
 

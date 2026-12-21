@@ -9,12 +9,13 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/logger.ts";
 import {
-  AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
   AI_NOT_CONFIGURED_STATUS,
+  AI_TEXT_COMPLETIONS_URL,
+  AI_TEXT_DEFAULTS,
   aiHeaders,
   aiNotConfiguredPayload,
-  getAiApiKey,
+  getAiTextApiKey,
 } from "../_shared/ai.ts";
 
 const RequestSchema = z.object({
@@ -166,9 +167,9 @@ Deno.serve(async (req) => {
       );
     }
 
-    const apiKey = getAiApiKey();
+    const apiKey = getAiTextApiKey();
     if (!apiKey) {
-      logger.error("OPENROUTER_API_KEY missing");
+      logger.error("DEEPSEEK_API_KEY missing");
       return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
     }
 
@@ -188,10 +189,11 @@ Deno.serve(async (req) => {
       ...imageUrls.slice(0, 8).map((url) => ({ type: "image_url", image_url: { url } })),
     ];
 
-    const aiResp = await fetch(AI_CHAT_COMPLETIONS_URL, {
+    const aiResp = await fetch(AI_TEXT_COMPLETIONS_URL, {
       method: "POST",
       headers: aiHeaders(apiKey),
       body: JSON.stringify({
+        ...AI_TEXT_DEFAULTS,
         model: AI_MODELS.vision,
         messages: [
           { role: "system", content: systemPrompt },
