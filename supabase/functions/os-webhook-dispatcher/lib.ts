@@ -1,10 +1,10 @@
-﻿/**
+/**
  * Pure delivery logic for the os-webhook-dispatcher — no serve(), no
  * network topology, so it is importable from Deno unit tests without
  * starting an HTTP listener. index.ts wires it into the edge runtime.
  */
 
-import { CircuitBreaker } from "../_shared/bitrix.ts";
+import { CircuitBreaker } from "../_shared/circuit-breaker.ts";
 
 export interface QueuedOsEvent {
   event_id: string;
