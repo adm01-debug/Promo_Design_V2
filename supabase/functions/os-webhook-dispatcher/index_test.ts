@@ -1,11 +1,11 @@
-﻿/** Unit tests for the os-webhook-dispatcher delivery + signature. */
+/** Unit tests for the os-webhook-dispatcher delivery + signature. */
 import {
   assertEquals,
   assertRejects,
   assertStrictEquals,
 } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 
-import { BitrixCircuitOpenError, CircuitBreaker } from "../_shared/bitrix.ts";
+import { CircuitBreakerOpenError, CircuitBreaker } from "../_shared/circuit-breaker.ts";
 import {
   blockedReason,
   deliverEvent,
@@ -165,7 +165,7 @@ Deno.test("deliverEvent abre o breaker depois de 5 entregas com erro 5xx", async
         },
         breaker,
       ),
-    BitrixCircuitOpenError,
+    CircuitBreakerOpenError,
   );
 });
 
