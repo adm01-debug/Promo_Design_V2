@@ -5,9 +5,12 @@ import {
   AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
   AI_NOT_CONFIGURED_STATUS,
+  AI_TEXT_COMPLETIONS_URL,
+  AI_TEXT_DEFAULTS,
   aiHeaders,
   aiNotConfiguredPayload,
   getAiApiKey,
+  getAiTextApiKey,
 } from "../_shared/ai.ts";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
@@ -85,8 +88,9 @@ serve(async (req) => {
 
     // ─── API Key check early ───────────────────────────────
     const aiApiKey = getAiApiKey();
-    if (!aiApiKey) {
-      logger.error("OPENROUTER_API_KEY is missing");
+    const aiTextApiKey = getAiTextApiKey();
+    if (!aiApiKey && !aiTextApiKey) {
+      logger.error("OPENROUTER_API_KEY and DEEPSEEK_API_KEY are missing");
       return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
     }
 
@@ -178,6 +182,10 @@ serve(async (req) => {
 
     // ─── Action: Remove Background ─────────────────────────
     if (body.action === "remove-bg") {
+      if (!aiApiKey) {
+        logger.error("OPENROUTER_API_KEY is missing");
+        return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
+      }
       const response = await fetchWithRetry(AI_CHAT_COMPLETIONS_URL, {
         method: "POST",
         headers: aiHeaders(aiApiKey),
@@ -259,10 +267,15 @@ serve(async (req) => {
 
     // ─── Action: Suggest Placement ──────────────────────────
     if (body.action === "suggest-placement") {
-      const response = await fetchWithRetry(AI_CHAT_COMPLETIONS_URL, {
+      if (!aiTextApiKey) {
+        logger.error("DEEPSEEK_API_KEY is missing");
+        return jsonResponse(aiNotConfiguredPayload({ requestId }), AI_NOT_CONFIGURED_STATUS, req);
+      }
+      const response = await fetchWithRetry(AI_TEXT_COMPLETIONS_URL, {
         method: "POST",
-        headers: aiHeaders(aiApiKey),
+        headers: aiHeaders(aiTextApiKey),
         body: JSON.stringify({
+          ...AI_TEXT_DEFAULTS,
           model: AI_MODELS.vision,
           messages: [
             {

@@ -138,7 +138,7 @@ export const AI_NOT_CONFIGURED_CODE = "AI_NOT_CONFIGURED";
 /** Mesmo texto do corpo da Edge Function, para o caso de o corpo não ser legível. */
 export const AI_NOT_CONFIGURED_MESSAGE =
   "A geração por IA ainda não está configurada neste ambiente. " +
-  "Peça ao administrador para cadastrar a chave do provedor de IA (OPENROUTER_API_KEY) e tente novamente.";
+  "Peça ao administrador para cadastrar a chave do provedor de IA e tente novamente.";
 
 type EdgeErrorLike = {
   message?: string;
