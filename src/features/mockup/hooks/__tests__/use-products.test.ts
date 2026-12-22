@@ -151,9 +151,10 @@ const PUBLIC_PRODUCT_ROWS: Row[] = [
 ];
 
 const externalSelects: { table: string; columns: string }[] = [];
+/** Últimos ids pedidos com `in("product_id"|"id", ids)` — o mock filtra por eles. */
+let idsAsked: string[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
-  if (table === "v_products_public") console.warn("VIEW CHAIN", rows.length);
   const chain: Row = {};
   const self = () => chain;
 
@@ -161,6 +162,7 @@ function makeChain(table: string, columns: string, rows: Row[], count: number | 
   let constrained = false;
   const filter = vi.fn((column: string, value: unknown) => {
     constrained = constrained || value !== undefined;
+    if (column === "product_id" && Array.isArray(value)) idsAsked = value as string[];
     return chain;
   });
   for (const method of ["eq", "neq", "ilike", "in", "not"]) {
@@ -218,7 +220,10 @@ vi.mock("@/lib/external-supabase", () => ({
         }
         if (table === "product_variants") {
           // `eq("id", x)` na consulta de `product_id` devolve `product_id` do id pedido.
-          if (columns.trim() === "product_id") return variantLookupChain();
+          if (columns.trim() === "product_id") {
+            idsAsked = [];
+            return variantLookupChain();
+          }
           return makeChain(table, columns, VARIANT_ROWS, VARIANT_ROWS.length);
         }
         if (table === "print_area_techniques") {
@@ -228,7 +233,8 @@ vi.mock("@/lib/external-supabase", () => ({
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => PRODUCT_IDS.includes(r.id as string));
+          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => idsAsked.includes(r.id as string));
+          console.warn("VIEWREQ", JSON.stringify(idsAsked), ids.length);
           return makeChain(table, columns, ids, ids.length);
         }
         if (table === "v_site_product_techniques") {
