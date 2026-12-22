@@ -531,11 +531,9 @@ export function useProducts(options?: {
   });
 }
 
-/** Fetch single product with full details */
 /** Resolve o id do produto quando o link traz o id de uma variação. */
 async function findProductIdByVariantId(variantId: string): Promise<string | null> {
   try {
-    console.warn("DBG lookup", variantId);
     const { data, error } = await externalSupabase
       .from("product_variants")
       .select("product_id")
@@ -548,13 +546,14 @@ async function findProductIdByVariantId(variantId: string): Promise<string | nul
   }
 }
 
-/** Aceita o id do produto ou o id de uma variação (é o que vem na URL do site). */
+/** Detalhe do produto. Aceita o id do produto ou o da variação (é o que vem na URL). */
 export function useProduct(productId: string | null) {
   return useQuery({
     queryKey: ["product", productId],
     queryFn: async () => {
       if (!productId) return null;
-      const productIds = [productId, await findProductIdByVariantId(productId)].filter(
+      // A URL do site pode trazer o id de uma variação em vez do id do produto.
+      const lookupIds = [await findProductIdByVariantId(productId), productId].filter(
         (id): id is string => !!id,
       );
       try {
@@ -563,14 +562,14 @@ export function useProduct(productId: string | null) {
         const { data, error } = await externalSupabase
           .from("product_variants")
           .select(VARIANT_COLUMNS)
-          .in("product_id", productIds)
+          .in("product_id", lookupIds)
           .eq("is_active", true);
         if (!error && data) {
           const products = variantRowsToProducts(data);
           if (products.length > 0) {
             const [filled] = mergePublicProducts(
               products,
-              await fetchPublicProductRows(productIds),
+              await fetchPublicProductRows(lookupIds),
             );
             return filled ?? products[0];
           }
@@ -579,9 +578,9 @@ export function useProduct(productId: string | null) {
         // Fallback abaixo
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      const [publicRow] = await fetchPublicProductRows(productIds);
-      console.warn("DBG public", productIds, !!publicRow);
-      if (publicRow) return publicProductRowToProduct(publicRow);
+      const [publicRow] = await fetchPublicProductRows(lookupIds);
+      if (publicRow) { console.warn("PUB", publicRow.id, publicRow.product_id); return publicProductRowToProduct(publicRow); }
+      console.warn("PUB0", lookupIds);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
     },
