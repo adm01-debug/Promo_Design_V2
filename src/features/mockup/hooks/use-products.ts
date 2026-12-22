@@ -564,7 +564,6 @@ export function useProduct(productId: string | null) {
           .select(VARIANT_COLUMNS)
           .in("product_id", lookupIds)
           .eq("is_active", true);
-        console.warn("DBGLOOKUP", JSON.stringify(lookupIds));
         if (!error && data) {
           const products = variantRowsToProducts(data);
           if (products.length > 0) {
@@ -579,7 +578,8 @@ export function useProduct(productId: string | null) {
         // Fallback abaixo
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      const [publicRow] = await fetchPublicProductRows(lookupIds);
+      const all = await fetchPublicProductRows(lookupIds);
+      const publicRow = all.find((r) => lookupIds.includes(r.id));
       if (publicRow) return publicProductRowToProduct(publicRow);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
