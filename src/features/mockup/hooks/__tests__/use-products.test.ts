@@ -151,51 +151,53 @@ const PUBLIC_PRODUCT_ROWS: Row[] = [
 ];
 
 const externalSelects: { table: string; columns: string }[] = [];
-/** Últimos ids pedidos com `in("product_id"|"id", ids)` — o mock filtra por eles. */
-let idsAsked: string[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
   const chain: Row = {};
   const self = () => chain;
-
-  // Sem filtro aplicado, a consulta real não devolve linha nenhuma (`in` vazio / sem `eq`).
-  let constrained = false;
-  const filter = vi.fn((column: string, value: unknown) => {
-    constrained = constrained || value !== undefined;
-    if (column === "product_id" && Array.isArray(value)) idsAsked = value as string[];
-    return chain;
-  });
-  for (const method of ["eq", "neq", "ilike", "in", "not"]) {
-    chain[method] = filter;
-  }
-  for (const method of ["order", "limit", "range"]) {
+  for (const method of ["eq", "neq", "ilike", "in", "not", "order", "limit", "range"]) {
     chain[method] = vi.fn(self);
   }
   chain.select = vi.fn(self);
-  // O `eq` da consulta de `product_id` roda depois do `select`: o mock lê o valor na hora.
-  chain.maybeSingle = vi.fn(async () => ({
-    data: constrained ? (rows[0] ?? null) : null,
-    error: null,
-  }));
+  chain.maybeSingle = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
   chain.single = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
-  chain.then = (resolve: (v: unknown) => unknown) => {
-    return Promise.resolve({ data: rows, error: null, count }).then(resolve);
-  };
+  chain.then = (resolve: (v: unknown) => unknown) =>
+    Promise.resolve({ data: rows, error: null, count }).then(resolve);
   externalSelects.push({ table, columns });
   return chain;
 }
 
-/** `product_variants` por `id`: devolve só `product_id` do id pedido, como a consulta real. */
-function variantLookupChain() {
-  const chain = makeChain("product_variants", "product_id", [], null);
-  chain.eq = vi.fn((column: string, value: unknown) => {
-    const found = VARIANT_ROWS.find((r) => r.id === value);
-    chain.maybeSingle = vi.fn(async () => ({
-      data: found ? { product_id: found.product_id } : null,
-      error: null,
-    }));
+/**
+ * `product_variants` de verdade: `eq("id", x)` casa com a variação, `in("product_id", ids)`
+ * casa com as variações daqueles produtos e id desconhecido não devolve linha nenhuma.
+ */
+function variantChain(columns: string) {
+  const chain: Row = {};
+  const self = () => chain;
+  let matched: Row[] = [];
+  const apply = (column: string, value: unknown) => {
+    if (column === "id") matched = VARIANT_ROWS.filter((r) => r.id === value);
+    if (column === "product_id") {
+      const ids = Array.isArray(value) ? value : [value];
+      matched = VARIANT_ROWS.filter((r) => ids.includes(r.product_id as string));
+    }
+  };
+  for (const method of ["eq", "neq", "ilike", "not", "order", "limit", "range"]) {
+    chain[method] = vi.fn((column: string, value: unknown) => {
+      if (method === "eq") apply(column, value);
+      return chain;
+    });
+  }
+  chain.in = vi.fn((column: string, values: unknown[]) => {
+    if (column === "product_id") apply(column, values);
     return chain;
   });
+  chain.select = vi.fn(self);
+  chain.maybeSingle = vi.fn(async () => ({ data: matched[0] ?? null, error: null }));
+  chain.single = vi.fn(async () => ({ data: matched[0] ?? null, error: null }));
+  chain.then = (resolve: (v: unknown) => unknown) =>
+    Promise.resolve({ data: matched, error: null, count: matched.length }).then(resolve);
+  externalSelects.push({ table: "product_variants", columns });
   return chain;
 }
 

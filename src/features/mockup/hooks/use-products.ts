@@ -572,10 +572,7 @@ export function useProduct(productId: string | null) {
         if (!error && data) {
           const products = variantRowsToProducts(data);
           if (products.length > 0) {
-            const [filled] = mergePublicProducts(
-              products,
-              await fetchPublicProductRows(lookupIds),
-            );
+            const [filled] = mergePublicProducts(products, await fetchPublicProductRows(lookupIds));
             return filled ?? products[0];
           }
         }
@@ -583,9 +580,7 @@ export function useProduct(productId: string | null) {
         // Fallback abaixo
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      const rows = await fetchPublicProductRows(lookupIds);
-      const [publicRow] = rows;
+      const [publicRow] = await fetchPublicProductRows(lookupIds);
       if (publicRow) return publicProductRowToProduct(publicRow);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
