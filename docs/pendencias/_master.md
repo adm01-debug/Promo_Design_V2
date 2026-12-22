@@ -457,6 +457,34 @@ do Bitrix, IA no DeepSeek).
     `dependabot/npm_and_yarn/radix-ui/react-hover-card-1.3.0` (#356): os bumps estao no `package.json`
     da `main` (`^5.0.9`, `^1.3.7`, `^1.3.0`).
     Nenhuma tem trabalho exclusivo; a exclusao das refs remotas fica a criterio do dono.
-- **PRs abertas:** zero. **Issues abertas:** #233 (`OPENROUTER_API_KEY`), #264 (rotacao da
-  `service_role`) e #360 (incidente de infraestrutura: `fygxlswkpjtjpcefjfty.supabase.co` em NXDOMAIN
-  desde 21/12 ~15:55 UTC; nada no repositorio resolve).
+- **PRs abertas:** zero. **Issues abertas:** #233 (`OPENROUTER_API_KEY`) e #264 (rotacao da
+  `service_role`). A #360 foi fechada: o diagnostico dela estava errado (ref digitado com `wkpj` em vez
+  de `wpkjt`) e o host responde - remedido em 22/12, `auth/v1/health` = 200 com a publishable key do
+  projeto e o REST devolvendo as tabelas de `public`.
+
+## Varredura de perda de trabalho — remedida em 2026-12-22
+
+Medicao sobre `origin/main` = `370862c7`, com a varredura de 21/12 reconferida byte a byte.
+
+- **Branches de trabalho: sobrava zero com conteudo exclusivo.** As 5 que restavam foram conferidas por
+  arvore, nao por historico: `claude/feat-ia-deepseek-261221-1241` entrou por squash na #359 (patch-id
+  igual); os tres Dependabot restantes tinham o bump ja no `package.json` da `main` (`^5.0.9`,
+  `^1.3.7`, `^1.3.0`); `chore/resgate-bd-docker-20261221` diferia so no formato do README do resgate
+  (a #363 aplicou prettier e o conteudo ficou identico); `computador_local` e ancestral da `main`.
+  Antes de apagar, cada uma virou tag `arquivo/2026-12-22/<nome>` no remoto. Restam no remoto:
+  `main`, `computador_local` e a branch da PR #364.
+- **Tags `arquivo/*` (116 pendentes de auditoria):** reconferidas uma a uma com
+  `git diff --diff-filter=A origin/main <tag>`. O unico conjunto de arquivos que existe em tag e nao na
+  `main` e o que a propria `main` removeu de proposito em limpezas posteriores: os 4
+  `src/assets/product-*.png` do catalogo ficticio, `ui/sidebar/*`, `ui/use-toast.ts` e
+  `ui/resizable.tsx` (removidos nas #349, #350 e no bump da v4). Com esses nomes excluidos, o
+  conjunto e **vazio**: nenhum outro arquivo exclusivo de agente sobreviveu fora da `main`.
+  Amostra validada por conteudo: `use-mfa.ts`, `ProgressiveImage.tsx` e
+  `magic-up/lib/prompt-builder.ts` das tags de 05/12 estao identicos na `main`.
+- **PRs: 359**, todas com veredito. As 23 fechadas sem merge continuam cobertas pela secao de 14/12
+  (squash, migration existente ou Dependabot superado). Nenhuma PR aberta no momento da medicao.
+- **Backend do projeto no ar** (remido em 22/12): DNS resolve, `auth/v1/health` 200 com a publishable
+  key, REST de `audit_log`/`notifications` responde, o deploy de 21/12 15:49 UTC concluiu com
+  **0 migrations pendentes** (`Remote database is up to date`) e as 12 Edge Functions deployadas. O
+  front (`promo-design-v2.vercel.app`) segue **503 `DEPLOYMENT_PAUSED`** por cota do Vercel - e infra
+  da conta, nao codigo.
