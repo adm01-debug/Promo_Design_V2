@@ -5,6 +5,7 @@ import {
   useProductImages,
   useProductVariants,
   usePrintAreaTechniques,
+  useProductTechniques,
   getProductImageUrl,
 } from "@/features/mockup";
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";
@@ -31,8 +32,12 @@ const MockupNew = () => {
     onlyWithImages: false,
   });
   const { data: productImages } = useProductImages(selectedProduct?.id || null);
-  const { data: printAreas } = usePrintAreaTechniques(selectedProduct?.id || null);
   const { data: variants } = useProductVariants(selectedProduct?.id || null);
+  const { data: techniqueAreas } = usePrintAreaTechniques(
+    selectedProduct?.id || null,
+    (variants || []).map((v) => v.sku),
+  );
+  const { data: techniques } = useProductTechniques((variants || []).map((v) => v.sku));
 
   const products = productsData?.products || [];
   const totalPages = Math.ceil((productsData?.total || 0) / 24);
@@ -50,6 +55,26 @@ const MockupNew = () => {
     : null;
 
   const colorVariants = (variants || []).filter((v) => v.color_hex);
+
+  /**
+   * Cruza a técnica (publicada por SKU em `v_site_product_techniques`) com a área
+   * de gravação (`print_area_techniques.area` = `location_code`). Sem técnica para
+   * a área, a área continua aparecendo sem rótulo.
+   */
+  const printAreas = (techniqueAreas || []).map((area) => {
+    const skill = (techniques || []).find(
+      (t) =>
+        t.area === area.location_code &&
+        (!selectedVariant || t.sku === selectedVariant.sku),
+    );
+    if (!skill) return area;
+    return {
+      ...area,
+      tecnica_codigo: skill.tecnica,
+      tecnica_nome: skill.nome_amigavel,
+      cores_maximas: skill.cores_maximas,
+    };
+  });
 
   const editor = useMockupEditor({
     selectedProduct,
