@@ -155,9 +155,6 @@ const PUBLIC_PRODUCT_ROWS: Row[] = [
 const externalSelects: { table: string; columns: string }[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
-  if (table === "v_products_public") {
-    (globalThis as any).__viewCalls = ((globalThis as any).__viewCalls ?? 0) + 1;
-  }
   const chain: Row = {};
   // `in` recebe a lista inteira (não o primeiro id), `eq` recebe um valor só.
   const filters: [string, unknown, boolean][] = [];
@@ -212,7 +209,6 @@ vi.mock("@/lib/external-supabase", () => ({
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
         }
         if (table === "v_products_public") {
-          console.log("VIEW", columns, JSON.stringify((globalThis as any).__viewCalls));
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
