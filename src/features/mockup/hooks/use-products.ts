@@ -1,6 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { externalSupabase } from "@/lib/external-supabase";
-import type { ExternalVariantListing, Json } from "@/lib/external-supabase-types";
+import type {
+  ExternalPublicProductRow,
+  ExternalVariantListing,
+  Json,
+} from "@/lib/external-supabase-types";
 import type { ExternalProductTechniqueRow } from "@/lib/external-supabase-types";
 import { supabase } from "@/integrations/supabase/client";
 import type {
@@ -21,6 +25,14 @@ const CATALOG_PLACEHOLDER_ENABLED = false;
 /** Colunas lidas de `product_variants` — a tabela com mais dados do catálogo externo. */
 const VARIANT_COLUMNS =
   "id,product_id,sku,name,color_name,color_hex,size_code,stock_quantity,images,selected_thumbnail";
+
+/**
+ * Colunas de `v_products_public`. O GRANT é por coluna: `select("*")` devolve 42501
+ * ("permission denied for view") e coluna fora da lista devolve 400 — a view tem
+ * centenas de colunas e só estas estão liberadas para a chave anônima.
+ */
+const PUBLIC_PRODUCT_COLUMNS =
+  "id,name,description,short_description,slug,category_id,brand,primary_image_url,primary_image_fallback_url,set_image_url,og_image_url,images";
 
 /** `attributes` é `jsonb` na origem: o formato só é conhecido em runtime. */
 function toAttributesJson(value: Json): Record<string, unknown> {
@@ -87,6 +99,100 @@ function variantGroupToProduct(productId: string, group: ExternalVariantListing[
     min_quantity: null,
     supply_mode: null,
   };
+}
+
+/**
+ * Uma linha de `v_products_public` no formato da UI, com o mesmo `DbProduct` que a
+ * agregação de variações produz. Complementa (não substitui) as variações: o nome
+ * oficial do produto e a foto principal só existem aqui.
+ */
+function publicProductRowToProduct(row: ExternalPublicProductRow): DbProduct {
+  const images: string[] = [];
+  for (const url of [
+    row.primary_image_url,
+    row.primary_image_fallback_url,
+    row.set_image_url,
+    row.og_image_url,
+    ...(row.images ?? []),
+  ]) {
+    if (url && !images.includes(url)) images.push(url);
+  }
+  const primary = images[0] || null;
+  const slug = row.slug || row.name.toLowerCase().replace(/\s+/g, "-");
+
+  return {
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    short_description: row.short_description,
+    sku: slug,
+    category_id: row.category_id,
+    supplier_id: null,
+    primary_image_url: primary,
+    images,
+    image_url: primary,
+    allows_personalization: true,
+    personalization_areas: [],
+    engraving_type: null,
+    colors: [],
+    materials: [],
+    dimensions: null,
+    weight_g: null,
+    length_cm: null,
+    width_cm: null,
+    height_cm: null,
+    diameter_cm: null,
+    shape_type: null,
+    is_active: true,
+    stock_quantity: 0,
+    brand: row.brand,
+    slug,
+    is_kit: false,
+    is_textil: false,
+    has_colors: false,
+    min_quantity: null,
+    supply_mode: null,
+  };
+}
+
+/**
+ * Preenche cada produto com o nome/foto oficial da origem. Só o que está neutro é
+ * trocado: as variações continuam mandando em cores, estoque e galeria.
+ */
+function mergePublicProducts(products: DbProduct[], rows: ExternalPublicProductRow[]): DbProduct[] {
+  if (rows.length === 0) return products;
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  return products.map((product) => {
+    const row = byId.get(product.id);
+    if (!row) return product;
+    const official = publicProductRowToProduct(row);
+    if (!official.name && !official.primary_image_url) return product;
+    return {
+      ...product,
+      name: product.name || official.name,
+      description: product.description ?? official.description,
+      short_description: product.short_description ?? official.short_description,
+      category_id: product.category_id ?? official.category_id,
+      brand: product.brand ?? official.brand,
+      primary_image_url: product.primary_image_url ?? official.primary_image_url,
+      image_url: product.image_url ?? official.image_url,
+      images: product.images.length > 0 ? product.images : official.images,
+    };
+  });
+}
+
+/** Lê `v_products_public` para um conjunto de IDs. Falha da view não derruba a lista. */
+async function fetchPublicProductRows(ids: string[]): Promise<ExternalPublicProductRow[]> {
+  if (ids.length === 0) return [];
+  const { data, error } = await externalSupabase
+    .from("v_products_public")
+    .select(PUBLIC_PRODUCT_COLUMNS)
+    .in("id", ids);
+  if (error) {
+    console.warn("[useProducts] View pública de produtos indisponível:", error.message);
+    return [];
+  }
+  return (data ?? []) as ExternalPublicProductRow[];
 }
 
 /** Agrupa variações por produto preservando a ordem de primeiro aparecimento. */
@@ -253,7 +359,22 @@ async function fetchExternalProducts(opts: {
     };
   }
 
-  return { products: ordered, total };
+  // Nome oficial do produto e foto principal só existem em `v_products_public`, e é
+  // também de lá que sai o produto sem variação ativa (que antes sumia da vitrine).
+  const publicRows = await fetchPublicProductRows(ids);
+  const filled = mergePublicProducts(ordered, publicRows);
+  const publicById = new Map(publicRows.map((row) => [row.id, row] as const));
+  const orphanIds = ids.filter((id) => !byId.has(id) && publicById.has(id));
+  if (orphanIds.length > 0) {
+    const orphans = orphanIds.map((id) =>
+      publicProductRowToProduct(publicById.get(id) as ExternalPublicProductRow),
+    );
+    const withOrphans = new Map([...filled, ...orphans].map((p) => [p.id, p] as const));
+    const complete = ids.map((id) => withOrphans.get(id)).filter((p): p is DbProduct => Boolean(p));
+    return { products: complete, total };
+  }
+
+  return { products: filled, total };
 }
 
 /**
@@ -426,11 +547,17 @@ export function useProduct(productId: string | null) {
           .eq("is_active", true);
         if (!error && data) {
           const products = variantRowsToProducts(data);
-          if (products.length > 0) return products[0];
+          if (products.length > 0) {
+            const [filled] = mergePublicProducts(products, await fetchPublicProductRows([productId]));
+            return filled ?? products[0];
+          }
         }
       } catch {
         // Fallback abaixo
       }
+      // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
+      const [publicRow] = await fetchPublicProductRows([productId]);
+      if (publicRow) return publicProductRowToProduct(publicRow);
       // Fallback para catalog_products
       const { data, error } = await supabase
         .from("catalog_products")
