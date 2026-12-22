@@ -197,7 +197,11 @@ vi.mock("@/lib/external-supabase", () => ({
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => PRODUCT_IDS.includes(r.id as string));
+          // A view real filtra pelos ids pedidos; aqui o pedido chega pelo globals.
+          const wanted = (globalThis as { __wantedPublicId?: string }).__wantedPublicId;
+          const ids = wanted
+            ? PUBLIC_PRODUCT_ROWS.filter((r) => r.id === wanted)
+            : PUBLIC_PRODUCT_ROWS;
           return makeChain(table, columns, ids, ids.length);
         }
         if (table === "v_site_product_techniques") {
@@ -222,6 +226,7 @@ function wrapper({ children }: { children: ReactNode }) {
 
 beforeEach(() => {
   externalSelects.length = 0;
+  (globalThis as { __wantedPublicId?: string }).__wantedPublicId = undefined;
   if (typeof window !== "undefined") window.sessionStorage.clear();
 });
 
@@ -260,6 +265,7 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
 
   it("não troca produto real por produto de exemplo quando a origem não responde", async () => {
     // Nenhuma variação e nenhuma linha na view pública para este id.
+    (globalThis as { __wantedPublicId?: string }).__wantedPublicId = "nenhum";
     const { result } = renderHook(() => useProduct("produto-que-nao-existe"), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     // `catalog_products` é demo (36 linhas fictícias): null = estado vazio honesto.
