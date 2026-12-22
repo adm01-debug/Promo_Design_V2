@@ -532,25 +532,44 @@ export function useProducts(options?: {
 }
 
 /** Fetch single product with full details */
+/** Resolve o id do produto quando o link traz o id de uma variação. */
+async function findProductIdByVariantId(variantId: string): Promise<string | null> {
+  try {
+    const { data, error } = await externalSupabase
+      .from("product_variants")
+      .select("product_id")
+      .eq("id", variantId)
+      .maybeSingle();
+    if (error) return null;
+    return (data as { product_id?: string } | null)?.product_id ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Aceita o id do produto ou o id de uma variação (é o que vem na URL do site). */
 export function useProduct(productId: string | null) {
   return useQuery({
     queryKey: ["product", productId],
     queryFn: async () => {
       if (!productId) return null;
+      const productIds = [productId, await findProductIdByVariantId(productId)].filter(
+        (id): id is string => !!id,
+      );
       try {
         // `products` só expõe id/is_active/is_deleted para a chave anônima;
         // a variação carrega nome, SKU e imagens.
         const { data, error } = await externalSupabase
           .from("product_variants")
           .select(VARIANT_COLUMNS)
-          .eq("product_id", productId)
+          .in("product_id", productIds)
           .eq("is_active", true);
         if (!error && data) {
           const products = variantRowsToProducts(data);
           if (products.length > 0) {
             const [filled] = mergePublicProducts(
               products,
-              await fetchPublicProductRows([productId]),
+              await fetchPublicProductRows(productIds),
             );
             return filled ?? products[0];
           }
@@ -559,7 +578,7 @@ export function useProduct(productId: string | null) {
         // Fallback abaixo
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      const [publicRow] = await fetchPublicProductRows([productId]);
+      const [publicRow] = await fetchPublicProductRows(productIds);
       if (publicRow) return publicProductRowToProduct(publicRow);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
