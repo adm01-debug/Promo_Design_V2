@@ -33,10 +33,7 @@ const MockupNew = () => {
   });
   const { data: productImages } = useProductImages(selectedProduct?.id || null);
   const { data: variants } = useProductVariants(selectedProduct?.id || null);
-  const { data: techniqueAreas } = usePrintAreaTechniques(
-    selectedProduct?.id || null,
-    (variants || []).map((v) => v.sku),
-  );
+  const { data: techniqueAreas } = usePrintAreaTechniques(selectedProduct?.id || null);
   const { data: techniques } = useProductTechniques((variants || []).map((v) => v.sku));
 
   const products = productsData?.products || [];
