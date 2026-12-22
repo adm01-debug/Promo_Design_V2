@@ -561,14 +561,8 @@ export function useProduct(productId: string | null) {
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
       const [publicRow] = await fetchPublicProductRows([productId]);
       if (publicRow) return publicProductRowToProduct(publicRow);
-      // Fallback para catalog_products
-      const { data, error } = await supabase
-        .from("catalog_products")
-        .select("*")
-        .eq("id", productId)
-        .single();
-      if (error) return null;
-      return data as unknown as DbProduct;
+      // Produto real que o catálogo não conhece não vira produto de exemplo.
+      return null;
     },
     enabled: !!productId,
   });

@@ -3,7 +3,12 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { createElement } from "react";
-import { useProducts, usePrintAreaTechniques, useProductTechniques } from "../use-products";
+import {
+  useProducts,
+  useProduct,
+  usePrintAreaTechniques,
+  useProductTechniques,
+} from "../use-products";
 
 /**
  * O catálogo externo (`doufsxqlfjyuvxuezpln`) bloqueia por coluna na tabela `products`:
@@ -251,6 +256,14 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     expect(product.stock_quantity).toBe(12);
     expect(product.images).toContain("https://cdn.example/thumb-a.jpg");
     expect(product.primary_image_url).toBe("https://cdn.example/thumb-a.jpg");
+  });
+
+  it("não troca produto real por produto de exemplo quando a origem não responde", async () => {
+    // Nenhuma variação e nenhuma linha na view pública para este id.
+    const { result } = renderHook(() => useProduct("produto-que-nao-existe"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    // `catalog_products` é demo (36 linhas fictícias): null = estado vazio honesto.
+    expect(result.current.data).toBeNull();
   });
 
   it("mostra o produto sem variação ativa, com nome e foto da view pública", async () => {
