@@ -174,7 +174,7 @@ for (const row of [...VARIANT_ROWS, ...PUBLIC_PRODUCT_ROWS]) row.is_active = tru
  * Filtra como o PostgREST: eq(col, x) e in(col, [...]) casam pelo valor da linha.
  * Sem filtro devolve tudo — é o que a listagem faz (pede os IDs e recebe a página).
  */
-function filteredChain(table: string, columns: string, rows: Row[], count: number | null) {
+function filteredChain(table: string, columns: string, rows: Row[], _count: number | null) {
   const chain: Row = {};
   const self = () => chain;
   let matched = rows;
