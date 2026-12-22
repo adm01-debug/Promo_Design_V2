@@ -113,6 +113,38 @@ const TECHNIQUE_ROWS: Row[] = [
   },
 ];
 
+/** `v_products_public`: nome/foto oficial do produto, inclusive sem variação ativa. */
+const PUBLIC_PRODUCT_ROWS: Row[] = [
+  {
+    id: "p-1",
+    name: "Caneca Porcelana 300ml",
+    description: "Caneca em porcelana.",
+    short_description: null,
+    slug: "caneca-porcelana-300ml",
+    category_id: "cat-1",
+    brand: "Promo",
+    primary_image_url: "https://cdn.example/oficial-p1.jpg",
+    primary_image_fallback_url: null,
+    set_image_url: null,
+    og_image_url: null,
+    images: ["https://cdn.example/oficial-p1.jpg"],
+  },
+  {
+    id: "p-2",
+    name: "Squeeze Inox 750ml",
+    description: "Squeeze térmico.",
+    short_description: null,
+    slug: "squeeze-inox-750ml",
+    category_id: "cat-2",
+    brand: null,
+    primary_image_url: "https://cdn.example/oficial-p2.jpg",
+    primary_image_fallback_url: null,
+    set_image_url: null,
+    og_image_url: null,
+    images: ["https://cdn.example/oficial-p2.jpg"],
+  },
+];
+
 const externalSelects: { table: string; columns: string }[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
@@ -155,6 +187,13 @@ vi.mock("@/lib/external-supabase", () => ({
         }
         if (table === "print_area_techniques") {
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
+        }
+        if (table === "v_products_public") {
+          const requested = columns.split(",").map((c) => c.trim());
+          // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
+          if (requested.includes("*")) return makeChain(table, columns, [], 0);
+          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => PRODUCT_IDS.includes(r.id as string));
+          return makeChain(table, columns, ids, ids.length);
         }
         if (table === "v_site_product_techniques") {
           return makeChain(table, columns, TECHNIQUE_ROWS, TECHNIQUE_ROWS.length);
@@ -206,14 +245,36 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     const products = result.current.data?.products ?? [];
-    expect(products).toHaveLength(1);
-    const [product] = products;
-    expect(product.id).toBe("p-1");
+    const product = products.find((p) => p.id === "p-1")!;
     expect(product.name).toBe("Caneca Porcelana 300ml");
     expect(product.colors).toEqual(["Branco", "Azul"]);
     expect(product.stock_quantity).toBe(12);
     expect(product.images).toContain("https://cdn.example/thumb-a.jpg");
     expect(product.primary_image_url).toBe("https://cdn.example/thumb-a.jpg");
+  });
+
+  it("mostra o produto sem variação ativa, com nome e foto da view pública", async () => {
+    const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    const products = result.current.data?.products ?? [];
+    // p-2 não tem nenhuma variação ativa: antes ele sumia da vitrine.
+    expect(products.map((p) => p.id)).toEqual(["p-1", "p-2"]);
+    const semVariacao = products.find((p) => p.id === "p-2");
+    expect(semVariacao?.name).toBe("Squeeze Inox 750ml");
+    expect(semVariacao?.primary_image_url).toBe("https://cdn.example/oficial-p2.jpg");
+    expect(semVariacao?.category_id).toBe("cat-2");
+    // As variações continuam mandando no que elas têm de verdade.
+    const comVariacao = products.find((p) => p.id === "p-1");
+    expect(comVariacao?.colors).toEqual(["Branco", "Azul"]);
+    expect(comVariacao?.stock_quantity).toBe(12);
+  });
+
+  it("lê a view pública por colunas explícitas, nunca select('*')", async () => {
+    const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    const calls = externalSelects.filter((s) => s.table === "v_products_public");
+    expect(calls.length).toBeGreaterThan(0);
+    for (const call of calls) expect(call.columns).not.toContain("*");
   });
 
   it("aplica onlyWithImages usando a galeria das variações", async () => {
