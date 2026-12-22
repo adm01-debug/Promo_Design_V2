@@ -548,7 +548,10 @@ export function useProduct(productId: string | null) {
         if (!error && data) {
           const products = variantRowsToProducts(data);
           if (products.length > 0) {
-            const [filled] = mergePublicProducts(products, await fetchPublicProductRows([productId]));
+            const [filled] = mergePublicProducts(
+              products,
+              await fetchPublicProductRows([productId]),
+            );
             return filled ?? products[0];
           }
         }
