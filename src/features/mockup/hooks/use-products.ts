@@ -579,8 +579,7 @@ export function useProduct(productId: string | null) {
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
       const [publicRow] = await fetchPublicProductRows(lookupIds);
-      if (publicRow) { console.warn("PUB", publicRow.id, publicRow.product_id); return publicProductRowToProduct(publicRow); }
-      console.warn("PUB0", lookupIds);
+      if (publicRow) return publicProductRowToProduct(publicRow);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
     },

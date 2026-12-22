@@ -151,33 +151,37 @@ const PUBLIC_PRODUCT_ROWS: Row[] = [
 ];
 
 const externalSelects: { table: string; columns: string }[] = [];
+let askedId = "";
 
-function makeChain(
-  table: string,
-  columns: string,
-  rows: Row[],
-  count: number | null,
-  lookup: { id: unknown } | null = null,
-) {
+function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
   const chain: Row = {};
   const self = () => chain;
-  // O detalhe do produto resolve o id da variação e busca as variações por `product_id`.
   for (const method of ["eq", "neq", "ilike", "in", "not", "order", "limit", "range"]) {
-    chain[method] = vi.fn((column: string, value: unknown) => {
-      if (lookup && column === "id" && method === "eq") lookup.id = value;
-      return chain;
-    });
+    chain[method] = vi.fn(self);
   }
   chain.select = vi.fn(self);
-  // A resolução do id da variação devolve só `product_id`.
-  chain.maybeSingle = vi.fn(async () => ({
-    data: lookup ? { product_id: lookup.id } : (rows[0] ?? null),
-    error: null,
-  }));
+  chain.maybeSingle = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
   chain.single = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
   chain.then = (resolve: (v: unknown) => unknown) =>
     Promise.resolve({ data: rows, error: null, count }).then(resolve);
   externalSelects.push({ table, columns });
+  return chain;
+}
+
+/** `product_variants` por `id`: devolve só `product_id` do id pedido, como a consulta real. */
+function variantLookupChain(getId: () => string) {
+  const row = VARIANT_ROWS.find((r) => r.id === getId());
+  const chain = makeChain("product_variants", "product_id", [], null);
+  chain.eq = vi.fn((column: string, value: unknown) => {
+    if (column === "id") askedId = String(value);
+    const found = VARIANT_ROWS.find((r) => r.id === value);
+    chain.maybeSingle = vi.fn(async () => ({
+      data: found ? { product_id: found.product_id } : null,
+      error: null,
+    }));
+    return chain;
+  });
+  void row;
   return chain;
 }
 
@@ -202,14 +206,9 @@ vi.mock("@/lib/external-supabase", () => ({
           );
         }
         if (table === "product_variants") {
-          const isLookup = columns.trim() === "product_id";
-          return makeChain(
-            table,
-            columns,
-            VARIANT_ROWS,
-            VARIANT_ROWS.length,
-            isLookup ? { id: null } : null,
-          );
+          // `eq("id", x)` na consulta de `product_id`: guarda o id e resolve no `maybeSingle`.
+          if (columns.trim() === "product_id") return variantLookupChain(() => askedId);
+          return makeChain(table, columns, VARIANT_ROWS, VARIANT_ROWS.length);
         }
         if (table === "print_area_techniques") {
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
@@ -282,6 +281,12 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
   it("não troca produto real por produto de exemplo da tabela local", async () => {
     // Id que não é de variação nem de produto: `catalog_products` guarda 36 linhas de
     // demonstração e antes o detalhe devolvia uma delas no lugar do produto pedido.
+    const { result } = renderHook(() => useProduct("v-1"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data?.id).toBe("p-1");
+  });
+
+  it("não devolve produto nenhum para id desconhecido", async () => {
     const { result } = renderHook(() => useProduct("produto-que-nao-existe"), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data).toBeNull();
