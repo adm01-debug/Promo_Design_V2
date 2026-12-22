@@ -155,12 +155,18 @@ const PUBLIC_PRODUCT_ROWS: Row[] = [
 const externalSelects: { table: string; columns: string }[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
+  if (table === "v_products_public") {
+    (globalThis as any).__viewCalls = ((globalThis as any).__viewCalls ?? 0) + 1;
+  }
   const chain: Row = {};
-  const filters: [string, unknown][] = [];
+  // `in` recebe a lista inteira (não o primeiro id), `eq` recebe um valor só.
+  const filters: [string, unknown, boolean][] = [];
   const self = () => chain;
   for (const method of ["eq", "neq", "ilike", "in", "not", "order", "limit", "range"]) {
     chain[method] = vi.fn((column: string, value: unknown) => {
-      if (method === "eq") filters.push([column, value]);
+      if (method === "eq" || method === "in") {
+        filters.push([column, value, method === "in"]);
+      }
       return chain;
     });
   }
@@ -169,7 +175,9 @@ function makeChain(table: string, columns: string, rows: Row[], count: number | 
   chain.single = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
   chain.then = (resolve: (v: unknown) => unknown) => {
     const filtered = rows.filter((row) =>
-      filters.every(([column, value]) => row[column] === value),
+      filters.every(([column, value, isIn]) =>
+        isIn ? (value as unknown[]).includes(row[column]) : row[column] === value,
+      ),
     );
     return Promise.resolve({ data: filtered, error: null, count }).then(resolve);
   };
@@ -204,6 +212,7 @@ vi.mock("@/lib/external-supabase", () => ({
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
         }
         if (table === "v_products_public") {
+          console.log("VIEW", columns, JSON.stringify((globalThis as any).__viewCalls));
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
