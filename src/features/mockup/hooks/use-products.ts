@@ -535,6 +535,7 @@ export function useProducts(options?: {
 /** Resolve o id do produto quando o link traz o id de uma variação. */
 async function findProductIdByVariantId(variantId: string): Promise<string | null> {
   try {
+    console.warn("DBG lookup", variantId);
     const { data, error } = await externalSupabase
       .from("product_variants")
       .select("product_id")
@@ -579,6 +580,7 @@ export function useProduct(productId: string | null) {
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
       const [publicRow] = await fetchPublicProductRows(productIds);
+      console.warn("DBG public", productIds, !!publicRow);
       if (publicRow) return publicProductRowToProduct(publicRow);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
