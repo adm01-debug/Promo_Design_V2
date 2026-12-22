@@ -3,7 +3,12 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { createElement } from "react";
-import { useProducts, usePrintAreaTechniques, useProductTechniques } from "../use-products";
+import {
+  useProducts,
+  useProduct,
+  usePrintAreaTechniques,
+  useProductTechniques,
+} from "../use-products";
 
 /**
  * O catálogo externo (`doufsxqlfjyuvxuezpln`) bloqueia por coluna na tabela `products`:
@@ -162,6 +167,37 @@ function makeChain(table: string, columns: string, rows: Row[], count: number | 
   return chain;
 }
 
+// As linhas do catálogo em teste estão todas ativas.
+for (const row of [...VARIANT_ROWS, ...PUBLIC_PRODUCT_ROWS]) row.is_active = true;
+
+/**
+ * Filtra como o PostgREST: eq(col, x) e in(col, [...]) casam pelo valor da linha.
+ * Sem filtro devolve tudo — é o que a listagem faz (pede os IDs e recebe a página).
+ */
+function filteredChain(table: string, columns: string, rows: Row[], count: number | null) {
+  const chain: Row = {};
+  const self = () => chain;
+  let matched = rows;
+  for (const method of ["neq", "ilike", "not", "order", "limit", "range"]) {
+    chain[method] = vi.fn(self);
+  }
+  chain.eq = vi.fn((column: string, value: unknown) => {
+    matched = matched.filter((row) => row[column] === value);
+    return chain;
+  });
+  chain.in = vi.fn((column: string, values: unknown[]) => {
+    matched = matched.filter((row) => values.includes(row[column]));
+    return chain;
+  });
+  chain.select = vi.fn(self);
+  chain.maybeSingle = vi.fn(async () => ({ data: matched[0] ?? null, error: null }));
+  chain.single = vi.fn(async () => ({ data: matched[0] ?? null, error: null }));
+  chain.then = (resolve: (v: unknown) => unknown) =>
+    Promise.resolve({ data: matched, error: null, count: matched.length }).then(resolve);
+  externalSelects.push({ table, columns });
+  return chain;
+}
+
 vi.mock("@/lib/external-supabase", () => ({
   externalSupabase: {
     from: (table: string) => ({
@@ -183,7 +219,7 @@ vi.mock("@/lib/external-supabase", () => ({
           );
         }
         if (table === "product_variants") {
-          return makeChain(table, columns, VARIANT_ROWS, VARIANT_ROWS.length);
+          return filteredChain("product_variants", columns, VARIANT_ROWS, VARIANT_ROWS.length);
         }
         if (table === "print_area_techniques") {
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
@@ -192,8 +228,7 @@ vi.mock("@/lib/external-supabase", () => ({
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => PRODUCT_IDS.includes(r.id as string));
-          return makeChain(table, columns, ids, ids.length);
+          return filteredChain("v_products_public", columns, PUBLIC_PRODUCT_ROWS, null);
         }
         if (table === "v_site_product_techniques") {
           return makeChain(table, columns, TECHNIQUE_ROWS, TECHNIQUE_ROWS.length);
@@ -251,6 +286,22 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     expect(product.stock_quantity).toBe(12);
     expect(product.images).toContain("https://cdn.example/thumb-a.jpg");
     expect(product.primary_image_url).toBe("https://cdn.example/thumb-a.jpg");
+  });
+
+  it("não troca produto real por produto de exemplo da tabela local", async () => {
+    // Id que não é de variação nem de produto: `catalog_products` guarda 36 linhas de
+    // demonstração e antes o detalhe devolvia uma delas no lugar do produto pedido.
+    const { result } = renderHook(() => useProduct("v-1"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data?.id).toBe("p-1");
+  });
+
+  it("não devolve produto nenhum para id desconhecido", async () => {
+    const { result } = renderHook(() => useProduct("produto-que-nao-existe"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toBeNull();
+    // `catalog_products` guarda 36 produtos de demonstração; o detalhe não pode caçar por lá.
+    expect(externalSelects.some((s) => s.table === "catalog_products")).toBe(false);
   });
 
   it("mostra o produto sem variação ativa, com nome e foto da view pública", async () => {

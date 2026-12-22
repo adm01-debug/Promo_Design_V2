@@ -184,15 +184,20 @@ function mergePublicProducts(products: DbProduct[], rows: ExternalPublicProductR
 /** Lê `v_products_public` para um conjunto de IDs. Falha da view não derruba a lista. */
 async function fetchPublicProductRows(ids: string[]): Promise<ExternalPublicProductRow[]> {
   if (ids.length === 0) return [];
-  const { data, error } = await externalSupabase
-    .from("v_products_public")
-    .select(PUBLIC_PRODUCT_COLUMNS)
-    .in("id", ids);
-  if (error) {
-    console.warn("[useProducts] View pública de produtos indisponível:", error.message);
+  try {
+    const { data, error } = await externalSupabase
+      .from("v_products_public")
+      .select(PUBLIC_PRODUCT_COLUMNS)
+      .in("id", ids);
+    if (error) {
+      console.warn("[useProducts] View pública de produtos indisponível:", error.message);
+      return [];
+    }
+    return (data ?? []) as ExternalPublicProductRow[];
+  } catch {
+    // A view também pode estar inacessível (chave anônima sem GRANT): não derruba o hook.
     return [];
   }
-  return (data ?? []) as ExternalPublicProductRow[];
 }
 
 /** Agrupa variações por produto preservando a ordem de primeiro aparecimento. */
@@ -531,27 +536,43 @@ export function useProducts(options?: {
   });
 }
 
-/** Fetch single product with full details */
+/** Resolve o id do produto quando o link traz o id de uma variação. */
+async function findProductIdByVariantId(variantId: string): Promise<string | null> {
+  try {
+    const { data, error } = await externalSupabase
+      .from("product_variants")
+      .select("product_id")
+      .eq("id", variantId)
+      .maybeSingle();
+    if (error) return null;
+    return (data as { product_id?: string } | null)?.product_id ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Detalhe do produto. Aceita o id do produto ou o da variação (é o que vem na URL). */
 export function useProduct(productId: string | null) {
   return useQuery({
     queryKey: ["product", productId],
     queryFn: async () => {
       if (!productId) return null;
+      // A URL do site pode trazer o id de uma variação em vez do id do produto.
+      const lookupIds = [await findProductIdByVariantId(productId), productId].filter(
+        (id): id is string => !!id,
+      );
       try {
         // `products` só expõe id/is_active/is_deleted para a chave anônima;
         // a variação carrega nome, SKU e imagens.
         const { data, error } = await externalSupabase
           .from("product_variants")
           .select(VARIANT_COLUMNS)
-          .eq("product_id", productId)
+          .in("product_id", lookupIds)
           .eq("is_active", true);
         if (!error && data) {
           const products = variantRowsToProducts(data);
           if (products.length > 0) {
-            const [filled] = mergePublicProducts(
-              products,
-              await fetchPublicProductRows([productId]),
-            );
+            const [filled] = mergePublicProducts(products, await fetchPublicProductRows(lookupIds));
             return filled ?? products[0];
           }
         }
@@ -559,16 +580,10 @@ export function useProduct(productId: string | null) {
         // Fallback abaixo
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      const [publicRow] = await fetchPublicProductRows([productId]);
+      const [publicRow] = await fetchPublicProductRows(lookupIds);
       if (publicRow) return publicProductRowToProduct(publicRow);
-      // Fallback para catalog_products
-      const { data, error } = await supabase
-        .from("catalog_products")
-        .select("*")
-        .eq("id", productId)
-        .single();
-      if (error) return null;
-      return data as unknown as DbProduct;
+      // Produto real que o catálogo não conhece não vira produto de exemplo.
+      return null;
     },
     enabled: !!productId,
   });
