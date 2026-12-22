@@ -3,7 +3,12 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { createElement } from "react";
-import { useProducts, usePrintAreaTechniques, useProductTechniques } from "../use-products";
+import {
+  useProducts,
+  useProduct,
+  usePrintAreaTechniques,
+  useProductTechniques,
+} from "../use-products";
 
 /**
  * O catálogo externo (`doufsxqlfjyuvxuezpln`) bloqueia por coluna na tabela `products`:
@@ -192,7 +197,13 @@ vi.mock("@/lib/external-supabase", () => ({
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => PRODUCT_IDS.includes(r.id as string));
+          // A view real filtra pelos ids pedidos (`in("id", ids)`); o mock segue o pedido.
+          const requestedIds =
+            (globalThis as { __publicIdsAsked?: string[] }).__publicIdsAsked ?? [];
+          const ids =
+            requestedIds.length > 0
+              ? PUBLIC_PRODUCT_ROWS.filter((r) => requestedIds.includes(r.id))
+              : PUBLIC_PRODUCT_ROWS;
           return makeChain(table, columns, ids, ids.length);
         }
         if (table === "v_site_product_techniques") {
@@ -251,6 +262,14 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     expect(product.stock_quantity).toBe(12);
     expect(product.images).toContain("https://cdn.example/thumb-a.jpg");
     expect(product.primary_image_url).toBe("https://cdn.example/thumb-a.jpg");
+  });
+
+  it("não troca produto real por produto de exemplo da tabela local", async () => {
+    // Id que não é de variação nem de produto: `catalog_products` guarda 36 linhas de
+    // demonstração e antes o detalhe devolvia uma delas no lugar do produto pedido.
+    const { result } = renderHook(() => useProduct("produto-que-nao-existe"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toBeNull();
   });
 
   it("mostra o produto sem variação ativa, com nome e foto da view pública", async () => {
