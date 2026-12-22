@@ -178,8 +178,9 @@ function makeChain(table: string, columns: string, rows: Row[], count: number | 
     error: null,
   }));
   chain.single = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
-  chain.then = (resolve: (v: unknown) => unknown) =>
-    Promise.resolve({ data: rows, error: null, count }).then(resolve);
+  chain.then = (resolve: (v: unknown) => unknown) => {
+    return Promise.resolve({ data: rows, error: null, count }).then(resolve);
+  };
   externalSelects.push({ table, columns });
   return chain;
 }
@@ -234,7 +235,6 @@ vi.mock("@/lib/external-supabase", () => ({
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
           const ids = PUBLIC_PRODUCT_ROWS.filter((r) => idsAsked.includes(r.id as string));
-          console.warn("VIEWREQ", JSON.stringify(idsAsked), ids.length);
           return makeChain(table, columns, ids, ids.length);
         }
         if (table === "v_site_product_techniques") {
@@ -307,6 +307,8 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     const { result } = renderHook(() => useProduct("produto-que-nao-existe"), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data).toBeNull();
+    // `catalog_products` guarda 36 produtos de demonstração; o detalhe não pode caçar por lá.
+    expect(externalSelects.some((s) => s.table === "catalog_products")).toBe(false);
   });
 
   it("mostra o produto sem variação ativa, com nome e foto da view pública", async () => {
