@@ -180,6 +180,11 @@ const MockupAreaStep = ({
               {area.max_width}×{area.max_height}cm · {area.shape}
               {area.is_curved && " · Curvo"}
             </p>
+            {area.tecnica_nome && (
+              <p className="text-[11px] text-primary mt-1 truncate" title={area.tecnica_nome}>
+                {area.tecnica_nome}
+              </p>
+            )}
           </button>
         ))}
       </div>

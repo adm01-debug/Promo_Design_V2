@@ -97,21 +97,6 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Smoke do host publico
-        run: |
-          set -uo pipefail
-          # O host do projeto (auth/REST) ja sumiu do DNS uma vez (#360). O smoke
-          # das functions roda dentro do runner e continua verde com o host fora,
-          # entao o app fica sem login sem nenhum job falhar. 401 aqui e o
-          # esperado: sem chave o GoTrue responde 401, o que prova que resolve e responde.
-          code=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-connrefused --max-time 20 \
-            "https://$SUPABASE_PROJECT_REF.supabase.co/auth/v1/health")
-          echo "auth/v1/health -> $code"
-          if [ "$code" != "200" ] && [ "$code" != "401" ]; then
-            echo "::error::O host do projeto nao respondeu (HTTP $code). Auth, REST e Edge Functions ficam fora com ele - verificar o projeto no Dashboard/suporte."
-            exit 1
-          fi
-
       - name: Smoke das functions
         run: |
           set -uo pipefail

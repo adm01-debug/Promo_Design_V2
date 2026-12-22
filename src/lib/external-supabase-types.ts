@@ -141,6 +141,53 @@ export type ExternalProductRow = {
   is_deleted: boolean;
 };
 
+/**
+ * `product_variants` no recorte de listagem do mockup (`VARIANT_MOCKUP_COLUMNS`).
+ * `attributes` traz cor e hex já resolvidos pela origem.
+ */
+export type ExternalProductVariantMockupRow = Pick<
+  ExternalProductVariantRow,
+  | "id"
+  | "product_id"
+  | "sku"
+  | "name"
+  | "attributes"
+  | "stock_quantity"
+  | "color_name"
+  | "color_hex"
+  | "size_code"
+  | "images"
+  | "selected_thumbnail"
+  | "is_active"
+>;
+
+/** `v_personalization_techniques_public`: catálogo fechado de técnicas (11 linhas). */
+export type ExternalPersonalizationTechniqueRow = {
+  id: string;
+  name: string;
+  code: string;
+  description: string | null;
+  requires_color_count: boolean;
+};
+
+/**
+ * `v_site_product_techniques`: técnica que a origem libera por SKU.
+ *
+ * A técnica é vinculada ao **SKU** (a origem não publica `product_id` aqui, e o
+ * `tabela_preco_id` de `print_area_techniques` não é legível para a chave
+ * anônima). O cruzamento com as áreas de gravação é feito por `area` neste app.
+ */
+export type ExternalProductTechniqueRow = {
+  sku: string;
+  tecnica: string;
+  nome_amigavel: string;
+  area: string;
+  area_nome: string;
+  cores_maximas: number | null;
+  minimo_unidades: number | null;
+  prazo_dias_uteis: number | null;
+};
+
 /** Colunas que o app lê de `product_variants` (ver `VARIANT_COLUMNS`). */
 export type ExternalVariantListing = Pick<
   ExternalProductVariantRow,
@@ -164,7 +211,10 @@ export type ExternalDatabase = {
       print_area_techniques: ReadOnlyTable<ExternalPrintAreaTechniqueRow>;
       products: ReadOnlyTable<ExternalProductRow>;
     };
-    Views: { [_ in never]: never };
+    Views: {
+      v_personalization_techniques_public: ReadOnlyTable<ExternalPersonalizationTechniqueRow>;
+      v_site_product_techniques: ReadOnlyTable<ExternalProductTechniqueRow>;
+    };
     Functions: { [_ in never]: never };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
