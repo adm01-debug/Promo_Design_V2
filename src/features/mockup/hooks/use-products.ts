@@ -182,17 +182,36 @@ function mergePublicProducts(products: DbProduct[], rows: ExternalPublicProductR
 }
 
 /** Lê `v_products_public` para um conjunto de IDs. Falha da view não derruba a lista. */
+/**
+ * Busca linhas da view pública por id.
+ *
+ * O id pode ser o do produto (`id`) ou o da variação (`product_id`, que na view é o id
+ * da linha) — a OS e as telas de mockup guardam ora um, ora outro. `select("*")`
+ * devolve 42501 e coluna estranha devolve 400, então as colunas vão explícitas.
+ */
 async function fetchPublicProductRows(ids: string[]): Promise<ExternalPublicProductRow[]> {
   if (ids.length === 0) return [];
-  const { data, error } = await externalSupabase
-    .from("v_products_public")
-    .select(PUBLIC_PRODUCT_COLUMNS)
-    .in("id", ids);
-  if (error) {
-    console.warn("[useProducts] View pública de produtos indisponível:", error.message);
+  const byProductId = (data: unknown[] | null) => (data ?? []) as ExternalPublicProductRow[];
+  const query = (column: "id" | "product_id") =>
+    externalSupabase.from("v_products_public").select(PUBLIC_PRODUCT_COLUMNS).in(column, ids);
+
+  try {
+    const { data, error } = await query("id");
+    if (!error && data && data.length > 0) return byProductId(data);
+  } catch {
+    // coluna ausente nesta versão da view: tenta product_id
+  }
+  try {
+    const { data, error } = await query("product_id");
+    if (error) {
+      console.warn("[useProducts] View pública de produtos indisponível:", error.message);
+      return [];
+    }
+    return byProductId(data);
+  } catch (err) {
+    console.warn("[useProducts] View pública de produtos indisponível:", err);
     return [];
   }
-  return (data ?? []) as ExternalPublicProductRow[];
 }
 
 /** Agrupa variações por produto preservando a ordem de primeiro aparecimento. */
@@ -543,9 +562,8 @@ export function useProduct(productId: string | null) {
         const { data, error } = await externalSupabase
           .from("product_variants")
           .select(VARIANT_COLUMNS)
-          .eq("product_id", productId)
-          .eq("is_active", true);
-        if (!error && data) {
+          .eq("id", productId);
+        if (!error && data && data.length > 0) {
           const products = variantRowsToProducts(data);
           if (products.length > 0) {
             const [filled] = mergePublicProducts(
