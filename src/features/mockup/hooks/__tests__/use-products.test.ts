@@ -266,6 +266,7 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
   it("não pede colunas bloqueadas de products", async () => {
     const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(idsAsked).toEqual([]);
     const productSelects = externalSelects.filter((s) => s.table === "products");
     expect(productSelects.length).toBeGreaterThan(0);
     for (const call of productSelects) {

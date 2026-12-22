@@ -184,11 +184,20 @@ function mergePublicProducts(products: DbProduct[], rows: ExternalPublicProductR
 /** Lê `v_products_public` para um conjunto de IDs. Falha da view não derruba a lista. */
 async function fetchPublicProductRows(ids: string[]): Promise<ExternalPublicProductRow[]> {
   if (ids.length === 0) return [];
-  console.warn("FETCH", JSON.stringify(ids));
-  const { data, error } = await externalSupabase
-    .from("v_products_public")
-    .select(PUBLIC_PRODUCT_COLUMNS)
-    .in("id", ids);
+  let data: unknown = null;
+  let error: { message: string } | null = null;
+  try {
+    const query = externalSupabase
+      .from("v_products_public")
+      .select(PUBLIC_PRODUCT_COLUMNS)
+      .in("id", ids);
+    const result = await query;
+    data = result.data;
+    error = result.error;
+  } catch (err) {
+    // A view também pode estar inacessível (chave anônima sem GRANT): não derruba o hook.
+    return [];
+  }
   if (error) {
     console.warn("[useProducts] View pública de produtos indisponível:", error.message);
     return [];
