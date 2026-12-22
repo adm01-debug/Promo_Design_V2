@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { createElement } from "react";
-import { useProducts, usePrintAreaTechniques } from "../use-products";
+import { useProducts, usePrintAreaTechniques, useProductTechniques } from "../use-products";
 
 /**
  * O catálogo externo (`doufsxqlfjyuvxuezpln`) bloqueia por coluna na tabela `products`:
@@ -89,6 +89,30 @@ const BLOCKED_PRODUCT_COLUMNS = [
   "dimensions",
 ];
 
+/** `v_site_product_techniques`: técnica publicada por SKU, sem `product_id`. */
+const TECHNIQUE_ROWS: Row[] = [
+  {
+    sku: "CAN-001",
+    tecnica: "SERIUV-CIL-02",
+    nome_amigavel: "Serigrafia Vinílica | Cilíndrica | Lado A",
+    area: "LADO-A",
+    area_nome: "Lado A",
+    cores_maximas: 1,
+    minimo_unidades: 50,
+    prazo_dias_uteis: 5,
+  },
+  {
+    sku: "CAN-001",
+    tecnica: "LASER-CO2-01",
+    nome_amigavel: "Gravação Laser CO2 | Tampa",
+    area: "TAMPA",
+    area_nome: "Tampa",
+    cores_maximas: null,
+    minimo_unidades: 50,
+    prazo_dias_uteis: 3,
+  },
+];
+
 const externalSelects: { table: string; columns: string }[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
@@ -131,6 +155,9 @@ vi.mock("@/lib/external-supabase", () => ({
         }
         if (table === "print_area_techniques") {
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
+        }
+        if (table === "v_site_product_techniques") {
+          return makeChain(table, columns, TECHNIQUE_ROWS, TECHNIQUE_ROWS.length);
         }
         return makeChain(table, columns, [], 0);
       },
@@ -222,6 +249,29 @@ describe("usePrintAreaTechniques — colunas liberadas e campos nulos", () => {
     expect(rows.map((r) => r.location_name)).toEqual(["Lado A", "TAMPA"]);
     expect(rows.map((r) => r.location_order)).toEqual([1, 0]);
     expect(rows.map((r) => r.max_width)).toEqual([8, 6]);
+  });
+});
+
+describe("useProductTechniques — técnicas de gravação ligadas ao SKU", () => {
+  it("lê v_site_product_techniques (pública) e não a tabela de preços (bloqueada)", async () => {
+    const { result } = renderHook(() => useProductTechniques(["CAN-001", "CAN-001"]), {
+      wrapper,
+    });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const calls = externalSelects.filter((s) => s.table === "v_site_product_techniques");
+    expect(calls).toHaveLength(1);
+    expect(calls[0].columns).toContain("tecnica");
+    expect(result.current.data?.map((t) => t.area)).toEqual(["LADO-A", "TAMPA"]);
+    expect(result.current.data?.[0].nome_amigavel).toContain("Serigrafia");
+  });
+
+  it("não consulta o catálogo quando não há SKU", async () => {
+    const { result } = renderHook(() => useProductTechniques([]), { wrapper });
+    expect(result.current.fetchStatus).toBe("idle");
+    expect(externalSelects.filter((s) => s.table === "v_site_product_techniques")).toHaveLength(
+      0,
+    );
   });
 });
 
