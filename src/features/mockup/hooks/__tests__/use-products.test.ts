@@ -197,13 +197,7 @@ vi.mock("@/lib/external-supabase", () => ({
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          // A view real filtra pelos ids pedidos (`in("id", ids)`); o mock segue o pedido.
-          const requestedIds =
-            (globalThis as { __publicIdsAsked?: string[] }).__publicIdsAsked ?? [];
-          const ids =
-            requestedIds.length > 0
-              ? PUBLIC_PRODUCT_ROWS.filter((r) => requestedIds.includes(r.id))
-              : PUBLIC_PRODUCT_ROWS;
+          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => PRODUCT_IDS.includes(r.id as string));
           return makeChain(table, columns, ids, ids.length);
         }
         if (table === "v_site_product_techniques") {
