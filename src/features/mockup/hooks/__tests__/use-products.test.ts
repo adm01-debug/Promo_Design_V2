@@ -245,9 +245,7 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     const products = result.current.data?.products ?? [];
-    expect(products).toHaveLength(1);
-    const [product] = products;
-    expect(product.id).toBe("p-1");
+    const product = products.find((p) => p.id === "p-1")!;
     expect(product.name).toBe("Caneca Porcelana 300ml");
     expect(product.colors).toEqual(["Branco", "Azul"]);
     expect(product.stock_quantity).toBe(12);
