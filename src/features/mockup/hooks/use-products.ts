@@ -32,7 +32,7 @@ const VARIANT_COLUMNS =
  * centenas de colunas e só estas estão liberadas para a chave anônima.
  */
 const PUBLIC_PRODUCT_COLUMNS =
-  "id,name,description,short_description,slug,category_id,brand,primary_image_url,primary_image_fallback_url,set_image_url,og_image_url,images";
+  "id,product_id,name,description,short_description,slug,category_id,brand,primary_image_url,primary_image_fallback_url,set_image_url,og_image_url,images";
 
 /** `attributes` é `jsonb` na origem: o formato só é conhecido em runtime. */
 function toAttributesJson(value: Json): Record<string, unknown> {

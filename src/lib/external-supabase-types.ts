@@ -199,6 +199,8 @@ export type ExternalProductTechniqueRow = {
  */
 export type ExternalPublicProductRow = {
   id: string;
+  /** id do produto na tabela `products`; `id` é o da linha/variação na view. */
+  product_id?: string | null;
   name: string;
   description: string | null;
   short_description: string | null;

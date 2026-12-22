@@ -3,7 +3,12 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { createElement } from "react";
-import { useProducts, usePrintAreaTechniques, useProductTechniques } from "../use-products";
+import {
+  useProducts,
+  useProduct,
+  usePrintAreaTechniques,
+  useProductTechniques,
+} from "../use-products";
 
 /**
  * O catálogo externo (`doufsxqlfjyuvxuezpln`) bloqueia por coluna na tabela `products`:
@@ -117,6 +122,7 @@ const TECHNIQUE_ROWS: Row[] = [
 const PUBLIC_PRODUCT_ROWS: Row[] = [
   {
     id: "p-1",
+    product_id: "p-1",
     name: "Caneca Porcelana 300ml",
     description: "Caneca em porcelana.",
     short_description: null,
@@ -131,6 +137,7 @@ const PUBLIC_PRODUCT_ROWS: Row[] = [
   },
   {
     id: "p-2",
+    product_id: "p-2",
     name: "Squeeze Inox 750ml",
     description: "Squeeze térmico.",
     short_description: null,
@@ -149,15 +156,23 @@ const externalSelects: { table: string; columns: string }[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
   const chain: Row = {};
+  const filters: [string, unknown][] = [];
   const self = () => chain;
   for (const method of ["eq", "neq", "ilike", "in", "not", "order", "limit", "range"]) {
-    chain[method] = vi.fn(self);
+    chain[method] = vi.fn((column: string, value: unknown) => {
+      if (method === "eq") filters.push([column, value]);
+      return chain;
+    });
   }
   chain.select = vi.fn(self);
   chain.maybeSingle = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
   chain.single = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
-  chain.then = (resolve: (v: unknown) => unknown) =>
-    Promise.resolve({ data: rows, error: null, count }).then(resolve);
+  chain.then = (resolve: (v: unknown) => unknown) => {
+    const filtered = rows.filter((row) =>
+      filters.every(([column, value]) => row[column] === value),
+    );
+    return Promise.resolve({ data: filtered, error: null, count }).then(resolve);
+  };
   externalSelects.push({ table, columns });
   return chain;
 }
@@ -192,7 +207,7 @@ vi.mock("@/lib/external-supabase", () => ({
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => PRODUCT_IDS.includes(r.id as string));
+          const ids = PUBLIC_PRODUCT_ROWS;
           return makeChain(table, columns, ids, ids.length);
         }
         if (table === "v_site_product_techniques") {
@@ -251,6 +266,27 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     expect(product.stock_quantity).toBe(12);
     expect(product.images).toContain("https://cdn.example/thumb-a.jpg");
     expect(product.primary_image_url).toBe("https://cdn.example/thumb-a.jpg");
+  });
+
+  it("abre o produto quando a tela passa o id da variação", async () => {
+    // O id que a tela guarda pode ser o da variação (v-1), não o do produto (p-1).
+    const { result } = renderHook(() => useProduct("v-1"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data?.colors).toEqual(["Branco", "Azul"]);
+    expect(result.current.data?.name).toBe("Caneca Porcelana 300ml");
+  });
+
+  it("abre o produto sem variação ativa pela view pública", async () => {
+    const { result } = renderHook(() => useProduct("p-2"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data?.name).toBe("Squeeze Inox 750ml");
+    expect(result.current.data?.primary_image_url).toBe("https://cdn.example/oficial-p2.jpg");
+  });
+
+  it("não cai nos 36 produtos fictícios de catalog_products quando o produto é real", async () => {
+    const { result } = renderHook(() => useProduct("p-2"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data?.id).not.toBe("fallback-1");
   });
 
   it("mostra o produto sem variação ativa, com nome e foto da view pública", async () => {
