@@ -25,8 +25,9 @@ deixar passar sem JWT. `integration-dispatcher` e `os-webhook-dispatcher` sao ch
 via `pg_net` (que nao manda JWT) e validam `CRON_SECRET` dentro do codigo.
 
 `migrate-helper` e `migrate-push` foram removidas da producao (HTTP 404) e do repositorio; migrations
-sobem pelo `.github/workflows/deploy-supabase.yml`. Sem `OPENROUTER_API_KEY` (issue #233) as funcoes de
-IA respondem **503 `AI_NOT_CONFIGURED`** com mensagem em PT-BR.
+sobem pelo `.github/workflows/deploy-supabase.yml`. `OPENROUTER_API_KEY` e `DEEPSEEK_API_KEY` existem no projeto
+desde 21/12 (remedido em 22/12; issue #233 fechada); sem chave o caminho continua sendo
+**503 `AI_NOT_CONFIGURED`** com mensagem em PT-BR.
 
 ### `asset-ocr`
 
