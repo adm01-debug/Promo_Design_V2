@@ -184,6 +184,7 @@ function mergePublicProducts(products: DbProduct[], rows: ExternalPublicProductR
 /** Lê `v_products_public` para um conjunto de IDs. Falha da view não derruba a lista. */
 async function fetchPublicProductRows(ids: string[]): Promise<ExternalPublicProductRow[]> {
   if (ids.length === 0) return [];
+  console.warn("FETCH", JSON.stringify(ids));
   const { data, error } = await externalSupabase
     .from("v_products_public")
     .select(PUBLIC_PRODUCT_COLUMNS)
@@ -578,9 +579,8 @@ export function useProduct(productId: string | null) {
         // Fallback abaixo
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      const all = await fetchPublicProductRows(lookupIds);
-      const publicRow = all.find((r) => lookupIds.includes(r.id));
-      console.warn("ALL", all.length, JSON.stringify(publicRow && publicRow.id));
+      // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
+      const [publicRow] = await fetchPublicProductRows(lookupIds);
       if (publicRow) return publicProductRowToProduct(publicRow);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
