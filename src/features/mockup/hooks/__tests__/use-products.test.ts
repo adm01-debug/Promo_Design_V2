@@ -151,16 +151,30 @@ const PUBLIC_PRODUCT_ROWS: Row[] = [
 ];
 
 const externalSelects: { table: string; columns: string }[] = [];
-let askedId = "";
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
+  if (table === "v_products_public") console.warn("VIEW CHAIN", rows.length);
   const chain: Row = {};
   const self = () => chain;
-  for (const method of ["eq", "neq", "ilike", "in", "not", "order", "limit", "range"]) {
+
+  // Sem filtro aplicado, a consulta real não devolve linha nenhuma (`in` vazio / sem `eq`).
+  let constrained = false;
+  const filter = vi.fn((column: string, value: unknown) => {
+    constrained = constrained || value !== undefined;
+    return chain;
+  });
+  for (const method of ["eq", "neq", "ilike", "in", "not"]) {
+    chain[method] = filter;
+  }
+  for (const method of ["order", "limit", "range"]) {
     chain[method] = vi.fn(self);
   }
   chain.select = vi.fn(self);
-  chain.maybeSingle = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
+  // O `eq` da consulta de `product_id` roda depois do `select`: o mock lê o valor na hora.
+  chain.maybeSingle = vi.fn(async () => ({
+    data: constrained ? (rows[0] ?? null) : null,
+    error: null,
+  }));
   chain.single = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
   chain.then = (resolve: (v: unknown) => unknown) =>
     Promise.resolve({ data: rows, error: null, count }).then(resolve);
@@ -169,11 +183,9 @@ function makeChain(table: string, columns: string, rows: Row[], count: number | 
 }
 
 /** `product_variants` por `id`: devolve só `product_id` do id pedido, como a consulta real. */
-function variantLookupChain(getId: () => string) {
-  const row = VARIANT_ROWS.find((r) => r.id === getId());
+function variantLookupChain() {
   const chain = makeChain("product_variants", "product_id", [], null);
   chain.eq = vi.fn((column: string, value: unknown) => {
-    if (column === "id") askedId = String(value);
     const found = VARIANT_ROWS.find((r) => r.id === value);
     chain.maybeSingle = vi.fn(async () => ({
       data: found ? { product_id: found.product_id } : null,
@@ -181,7 +193,6 @@ function variantLookupChain(getId: () => string) {
     }));
     return chain;
   });
-  void row;
   return chain;
 }
 
@@ -206,8 +217,8 @@ vi.mock("@/lib/external-supabase", () => ({
           );
         }
         if (table === "product_variants") {
-          // `eq("id", x)` na consulta de `product_id`: guarda o id e resolve no `maybeSingle`.
-          if (columns.trim() === "product_id") return variantLookupChain(() => askedId);
+          // `eq("id", x)` na consulta de `product_id` devolve `product_id` do id pedido.
+          if (columns.trim() === "product_id") return variantLookupChain();
           return makeChain(table, columns, VARIANT_ROWS, VARIANT_ROWS.length);
         }
         if (table === "print_area_techniques") {
