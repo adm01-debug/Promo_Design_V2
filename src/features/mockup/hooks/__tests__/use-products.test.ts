@@ -168,28 +168,22 @@ function makeChain(table: string, columns: string, rows: Row[], count: number | 
 }
 
 /**
- * `product_variants` de verdade: `eq("id", x)` casa com a variação, `in("product_id", ids)`
- * casa com as variações daqueles produtos e id desconhecido não devolve linha nenhuma.
+ * Filtra como o PostgREST: eq(col, x) e in(col, [...]) casam pelo valor da linha.
+ * Sem filtro devolve tudo — é o que a listagem faz (pede os IDs e recebe a página).
  */
-function variantChain(columns: string) {
+function filteredChain(table: string, columns: string, rows: Row[], count: number | null) {
   const chain: Row = {};
   const self = () => chain;
-  let matched: Row[] = [];
-  const apply = (column: string, value: unknown) => {
-    if (column === "id") matched = VARIANT_ROWS.filter((r) => r.id === value);
-    if (column === "product_id") {
-      const ids = Array.isArray(value) ? value : [value];
-      matched = VARIANT_ROWS.filter((r) => ids.includes(r.product_id as string));
-    }
-  };
-  for (const method of ["eq", "neq", "ilike", "not", "order", "limit", "range"]) {
-    chain[method] = vi.fn((column: string, value: unknown) => {
-      if (method === "eq") apply(column, value);
-      return chain;
-    });
+  let matched = rows;
+  for (const method of ["neq", "ilike", "not", "order", "limit", "range"]) {
+    chain[method] = vi.fn(self);
   }
+  chain.eq = vi.fn((column: string, value: unknown) => {
+    matched = matched.filter((row) => row[column] === value);
+    return chain;
+  });
   chain.in = vi.fn((column: string, values: unknown[]) => {
-    if (column === "product_id") apply(column, values);
+    matched = matched.filter((row) => values.includes(row[column]));
     return chain;
   });
   chain.select = vi.fn(self);
@@ -197,7 +191,7 @@ function variantChain(columns: string) {
   chain.single = vi.fn(async () => ({ data: matched[0] ?? null, error: null }));
   chain.then = (resolve: (v: unknown) => unknown) =>
     Promise.resolve({ data: matched, error: null, count: matched.length }).then(resolve);
-  externalSelects.push({ table: "product_variants", columns });
+  externalSelects.push({ table, columns });
   return chain;
 }
 
@@ -222,12 +216,7 @@ vi.mock("@/lib/external-supabase", () => ({
           );
         }
         if (table === "product_variants") {
-          // `eq("id", x)` na consulta de `product_id` devolve `product_id` do id pedido.
-          if (columns.trim() === "product_id") {
-            idsAsked = [];
-            return variantLookupChain();
-          }
-          return makeChain(table, columns, VARIANT_ROWS, VARIANT_ROWS.length);
+          return filteredChain("product_variants", columns, VARIANT_ROWS, VARIANT_ROWS.length);
         }
         if (table === "print_area_techniques") {
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
@@ -236,8 +225,7 @@ vi.mock("@/lib/external-supabase", () => ({
           const requested = columns.split(",").map((c) => c.trim());
           // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
           if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          const ids = PUBLIC_PRODUCT_ROWS.filter((r) => idsAsked.includes(r.id as string));
-          return makeChain(table, columns, ids, ids.length);
+          return filteredChain("v_products_public", columns, PUBLIC_PRODUCT_ROWS, null);
         }
         if (table === "v_site_product_techniques") {
           return makeChain(table, columns, TECHNIQUE_ROWS, TECHNIQUE_ROWS.length);
