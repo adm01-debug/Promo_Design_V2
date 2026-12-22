@@ -184,25 +184,20 @@ function mergePublicProducts(products: DbProduct[], rows: ExternalPublicProductR
 /** Lê `v_products_public` para um conjunto de IDs. Falha da view não derruba a lista. */
 async function fetchPublicProductRows(ids: string[]): Promise<ExternalPublicProductRow[]> {
   if (ids.length === 0) return [];
-  let data: unknown = null;
-  let error: { message: string } | null = null;
   try {
-    const query = externalSupabase
+    const { data, error } = await externalSupabase
       .from("v_products_public")
       .select(PUBLIC_PRODUCT_COLUMNS)
       .in("id", ids);
-    const result = await query;
-    data = result.data;
-    error = result.error;
-  } catch (err) {
+    if (error) {
+      console.warn("[useProducts] View pública de produtos indisponível:", error.message);
+      return [];
+    }
+    return (data ?? []) as ExternalPublicProductRow[];
+  } catch {
     // A view também pode estar inacessível (chave anônima sem GRANT): não derruba o hook.
     return [];
   }
-  if (error) {
-    console.warn("[useProducts] View pública de produtos indisponível:", error.message);
-    return [];
-  }
-  return (data ?? []) as ExternalPublicProductRow[];
 }
 
 /** Agrupa variações por produto preservando a ordem de primeiro aparecimento. */
@@ -589,7 +584,8 @@ export function useProduct(productId: string | null) {
       }
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
       // Produto sem variação ativa: a view pública ainda traz nome, foto e categoria.
-      const [publicRow] = await fetchPublicProductRows(lookupIds);
+      const rows = await fetchPublicProductRows(lookupIds);
+      const [publicRow] = rows;
       if (publicRow) return publicProductRowToProduct(publicRow);
       // Produto real que o catálogo não conhece não vira produto de exemplo.
       return null;
