@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { externalSupabase } from "@/lib/external-supabase";
 import type { ExternalVariantListing, Json } from "@/lib/external-supabase-types";
+import type { ExternalProductTechniqueRow } from "@/lib/external-supabase-types";
 import { supabase } from "@/integrations/supabase/client";
 import type {
   DbProduct,
@@ -573,6 +574,40 @@ export function usePrintAreaTechniques(productId: string | null) {
       return [];
     },
     enabled: !!productId,
+  });
+}
+
+/**
+ * Técnicas de gravação que a origem libera para um produto.
+ *
+ * `print_area_techniques` só traz `tabela_preco_id`, e a tabela de preço não é
+ * legível para a chave anônima — por isso a lista de técnicas não chegava na tela.
+ * `v_site_product_techniques` é pública e resolve a técnica pelo **SKU** das
+ * variações; `v_personalization_techniques_public` dá nome e código.
+ */
+export function useProductTechniques(skus: string[]) {
+  const skuList = Array.from(new Set(skus.filter(Boolean))).sort();
+
+  return useQuery({
+    queryKey: ["product-techniques", skuList],
+    queryFn: async (): Promise<ExternalProductTechniqueRow[]> => {
+      if (skuList.length === 0) return [];
+      const { data, error } = await externalSupabase
+        .from("v_site_product_techniques")
+        .select(
+          "sku,tecnica,nome_amigavel,area,area_nome,cores_maximas,minimo_unidades,prazo_dias_uteis",
+        )
+        .in("sku", skuList)
+        .order("area")
+        .order("nome_amigavel");
+      if (error) {
+        console.warn("[useProducts] Técnicas do catálogo externo indisponíveis:", error.message);
+        return [];
+      }
+      return data ?? [];
+    },
+    enabled: skuList.length > 0,
+    staleTime: 10 * 60 * 1000,
   });
 }
 
