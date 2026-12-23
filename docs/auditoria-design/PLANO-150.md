@@ -115,7 +115,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor a 1366x768, 1440x900 e 1920x1080, o elemento `aside[aria-label="Painel de propriedades"]` tem `clientHeight` menor que `scrollHeight` e, rolando com a roda do mouse, o botão de exportar PNG do fim do painel aparece inteiro. Comando: `grep -c 'w-64 h-full bg-card' src/features/mockup/components/EditorRightPanel.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e005"></a>
 
