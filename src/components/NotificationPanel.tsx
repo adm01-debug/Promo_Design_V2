@@ -147,7 +147,7 @@ const NotificationItem = ({
   </motion.div>
 );
 
-const NotificationPanel = () => {
+const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
   const {
     notifications,
     unreadCount,
@@ -232,7 +232,7 @@ const NotificationPanel = () => {
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
       <PopoverTrigger asChild>
         <button
           aria-label={`Notificações${unreadCount > 0 ? ` (${unreadCount} não lidas)` : ""}`}

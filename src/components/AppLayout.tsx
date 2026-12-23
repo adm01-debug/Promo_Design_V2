@@ -11,6 +11,8 @@ import CommandPalette from "./CommandPalette";
 import OnboardingDialog from "./OnboardingDialog";
 import KeyboardShortcutsDialog from "./KeyboardShortcutsDialog";
 import OnboardingTour from "./OnboardingTour";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useServiceOrderRealtime } from "@/features/service-orders";
 
 const AppLayout = () => {
@@ -22,6 +24,10 @@ const AppLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const touchStartRef = useRef<number | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Trocar de tela fecha o menu do celular; a busca da URL conta: tocar num alerta já em /audit só muda ela
+  useEffect(() => setMobileOpen(false), [location.pathname, location.search]);
 
   useEffect(() => {
     const handleTouchStart = (e: TouchEvent) => {
@@ -93,38 +99,39 @@ const AppLayout = () => {
 
       {isMobile ? (
         <>
-          <button
-            onClick={() => setMobileOpen(true)}
+          <Button
+            ref={menuButtonRef}
+            variant="outline"
+            size="icon"
+            className="fixed top-3 left-3 z-50 h-11 w-11"
             aria-label="Abrir menu"
-            className="fixed top-3 left-3 z-50 w-10 h-10 rounded-lg bg-card border border-border flex items-center justify-center"
+            aria-expanded={mobileOpen}
+            aria-haspopup="dialog"
+            onClick={() => setMobileOpen(true)}
           >
-            <Menu className="w-5 h-5 text-foreground" />
-          </button>
+            <Menu className="h-4 w-4" aria-hidden="true" />
+          </Button>
 
-          <AnimatePresence>
-            {mobileOpen && (
-              <>
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="fixed inset-0 bg-background/70 z-40"
-                  onClick={() => setMobileOpen(false)}
-                />
-                <motion.div
-                  initial={{ x: -260 }}
-                  animate={{ x: 0 }}
-                  exit={{ x: -260 }}
-                  transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                  className="fixed left-0 top-0 z-50 h-screen"
-                >
-                  <div onClick={() => setMobileOpen(false)}>
-                    <AppSidebar />
-                  </div>
-                </motion.div>
-              </>
-            )}
-          </AnimatePresence>
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            {/* h-dvh: em tela com conteúdo mais largo que o aparelho, h-full passa da altura visível e esconde o Sair */}
+            <SheetContent
+              side="left"
+              className="h-dvh w-60 p-0"
+              aria-describedby={undefined}
+              onClick={(e) => {
+                // Tocar em um link fecha o menu, mesmo que seja o da tela já aberta
+                if ((e.target as HTMLElement).closest("a")) setMobileOpen(false);
+              }}
+              onCloseAutoFocus={(e) => {
+                // O botão fica fora do Sheet, então o foco volta a ele por aqui
+                e.preventDefault();
+                menuButtonRef.current?.focus();
+              }}
+            >
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <AppSidebar naGaveta />
+            </SheetContent>
+          </Sheet>
 
           <main id="main-content" className="flex-1 min-w-0 pt-14">
             <div className="p-4 flex items-center gap-4">

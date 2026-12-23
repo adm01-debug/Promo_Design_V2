@@ -2033,7 +2033,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 375x812, em / e em /mockup/service-orders: tocar em Magic Up abre os itens e o menu continua aberto; tocar no sino mostra o painel; tocar em Sair mostra a confirmação; tocar em Clientes abre a tela e fecha o menu. Com o menu aberto há 1 `[role=dialog]` com nome “Menu”, Esc fecha sem trocar de tela e o foco volta ao botão, que mede 44x44 px. Comando: `grep -c 'onClick={() =. setMobileOpen(false)}' src/components/AppLayout.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E002
-- Status: [ ]
+- Status: [x]
 
 <a id="e124"></a>
 
