@@ -20,7 +20,7 @@ export const BackButton = () => {
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom">
-        <p className="text-xs">Voltar (Esc)</p>
+        <p className="text-xs">Voltar</p>
       </TooltipContent>
     </Tooltip>
   );
