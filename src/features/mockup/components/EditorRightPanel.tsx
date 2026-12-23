@@ -197,7 +197,7 @@ const EditorRightPanel = () => {
 
   return (
     <aside
-      className="w-64 bg-card border-l border-border flex flex-col overflow-y-auto"
+      className="w-64 h-full bg-card border-l border-border flex flex-col overflow-y-auto"
       aria-label="Painel de propriedades"
     >
       {/* Product info */}
