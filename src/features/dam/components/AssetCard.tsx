@@ -36,7 +36,7 @@ export function AssetCard({
         asset.is_archived && "opacity-75",
       )}
     >
-      <div className="relative aspect-square bg-muted">
+      <div className="relative aspect-[4/3] bg-muted">
         <AssetThumbnail asset={asset} className="w-full h-full" />
         <Badge variant="secondary" className="absolute top-2 left-2 capitalize">
           {asset.asset_type}

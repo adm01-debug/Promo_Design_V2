@@ -47,7 +47,7 @@ export function AssetGridSkeleton({
       >
         {Array.from({ length: safeCount }).map((_, i) => (
           <div key={i} className="space-y-2">
-            <Skeleton className="aspect-square w-full" />
+            <Skeleton className="aspect-[4/3] w-full" />
             <Skeleton className="h-3 w-2/3" />
             <Skeleton className="h-3 w-1/3" />
           </div>

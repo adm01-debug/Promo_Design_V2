@@ -131,94 +131,97 @@ export default function DamLibraryPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <DamLibraryHeader
-        filters={filters}
-        canUpload={can(["owner", "admin", "designer"])}
-        onOpenUpload={() => setUploadOpen(true)}
-        onOpenActivity={() => setActivityOpen(true)}
-        onOpenBatchOcr={() => setBatchOcrOpen(true)}
-        onOpenReset={() => setResetOpen(true)}
-        quickPreview={quickPreview}
-        assets={assets}
-        clients={clients}
-        total={total}
-        ocrFilteredOut={0}
-        debouncedSearch={debouncedSearch}
-        organizationId={currentOrgId}
-      />
-
-      <div className="flex flex-wrap gap-3 items-center">
-        <div className="flex-1 min-w-[240px]">
-          <Input
-            placeholder="Buscar por nome ou conteúdo..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <div className="flex items-center gap-2">
-          <Toggle
-            pressed={includeArchived}
-            onPressedChange={setIncludeArchived}
-            size="sm"
-            variant="outline"
-          >
-            {includeArchived ? (
-              <ArchiveRestore className="w-4 h-4 mr-2" />
-            ) : (
-              <Archive className="w-4 h-4 mr-2" />
-            )}
-            Arquivados
-          </Toggle>
-          <ToggleGroup
-            type="single"
-            value={viewMode}
-            onValueChange={(v) => v && setViewMode(v as "grid" | "list")}
-            size="sm"
-          >
-            <ToggleGroupItem value="grid">
-              <LayoutGrid className="w-4 h-4" />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="list">
-              <List className="w-4 h-4" />
-            </ToggleGroupItem>
-          </ToggleGroup>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        {TYPES.map((t) => {
-          const active =
-            t.value === "all" ? assetTypes.length === 0 : assetTypes.includes(t.value as AssetType);
-          return (
-            <Badge
-              key={t.value}
-              variant={active ? "default" : "outline"}
-              className="cursor-pointer"
-              onClick={() =>
-                setAssetTypes(
-                  t.value === "all"
-                    ? []
-                    : assetTypes.includes(t.value as AssetType)
-                      ? assetTypes.filter((x) => x !== t.value)
-                      : [...assetTypes, t.value as AssetType],
-                )
-              }
-            >
-              {t.label}
-            </Badge>
-          );
-        })}
-      </div>
-
-      {availableTags.length > 0 && (
-        <TagFilter
-          availableTags={availableTags}
-          selected={tags}
-          onChange={setTags}
-          mode={tagsMode}
-          onModeChange={setTagsMode}
+      <div className="space-y-3">
+        <DamLibraryHeader
+          filters={filters}
+          canUpload={can(["owner", "admin", "designer"])}
+          onOpenUpload={() => setUploadOpen(true)}
+          onOpenActivity={() => setActivityOpen(true)}
+          onOpenBatchOcr={() => setBatchOcrOpen(true)}
+          onOpenReset={() => setResetOpen(true)}
+          quickPreview={quickPreview}
+          assets={assets}
+          clients={clients}
+          total={total}
+          ocrFilteredOut={0}
+          debouncedSearch={debouncedSearch}
+          organizationId={currentOrgId}
         />
-      )}
+
+        <div className="flex flex-wrap gap-3 items-center">
+          <div className="flex-1 min-w-[240px]">
+            <Input
+              placeholder="Buscar por nome ou conteúdo..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <Toggle
+              pressed={includeArchived}
+              onPressedChange={setIncludeArchived}
+              size="sm"
+              variant="outline"
+            >
+              {includeArchived ? (
+                <ArchiveRestore className="w-4 h-4 mr-2" />
+              ) : (
+                <Archive className="w-4 h-4 mr-2" />
+              )}
+              Arquivados
+            </Toggle>
+            <ToggleGroup
+              type="single"
+              value={viewMode}
+              onValueChange={(v) => v && setViewMode(v as "grid" | "list")}
+              size="sm"
+            >
+              <ToggleGroupItem value="grid">
+                <LayoutGrid className="w-4 h-4" />
+              </ToggleGroupItem>
+              <ToggleGroupItem value="list">
+                <List className="w-4 h-4" />
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {TYPES.map((t) => {
+            const active =
+              t.value === "all"
+                ? assetTypes.length === 0
+                : assetTypes.includes(t.value as AssetType);
+            return (
+              <Badge
+                key={t.value}
+                variant={active ? "default" : "outline"}
+                className="cursor-pointer"
+                onClick={() =>
+                  setAssetTypes(
+                    t.value === "all"
+                      ? []
+                      : assetTypes.includes(t.value as AssetType)
+                        ? assetTypes.filter((x) => x !== t.value)
+                        : [...assetTypes, t.value as AssetType],
+                  )
+                }
+              >
+                {t.label}
+              </Badge>
+            );
+          })}
+          {availableTags.length > 0 && (
+            <TagFilter
+              availableTags={availableTags}
+              selected={tags}
+              onChange={setTags}
+              mode={tagsMode}
+              onModeChange={setTagsMode}
+            />
+          )}
+        </div>
+      </div>
 
       <ActiveFiltersBar
         search={

@@ -78,17 +78,36 @@ export function DamLibraryHeader({
   };
 
   return (
-    <header className="flex items-center justify-between gap-4">
-      <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <FolderArchive className="w-6 h-6" />
-          Biblioteca de Assets
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Logos, artes, fotos e mockups da organização
-        </p>
+    <header className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <FolderArchive className="w-6 h-6 shrink-0" />
+            Biblioteca de Assets
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Logos, artes, fotos e mockups da organização
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {canUpload && (
+            <Button size="sm" onClick={onOpenUpload}>
+              <Plus className="w-4 h-4 mr-2" /> Novo asset
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            size="icon"
+            className="h-9 w-9"
+            onClick={onOpenReset}
+            aria-label="Redefinir preferências da biblioteca"
+            data-testid="dam-reset-preferences"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </Button>
+        </div>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {state.sort !== "created_desc" && state.sort !== "relevance" && (
           <Badge
             variant="outline"
@@ -191,20 +210,6 @@ export function DamLibraryHeader({
             Mostrar apenas resultados encontrados pelo texto interno (OCR)
           </TooltipContent>
         </Tooltip>
-        {canUpload && (
-          <Button onClick={onOpenUpload}>
-            <Plus className="w-4 h-4 mr-2" /> Novo asset
-          </Button>
-        )}
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={onOpenReset}
-          aria-label="Redefinir preferências da biblioteca"
-          data-testid="dam-reset-preferences"
-        >
-          <RotateCcw className="w-4 h-4" />
-        </Button>
       </div>
     </header>
   );

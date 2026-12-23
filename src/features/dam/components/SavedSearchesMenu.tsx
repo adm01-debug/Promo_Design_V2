@@ -271,7 +271,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       <TooltipProvider delayDuration={150}>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="default" aria-label="Filtros salvos">
+            <Button variant="outline" size="sm" aria-label="Filtros salvos">
               <Bookmark className="w-4 h-4 mr-2" />
               Filtros salvos
               {activeId && (
