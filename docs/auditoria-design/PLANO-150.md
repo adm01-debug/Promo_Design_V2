@@ -67,7 +67,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: No console, `document.documentElement.scrollWidth - innerWidth` vale 0 em /magicup/prompts, /dam/preview e /mockup/editor a 1366x768, em /dam/preview a 1920x1080 e em /mockup/compare a 375x812 com duas versões escolhidas. A faixa de categorias do Banco de Prompts continua rolando com a roda ou o toque. Comando: `grep -hE 'flex-1 min-w-0' src/components/AppLayout.tsx src/features/mockup/pages/MockupEditor.tsx src/features/dam/pages/DamPreviewPage.tsx | wc -l` devolve hoje `0` e deve devolver `4`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e002"></a>
 

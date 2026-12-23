@@ -575,7 +575,7 @@ const MockupEditor = () => {
           />
         )}
 
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 min-w-0 flex flex-col">
           <div
             className="h-10 bg-card border-b border-border flex items-center justify-between px-3"
             role="toolbar"

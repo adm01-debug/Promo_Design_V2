@@ -126,7 +126,7 @@ const AppLayout = () => {
             )}
           </AnimatePresence>
 
-          <main id="main-content" className="flex-1 pt-14">
+          <main id="main-content" className="flex-1 min-w-0 pt-14">
             <div className="p-4 flex items-center gap-4">
               <Breadcrumbs />
             </div>
@@ -149,7 +149,7 @@ const AppLayout = () => {
           <AppSidebar onCollapseChange={setCollapsed} />
           <main
             id="main-content"
-            className={`flex-1 transition-all ${collapsed ? "ml-16" : "ml-[240px]"}`}
+            className={`flex-1 min-w-0 transition-all ${collapsed ? "ml-16" : "ml-[240px]"}`}
           >
             <div className="p-4 pb-0 flex items-center gap-4">
               <Breadcrumbs />
