@@ -1791,7 +1791,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com a tabela de OS respondendo 500: /mockup/service-orders e o painel de OS mostram a mensagem e Tentar novamente, que refaz a busca, sem texto de vazio, 0 nem ✓; /mockup/service-order?edit=<id> não mostra campo editável nem Salvar, e Ctrl+S não grava. Com um id inexistente aparece OS não encontrada. Salvar uma OS nova continua mostrando o formulário, sem passar por essa mensagem. Com o navegador sem internet aparece o mesmo erro. Comando: `rg -l '<ErrorState' src/features/service-orders --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `3`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E070
-- Status: [ ]
+- Status: [x]
 
 <a id="e109"></a>
 
