@@ -3,7 +3,14 @@
  *
  * Fake fetch + fake sleep keep these deterministic: no real network.
  */
+<<<<<<< HEAD
 import { assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
+=======
+import {
+  assertEquals,
+  assertRejects,
+} from "https://deno.land/std@0.224.0/assert/mod.ts";
+>>>>>>> 1c314a78 (chore(design): isola o circuit breaker do bitrix e remove o codigo morto)
 
 import { bitrixCall } from "./bitrix-call.ts";
 import { CircuitBreaker, CircuitBreakerOpenError } from "./circuit-breaker.ts";

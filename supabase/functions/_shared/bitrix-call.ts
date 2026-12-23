@@ -88,4 +88,8 @@ export async function bitrixCall<T = unknown>(opts: BitrixCallOptions): Promise<
       clearTimeout(timer);
     }
   }, retry);
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 1c314a78 (chore(design): isola o circuit breaker do bitrix e remove o codigo morto)

@@ -197,4 +197,8 @@ export async function retryWithBackoff<T>(
   }
   // Unreachable — loop either returns or throws — but satisfies TS.
   throw lastError;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 1c314a78 (chore(design): isola o circuit breaker do bitrix e remove o codigo morto)
