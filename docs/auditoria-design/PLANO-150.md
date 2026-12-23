@@ -147,7 +147,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /clients a 375, 1024, 1366 e 1920 px, todo botão fica dentro da borda do próprio card e `document.documentElement.scrollWidth === innerWidth`. Com um cliente de nome e empresa de 80 caracteres, os botões de uma mesma fileira têm o mesmo topo. Abrir o menu do 1º card e escolher Editar abre o 1º cliente. Comando: `grep -c 'className="flex gap-2 pt-2"' src/features/clients/pages/ClientsPage.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e007"></a>
 
