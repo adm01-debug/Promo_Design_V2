@@ -175,7 +175,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, isFetching, refetch } = useQuery({
     queryKey: [
       "service-orders",
       user?.id,
@@ -237,7 +237,8 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
       const from = (page - 1) * pageSize;
       const to = from + pageSize - 1;
       const { data: rows, error, count } = await buildQuery().range(from, to);
-      if (error) throw error;
+      // PGRST103: página além do fim (link antigo com ?page=). É lista sem resultado, não falha.
+      if (error && error.code !== "PGRST103") throw error;
       return {
         orders: (rows ?? []).map(rowToOrder),
         total: count ?? 0,
@@ -441,6 +442,9 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
     total,
     totalPages,
     isLoading,
+    isError,
+    isFetching,
+    refetch,
     addOrder,
     updateOrder,
     updateStatus,

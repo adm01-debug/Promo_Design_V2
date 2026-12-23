@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -119,6 +120,10 @@ const ServiceOrderList = () => {
     orders: paginated,
     total,
     totalPages,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
     updateStatus,
     deleteOrder,
     addOrder,
@@ -134,11 +139,20 @@ const ServiceOrderList = () => {
   });
 
   // Also fetch total unfiltered count for display
-  const { total: allTotal } = useServiceOrders({ pageSize: 1 });
+  const {
+    total: allTotal,
+    isLoading: loadingTotal,
+    isError: totalError,
+    refetch: refetchTotal,
+  } = useServiceOrders({ pageSize: 1 });
 
   // Dataset completo com os mesmos filtros da tela, para o PDF nao truncar em
   // uma unica pagina nem ignorar produto/periodo.
-  const { orders: allFilteredOrders, isLoading: loadingAllFiltered } = useServiceOrders({
+  const {
+    orders: allFilteredOrders,
+    isLoading: loadingAllFiltered,
+    refetch: refetchAllFiltered,
+  } = useServiceOrders({
     fetchAll: true,
     search,
     status: statusFilter,
@@ -147,6 +161,17 @@ const ServiceOrderList = () => {
     dateFrom: dateFromIso,
     dateTo: dateToIso,
   });
+
+  /** Falha sem nada guardado para mostrar: vem antes do estado vazio. */
+  const semLista = isError && paginated.length === 0;
+  const semTotal = totalError && allTotal === 0;
+
+  // As três consultas caem juntas; refazer só a da lista deixaria o contador e o PDF sem dados.
+  const handleRetry = () => {
+    void refetch();
+    void refetchTotal();
+    void refetchAllFiltered();
+  };
 
   const handleChangeStatus = (id: string, status: OsStatus) => {
     try {
@@ -306,7 +331,11 @@ const ServiceOrderList = () => {
           <div>
             <h1 className="text-lg font-display font-bold text-foreground">Ordens de Serviço</h1>
             <p className="text-xs text-muted-foreground">
-              {total} de {allTotal} ordem(ns)
+              {isLoading || loadingTotal
+                ? "Carregando ordens…"
+                : semLista || semTotal
+                  ? "Total indisponível"
+                  : `${total} de ${allTotal} ordem(ns)`}
             </p>
           </div>
           <div className="flex gap-2">
@@ -453,8 +482,17 @@ const ServiceOrderList = () => {
 
       {/* List */}
       <div className="max-w-5xl mx-auto p-6">
-        {paginated.length === 0 ? (
-          allTotal === 0 ? (
+        {isLoading ? (
+          <div className="min-h-64" aria-busy="true" />
+        ) : semLista ? (
+          <ErrorState
+            size="page"
+            title="Não foi possível carregar as ordens de serviço"
+            onRetry={handleRetry}
+            retrying={isFetching}
+          />
+        ) : paginated.length === 0 ? (
+          allTotal === 0 && !(hasActiveFilters && (loadingTotal || semTotal)) ? (
             <EmptyState
               icon={FileText}
               title="Nenhuma ordem de serviço criada ainda"

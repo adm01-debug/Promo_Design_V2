@@ -13,7 +13,9 @@ import {
   Package,
   Clock,
 } from "lucide-react";
+import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   BarChart,
   Bar,
@@ -74,7 +76,7 @@ const CustomTooltip = ({
 };
 
 const ServiceOrderDashboard = () => {
-  const { orders } = useServiceOrders({ fetchAll: true });
+  const { orders, isLoading, isError, isFetching, refetch } = useServiceOrders({ fetchAll: true });
   const navigate = useNavigate();
 
   const metrics = useMemo(() => computeDashboardMetrics(orders), [orders]);
@@ -86,24 +88,61 @@ const ServiceOrderDashboard = () => {
     { key: "cancelada", icon: <Package className="w-5 h-5" /> },
   ];
 
+  /** Falha sem nada guardado para mostrar: nunca vira zero nem "nenhuma atrasada". */
+  const semDados = isError && orders.length === 0;
+
+  const header = (
+    <div className="px-6 pt-6 pb-2 flex items-center justify-between">
+      <div>
+        <h1 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-primary" />
+          Dashboard — Ordens de Serviço
+        </h1>
+        {!semDados && (
+          <p className="text-xs text-muted-foreground mt-1">
+            {isLoading
+              ? "Carregando ordens…"
+              : `${orders.length} ordem(ns) registrada(s) • ${metrics.totalQty.toLocaleString("pt-BR")} peças no total`}
+          </p>
+        )}
+      </div>
+      <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-orders")}>
+        Ver Todas <ArrowRight className="w-3.5 h-3.5" />
+      </Button>
+    </div>
+  );
+
+  if (semDados || isLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        {header}
+        {semDados ? (
+          <ErrorState
+            size="page"
+            title="Não foi possível carregar o painel de OS"
+            onRetry={() => void refetch()}
+            retrying={isFetching}
+          />
+        ) : (
+          <div className="px-6 py-4 space-y-6" aria-busy="true">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {statusCards.map(({ key }) => (
+                <Skeleton key={key} className="h-32 rounded-lg" />
+              ))}
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <Skeleton className="h-72 rounded-lg" />
+              <Skeleton className="h-72 rounded-lg lg:col-span-2" />
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="px-6 pt-6 pb-2 flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-primary" />
-            Dashboard — Ordens de Serviço
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            {orders.length} ordem(ns) registrada(s) • {metrics.totalQty.toLocaleString("pt-BR")}{" "}
-            peças no total
-          </p>
-        </div>
-        <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-orders")}>
-          Ver Todas <ArrowRight className="w-3.5 h-3.5" />
-        </Button>
-      </div>
+      {header}
 
       <div className="px-6 py-4 space-y-6">
         {/* Status Cards */}

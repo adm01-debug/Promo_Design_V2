@@ -21,8 +21,12 @@ import {
   CheckCircle2,
   Eye,
   Download,
+  ChevronLeft,
 } from "lucide-react";
+import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -59,11 +63,17 @@ const ServiceOrder = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { addOrder, getOrder, updateOrder } = useServiceOrders({ fetchAll: true });
+  const { addOrder, getOrder, updateOrder, isLoading, isError, isFetching, refetch } =
+    useServiceOrders({ fetchAll: true });
   const { uploadFile } = useFileUpload();
   const [uploading, setUploading] = useState(false);
   const editId = searchParams.get("edit");
   const existingOrder = editId ? getOrder(editId) : null;
+  // OS que já está no formulário: a recém-salva não passa por "não encontrada"
+  // enquanto a lista se atualiza.
+  const [abertaId, setAbertaId] = useState<string | null>(null);
+  /** O endereço pede uma OS que ainda não temos: nada de formulário em branco editável. */
+  const semOrdem = !!editId && !existingOrder && abertaId !== editId;
   const [saved, setSaved] = useState(!!existingOrder);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
@@ -86,6 +96,7 @@ const ServiceOrder = () => {
   useEffect(() => {
     if (existingOrder && !loadedRef.current) {
       loadedRef.current = true;
+      setAbertaId(existingOrder.id);
       setForm({
         osNumber: existingOrder.osNumber,
         date: existingOrder.date,
@@ -379,6 +390,7 @@ const ServiceOrder = () => {
           ...formWithoutMeta
         } = form as typeof form & { lockVersion?: number; deletedAt?: string | null };
         const newOrder = await addOrder(formWithoutMeta);
+        setAbertaId(newOrder.id);
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
         toast.success("Ordem de Serviço salva!");
         setSaved(true);
@@ -465,16 +477,16 @@ const ServiceOrder = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "s") {
         e.preventDefault();
-        if (!saved) handleSave();
+        if (!semOrdem && !saved) handleSave();
       }
       if ((e.ctrlKey || e.metaKey) && e.key === "p") {
         e.preventDefault();
-        handlePrint();
+        if (!semOrdem) handlePrint();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleSave, handlePrint, saved]);
+  }, [handleSave, handlePrint, saved, semOrdem]);
 
   const fieldError = (field: string) =>
     errors[field] ? (
@@ -486,6 +498,48 @@ const ServiceOrder = () => {
         {errors[field]}
       </motion.p>
     ) : null;
+
+  if (semOrdem) {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="sticky top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-3 flex items-center gap-3">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => navigate("/mockup/service-orders")}
+            aria-label="Voltar para a lista de ordens"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </Button>
+          <h1 className="text-base font-display font-bold text-foreground">Ordem de Serviço</h1>
+        </div>
+        <div className="w-full max-w-4xl mx-auto p-4 md:p-6 space-y-6">
+          {isLoading || isFetching ? (
+            <>
+              <Skeleton className="h-48 rounded-lg" />
+              <Skeleton className="h-48 rounded-lg" />
+              <Skeleton className="h-48 rounded-lg" />
+            </>
+          ) : isError ? (
+            <ErrorState
+              size="page"
+              title="Não foi possível abrir a OS"
+              onRetry={() => void refetch()}
+              retrying={isFetching}
+            />
+          ) : (
+            <EmptyState
+              icon={FileText}
+              title="OS não encontrada"
+              description="Ela pode ter sido excluída."
+              actionLabel="Ver ordens de serviço"
+              actionPath="/mockup/service-orders"
+            />
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">

@@ -83,7 +83,10 @@ const ClientApprovalPage = lazyWithRetry(
   () => import("./features/mockup/pages/ClientApprovalPage"),
 );
 
-const queryClient = new QueryClient();
+// "always": sem internet a consulta falha e a tela mostra o erro, em vez de ficar parada e parecer vazia.
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { networkMode: "always", refetchOnReconnect: true } },
+});
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
