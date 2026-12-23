@@ -251,7 +251,6 @@ const ORFAOS_PERMITIDOS = [
   // gerenciados por components.json: o CLI do shadcn os reinstala.
   "src/components/ui/accordion.tsx",
   "src/components/ui/aspect-ratio.tsx",
-  "src/components/ui/avatar.tsx",
   "src/components/ui/carousel.tsx",
   "src/components/ui/chart.tsx",
   "src/components/ui/drawer.tsx",
