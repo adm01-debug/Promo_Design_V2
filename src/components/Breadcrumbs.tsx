@@ -1,7 +1,6 @@
-import { useLocation, Link, useNavigate } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import { BackButton } from "./BackButton";
-import { useEffect } from "react";
 
 const LABEL_MAP: Record<string, string> = {
   "": "Dashboard",
@@ -28,25 +27,7 @@ const LABEL_MAP: Record<string, string> = {
 
 const Breadcrumbs = () => {
   const location = useLocation();
-  const navigate = useNavigate();
   const segments = location.pathname.split("/").filter(Boolean);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        const target = e.target as HTMLElement;
-        if (
-          target?.tagName === "INPUT" ||
-          target?.tagName === "TEXTAREA" ||
-          target?.isContentEditable
-        )
-          return;
-        navigate(-1);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [navigate]);
 
   if (segments.length === 0) return null;
 

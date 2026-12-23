@@ -31,7 +31,7 @@ export function usePreviewShortcuts({
       const tag = target?.tagName;
       const inEditable = tag === "INPUT" || tag === "TEXTAREA" || target?.isContentEditable;
 
-      if (detailAsset) return;
+      if (detailAsset || e.defaultPrevented) return;
 
       if (e.key === "Escape") {
         if (inEditable && target) {

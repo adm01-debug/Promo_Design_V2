@@ -2017,7 +2017,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px, abrir e fechar com Esc: menu “…” e exclusão em /mockup/service-orders, lista de técnica em /mockup/service-order, janela Novo cliente em /clients e painel de notificações. Nas 5 vezes a camada fecha e o endereço não muda. Em /mockup/editor e /video/new, Esc com nada aberto não troca de tela. Em /dam/preview, Esc com um menu aberto só fecha o menu, e com nada aberto volta à Biblioteca. Comando: `grep -c '"Escape"' src/components/Breadcrumbs.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e123"></a>
 
