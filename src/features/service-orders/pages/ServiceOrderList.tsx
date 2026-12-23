@@ -395,7 +395,7 @@ const ServiceOrderList = () => {
         {/* Advanced filters: product + creation date range — all URL-synced */}
         <div className="flex flex-wrap items-end gap-2 mt-3">
           <div className="flex flex-col">
-            <label className="text-[10px] font-mono text-muted-foreground uppercase mb-1">
+            <label className="text-caption font-mono text-muted-foreground uppercase mb-1">
               Produto
             </label>
             <div className="relative">
@@ -409,7 +409,7 @@ const ServiceOrderList = () => {
             </div>
           </div>
           <div className="flex flex-col">
-            <label className="text-[10px] font-mono text-muted-foreground uppercase mb-1">
+            <label className="text-caption font-mono text-muted-foreground uppercase mb-1">
               Criada de
             </label>
             <Popover>
@@ -438,7 +438,7 @@ const ServiceOrderList = () => {
             </Popover>
           </div>
           <div className="flex flex-col">
-            <label className="text-[10px] font-mono text-muted-foreground uppercase mb-1">
+            <label className="text-caption font-mono text-muted-foreground uppercase mb-1">
               Criada até
             </label>
             <Popover>
@@ -535,7 +535,7 @@ const ServiceOrderList = () => {
                             </span>
                             <Badge
                               variant="outline"
-                              className={`${cfg.bg} ${cfg.color} border-0 text-[10px]`}
+                              className={`${cfg.bg} ${cfg.color} border-0 text-caption whitespace-nowrap`}
                             >
                               {cfg.label}
                             </Badge>
@@ -556,7 +556,7 @@ const ServiceOrderList = () => {
                               <span className="hidden md:inline">{order.technique}</span>
                             )}
                           </div>
-                          <div className="flex items-center gap-4 text-[10px] text-muted-foreground/60 mt-1">
+                          <div className="flex flex-wrap items-center gap-x-4 text-caption text-muted-foreground/60 mt-1">
                             <span className="flex items-center gap-1">
                               <Calendar className="w-3 h-3" />
                               Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}

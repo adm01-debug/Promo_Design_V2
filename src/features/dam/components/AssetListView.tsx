@@ -103,14 +103,14 @@ export function AssetListView({
                 </div>
                 <div className="flex items-center gap-1 mt-1">
                   {a.is_archived && (
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-caption">
                       Arquivado
                     </Badge>
                   )}
                   {a.ocr_match && (
                     <Badge
                       variant="default"
-                      className="text-[10px] gap-1 px-1.5 py-0"
+                      className="text-caption gap-1 px-2 py-0.5"
                       title="Encontrado pelo texto interno (OCR)"
                     >
                       <ScanText className="w-3 h-3" /> OCR
@@ -132,7 +132,7 @@ export function AssetListView({
               <TableCell>
                 <div className="flex flex-wrap gap-1">
                   {a.tags.slice(0, 3).map((t) => (
-                    <Badge key={t} variant="outline" className="text-[10px] px-1.5 py-0">
+                    <Badge key={t} variant="outline" className="text-caption px-2 py-0.5">
                       {t}
                     </Badge>
                   ))}

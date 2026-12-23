@@ -160,7 +160,7 @@ export function DbHealthPanel() {
                   <span className="text-muted-foreground text-xs"> / {h.connections.max}</span>
                 ) : null}
               </div>
-              <div className="text-[10px] text-muted-foreground mt-0.5">
+              <div className="text-caption text-muted-foreground mt-0.5">
                 {h.connections.active} ativas · {h.connections.idle} idle
                 {idleInTxn > 0 ? ` · ${idleInTxn} idle-txn` : ""}
               </div>
@@ -187,7 +187,7 @@ export function DbHealthPanel() {
               >
                 {h.deadlocks.toLocaleString("pt-BR")}
               </div>
-              <div className="text-[10px] text-muted-foreground mt-0.5">acumulado desde boot</div>
+              <div className="text-caption text-muted-foreground mt-0.5">acumulado desde boot</div>
             </div>
 
             <div className="p-2.5 rounded-md border">
@@ -197,7 +197,7 @@ export function DbHealthPanel() {
               >
                 {h.xact_rollback.toLocaleString("pt-BR")}
               </div>
-              <div className="text-[10px] text-muted-foreground mt-0.5">
+              <div className="text-caption text-muted-foreground mt-0.5">
                 {rollbackPct.toFixed(2)}% do total
               </div>
             </div>
@@ -216,7 +216,7 @@ export function DbHealthPanel() {
               <div className={`text-sm font-mono font-semibold mt-0.5 ${longestTxnColor}`}>
                 {longestTxnMs > 0 ? formatDuration(longestTxnMs) : "—"}
               </div>
-              <div className="text-[10px] text-muted-foreground mt-0.5">
+              <div className="text-caption text-muted-foreground mt-0.5">
                 idade da transação aberta
               </div>
             </div>
@@ -226,7 +226,7 @@ export function DbHealthPanel() {
               <div className="text-sm font-mono font-semibold mt-0.5">
                 {formatBytes(h.temp_bytes)}
               </div>
-              <div className="text-[10px] text-muted-foreground mt-0.5">
+              <div className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Uso de disco temporário (queries que estouraram work_mem)
               </div>
             </div>

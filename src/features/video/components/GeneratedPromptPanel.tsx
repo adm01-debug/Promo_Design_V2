@@ -42,7 +42,7 @@ export function GeneratedPromptPanel({
             <Button
               size="sm"
               variant="ghost"
-              className="h-7 gap-1 px-2 text-[10px]"
+              className="h-8 gap-2 text-caption px-3"
               onClick={() => onOverrideChange(null)}
             >
               <RotateCcw className="h-3 w-3" aria-hidden />
@@ -52,7 +52,7 @@ export function GeneratedPromptPanel({
           <Button
             size="sm"
             variant="ghost"
-            className="h-7 gap-1 px-2 text-[10px]"
+            className="h-8 gap-2 text-caption px-3"
             onClick={handleCopy}
             aria-label="Copiar prompt"
           >
@@ -73,7 +73,7 @@ export function GeneratedPromptPanel({
         className="h-32 w-full resize-none rounded-lg border border-border bg-surface-2 p-3 font-mono text-[11px] leading-relaxed text-foreground focus:border-primary focus:outline-none"
       />
 
-      <p className="text-[10px] text-muted-foreground">
+      <p className="text-caption leading-[18px] text-muted-foreground">
         {isEdited
           ? "Prompt editado manualmente — as seleções acima não o atualizam mais."
           : "Atualizado automaticamente conforme suas escolhas. Edite para assumir o controle."}

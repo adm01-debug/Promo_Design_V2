@@ -44,7 +44,7 @@ function VersionPane({ asset, label }: { asset: Asset | null; label: string }) {
   return (
     <div className="flex flex-col gap-2 min-w-0">
       <div className="flex items-center justify-between gap-2">
-        <Badge variant="outline" className="text-[10px]">
+        <Badge variant="outline" className="text-caption">
           {label}
         </Badge>
         {asset && (

@@ -62,7 +62,7 @@ const CharacterCreator = ({
       </p>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
         Nome do Personagem
       </label>
       <input
@@ -74,7 +74,7 @@ const CharacterCreator = ({
       />
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
         Estilo Visual
       </label>
       <div className="grid grid-cols-3 gap-2">
@@ -86,13 +86,13 @@ const CharacterCreator = ({
           >
             <div className="text-2xl mb-1">{style.emoji}</div>
             <div className="text-xs font-semibold text-foreground">{style.label}</div>
-            <div className="text-[10px] text-muted-foreground">{style.desc}</div>
+            <div className="text-caption text-muted-foreground">{style.desc}</div>
           </button>
         ))}
       </div>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
         Traços de Personalidade
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -100,7 +100,7 @@ const CharacterCreator = ({
           <button
             key={trait}
             onClick={() => toggleItem(newTraits, trait, setNewTraits)}
-            className={`px-3 py-1.5 rounded-full text-[10px] border transition-all ${newTraits.includes(trait) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
+            className={`px-3 py-1.5 rounded-full text-caption border transition-all ${newTraits.includes(trait) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {trait}
           </button>
@@ -108,7 +108,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
         Figurinos
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -116,7 +116,7 @@ const CharacterCreator = ({
           <button
             key={outfit}
             onClick={() => toggleItem(newOutfits, outfit, setNewOutfits)}
-            className={`px-3 py-1.5 rounded-full text-[10px] border transition-all ${newOutfits.includes(outfit) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
+            className={`px-3 py-1.5 rounded-full text-caption border transition-all ${newOutfits.includes(outfit) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {outfit}
           </button>
@@ -124,7 +124,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
         Poses com Produto
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -132,7 +132,7 @@ const CharacterCreator = ({
           <button
             key={pose}
             onClick={() => toggleItem(newPoses, pose, setNewPoses)}
-            className={`px-3 py-1.5 rounded-full text-[10px] border transition-all ${newPoses.includes(pose) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
+            className={`px-3 py-1.5 rounded-full text-caption border transition-all ${newPoses.includes(pose) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {pose}
           </button>
@@ -141,10 +141,10 @@ const CharacterCreator = ({
     </div>
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+        <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
           Consistência do Personagem
         </label>
-        <span className="text-[10px] font-mono text-primary">{consistency}%</span>
+        <span className="text-caption font-mono text-primary">{consistency}%</span>
       </div>
       <Slider
         value={[consistency]}

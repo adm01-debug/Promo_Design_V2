@@ -61,7 +61,7 @@ export function BrandAdherenceGauge({
           <span className={cn("font-mono text-2xl font-semibold tabular-nums", tone.text)}>
             {result.score}
           </span>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+          <span className="text-caption uppercase tracking-wider text-muted-foreground">
             {tone.label}
           </span>
         </div>

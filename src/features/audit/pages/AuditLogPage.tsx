@@ -191,7 +191,7 @@ const AuditLogPage = () => {
             <TooltipTrigger asChild>
               <Badge
                 variant="outline"
-                className="hidden md:inline-flex items-center gap-1 font-mono text-[10px] cursor-help"
+                className="hidden md:inline-flex items-center gap-1 px-2 font-mono text-caption cursor-help"
                 aria-label="Atalhos de teclado disponíveis nesta tela"
               >
                 <Keyboard className="h-3 w-3" />/ · Esc · g a

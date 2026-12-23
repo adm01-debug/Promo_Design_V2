@@ -88,7 +88,7 @@ const ArtUploadField = ({
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-foreground truncate">{artFile}</p>
-              <p className="text-[10px] text-muted-foreground mt-1">
+              <p className="text-caption text-muted-foreground mt-1">
                 {showPreview
                   ? "Preview da arte carregada"
                   : "Arte no Storage (preview indisponível)"}
@@ -119,7 +119,7 @@ const ArtUploadField = ({
           <FileImage className="w-8 h-8 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-foreground truncate">{artFile}</p>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-caption text-muted-foreground">
               Arquivo sem preview (formato não-imagem)
             </p>
           </div>
@@ -146,7 +146,7 @@ const ArtUploadField = ({
         >
           <Upload className="w-8 h-8 text-muted-foreground/40 group-hover:text-primary/60 transition-colors mb-2" />
           <p className="text-sm text-muted-foreground">Arraste a arte ou clique para selecionar</p>
-          <p className="text-[10px] text-muted-foreground/60 mt-1">
+          <p className="text-caption leading-[18px] text-muted-foreground/60 mt-1">
             PNG, JPG, SVG, AI, PDF, EPS — upload na nuvem ☁️
           </p>
         </div>

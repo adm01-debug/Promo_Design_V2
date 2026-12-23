@@ -48,7 +48,7 @@ function ColorSwatch({ hex, name }: { hex: string; name?: string }) {
       />
       <div className="min-w-0 flex-1">
         {name && <div className="text-xs font-medium truncate">{name}</div>}
-        <div className="text-[10px] font-mono uppercase text-muted-foreground">{hex}</div>
+        <div className="text-caption font-mono uppercase text-muted-foreground">{hex}</div>
       </div>
     </div>
   );
@@ -266,7 +266,9 @@ export function BrandGuidelinesInferDialog({
                           </span>
                           {f.usage && <span className="text-muted-foreground">{f.usage}</span>}
                           {f.source && (
-                            <span className="text-[10px] text-muted-foreground/80">{f.source}</span>
+                            <span className="text-caption text-muted-foreground/80">
+                              {f.source}
+                            </span>
                           )}
                         </div>
                       </label>
@@ -404,7 +406,7 @@ function DiffSection({
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <h4 className="text-sm font-semibold">{title}</h4>
-          <Badge variant="secondary" className="text-[10px]">
+          <Badge variant="secondary" className="text-caption">
             {selectedCount}/{proposalCount}
           </Badge>
         </div>
@@ -421,13 +423,13 @@ function DiffSection({
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="rounded-md border border-border/60 bg-muted/20 p-3">
-          <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-2">
+          <div className="text-caption uppercase tracking-wide text-muted-foreground mb-2">
             Atual ({currentCount})
           </div>
           {currentRender}
         </div>
         <div className="rounded-md border border-primary/40 bg-primary/5 p-3">
-          <div className="text-[10px] uppercase tracking-wide text-primary mb-2 flex items-center gap-1">
+          <div className="text-caption uppercase tracking-wide text-primary mb-2 flex items-center gap-1">
             <Sparkles className="w-3 h-3" /> Proposta ({proposalCount})
           </div>
           {proposalRender}

@@ -392,7 +392,7 @@ const ClientApprovalPage = () => {
                 </div>
                 {/* Fora do quadro escalado: o texto da validade não encolhe no celular. */}
                 {data.expires_at && (
-                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-caption font-mono text-muted-foreground flex items-center gap-1">
                     <Clock className="w-3 h-3" aria-hidden="true" />
                     Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
                   </span>

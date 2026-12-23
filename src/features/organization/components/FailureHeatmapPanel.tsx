@@ -58,7 +58,7 @@ export function FailureHeatmapPanel() {
         <h3 className="text-sm font-semibold flex items-center gap-2">
           <Flame className="h-4 w-4 text-muted-foreground" /> Heatmap de falhas (dia × hora)
         </h3>
-        <span className="text-[10px] text-muted-foreground font-mono">
+        <span className="text-caption text-muted-foreground font-mono">
           {totalErr} erro(s) em {totalRuns} execução(ões)
         </span>
       </div>
@@ -84,7 +84,7 @@ export function FailureHeatmapPanel() {
           </div>
           {grid.map((row, dow) => (
             <div key={dow} className="flex items-center gap-1">
-              <span className="w-7 text-[10px] font-mono text-muted-foreground">{DAYS[dow]}</span>
+              <span className="w-7 text-caption font-mono text-muted-foreground">{DAYS[dow]}</span>
               {row.map((n, h) => (
                 <div
                   key={h}
@@ -94,7 +94,7 @@ export function FailureHeatmapPanel() {
               ))}
             </div>
           ))}
-          <div className="flex items-center gap-2 pt-2 text-[10px] text-muted-foreground">
+          <div className="flex items-center gap-2 pt-2 text-caption text-muted-foreground">
             <span>Menos</span>
             <div className="w-3 h-3 rounded-sm bg-muted/30" />
             <div className="w-3 h-3 rounded-sm bg-destructive/30" />

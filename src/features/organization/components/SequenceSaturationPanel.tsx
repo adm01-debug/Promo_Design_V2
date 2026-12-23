@@ -43,7 +43,7 @@ export function SequenceSaturationPanel() {
         <CardTitle className="flex items-center gap-2 text-lg">
           <Hash className="h-4 w-4" /> Saturação de sequências
           {alerts.length > 0 && (
-            <Badge variant="outline" className="text-[10px] border-amber-500/40 text-amber-500">
+            <Badge variant="outline" className="text-caption border-amber-500/40 text-amber-500">
               {alerts.length} em risco
             </Badge>
           )}
@@ -72,7 +72,7 @@ export function SequenceSaturationPanel() {
                 <div className="flex flex-col min-w-0 flex-1">
                   <span className="font-mono truncate">{r.sequence_name}</span>
                   {r.owned_table && (
-                    <span className="text-[10px] text-muted-foreground truncate">
+                    <span className="text-caption text-muted-foreground truncate">
                       {r.owned_table}.{r.owned_column}
                     </span>
                   )}
@@ -87,7 +87,7 @@ export function SequenceSaturationPanel() {
                 </div>
               </div>
             ))}
-            <p className="text-[10px] text-muted-foreground pt-2">
+            <p className="text-caption leading-[18px] text-muted-foreground pt-2">
               Sequências acima de 70% devem ser migradas para{" "}
               <code className="font-mono">bigint</code> antes do overflow.
             </p>

@@ -170,12 +170,12 @@ export function MaintenanceDurationPanel() {
               <Card key={src} className="p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono">{SOURCE_LABELS[src]}</span>
-                  <span className="text-[10px] text-muted-foreground font-mono">
+                  <span className="text-caption text-muted-foreground font-mono">
                     {s?.count ?? 0} execuções
                   </span>
                 </div>
                 {!s || s.count === 0 ? (
-                  <p className="text-[10px] text-muted-foreground">Sem dados no período.</p>
+                  <p className="text-caption text-muted-foreground">Sem dados no período.</p>
                 ) : (
                   <div className="grid grid-cols-5 gap-1 text-center">
                     {[

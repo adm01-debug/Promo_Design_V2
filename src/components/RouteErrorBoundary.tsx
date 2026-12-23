@@ -65,7 +65,7 @@ class RouteErrorBoundary extends Component<Props, State> {
               Limpar Cache
             </Button>
           </div>
-          <p className="text-[10px] text-muted-foreground font-mono mt-4">
+          <p className="text-caption text-muted-foreground font-mono mt-4">
             Código do erro: {this.state.error?.name || "UnknownError"}
           </p>
         </div>

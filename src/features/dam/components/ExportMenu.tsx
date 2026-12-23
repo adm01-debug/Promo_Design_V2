@@ -376,7 +376,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           Fila
           <Badge
             variant={runningCount > 0 ? "default" : "secondary"}
-            className="h-4 px-1 text-[10px] tabular-nums"
+            className="h-5 px-2 text-caption tabular-nums"
           >
             {runningCount > 0 ? `${runningCount}/${queueCount}` : queueCount}
           </Badge>
@@ -451,7 +451,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           >
             <Settings2 className="w-4 h-4" />
             <span className="flex-1">Configurar colunas…</span>
-            <span className="text-[10px]">
+            <span className="text-caption">
               {csvColumns.length}/{CSV_COLUMNS.length}
             </span>
           </DropdownMenuItem>

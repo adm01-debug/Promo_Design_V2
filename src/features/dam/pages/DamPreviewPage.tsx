@@ -361,7 +361,9 @@ export default function DamPreviewPage() {
             </div>
             <div>
               <h1 className="font-bold text-sm leading-none">Pré-visualização</h1>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Navegue e compare assets</p>
+              <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
+                Navegue e compare assets
+              </p>
             </div>
           </div>
         </div>
@@ -371,7 +373,7 @@ export default function DamPreviewPage() {
               <TooltipTrigger asChild>
                 <Badge
                   variant="outline"
-                  className="hidden lg:flex items-center gap-1 font-mono text-[10px] opacity-60"
+                  className="hidden lg:flex items-center gap-1 font-mono text-caption opacity-60"
                 >
                   <Keyboard className="h-3 w-3" /> M · Espaço · Enter
                 </Badge>
@@ -400,7 +402,7 @@ export default function DamPreviewPage() {
           >
             <Layers className="h-4 w-4" /> {compareMode ? "Comparando" : "Comparar"}
             {compare.selectedIds.length > 0 && (
-              <Badge variant="secondary" className="h-4 px-1 min-w-[1.25rem] text-[10px] ml-0.5">
+              <Badge variant="secondary" className="h-5 px-2 min-w-[1.25rem] text-caption ml-0.5">
                 {compare.selectedIds.length}
               </Badge>
             )}

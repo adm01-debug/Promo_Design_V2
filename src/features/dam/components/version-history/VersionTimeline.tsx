@@ -167,18 +167,18 @@ export function VersionTimeline({
                             <div className="flex items-center gap-2">
                               <Badge
                                 variant={isCurrent ? "default" : "secondary"}
-                                className="text-[10px] shrink-0"
+                                className="text-caption shrink-0"
                               >
                                 v{v.version}
                               </Badge>
                               <span className="font-medium text-sm truncate">{v.name}</span>
                               {isCurrent && (
-                                <Badge variant="default" className="text-[10px]">
+                                <Badge variant="default" className="text-caption">
                                   atual
                                 </Badge>
                               )}
                               {isSelected && !isCurrent && (
-                                <Badge variant="outline" className="text-[10px]">
+                                <Badge variant="outline" className="text-caption">
                                   aberta
                                 </Badge>
                               )}

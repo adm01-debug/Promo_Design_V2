@@ -17,7 +17,7 @@ const UnboxingAnimation = ({ productImage }: { productImage: string }) => {
         animate={{ y: "-100%" }}
         transition={{ duration: 1.2, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <span className="text-[10px] font-mono text-muted-foreground">📦</span>
+        <span className="text-caption font-mono text-muted-foreground">📦</span>
       </motion.div>
       <motion.div
         className="absolute bottom-0 left-0 right-0 h-1/2 bg-surface-2 border-t border-border z-20"

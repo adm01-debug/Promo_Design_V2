@@ -171,7 +171,7 @@ const MockupDrafts = () => {
                     <Package className="w-8 h-8 text-muted-foreground/40" />
                   )}
                   {draft.isTemplate && (
-                    <span className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-[10px] font-medium px-2 py-0.5 rounded-md">
+                    <span className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
                       <Star className="w-3 h-3" /> Template
                     </span>
                   )}
@@ -179,7 +179,7 @@ const MockupDrafts = () => {
                 <div className="p-3">
                   <h3 className="text-sm font-semibold text-foreground truncate">{draft.name}</h3>
                   {draft.productName && (
-                    <p className="text-[10px] text-muted-foreground truncate">
+                    <p className="text-caption text-muted-foreground line-clamp-2">
                       {draft.productName}
                     </p>
                   )}

@@ -182,7 +182,7 @@ const MockupCanvas = ({
           </button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
           <span
-            className="text-[10px] font-mono text-muted-foreground"
+            className="text-caption font-mono text-muted-foreground"
             aria-label={`Área de impressão: ${selectedArea.location_name}`}
           >
             {selectedArea.location_name} ({selectedArea.max_width}×{selectedArea.max_height}cm)
@@ -398,7 +398,7 @@ const MockupCanvas = ({
                 aria-label="Upload de logo"
               >
                 <Upload className="w-6 h-6 text-primary/60 mb-1" aria-hidden="true" />
-                <span className="text-[10px] text-primary/60 font-mono">Soltar logo aqui</span>
+                <span className="text-caption text-primary/60 font-mono">Soltar logo aqui</span>
                 <span className="text-[8px] text-muted-foreground mt-1">ou clique para upload</span>
               </button>
             )}

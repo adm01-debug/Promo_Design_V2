@@ -183,21 +183,21 @@ function RuleSection({
             </div>
             <div className="flex flex-wrap gap-1">
               {(r.actions.length === 0 ? ["qualquer ação"] : r.actions).map((a) => (
-                <Badge key={a} variant="secondary" className="text-[10px]">
+                <Badge key={a} variant="secondary" className="text-caption">
                   {a}
                 </Badge>
               ))}
               {r.table_names.map((t) => (
-                <Badge key={t} variant="outline" className="text-[10px]">
+                <Badge key={t} variant="outline" className="text-caption">
                   {t}
                 </Badge>
               ))}
               {r.value_key && (
-                <Badge variant="outline" className="text-[10px]">
+                <Badge variant="outline" className="text-caption">
                   {r.value_key} ⊃ {r.value_query}
                 </Badge>
               )}
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-caption">
                 {r.recipients_mode === "organization"
                   ? "👥 toda a organização"
                   : r.recipients_mode === "users"

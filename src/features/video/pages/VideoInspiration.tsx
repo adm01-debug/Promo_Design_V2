@@ -65,7 +65,7 @@ const RecipeCard = ({
           <div className="flex items-center gap-1.5 shrink-0">
             {affinity && affinity.score > 0 && (
               <span
-                className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-primary/15 text-primary font-medium"
+                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-primary/15 text-primary font-medium"
                 title={`Afinidade com o cliente: ${affinity.reasons.join("; ")}`}
               >
                 <Target className="w-3 h-3" aria-hidden="true" />
@@ -74,7 +74,7 @@ const RecipeCard = ({
             )}
             {popularity && popularity.remixes > 0 && (
               <span
-                className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-accent/15 text-accent-foreground font-medium"
+                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-accent/15 text-accent-foreground font-medium"
                 title={`${popularity.remixes} remix(es) por ${popularity.uniqueUsers} usuário(s) — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
               >
                 <Flame className="w-3 h-3" aria-hidden="true" />
@@ -82,7 +82,7 @@ const RecipeCard = ({
               </span>
             )}
 
-            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-surface-2 border border-border text-muted-foreground">
+            <span className="text-caption font-mono uppercase px-2 py-0.5 rounded bg-surface-2 border border-border text-muted-foreground">
               {recipe.aspectRatio}
             </span>
           </div>
@@ -93,7 +93,7 @@ const RecipeCard = ({
             preset ? (
               <span
                 key={preset.id}
-                className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
+                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
               >
                 <preset.icon className="w-3 h-3" aria-hidden="true" />
                 {preset.label}
@@ -101,7 +101,7 @@ const RecipeCard = ({
             ) : null,
           )}
         </div>
-        <div className="mt-auto flex items-center gap-3 text-[10px] text-muted-foreground font-mono uppercase">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 text-caption text-muted-foreground font-mono uppercase">
           <span className="inline-flex items-center gap-1">
             <Film className="w-3 h-3" aria-hidden="true" />
             {styleLabel(recipe.videoStyle)}
@@ -230,7 +230,7 @@ const VideoInspiration = () => {
         </span>
         {popularity && (
           <span
-            className="ml-auto text-[10px] font-mono uppercase text-muted-foreground"
+            className="ml-auto text-caption font-mono uppercase text-muted-foreground"
             title={`Remixes nos últimos ${popularity.windowDays} dias, por origem`}
           >
             feed {popularity.byOrigin.feed} · sugestão {popularity.byOrigin.clientSuggestion} · link{" "}

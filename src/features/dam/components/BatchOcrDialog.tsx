@@ -286,7 +286,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                       <div className="truncate font-medium" title={a.name}>
                         {a.name}
                       </div>
-                      <div className="text-[10px] text-muted-foreground truncate">
+                      <div className="text-caption text-muted-foreground truncate">
                         {a.mime_type ?? "—"} · status: {a.ocr_status ?? "none"}
                       </div>
                     </div>
@@ -295,7 +295,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                         <StatusIcon status={log.status} />
                         {log.message && (
                           <span
-                            className="text-[10px] text-muted-foreground max-w-[160px] truncate"
+                            className="text-caption text-muted-foreground max-w-[160px] truncate"
                             title={log.message}
                           >
                             {log.message}
@@ -318,7 +318,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
         {(running || logEntries.length > 0) && (
           <div className="space-y-1.5">
             <Progress value={progressPct} />
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-caption text-muted-foreground">
               <span>
                 {doneCount}/{totalToRun} concluídos · {progressPct}%
               </span>

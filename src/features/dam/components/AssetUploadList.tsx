@@ -81,12 +81,12 @@ export function AssetUploadList({
               <div className="text-sm truncate flex items-center gap-2">
                 {e.file.name}
                 {e.status === "done" && (
-                  <Badge variant="secondary" className="text-[10px]">
+                  <Badge variant="secondary" className="text-caption">
                     ok
                   </Badge>
                 )}
                 {e.status === "error" && (
-                  <Badge variant="destructive" className="text-[10px]">
+                  <Badge variant="destructive" className="text-caption">
                     erro
                   </Badge>
                 )}
@@ -131,16 +131,16 @@ export function AssetUploadList({
                       max={e.pdfPageCount || 9999}
                       value={e.pdfPage || ""}
                       onChange={(evt) => onChangePdfPage(e.id, parseInt(evt.target.value))}
-                      className="h-5 w-12 text-[10px] px-1"
+                      className="h-8 w-14 px-2 text-caption"
                     />
                     {e.pdfPageCount && <span>de {e.pdfPageCount}</span>}
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-5 px-1.5 text-[10px] text-primary"
+                      className="h-8 text-caption px-3 text-primary"
                       onClick={() => onOpenPdfSelector(e.id)}
                     >
-                      <Layers className="w-3 h-3 mr-1" />
+                      <Layers className="w-3 h-3" />
                       {e.pdfPages && e.pdfPages.length > 1
                         ? `${e.pdfPages.length} selecionadas`
                         : "Selecionar..."}

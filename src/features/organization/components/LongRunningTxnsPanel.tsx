@@ -189,22 +189,22 @@ export function LongRunningTxnsPanel() {
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Badge variant="outline" className="font-mono text-[10px]">
+                    <Badge variant="outline" className="font-mono text-caption">
                       PID {t.pid}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-caption">
                       {t.user_name}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-caption">
                       {t.state}
                     </Badge>
                     {t.wait_event && (
-                      <Badge variant="outline" className="text-[10px] bg-muted">
+                      <Badge variant="outline" className="text-caption bg-muted">
                         {t.wait_event_type}:{t.wait_event}
                       </Badge>
                     )}
                     {t.is_system && (
-                      <Badge variant="outline" className="text-[10px] bg-muted-foreground/10">
+                      <Badge variant="outline" className="text-caption bg-muted-foreground/10">
                         sistema
                       </Badge>
                     )}

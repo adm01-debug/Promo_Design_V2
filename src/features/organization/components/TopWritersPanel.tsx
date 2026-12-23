@@ -113,13 +113,13 @@ export function TopWritersPanel() {
                       <td className="py-2 pr-3 text-muted-foreground">
                         {relative(r.last_autovacuum)}
                         {r.autovacuum_count > 0 && (
-                          <span className="ml-1 text-[10px]">({r.autovacuum_count}x)</span>
+                          <span className="ml-1 text-caption">({r.autovacuum_count}x)</span>
                         )}
                       </td>
                       <td className="py-2 pr-3 text-muted-foreground">
                         {relative(r.last_autoanalyze)}
                         {r.autoanalyze_count > 0 && (
-                          <span className="ml-1 text-[10px]">({r.autoanalyze_count}x)</span>
+                          <span className="ml-1 text-caption">({r.autoanalyze_count}x)</span>
                         )}
                       </td>
                     </tr>

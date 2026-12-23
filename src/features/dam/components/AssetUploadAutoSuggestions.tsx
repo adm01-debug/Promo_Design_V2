@@ -32,11 +32,11 @@ export function AssetUploadAutoSuggestions({
           type="button"
           variant="ghost"
           size="sm"
-          className="h-6 px-2 text-[10px] text-primary hover:text-primary hover:bg-primary/5"
+          className="h-8 text-caption px-3 text-primary hover:text-primary hover:bg-primary/5"
           onClick={onAddAll}
           disabled={remainingSlots <= 0}
         >
-          <Plus className="w-3 h-3 mr-1" />
+          <Plus className="w-3 h-3" />
           Adicionar todas
         </Button>
       </div>
@@ -45,7 +45,7 @@ export function AssetUploadAutoSuggestions({
           <Badge
             key={t}
             variant="outline"
-            className="cursor-pointer hover:bg-primary/5 hover:border-primary/30 transition-colors py-0.5 text-[10px] font-normal"
+            className="cursor-pointer hover:bg-primary/5 hover:border-primary/30 transition-colors py-0.5 text-caption font-normal"
             onClick={() => onAddTag(t)}
           >
             {t}

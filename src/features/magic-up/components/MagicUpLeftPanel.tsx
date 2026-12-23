@@ -48,7 +48,7 @@ const MagicUpLeftPanel = ({
 }: MagicUpLeftPanelProps) => (
   <div className="w-72 bg-surface-1 border-r border-border flex flex-col overflow-hidden shrink-0">
     <div className="p-3 border-b border-border">
-      <h2 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2">
+      <h2 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2">
         Produto de Referência
       </h2>
       {selectedProduct ? (
@@ -65,7 +65,7 @@ const MagicUpLeftPanel = ({
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-foreground truncate">{selectedProduct.name}</p>
-            <p className="text-[10px] text-muted-foreground">{selectedProduct.sku}</p>
+            <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
           </div>
           <button
             onClick={() => {
@@ -91,7 +91,7 @@ const MagicUpLeftPanel = ({
 
     {selectedProduct && (
       <div className="p-3 border-b border-border">
-        <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2">
+        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2">
           Cores do Produto
         </h3>
         {colorVariants.length > 0 ? (
@@ -110,20 +110,20 @@ const MagicUpLeftPanel = ({
             {selectedProduct.colors.map((c, i) => (
               <span
                 key={i}
-                className="text-[10px] px-2 py-0.5 rounded bg-surface-2 border border-border text-foreground"
+                className="text-caption px-2 py-0.5 rounded bg-surface-2 border border-border text-foreground"
               >
                 {c}
               </span>
             ))}
           </div>
         ) : (
-          <p className="text-[10px] text-muted-foreground">Sem cores definidas</p>
+          <p className="text-caption text-muted-foreground">Sem cores definidas</p>
         )}
       </div>
     )}
 
     <div className="p-3 border-b border-border">
-      <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2">
+      <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2">
         Estilo Visual
       </h3>
       <div className="grid grid-cols-2 gap-1.5">
@@ -164,19 +164,19 @@ const MagicUpLeftPanel = ({
     {selectedProduct && smartPrompt && (
       <div className="p-3 border-b border-border">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+          <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
             Prompt Inteligente
           </h3>
           <Button
             variant="ghost"
             size="sm"
-            className="h-6 text-[10px] gap-1 text-primary"
+            className="h-8 text-caption px-3 gap-2 text-primary"
             onClick={applySmartPrompt}
           >
             <Wand2 className="w-3 h-3" /> Usar
           </Button>
         </div>
-        <p className="text-[10px] text-muted-foreground leading-relaxed font-mono bg-surface-2 rounded-lg p-2 border border-border">
+        <p className="text-caption leading-[18px] text-muted-foreground font-mono bg-surface-2 rounded-lg p-2 border border-border">
           {smartPrompt}
         </p>
       </div>
@@ -185,7 +185,7 @@ const MagicUpLeftPanel = ({
     <div className="p-3 flex-1 overflow-auto">
       <div className="flex items-center gap-1.5 mb-3">
         <Target className="w-3.5 h-3.5 text-primary" />
-        <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
           Gerador de Campanha
         </h3>
       </div>
@@ -197,10 +197,10 @@ const MagicUpLeftPanel = ({
 
     {selectedProduct && (
       <div className="p-3 border-t border-border mt-auto">
-        <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-1">
+        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-1">
           Detalhes
         </h3>
-        <div className="space-y-1 text-[10px]">
+        <div className="space-y-1 text-caption">
           {selectedProduct.brand && (
             <p className="text-muted-foreground">
               Marca: <span className="text-foreground">{selectedProduct.brand}</span>

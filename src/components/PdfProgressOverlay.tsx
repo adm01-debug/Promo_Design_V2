@@ -80,7 +80,7 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
             Não feche esta aba. O download começa automaticamente.
           </DialogPrimitive.Description>
 
-          <div className="text-[10px] text-muted-foreground/60 font-mono text-right">
+          <div className="text-caption text-muted-foreground/60 font-mono text-right">
             Tempo decorrido: {elapsed}s
           </div>
         </DialogPrimitive.Content>

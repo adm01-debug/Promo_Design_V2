@@ -247,12 +247,12 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-sm truncate">{v.name}</span>
                         {isCurrent && (
-                          <Badge variant="default" className="text-[10px]">
+                          <Badge variant="default" className="text-caption">
                             atual
                           </Badge>
                         )}
                         {isSelected && !isCurrent && (
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="text-caption">
                             aberta
                           </Badge>
                         )}

@@ -83,7 +83,7 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
             </div>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1">
-            Pressione <kbd className="px-1 py-0.5 rounded bg-muted text-[10px] font-mono">ESC</kbd>{" "}
+            Pressione <kbd className="px-1 py-0.5 rounded bg-muted text-caption font-mono">ESC</kbd>{" "}
             para fechar
           </p>
         </DialogHeader>

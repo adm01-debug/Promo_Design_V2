@@ -80,7 +80,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
         <SheetHeader>
           <SheetTitle className="truncate flex items-center gap-2">
             <span className="truncate">{asset.name}</span>
-            <Badge variant="secondary" className="shrink-0 text-[10px]">
+            <Badge variant="secondary" className="shrink-0 text-caption">
               v{asset.version}
             </Badge>
             <Button
@@ -214,7 +214,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         className="w-10 h-10 rounded border border-border"
                         style={{ backgroundColor: c }}
                       />
-                      <span className="text-[10px] font-mono">{c}</span>
+                      <span className="text-caption font-mono">{c}</span>
                     </div>
                   ))}
                 </div>

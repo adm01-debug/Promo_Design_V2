@@ -52,7 +52,7 @@ function JobRow({ job }: { job: ExportJob }) {
         <span className="text-xs font-medium truncate flex-1" title={job.label}>
           {job.label}
         </span>
-        <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4">
+        <Badge variant="outline" className="text-caption h-5 px-2">
           {job.kind}
         </Badge>
         {!finished && (
@@ -89,17 +89,17 @@ function JobRow({ job }: { job: ExportJob }) {
             job.status === "canceled" && "[&>div]:bg-muted-foreground",
           )}
         />
-        <span className="text-[10px] tabular-nums text-muted-foreground w-20 text-right">
+        <span className="text-caption tabular-nums text-muted-foreground w-20 text-right">
           {job.total > 0 ? `${job.done}/${job.total}` : statusLabel(job.status)}
         </span>
       </div>
       {job.summary && job.status === "done" && (
-        <p className="text-[10px] text-muted-foreground mt-1 truncate" title={job.summary}>
+        <p className="text-caption text-muted-foreground mt-1 truncate" title={job.summary}>
           {job.summary}
         </p>
       )}
       {job.error && (
-        <p className="text-[10px] text-destructive mt-1 truncate" title={job.error}>
+        <p className="text-caption text-destructive mt-1 truncate" title={job.error}>
           {job.error}
         </p>
       )}

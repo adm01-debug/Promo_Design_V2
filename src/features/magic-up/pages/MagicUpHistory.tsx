@@ -210,7 +210,7 @@ const MagicUpHistory = () => {
         <div className="flex items-center gap-2">
           <History className="w-4 h-4 text-primary" />
           <h1 className="text-sm font-display font-semibold text-foreground">Histórico Magic Up</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {filtered.length} de {items.length}
           </span>
         </div>
@@ -399,7 +399,7 @@ const MagicUpHistory = () => {
             >
               <div className="flex gap-3 flex-wrap pt-1">
                 <div>
-                  <label className="text-[10px] font-mono text-muted-foreground uppercase block mb-1">
+                  <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
                     Produto
                   </label>
                   <select
@@ -416,7 +416,7 @@ const MagicUpHistory = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-mono text-muted-foreground uppercase block mb-1">
+                  <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
                     Data início
                   </label>
                   <Popover>
@@ -445,7 +445,7 @@ const MagicUpHistory = () => {
                   </Popover>
                 </div>
                 <div>
-                  <label className="text-[10px] font-mono text-muted-foreground uppercase block mb-1">
+                  <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
                     Data fim
                   </label>
                   <Popover>
@@ -566,12 +566,12 @@ const MagicUpHistory = () => {
                   </div>
                   <div className="p-3">
                     {item.productName && (
-                      <p className="text-[10px] text-primary font-mono mb-1 truncate">
+                      <p className="text-caption text-primary font-mono mb-1 line-clamp-2">
                         {item.productName}
                       </p>
                     )}
                     <p className="text-xs text-muted-foreground line-clamp-2">{item.prompt}</p>
-                    <p className="text-[10px] text-muted-foreground/60 mt-1.5 font-mono">
+                    <p className="text-caption text-muted-foreground/60 mt-1.5 font-mono">
                       {format(new Date(item.createdAt), "dd/MM/yyyy HH:mm")}
                     </p>
                   </div>

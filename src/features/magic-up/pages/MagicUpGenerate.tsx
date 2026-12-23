@@ -307,7 +307,7 @@ const MagicUpGenerate = () => {
                         className="text-left p-3 rounded-lg bg-surface-2 border border-border hover:border-primary/40 transition-colors"
                       >
                         <h4 className="text-xs font-semibold text-foreground">{p.title}</h4>
-                        <p className="text-[10px] text-muted-foreground mt-1 line-clamp-2">
+                        <p className="text-caption leading-[18px] text-muted-foreground mt-1 line-clamp-2">
                           {p.prompt}
                         </p>
                       </button>

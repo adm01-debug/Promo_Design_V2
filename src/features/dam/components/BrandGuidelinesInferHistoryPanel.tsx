@@ -69,7 +69,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
         <div className="flex items-center gap-2">
           <History className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-semibold">Histórico de sugestões de IA</h3>
-          <Badge variant="secondary" className="text-[10px]">
+          <Badge variant="secondary" className="text-caption">
             {rows.length}
           </Badge>
         </div>
@@ -128,23 +128,23 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                           })}
                         </span>
                         {row.applied && (
-                          <Badge className="h-4 px-1.5 gap-1 text-[10px] bg-primary/20 text-primary border-primary/30">
+                          <Badge className="h-5 px-2 gap-1 text-caption bg-primary/20 text-primary border-primary/30">
                             <Check className="w-2.5 h-2.5" /> Aplicada
                           </Badge>
                         )}
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-caption text-muted-foreground">
                           amostra: <b>{row.sample_size}</b>
                         </span>
-                        <span className="text-[10px] text-emerald-500">+{totals.added}</span>
-                        <span className="text-[10px] text-destructive">−{totals.removed}</span>
-                        <span className="text-[10px] text-muted-foreground">={totals.kept}</span>
+                        <span className="text-caption text-emerald-500">+{totals.added}</span>
+                        <span className="text-caption text-destructive">−{totals.removed}</span>
+                        <span className="text-caption text-muted-foreground">={totals.kept}</span>
                       </div>
                     </div>
                     {confPct !== null && (
                       <div className="flex items-center gap-1.5 shrink-0">
                         <span
                           className={cn(
-                            "text-[10px] px-1.5 py-0.5 rounded border font-mono",
+                            "text-caption px-1.5 py-0.5 rounded border font-mono",
                             confidenceTone(row.confidence),
                           )}
                           title="Confiança calculada a partir da cobertura da proposta e do tamanho da amostra"
@@ -172,7 +172,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                   {/* Inputs */}
                   <div className="text-[11px] text-muted-foreground">
                     <b className="text-foreground">Inputs:</b>{" "}
-                    <code className="text-[10px] bg-muted/50 px-1 py-0.5 rounded">
+                    <code className="text-caption bg-muted/50 px-1 py-0.5 rounded">
                       {JSON.stringify(row.inputs)}
                     </code>
                   </div>

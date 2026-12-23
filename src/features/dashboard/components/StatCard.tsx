@@ -36,10 +36,10 @@ export const StatCard = ({
             </p>
             {sparkData && <MiniSparkline data={sparkData} />}
           </div>
-          <p className="text-[10px] sm:text-xs text-muted-foreground truncate">{label}</p>
+          <p className="text-caption text-muted-foreground">{label}</p>
         </div>
       </div>
-      <p className="text-[9px] sm:text-[10px] text-primary/70 mt-2 font-medium">{change}</p>
+      <p className="text-caption text-primary/70 mt-2 font-medium">{change}</p>
     </motion.div>
   );
 };

@@ -116,7 +116,7 @@ export function CsvColumnsDialog({ open, onOpenChange, value, assetCount, onConf
                     className="text-xs font-normal cursor-pointer flex-1 flex items-center justify-between"
                   >
                     <span>{col.label}</span>
-                    <code className="text-[10px] text-muted-foreground font-mono">{col.id}</code>
+                    <code className="text-caption text-muted-foreground font-mono">{col.id}</code>
                   </Label>
                 </div>
               );

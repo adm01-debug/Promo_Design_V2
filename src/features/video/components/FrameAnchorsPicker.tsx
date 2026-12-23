@@ -59,7 +59,7 @@ const FrameField = ({
             <button
               type="button"
               onClick={() => onChange(suggestedUrl)}
-              className="flex items-center gap-1 text-[10px] text-primary hover:underline"
+              className="flex items-center gap-1 text-caption text-primary hover:underline"
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" /> usar produto
             </button>
@@ -68,7 +68,7 @@ const FrameField = ({
             <button
               type="button"
               onClick={() => onChange("")}
-              className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-destructive"
+              className="flex items-center gap-1 text-caption text-muted-foreground hover:text-destructive"
             >
               <FlagOff className="h-3 w-3" aria-hidden="true" /> limpar
             </button>
@@ -96,7 +96,7 @@ const FrameField = ({
           }`}
         />
       </div>
-      <p className={`text-[10px] ${invalid ? "text-destructive" : "text-muted-foreground"}`}>
+      <p className={`text-caption ${invalid ? "text-destructive" : "text-muted-foreground"}`}>
         {invalid ? "Informe uma URL http(s) válida." : hint}
       </p>
     </div>

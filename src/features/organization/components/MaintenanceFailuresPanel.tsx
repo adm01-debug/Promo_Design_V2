@@ -223,17 +223,17 @@ export function MaintenanceFailuresPanel() {
               return (
                 <div
                   key={src}
-                  className="flex items-center justify-between p-2 rounded-md border text-xs"
+                  className="flex flex-wrap items-center justify-between gap-x-2 p-2 rounded-md border text-xs"
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center gap-2">
                     <span className={`h-2 w-2 rounded-full shrink-0 ${dot}`} />
                     <span className="font-mono">{SOURCE_LABELS[src]}</span>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-[10px] text-muted-foreground font-mono">
+                    <span className="text-caption text-muted-foreground font-mono">
                       {total} exec · {errs} erros
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-caption text-muted-foreground">
                       {lastOk
                         ? `ok há ${formatDistanceToNow(parseISO(lastOk), { locale: ptBR, addSuffix: false })}`
                         : "sem sucesso"}
@@ -282,11 +282,11 @@ export function MaintenanceFailuresPanel() {
                               {f.error_message ?? meta.label}
                             </span>
                           </div>
-                          <span className="text-[10px] text-muted-foreground font-mono shrink-0">
+                          <span className="text-caption text-muted-foreground font-mono shrink-0">
                             {format(parseISO(f.created_at), "dd/MM HH:mm:ss", { locale: ptBR })}
                           </span>
                         </CollapsibleTrigger>
-                        <CollapsibleContent className="pt-2 mt-2 border-t space-y-1 font-mono text-[10px] text-muted-foreground">
+                        <CollapsibleContent className="pt-2 mt-2 border-t space-y-1 font-mono text-caption text-muted-foreground">
                           <div>
                             <span className="text-foreground">status:</span> {meta.label}
                           </div>
@@ -358,11 +358,11 @@ function SummaryTile({
           : "text-foreground";
   return (
     <Card className="p-2.5">
-      <div className="text-[10px] uppercase text-muted-foreground font-mono">{label}</div>
+      <div className="text-caption uppercase text-muted-foreground font-mono">{label}</div>
       <div className={`text-xl font-semibold font-mono ${toneClass}`}>
         {value.toLocaleString("pt-BR")}
       </div>
-      <div className="text-[10px] text-muted-foreground">{hint}</div>
+      <div className="text-caption text-muted-foreground">{hint}</div>
     </Card>
   );
 }

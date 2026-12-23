@@ -108,9 +108,11 @@ const MockupHistory = () => {
               <div className="p-3">
                 <h3 className="text-sm font-semibold text-foreground truncate">{m.name}</h3>
                 {m.productName && (
-                  <p className="text-[10px] text-primary font-mono mt-1">{m.productName}</p>
+                  <p className="text-caption leading-[18px] text-primary font-mono mt-1">
+                    {m.productName}
+                  </p>
                 )}
-                <div className="flex items-center gap-2 mt-2 text-[10px] text-muted-foreground">
+                <div className="flex items-center gap-2 mt-2 text-caption text-muted-foreground">
                   <Clock className="w-3 h-3" />
                   {formatDistanceToNow(new Date(m.updatedAt), { addSuffix: true, locale: ptBR })}
                 </div>

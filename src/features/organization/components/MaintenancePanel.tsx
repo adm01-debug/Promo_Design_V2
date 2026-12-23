@@ -146,7 +146,7 @@ export function MaintenancePanel() {
                     {value.toLocaleString("pt-BR")}
                   </Badge>
                   {typeof total === "number" && (
-                    <span className="text-[10px] text-muted-foreground font-mono">
+                    <span className="text-caption text-muted-foreground font-mono">
                       / {total.toLocaleString("pt-BR")}
                     </span>
                   )}
@@ -240,7 +240,7 @@ export function MaintenancePanel() {
                         </div>
                         {run.error_message && (
                           <p
-                            className="text-[10px] text-destructive truncate mt-0.5"
+                            className="text-caption text-destructive truncate mt-0.5"
                             title={run.error_message}
                           >
                             {run.error_message}
@@ -248,7 +248,7 @@ export function MaintenancePanel() {
                         )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0 font-mono text-[10px]">
+                    <div className="flex items-center gap-2 shrink-0 font-mono text-caption">
                       <span className="text-muted-foreground">
                         {total.toLocaleString("pt-BR")} rem.
                       </span>

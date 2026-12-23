@@ -98,7 +98,7 @@ const MockupProductStep = ({
                 </div>
                 <div className="p-2 bg-card">
                   <h3 className="text-xs font-semibold text-foreground truncate">{product.name}</h3>
-                  <p className="text-[10px] text-muted-foreground truncate">{product.sku}</p>
+                  <p className="text-caption text-muted-foreground truncate">{product.sku}</p>
                 </div>
               </button>
             ))}

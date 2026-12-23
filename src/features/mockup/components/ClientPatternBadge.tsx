@@ -38,7 +38,7 @@ export function ClientPatternBadge({
       <div className="flex items-center gap-2">
         <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
         <span className="text-[11px] font-medium text-foreground">Padrão do {sourceLabel}</span>
-        <Badge variant="secondary" className="ml-auto gap-1 text-[10px]">
+        <Badge variant="secondary" className="ml-auto gap-1 text-caption">
           <TrendingUp className="h-3 w-3" aria-hidden="true" />
           {pct}%
         </Badge>

@@ -92,7 +92,7 @@ function PanelBody({
           Passe o mouse sobre um asset ou clique para fixar e ver os detalhes aqui.
         </p>
         {sortLabel && (
-          <p className="text-[10px] uppercase tracking-wide text-muted-foreground/70 mt-1">
+          <p className="text-caption uppercase tracking-wide text-muted-foreground/70 mt-1">
             Ordenação: {sortLabel}
           </p>
         )}
@@ -138,7 +138,7 @@ function PanelBody({
             {sortLabel && (
               <Badge
                 variant="outline"
-                className="text-[10px] text-muted-foreground border-dashed"
+                className="text-caption text-muted-foreground border-dashed"
                 title="Ordenação ativa na biblioteca"
               >
                 {sortLabel}
@@ -230,20 +230,20 @@ function PanelBody({
                       description: `Tag "${t}" adicionada aos filtros.`,
                     });
                   }}
-                  className="text-[10px] px-1.5 py-0 inline-flex items-center rounded-md border border-border bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+                  className="text-caption px-1.5 py-0 inline-flex items-center rounded-md border border-border bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
                   title={`Filtrar por tag "${t}"`}
                   aria-label={`Filtrar biblioteca pela tag ${t}`}
                 >
                   {t}
                 </button>
               ) : (
-                <Badge key={t} variant="outline" className="text-[10px] px-1.5 py-0">
+                <Badge key={t} variant="outline" className="text-caption px-1.5 py-0">
                   {t}
                 </Badge>
               ),
             )}
             {moreTags > 0 && (
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+              <Badge variant="outline" className="text-caption px-1.5 py-0">
                 +{moreTags}
               </Badge>
             )}

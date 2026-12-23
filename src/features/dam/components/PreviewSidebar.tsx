@@ -166,7 +166,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
             {isLoading ? "Carregando..." : `${total} ${total === 1 ? "asset" : "assets"}`}
           </span>
           {state.sort === "relevance" && state.search.trim().length >= MIN_SEARCH_LENGTH && (
-            <Badge variant="secondary" className="text-[10px] py-0 px-1.5 font-normal">
+            <Badge variant="secondary" className="text-caption py-0 px-1.5 font-normal">
               por relevância
             </Badge>
           )}

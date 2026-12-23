@@ -242,7 +242,7 @@ export function AssetAuditTrail({ asset }: Props) {
             <History className="w-4 h-4" />
             Histórico de auditoria
             {entries.length > 0 && (
-              <Badge variant="secondary" className="text-[10px]">
+              <Badge variant="secondary" className="text-caption">
                 {entries.length}
               </Badge>
             )}
@@ -274,28 +274,28 @@ export function AssetAuditTrail({ asset }: Props) {
             >
               <ToggleGroupItem value="ALL" className="h-7 px-2 text-xs gap-1">
                 Todos
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {entries.length}
                 </Badge>
               </ToggleGroupItem>
               <ToggleGroupItem value="INSERT" className="h-7 px-2 text-xs gap-1">
                 <Plus className="w-3 h-3" />
                 Criados
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.INSERT}
                 </Badge>
               </ToggleGroupItem>
               <ToggleGroupItem value="UPDATE" className="h-7 px-2 text-xs gap-1">
                 <Pencil className="w-3 h-3" />
                 Atualizados
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.UPDATE}
                 </Badge>
               </ToggleGroupItem>
               <ToggleGroupItem value="DELETE" className="h-7 px-2 text-xs gap-1">
                 <Trash2 className="w-3 h-3" />
                 Removidos
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.DELETE}
                 </Badge>
               </ToggleGroupItem>
@@ -322,7 +322,7 @@ export function AssetAuditTrail({ asset }: Props) {
                   <Button variant="outline" size="sm" className="h-7 px-2 text-xs gap-1">
                     Campo
                     {fieldFilter.length > 0 && (
-                      <Badge variant="secondary" className="text-[10px] ml-0.5">
+                      <Badge variant="secondary" className="text-caption ml-0.5">
                         {fieldFilter.length}
                       </Badge>
                     )}
@@ -389,12 +389,12 @@ export function AssetAuditTrail({ asset }: Props) {
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
-                          <Badge variant={meta.variant} className="text-[10px] gap-1">
+                          <Badge variant={meta.variant} className="text-caption gap-1">
                             <Icon className="w-3 h-3" />
                             {meta.label}
                           </Badge>
                           {e.version !== null && (
-                            <Badge variant="outline" className="text-[10px]">
+                            <Badge variant="outline" className="text-caption">
                               v{e.version}
                             </Badge>
                           )}
@@ -450,7 +450,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                   <TooltipTrigger asChild>
                                     <Badge
                                       variant="outline"
-                                      className="text-[10px] border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10 cursor-help"
+                                      className="text-caption border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10 cursor-help"
                                       tabIndex={0}
                                     >
                                       {FIELD_LABELS[f]}
@@ -466,7 +466,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                     </div>
                                     <div className="grid grid-cols-1 gap-2 p-3 text-xs">
                                       <div>
-                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">
+                                        <div className="text-caption uppercase tracking-wide text-muted-foreground mb-1">
                                           Antes
                                         </div>
                                         <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-snug max-h-32 overflow-auto rounded bg-destructive/10 text-destructive p-2">
@@ -474,7 +474,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                         </pre>
                                       </div>
                                       <div>
-                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">
+                                        <div className="text-caption uppercase tracking-wide text-muted-foreground mb-1">
                                           Depois
                                         </div>
                                         <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-snug max-h-32 overflow-auto rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 p-2">

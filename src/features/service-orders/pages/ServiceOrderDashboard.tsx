@@ -344,12 +344,12 @@ const ServiceOrderDashboard = () => {
                           <p className="text-xs font-semibold text-foreground truncate">
                             {o.productName}
                           </p>
-                          <p className="text-[10px] text-muted-foreground">
+                          <p className="text-caption leading-[18px] text-muted-foreground">
                             {o.clientName} • {o.deliveryDate}
                           </p>
                         </div>
                         <span
-                          className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}
+                          className={`text-caption font-medium px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}
                         >
                           {cfg.label}
                         </span>
@@ -391,7 +391,7 @@ const ServiceOrderDashboard = () => {
                     >
                       <div>
                         <p className="text-xs font-semibold text-foreground">{o.productName}</p>
-                        <p className="text-[10px] text-destructive">
+                        <p className="text-caption leading-[18px] text-destructive">
                           {o.clientName} • Entrega: {o.deliveryDate}
                         </p>
                       </div>

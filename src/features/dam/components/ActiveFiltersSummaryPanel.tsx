@@ -135,13 +135,13 @@ export function ActiveFiltersSummaryPanel({
       <div className="px-4 py-2 flex items-center gap-2">
         <Filter className="w-3.5 h-3.5 text-muted-foreground" />
         <span className="text-xs font-medium text-muted-foreground">Filtros ativos</span>
-        <Badge variant="secondary" className="h-5 px-1.5 text-[10px] font-mono tabular-nums">
+        <Badge variant="secondary" className="h-5 px-1.5 text-caption font-mono tabular-nums">
           {chips.length}
         </Badge>
         {suspectCount > 0 && activeAsset && (
           <Badge
             variant="outline"
-            className="h-5 px-1.5 text-[10px] gap-1 border-warning/40 text-warning"
+            className="h-5 px-1.5 text-caption gap-1 border-warning/40 text-warning"
             title={`${suspectCount} filtro(s) provavelmente excluem o asset atual`}
           >
             <AlertTriangle className="w-2.5 h-2.5" />

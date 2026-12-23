@@ -110,7 +110,7 @@ const MagicUpStyles = () => {
         <div className="flex items-center gap-2">
           <Palette className="w-4 h-4 text-primary" />
           <h1 className="text-sm font-display font-semibold text-foreground">Estilos — Magic Up</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {styles.length}
           </span>
         </div>
@@ -154,7 +154,7 @@ const MagicUpStyles = () => {
                 aria-describedby={slugError ? "style-slug-error" : undefined}
               />
               {slugError && (
-                <p id="style-slug-error" className="text-[10px] text-red-500">
+                <p id="style-slug-error" className="text-caption text-red-500">
                   {slugError}
                 </p>
               )}
@@ -195,7 +195,7 @@ const MagicUpStyles = () => {
               }
             />
             {form.prompt && form.prompt.trim().length < 3 && (
-              <p id="style-prompt-error" className="text-[10px] text-red-500">
+              <p id="style-prompt-error" className="text-caption text-red-500">
                 Mínimo de 3 caracteres
               </p>
             )}
@@ -262,7 +262,7 @@ const MagicUpStyles = () => {
                       <h3 className="text-sm font-semibold text-foreground truncate">
                         {style.name}
                       </h3>
-                      <p className="text-[10px] font-mono text-muted-foreground">/{style.slug}</p>
+                      <p className="text-caption font-mono text-muted-foreground">/{style.slug}</p>
                     </div>
                   </div>
                   <div className="flex gap-1 shrink-0">
@@ -316,7 +316,7 @@ const MagicUpStyles = () => {
             className="w-full px-4 py-3 text-left flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
             Estilos padrão do sistema ({DEFAULT_STYLE_OPTIONS.length})
-            <span className="text-[10px]">{showSystem ? "Ocultar" : "Ver"}</span>
+            <span className="text-caption">{showSystem ? "Ocultar" : "Ver"}</span>
           </button>
           {showSystem && (
             <div className="px-4 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -327,7 +327,7 @@ const MagicUpStyles = () => {
                 >
                   <span className="block text-xl">{s.emoji}</span>
                   <span className="block text-xs text-muted-foreground mt-1">{s.label}</span>
-                  <span className="block text-[10px] font-mono text-muted-foreground/60">
+                  <span className="block text-caption font-mono text-muted-foreground/60">
                     /{s.id}
                   </span>
                 </div>
