@@ -124,7 +124,13 @@ const modules = [
   },
 ];
 
-const AppSidebar = ({ onCollapseChange }: { onCollapseChange?: (collapsed: boolean) => void }) => {
+interface AppSidebarProps {
+  onCollapseChange?: (collapsed: boolean) => void;
+  /** Dentro da gaveta do celular: sempre aberta e sem o botão de recolher */
+  naGaveta?: boolean;
+}
+
+const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   const { user, signOut } = useAuth();
   const location = useLocation();
 
@@ -218,11 +224,17 @@ const AppSidebar = ({ onCollapseChange }: { onCollapseChange?: (collapsed: boole
     <motion.aside
       animate={{ width: collapsed ? 64 : 240 }}
       transition={{ duration: 0.2 }}
-      className="h-screen bg-sidebar border-r border-sidebar-border flex flex-col fixed left-0 top-0 z-40 touch-none"
+      className={`bg-sidebar border-r border-sidebar-border flex flex-col ${
+        naGaveta ? "relative h-full w-60" : "fixed left-0 top-0 z-40 h-screen touch-none"
+      }`}
       role="navigation"
       aria-label="Barra lateral principal"
     >
-      <div className="h-14 flex items-center px-4 border-b border-sidebar-border shrink-0">
+      <div
+        className={`h-14 flex items-center px-4 border-b border-sidebar-border shrink-0 ${
+          naGaveta ? "pr-12" : ""
+        }`}
+      >
         <Link
           to="/"
           className="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
@@ -237,7 +249,9 @@ const AppSidebar = ({ onCollapseChange }: { onCollapseChange?: (collapsed: boole
                 initial={{ opacity: 0, width: 0 }}
                 animate={{ opacity: 1, width: "auto" }}
                 exit={{ opacity: 0, width: 0 }}
-                className="font-display font-bold text-2xl text-foreground tracking-tight whitespace-nowrap"
+                className={`font-display font-bold text-foreground tracking-tight whitespace-nowrap ${
+                  naGaveta ? "text-xl" : "text-2xl"
+                }`}
               >
                 Promo <span className="text-gradient-primary">Design</span>
               </motion.span>
@@ -357,7 +371,7 @@ const AppSidebar = ({ onCollapseChange }: { onCollapseChange?: (collapsed: boole
         )}
 
         <div className="grid grid-cols-3 gap-1">
-          <NotificationPanel />
+          <NotificationPanel naGaveta={naGaveta} />
 
           <button
             onClick={openShortcuts}
@@ -455,24 +469,26 @@ const AppSidebar = ({ onCollapseChange }: { onCollapseChange?: (collapsed: boole
           </AlertDialogContent>
         </AlertDialog>
 
-        <button
-          onClick={() => {
-            const next = !collapsed;
-            setCollapsedState(next);
-            onCollapseChange?.(next);
-          }}
-          aria-label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          {collapsed ? (
-            <ChevronRight className="w-5 h-5 shrink-0" aria-hidden="true" />
-          ) : (
-            <>
-              <ChevronLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
-              <span className="text-sm">Recolher</span>
-            </>
-          )}
-        </button>
+        {!naGaveta && (
+          <button
+            onClick={() => {
+              const next = !collapsed;
+              setCollapsedState(next);
+              onCollapseChange?.(next);
+            }}
+            aria-label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            {collapsed ? (
+              <ChevronRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+            ) : (
+              <>
+                <ChevronLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span className="text-sm">Recolher</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
     </motion.aside>
   );
