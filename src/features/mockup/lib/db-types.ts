@@ -91,11 +91,6 @@ export interface DbPrintAreaTechnique {
   // externa `print_area_techniques` (select dessas colunas devolve HTTP 400).
   gravacao_largura_max?: number;
   gravacao_altura_max?: number;
-  // Vêm de `v_site_product_techniques` (ligadas ao SKU da variação), não de
-  // `print_area_techniques`.
-  tecnica_codigo?: string | null;
-  tecnica_nome?: string | null;
-  cores_maximas?: number | null;
   is_active: boolean;
 }
 

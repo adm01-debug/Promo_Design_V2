@@ -3,12 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { createElement } from "react";
-import {
-  useProducts,
-  useProduct,
-  usePrintAreaTechniques,
-  useProductTechniques,
-} from "../use-products";
+import { useProducts, usePrintAreaTechniques } from "../use-products";
 
 /**
  * O catálogo externo (`doufsxqlfjyuvxuezpln`) bloqueia por coluna na tabela `products`:
@@ -94,62 +89,6 @@ const BLOCKED_PRODUCT_COLUMNS = [
   "dimensions",
 ];
 
-/** `v_site_product_techniques`: técnica publicada por SKU, sem `product_id`. */
-const TECHNIQUE_ROWS: Row[] = [
-  {
-    sku: "CAN-001",
-    tecnica: "SERIUV-CIL-02",
-    nome_amigavel: "Serigrafia Vinílica | Cilíndrica | Lado A",
-    area: "LADO-A",
-    area_nome: "Lado A",
-    cores_maximas: 1,
-    minimo_unidades: 50,
-    prazo_dias_uteis: 5,
-  },
-  {
-    sku: "CAN-001",
-    tecnica: "LASER-CO2-01",
-    nome_amigavel: "Gravação Laser CO2 | Tampa",
-    area: "TAMPA",
-    area_nome: "Tampa",
-    cores_maximas: null,
-    minimo_unidades: 50,
-    prazo_dias_uteis: 3,
-  },
-];
-
-/** `v_products_public`: nome/foto oficial do produto, inclusive sem variação ativa. */
-const PUBLIC_PRODUCT_ROWS: Row[] = [
-  {
-    id: "p-1",
-    name: "Caneca Porcelana 300ml",
-    description: "Caneca em porcelana.",
-    short_description: null,
-    slug: "caneca-porcelana-300ml",
-    category_id: "cat-1",
-    brand: "Promo",
-    primary_image_url: "https://cdn.example/oficial-p1.jpg",
-    primary_image_fallback_url: null,
-    set_image_url: null,
-    og_image_url: null,
-    images: ["https://cdn.example/oficial-p1.jpg"],
-  },
-  {
-    id: "p-2",
-    name: "Squeeze Inox 750ml",
-    description: "Squeeze térmico.",
-    short_description: null,
-    slug: "squeeze-inox-750ml",
-    category_id: "cat-2",
-    brand: null,
-    primary_image_url: "https://cdn.example/oficial-p2.jpg",
-    primary_image_fallback_url: null,
-    set_image_url: null,
-    og_image_url: null,
-    images: ["https://cdn.example/oficial-p2.jpg"],
-  },
-];
-
 const externalSelects: { table: string; columns: string }[] = [];
 
 function makeChain(table: string, columns: string, rows: Row[], count: number | null) {
@@ -163,37 +102,6 @@ function makeChain(table: string, columns: string, rows: Row[], count: number | 
   chain.single = vi.fn(async () => ({ data: rows[0] ?? null, error: null }));
   chain.then = (resolve: (v: unknown) => unknown) =>
     Promise.resolve({ data: rows, error: null, count }).then(resolve);
-  externalSelects.push({ table, columns });
-  return chain;
-}
-
-// As linhas do catálogo em teste estão todas ativas.
-for (const row of [...VARIANT_ROWS, ...PUBLIC_PRODUCT_ROWS]) row.is_active = true;
-
-/**
- * Filtra como o PostgREST: eq(col, x) e in(col, [...]) casam pelo valor da linha.
- * Sem filtro devolve tudo — é o que a listagem faz (pede os IDs e recebe a página).
- */
-function filteredChain(table: string, columns: string, rows: Row[], _count: number | null) {
-  const chain: Row = {};
-  const self = () => chain;
-  let matched = rows;
-  for (const method of ["neq", "ilike", "not", "order", "limit", "range"]) {
-    chain[method] = vi.fn(self);
-  }
-  chain.eq = vi.fn((column: string, value: unknown) => {
-    matched = matched.filter((row) => row[column] === value);
-    return chain;
-  });
-  chain.in = vi.fn((column: string, values: unknown[]) => {
-    matched = matched.filter((row) => values.includes(row[column]));
-    return chain;
-  });
-  chain.select = vi.fn(self);
-  chain.maybeSingle = vi.fn(async () => ({ data: matched[0] ?? null, error: null }));
-  chain.single = vi.fn(async () => ({ data: matched[0] ?? null, error: null }));
-  chain.then = (resolve: (v: unknown) => unknown) =>
-    Promise.resolve({ data: matched, error: null, count: matched.length }).then(resolve);
   externalSelects.push({ table, columns });
   return chain;
 }
@@ -219,19 +127,10 @@ vi.mock("@/lib/external-supabase", () => ({
           );
         }
         if (table === "product_variants") {
-          return filteredChain("product_variants", columns, VARIANT_ROWS, VARIANT_ROWS.length);
+          return makeChain(table, columns, VARIANT_ROWS, VARIANT_ROWS.length);
         }
         if (table === "print_area_techniques") {
           return makeChain(table, columns, PRINT_AREA_ROWS, PRINT_AREA_ROWS.length);
-        }
-        if (table === "v_products_public") {
-          const requested = columns.split(",").map((c) => c.trim());
-          // `select("*")` devolve 42501 e coluna fora do GRANT devolve 400.
-          if (requested.includes("*")) return makeChain(table, columns, [], 0);
-          return filteredChain("v_products_public", columns, PUBLIC_PRODUCT_ROWS, null);
-        }
-        if (table === "v_site_product_techniques") {
-          return makeChain(table, columns, TECHNIQUE_ROWS, TECHNIQUE_ROWS.length);
         }
         return makeChain(table, columns, [], 0);
       },
@@ -280,52 +179,14 @@ describe("useProducts — catálogo externo com RLS por coluna", () => {
     const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     const products = result.current.data?.products ?? [];
-    const product = products.find((p) => p.id === "p-1")!;
+    expect(products).toHaveLength(1);
+    const [product] = products;
+    expect(product.id).toBe("p-1");
     expect(product.name).toBe("Caneca Porcelana 300ml");
     expect(product.colors).toEqual(["Branco", "Azul"]);
     expect(product.stock_quantity).toBe(12);
     expect(product.images).toContain("https://cdn.example/thumb-a.jpg");
     expect(product.primary_image_url).toBe("https://cdn.example/thumb-a.jpg");
-  });
-
-  it("não troca produto real por produto de exemplo da tabela local", async () => {
-    // Id que não é de variação nem de produto: `catalog_products` guarda 36 linhas de
-    // demonstração e antes o detalhe devolvia uma delas no lugar do produto pedido.
-    const { result } = renderHook(() => useProduct("v-1"), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data?.id).toBe("p-1");
-  });
-
-  it("não devolve produto nenhum para id desconhecido", async () => {
-    const { result } = renderHook(() => useProduct("produto-que-nao-existe"), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toBeNull();
-    // `catalog_products` guarda 36 produtos de demonstração; o detalhe não pode caçar por lá.
-    expect(externalSelects.some((s) => s.table === "catalog_products")).toBe(false);
-  });
-
-  it("mostra o produto sem variação ativa, com nome e foto da view pública", async () => {
-    const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    const products = result.current.data?.products ?? [];
-    // p-2 não tem nenhuma variação ativa: antes ele sumia da vitrine.
-    expect(products.map((p) => p.id)).toEqual(["p-1", "p-2"]);
-    const semVariacao = products.find((p) => p.id === "p-2");
-    expect(semVariacao?.name).toBe("Squeeze Inox 750ml");
-    expect(semVariacao?.primary_image_url).toBe("https://cdn.example/oficial-p2.jpg");
-    expect(semVariacao?.category_id).toBe("cat-2");
-    // As variações continuam mandando no que elas têm de verdade.
-    const comVariacao = products.find((p) => p.id === "p-1");
-    expect(comVariacao?.colors).toEqual(["Branco", "Azul"]);
-    expect(comVariacao?.stock_quantity).toBe(12);
-  });
-
-  it("lê a view pública por colunas explícitas, nunca select('*')", async () => {
-    const { result } = renderHook(() => useProducts({ pageSize: 2 }), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    const calls = externalSelects.filter((s) => s.table === "v_products_public");
-    expect(calls.length).toBeGreaterThan(0);
-    for (const call of calls) expect(call.columns).not.toContain("*");
   });
 
   it("aplica onlyWithImages usando a galeria das variações", async () => {
@@ -361,27 +222,6 @@ describe("usePrintAreaTechniques — colunas liberadas e campos nulos", () => {
     expect(rows.map((r) => r.location_name)).toEqual(["Lado A", "TAMPA"]);
     expect(rows.map((r) => r.location_order)).toEqual([1, 0]);
     expect(rows.map((r) => r.max_width)).toEqual([8, 6]);
-  });
-});
-
-describe("useProductTechniques — técnicas de gravação ligadas ao SKU", () => {
-  it("lê v_site_product_techniques (pública) e não a tabela de preços (bloqueada)", async () => {
-    const { result } = renderHook(() => useProductTechniques(["CAN-001", "CAN-001"]), {
-      wrapper,
-    });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-
-    const calls = externalSelects.filter((s) => s.table === "v_site_product_techniques");
-    expect(calls).toHaveLength(1);
-    expect(calls[0].columns).toContain("tecnica");
-    expect(result.current.data?.map((t) => t.area)).toEqual(["LADO-A", "TAMPA"]);
-    expect(result.current.data?.[0].nome_amigavel).toContain("Serigrafia");
-  });
-
-  it("não consulta o catálogo quando não há SKU", async () => {
-    const { result } = renderHook(() => useProductTechniques([]), { wrapper });
-    expect(result.current.fetchStatus).toBe("idle");
-    expect(externalSelects.filter((s) => s.table === "v_site_product_techniques")).toHaveLength(0);
   });
 });
 

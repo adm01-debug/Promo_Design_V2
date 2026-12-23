@@ -141,77 +141,6 @@ export type ExternalProductRow = {
   is_deleted: boolean;
 };
 
-/**
- * `product_variants` no recorte de listagem do mockup (`VARIANT_MOCKUP_COLUMNS`).
- * `attributes` traz cor e hex já resolvidos pela origem.
- */
-export type ExternalProductVariantMockupRow = Pick<
-  ExternalProductVariantRow,
-  | "id"
-  | "product_id"
-  | "sku"
-  | "name"
-  | "attributes"
-  | "stock_quantity"
-  | "color_name"
-  | "color_hex"
-  | "size_code"
-  | "images"
-  | "selected_thumbnail"
-  | "is_active"
->;
-
-/** `v_personalization_techniques_public`: catálogo fechado de técnicas (11 linhas). */
-export type ExternalPersonalizationTechniqueRow = {
-  id: string;
-  name: string;
-  code: string;
-  description: string | null;
-  requires_color_count: boolean;
-};
-
-/**
- * `v_site_product_techniques`: técnica que a origem libera por SKU.
- *
- * A técnica é vinculada ao **SKU** (a origem não publica `product_id` aqui, e o
- * `tabela_preco_id` de `print_area_techniques` não é legível para a chave
- * anônima). O cruzamento com as áreas de gravação é feito por `area` neste app.
- */
-export type ExternalProductTechniqueRow = {
-  sku: string;
-  tecnica: string;
-  nome_amigavel: string;
-  area: string;
-  area_nome: string;
-  cores_maximas: number | null;
-  minimo_unidades: number | null;
-  prazo_dias_uteis: number | null;
-};
-
-/**
- * `v_products_public`: o produto publicado pela origem, inclusive o que **não tem
- * variação ativa** (sem variação, `product_variants` não devolve nada e o produto
- * ficava invisível aqui). Também é a única fonte do nome real do produto, já que
- * `products` só libera `id` para a chave anônima.
- *
- * O GRANT é por coluna: `select("*")` devolve 42501 e coluna fora da lista devolve
- * 400. Por isso a lista aqui é fechada e espelha `PUBLIC_PRODUCT_COLUMNS`.
- */
-export type ExternalPublicProductRow = {
-  id: string;
-  name: string;
-  description: string | null;
-  short_description: string | null;
-  slug: string | null;
-  category_id: string | null;
-  brand: string | null;
-  primary_image_url: string | null;
-  primary_image_fallback_url: string | null;
-  set_image_url: string | null;
-  og_image_url: string | null;
-  images: string[] | null;
-};
-
 /** Colunas que o app lê de `product_variants` (ver `VARIANT_COLUMNS`). */
 export type ExternalVariantListing = Pick<
   ExternalProductVariantRow,
@@ -235,11 +164,7 @@ export type ExternalDatabase = {
       print_area_techniques: ReadOnlyTable<ExternalPrintAreaTechniqueRow>;
       products: ReadOnlyTable<ExternalProductRow>;
     };
-    Views: {
-      v_personalization_techniques_public: ReadOnlyTable<ExternalPersonalizationTechniqueRow>;
-      v_products_public: ReadOnlyTable<ExternalPublicProductRow>;
-      v_site_product_techniques: ReadOnlyTable<ExternalProductTechniqueRow>;
-    };
+    Views: { [_ in never]: never };
     Functions: { [_ in never]: never };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };

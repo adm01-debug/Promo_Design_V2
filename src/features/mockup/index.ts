@@ -10,7 +10,6 @@ export {
   useProductImages,
   useProductVariants,
   usePrintAreaTechniques,
-  useProductTechniques,
   useCategories,
   getProductImageUrl,
 } from "./hooks/use-products";
