@@ -563,7 +563,7 @@ const MagicUpHistory = () => {
                         </span>
                       )}
                       {item.style && (
-                        <span className="bg-primary/80 text-primary-foreground text-[8px] px-1.5 py-0.5 rounded font-mono">
+                        <span className="bg-primary text-primary-foreground text-[8px] px-1.5 py-0.5 rounded font-mono">
                           {item.style}
                         </span>
                       )}

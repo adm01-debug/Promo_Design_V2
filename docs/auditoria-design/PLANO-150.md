@@ -533,7 +533,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: No tema claro a 1366 px, em /, /mockup/new, /mockup/service-orders e /magicup/history: texto branco sobre a primária = 4,55:1; texto na primária = 6,13:1 no fundo da página, 6,40:1 no cartão e 4,90:1 sobre a primária a 20%; anel de foco com 3:1 ou mais. No tema escuro as cores calculadas são as mesmas de antes. Comando: `grep -cE -- '--(primary|ring|sidebar-ring): 190 95% 31%;' src/index.css` devolve hoje `0` e deve devolver `3`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e031"></a>
 
