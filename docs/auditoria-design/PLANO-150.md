@@ -163,7 +163,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam a 375, 1366 e 1920 px não há controle do cabeçalho fora da janela e Novo asset está visível sem rolar. Em 1366x768 o título ocupa uma linha, o ícone mede 24x24 px, todos os botões e seletores do cabeçalho medem 36 px de altura e a primeira fileira de arquivos aparece inteira, com o nome. Comando: `grep -c 'className="flex flex-wrap' src/features/dam/components/DamLibraryHeader.tsx` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e008"></a>
 
