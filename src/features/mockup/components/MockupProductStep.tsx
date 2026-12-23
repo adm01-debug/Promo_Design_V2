@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Search, Loader2, Package, ChevronLeft, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 
@@ -56,17 +57,16 @@ const MockupProductStep = ({
           <span className="ml-2 text-sm text-muted-foreground">Carregando produtos...</span>
         </div>
       ) : products.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20">
-          <Package className="w-10 h-10 text-muted-foreground mb-2" />
-          <p className="text-sm text-muted-foreground">Nenhum produto encontrado</p>
-          {search ? (
-            <p className="mt-1 text-xs text-muted-foreground">Tente outro nome ou SKU.</p>
-          ) : (
-            <p className="mt-1 max-w-xs text-center text-xs text-muted-foreground">
-              O catálogo de produtos está indisponível agora. Tente novamente em instantes.
-            </p>
-          )}
-        </div>
+        <EmptyState
+          size="compact"
+          icon={Package}
+          title="Nenhum produto encontrado"
+          description={
+            search
+              ? "Tente outro nome ou SKU."
+              : "O catálogo de produtos está indisponível agora. Tente novamente em instantes."
+          }
+        />
       ) : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">

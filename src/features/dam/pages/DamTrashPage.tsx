@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -151,9 +152,19 @@ export default function DamTrashPage() {
       {isLoading && !isFetching ? (
         <AssetGridSkeleton viewMode="grid" count={PAGE_SIZE} />
       ) : assets.length === 0 ? (
-        <Card className="p-12 text-center text-muted-foreground">
-          {searchDetails ? "Nenhum asset arquivado corresponde à busca" : "A lixeira está vazia"}
-        </Card>
+        searchDetails ? (
+          <EmptyState
+            icon={Trash2}
+            title="Nenhum arquivo na lixeira com essa busca"
+            actionLabel="Limpar filtros"
+            onAction={() => {
+              setSearch("");
+              setPage(1);
+            }}
+          />
+        ) : (
+          <EmptyState icon={Trash2} title="A lixeira está vazia" />
+        )
       ) : (
         <>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">

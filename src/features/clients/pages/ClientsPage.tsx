@@ -3,6 +3,7 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { useClients, type Client, type ClientInput } from "../hooks/use-clients";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -241,7 +242,24 @@ const ClientsPage = () => {
           {isLoading ? (
             <p className="text-muted-foreground">Carregando…</p>
           ) : filtered.length === 0 ? (
-            <p className="text-muted-foreground">Nenhum cliente cadastrado.</p>
+            search ? (
+              <EmptyState
+                icon={Users}
+                title="Nenhum cliente com essa busca"
+                actionLabel="Limpar filtros"
+                onAction={() => setSearch("")}
+              />
+            ) : (
+              <EmptyState
+                icon={Users}
+                title="Nenhum cliente cadastrado"
+                description={
+                  canEdit ? "Cadastre o cliente para usar a marca e os contatos nas OS." : undefined
+                }
+                actionLabel={canEdit ? "Novo cliente" : undefined}
+                onAction={openNew}
+              />
+            )
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {filtered.map((c) => (

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { GitCompareArrows, Loader2, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
+import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
 
 const CANVAS_SIZE = 500;
@@ -147,20 +148,18 @@ const MockupCompare = () => {
       </div>
 
       {drafts.length === 0 && !isLoading && (
-        <div className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-2xl">
-          <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center mb-4">
-            <LayoutTemplate className="w-7 h-7 text-muted-foreground" />
-          </div>
-          <p className="text-sm font-display font-semibold text-foreground mb-1">
-            Nenhum mockup salvo ainda
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Salve versões no Studio para poder compará-las aqui
-          </p>
+        <div className="rounded-lg border-2 border-dashed border-border">
+          <EmptyState
+            icon={GitCompareArrows}
+            title="Nenhum mockup salvo ainda"
+            description="Salve pelo menos dois mockups para compará-los aqui."
+            actionLabel="Criar mockup"
+            actionPath="/mockup/new"
+          />
         </div>
       )}
 
-      {!left && !right ? (
+      {drafts.length === 0 ? null : !left && !right ? (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -257,9 +258,15 @@ export default function DamCollectionsPage() {
           </p>
         </Card>
       ) : items.length === 0 ? (
-        <Card className="p-12 text-center text-muted-foreground">
-          Nenhuma coleção criada ainda. Crie uma para organizar seus assets.
-        </Card>
+        <EmptyState
+          icon={Folder}
+          title="Nenhuma coleção criada ainda"
+          description={
+            canManage ? "Crie uma coleção para organizar os arquivos da biblioteca." : undefined
+          }
+          actionLabel={canManage ? "Nova coleção" : undefined}
+          onAction={() => setCreateOpen(true)}
+        />
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
           {items.map((c) => (

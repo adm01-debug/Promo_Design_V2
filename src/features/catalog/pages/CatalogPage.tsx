@@ -208,8 +208,12 @@ const CatalogPage = () => {
 
       <CatalogProductGrid
         filtered={filtered}
-        products={products}
         isLoading={isLoading}
+        hasFilter={!!search.trim() || catFilter !== "all"}
+        onClearFilters={() => {
+          setSearch("");
+          setCatFilter("all");
+        }}
         onOpenNew={openNew}
         onEdit={openEdit}
         onDelete={handleDelete}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -152,8 +153,8 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
 
   if (!asset) {
     return (
-      <div className="flex-1 flex items-center justify-center text-muted-foreground bg-muted/20">
-        Nenhum asset selecionado
+      <div className="flex-1 flex items-center justify-center bg-muted/20">
+        <EmptyState size="compact" icon={FileText} title="Nenhum arquivo selecionado" />
       </div>
     );
   }

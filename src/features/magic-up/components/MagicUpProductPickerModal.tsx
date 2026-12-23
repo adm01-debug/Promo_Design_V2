@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, Loader2, ChevronLeft, ChevronDown, X } from "lucide-react";
+import { Search, Loader2, ChevronLeft, ChevronDown, X, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 
@@ -80,6 +81,16 @@ const MagicUpProductPickerModal = ({
                 <Loader2 className="w-5 h-5 text-primary animate-spin" />
                 <span className="ml-2 text-sm text-muted-foreground">Carregando...</span>
               </div>
+            ) : products.length === 0 ? (
+              <EmptyState
+                size="compact"
+                icon={Package}
+                title={
+                  productSearch
+                    ? "Nenhum produto com esse nome ou SKU."
+                    : "Nenhum produto com imagem no catálogo."
+                }
+              />
             ) : (
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                 {products.map((product) => (

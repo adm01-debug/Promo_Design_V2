@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FolderOpen, Clock, Trash2, Edit3, Loader2, Package, TrendingUp, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Link, useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
 import { toast } from "sonner";
@@ -139,19 +140,15 @@ const MockupDrafts = () => {
           <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
         </div>
       ) : drafts.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center justify-center py-20"
-        >
-          <div className="w-16 h-16 rounded-2xl bg-muted/50 flex items-center justify-center mb-4">
-            <FolderOpen className="w-7 h-7 text-muted-foreground" />
-          </div>
-          <p className="text-sm font-display font-semibold text-foreground mb-1">Nenhum rascunho</p>
-          <p className="text-xs text-muted-foreground">
-            Seus mockups serão salvos automaticamente aqui
-          </p>
-        </motion.div>
+        <div className="rounded-lg border-2 border-dashed border-border">
+          <EmptyState
+            icon={FolderOpen}
+            title="Nenhum rascunho"
+            description="Seus mockups serão salvos automaticamente aqui."
+            actionLabel="Criar mockup"
+            actionPath="/mockup/new"
+          />
+        </div>
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <AnimatePresence>

@@ -15,6 +15,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -309,15 +310,22 @@ const MagicUpPrompts = () => {
       )}
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-center gap-2">
-          <BookOpen className="w-8 h-8 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">Nenhum prompt encontrado.</p>
-          <p className="text-xs text-muted-foreground">
-            {term || category !== "Todos"
-              ? "Ajuste a busca ou a categoria."
-              : "Crie o primeiro prompt da sua organização acima."}
-          </p>
-        </div>
+        <EmptyState
+          icon={BookOpen}
+          title="Nenhum prompt encontrado"
+          description="Ajuste a busca ou a categoria, ou crie um prompt da sua organização."
+          actionLabel={showForm ? undefined : "Novo prompt"}
+          onAction={() => {
+            setShowForm(true);
+            // O botão some ao abrir o formulário: leva o foco para o primeiro campo.
+            requestAnimationFrame(() => document.getElementById("prompt-title")?.focus());
+          }}
+          secondaryLabel="Limpar filtros"
+          onSecondary={() => {
+            setSearch("");
+            setCategory("Todos");
+          }}
+        />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {filtered.map((p, i) => (

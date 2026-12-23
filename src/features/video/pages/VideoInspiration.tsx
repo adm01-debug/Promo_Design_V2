@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Sparkles, Search, Wand2, Clock, Film, Flame, Link2, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import {
   INSPIRATION_RECIPES,
   INSPIRATION_CATEGORY_LABELS,
@@ -313,10 +314,16 @@ const VideoInspiration = () => {
 
       <div className="flex-1 overflow-auto p-4">
         {recipes.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <Sparkles className="w-10 h-10 text-muted-foreground mb-2" aria-hidden="true" />
-            <p className="text-sm text-muted-foreground">Nenhuma receita encontrada</p>
-          </div>
+          <EmptyState
+            icon={Sparkles}
+            title="Nenhuma receita encontrada"
+            description="Tente outra busca ou categoria."
+            actionLabel="Limpar filtros"
+            onAction={() => {
+              setSearch("");
+              setCategory("all");
+            }}
+          />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
             {recipes.map((recipe) => (

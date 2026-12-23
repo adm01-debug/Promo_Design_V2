@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { AuditAction } from "../hooks/use-audit-log";
 import type { AuditFilterState } from "../components/AuditFilters";
@@ -74,7 +74,11 @@ export function useAuditFilters() {
   }, [pageSize]);
 
   // Initial hydrate from localStorage if URL is empty
+  // Só na abertura da tela: depois disso, URL vazia significa que alguém limpou os filtros.
+  const hydratedRef = useRef(false);
   useEffect(() => {
+    if (hydratedRef.current) return;
+    hydratedRef.current = true;
     const hasAnyParam = Array.from(params.keys()).length > 0;
     if (hasAnyParam) return;
     const persisted = readPersisted();
