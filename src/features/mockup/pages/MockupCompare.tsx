@@ -1,42 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { GitCompareArrows, Loader2, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
+import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import { format } from "date-fns";
 
 const CANVAS_SIZE = 500;
-
-/** Escala o canvas de tamanho fixo para caber na largura disponivel (mesma tecnica de MockupCanvas). */
-const ScaledCanvas = ({ children }: { children: React.ReactNode }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const compute = () => setScale(Math.min(1, el.getBoundingClientRect().width / CANVAS_SIZE));
-    compute();
-    const ro = new ResizeObserver(compute);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  return (
-    <div ref={ref} className="w-full" style={{ height: CANVAS_SIZE * scale }}>
-      <div
-        className="mx-auto"
-        style={{
-          width: CANVAS_SIZE,
-          height: CANVAS_SIZE,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  );
-};
 
 /** Comparador A/B de versões de mockup — revisão entre iterações. */
 const MockupCompare = () => {
@@ -93,7 +62,7 @@ const MockupCompare = () => {
     const s = (draft.editorState ?? {}) as Record<string, unknown>;
     const p = (s.placement ?? {}) as Record<string, unknown>;
     return (
-      <ScaledCanvas>
+      <ScaledCanvas size={CANVAS_SIZE}>
         <div
           className="relative overflow-hidden rounded-lg bg-muted/30"
           style={{
