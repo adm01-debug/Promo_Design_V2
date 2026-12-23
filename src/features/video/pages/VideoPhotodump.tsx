@@ -127,7 +127,7 @@ const VideoPhotodump = () => {
         <div className="flex items-center gap-3">
           <Camera className="w-4 h-4 text-accent" />
           <h1 className="text-sm font-display font-semibold text-foreground">Product Photodump</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded border border-border">
+          <span className="hidden sm:inline text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded border border-border">
             Cenas Diferentes, Mesmo Produto
           </span>
         </div>
@@ -205,7 +205,7 @@ const VideoPhotodump = () => {
                         <button
                           key={product.id}
                           onClick={() => setSelectedProduct(product)}
-                          className="group rounded-lg border border-border hover:border-primary/40 transition-all overflow-hidden text-left"
+                          className="group flex flex-col rounded-lg border border-border hover:border-primary/40 transition-all overflow-hidden text-left"
                         >
                           <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
                             <img
@@ -218,11 +218,11 @@ const VideoPhotodump = () => {
                               }}
                             />
                           </div>
-                          <div className="p-2 bg-card">
-                            <h3 className="text-xs font-semibold text-foreground truncate">
+                          <div className="flex-1 p-2 bg-card">
+                            <h3 className="text-xs font-semibold text-foreground line-clamp-2">
                               {product.name}
                             </h3>
-                            <p className="text-[10px] text-muted-foreground truncate">
+                            <p className="text-caption text-muted-foreground line-clamp-2">
                               {product.sku}
                             </p>
                           </div>
@@ -281,7 +281,7 @@ const VideoPhotodump = () => {
                     <h3 className="text-sm font-display font-semibold text-foreground truncate">
                       {selectedProduct.name}
                     </h3>
-                    <p className="text-[10px] text-muted-foreground">{selectedProduct.sku}</p>
+                    <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
                   </div>
                   <Button
                     variant="ghost"
@@ -304,7 +304,7 @@ const VideoPhotodump = () => {
                     </p>
                     <button
                       onClick={() => setSelectedScenarios(SCENARIOS.slice(0, 6).map((s) => s.id))}
-                      className="text-[10px] text-primary hover:underline"
+                      className="text-caption text-primary hover:underline"
                     >
                       Resetar
                     </button>
@@ -324,7 +324,7 @@ const VideoPhotodump = () => {
                         >
                           <span className="text-lg">{scenario.emoji}</span>
                           <div className="min-w-0">
-                            <span className="text-[10px] font-semibold text-foreground block truncate">
+                            <span className="text-caption font-semibold text-foreground line-clamp-2">
                               {scenario.label}
                             </span>
                             <span className="text-[8px] text-muted-foreground block truncate">
@@ -350,7 +350,7 @@ const VideoPhotodump = () => {
                   {isGenerating ? "Gerando..." : `Gerar ${selectedScenarios.length} Variações`}
                 </Button>
 
-                <p className="text-[10px] text-muted-foreground text-center">
+                <p className="text-caption leading-[18px] text-muted-foreground text-center">
                   Cada cena é composta localmente com paleta, piso e iluminação próprios
                 </p>
               </div>
@@ -395,7 +395,7 @@ const VideoPhotodump = () => {
                                 {scenario?.label}
                               </span>
                             </div>
-                            <p className="text-[10px] text-muted-foreground mt-0.5">
+                            <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                               {scenario?.desc}
                             </p>
                           </div>

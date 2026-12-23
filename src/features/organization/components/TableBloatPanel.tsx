@@ -206,7 +206,7 @@ export function TableBloatPanel() {
                 </tbody>
               </table>
             </div>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-caption leading-[18px] text-muted-foreground">
               Regras: ratio ≥ 30% = crítico, ≥ 15% = atenção. Tabelas com menos de 1.000 linhas são
               consideradas OK independentemente do ratio.
             </p>

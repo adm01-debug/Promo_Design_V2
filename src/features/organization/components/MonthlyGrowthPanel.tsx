@@ -55,7 +55,7 @@ export function MonthlyGrowthPanel() {
         <h3 className="text-sm font-semibold flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-muted-foreground" /> Ranking de crescimento (30 dias)
         </h3>
-        <span className="text-[10px] text-muted-foreground font-mono">
+        <span className="text-caption text-muted-foreground font-mono">
           {growth.length} tabela(s) com baseline
         </span>
       </div>
@@ -92,7 +92,7 @@ export function MonthlyGrowthPanel() {
                   </Badge>
                 </div>
                 <div className="flex items-center gap-2 font-mono shrink-0">
-                  <span className="text-muted-foreground text-[10px]">
+                  <span className="text-muted-foreground text-caption">
                     {formatBytes(g.current_bytes)}
                   </span>
                   <span className={`${meta.color} min-w-[60px] text-right`}>

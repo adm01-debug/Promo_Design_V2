@@ -143,7 +143,7 @@ export function MfaPolicyPanel() {
         {canEdit && (
           <div className="flex items-center justify-end gap-2">
             {selected.length > 0 && (
-              <Badge variant="outline" className="mr-auto text-[10px]">
+              <Badge variant="outline" className="mr-auto text-caption">
                 {selected.length} papel{selected.length > 1 ? "is" : ""} exigindo MFA
               </Badge>
             )}
@@ -172,7 +172,7 @@ export function MfaPolicyPanel() {
           </div>
         )}
         {!canEdit && (
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-caption leading-[18px] text-muted-foreground">
             Apenas owners e admins podem alterar a política de MFA.
           </p>
         )}

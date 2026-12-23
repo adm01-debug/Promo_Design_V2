@@ -27,7 +27,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
     <div className="space-y-3">
       <div className="flex items-center gap-1.5 mb-1">
         <Lightbulb className="w-3.5 h-3.5 text-primary" />
-        <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
           Galeria de Inspiração
         </h3>
       </div>
@@ -40,7 +40,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
           placeholder="Buscar inspiração..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-8 pr-3 py-1.5 rounded-md bg-surface-2 border border-border text-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+          className="w-full pl-8 pr-3 py-1.5 rounded-md bg-surface-2 border border-border text-caption text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
         />
       </div>
 

@@ -68,7 +68,7 @@ class ModuleErrorBoundary extends Component<Props, State> {
           >
             <RefreshCw className="w-4 h-4" aria-hidden="true" /> Tentar novamente
           </Button>
-          <p className="text-[10px] text-muted-foreground font-mono">
+          <p className="text-caption text-muted-foreground font-mono">
             {this.state.error?.name || "UnknownError"}
           </p>
         </div>

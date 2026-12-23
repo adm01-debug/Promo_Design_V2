@@ -131,10 +131,10 @@ const VideoCinema = () => {
   return (
     <div className="h-screen flex flex-col">
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 shrink-0">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Film className="w-4 h-4 text-primary" />
           <h1 className="text-sm font-semibold text-foreground">Cinema Mode</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-muted px-2 py-0.5 rounded border border-border">
+          <span className="text-caption font-mono text-muted-foreground bg-muted px-1 lg:px-2 lg:py-0.5 leading-[14px] lg:leading-4 rounded border border-border">
             Color Grading & Iluminação
           </span>
         </div>
@@ -234,17 +234,17 @@ const VideoCinema = () => {
               />
             )}
             <div className="absolute bottom-4 left-4 z-20 flex items-center gap-3">
-              <span className="text-[10px] font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
+              <span className="text-caption font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
                 2.39:1 Anamorphic
               </span>
-              <span className="text-[10px] font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
+              <span className="text-caption font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
                 24fps
               </span>
-              <span className="text-[10px] font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
+              <span className="text-caption font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
                 LOG → {selectedPreset.label}
               </span>
               {selectedProduct && (
-                <span className="text-[10px] font-mono text-white/70 bg-black/50 px-2 py-1 rounded">
+                <span className="text-caption font-mono text-white/70 bg-black/50 px-2 py-1 rounded">
                   {selectedProduct.name}
                 </span>
               )}
@@ -279,7 +279,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
                   Color Grading
                 </h3>
               </div>
@@ -313,7 +313,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
                   Ajustes Manuais
                 </h3>
               </div>
@@ -364,9 +364,9 @@ const VideoCinema = () => {
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-1.5">
                         <ctrl.icon className="w-3 h-3 text-muted-foreground" />
-                        <span className="text-[10px] font-mono text-foreground">{ctrl.label}</span>
+                        <span className="text-caption font-mono text-foreground">{ctrl.label}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-primary">{ctrl.value}</span>
+                      <span className="text-caption font-mono text-primary">{ctrl.value}</span>
                     </div>
                     <Slider
                       value={[ctrl.value]}
@@ -388,7 +388,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <Sun className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
                   Iluminação
                 </h3>
               </div>
@@ -401,7 +401,7 @@ const VideoCinema = () => {
                   >
                     <span className="text-lg">{setup.emoji}</span>
                     <div className="min-w-0">
-                      <span className="text-[10px] font-semibold text-foreground block truncate">
+                      <span className="text-caption font-semibold text-foreground line-clamp-2">
                         {setup.label}
                       </span>
                       <span className="text-[8px] text-muted-foreground block truncate">
@@ -416,7 +416,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <Eye className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
                   Efeitos
                 </h3>
               </div>
@@ -453,7 +453,7 @@ const VideoCinema = () => {
                 </label>
               </div>
             </section>
-            <p className="text-[10px] text-muted-foreground text-center pb-4">
+            <p className="text-caption leading-[18px] text-muted-foreground text-center pb-4">
               Aplique este preset ao gerar seu vídeo no Video Studio
             </p>
           </div>

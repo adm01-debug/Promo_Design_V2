@@ -173,7 +173,7 @@ export function SnapshotHistoryDialog() {
         {/* Filters */}
         <div className="flex flex-wrap items-end gap-3 pb-3 border-b">
           <div className="space-y-1">
-            <label className="text-[10px] uppercase text-muted-foreground font-mono">Tabela</label>
+            <label className="text-caption uppercase text-muted-foreground font-mono">Tabela</label>
             <Select
               value={tableFilter}
               onValueChange={(v) => {
@@ -196,7 +196,7 @@ export function SnapshotHistoryDialog() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] uppercase text-muted-foreground font-mono">De</label>
+            <label className="text-caption uppercase text-muted-foreground font-mono">De</label>
             <Input
               type="date"
               value={fromDate}
@@ -209,7 +209,7 @@ export function SnapshotHistoryDialog() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] uppercase text-muted-foreground font-mono">Até</label>
+            <label className="text-caption uppercase text-muted-foreground font-mono">Até</label>
             <Input
               type="date"
               value={toDate}
@@ -233,7 +233,7 @@ export function SnapshotHistoryDialog() {
           )}
 
           <div className="ml-auto flex items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-[10px]">
+            <Badge variant="secondary" className="font-mono text-caption">
               {total.toLocaleString("pt-BR")} registro(s)
             </Badge>
             <Button
@@ -268,13 +268,15 @@ export function SnapshotHistoryDialog() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="text-[10px] uppercase">Capturado em</TableHead>
-                  <TableHead className="text-[10px] uppercase">Tabela</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Total</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Tabela</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Índices</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Linhas</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Δ vs. anterior</TableHead>
+                  <TableHead className="text-caption uppercase">Capturado em</TableHead>
+                  <TableHead className="text-caption uppercase">Tabela</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Total</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Tabela</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Índices</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Linhas</TableHead>
+                  <TableHead className="text-caption uppercase text-right">
+                    Δ vs. anterior
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

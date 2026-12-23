@@ -114,7 +114,9 @@ export function VersionNodePreview({ asset, isCurrent }: { asset: Asset; isCurre
     <div className="space-y-1 text-xs">
       <div className="flex items-center gap-1.5 font-medium">
         <span>v{asset.version}</span>
-        {isCurrent && <span className="text-[10px] uppercase tracking-wide opacity-80">atual</span>}
+        {isCurrent && (
+          <span className="text-caption uppercase tracking-wide opacity-80">atual</span>
+        )}
       </div>
       <div className="opacity-80">{formatDateTime(asset.created_at)}</div>
       <div className={hasText ? "whitespace-pre-wrap" : "italic opacity-70"}>

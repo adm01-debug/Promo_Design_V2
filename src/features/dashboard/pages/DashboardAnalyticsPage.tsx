@@ -119,7 +119,7 @@ const DashboardAnalyticsPage = () => {
         {cards.map((c) => (
           <Card key={c.label}>
             <CardContent className="pt-6">
-              <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-muted-foreground font-mono">
+              <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
                 {c.icon}
                 {c.label}
               </div>

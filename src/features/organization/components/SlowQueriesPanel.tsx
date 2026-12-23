@@ -126,8 +126,8 @@ export function SlowQueriesPanel() {
                     >
                       {meta.label}
                     </Badge>
-                    <span className="font-mono text-muted-foreground text-[10px]">#{i + 1}</span>
-                    <span className="text-[10px] text-muted-foreground truncate">
+                    <span className="font-mono text-muted-foreground text-caption">#{i + 1}</span>
+                    <span className="text-caption text-muted-foreground truncate">
                       {q.calls.toLocaleString("pt-BR")} chamadas · média {fmtMs(q.mean_exec_ms)} ·
                       max {fmtMs(q.max_exec_ms)}
                     </span>
@@ -161,7 +161,7 @@ export function SlowQueriesPanel() {
                   </div>
                 </div>
                 <pre
-                  className={`text-[10px] font-mono bg-muted/40 rounded p-1.5 whitespace-pre-wrap break-all ${isOpen ? "" : "line-clamp-2"}`}
+                  className={`text-caption font-mono bg-muted/40 rounded p-1.5 whitespace-pre-wrap break-all ${isOpen ? "" : "line-clamp-2"}`}
                 >
                   {q.query}
                 </pre>
@@ -171,13 +171,13 @@ export function SlowQueriesPanel() {
                       <div className="text-[9px] uppercase text-muted-foreground font-mono">
                         total
                       </div>
-                      <div className="text-[10px] font-mono">{fmtMs(q.total_exec_ms)}</div>
+                      <div className="text-caption font-mono">{fmtMs(q.total_exec_ms)}</div>
                     </div>
                     <div className="p-1 rounded bg-muted/40 text-center">
                       <div className="text-[9px] uppercase text-muted-foreground font-mono">
                         linhas
                       </div>
-                      <div className="text-[10px] font-mono">
+                      <div className="text-caption font-mono">
                         {q.rows_returned.toLocaleString("pt-BR")}
                       </div>
                     </div>
@@ -186,7 +186,7 @@ export function SlowQueriesPanel() {
                         cache hit
                       </div>
                       <div
-                        className={`text-[10px] font-mono ${cacheHit < 90 ? "text-amber-500" : ""}`}
+                        className={`text-caption font-mono ${cacheHit < 90 ? "text-amber-500" : ""}`}
                       >
                         {cacheHit.toFixed(1)}%
                       </div>
@@ -195,7 +195,7 @@ export function SlowQueriesPanel() {
                       <div className="text-[9px] uppercase text-muted-foreground font-mono">
                         blks lidos
                       </div>
-                      <div className="text-[10px] font-mono">
+                      <div className="text-caption font-mono">
                         {q.shared_blks_read.toLocaleString("pt-BR")}
                       </div>
                     </div>
@@ -206,7 +206,7 @@ export function SlowQueriesPanel() {
           })}
         </div>
       )}
-      <p className="text-[10px] text-muted-foreground">
+      <p className="text-caption leading-[18px] text-muted-foreground">
         Dados agregados por pg_stat_statements desde o último reset. Queries com &lt; 2 chamadas são
         ignoradas.
       </p>

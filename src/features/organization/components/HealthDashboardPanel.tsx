@@ -260,7 +260,7 @@ export function HealthDashboardPanel() {
                   </div>
                   <Badge
                     variant="outline"
-                    className={`${LEVEL_META[overall].color} text-[10px] mt-0.5`}
+                    className={`${LEVEL_META[overall].color} text-caption mt-0.5`}
                   >
                     {LEVEL_META[overall].label}
                   </Badge>
@@ -268,7 +268,7 @@ export function HealthDashboardPanel() {
               </div>
               <div className="flex-1 max-w-xs">
                 <Progress value={score} className="h-2" />
-                <p className="text-[10px] text-muted-foreground mt-1 text-right">
+                <p className="text-caption text-muted-foreground mt-1 text-right">
                   {signals.length} sinal(is) monitorado(s)
                 </p>
               </div>
@@ -303,7 +303,7 @@ export function HealthDashboardPanel() {
               })}
             </div>
 
-            <p className="text-[10px] text-muted-foreground flex items-center gap-1 pt-1 border-t">
+            <p className="text-caption leading-[18px] text-muted-foreground flex items-center gap-1 pt-1 border-t">
               <Activity className="h-3 w-3" />
               Score composto ponderado (retenção, execuções, snapshot, SLO). Atualiza a cada 60s.
             </p>

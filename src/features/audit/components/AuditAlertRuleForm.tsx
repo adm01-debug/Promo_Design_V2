@@ -250,7 +250,7 @@ export function AuditAlertRuleForm({
                 />
                 Condições avançadas
                 {advancedConditions.length > 0 && (
-                  <Badge variant="secondary" className="h-4 text-[10px]">
+                  <Badge variant="secondary" className="h-5 px-2 text-caption">
                     {advancedConditions.length}
                   </Badge>
                 )}

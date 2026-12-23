@@ -15,7 +15,7 @@ export function CompareTopBar({ count, max, onClear, onExit, onExitAndClear }: P
     <div className="border-b border-border bg-card/60 backdrop-blur-sm px-3 py-2 flex items-center gap-2 shrink-0">
       <Layers className="w-4 h-4 text-primary" />
       <span className="text-sm font-medium">Modo comparação</span>
-      <Badge variant="secondary" className="text-[10px]">
+      <Badge variant="secondary" className="text-caption">
         {count} de {max} selecionados
       </Badge>
       <span className="text-xs text-muted-foreground hidden md:inline">

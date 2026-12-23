@@ -75,7 +75,7 @@ export function IndexBloatPanel() {
               >
                 <div className="flex flex-col min-w-0 flex-1">
                   <span className="font-mono truncate">{r.index_name}</span>
-                  <span className="text-[10px] text-muted-foreground truncate">
+                  <span className="text-caption text-muted-foreground truncate">
                     {r.schema_name}.{r.table_name}
                     {r.is_primary && " · PK"}
                     {r.is_unique && !r.is_primary && " · UNIQUE"}
@@ -113,7 +113,7 @@ export function IndexBloatPanel() {
                 </div>
               </div>
             ))}
-            <p className="text-[10px] text-muted-foreground pt-2">
+            <p className="text-caption leading-[18px] text-muted-foreground pt-2">
               {(query.data ?? []).some((r) => r.is_estimated)
                 ? "Medição real indisponível (extensão pgstattuple ausente); os valores aparecem como “não medido”."
                 : "Medido via pgstattuple/pgstatindex: páginas mortas e espaço livre por índice. Rode "}

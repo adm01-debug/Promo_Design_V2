@@ -169,7 +169,7 @@ export default function BrandHistoryPage() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-semibold">v{r.version}</span>
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="text-caption">
                             {r.change_summary}
                           </Badge>
                         </div>
@@ -182,7 +182,7 @@ export default function BrandHistoryPage() {
                       </div>
                       <span className="shrink-0">
                         {isCmp && (
-                          <Badge variant="outline" className="mr-2 text-[10px]">
+                          <Badge variant="outline" className="mr-2 text-caption">
                             base
                           </Badge>
                         )}

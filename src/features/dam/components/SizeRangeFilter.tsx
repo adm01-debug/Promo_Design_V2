@@ -132,7 +132,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
           {value ? (
             <span className="flex items-center gap-1.5">
               <span className="text-xs">{activeLabel}</span>
-              <Badge variant="secondary" className="h-4 px-1 text-[10px]">
+              <Badge variant="secondary" className="h-5 px-2 text-caption">
                 custom
               </Badge>
             </span>
@@ -220,7 +220,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
             </Button>
           </div>
 
-          <p className="text-[10px] text-muted-foreground leading-snug pt-1">
+          <p className="text-caption leading-[18px] text-muted-foreground pt-1">
             Deixe um campo vazio para criar um limite aberto (ex.: somente máximo = "menor que").
           </p>
         </div>

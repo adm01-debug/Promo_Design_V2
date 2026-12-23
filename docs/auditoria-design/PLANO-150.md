@@ -759,7 +759,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, em /mockup/service-orders, /mockup/editor, /mockup/new e /dam: nenhum texto com font-size de 10 px, nenhum texto sobreposto e nenhuma barra de rolagem lateral; em 375 px, scrollWidth igual a clientWidth na lista de OS. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' 'text-\[10px\]' src | wc -l` devolve hoje `499` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029
-- Status: [ ]
+- Status: [x] (o item de 375 px na lista de OS fecha com a E020)
 
 <a id="e045"></a>
 

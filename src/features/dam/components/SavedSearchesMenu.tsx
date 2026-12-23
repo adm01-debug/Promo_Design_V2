@@ -275,14 +275,14 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
               <Bookmark className="w-4 h-4 mr-2" />
               Filtros salvos
               {activeId && (
-                <Badge variant="secondary" className="ml-2 text-[10px] px-1.5 py-0">
+                <Badge variant="secondary" className="ml-2 text-caption px-1.5 py-0">
                   Ativo
                 </Badge>
               )}
               {!activeId && partialMatch && (
                 <Badge
                   variant="outline"
-                  className="ml-2 text-[10px] px-1.5 py-0 border-warning/40 text-warning"
+                  className="ml-2 text-caption px-1.5 py-0 border-warning/40 text-warning"
                   title={`Quase: ${partialMatch.diffs.length} diferença(s)`}
                 >
                   ~{partialMatch.diffs.length}
@@ -360,7 +360,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         {s.is_pinned && <Pin className="w-3 h-3 text-muted-foreground shrink-0" />}
                         <span className="truncate flex-1">{s.name}</span>
                         {isActive && (
-                          <Badge variant="secondary" className="text-[10px] px-1 py-0 shrink-0">
+                          <Badge variant="secondary" className="text-caption px-1 py-0 shrink-0">
                             Ativo
                           </Badge>
                         )}
@@ -369,7 +369,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                             <TooltipTrigger asChild>
                               <Badge
                                 variant="outline"
-                                className="text-[10px] px-1 py-0 shrink-0 border-warning/40 text-warning"
+                                className="text-caption px-1 py-0 shrink-0 border-warning/40 text-warning"
                                 aria-label={`${diffs.length} diferença(s)`}
                               >
                                 ~{diffs.length}

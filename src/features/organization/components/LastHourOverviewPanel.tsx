@@ -69,11 +69,11 @@ function StatCard({ icon, label, value, tone, hint }: StatCardProps) {
     <Card className={`p-4 border ${TONE_CLASS[tone]} transition-colors`}>
       <div className="flex items-start justify-between gap-2">
         <div className="space-y-1 min-w-0">
-          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono">
+          <p className="text-caption uppercase tracking-wider text-muted-foreground font-mono">
             {label}
           </p>
           <p className="text-2xl font-bold tabular-nums">{value}</p>
-          {hint && <p className="text-[10px] text-muted-foreground truncate">{hint}</p>}
+          {hint && <p className="text-caption text-muted-foreground truncate">{hint}</p>}
         </div>
         <div className={`shrink-0 ${TONE_ICON[tone]}`} aria-hidden>
           {icon}
@@ -119,7 +119,7 @@ export function LastHourOverviewPanel() {
           <Activity className="h-4 w-4 text-primary shrink-0" />
           <h2 className="text-sm font-semibold truncate">Visão consolidada</h2>
           {payload && (
-            <Badge variant="outline" className="font-mono text-[10px]">
+            <Badge variant="outline" className="font-mono text-caption">
               atualizado{" "}
               {formatDistanceToNow(parseISO(payload.captured_at), {
                 locale: ptBR,

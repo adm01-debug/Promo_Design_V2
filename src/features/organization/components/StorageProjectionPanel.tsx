@@ -110,7 +110,7 @@ export function StorageProjectionPanel() {
         <h3 className="text-sm font-semibold flex items-center gap-2">
           <Rocket className="h-4 w-4 text-muted-foreground" /> Projeção linear de armazenamento
         </h3>
-        <span className="text-[10px] text-muted-foreground font-mono">
+        <span className="text-caption text-muted-foreground font-mono">
           Regressão linear · histórico de 90 dias
         </span>
       </div>
@@ -160,7 +160,7 @@ export function StorageProjectionPanel() {
                       <div className="text-[9px] uppercase text-muted-foreground font-mono">
                         {m.label}
                       </div>
-                      <div className="text-[10px] font-mono font-medium">
+                      <div className="text-caption font-mono font-medium">
                         {formatBytes(m.value)}
                       </div>
                     </div>

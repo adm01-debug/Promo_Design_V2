@@ -111,7 +111,7 @@ const VideoHistory = () => {
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex items-center justify-center h-full text-[10px] text-muted-foreground">
+                <div className="flex items-center justify-center h-full text-caption text-muted-foreground">
                   Sem dados
                 </div>
               )}
@@ -209,11 +209,11 @@ const VideoHistory = () => {
                     {video.name}
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">
-                    <span className="text-[10px] font-mono bg-surface-2 px-1.5 py-0.5 rounded border border-border">
+                    <span className="text-caption font-mono bg-surface-2 px-1.5 py-0.5 rounded border border-border">
                       {video.aspect_ratio}
                     </span>
-                    <span className="text-[10px]">·</span>
-                    <span className="flex items-center gap-1 text-[10px]">
+                    <span className="text-caption">·</span>
+                    <span className="flex items-center gap-1 text-caption">
                       <Clock className="w-2.5 h-2.5" />{" "}
                       {format(new Date(video.created_at), "dd MMM yyyy", { locale: ptBR })}
                     </span>

@@ -118,7 +118,7 @@ export function UnusedIndexesPanel() {
                       <td className="px-3 py-2 font-mono">
                         {idx.index_name}
                         {idx.is_unique && (
-                          <Badge variant="outline" className="ml-2 text-[10px]">
+                          <Badge variant="outline" className="ml-2 text-caption">
                             unique
                           </Badge>
                         )}
@@ -130,7 +130,7 @@ export function UnusedIndexesPanel() {
                 </tbody>
               </table>
             </div>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-caption leading-[18px] text-muted-foreground">
               Dica: estatísticas acumulam desde o último reset do pg_stat_statements. Índices
               recém-criados podem aparecer aqui até serem usados.
             </p>

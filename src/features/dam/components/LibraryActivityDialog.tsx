@@ -31,34 +31,34 @@ function shortId(id: string | null): string {
 function ActionBadge({ entry }: { entry: LibraryActivityEntry }) {
   if (entry.is_restore) {
     return (
-      <Badge variant="default" className="text-[10px] gap-1">
+      <Badge variant="default" className="text-caption gap-1">
         <ArchiveRestore className="w-3 h-3" /> Restaurado
       </Badge>
     );
   }
   if (entry.is_archive_change) {
     return (
-      <Badge variant="secondary" className="text-[10px] gap-1">
+      <Badge variant="secondary" className="text-caption gap-1">
         <Archive className="w-3 h-3" /> Arquivado
       </Badge>
     );
   }
   if (entry.action === "INSERT") {
     return (
-      <Badge variant="default" className="text-[10px] gap-1">
+      <Badge variant="default" className="text-caption gap-1">
         <Plus className="w-3 h-3" /> Upload
       </Badge>
     );
   }
   if (entry.action === "DELETE") {
     return (
-      <Badge variant="destructive" className="text-[10px] gap-1">
+      <Badge variant="destructive" className="text-caption gap-1">
         <Trash2 className="w-3 h-3" /> Removido
       </Badge>
     );
   }
   return (
-    <Badge variant="secondary" className="text-[10px] gap-1">
+    <Badge variant="secondary" className="text-caption gap-1">
       <Pencil className="w-3 h-3" /> Atualizado
     </Badge>
   );
@@ -143,7 +143,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                       <div className="flex items-center gap-2 flex-wrap">
                         <ActionBadge entry={e} />
                         {e.version !== null && (
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="text-caption">
                             v{e.version}
                           </Badge>
                         )}

@@ -168,11 +168,11 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             {asset.name}
           </div>
           <div className="flex flex-wrap items-center gap-2 mt-1.5">
-            <Badge variant="secondary" className="capitalize text-[10px]">
+            <Badge variant="secondary" className="capitalize text-caption">
               {asset.asset_type}
             </Badge>
             {asset.version > 1 && (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-caption">
                 v{asset.version}
               </Badge>
             )}
@@ -228,7 +228,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
-              Copiar URL <kbd className="ml-1 rounded bg-muted px-1 font-mono text-[10px]">C</kbd>
+              Copiar URL <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">C</kbd>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
@@ -247,7 +247,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
               Baixar arquivo{" "}
-              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-[10px]">D</kbd>
+              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">D</kbd>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
@@ -265,7 +265,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
               Abrir detalhes{" "}
-              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-[10px]">Enter</kbd>
+              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">Enter</kbd>
             </TooltipContent>
           </Tooltip>
         </div>

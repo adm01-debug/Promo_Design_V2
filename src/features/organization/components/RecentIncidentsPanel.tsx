@@ -206,7 +206,7 @@ export function RecentIncidentsPanel() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-caption">
                           {row.source}
                         </Badge>
                         <span className="text-xs text-muted-foreground">
@@ -248,7 +248,7 @@ export function RecentIncidentsPanel() {
                       <div className="flex items-center gap-2 flex-wrap">
                         <Badge
                           variant="outline"
-                          className={`text-[10px] ${EVENT_TONE[row.event_type] ?? ""}`}
+                          className={`text-caption ${EVENT_TONE[row.event_type] ?? ""}`}
                         >
                           {EVENT_LABELS[row.event_type] ?? row.event_type}
                         </Badge>

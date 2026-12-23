@@ -21,7 +21,7 @@ function renderValue(field: TrackedField, value: unknown) {
     return (
       <div className="flex flex-wrap gap-1">
         {value.map((t, i) => (
-          <Badge key={i} variant="outline" className="text-[10px]">
+          <Badge key={i} variant="outline" className="text-caption">
             {String(t)}
           </Badge>
         ))}
@@ -93,7 +93,7 @@ function Column({
               isChanged && "bg-amber-500/15 border border-amber-500/30",
             )}
           >
-            <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+            <div className="text-caption uppercase tracking-wide text-muted-foreground">
               {FIELD_LABELS[field]}
             </div>
             <div>{renderValue(field, values?.[field])}</div>
@@ -119,7 +119,7 @@ export function AssetMetadataDiffDialog({
           <DialogTitle className="flex items-center gap-2">
             <span>Comparar metadados</span>
             {version !== null && (
-              <Badge variant="secondary" className="text-[10px]">
+              <Badge variant="secondary" className="text-caption">
                 v{version}
               </Badge>
             )}

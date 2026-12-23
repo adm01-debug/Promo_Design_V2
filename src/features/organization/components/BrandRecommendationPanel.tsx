@@ -77,7 +77,7 @@ export function BrandRecommendationPanel() {
         <CardTitle className="flex flex-wrap items-center gap-2 text-base">
           <Sparkles className="h-4 w-4 text-primary" />
           Adoção de recomendações de marca
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex flex-wrap items-center gap-2">
             <Select value={clientId} onValueChange={setClientId}>
               <SelectTrigger className="h-7 w-[180px] text-xs">
                 <SelectValue placeholder="Todos os clientes" />
@@ -98,7 +98,7 @@ export function BrandRecommendationPanel() {
                   type="button"
                   size="sm"
                   variant={days === p ? "secondary" : "ghost"}
-                  className="h-6 px-2 font-mono text-[10px]"
+                  className="h-8 font-mono text-caption px-3"
                   onClick={() => setDays(p)}
                   aria-pressed={days === p}
                 >
@@ -118,7 +118,7 @@ export function BrandRecommendationPanel() {
               <Download className="mr-1 h-3.5 w-3.5" />
               CSV
             </Button>
-            <Badge variant="outline" className="text-[10px] font-mono">
+            <Badge variant="outline" className="text-caption font-mono">
               {data?.window_days ?? days}d
             </Badge>
           </div>
@@ -193,10 +193,10 @@ export function BrandRecommendationPanel() {
                     })}
                   </span>
                   <span className="flex items-center gap-2">
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-caption">
                       {SOURCE_LABEL[item.source ?? ""] ?? item.source ?? "—"}
                     </Badge>
-                    <span className="font-mono text-[10px] text-muted-foreground">
+                    <span className="font-mono text-caption text-muted-foreground">
                       {Math.round((item.confidence ?? 0) * 100)}%
                     </span>
                   </span>
@@ -225,7 +225,7 @@ function MetricTile({
 }) {
   return (
     <div className="rounded-md border border-border/60 bg-muted/20 p-2.5">
-      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+      <div className="flex items-center gap-1.5 text-caption uppercase tracking-wide text-muted-foreground">
         {icon}
         {label}
       </div>

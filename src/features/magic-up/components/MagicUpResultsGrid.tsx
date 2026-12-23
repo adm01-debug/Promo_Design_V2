@@ -78,21 +78,21 @@ const MagicUpResultsGrid = ({
             ) : isPending(job.status) ? (
               <div className="flex flex-col items-center gap-2">
                 <Loader2 className="w-6 h-6 text-primary animate-spin" />
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-caption text-muted-foreground">
                   {job.status === "queued" ? "Na fila" : "Gerando"}
                 </span>
               </div>
             ) : job.status === "failed" ? (
               <div className="flex flex-col items-center gap-2 px-2 text-center">
                 <AlertCircle className="w-6 h-6 text-destructive" />
-                <span className="text-[10px] text-muted-foreground line-clamp-2">
+                <span className="text-caption leading-[18px] text-muted-foreground line-clamp-2">
                   {job.error_message ?? "Falhou"}
                 </span>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <Clock className="w-6 h-6 text-muted-foreground" />
-                <span className="text-[10px] text-muted-foreground">Cancelado</span>
+                <span className="text-caption text-muted-foreground">Cancelado</span>
               </div>
             )}
 
@@ -115,9 +115,9 @@ const MagicUpResultsGrid = ({
             )}
           </div>
           <div className="p-2 bg-card">
-            <p className="text-[10px] font-mono text-center text-muted-foreground">{job.style}</p>
+            <p className="text-caption font-mono text-center text-muted-foreground">{job.style}</p>
             {job.product_name && (
-              <p className="text-[10px] text-primary font-mono text-center truncate mt-0.5">
+              <p className="text-caption text-primary font-mono text-center line-clamp-2 mt-0.5">
                 {job.product_name}
               </p>
             )}
@@ -126,7 +126,7 @@ const MagicUpResultsGrid = ({
       ))}
 
       <div className="col-span-2 lg:col-span-4 flex items-center justify-between gap-3 rounded-lg border border-border bg-surface-2 px-3 py-2">
-        <p className="text-[10px] text-muted-foreground font-mono line-clamp-1">
+        <p className="text-caption text-muted-foreground font-mono line-clamp-1">
           {jobs[0]?.prompt}
         </p>
         <Button asChild variant="outline" size="sm" className="gap-1.5 text-xs shrink-0">

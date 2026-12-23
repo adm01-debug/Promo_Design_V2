@@ -87,7 +87,7 @@ export function RelatedFavorites({ asset, organizationId, onSelect }: Props) {
       <div className="flex items-center gap-2 text-sm font-medium">
         <Star className="w-4 h-4 fill-primary text-primary" />
         Favoritos relacionados
-        <Badge variant="secondary" className="text-[10px]">
+        <Badge variant="secondary" className="text-caption">
           {related.length}
         </Badge>
       </div>
@@ -105,7 +105,7 @@ export function RelatedFavorites({ asset, organizationId, onSelect }: Props) {
             </div>
             <div className="p-1.5 space-y-0.5">
               <div className="text-[11px] truncate font-medium">{a.name}</div>
-              <div className="text-[10px] text-muted-foreground truncate">
+              <div className="text-caption text-muted-foreground truncate">
                 {sharedTags > 0
                   ? `${sharedTags} tag${sharedTags > 1 ? "s" : ""} em comum`
                   : sameType

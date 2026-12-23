@@ -150,7 +150,7 @@ const MockupTemplates = () => {
                   ) : (
                     <Package className="w-10 h-10 text-muted-foreground/30" />
                   )}
-                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-[10px] font-medium px-2 py-0.5 rounded-md">
+                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
                     <LayoutTemplate className="w-3 h-3" /> Template
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity" />
@@ -158,11 +158,11 @@ const MockupTemplates = () => {
                 <div className="p-3">
                   <h3 className="text-sm font-semibold text-foreground truncate">{t.name}</h3>
                   {t.productName && (
-                    <p className="text-[10px] text-primary font-mono mt-1 truncate">
+                    <p className="text-caption text-primary font-mono mt-1 truncate">
                       {t.productName}
                     </p>
                   )}
-                  <div className="flex items-center gap-2 mt-2 text-[10px] text-muted-foreground">
+                  <div className="flex items-center gap-2 mt-2 text-caption text-muted-foreground">
                     <Clock className="w-3 h-3" />
                     {formatDistanceToNow(new Date(t.updatedAt), { addSuffix: true, locale: ptBR })}
                   </div>

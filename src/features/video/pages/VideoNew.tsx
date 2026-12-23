@@ -248,7 +248,7 @@ const VideoNew = () => {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-muted-foreground uppercase px-2 py-0.5 rounded bg-surface-2 border border-border">
+          <span className="text-caption font-mono text-muted-foreground uppercase px-1 sm:px-2 py-0.5 rounded bg-surface-2 border border-border">
             {aspectRatio}
           </span>
         </div>
@@ -260,15 +260,15 @@ const VideoNew = () => {
           <div className="shrink-0 mx-4 mt-3 mb-1 flex items-center gap-3 p-3 rounded-xl border border-accent/30 bg-accent/5">
             <Sparkles className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-mono text-muted-foreground uppercase">Remix:</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
+              <span className="text-caption font-mono text-muted-foreground uppercase">Remix:</span>
+              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
                 {remixRecipe.title}
               </span>
-              <span className="text-[10px] text-muted-foreground">{remixRecipe.description}</span>
+              <span className="text-caption text-muted-foreground">{remixRecipe.description}</span>
             </div>
             <Link
               to="/video/inspiration"
-              className="text-[10px] text-accent hover:underline shrink-0"
+              className="text-caption text-accent hover:underline shrink-0"
             >
               Ver feed
             </Link>
@@ -278,28 +278,28 @@ const VideoNew = () => {
           <div className="shrink-0 mx-4 mt-3 mb-1 flex items-center gap-3 p-3 rounded-xl border border-primary/30 bg-primary/5">
             <Palette className="w-4 h-4 text-primary shrink-0" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-mono text-muted-foreground uppercase">
+              <span className="text-caption font-mono text-muted-foreground uppercase">
                 Moodboard:
               </span>
               {moodboard.tone && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
+                <span className="text-caption px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
                   {TONE_LABELS[moodboard.tone]}
                 </span>
               )}
               {moodboard.palette && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/10 text-secondary-foreground font-medium">
+                <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-secondary-foreground font-medium">
                   {PALETTE_LABELS[moodboard.palette]}
                 </span>
               )}
               {moodboard.scenes.length > 0 && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
+                <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
                   {moodboard.scenes.length} cenário{moodboard.scenes.length > 1 ? "s" : ""}
                 </span>
               )}
             </div>
             <Link
               to="/video/moodboard"
-              className="text-[10px] text-primary hover:underline shrink-0"
+              className="text-caption text-primary hover:underline shrink-0"
             >
               Editar
             </Link>
@@ -315,21 +315,23 @@ const VideoNew = () => {
           <div className="shrink-0 mx-4 mt-2 mb-1 flex items-center gap-3 p-3 rounded-xl border border-secondary/30 bg-secondary/5">
             <Film className="w-4 h-4 text-secondary shrink-0" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-mono text-muted-foreground uppercase">Cinema:</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/10 text-secondary-foreground font-medium">
+              <span className="text-caption font-mono text-muted-foreground uppercase">
+                Cinema:
+              </span>
+              <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-secondary-foreground font-medium">
                 {cinema.presetLabel}
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
+              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
                 {cinema.lightingLabel}
               </span>
               {cinema.letterbox && (
-                <span className="text-[10px] text-muted-foreground">Letterbox</span>
+                <span className="text-caption text-muted-foreground">Letterbox</span>
               )}
-              {cinema.grain && <span className="text-[10px] text-muted-foreground">Grain</span>}
+              {cinema.grain && <span className="text-caption text-muted-foreground">Grain</span>}
             </div>
             <Link
               to="/video/cinema"
-              className="text-[10px] text-secondary hover:underline shrink-0"
+              className="text-caption text-secondary hover:underline shrink-0"
             >
               Editar
             </Link>
@@ -420,7 +422,7 @@ const VideoNew = () => {
                               <h3 className="text-xs font-semibold text-foreground truncate">
                                 {product.name}
                               </h3>
-                              <p className="text-[10px] text-muted-foreground truncate">
+                              <p className="text-caption text-muted-foreground truncate">
                                 {product.sku}
                               </p>
                             </div>
@@ -479,7 +481,7 @@ const VideoNew = () => {
                       <h3 className="text-sm font-display font-semibold text-foreground truncate">
                         {selectedProduct.name}
                       </h3>
-                      <p className="text-[10px] text-muted-foreground">{selectedProduct.sku}</p>
+                      <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
                     </div>
                     <Button
                       variant="ghost"
@@ -525,7 +527,7 @@ const VideoNew = () => {
                           <ar.icon
                             className={`w-4 h-4 ${aspectRatio === ar.value ? "text-primary" : "text-muted-foreground"}`}
                           />
-                          <span className="text-[10px] font-semibold text-foreground">
+                          <span className="text-caption font-semibold text-foreground">
                             {ar.label}
                           </span>
                         </button>
@@ -563,7 +565,7 @@ const VideoNew = () => {
                           className={`flex flex-col items-center gap-1 p-2 rounded-lg border-2 transition-all ${videoStyle === vs.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                         >
                           <vs.icon className={`w-4 h-4 ${vs.color}`} />
-                          <span className="text-[10px] font-medium text-foreground">
+                          <span className="text-caption font-medium text-foreground">
                             {vs.label}
                           </span>
                         </button>
@@ -589,9 +591,11 @@ const VideoNew = () => {
                             </div>
                             <div className="flex-1 min-w-0">
                               <h4 className="text-xs font-semibold text-foreground">{t.name}</h4>
-                              <p className="text-[10px] text-muted-foreground">{t.desc}</p>
+                              <p className="text-caption leading-[18px] text-muted-foreground">
+                                {t.desc}
+                              </p>
                             </div>
-                            <span className="text-[10px] font-mono text-muted-foreground shrink-0">
+                            <span className="text-caption font-mono text-muted-foreground shrink-0">
                               {t.duration}
                             </span>
                           </button>
@@ -609,7 +613,7 @@ const VideoNew = () => {
                         placeholder="Descreva o vídeo que deseja criar..."
                         className="w-full h-28 p-3 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary"
                       />
-                      <p className="text-[10px] text-muted-foreground mt-1">
+                      <p className="text-caption leading-[18px] text-muted-foreground mt-1">
                         A IA gerará um vídeo de {duration}s no formato {aspectRatio} com estilo{" "}
                         {videoStyle}
                       </p>
@@ -669,9 +673,9 @@ const VideoNew = () => {
                         {selectedProduct.name}
                       </p>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[10px] font-mono text-primary">{aspectRatio}</span>
-                        <span className="text-[10px] text-muted-foreground">·</span>
-                        <span className="text-[10px] text-muted-foreground">{duration}s</span>
+                        <span className="text-caption font-mono text-primary">{aspectRatio}</span>
+                        <span className="text-caption text-muted-foreground">·</span>
+                        <span className="text-caption text-muted-foreground">{duration}s</span>
                       </div>
                     </div>
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-30">
@@ -708,7 +712,7 @@ const VideoNew = () => {
                     <p className="text-sm font-display font-bold text-foreground">
                       {selectedProduct.name}
                     </p>
-                    <p className="text-[10px] text-muted-foreground mt-1">
+                    <p className="text-caption text-muted-foreground mt-1">
                       {aspectRatio} · {duration}s · {videoStyle} ·{" "}
                       {creationMode === "template" ? selectedTemplateMeta?.name : "IA"}
                     </p>
@@ -724,7 +728,7 @@ const VideoNew = () => {
                       : `A IA irá gerar um vídeo com estilo ${videoStyle}.`}
                   </p>
                   <div className="rounded-lg border border-border bg-surface-2 p-3 text-left">
-                    <p className="mb-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                    <p className="mb-1 text-caption font-mono uppercase tracking-wider text-muted-foreground">
                       Prompt final
                     </p>
                     <p className="max-h-28 overflow-y-auto font-mono text-[11px] leading-relaxed text-foreground">
@@ -737,7 +741,7 @@ const VideoNew = () => {
                       role="status"
                       aria-live="polite"
                     >
-                      <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                      <p className="text-caption font-mono uppercase tracking-wider text-muted-foreground">
                         Status do job
                       </p>
                       <p className="text-xs font-semibold text-foreground">

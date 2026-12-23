@@ -129,11 +129,11 @@ function DiagnosticsPanel() {
                 className="w-full text-left rounded-lg border border-border bg-background p-3 hover:bg-accent/50 transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Badge className={`text-[10px] uppercase ${levelColor[e.level] ?? ""}`}>
+                  <Badge className={`text-caption uppercase ${levelColor[e.level] ?? ""}`}>
                     {e.level}
                   </Badge>
                   <span className="text-xs text-foreground truncate flex-1">{e.message}</span>
-                  <span className="text-[10px] text-muted-foreground whitespace-nowrap">
+                  <span className="text-caption text-muted-foreground whitespace-nowrap">
                     {new Date(e.timestamp).toLocaleTimeString("pt-BR")}
                   </span>
                   {isOpen ? (
@@ -154,7 +154,7 @@ function DiagnosticsPanel() {
                       </p>
                     )}
                     {e.stack && (
-                      <pre className="mt-1 p-2 rounded bg-muted text-[10px] overflow-x-auto whitespace-pre-wrap break-all">
+                      <pre className="mt-1 p-2 rounded bg-muted text-caption overflow-x-auto whitespace-pre-wrap break-all">
                         {e.stack}
                       </pre>
                     )}
@@ -200,27 +200,27 @@ function PollingMetricsPanel() {
               <div key={m.label} className="rounded-lg border border-border bg-background p-3">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-foreground">{m.label}</span>
-                  <Badge className={`text-[10px] uppercase ${st.color}`}>{st.label}</Badge>
+                  <Badge className={`text-caption uppercase ${st.color}`}>{st.label}</Badge>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wide">Requisições</span>
+                    <span className="block text-caption uppercase tracking-wide">Requisições</span>
                     <span className="text-sm font-semibold text-foreground">{m.requestCount}</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wide">Intervalo</span>
+                    <span className="block text-caption uppercase tracking-wide">Intervalo</span>
                     <span className="text-sm font-semibold text-foreground">
                       {m.currentIntervalMs > 0
                         ? `${(m.currentIntervalMs / 1000).toFixed(0)}s`
                         : "—"}
                     </span>
-                    <span className="text-[10px]">
+                    <span className="text-caption">
                       {" "}
                       / base {(m.baseIntervalMs / 1000).toFixed(0)}s
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wide">Último poll</span>
+                    <span className="block text-caption uppercase tracking-wide">Último poll</span>
                     <span className="text-sm font-semibold text-foreground">
                       {m.lastPollAt ? new Date(m.lastPollAt).toLocaleTimeString("pt-BR") : "—"}
                     </span>
@@ -264,7 +264,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
                 alt="QR code para configurar o autenticador"
                 className="h-40 w-40 rounded-md border border-border bg-white p-1"
               />
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-caption leading-[18px] text-muted-foreground">
                 Não consegue escanear? Use a chave:{" "}
                 <span className="font-mono break-all text-foreground">{enrollment.secret}</span>
               </p>
@@ -426,7 +426,7 @@ const Settings = () => {
                   </h4>
                   <Badge
                     variant={isMfaStrong ? "default" : "outline"}
-                    className={`text-[10px] ${isMfaStrong ? "bg-green-600" : "text-muted-foreground border-dashed"}`}
+                    className={`text-caption ${isMfaStrong ? "bg-green-600" : "text-muted-foreground border-dashed"}`}
                   >
                     {isMfaStrong ? "Ativado" : "Recomendado"}
                   </Badge>
@@ -438,7 +438,7 @@ const Settings = () => {
                 </p>
                 <MfaEnrollmentPanel isMfaStrong={isMfaStrong} />
                 {!isMfaStrong && (
-                  <p className="text-[10px] text-muted-foreground mt-2 italic">
+                  <p className="text-caption text-muted-foreground mt-2 italic">
                     Nível de segurança atual: <span className="font-mono">{aal}</span>
                   </p>
                 )}
@@ -448,7 +448,7 @@ const Settings = () => {
               <h4 className="text-xs font-semibold uppercase tracking-wider mb-2">
                 Política de Senha
               </h4>
-              <ul className="text-[10px] text-muted-foreground space-y-1.5 list-disc pl-4">
+              <ul className="text-caption leading-[18px] text-muted-foreground space-y-1.5 list-disc pl-4">
                 <li>Mínimo de 10 caracteres (obrigatório).</li>
                 <li>Verificação contra senhas vazadas (HIBP) ativada.</li>
                 <li>Recomendamos o uso de caracteres especiais e números.</li>

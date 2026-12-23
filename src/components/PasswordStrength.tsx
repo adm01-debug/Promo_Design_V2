@@ -44,7 +44,7 @@ const PasswordStrength = ({ password }: PasswordStrengthProps) => {
           />
         ))}
       </div>
-      <p className="text-[10px] text-muted-foreground">
+      <p className="text-caption text-muted-foreground">
         Força: <span className="font-medium">{strength.label}</span>
       </p>
     </div>

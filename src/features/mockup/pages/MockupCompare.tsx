@@ -179,7 +179,7 @@ const MockupCompare = () => {
                   {i === 0 ? "Versão A" : "Versão B"} — {d?.name ?? "Sem seleção"}
                 </h3>
                 {d?.isTemplate && (
-                  <span className="text-[10px] font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-md flex items-center gap-1">
+                  <span className="text-caption font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-md flex items-center gap-1">
                     <LayoutTemplate className="w-3 h-3" /> Template
                   </span>
                 )}
@@ -222,11 +222,11 @@ const MockupCompare = () => {
                     </td>
                     <td className="py-2">
                       {r.changed ? (
-                        <span className="text-[10px] font-semibold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-md">
+                        <span className="text-caption font-semibold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-md">
                           Diferente
                         </span>
                       ) : (
-                        <span className="text-[10px] font-semibold text-green-600 bg-green-500/10 px-2 py-0.5 rounded-md">
+                        <span className="text-caption font-semibold text-green-600 bg-green-500/10 px-2 py-0.5 rounded-md">
                           Igual
                         </span>
                       )}

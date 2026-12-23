@@ -203,7 +203,7 @@ export function MaintenanceStorageSection() {
           <h3 className="text-sm font-semibold flex items-center gap-2">
             <HardDrive className="h-4 w-4 text-muted-foreground" /> Uso em disco por tabela
           </h3>
-          <span className="text-[10px] text-muted-foreground">Sparkline: evolução em 90 dias</span>
+          <span className="text-caption text-muted-foreground">Sparkline: evolução em 90 dias</span>
         </div>
         {sizesQuery.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
@@ -225,16 +225,16 @@ export function MaintenanceStorageSection() {
                         <MiniSparkline data={series} width={72} height={18} />
                       ) : (
                         <span
-                          className="text-[10px] text-muted-foreground/60"
+                          className="text-caption text-muted-foreground/60"
                           title="Aguardando snapshots (mínimo 2 pontos)"
                         >
                           —
                         </span>
                       )}
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-caption text-muted-foreground">
                         ~{t.row_estimate.toLocaleString("pt-BR")} linhas
                       </span>
-                      <Badge variant="outline" className="font-mono text-[10px]">
+                      <Badge variant="outline" className="font-mono text-caption">
                         {formatBytes(t.total_bytes)}
                       </Badge>
                     </span>

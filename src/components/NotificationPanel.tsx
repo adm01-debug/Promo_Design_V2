@@ -131,7 +131,7 @@ const NotificationItem = ({
       </p>
     </div>
     <div className="flex flex-col items-end gap-1 shrink-0">
-      <span className="text-[10px] text-muted-foreground">
+      <span className="text-caption text-muted-foreground">
         {formatTime(notification.createdAt)}
       </span>
       {!notification.read && (
@@ -246,7 +246,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center px-1"
+              className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground text-caption font-bold flex items-center justify-center px-1"
               aria-hidden="true"
             >
               {unreadCount > 99 ? "99+" : unreadCount}
@@ -347,7 +347,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
         {/* Footer */}
         {unreadCount > 0 && (
           <div className="px-4 py-2 border-t border-border" aria-live="polite">
-            <p className="text-[10px] text-muted-foreground text-center">
+            <p className="text-caption text-muted-foreground text-center">
               {unreadCount} {unreadCount === 1 ? "não lida" : "não lidas"}
             </p>
           </div>

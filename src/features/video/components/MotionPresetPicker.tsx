@@ -59,7 +59,7 @@ export function MotionPresetPicker({
         <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
           Movimentos
         </p>
-        <span className="text-[10px] font-mono tabular-nums text-muted-foreground">
+        <span className="text-caption font-mono tabular-nums text-muted-foreground">
           {selected.size}/{maxSelected}
         </span>
       </div>
@@ -83,7 +83,7 @@ export function MotionPresetPicker({
         <button
           type="button"
           onClick={() => onChange([])}
-          className="inline-flex items-center gap-1 text-[10px] text-muted-foreground hover:text-destructive"
+          className="inline-flex items-center gap-1 text-caption text-muted-foreground hover:text-destructive"
         >
           <X className="h-3 w-3" aria-hidden />
           Limpar seleção
@@ -98,7 +98,7 @@ export function MotionPresetPicker({
         )}
         {groups.map(({ group, presets }) => (
           <div key={group}>
-            <p className="mb-1.5 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+            <p className="mb-1.5 text-caption font-mono uppercase tracking-wider text-muted-foreground">
               {MOTION_PRESET_GROUP_LABELS[group]}
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -132,7 +132,7 @@ export function MotionPresetPicker({
                       <span className="block truncate text-[11px] font-semibold text-foreground">
                         {preset.label}
                       </span>
-                      <span className="block truncate text-[10px] text-muted-foreground">
+                      <span className="text-caption text-muted-foreground line-clamp-2">
                         {preset.description}
                       </span>
                     </span>

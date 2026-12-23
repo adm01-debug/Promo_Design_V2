@@ -61,7 +61,7 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
   const { label, className, Icon } = config[status];
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium ${className}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-caption font-medium ${className}`}
     >
       <Icon className={`w-3 h-3 ${status === "processing" ? "animate-spin" : ""}`} />
       {label}
@@ -100,7 +100,7 @@ const MagicUpJobs = () => {
           <h1 className="text-sm font-display font-semibold text-foreground">
             Fila de Jobs — Magic Up
           </h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {filtered.length} de {jobs.length}
           </span>
         </div>
@@ -120,7 +120,7 @@ const MagicUpJobs = () => {
               }`}
             >
               <p className="text-base font-bold text-foreground">{counts[s]}</p>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 {STATUS_FILTERS.find((f) => f.value === s)?.label}
               </p>
             </button>
@@ -201,7 +201,7 @@ const MagicUpJobs = () => {
                         {styleLabels[job.style] ?? job.style}
                       </span>
                       {isFinal(job) && job.completed_at && (
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-caption text-muted-foreground">
                           {format(new Date(job.completed_at), "dd/MM/yyyy HH:mm")}
                         </span>
                       )}
@@ -220,12 +220,12 @@ const MagicUpJobs = () => {
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{job.prompt}</p>
                   {(job.product_name || job.product_sku) && (
-                    <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+                    <p className="text-caption leading-[18px] text-muted-foreground/70 mt-0.5">
                       {[job.product_name, job.product_sku].filter(Boolean).join(" · ")}
                     </p>
                   )}
                   {job.error_message && (
-                    <p className="text-[10px] text-red-500 mt-1 flex items-center gap-1">
+                    <p className="text-caption leading-[18px] text-red-500 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3 shrink-0" />
                       {job.error_message}
                     </p>

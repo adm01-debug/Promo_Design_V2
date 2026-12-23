@@ -146,7 +146,7 @@ const VideoMoodboard = () => {
         <div className="flex items-center gap-3">
           <Palette className="w-4 h-4 text-secondary" />
           <h1 className="text-sm font-display font-semibold text-foreground">Moodboard Creator</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded border border-border">
+          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-1 sm:px-2 sm:py-0.5 leading-[14px] sm:leading-4 rounded border border-border">
             Inspirado no Higgsfield
           </span>
         </div>
@@ -234,7 +234,7 @@ const VideoMoodboard = () => {
 
             {/* Custom Colors */}
             <div className="mt-3 flex items-center gap-2">
-              <span className="text-[10px] text-muted-foreground">Cores customizadas:</span>
+              <span className="text-caption text-muted-foreground">Cores customizadas:</span>
               <div className="flex items-center gap-1.5">
                 {customColors.map((c, i) => (
                   <button
@@ -269,7 +269,7 @@ const VideoMoodboard = () => {
             <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-1">
               Cenários de Referência
             </h3>
-            <p className="text-[10px] text-muted-foreground mb-3">Selecione até 4 cenários</p>
+            <p className="text-caption text-muted-foreground mb-3">Selecione até 4 cenários</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {REFERENCE_SCENES.map((scene) => {
                 const isSelected = selectedScenes.includes(scene.id);
@@ -395,7 +395,9 @@ const VideoMoodboard = () => {
               <div className="grid grid-cols-3 gap-4">
                 {/* Tone */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono text-muted-foreground uppercase">Tom</span>
+                  <span className="text-caption font-mono text-muted-foreground uppercase">
+                    Tom
+                  </span>
                   {selectedTone ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
                       <span className="text-sm font-semibold text-foreground capitalize">
@@ -404,14 +406,14 @@ const VideoMoodboard = () => {
                     </div>
                   ) : (
                     <div className="p-3 rounded-lg border border-dashed border-border text-center">
-                      <span className="text-[10px] text-muted-foreground">Selecione um tom</span>
+                      <span className="text-caption text-muted-foreground">Selecione um tom</span>
                     </div>
                   )}
                 </div>
 
                 {/* Colors */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                  <span className="text-caption font-mono text-muted-foreground uppercase">
                     Cores
                   </span>
                   {selectedMood ? (
@@ -432,13 +434,13 @@ const VideoMoodboard = () => {
                           />
                         ))}
                       </div>
-                      <span className="text-[10px] text-muted-foreground capitalize">
+                      <span className="text-caption text-muted-foreground capitalize">
                         {selectedMood}
                       </span>
                     </div>
                   ) : (
                     <div className="p-3 rounded-lg border border-dashed border-border text-center">
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-caption text-muted-foreground">
                         Selecione uma paleta
                       </span>
                     </div>
@@ -447,7 +449,7 @@ const VideoMoodboard = () => {
 
                 {/* Scenes */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                  <span className="text-caption font-mono text-muted-foreground uppercase">
                     Cenários
                   </span>
                   {selectedScenes.length > 0 ? (
@@ -462,13 +464,13 @@ const VideoMoodboard = () => {
                           );
                         })}
                       </div>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-caption text-muted-foreground">
                         {selectedScenes.length} cenário{selectedScenes.length > 1 ? "s" : ""}
                       </span>
                     </div>
                   ) : (
                     <div className="p-3 rounded-lg border border-dashed border-border text-center">
-                      <span className="text-[10px] text-muted-foreground">Selecione cenários</span>
+                      <span className="text-caption text-muted-foreground">Selecione cenários</span>
                     </div>
                   )}
                 </div>
@@ -477,14 +479,14 @@ const VideoMoodboard = () => {
               {/* Keywords */}
               {keywords.length > 0 && (
                 <div className="mt-4 pt-4 border-t border-border">
-                  <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                  <span className="text-caption font-mono text-muted-foreground uppercase">
                     Keywords
                   </span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {keywords.map((kw, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-medium"
+                        className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-caption font-medium"
                       >
                         {kw}
                       </span>

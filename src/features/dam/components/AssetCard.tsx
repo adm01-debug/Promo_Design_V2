@@ -49,7 +49,7 @@ export function AssetCard({
         {asset.is_archived && (
           <Badge
             variant="outline"
-            className="absolute bottom-2 right-2 gap-1 px-1.5 py-0 text-[10px] bg-background/80 backdrop-blur-sm"
+            className="absolute bottom-2 right-2 gap-1 px-2 py-0.5 text-caption bg-background/80 backdrop-blur-sm"
             title="Asset arquivado"
           >
             <Archive className="w-3 h-3" />
@@ -59,7 +59,7 @@ export function AssetCard({
         {asset.ocr_match && (
           <Badge
             variant="default"
-            className="absolute bottom-2 left-2 gap-1 px-1.5 py-0 text-[10px] bg-primary/90 backdrop-blur-sm"
+            className="absolute bottom-2 left-2 gap-1 px-2 py-0.5 text-caption bg-primary/90 backdrop-blur-sm"
             title="Encontrado pelo texto interno (OCR)"
           >
             <ScanText className="w-3 h-3" />
@@ -91,7 +91,7 @@ export function AssetCard({
         {asset.tags.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {asset.tags.slice(0, 3).map((t) => (
-              <Badge key={t} variant="outline" className="text-[10px] px-1.5 py-0">
+              <Badge key={t} variant="outline" className="text-caption px-2 py-0.5">
                 {t}
               </Badge>
             ))}

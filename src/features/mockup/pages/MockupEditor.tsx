@@ -600,7 +600,7 @@ const MockupEditor = () => {
               >
                 <Redo2 className="w-4 h-4" />
               </button>
-              <div className="w-px h-5 bg-border mx-1" />
+              <div className="w-px h-5 bg-border xl:mx-1" />
               <button
                 onClick={() => setShowGrid(!showGrid)}
                 className={`p-1.5 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
@@ -610,7 +610,7 @@ const MockupEditor = () => {
               >
                 <Grid3X3 className="w-4 h-4" aria-hidden="true" />
               </button>
-              <div className="w-px h-5 bg-border mx-1" />
+              <div className="w-px h-5 bg-border xl:mx-1" />
               <button
                 onClick={centerLogo}
                 className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -647,9 +647,9 @@ const MockupEditor = () => {
                 <RotateCw className="w-4 h-4" aria-hidden="true" />
               </button>
 
-              <div className="w-px h-5 bg-border mx-1" />
-              <span className="text-[10px] font-mono text-primary">{currentView.label}</span>
-              <span className="text-[10px] font-mono text-muted-foreground ml-1">
+              <div className="w-px h-5 bg-border xl:mx-1" />
+              <span className="text-caption font-mono text-primary">{currentView.label}</span>
+              <span className="text-caption font-mono text-muted-foreground ml-1">
                 ({areaW}×{areaH}cm)
               </span>
             </div>
@@ -868,7 +868,7 @@ const MockupEditor = () => {
                   </div>
                 )}
               </div>
-              <div className="absolute top-2 left-2 bg-card/80 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-semibold text-foreground">
+              <div className="absolute top-2 left-2 bg-card/80 backdrop-blur-sm px-2 py-1 rounded text-caption font-semibold text-foreground">
                 {currentView.icon} {currentView.label}
               </div>
             </div>
@@ -921,7 +921,7 @@ const MockupEditor = () => {
                     )}
                   </div>
                   <div className="p-1.5 bg-card text-center">
-                    <span className="text-[10px] font-semibold text-foreground">{view.label}</span>
+                    <span className="text-caption font-semibold text-foreground">{view.label}</span>
                   </div>
                 </motion.button>
               ))}
@@ -932,7 +932,7 @@ const MockupEditor = () => {
               role="status"
               aria-label="Progresso de aprovação"
             >
-              <div className="text-[10px] font-mono text-muted-foreground uppercase mb-2">
+              <div className="text-caption font-mono text-muted-foreground uppercase mb-2">
                 Aprovação
               </div>
               <div className="text-2xl font-bold text-foreground" aria-live="polite">

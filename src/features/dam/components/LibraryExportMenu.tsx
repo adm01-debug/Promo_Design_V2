@@ -423,7 +423,7 @@ export function LibraryExportMenu({
                 >
                   <Repeat2 className="w-4 h-4" />
                   <span className="flex-1 truncate">{h.label}</span>
-                  <span className="text-[10px] text-muted-foreground tabular-nums">
+                  <span className="text-caption text-muted-foreground tabular-nums">
                     {formatRelative(h.at)}
                   </span>
                 </DropdownMenuItem>
@@ -459,7 +459,7 @@ export function LibraryExportMenu({
           >
             <FileSpreadsheet className="w-4 h-4" />
             <span className="flex-1">Colunas do CSV</span>
-            <span className="text-[10px] text-muted-foreground tabular-nums">
+            <span className="text-caption text-muted-foreground tabular-nums">
               {csvCols.length}/{csvAllIds.length}
             </span>
           </DropdownMenuItem>
@@ -471,7 +471,7 @@ export function LibraryExportMenu({
           >
             <FileText className="w-4 h-4" />
             <span className="flex-1">Colunas do PDF</span>
-            <span className="text-[10px] text-muted-foreground tabular-nums">
+            <span className="text-caption text-muted-foreground tabular-nums">
               {pdfCols.length}/{pdfAllIds.length}
             </span>
           </DropdownMenuItem>

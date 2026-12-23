@@ -245,14 +245,14 @@ export function RetentionSettingsPanel() {
                   }
                   className={`h-8 text-xs font-mono ${outOfRange ? "border-destructive" : ""}`}
                 />
-                <p className="text-[10px] text-muted-foreground">{f.hint}</p>
+                <p className="text-caption leading-[18px] text-muted-foreground">{f.hint}</p>
               </div>
             );
           })}
         </div>
       )}
       {!canEdit && (
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-caption leading-[18px] text-muted-foreground">
           Apenas owners e admins podem editar a retenção.
         </p>
       )}

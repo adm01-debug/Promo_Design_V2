@@ -188,7 +188,7 @@ const OrganizationPage = () => {
             <CardTitle className="flex items-center gap-2 text-lg">
               Membros
               {currentRole && (
-                <Badge variant="secondary" className="text-[10px] uppercase font-mono">
+                <Badge variant="secondary" className="text-caption uppercase font-mono">
                   {ROLE_LABEL[currentRole]}
                 </Badge>
               )}
@@ -233,7 +233,7 @@ const OrganizationPage = () => {
                           ))}
                         </SelectContent>
                       </Select>
-                      <p className="text-[10px] text-muted-foreground italic">
+                      <p className="text-caption leading-[18px] text-muted-foreground italic">
                         O papel define as permissões que o usuário terá ao aceitar o convite.
                       </p>
                     </div>
@@ -320,7 +320,7 @@ const OrganizationPage = () => {
                   <h3 className="text-sm font-semibold flex items-center gap-2">
                     <Clock className="h-4 w-4 text-muted-foreground" /> Convites Pendentes
                   </h3>
-                  <Badge variant="outline" className="font-mono text-[10px]">
+                  <Badge variant="outline" className="font-mono text-caption">
                     {invites.length}
                   </Badge>
                 </div>
@@ -339,7 +339,7 @@ const OrganizationPage = () => {
                               {ROLE_LABEL[inv.role]}
                             </Badge>
                           </div>
-                          <p className="text-[10px] text-muted-foreground mt-0.5">
+                          <p className="text-caption text-muted-foreground mt-0.5">
                             Enviado em{" "}
                             {format(new Date(inv.created_at), "dd/MM/yyyy 'às' HH:mm", {
                               locale: ptBR,

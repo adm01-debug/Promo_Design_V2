@@ -231,7 +231,7 @@ const MagicUpPrompts = () => {
               value={form.prompt}
               onChange={(e) => setForm({ ...form, prompt: e.target.value })}
             />
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-caption leading-[18px] text-muted-foreground">
               Use {"{product}"}, {"{logo}"} e {"{technique}"} como marcadores preenchidos na
               geração.
             </p>
@@ -338,7 +338,7 @@ const MagicUpPrompts = () => {
             >
               <div className="flex items-start justify-between mb-2 gap-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] font-mono uppercase text-primary bg-primary/10 px-2 py-0.5 rounded">
+                  <span className="text-caption font-mono uppercase text-primary bg-primary/10 px-2 py-0.5 rounded">
                     {p.category}
                   </span>
                   <h3 className="text-sm font-semibold text-foreground mt-2 truncate">{p.title}</h3>
@@ -400,7 +400,7 @@ const MagicUpPrompts = () => {
                   {p.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] px-1.5 py-0.5 rounded bg-surface-2 text-muted-foreground"
+                      className="text-caption px-1.5 py-0.5 rounded bg-surface-2 text-muted-foreground"
                     >
                       #{tag}
                     </span>

@@ -34,7 +34,7 @@ export function ClientSelector({
     <div className={className}>
       <label
         htmlFor="mockup-editor-client-selector"
-        className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-1.5 flex items-center gap-1"
+        className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-1.5 flex items-center gap-1"
       >
         <Users className="h-3 w-3" aria-hidden="true" />
         Cliente
@@ -63,7 +63,7 @@ export function ClientSelector({
           ))}
         </SelectContent>
       </Select>
-      <p className="text-[10px] text-muted-foreground/70 mt-1">
+      <p className="text-caption leading-[18px] text-muted-foreground/70 mt-1">
         Determina qual padrão histórico é recomendado.
       </p>
     </div>

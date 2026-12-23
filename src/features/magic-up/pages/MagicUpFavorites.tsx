@@ -39,7 +39,7 @@ const MagicUpFavorites = () => {
         <div className="flex items-center gap-2">
           <Heart className="w-4 h-4 text-primary fill-current" />
           <h1 className="text-sm font-display font-semibold text-foreground">Favoritos Magic Up</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {filtered.length} de {favCount}
           </span>
         </div>
@@ -148,12 +148,12 @@ const MagicUpFavorites = () => {
                 </div>
                 <div className="p-3">
                   {item.productName && (
-                    <p className="text-[10px] text-primary font-mono mb-1 truncate">
+                    <p className="text-caption text-primary font-mono mb-1 line-clamp-2">
                       {item.productName}
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground line-clamp-2">{item.prompt}</p>
-                  <p className="text-[10px] text-muted-foreground/60 mt-1.5 font-mono">
+                  <p className="text-caption text-muted-foreground/60 mt-1.5 font-mono">
                     {format(new Date(item.createdAt), "dd/MM/yyyy HH:mm")}
                   </p>
                 </div>
