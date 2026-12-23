@@ -951,7 +951,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 por 768, com o grupo Mockup Studio aberto: rodapé com até 320 px, área de navegação com pelo menos 380 px e pelo menos 8 itens inteiros visíveis; com o menu recolhido (64 px) nada fica cortado na lateral; em tela de toque, itens com 44 px. Comando: `grep -c 'py-2.5' src/components/AppSidebar.tsx` devolve hoje `10` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e057"></a>
 

@@ -231,14 +231,17 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
     }
   };
 
+  const rotuloSino = `Notificações${unreadCount > 0 ? ` (${unreadCount} não lidas)` : ""}`;
+
   return (
     <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
       <PopoverTrigger asChild>
         <button
-          aria-label={`Notificações${unreadCount > 0 ? ` (${unreadCount} não lidas)` : ""}`}
-          className="relative p-2 rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label={rotuloSino}
+          title={rotuloSino}
+          className="relative inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <Bell className="w-4.5 h-4.5 text-muted-foreground" aria-hidden="true" />
+          <Bell className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
           {unreadCount > 0 && (
             <motion.span
               initial={{ scale: 0 }}

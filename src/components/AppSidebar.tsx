@@ -43,6 +43,7 @@ import {
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import NotificationPanel from "./NotificationPanel";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   AlertDialog,
@@ -55,6 +56,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { cn } from "@/lib/utils";
 
 const modules = [
   {
@@ -172,7 +174,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
         aria-expanded={isExpanded}
         aria-controls={`submenu-${mod.id}`}
         aria-label={collapsed ? mod.label : undefined}
-        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+        className={`w-full flex items-center gap-3 h-10 px-3 [@media(pointer:coarse)]:h-11 rounded-lg transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
           isActive
             ? "bg-sidebar-accent text-sidebar-accent-foreground"
             : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
@@ -184,10 +186,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
         />
         {!collapsed && (
           <>
-            <div className="flex-1 text-left">
-              <div className="text-sm font-semibold">{mod.label}</div>
-              <div className="text-[11px] text-sidebar-foreground/60">{mod.description}</div>
-            </div>
+            <div className="flex-1 text-left text-sm font-semibold">{mod.label}</div>
             {badgeCounts[mod.id as keyof typeof badgeCounts] > 0 && (
               <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-primary/15 text-primary text-[11px] font-bold px-1">
                 {badgeCounts[mod.id as keyof typeof badgeCounts]}
@@ -202,18 +201,18 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
       </button>
     );
 
-    if (collapsed) {
-      return (
-        <Tooltip>
-          <TooltipTrigger asChild>{btn}</TooltipTrigger>
-          <TooltipContent side="right" className="font-semibold">
-            {mod.label}
-          </TooltipContent>
-        </Tooltip>
-      );
-    }
+    // Na gaveta o foco cai no primeiro módulo ao abrir, e a dica apareceria sozinha.
+    if (naGaveta) return btn;
 
-    return btn;
+    // Aberto, a dica descreve o módulo; recolhido, diz o nome dele.
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>{btn}</TooltipTrigger>
+        <TooltipContent side="right" className={collapsed ? "font-semibold" : undefined}>
+          {collapsed ? mod.label : mod.description}
+        </TooltipContent>
+      </Tooltip>
+    );
   };
 
   const openShortcuts = () => {
@@ -249,9 +248,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                 initial={{ opacity: 0, width: 0 }}
                 animate={{ opacity: 1, width: "auto" }}
                 exit={{ opacity: 0, width: 0 }}
-                className={`font-display font-bold text-foreground tracking-tight whitespace-nowrap ${
-                  naGaveta ? "text-xl" : "text-2xl"
-                }`}
+                className="font-display font-semibold text-lg text-foreground whitespace-nowrap"
               >
                 Promo <span className="text-gradient-primary">Design</span>
               </motion.span>
@@ -295,7 +292,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                             <Link
                               to={child.path}
                               aria-current={childActive ? "page" : undefined}
-                              className={`relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                              className={`relative flex items-center gap-2.5 px-3 py-2 [@media(pointer:coarse)]:min-h-11 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                                 childActive
                                   ? "text-sidebar-primary bg-sidebar-accent/60 font-medium"
                                   : "text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent/30"
@@ -323,15 +320,14 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
         })}
       </nav>
 
-      <div className="border-t border-sidebar-border p-2 space-y-1">
-        <div className="flex items-center gap-3 px-3 py-2" aria-label="Informações do usuário">
+      <div className="border-t border-sidebar-border p-2">
+        <div className="flex items-center gap-3 h-10 px-3" aria-label="Informações do usuário">
           <div className="relative shrink-0">
-            <div
-              className="w-8 h-8 rounded-full bg-gradient-primary flex items-center justify-center"
-              aria-hidden="true"
-            >
-              <span className="text-xs font-bold text-primary-foreground">{userInitials}</span>
-            </div>
+            <Avatar className="h-8 w-8" aria-hidden="true">
+              <AvatarFallback className="bg-gradient-primary text-xs font-semibold text-primary-foreground">
+                {userInitials}
+              </AvatarFallback>
+            </Avatar>
             <span
               className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-success rounded-full border-2 border-sidebar"
               aria-label="Online"
@@ -349,94 +345,87 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between px-3 py-1">
-          {!collapsed && (
-            <span
-              className="text-[11px] font-mono text-sidebar-foreground/50 uppercase"
-              id="theme-label"
-            >
-              Tema
-            </span>
-          )}
+        <div className={cn("flex items-center", collapsed ? "flex-col gap-1" : "justify-between")}>
           <ThemeToggle />
-        </div>
 
-        {!collapsed && (
-          <div className="flex items-center justify-center gap-1 py-1" aria-hidden="true">
-            <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-sidebar-accent text-sidebar-foreground/60 rounded border border-sidebar-border">
-              ⌘K
-            </kbd>
-            <span className="text-[11px] text-sidebar-foreground/40">Busca rápida</span>
-          </div>
-        )}
-
-        <div className="grid grid-cols-3 gap-1">
           <NotificationPanel naGaveta={naGaveta} />
 
-          <button
-            onClick={openShortcuts}
-            aria-label="Abrir atalhos de teclado"
-            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <Keyboard className="w-4 h-4" aria-hidden="true" />
-            {!collapsed && <span className="text-xs sr-only sm:not-sr-only">Atalhos</span>}
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={openShortcuts}
+                aria-label="Abrir atalhos de teclado"
+                className="inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <Keyboard className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side={collapsed ? "right" : "top"}>
+              Atalhos de teclado (busca rápida: ⌘K)
+            </TooltipContent>
+          </Tooltip>
 
-          <button
-            onClick={() => {
-              localStorage.removeItem("promo-tour-completed");
-              window.location.href = "/";
-            }}
-            aria-label="Reiniciar tour de onboarding"
-            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <GraduationCap className="w-4 h-4" aria-hidden="true" />
-            {!collapsed && <span className="text-xs sr-only sm:not-sr-only">Tour</span>}
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={() => {
+                  localStorage.removeItem("promo-tour-completed");
+                  window.location.href = "/";
+                }}
+                aria-label="Reiniciar tour de onboarding"
+                className="inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <GraduationCap className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side={collapsed ? "right" : "top"}>
+              Reiniciar tour de onboarding
+            </TooltipContent>
+          </Tooltip>
         </div>
 
         <Link
           to="/settings"
           aria-label="Configurações"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <Settings className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <Settings className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Configurações</span>}
         </Link>
 
         <Link
           to="/organization"
           aria-label="Organização"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <Building2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Organização</span>}
         </Link>
 
         <Link
           to="/integrations"
           aria-label="Integrações"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <Webhook className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <Webhook className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Integrações</span>}
         </Link>
 
         <Link
           to="/audit"
           aria-label="Trilha de auditoria"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <ScrollText className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <ScrollText className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Auditoria</span>}
         </Link>
 
         <Link
           to="/docs"
           aria-label="Documentação técnica"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <BookOpen className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Documentação</span>}
         </Link>
 
@@ -444,9 +433,9 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
           <AlertDialogTrigger asChild>
             <button
               aria-label="Sair da conta"
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-destructive hover:bg-destructive/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="w-full flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-destructive hover:bg-destructive/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <LogOut className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span className="text-sm">Sair</span>}
             </button>
           </AlertDialogTrigger>
@@ -477,13 +466,13 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
               onCollapseChange?.(next);
             }}
             aria-label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="w-full flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {collapsed ? (
-              <ChevronRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             ) : (
               <>
-                <ChevronLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="text-sm">Recolher</span>
               </>
             )}
