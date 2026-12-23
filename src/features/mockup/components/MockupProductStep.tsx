@@ -91,7 +91,7 @@ const MockupProductStep = ({
                     }}
                   />
                   {product.allows_personalization && (
-                    <span className="absolute top-1 right-1 text-[8px] bg-primary/20 text-primary px-1.5 py-0.5 rounded font-mono">
+                    <span className="absolute top-1 right-1 text-[8px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded font-mono">
                       PERS
                     </span>
                   )}
