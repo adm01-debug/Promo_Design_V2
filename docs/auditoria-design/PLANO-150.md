@@ -83,7 +83,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com emulação de celular em 375x812, as 14 telas (/mockup/new, /mockup/editor, OS nova, OS aberta, /magicup/prompts, personagens do Video Studio, configurações, guia da marca, /dam, lixeira, /dam/preview, auditoria, documentação e organização) têm o botão `[aria-label="Abrir menu"]` e nenhum `aside[aria-label="Barra lateral principal"]` antes de abrir o menu. Em 1366 px o menu lateral continua fixo. Comando: `grep -c 'window.innerWidth' src/hooks/use-mobile.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e003"></a>
 
