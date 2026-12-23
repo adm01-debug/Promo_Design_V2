@@ -227,7 +227,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/approve/:token a 375 px, em 100%, a moldura tem largura igual à altura (diferença de até 1 px) e a posição da logo, dividida pelo lado da moldura, é a mesma medida em 1366 px. Em 200% a razão entre a largura da logo e a do produto é a mesma de 100%, e dá para rolar até os quatro cantos. O Comparador fica igual ao de hoje em 375 e 1366 px. Comando: `grep -cE 'width: 420, height: 420|zoom / 100' src/features/mockup/pages/ClientApprovalPage.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e012"></a>
 

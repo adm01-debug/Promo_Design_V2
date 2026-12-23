@@ -18,6 +18,7 @@ import { ptBR } from "date-fns/locale";
 import { getWarpedPreview } from "@/features/mockup/lib/mesh-warp";
 import type { SurfaceType } from "@/features/mockup";
 import type { Placement } from "@/features/mockup/hooks/use-mockup-editor-state";
+import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-approval";
@@ -322,78 +323,80 @@ const ClientApprovalPage = () => {
                   ))}
                 </div>
               )}
-              <div
-                className="flex items-center justify-center overflow-auto p-6"
-                style={{
-                  background:
-                    "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
-                }}
-              >
+              <div className="relative">
                 <div
-                  className="relative bg-white rounded-lg border border-border shadow"
-                  style={{ width: 420, height: 420 }}
+                  className="overflow-auto p-6"
+                  style={{
+                    background:
+                      "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
+                  }}
                 >
-                  {thumbnail && (
-                    <img
-                      src={thumbnail}
-                      alt={data.mockup.product_name ?? "Produto"}
-                      className="w-full h-full object-contain"
-                    />
-                  )}
-                  {logoPreview && placement && (
-                    <div
-                      className="absolute"
-                      style={{
-                        left: `${currentView.areaPercent.x}%`,
-                        top: `${currentView.areaPercent.y}%`,
-                        width: `${currentView.areaPercent.w}%`,
-                        height: `${currentView.areaPercent.h}%`,
-                      }}
-                    >
-                      <div
-                        className="absolute"
-                        style={{
-                          left: placement.x,
-                          top: placement.y,
-                          width: `${placement.scale * 100}%`,
-                          transform: `scale(${zoom / 100})`,
-                          transformOrigin: "top left",
-                        }}
-                      >
+                  <ScaledCanvas size={420} zoom={zoom}>
+                    <div className="relative h-full w-full bg-white rounded-lg border border-border shadow">
+                      {thumbnail && (
                         <img
-                          src={warpUrl && surfaceType !== "flat" ? warpUrl : logoPreview}
-                          alt="Arte aplicada"
+                          src={thumbnail}
+                          alt={data.mockup.product_name ?? "Produto"}
                           className="w-full h-full object-contain"
-                          style={{
-                            mixBlendMode:
-                              (editorState?.blendMode as React.CSSProperties["mixBlendMode"]) ??
-                              "normal",
-                            opacity:
-                              ((editorState?.logoOpacity as number | undefined) ?? 100) / 100,
-                            filter: editorState?.shadowEnabled
-                              ? `drop-shadow(3px 3px ${Math.round(
-                                  ((editorState?.shadowIntensity as number | undefined) ?? 0) / 5,
-                                )}px rgba(0,0,0,${
-                                  ((editorState?.shadowIntensity as number | undefined) ?? 0) / 100
-                                }))`
-                              : undefined,
-                            ...(surfaceType === "flat"
-                              ? {
-                                  transform: `rotate(${placement.rotation}deg) scaleX(${placement.flipH ? -1 : 1}) scaleY(${placement.flipV ? -1 : 1})`,
-                                }
-                              : {}),
-                          }}
                         />
-                      </div>
+                      )}
+                      {logoPreview && placement && (
+                        <div
+                          className="absolute"
+                          style={{
+                            left: `${currentView.areaPercent.x}%`,
+                            top: `${currentView.areaPercent.y}%`,
+                            width: `${currentView.areaPercent.w}%`,
+                            height: `${currentView.areaPercent.h}%`,
+                          }}
+                        >
+                          <div
+                            className="absolute"
+                            style={{
+                              left: placement.x,
+                              top: placement.y,
+                              width: `${placement.scale * 100}%`,
+                            }}
+                          >
+                            <img
+                              src={warpUrl && surfaceType !== "flat" ? warpUrl : logoPreview}
+                              alt="Arte aplicada"
+                              className="w-full h-full object-contain"
+                              style={{
+                                mixBlendMode:
+                                  (editorState?.blendMode as React.CSSProperties["mixBlendMode"]) ??
+                                  "normal",
+                                opacity:
+                                  ((editorState?.logoOpacity as number | undefined) ?? 100) / 100,
+                                filter: editorState?.shadowEnabled
+                                  ? `drop-shadow(3px 3px ${Math.round(
+                                      ((editorState?.shadowIntensity as number | undefined) ?? 0) /
+                                        5,
+                                    )}px rgba(0,0,0,${
+                                      ((editorState?.shadowIntensity as number | undefined) ?? 0) /
+                                      100
+                                    }))`
+                                  : undefined,
+                                ...(surfaceType === "flat"
+                                  ? {
+                                      transform: `rotate(${placement.rotation}deg) scaleX(${placement.flipH ? -1 : 1}) scaleY(${placement.flipV ? -1 : 1})`,
+                                    }
+                                  : {}),
+                              }}
+                            />
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
-                  {data.expires_at && (
-                    <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-[10px] font-mono text-muted-foreground flex items-center gap-1">
-                      <Clock className="w-3 h-3" aria-hidden="true" />
-                      Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
-                    </span>
-                  )}
+                  </ScaledCanvas>
                 </div>
+                {/* Fora do quadro escalado: o texto da validade não encolhe no celular. */}
+                {data.expires_at && (
+                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                    <Clock className="w-3 h-3" aria-hidden="true" />
+                    Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
+                  </span>
+                )}
               </div>
             </div>
 
