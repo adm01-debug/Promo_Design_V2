@@ -33,7 +33,12 @@ export function useMagicUpHistory() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: items = [] } = useQuery({
+  const {
+    data: items = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["magicup-history", user?.id],
     queryFn: async () => {
       if (!user) return [];
@@ -123,5 +128,5 @@ export function useMagicUpHistory() {
     [deleteMutation],
   );
 
-  return { items, addGeneration, toggleFavorite, deleteItem };
+  return { items, isLoading, isError, refetch, addGeneration, toggleFavorite, deleteItem };
 }

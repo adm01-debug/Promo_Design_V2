@@ -11,13 +11,14 @@ export const StatCard = ({
   sparkData,
 }: {
   label: string;
-  value: number;
+  /** `null` quando o número não carregou: mostra um traço, nunca zero. */
+  value: number | null;
   icon: React.ComponentType<{ className?: string }>;
   change: string;
   index: number;
   sparkData?: number[];
 }) => {
-  const count = useCountUp(value, 1200, index * 100);
+  const count = useCountUp(value ?? 0, 1200, index * 100);
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -32,14 +33,14 @@ export const StatCard = ({
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between">
             <p className="text-xl sm:text-2xl font-bold text-foreground font-display tabular-nums">
-              {count}
+              {value === null ? "—" : count}
             </p>
-            {sparkData && <MiniSparkline data={sparkData} />}
+            {value !== null && sparkData && <MiniSparkline data={sparkData} />}
           </div>
           <p className="text-caption text-muted-foreground">{label}</p>
         </div>
       </div>
-      <p className="text-caption text-primary/70 mt-2 font-medium">{change}</p>
+      {value !== null && <p className="text-caption text-primary/70 mt-2 font-medium">{change}</p>}
     </motion.div>
   );
 };

@@ -1,8 +1,9 @@
 import { useOrganizations } from "@/hooks/use-organization";
 import { useAnalytics } from "../hooks/use-analytics";
+import ErrorState from "@/components/ErrorState";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AlertTriangle, BarChart3, CalendarDays, Coins, Layers, Zap } from "lucide-react";
+import { BarChart3, CalendarDays, Coins, Layers, Zap } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -28,7 +29,7 @@ const COLORS = ["#8b5cf6", "#f97316", "#0ea5e9", "#22c55e", "#f43f5e"];
 
 const DashboardAnalyticsPage = () => {
   const { currentOrgId } = useOrganizations();
-  const { data, isLoading, error } = useAnalytics(currentOrgId);
+  const { data, isLoading, refetch } = useAnalytics(currentOrgId);
 
   if (!currentOrgId) {
     return (
@@ -52,14 +53,29 @@ const DashboardAnalyticsPage = () => {
     );
   }
 
-  if (error || !data) {
+  const header = (
+    <header>
+      <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-2">
+        <BarChart3 className="w-6 h-6 text-primary" aria-hidden="true" />
+        Analytics de uso
+      </h1>
+      <p className="text-muted-foreground mt-2">
+        Métricas de uso de IA da sua organização no mês corrente.
+      </p>
+    </header>
+  );
+
+  if (!data) {
     return (
-      <div className="container mx-auto max-w-5xl py-8 px-4 sm:px-6">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <AlertTriangle className="w-4 h-4 text-destructive" aria-hidden="true" />
-          Não foi possível carregar as análises. Apenas administradores/donos da organização
-          visualizam estes dados.
-        </div>
+      <div className="container mx-auto max-w-5xl py-8 px-4 sm:px-6 space-y-8">
+        {header}
+        <Card>
+          <ErrorState
+            title="Não foi possível carregar as análises"
+            description="Se o problema continuar, confirme com o dono da organização se você é administrador."
+            onRetry={() => void refetch()}
+          />
+        </Card>
       </div>
     );
   }
@@ -105,15 +121,7 @@ const DashboardAnalyticsPage = () => {
 
   return (
     <div className="container mx-auto max-w-5xl py-8 px-4 sm:px-6 space-y-8">
-      <header>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-2">
-          <BarChart3 className="w-6 h-6 text-primary" aria-hidden="true" />
-          Analytics de uso
-        </h1>
-        <p className="text-muted-foreground mt-2">
-          Métricas de uso de IA da sua organização no mês corrente.
-        </p>
-      </header>
+      {header}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((c) => (

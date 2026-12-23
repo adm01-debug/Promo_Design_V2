@@ -31,12 +31,14 @@ import { useMockupDrafts } from "@/features/mockup";
 import { useAuth } from "@/hooks/use-auth";
 import DashboardWidgetWrapper from "@/components/DashboardWidgetWrapper";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useWidgetLayout, type WidgetId } from "@/hooks/use-widget-layout";
 import { useOrganizationInvites } from "@/features/organization/hooks/use-invites";
 import heroMockup from "@/assets/hero-mockup.jpg";
 import mockupCard from "@/assets/mockup-card.jpg";
 import mockupSocial from "@/assets/mockup-social.jpg";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   getGreeting,
@@ -53,9 +55,25 @@ const Dashboard = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [gridColumns, setGridColumns] = useState<ColumnCount>(getDefaultColumns);
   const [isEditing, setIsEditing] = useState(false);
-  const { orders, isLoading: ordersLoading } = useServiceOrders({ fetchAll: true });
-  const { items: magicUpItems } = useMagicUpHistory();
-  const { drafts, isLoading: draftsLoading } = useMockupDrafts();
+  const {
+    orders,
+    isLoading: ordersLoading,
+    isError: ordersError,
+    refetch: refetchOrders,
+  } = useServiceOrders({ fetchAll: true });
+  const {
+    items: magicUpItems,
+    isLoading: magicUpLoading,
+    isError: magicUpError,
+    refetch: refetchMagicUp,
+  } = useMagicUpHistory();
+  const {
+    drafts,
+    isLoading: draftsLoading,
+    isError: draftsError,
+    refetch: refetchDrafts,
+  } = useMockupDrafts();
+  const [retrying, setRetrying] = useState(false);
   const { widgetOrder, hiddenWidgets, updateOrder, resetOrder, isDefault } = useWidgetLayout();
   const { invites, acceptInvite } = useOrganizationInvites(null);
   const { hasNoOrg: noOrg } = useOrganizations();
@@ -102,6 +120,25 @@ const Dashboard = () => {
     [orders, drafts, magicUpItems],
   );
 
+  // Erro só conta quando não há dado guardado; ao refazer, a consulta volta a "carregando".
+  const ordersFailed = ordersError && orders.length === 0;
+  const draftsFailed = draftsError && drafts.length === 0;
+  const magicUpFailed = magicUpError && magicUpItems.length === 0;
+  const hasError = retrying || ordersFailed || draftsFailed || magicUpFailed;
+  const ordersMissing = ordersFailed || ordersLoading;
+  const draftsMissing = draftsFailed || draftsLoading;
+  const magicUpMissing = magicUpFailed || magicUpLoading;
+
+  const retryFailed = async () => {
+    setRetrying(true);
+    await Promise.all([
+      ordersFailed && refetchOrders(),
+      draftsFailed && refetchDrafts(),
+      magicUpFailed && refetchMagicUp(),
+    ]);
+    setRetrying(false);
+  };
+
   const stats = useMemo(() => {
     const abertas = orders.filter((o) => o.status === "aberta").length;
     const producao = orders.filter((o) => o.status === "em_producao").length;
@@ -113,37 +150,40 @@ const Dashboard = () => {
     return [
       {
         label: "Ordens de Serviço",
-        value: orders.length,
+        value: ordersMissing ? null : orders.length,
         icon: ClipboardList,
         change: `${abertas} abertas`,
         sparkData: weeklyOs,
       },
       {
         label: "Em Produção",
-        value: producao,
+        value: ordersMissing ? null : producao,
         icon: Clock,
         change: `${concluidas} concluídas`,
         sparkData: weeklyOs,
       },
       {
         label: "Imagens IA",
-        value: magicUpItems.length,
+        value: magicUpMissing ? null : magicUpItems.length,
         icon: Sparkles,
         change: `${magicUpItems.filter((i) => i.favorite).length} favoritas`,
         sparkData: weeklyIa,
       },
       {
         label: "Rascunhos",
-        value: draftCount,
+        value: draftsMissing ? null : draftCount,
         icon: FolderOpen,
         change: draftCount > 0 ? `${draftCount} salvos` : "Sem rascunhos",
         sparkData: weeklyMockups,
       },
     ];
-  }, [orders, magicUpItems, drafts, weeklyData]);
+  }, [orders, magicUpItems, drafts, weeklyData, ordersMissing, magicUpMissing, draftsMissing]);
 
-  const isLoading = ordersLoading || draftsLoading;
   const hasActivity = weeklyData.some((w) => w.os + w.mockups + w.ia > 0);
+  // Ao tentar de novo os blocos ficam no lugar, com traço no que falta. As imagens só seguram
+  // a tela quando, sem elas, ela pareceria vazia.
+  const isLoading =
+    !retrying && (ordersLoading || draftsLoading || (magicUpLoading && !hasActivity));
 
   const recentProjects = useMemo(() => {
     type RecentItem = {
@@ -206,6 +246,7 @@ const Dashboard = () => {
   const widgetProps: WidgetProps = {
     stats,
     isLoading,
+    hasError,
     weeklyData,
     hasActivity,
     heatmapData,
@@ -368,6 +409,16 @@ const Dashboard = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {hasError && (
+        <Card className="mb-6 sm:mb-8">
+          <ErrorState
+            title="Alguns dados não carregaram"
+            onRetry={() => void retryFailed()}
+            retrying={retrying}
+          />
+        </Card>
+      )}
 
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={widgetOrder} strategy={verticalListSortingStrategy}>
