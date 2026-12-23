@@ -432,7 +432,7 @@ export default function DamPreviewPage() {
           total={assets.length}
           isLoading={isLoading}
         />
-        <main className="flex-1 relative flex flex-col bg-muted/20 overflow-hidden">
+        <main className="flex-1 min-w-0 relative flex flex-col bg-muted/20 overflow-hidden">
           {compareMode ? (
             <>
               <CompareTopBar
