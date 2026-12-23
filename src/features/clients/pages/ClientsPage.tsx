@@ -15,6 +15,13 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   Users,
   Plus,
   Search,
@@ -24,6 +31,7 @@ import {
   FileDown,
   Loader2,
   ContactRound,
+  MoreHorizontal,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
@@ -237,17 +245,30 @@ const ClientsPage = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {filtered.map((c) => (
-                <div key={c.id} className="p-4 border rounded-md space-y-2 bg-card">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="font-semibold">{c.name}</p>
-                      {c.company && <p className="text-sm text-muted-foreground">{c.company}</p>}
+                <div
+                  key={c.id}
+                  className="flex h-full flex-col gap-2 p-4 border rounded-md bg-card"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold truncate" title={c.name}>
+                        {c.name}
+                      </p>
+                      {c.company && (
+                        <p className="text-sm text-muted-foreground truncate" title={c.company}>
+                          {c.company}
+                        </p>
+                      )}
                     </div>
-                    {!c.is_active && <Badge variant="secondary">Inativo</Badge>}
+                    {!c.is_active && (
+                      <Badge variant="secondary" className="shrink-0">
+                        Inativo
+                      </Badge>
+                    )}
                   </div>
                   {c.email && <p className="text-xs text-muted-foreground">{c.email}</p>}
                   {c.phone && <p className="text-xs text-muted-foreground">{c.phone}</p>}
-                  <div className="flex gap-2 pt-2">
+                  <div className="mt-auto flex flex-wrap items-center gap-1 pt-2">
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/clients/${c.id}/brand`}>
                         <Palette className="h-3 w-3 mr-1" /> Brand
@@ -256,26 +277,44 @@ const ClientsPage = () => {
                     <Button variant="ghost" size="sm" onClick={() => setContactsClient(c)}>
                       <ContactRound className="h-3 w-3 mr-1" /> Contatos
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setSummaryClient(c);
-                        setSummaryPeriod(90);
-                      }}
-                    >
-                      <FileDown className="h-3 w-3 mr-1" /> Resumo PDF
-                    </Button>
-                    {canEdit && (
-                      <Button variant="ghost" size="sm" onClick={() => openEdit(c)}>
-                        <Pencil className="h-3 w-3 mr-1" /> Editar
-                      </Button>
-                    )}
-                    {canDelete && (
-                      <Button variant="ghost" size="sm" onClick={() => handleDelete(c.id)}>
-                        <Trash2 className="h-3 w-3 mr-1" /> Excluir
-                      </Button>
-                    )}
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="ml-auto h-9 w-9"
+                          aria-label={`Ações de ${c.name}`}
+                        >
+                          <MoreHorizontal />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem
+                          onClick={() => {
+                            setSummaryClient(c);
+                            setSummaryPeriod(90);
+                          }}
+                        >
+                          <FileDown className="h-4 w-4 mr-2" /> Resumo PDF
+                        </DropdownMenuItem>
+                        {canEdit && (
+                          <DropdownMenuItem onClick={() => openEdit(c)}>
+                            <Pencil className="h-4 w-4 mr-2" /> Editar
+                          </DropdownMenuItem>
+                        )}
+                        {canDelete && (
+                          <>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              className="text-destructive"
+                              onClick={() => handleDelete(c.id)}
+                            >
+                              <Trash2 className="h-4 w-4 mr-2" /> Excluir
+                            </DropdownMenuItem>
+                          </>
+                        )}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </div>
               ))}
