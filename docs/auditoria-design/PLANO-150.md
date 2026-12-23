@@ -517,7 +517,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Os dois testes novos passam; um elemento de prova com `text-title` mede 24 px, altura de linha 30 px e peso 700, e com `text-caption` 12 e 16 px; as telas ficam iguais às de antes. Comando: `grep -E '^ +(caption|body|"body-lg"|section|heading|"title-sm"|title|showcase): \[' tailwind.config.ts | grep -vc Inter` devolve hoje `0` e deve devolver `8`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e030"></a>
 

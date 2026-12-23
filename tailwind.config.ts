@@ -25,6 +25,25 @@ export default {
         mono: ["JetBrains Mono", "monospace"],
         body: ["Inter", "sans-serif"],
       },
+      fontSize: {
+        caption: ["0.75rem", { lineHeight: "1rem" }],
+        body: ["0.875rem", { lineHeight: "1.25rem" }],
+        "body-lg": ["1rem", { lineHeight: "1.5rem" }],
+        section: ["1rem", { lineHeight: "1.375rem", fontWeight: "600" }],
+        heading: [
+          "1.125rem",
+          { lineHeight: "1.5rem", letterSpacing: "-0.01em", fontWeight: "600" },
+        ],
+        "title-sm": [
+          "1.25rem",
+          { lineHeight: "1.625rem", letterSpacing: "-0.01em", fontWeight: "600" },
+        ],
+        title: ["1.5rem", { lineHeight: "1.875rem", letterSpacing: "-0.01em", fontWeight: "700" }],
+        showcase: [
+          "2.25rem",
+          { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

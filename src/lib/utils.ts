@@ -1,5 +1,28 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// Sem este registro, o tailwind-merge lê os papéis de texto do tailwind.config.ts
+// como cor e apaga o tamanho ao juntar com uma cor de texto.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "caption",
+            "body",
+            "body-lg",
+            "section",
+            "heading",
+            "title-sm",
+            "title",
+            "showcase",
+          ],
+        },
+      ],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
