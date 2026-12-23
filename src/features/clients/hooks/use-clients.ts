@@ -80,6 +80,8 @@ export function useClients(organizationId: string | null) {
   return {
     clients: query.data ?? [],
     isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
     addClient,
     updateClient,
     deleteClient,

@@ -4,6 +4,7 @@ import { useClients, type Client, type ClientInput } from "../hooks/use-clients"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -53,7 +54,8 @@ const empty: ClientInput = { name: "", company: "", email: "", phone: "", notes:
 
 const ClientsPage = () => {
   const { currentOrgId, can } = useOrganizations();
-  const { clients, addClient, updateClient, deleteClient, isLoading } = useClients(currentOrgId);
+  const { clients, addClient, updateClient, deleteClient, isLoading, isError, refetch } =
+    useClients(currentOrgId);
   const { toast } = useToast();
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
@@ -148,6 +150,9 @@ const ClientsPage = () => {
     );
   }, [clients, search]);
 
+  /** Falha sem nada guardado para mostrar: nunca vira contagem zero nem cadastro vazio. */
+  const semDados = isError && clients.length === 0;
+
   const openNew = () => {
     setEditingId(null);
     setForm(empty);
@@ -236,16 +241,28 @@ const ClientsPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>{filtered.length} cliente(s)</CardTitle>
+          <CardTitle>
+            {isLoading
+              ? "Carregando clientes…"
+              : semDados
+                ? "Clientes"
+                : `${filtered.length} cliente(s)`}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
             <p className="text-muted-foreground">Carregando…</p>
+          ) : semDados ? (
+            <ErrorState
+              title="Não foi possível carregar os clientes"
+              onRetry={() => void refetch()}
+            />
           ) : filtered.length === 0 ? (
             search ? (
               <EmptyState
                 icon={Users}
-                title="Nenhum cliente com essa busca"
+                size="compact"
+                title={`Nenhum cliente encontrado para “${search}”`}
                 actionLabel="Limpar filtros"
                 onAction={() => setSearch("")}
               />

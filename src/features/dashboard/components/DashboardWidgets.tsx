@@ -21,12 +21,14 @@ import type { buildMonthlyHeatmap } from "../helpers";
 export interface WidgetProps {
   stats: {
     label: string;
-    value: number;
+    value: number | null;
     icon: React.ComponentType<{ className?: string }>;
     change: string;
     sparkData: number[];
   }[];
   isLoading: boolean;
+  /** Alguma das consultas falhou e não há dado guardado dela. */
+  hasError?: boolean;
   weeklyData: { label: string; os: number; mockups: number; ia: number }[];
   hasActivity: boolean;
   heatmapData: ReturnType<typeof buildMonthlyHeatmap>;
@@ -94,7 +96,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
     </div>
   ),
 
-  "activity-chart": ({ weeklyData, hasActivity, isLoading }) =>
+  "activity-chart": ({ weeklyData, hasActivity, isLoading, hasError }) =>
     isLoading ? (
       <div className="mb-6 sm:mb-8" data-tour="activity-chart">
         <ChartSkeleton />
@@ -149,7 +151,11 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         ) : (
           <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
             <BarChart3 className="w-8 h-8 mb-2 opacity-30" />
-            <p className="text-xs">Crie mockups, ordens ou imagens para ver sua atividade aqui</p>
+            <p className="text-xs">
+              {hasError
+                ? "Não foi possível carregar a atividade."
+                : "Crie mockups, ordens ou imagens para ver sua atividade aqui"}
+            </p>
           </div>
         )}
       </motion.div>
@@ -240,6 +246,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
   "recent-projects": ({
     recentProjects,
     isLoading,
+    hasError,
     viewMode,
     setViewMode,
     gridColumns,
@@ -266,6 +273,10 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
             <ProjectCardSkeleton key={i} />
           ))}
         </div>
+      ) : recentProjects.length === 0 && hasError ? (
+        <p className="py-8 text-center text-sm text-muted-foreground">
+          Não foi possível carregar os projetos.
+        </p>
       ) : recentProjects.length === 0 ? (
         <EmptyState
           icon={FolderOpen}

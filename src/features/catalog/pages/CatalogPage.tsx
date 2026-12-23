@@ -36,6 +36,8 @@ const CatalogPage = () => {
     pageCount,
     categories,
     isLoading,
+    isError,
+    refetch,
     addProduct,
     updateProduct,
     deleteProduct,
@@ -160,8 +162,16 @@ const CatalogPage = () => {
             Catálogo de Produtos
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            {total} produto{total !== 1 ? "s" : ""} cadastrado{total !== 1 ? "s" : ""}
-            {pageCount > 1 ? ` · página ${page} de ${pageCount}` : ""}
+            {isLoading ? (
+              "Carregando…"
+            ) : isError && products.length === 0 ? (
+              "Total indisponível"
+            ) : (
+              <>
+                {total} produto{total !== 1 ? "s" : ""} cadastrado{total !== 1 ? "s" : ""}
+                {pageCount > 1 ? ` · página ${page} de ${pageCount}` : ""}
+              </>
+            )}
           </p>
         </div>
         <div className="flex gap-2">
@@ -209,7 +219,11 @@ const CatalogPage = () => {
       <CatalogProductGrid
         filtered={filtered}
         isLoading={isLoading}
-        hasFilter={!!search.trim() || catFilter !== "all"}
+        isError={isError}
+        onRetry={() => void refetch()}
+        // Valores adiados: são os do resultado que está na tela.
+        search={deferredSearch}
+        hasFilter={!!deferredSearch.trim() || deferredCatFilter !== "all"}
         onClearFilters={() => {
           setSearch("");
           setCatFilter("all");

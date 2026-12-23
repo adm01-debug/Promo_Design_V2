@@ -222,8 +222,15 @@ export function useCatalog(params: CatalogQueryParams = {}) {
     pageSize: result?.pageSize ?? pageSize,
     pageCount: result?.pageCount ?? 1,
     categories: categoriesQuery.data ?? [],
-    isLoading: productsQuery.isLoading || categoriesQuery.isLoading,
+    isLoading:
+      productsQuery.isLoading ||
+      categoriesQuery.isLoading ||
+      // Lista vazia do filtro anterior não responde pelo filtro novo.
+      (productsQuery.isPlaceholderData && !result?.products.length),
     isFetching: productsQuery.isFetching,
+    // Os produtos só são buscados depois das categorias: se elas falham, a lista também falhou.
+    isError: productsQuery.isError || categoriesQuery.isError,
+    refetch: () => (categoriesQuery.isError ? categoriesQuery.refetch() : productsQuery.refetch()),
     addProduct,
     updateProduct,
     deleteProduct,

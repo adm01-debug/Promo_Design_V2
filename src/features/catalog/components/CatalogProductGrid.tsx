@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Package, Trash2, Edit3, ToggleLeft, ToggleRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Badge } from "@/components/ui/badge";
 import {
   AlertDialog,
@@ -20,6 +21,9 @@ import ProgressiveImage from "@/components/ProgressiveImage";
 interface CatalogProductGridProps {
   filtered: CatalogProduct[];
   isLoading: boolean;
+  isError: boolean;
+  onRetry: () => void;
+  search: string;
   hasFilter: boolean;
   onClearFilters: () => void;
   onOpenNew: () => void;
@@ -31,6 +35,9 @@ interface CatalogProductGridProps {
 const CatalogProductGrid = ({
   filtered,
   isLoading,
+  isError,
+  onRetry,
+  search,
   hasFilter,
   onClearFilters,
   onOpenNew,
@@ -48,11 +55,16 @@ const CatalogProductGrid = ({
     );
   }
 
+  if (isError && filtered.length === 0) {
+    return <ErrorState title="Não foi possível carregar os produtos" onRetry={onRetry} />;
+  }
+
   if (filtered.length === 0) {
+    const term = search.trim();
     return hasFilter ? (
       <EmptyState
         icon={Package}
-        title="Nenhum produto com esses filtros"
+        title={term ? `Nenhum produto encontrado para “${term}”` : "Nenhum produto encontrado"}
         actionLabel="Limpar filtros"
         onAction={onClearFilters}
       />

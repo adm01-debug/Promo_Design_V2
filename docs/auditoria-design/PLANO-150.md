@@ -1807,7 +1807,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com o servidor em 500, /, /clients, /catalog e a tela de análises mostram mensagem e Tentar novamente, sem nenhum 0 nem convite para criar o primeiro. Com o servidor normal, buscar zzzz em Clientes e no Catálogo cita zzzz e oferece Limpar filtros, que traz a lista de volta. Comando: `rg -l '<ErrorState' src/pages/Dashboard.tsx src/features/clients src/features/catalog src/features/dashboard --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `4`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E070, E108
-- Status: [ ]
+- Status: [x]
 
 <a id="e110"></a>
 

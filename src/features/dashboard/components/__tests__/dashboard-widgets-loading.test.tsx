@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { ClipboardList } from "lucide-react";
 import { WIDGET_RENDERERS, type WidgetProps } from "../DashboardWidgets";
 import { buildMonthlyHeatmap } from "../../helpers";
 
@@ -60,5 +61,37 @@ describe("DashboardWidgets — estados de carregamento", () => {
       ],
     });
     expect(screen.getByText("OS 123 - Caneca")).toBeInTheDocument();
+  });
+});
+
+describe("DashboardWidgets — falha ao carregar", () => {
+  it("troca os convites do grafico e dos projetos pelo aviso de falha", () => {
+    const chart = renderWidget("activity-chart", { isLoading: false, hasError: true });
+    expect(screen.getByText("Não foi possível carregar a atividade.")).toBeInTheDocument();
+    expect(screen.queryByText(/Crie mockups, ordens ou imagens/)).toBeNull();
+    chart.unmount();
+
+    renderWidget("recent-projects", { isLoading: false, hasError: true });
+    expect(screen.getByText("Não foi possível carregar os projetos.")).toBeInTheDocument();
+    expect(screen.queryByText("Criar primeiro mockup")).toBeNull();
+  });
+
+  it("mostra traco no lugar do numero que nao carregou, sem texto de apoio nem linha", () => {
+    const { container } = renderWidget("stats", {
+      isLoading: false,
+      stats: [
+        {
+          label: "Rascunhos",
+          value: null,
+          icon: ClipboardList,
+          change: "Sem rascunhos",
+          sparkData: [1, 2, 3],
+        },
+      ],
+    });
+    expect(screen.getByText("—")).toBeInTheDocument();
+    expect(screen.queryByText("0")).toBeNull();
+    expect(screen.queryByText("Sem rascunhos")).toBeNull();
+    expect(container.querySelectorAll("path[stroke-linecap]")).toHaveLength(0);
   });
 });
