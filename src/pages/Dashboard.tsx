@@ -10,6 +10,7 @@ import {
   Building2,
   Check,
   Loader2,
+  LayoutDashboard,
 } from "lucide-react";
 import {
   DndContext,
@@ -29,6 +30,7 @@ import { useMagicUpHistory } from "@/features/magic-up";
 import { useMockupDrafts } from "@/features/mockup";
 import { useAuth } from "@/hooks/use-auth";
 import DashboardWidgetWrapper from "@/components/DashboardWidgetWrapper";
+import EmptyState from "@/components/EmptyState";
 import { useWidgetLayout, type WidgetId } from "@/hooks/use-widget-layout";
 import { useOrganizationInvites } from "@/features/organization/hooks/use-invites";
 import heroMockup from "@/assets/hero-mockup.jpg";
@@ -57,6 +59,8 @@ const Dashboard = () => {
   const { widgetOrder, hiddenWidgets, updateOrder, resetOrder, isDefault } = useWidgetLayout();
   const { invites, acceptInvite } = useOrganizationInvites(null);
   const { hasNoOrg: noOrg } = useOrganizations();
+
+  const visibleWidgets = widgetOrder.filter((widgetId) => !hiddenWidgets.includes(widgetId));
 
   const userEmail = user?.email;
 
@@ -368,19 +372,26 @@ const Dashboard = () => {
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={widgetOrder} strategy={verticalListSortingStrategy}>
           <div className="space-y-0">
-            {widgetOrder
-              .filter((widgetId) => !hiddenWidgets.includes(widgetId))
-              .map((widgetId) => (
-                <DashboardWidgetWrapper key={widgetId} id={widgetId} isEditing={isEditing}>
-                  {WIDGET_RENDERERS[widgetId] ? (
-                    WIDGET_RENDERERS[widgetId](widgetProps)
-                  ) : (
-                    <div className="p-4 border border-dashed rounded-xl text-muted-foreground text-xs italic">
-                      Widget "{widgetId}" não encontrado ou desabilitado.
-                    </div>
-                  )}
-                </DashboardWidgetWrapper>
-              ))}
+            {visibleWidgets.length === 0 && (
+              <EmptyState
+                icon={LayoutDashboard}
+                title="Nenhum widget visível"
+                description="Todos os blocos do dashboard estão ocultos."
+                actionLabel="Escolher widgets"
+                actionPath="/dashboard/widgets"
+              />
+            )}
+            {visibleWidgets.map((widgetId) => (
+              <DashboardWidgetWrapper key={widgetId} id={widgetId} isEditing={isEditing}>
+                {WIDGET_RENDERERS[widgetId] ? (
+                  WIDGET_RENDERERS[widgetId](widgetProps)
+                ) : (
+                  <div className="p-4 border border-dashed rounded-xl text-muted-foreground text-xs italic">
+                    Widget "{widgetId}" não encontrado ou desabilitado.
+                  </div>
+                )}
+              </DashboardWidgetWrapper>
+            ))}
           </div>
         </SortableContext>
       </DndContext>

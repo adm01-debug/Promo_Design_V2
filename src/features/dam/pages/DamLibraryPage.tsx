@@ -4,8 +4,17 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Toggle } from "@/components/ui/toggle";
-import { Archive, ArchiveRestore, LayoutGrid, List, Loader2, ChevronDown } from "lucide-react";
+import {
+  Archive,
+  ArchiveRestore,
+  LayoutGrid,
+  List,
+  Loader2,
+  ChevronDown,
+  Images,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useClients } from "@/features/clients/hooks/use-clients";
@@ -72,6 +81,8 @@ export default function DamLibraryPage() {
     tags,
     tagsMode,
     includeArchived,
+    archivedOnly,
+    ocrOnly,
     sort,
     page,
     pageSize,
@@ -126,6 +137,20 @@ export default function DamLibraryPage() {
         <Card className="p-8">Selecione uma organização</Card>
       </div>
     );
+
+  const canUpload = can(["owner", "admin", "designer"]);
+  // "Arquivados" fica de fora: ele amplia a lista em vez de restringir.
+  const hasFilters =
+    debouncedSearch.trim().length >= MIN_SEARCH_LENGTH ||
+    assetTypes.length > 0 ||
+    clientId !== "all" ||
+    tags.length > 0 ||
+    archivedOnly ||
+    ocrOnly ||
+    sizeRange !== "all" ||
+    updatedRange !== "all" ||
+    customSize?.minBytes != null ||
+    customSize?.maxBytes != null;
 
   const sortLabel = SORT_OPTIONS.find((o) => o.value === sort)?.label;
 
@@ -261,7 +286,22 @@ export default function DamLibraryPage() {
       {(isLoading && displayedAssets.length === 0) || isPaginating ? (
         <AssetGridSkeleton viewMode={viewMode} count={pageSize} />
       ) : displayedAssets.length === 0 ? (
-        <Card className="p-12 text-center text-muted-foreground">Nenhum asset encontrado</Card>
+        hasFilters ? (
+          <EmptyState
+            icon={Images}
+            title="Nenhum arquivo com esses filtros"
+            actionLabel="Limpar filtros"
+            onAction={resetFilters}
+          />
+        ) : (
+          <EmptyState
+            icon={Images}
+            title="A biblioteca está vazia"
+            description={canUpload ? "Envie a primeira arte, logo ou foto." : undefined}
+            actionLabel={canUpload ? "Enviar arquivo" : undefined}
+            onAction={() => setUploadOpen(true)}
+          />
+        )
       ) : (
         <div className={quickPreview.enabled ? "flex gap-4 items-start" : undefined}>
           <div className="flex-1 min-w-0 relative">

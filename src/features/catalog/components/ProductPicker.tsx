@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, Package, X, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import {
   Dialog,
   DialogContent,
@@ -108,14 +109,14 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
           {isLoading ? (
             <p className="text-sm text-muted-foreground text-center py-8">Carregando...</p>
           ) : products.length === 0 ? (
-            <div className="text-center py-8">
-              <Package className="w-10 h-10 mx-auto text-muted-foreground/40 mb-2" />
-              <p className="text-sm text-muted-foreground">
-                {search
-                  ? "Nenhum produto encontrado para esta busca."
-                  : "Catálogo indisponível no momento. Digite o nome do produto manualmente."}
-              </p>
-            </div>
+            <EmptyState
+              size="compact"
+              icon={Package}
+              title={search ? "Nenhum produto encontrado" : "Catálogo indisponível no momento"}
+              description={
+                search ? "Tente outro nome ou SKU." : "Digite o nome do produto manualmente."
+              }
+            />
           ) : (
             <AnimatePresence>
               {products.map((p) => {

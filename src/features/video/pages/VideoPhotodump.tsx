@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { downloadUrl } from "@/lib/utils";
@@ -178,13 +179,25 @@ const VideoPhotodump = () => {
                     <Loader2 className="w-6 h-6 text-primary animate-spin" />
                   </div>
                 ) : products.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-20 text-center">
-                    <Package className="w-10 h-10 text-muted-foreground mb-2" />
-                    <p className="text-sm text-muted-foreground">Nenhum produto encontrado</p>
-                    <p className="text-xs text-muted-foreground/60 mt-1">
-                      Adicione produtos no catálogo para começar
-                    </p>
-                  </div>
+                  search ? (
+                    <EmptyState
+                      icon={Package}
+                      title="Nenhum produto com esse nome ou SKU"
+                      actionLabel="Limpar filtros"
+                      onAction={() => {
+                        setSearch("");
+                        setPage(0);
+                      }}
+                    />
+                  ) : (
+                    <EmptyState
+                      icon={Package}
+                      title="Nenhum produto com imagem no catálogo"
+                      description="Adicione produtos no catálogo para começar."
+                      actionLabel="Abrir catálogo"
+                      actionPath="/catalog"
+                    />
+                  )
                 ) : (
                   <>
                     <div className="grid grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-3">

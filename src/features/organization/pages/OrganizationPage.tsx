@@ -3,6 +3,7 @@ import { useOrganizations, useOrgMembers, type AppRole } from "@/hooks/use-organ
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
@@ -140,9 +141,13 @@ const OrganizationPage = () => {
           {isLoading ? (
             <p className="text-muted-foreground">Carregando…</p>
           ) : organizations.length === 0 ? (
-            <p className="text-muted-foreground">
-              Nenhuma organização ainda. Crie a primeira para começar.
-            </p>
+            <EmptyState
+              icon={Building2}
+              title="Nenhuma organização ainda"
+              description="Crie a primeira para começar."
+              actionLabel="Nova organização"
+              onAction={() => setOpen(true)}
+            />
           ) : (
             <div className="space-y-2">
               {organizations.map((org) => (

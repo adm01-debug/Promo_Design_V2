@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Package, Plus, Trash2, Edit3, ToggleLeft, ToggleRight } from "lucide-react";
+import { Package, Trash2, Edit3, ToggleLeft, ToggleRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import {
   AlertDialog,
@@ -18,8 +19,9 @@ import ProgressiveImage from "@/components/ProgressiveImage";
 
 interface CatalogProductGridProps {
   filtered: CatalogProduct[];
-  products: CatalogProduct[];
   isLoading: boolean;
+  hasFilter: boolean;
+  onClearFilters: () => void;
   onOpenNew: () => void;
   onEdit: (p: CatalogProduct) => void;
   onDelete: (id: string) => void;
@@ -28,8 +30,9 @@ interface CatalogProductGridProps {
 
 const CatalogProductGrid = ({
   filtered,
-  products,
   isLoading,
+  hasFilter,
+  onClearFilters,
   onOpenNew,
   onEdit,
   onDelete,
@@ -46,24 +49,21 @@ const CatalogProductGrid = ({
   }
 
   if (filtered.length === 0) {
-    return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-16">
-        <Package className="w-16 h-16 mx-auto text-muted-foreground/30 mb-4" />
-        <h3 className="text-lg font-semibold text-muted-foreground">
-          {products.length === 0 ? "Nenhum produto cadastrado" : "Nenhum resultado"}
-        </h3>
-        <p className="text-sm text-muted-foreground mt-1">
-          {products.length === 0
-            ? 'Clique em "Novo Produto" para começar seu catálogo'
-            : "Tente ajustar os filtros de busca"}
-        </p>
-        {products.length === 0 && (
-          <Button className="mt-4 gap-1.5" onClick={onOpenNew}>
-            <Plus className="w-4 h-4" />
-            Cadastrar primeiro produto
-          </Button>
-        )}
-      </motion.div>
+    return hasFilter ? (
+      <EmptyState
+        icon={Package}
+        title="Nenhum produto com esses filtros"
+        actionLabel="Limpar filtros"
+        onAction={onClearFilters}
+      />
+    ) : (
+      <EmptyState
+        icon={Package}
+        title="Nenhum produto cadastrado"
+        description="Cadastre o primeiro produto para começar seu catálogo."
+        actionLabel="Novo produto"
+        onAction={onOpenNew}
+      />
     );
   }
 

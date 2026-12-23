@@ -12,6 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { useState } from "react";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useVideos } from "../hooks/use-videos";
@@ -137,19 +138,24 @@ const VideoHistory = () => {
             <p className="text-sm text-muted-foreground">Buscando seu histórico...</p>
           </div>
         ) : videos.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-2xl"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-surface-2 border border-border flex items-center justify-center mb-4">
-              <Video className="w-8 h-8 text-muted-foreground" />
-            </div>
-            <h3 className="font-display font-semibold text-foreground mb-1">Nenhum vídeo gerado</h3>
-            <p className="text-sm text-muted-foreground">
-              Crie seu primeiro vídeo publicitário no Video Studio
-            </p>
-          </motion.div>
+          <div className="rounded-lg border-2 border-dashed border-border">
+            {search ? (
+              <EmptyState
+                icon={Video}
+                title="Nenhum vídeo com essa busca"
+                actionLabel="Limpar filtros"
+                onAction={() => setSearch("")}
+              />
+            ) : (
+              <EmptyState
+                icon={Video}
+                title="Nenhum vídeo gerado"
+                description="Os vídeos publicitários que você criar aparecem aqui."
+                actionLabel="Criar vídeo"
+                actionPath="/video/new"
+              />
+            )}
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {videos.map((video, i: number) => (

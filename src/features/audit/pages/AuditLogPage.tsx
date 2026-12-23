@@ -13,13 +13,13 @@ import {
   Loader2,
   SearchX,
   Inbox,
-  RotateCcw,
 } from "lucide-react";
 import { useOrganizations, useOrgMembers } from "@/hooks/use-organization";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import {
   Table,
   TableBody,
@@ -298,33 +298,30 @@ const AuditLogPage = () => {
               <AuditTableSkeleton rows={Math.min(pageSize, 8)} />
             </div>
           ) : rows.length === 0 ? (
-            <div className="py-12 flex flex-col items-center justify-center text-center gap-3 text-muted-foreground">
-              <SearchX className="h-10 w-10 opacity-40" />
-              <p className="text-sm font-medium text-foreground">Nenhum resultado</p>
-              <p className="text-xs max-w-sm">
-                Ajuste ou limpe os filtros acima para ver mais eventos.
-              </p>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() =>
-                  setFilters({
-                    actions: [],
-                    recordIdQuery: "",
-                    valueKey: "",
-                    valueQuery: "",
-                    ipQuery: "",
-                    userAgentQuery: "",
-                    from: undefined,
-                    to: undefined,
-                    tableName: undefined,
-                    userId: undefined,
-                  })
-                }
-              >
-                <RotateCcw className="h-3.5 w-3.5" /> Limpar filtros
-              </Button>
-            </div>
+            <EmptyState
+              icon={SearchX}
+              title={hasAnyFilter ? "Nenhum evento com esses filtros" : "Nenhum evento registrado"}
+              description={
+                hasAnyFilter
+                  ? "Ajuste ou limpe os filtros acima para ver mais eventos."
+                  : "As ações da equipe aparecem aqui."
+              }
+              actionLabel="Limpar filtros"
+              onAction={() =>
+                setFilters({
+                  actions: [],
+                  recordIdQuery: "",
+                  valueKey: "",
+                  valueQuery: "",
+                  ipQuery: "",
+                  userAgentQuery: "",
+                  from: undefined,
+                  to: undefined,
+                  tableName: undefined,
+                  userId: undefined,
+                })
+              }
+            />
           ) : (
             <div
               className={cn(

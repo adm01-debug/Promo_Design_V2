@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LayoutTemplate, Clock, Copy, Trash2, Loader2, Package, Search, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
 import { toast } from "sonner";
@@ -101,23 +102,24 @@ const MockupTemplates = () => {
           <p className="text-sm text-muted-foreground">Carregando templates...</p>
         </div>
       ) : templates.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-2xl"
-        >
-          <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center mb-4">
-            <LayoutTemplate className="w-7 h-7 text-muted-foreground" />
-          </div>
-          <p className="text-sm font-display font-semibold text-foreground mb-1">
-            {search ? "Nenhum template encontrado" : "Nenhum template salvo"}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {search
-              ? "Tente ajustar sua busca"
-              : "Salve um mockup pronto como template no Studio ou no histórico"}
-          </p>
-        </motion.div>
+        <div className="rounded-lg border-2 border-dashed border-border">
+          {search ? (
+            <EmptyState
+              icon={LayoutTemplate}
+              title="Nenhum modelo com essa busca"
+              actionLabel="Limpar filtros"
+              onAction={() => setSearch("")}
+            />
+          ) : (
+            <EmptyState
+              icon={LayoutTemplate}
+              title="Nenhum modelo salvo"
+              description="Em Rascunhos, use o botão com a estrela para transformar um mockup em modelo."
+              actionLabel="Criar mockup"
+              actionPath="/mockup/new"
+            />
+          )}
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <AnimatePresence>

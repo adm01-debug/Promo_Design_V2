@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { History, Search, Eye, Loader2, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { useState, useMemo } from "react";
 import { useMockupDrafts } from "../hooks/use-mockup-drafts";
 import { formatDistanceToNow } from "date-fns";
@@ -52,31 +53,24 @@ const MockupHistory = () => {
           <p className="text-sm text-muted-foreground">Carregando seu histórico...</p>
         </div>
       ) : filteredDrafts.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-2xl"
-        >
-          <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center mb-4">
-            <Package className="w-7 h-7 text-muted-foreground" />
-          </div>
-          <p className="text-sm font-display font-semibold text-foreground mb-1">
-            {search ? "Nenhum resultado encontrado" : "Nenhum mockup gerado"}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {search ? "Tente ajustar sua busca" : "Comece criando um novo mockup no Studio"}
-          </p>
-          {!search && (
-            <Button
-              variant="outline"
-              size="sm"
-              className="mt-4"
-              onClick={() => navigate("/mockup/new")}
-            >
-              Ir para o Studio
-            </Button>
+        <div className="rounded-lg border-2 border-dashed border-border">
+          {search ? (
+            <EmptyState
+              icon={Package}
+              title="Nenhum mockup com essa busca"
+              actionLabel="Limpar filtros"
+              onAction={() => setSearch("")}
+            />
+          ) : (
+            <EmptyState
+              icon={Package}
+              title="Nenhum mockup gerado"
+              description="Os mockups que você salvar aparecem aqui."
+              actionLabel="Criar mockup"
+              actionPath="/mockup/new"
+            />
           )}
-        </motion.div>
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filteredDrafts.map((m) => (

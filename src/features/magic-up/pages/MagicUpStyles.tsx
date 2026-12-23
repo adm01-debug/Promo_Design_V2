@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Palette, Plus, Pencil, Trash2, Loader2, AlertCircle, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +20,7 @@ const MagicUpStyles = () => {
   const [form, setForm] = useState({ slug: "", name: "", emoji: "🎨", prompt: "" });
   const [confirmDelete, setConfirmDelete] = useState<MagicUpStyle | null>(null);
   const [showSystem, setShowSystem] = useState(false);
+  const slugRef = useRef<HTMLInputElement | null>(null);
   const deleteCancelRef = useRef<HTMLButtonElement | null>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
 
@@ -143,6 +145,7 @@ const MagicUpStyles = () => {
               <Label htmlFor="style-slug">Slug</Label>
               <Input
                 id="style-slug"
+                ref={slugRef}
                 placeholder="ex.: black-friday"
                 value={form.slug}
                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
@@ -235,13 +238,13 @@ const MagicUpStyles = () => {
             </p>
           </div>
         ) : styles.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center gap-2">
-            <Palette className="w-8 h-8 text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">Nenhum estilo personalizado ainda.</p>
-            <p className="text-xs text-muted-foreground">
-              Crie o primeiro estilo da sua marca acima.
-            </p>
-          </div>
+          <EmptyState
+            icon={Palette}
+            title="Nenhum estilo personalizado ainda"
+            description="Preencha o formulário acima para criar o primeiro estilo da sua marca."
+            actionLabel="Novo estilo"
+            onAction={() => slugRef.current?.focus()}
+          />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {styles.map((style, i) => (

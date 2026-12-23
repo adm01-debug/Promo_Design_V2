@@ -1177,7 +1177,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com a base vazia, a 1366 px, as telas da lista mostram círculo de 48 px com ícone de 24 px, título, texto e botão que leva ao próximo passo (entre as telas, só a Lixeira fica sem botão); nenhuma animação continua depois de 200 ms; o comando devolve 27 arquivos Comando: `rg -l '<EmptyState\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' | wc -l` devolve hoje `1` e deve devolver `27`.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e071"></a>
 

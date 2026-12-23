@@ -13,6 +13,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
 
 type StatusFilter = "all" | MagicUpJob["status"];
@@ -161,19 +162,22 @@ const MagicUpJobs = () => {
             </div>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="h-full flex items-center justify-center">
-            <div className="text-center text-muted-foreground">
-              <Layers className="w-8 h-8 mx-auto mb-2 opacity-40" />
-              <p className="text-sm font-display font-semibold text-foreground mb-1">
-                {jobs.length === 0 ? "Nenhum job ainda" : "Nenhum resultado"}
-              </p>
-              <p className="text-xs">
-                {jobs.length === 0
-                  ? `Use "Gerar" ou "Gerar lote" no gerador para criar jobs em lote.`
-                  : "Nenhum job neste filtro."}
-              </p>
-            </div>
-          </div>
+          jobs.length === 0 ? (
+            <EmptyState
+              icon={Layers}
+              title="Nenhum job ainda"
+              description={'Use "Gerar" ou "Gerar lote" no gerador para criar jobs em lote.'}
+              actionLabel="Gerar imagem"
+              actionPath="/magicup/generate"
+            />
+          ) : (
+            <EmptyState
+              icon={Layers}
+              title="Nenhum job neste filtro"
+              actionLabel="Limpar filtros"
+              onAction={() => setStatusFilter("all")}
+            />
+          )
         ) : (
           <div className="space-y-3">
             {filtered.map((job) => (

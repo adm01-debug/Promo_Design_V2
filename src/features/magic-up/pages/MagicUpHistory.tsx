@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
@@ -482,28 +483,22 @@ const MagicUpHistory = () => {
       <div className="flex-1 flex overflow-hidden">
         <div className="flex-1 overflow-auto p-4">
           {filtered.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col items-center justify-center py-20"
-            >
-              <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center mb-4">
-                <History className="w-7 h-7 text-muted-foreground" />
-              </div>
-              <p className="text-sm font-display font-semibold text-foreground mb-1">
-                {items.length === 0 ? "Nenhuma geração ainda" : "Nenhum resultado"}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {items.length === 0
-                  ? "Suas imagens geradas com IA aparecerão aqui"
-                  : "Tente ajustar os filtros"}
-              </p>
-              {hasActiveFilters && (
-                <Button variant="outline" size="sm" className="mt-3 text-xs" onClick={clearFilters}>
-                  Limpar filtros
-                </Button>
-              )}
-            </motion.div>
+            items.length === 0 ? (
+              <EmptyState
+                icon={History}
+                title="Nenhuma geração ainda"
+                description="Suas imagens geradas com IA aparecerão aqui."
+                actionLabel="Gerar imagem"
+                actionPath="/magicup/generate"
+              />
+            ) : (
+              <EmptyState
+                icon={History}
+                title="Nenhuma imagem com esses filtros"
+                actionLabel="Limpar filtros"
+                onAction={clearFilters}
+              />
+            )
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {filtered.map((item, i) => (

@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Search, Eye, Trash2, X, StopCircle } from "lucide-react";
+import { Heart, Search, Eye, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
@@ -69,23 +70,22 @@ const MagicUpFavorites = () => {
 
       <div className="flex-1 overflow-auto p-4">
         {filtered.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center py-20"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center mb-4">
-              <StopCircle className="w-7 h-7 text-muted-foreground" />
-            </div>
-            <p className="text-sm font-display font-semibold text-foreground mb-1">
-              {favCount === 0 ? "Nenhum favorito ainda" : "Nenhum resultado"}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {favCount === 0
-                ? "Toque no coração de uma imagem no histórico para salvá-la aqui"
-                : "Tente ajustar a busca"}
-            </p>
-          </motion.div>
+          favCount === 0 ? (
+            <EmptyState
+              icon={Heart}
+              title="Nenhum favorito ainda"
+              description="Toque no coração de uma imagem no histórico para salvá-la aqui."
+              actionLabel="Ver histórico"
+              actionPath="/magicup/history"
+            />
+          ) : (
+            <EmptyState
+              icon={Heart}
+              title="Nenhum favorito com essa busca"
+              actionLabel="Limpar filtros"
+              onAction={() => setSearch("")}
+            />
+          )
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filtered.map((item, i) => (
