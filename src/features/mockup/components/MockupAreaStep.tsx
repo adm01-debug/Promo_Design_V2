@@ -117,7 +117,14 @@ const MockupAreaStep = ({
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {printAreas.map((area) => (
-            <button
+            <Button
+              key={area.id}
+              variant="outline"
+              onClick={() => onSelectArea(area)}
+              aria-pressed={selectedArea?.id === area.id}
+              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
+                selectedArea?.id === area.id ? "border-primary bg-primary/10" : "border-border bg-card"
+              }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
@@ -139,7 +146,7 @@ const MockupAreaStep = ({
                   {area.tecnica_nome}
                 </p>
               )}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -159,7 +166,14 @@ const MockupAreaStep = ({
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {printAreas.map((area) => (
-            <button
+            <Button
+              key={area.id}
+              variant="outline"
+              onClick={() => onSelectArea(area)}
+              aria-pressed={selectedArea?.id === area.id}
+              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
+                selectedArea?.id === area.id ? "border-primary bg-primary/10" : "border-border bg-card"
+              }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
@@ -181,7 +195,7 @@ const MockupAreaStep = ({
                   {area.tecnica_nome}
                 </p>
               )}
-            </button>
+            </Button>
           ))}
         </div>
       )}
