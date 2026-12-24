@@ -1193,7 +1193,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders e /catalog a 1366 px, com mais de uma página, o rodapé mostra "Mostrando X–Y de Z ordens" ou "produtos", com Anterior e Próxima; as setas têm nome acessível; em /dam há um só campo de ir para página; o comando devolve 8 usos Comando: `rg -o '<ResultsPagination\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | wc -l` devolve hoje `3` e deve devolver `8`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E064
-- Status: [ ]
+- Status: [x]
 
 <a id="e072"></a>
 
