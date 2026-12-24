@@ -275,7 +275,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/new a 1366x768, largura dividida pela altura da caixa da prévia dá 0,56 em 9:16, 0,80 em 4:5, 1,00 em 1:1 e 1,78 em 16:9 (tolerância de 0,02), igual nos passos 2 e 3. Comando: `grep -c 'max-h-' src/features/video/components/VideoNewConstants.ts` devolve hoje `4` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e015"></a>
 
@@ -323,7 +323,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/photodump a 1366 px, com cenas geradas, a imagem tem a mesma largura e a mesma altura da área quadrada do cartão (diferença de até 1 px) e nenhuma borda da cena é cortada. Comando: `grep -cF 'max-w-[70%]' src/features/video/pages/VideoPhotodump.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e018"></a>
 
@@ -339,7 +339,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/cinema a 1366x768, com as barras ligadas a parte visível da imagem tem largura dividida por altura de 2,39 (tolerância de 0,03) e, desligadas, 1,78. A 1920x1080 o quadro tem ao menos 1200 px de largura. A tela não mostra 2.39:1, 24fps nem LOG. Mudar iluminação, barras e granulado e clicar em Reset devolve os três ao estado de abertura. Comando: `grep -cE '2.39:1 Anamorphic|24fps|LOG →' src/features/video/pages/VideoCinema.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e019"></a>
 
@@ -387,7 +387,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 375x812: scrollWidth = 375 em /dashboard/widgets, com os 5 interruptores inteiros, e em /settings, com Testar, Atualizar, JSON e Limpar inteiros; em /mockup/service-order todos os campos da seção que traz o envio de arte têm a mesma margem esquerda e a mesma largura. Comando: `grep -hoE '"col-span-2' src/features/service-orders/components/ArtUploadField.tsx src/features/service-orders/components/AssetVersionUpdateBanner.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e022"></a>
 
@@ -403,7 +403,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-dashboard a 375, 1366 e 1920 px, com as 7 situações, o fim da última linha da legenda fica 16 px ou mais acima da borda de baixo do card, e a rosca não encosta na legenda. Comando: `grep -c 'height={36}' src/features/service-orders/pages/ServiceOrderDashboard.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e023"></a>
 
@@ -419,7 +419,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /catalog a sobra entre a área principal e o primeiro cartão é de 16 px dos dois lados em 375 px e de 24 px em 1100 e 1366 px; scrollWidth é igual à largura da janela. Comando: `grep -c 'max-w-5xl mx-auto space-y-6' src/features/catalog/pages/CatalogPage.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e024"></a>
 
@@ -451,7 +451,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/inspiration, com o filtro Curadoria ligado, e em /video/new, a 1366 px, as etiquetas têm contraste de 4,5:1 ou mais nos dois temas (calculado: 13,09:1 no claro e 12,87:1 no escuro sobre rosa a 20%). Comando: `grep -rnE 'bg-(accent|secondary)/(10|15|20)[^"]*text-(accent|secondary)-foreground' src | wc -l` devolve hoje `7` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e026"></a>
 
@@ -499,7 +499,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /rota-inexistente a 375 e 1366 px o 404 aparece inteiro, com 36 px e nada por cima; Dashboard é o único botão de fundo cheio e o ícone dele é visível nos dois temas. Comando: `grep -cE 'text-\[1[26]0px\]|-translate-x-1/2' src/pages/NotFound.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: B · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 2 — Fundação
 

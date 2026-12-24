@@ -52,7 +52,12 @@ const VideoCinema = () => {
     setBrightness(preset.filters.brightness);
     setVignette(preset.filters.vignette);
   };
-  const resetAll = () => applyPreset(GRADING_PRESETS[0]);
+  const resetAll = () => {
+    applyPreset(GRADING_PRESETS[0]);
+    setLighting("three-point");
+    setLetterbox(true);
+    setGrain(true);
+  };
 
   const tempHue = ((temperature - 50) * 0.6).toFixed(1);
   const filterStyle = {
@@ -175,13 +180,7 @@ const VideoCinema = () => {
       <div className="flex-1 flex overflow-hidden">
         {/* Preview */}
         <div className="flex-1 bg-black flex items-center justify-center relative overflow-hidden">
-          {letterbox && (
-            <>
-              <div className="absolute top-0 left-0 right-0 h-[12%] bg-black z-20" />
-              <div className="absolute bottom-0 left-0 right-0 h-[12%] bg-black z-20" />
-            </>
-          )}
-          <div className="relative w-full max-w-4xl aspect-video mx-auto">
+          <div className="relative w-full max-w-[calc((100dvh-14rem)*1.778)] aspect-video mx-auto">
             <div className="absolute inset-0 rounded-sm overflow-hidden" style={filterStyle}>
               <div
                 className="w-full h-full relative"
@@ -233,18 +232,15 @@ const VideoCinema = () => {
                 }}
               />
             )}
+            {letterbox && (
+              <>
+                <div className="absolute top-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-10" />
+                <div className="absolute bottom-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-10" />
+              </>
+            )}
             <div className="absolute bottom-4 left-4 z-20 flex items-center gap-3">
-              <span className="text-caption font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
-                2.39:1 Anamorphic
-              </span>
-              <span className="text-caption font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
-                24fps
-              </span>
-              <span className="text-caption font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
-                LOG → {selectedPreset.label}
-              </span>
               {selectedProduct && (
-                <span className="text-caption font-mono text-white/70 bg-black/50 px-2 py-1 rounded">
+                <span className="rounded bg-black/70 px-2 py-1 text-xs text-white">
                   {selectedProduct.name}
                 </span>
               )}
