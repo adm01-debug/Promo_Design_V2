@@ -136,8 +136,8 @@ export const ProductFormDialog = ({
         <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
         </DialogClose>
-        <Button onClick={onSave} disabled={isSaving}>
-          {isSaving ? "Salvando..." : "Salvar"}
+        <Button onClick={onSave} disabled={isSaving} loading={isSaving}>
+          Salvar
         </Button>
       </DialogFooter>
     </DialogContent>

@@ -239,8 +239,8 @@ const AuditLogPage = () => {
           <Button
             onClick={handleExport}
             disabled={exporting || !currentOrgId || total === 0}
+            loading={exporting}
             variant="outline"
-            aria-busy={exporting}
             data-testid="audit-export-button"
           >
             <Download className="h-4 w-4 shrink-0" />
