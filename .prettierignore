@@ -4,3 +4,8 @@ node_modules
 supabase/migrations
 src/integrations/supabase/types.ts
 src/integrations/supabase/client.ts
+
+# Copia do kit promo-tarefas: fica identica a origem.
+supabase/functions/_shared/promo-tarefas
+supabase/functions/eventos-inbox
+supabase/functions/eventos-despachante
