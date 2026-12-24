@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 
 export interface FilterChipProps {
   children: React.ReactNode;
-  /** Marca o chip como ligado (filtro ativo). */
+  /** Marca o chip como ligado (filtro ativo) e é anunciado por `aria-pressed`. */
   active?: boolean;
-  /** Torna o chip um botão de filtro. Sem `onClick`, é uma etiqueta. */
+  /** Torna o chip um botão de filtro. Sem `onClick`, é uma etiqueta (ou pílula com X). */
   onClick?: () => void;
   /** Contador opcional exibido depois do rótulo. */
   count?: number;
@@ -50,7 +50,8 @@ export function FilterChip({
     return (
       <button
         type="button"
-        aria-pressed={active}
+        aria-pressed={onRemove ? undefined : active}
+        aria-label={onRemove ? removeLabel : undefined}
         title={title}
         className={classes}
         onClick={onClick}
@@ -60,19 +61,27 @@ export function FilterChip({
     );
   }
 
+  if (onRemove) {
+    return (
+      <button
+        type="button"
+        title={title}
+        aria-label={removeLabel ?? "Remover filtro"}
+        className={cn(classes, "group")}
+        onClick={onRemove}
+      >
+        {conteudo}
+        <X
+          className="-mr-1 h-3 w-3 shrink-0 opacity-70 group-hover:opacity-100"
+          aria-hidden="true"
+        />
+      </button>
+    );
+  }
+
   return (
     <span className={classes} title={title}>
       {conteudo}
-      {onRemove && (
-        <button
-          type="button"
-          onClick={onRemove}
-          aria-label={removeLabel ?? "Remover filtro"}
-          className="-mr-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <X className="h-3 w-3 shrink-0" aria-hidden="true" />
-        </button>
-      )}
     </span>
   );
 }
