@@ -232,19 +232,10 @@ const MagicUpHistory = () => {
       {/* Analytics */}
       {items.length > 0 && (
         <div className="px-4 pt-3 border-b border-border pb-4">
-          <div className="grid grid-cols-3 gap-3 mb-3">
-            <div className="rounded-lg border border-border bg-card p-4">
-              <p className="text-xl font-semibold text-foreground">{items.length}</p>
-              <p className="text-xs text-muted-foreground">Total Geradas</p>
-            </div>
-            <div className="rounded-lg border border-border bg-card p-4">
-              <p className="text-xl font-semibold text-foreground">{favCount}</p>
-              <p className="text-xs text-muted-foreground">Favoritas</p>
-            </div>
-            <div className="rounded-lg border border-border bg-card p-4">
-              <p className="text-xl font-semibold text-foreground">{productNames.length}</p>
-              <p className="text-xs text-muted-foreground">Produtos</p>
-            </div>
+          <div className="mb-3 grid grid-cols-3 gap-3">
+            <StatCard index={0} value={items.length} label="Total Geradas" />
+            <StatCard index={1} value={favCount} label="Favoritas" />
+            <StatCard index={2} value={productNames.length} label="Produtos" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="rounded-lg border border-border bg-card p-4">
