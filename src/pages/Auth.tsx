@@ -56,7 +56,7 @@ const Auth = () => {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast("E-mail enviado", { description: "Verifique sua caixa de entrada para redefinir a senha." })
+        toast.success("E-mail enviado", { description: "Verifique sua caixa de entrada para redefinir a senha." })
         setMode("login");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });

@@ -101,7 +101,7 @@ const ClientContactsDialog = ({
     try {
       if (editingId) await updateContact.mutateAsync({ id: editingId, patch: draft });
       else await addContact.mutateAsync(draft);
-      toast(editingId ? "Contato atualizado" : "Contato adicionado");
+      toast.success(editingId ? "Contato atualizado" : "Contato adicionado");
       resetDraft();
     } catch (e) {
       toast.error("Erro", { description: (e as Error).message });
@@ -113,7 +113,7 @@ const ClientContactsDialog = ({
     try {
       await deleteContact.mutateAsync(id);
       if (editingId === id) resetDraft();
-      toast("Contato excluído");
+      toast.success("Contato excluído");
     } catch (e) {
       toast.error("Erro", { description: (e as Error).message });
     }
@@ -122,7 +122,7 @@ const ClientContactsDialog = ({
   const handleSetPrimary = async (id: string) => {
     try {
       await setPrimary.mutateAsync(id);
-      toast("Contato principal atualizado");
+      toast.success("Contato principal atualizado");
     } catch (e) {
       toast.error("Erro", { description: (e as Error).message });
     }

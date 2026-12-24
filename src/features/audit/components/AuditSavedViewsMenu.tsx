@@ -178,14 +178,14 @@ export function AuditSavedViewsMenu({
           id: action.view.id,
           patch: { name: trimmed, filters: currentPayload },
         });
-        toast("Vista atualizada", { description: trimmed });
+        toast.success("Vista atualizada", { description: trimmed });
       } else {
         await create.mutateAsync({
           organization_id: organizationId,
           name: trimmed,
           filters: currentPayload,
         });
-        toast("Vista salva", { description: trimmed });
+        toast.success("Vista salva", { description: trimmed });
       }
       setName("");
       setSaveOpen(false);
@@ -201,7 +201,7 @@ export function AuditSavedViewsMenu({
     e.stopPropagation();
     try {
       await remove.mutateAsync(v.id);
-      toast("Vista removida", { description: v.name });
+      toast.success("Vista removida", { description: v.name });
     } catch (err) {
       toast.error("Erro ao remover", { description: (err as Error).message });
     }

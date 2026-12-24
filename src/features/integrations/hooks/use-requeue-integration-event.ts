@@ -38,7 +38,7 @@ export function useRequeueIntegrationEvent() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["integration-queue"] });
-      toast("Evento reprocessado", { description: "O evento voltou para a fila e será enviado no próximo ciclo." })
+      toast.success("Evento reprocessado", { description: "O evento voltou para a fila e será enviado no próximo ciclo." })
     },
     onError: (error: Error) => {
       const known = Object.entries(ERROR_MESSAGES).find(([code]) => error.message.includes(code));

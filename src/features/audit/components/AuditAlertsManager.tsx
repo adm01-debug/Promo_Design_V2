@@ -58,7 +58,7 @@ export function AuditAlertsManager({
   const handleDelete = async (id: string) => {
     try {
       await remove.mutateAsync(id);
-      toast("Regra removida");
+      toast.success("Regra removida");
     } catch (err) {
       toast.error("Erro ao remover", { description: (err as Error).message });
     }

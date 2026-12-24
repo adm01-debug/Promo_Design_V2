@@ -86,9 +86,12 @@ export function LongRunningTxnsPanel() {
       });
       if (err) throw err;
       const okRes = res;
-      toast(okRes?.ok ? "Backend encerrado" : "Falha ao encerrar", {
-        description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s`,
-      });
+      (okRes?.ok ? toast.success : toast.error)(
+        okRes?.ok ? "Backend encerrado" : "Falha ao encerrar",
+        {
+          description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s`,
+        },
+      );
       setReason("");
       await refetch();
     } catch (e) {

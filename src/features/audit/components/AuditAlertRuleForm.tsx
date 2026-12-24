@@ -109,7 +109,7 @@ export function AuditAlertRuleForm({
           .map((c) => ({ ...c, key: c.key.trim(), value: c.value.trim() }))
           .filter((c) => c.key.length > 0),
       });
-      toast("Regra criada", { description: trimmed });
+      toast.success("Regra criada", { description: trimmed });
       reset();
       onOpenChange(false);
     } catch (err) {

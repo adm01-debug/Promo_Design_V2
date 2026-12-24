@@ -112,7 +112,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast("Filtros exportados", { description: "JSON baixado com sucesso." });
+      toast.success("Filtros exportados", { description: "JSON baixado com sucesso." });
     } catch (e) {
       toast.error("Erro ao exportar", { description: (e as Error).message });
     }
@@ -125,7 +125,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       const raw = json?.filters ?? json;
       const parsed = migrateSavedFilters(raw);
       onApply(parsed);
-      toast("Filtros importados", { description: "Snapshot aplicado." });
+      toast.success("Filtros importados", { description: "Snapshot aplicado." });
     } catch (e) {
       toast.error("Arquivo inválido", {
         description: (e as Error).message ?? "JSON não corresponde ao formato esperado.",
@@ -174,7 +174,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     }
     try {
       await create.mutateAsync({ name: trimmed, filters: currentFilters });
-      toast("Filtros salvos", { description: `"${trimmed}" foi adicionado.` });
+      toast.success("Filtros salvos", { description: `"${trimmed}" foi adicionado.` });
       setName("");
       setSaveOpen(false);
     } catch (e) {
@@ -191,7 +191,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     }
     try {
       await update.mutateAsync({ id, patch: { name: trimmed } });
-      toast("Renomeado");
+      toast.success("Renomeado");
       setRenameId(null);
     } catch (e) {
       toast.error("Erro", { description: (e as Error).message });

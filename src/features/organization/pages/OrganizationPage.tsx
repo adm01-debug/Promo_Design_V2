@@ -71,7 +71,7 @@ const OrganizationPage = () => {
     if (!newName.trim()) return;
     try {
       await createOrg.mutateAsync(newName.trim());
-      toast("Organização criada", { description: newName });
+      toast.success("Organização criada", { description: newName });
       setOpen(false);
       setNewName("");
     } catch (e) {
