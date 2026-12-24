@@ -141,10 +141,11 @@ const MagicUpLeftPanel = ({
                 if (selectedProduct) setPrompt(String(style.prompt));
               }}
               title={String(style.prompt)}
-              className={`px-2 py-1 rounded-md text-xs text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+              aria-pressed={selectedStyle === style.id}
+              className={`h-8 justify-start rounded-md bg-surface-2 text-left text-xs ${
                 selectedStyle === style.id
-                  ? "bg-primary/20 text-primary border border-primary/40"
-                  : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {style.emoji} {style.label}
@@ -155,10 +156,11 @@ const MagicUpLeftPanel = ({
               size="xs"
               key={style.id}
               onClick={() => setSelectedStyle(style.id)}
-              className={`px-2 py-1 rounded-md text-xs text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+              aria-pressed={selectedStyle === style.id}
+              className={`h-8 justify-start rounded-md bg-surface-2 text-left text-xs ${
                 selectedStyle === style.id
-                  ? "bg-primary/20 text-primary border border-primary/40"
-                  : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {style.emoji} {style.label}

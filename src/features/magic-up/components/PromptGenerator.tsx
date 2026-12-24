@@ -93,17 +93,20 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
           </div>
           <div className="flex flex-wrap gap-2">
             {axis.options.map((opt) => (
-              <button
+              <Button
                 key={opt.id}
+                variant="outline"
+                size="xs"
                 onClick={() => axis.onChange(opt.id)}
-                className={`px-2 py-1 rounded-md text-xs transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+                aria-pressed={axis.value === opt.id}
+                className={`bg-surface-2 ${
                   axis.value === opt.id
-                    ? "bg-primary/20 text-primary border border-primary/40"
-                    : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {opt.emoji} {opt.label}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

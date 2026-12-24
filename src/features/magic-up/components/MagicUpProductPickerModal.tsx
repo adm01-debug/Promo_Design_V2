@@ -49,12 +49,15 @@ const MagicUpProductPickerModal = ({
         >
           <div className="p-4 border-b border-border flex items-center justify-between shrink-0">
             <h2 className="text-section font-semibold text-foreground">Selecionar Produto</h2>
-            <button
+            <Button
+              variant="ghost"
+              size="icon-sm"
               onClick={onClose}
-              className="p-1 rounded text-muted-foreground hover:text-foreground"
+              aria-label="Fechar"
+              className="text-muted-foreground"
             >
-              <X className="w-4 h-4 shrink-0" />
-            </button>
+              <X className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </Button>
           </div>
 
           <div className="p-4 border-b border-border shrink-0">
@@ -91,7 +94,9 @@ const MagicUpProductPickerModal = ({
                 {products.map((product) => (
                   <button
                     key={product.id}
+                    type="button"
                     onClick={() => onSelect(product)}
+                    aria-label={`Selecionar ${product.name}`}
                     className="flex flex-col rounded-lg border border-border hover:border-primary/40 overflow-hidden text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:shadow-elevated"
                   >
                     <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
