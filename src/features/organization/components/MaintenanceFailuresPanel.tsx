@@ -359,9 +359,7 @@ function SummaryTile({
   return (
     <Card className="p-2.5">
       <div className="text-caption uppercase text-muted-foreground font-mono">{label}</div>
-      <div className={`text-xl font-semibold font-mono ${toneClass}`}>
-        {value.toLocaleString("pt-BR")}
-      </div>
+      <div className={`text-xl font-semibold ${toneClass}`}>{value.toLocaleString("pt-BR")}</div>
       <div className="text-caption text-muted-foreground">{hint}</div>
     </Card>
   );

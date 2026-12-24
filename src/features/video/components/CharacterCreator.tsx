@@ -63,7 +63,7 @@ const CharacterCreator = ({
       </p>
     </div>
     <div>
-      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Nome do Personagem
       </label>
       <Input
@@ -74,7 +74,7 @@ const CharacterCreator = ({
       />
     </div>
     <div>
-      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Estilo Visual
       </label>
       <div className="grid grid-cols-3 gap-2">
@@ -92,7 +92,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Traços de Personalidade
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -108,7 +108,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Figurinos
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -124,7 +124,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Poses com Produto
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -141,10 +141,10 @@ const CharacterCreator = ({
     </div>
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
+        <label className="text-caption text-muted-foreground uppercase tracking-wider">
           Consistência do Personagem
         </label>
-        <span className="text-caption font-mono text-primary">{consistency}%</span>
+        <span className="text-caption text-primary">{consistency}%</span>
       </div>
       <Slider
         value={[consistency]}

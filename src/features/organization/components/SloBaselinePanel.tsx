@@ -153,9 +153,7 @@ export function SloBaselinePanel() {
             return (
               <Card key={r.source} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono truncate">
-                    {SOURCE_LABELS[r.source] ?? r.source}
-                  </span>
+                  <span className="text-xs truncate">{SOURCE_LABELS[r.source] ?? r.source}</span>
                   <Badge variant="outline" className={`text-caption h-5 px-2 ${meta.className}`}>
                     {meta.label}
                   </Badge>
@@ -165,9 +163,7 @@ export function SloBaselinePanel() {
                     <div className="text-caption uppercase text-muted-foreground font-mono">
                       baseline p95
                     </div>
-                    <div className="text-caption font-mono font-medium">
-                      {fmtMs(r.baseline_p95_ms)}
-                    </div>
+                    <div className="text-caption font-medium">{fmtMs(r.baseline_p95_ms)}</div>
                     <div className="text-caption text-muted-foreground font-mono">
                       n={r.baseline_samples}
                     </div>
@@ -176,9 +172,7 @@ export function SloBaselinePanel() {
                     <div className="text-caption uppercase text-muted-foreground font-mono">
                       recente p95
                     </div>
-                    <div className="text-caption font-mono font-medium">
-                      {fmtMs(r.recent_p95_ms)}
-                    </div>
+                    <div className="text-caption font-medium">{fmtMs(r.recent_p95_ms)}</div>
                     <div className="text-caption text-muted-foreground font-mono">
                       n={r.recent_samples}
                     </div>
@@ -188,7 +182,7 @@ export function SloBaselinePanel() {
                       razão
                     </div>
                     <div
-                      className={`text-caption font-mono font-medium ${
+                      className={`text-caption font-medium ${
                         r.status === "critical"
                           ? "text-destructive"
                           : r.status === "warning"

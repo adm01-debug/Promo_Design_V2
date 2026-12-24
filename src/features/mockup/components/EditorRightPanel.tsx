@@ -205,7 +205,7 @@ const EditorRightPanel = () => {
       <section className="p-4 border-b border-border" aria-labelledby="product-info-title">
         <h3
           id="product-info-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Produto
         </h3>
@@ -233,7 +233,7 @@ const EditorRightPanel = () => {
         </div>
         {technique && (
           <span
-            className="inline-block text-caption text-primary font-mono mt-2 bg-primary/10 px-1.5 py-0.5 rounded"
+            className="inline-block text-caption text-primary mt-2 bg-primary/10 px-1.5 py-0.5 rounded"
             aria-label={`Técnica: ${technique}`}
           >
             {technique}
@@ -267,7 +267,7 @@ const EditorRightPanel = () => {
         <section className="p-4 border-b border-border" aria-labelledby="brand-adherence-title">
           <h3
             id="brand-adherence-title"
-            className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+            className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
           >
             Aderência à marca
           </h3>
@@ -279,7 +279,7 @@ const EditorRightPanel = () => {
       <section className="p-4 border-b border-border" aria-labelledby="logo-section-title">
         <h3
           id="logo-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Logo
         </h3>
@@ -430,10 +430,8 @@ const EditorRightPanel = () => {
             <div className="space-y-1.5 py-1.5 border-y border-primary/10">
               <div className="grid grid-cols-2 gap-1.5">
                 <div className="space-y-0.5">
-                  <span className="text-caption text-muted-foreground uppercase font-mono">
-                    Posição
-                  </span>
-                  <div className="flex flex-col text-caption font-mono leading-tight">
+                  <span className="text-caption text-muted-foreground uppercase ">Posição</span>
+                  <div className="flex flex-col text-caption leading-tight">
                     <span className="text-muted-foreground line-through">
                       {Math.round(currentPlacement.x)}, {Math.round(currentPlacement.y)}
                     </span>
@@ -444,10 +442,10 @@ const EditorRightPanel = () => {
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-caption text-muted-foreground uppercase font-mono">
+                  <span className="text-caption text-muted-foreground uppercase ">
                     Escala / Rot
                   </span>
-                  <div className="flex flex-col text-caption font-mono leading-tight">
+                  <div className="flex flex-col text-caption leading-tight">
                     <span className="text-muted-foreground line-through">
                       {Math.round(currentPlacement.scale * 100)}% / {currentPlacement.rotation}°
                     </span>
@@ -482,9 +480,7 @@ const EditorRightPanel = () => {
         )}
         {logoColors.length > 0 && (
           <div className="mt-3">
-            <label className="text-caption font-mono text-muted-foreground uppercase">
-              Cores Detectadas
-            </label>
+            <label className="text-caption text-muted-foreground uppercase">Cores Detectadas</label>
             <div className="flex gap-1 mt-1.5 flex-wrap">
               {logoColors.slice(0, 6).map((color, i) => (
                 <div
@@ -500,9 +496,7 @@ const EditorRightPanel = () => {
         {aiSuggestions.length > 0 && (
           <div className="mt-4 pt-3 border-t border-border">
             <div className="flex items-center justify-between mb-2">
-              <label className="text-caption font-mono text-muted-foreground uppercase">
-                Histórico IA
-              </label>
+              <label className="text-caption text-muted-foreground uppercase">Histórico IA</label>
               <Button
                 variant="ghost"
                 size="sm"
@@ -537,7 +531,7 @@ const EditorRightPanel = () => {
                         <Sparkles className="w-2.5 h-2.5" />
                         {s.type === "placement" ? "Posição" : "Fundo"}
                       </span>
-                      <span className="text-caption text-muted-foreground font-mono">
+                      <span className="text-caption text-muted-foreground ">
                         {new Date(s.timestamp).toLocaleTimeString("pt-BR", {
                           hour: "2-digit",
                           minute: "2-digit",
@@ -558,15 +552,13 @@ const EditorRightPanel = () => {
       <section className="p-4 border-b border-border" aria-labelledby="appearance-section-title">
         <h3
           id="appearance-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-3"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Aparência
         </h3>
         <div className="space-y-3">
           <div>
-            <label className="text-caption font-mono text-muted-foreground mb-1.5 block">
-              Blend Mode
-            </label>
+            <label className="text-caption text-muted-foreground mb-1.5 block">Blend Mode</label>
             <div className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <button
@@ -582,8 +574,8 @@ const EditorRightPanel = () => {
           </div>
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Opacidade</label>
-              <span className="text-caption font-mono text-primary">{logoOpacity}%</span>
+              <label className="text-caption text-muted-foreground">Opacidade</label>
+              <span className="text-caption text-primary">{logoOpacity}%</span>
             </div>
             <Slider
               value={[logoOpacity]}
@@ -594,12 +586,12 @@ const EditorRightPanel = () => {
             />
           </div>
           <div className="flex items-center justify-between">
-            <label className="text-caption font-mono text-muted-foreground">Textura</label>
+            <label className="text-caption text-muted-foreground">Textura</label>
             <Switch checked={showTexture} onCheckedChange={setShowTexture} aria-label="Textura" />
           </div>
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Sombra</label>
+              <label className="text-caption text-muted-foreground">Sombra</label>
               <Switch
                 checked={shadowEnabled}
                 onCheckedChange={setShadowEnabled}
@@ -609,10 +601,8 @@ const EditorRightPanel = () => {
             {shadowEnabled && (
               <div className="mt-1.5">
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-caption font-mono text-muted-foreground">
-                    Intensidade
-                  </label>
-                  <span className="text-caption font-mono text-primary">{shadowIntensity}%</span>
+                  <label className="text-caption text-muted-foreground">Intensidade</label>
+                  <span className="text-caption text-primary">{shadowIntensity}%</span>
                 </div>
                 <Slider
                   value={[shadowIntensity]}
@@ -632,7 +622,7 @@ const EditorRightPanel = () => {
         <div className="flex items-center justify-between mb-3">
           <h3
             id="autofit-section-title"
-            className="text-caption font-mono text-muted-foreground uppercase tracking-wider"
+            className="text-caption text-muted-foreground uppercase tracking-wider"
           >
             Auto-Fit
           </h3>
@@ -647,9 +637,7 @@ const EditorRightPanel = () => {
           </Button>
         </div>
         <div>
-          <label className="text-caption font-mono text-muted-foreground mb-1.5 block">
-            Superfície
-          </label>
+          <label className="text-caption text-muted-foreground mb-1.5 block">Superfície</label>
           <div className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <button
@@ -669,15 +657,15 @@ const EditorRightPanel = () => {
       <section className="p-4 border-b border-border" aria-labelledby="position-section-title">
         <h3
           id="position-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-3"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Posição — {currentViewLabel}
         </h3>
         <div className="space-y-3">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Escala</label>
-              <span className="text-caption font-mono text-primary">
+              <label className="text-caption text-muted-foreground">Escala</label>
+              <span className="text-caption text-primary">
                 {Math.round(currentPlacement.scale * 100)}%
               </span>
             </div>
@@ -691,10 +679,8 @@ const EditorRightPanel = () => {
           </div>
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Rotação</label>
-              <span className="text-caption font-mono text-primary">
-                {currentPlacement.rotation}°
-              </span>
+              <label className="text-caption text-muted-foreground">Rotação</label>
+              <span className="text-caption text-primary">{currentPlacement.rotation}°</span>
             </div>
             <Slider
               value={[currentPlacement.rotation]}
@@ -711,7 +697,7 @@ const EditorRightPanel = () => {
       <section className="p-4 border-b border-border" aria-labelledby="approval-section-title">
         <h3
           id="approval-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-3"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Aprovação por Vista
         </h3>
@@ -739,14 +725,14 @@ const EditorRightPanel = () => {
       <section className="p-4 mt-auto space-y-4" aria-labelledby="export-section-title">
         <h2
           id="export-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Exportação
         </h2>
 
         <div className="space-y-3">
           <div>
-            <label className="text-caption font-mono text-muted-foreground uppercase mb-1.5 block">
+            <label className="text-caption text-muted-foreground uppercase mb-1.5 block">
               Formato
             </label>
             <div className="grid grid-cols-3 gap-1">
@@ -754,7 +740,7 @@ const EditorRightPanel = () => {
                 <button
                   key={fmt}
                   onClick={() => setExportFormat(fmt)}
-                  className={`px-2 py-1.5 rounded text-caption font-mono uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1.5 rounded text-caption uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {fmt}
                 </button>
@@ -764,10 +750,8 @@ const EditorRightPanel = () => {
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">
-                Qualidade / Tamanho
-              </label>
-              <span className="text-caption font-mono text-primary">
+              <label className="text-caption text-muted-foreground">Qualidade / Tamanho</label>
+              <span className="text-caption text-primary">
                 {exportScale}x ({1200 * exportScale}px)
               </span>
             </div>
@@ -786,9 +770,7 @@ const EditorRightPanel = () => {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-caption font-mono text-muted-foreground uppercase">
-                Marca d'água
-              </label>
+              <label className="text-caption text-muted-foreground uppercase">Marca d'água</label>
               <Switch
                 checked={watermarkConfig.include}
                 onCheckedChange={(v) => setWatermarkConfig({ ...watermarkConfig, include: v })}
@@ -800,10 +782,8 @@ const EditorRightPanel = () => {
               <div className="space-y-3 p-2 bg-muted/30 rounded-lg border border-border/50 animate-in fade-in slide-in-from-top-1">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-caption font-mono text-muted-foreground">
-                      Opacidade
-                    </label>
-                    <span className="text-caption font-mono text-primary">
+                    <label className="text-caption text-muted-foreground">Opacidade</label>
+                    <span className="text-caption text-primary">
                       {Math.round(watermarkConfig.opacity * 100)}%
                     </span>
                   </div>
@@ -819,8 +799,8 @@ const EditorRightPanel = () => {
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-caption font-mono text-muted-foreground">Escala</label>
-                    <span className="text-caption font-mono text-primary">
+                    <label className="text-caption text-muted-foreground">Escala</label>
+                    <span className="text-caption text-primary">
                       {Math.round(watermarkConfig.scale * 100)}%
                     </span>
                   </div>
@@ -835,9 +815,7 @@ const EditorRightPanel = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-caption font-mono text-muted-foreground mb-1 block">
-                    Posição
-                  </label>
+                  <label className="text-caption text-muted-foreground mb-1 block">Posição</label>
                   <div className="grid grid-cols-3 gap-1">
                     {(
                       ["center", "top-left", "top-right", "bottom-left", "bottom-right"] as const
@@ -859,8 +837,8 @@ const EditorRightPanel = () => {
           {exportFormat !== "png" && (
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-caption font-mono text-muted-foreground">Compressão</label>
-                <span className="text-caption font-mono text-primary">
+                <label className="text-caption text-muted-foreground">Compressão</label>
+                <span className="text-caption text-primary">
                   {Math.round(exportQuality * 100)}%
                 </span>
               </div>

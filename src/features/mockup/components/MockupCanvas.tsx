@@ -182,7 +182,7 @@ const MockupCanvas = ({
           </button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
           <span
-            className="text-caption font-mono text-muted-foreground"
+            className="text-caption text-muted-foreground"
             aria-label={`Área de impressão: ${selectedArea.location_name}`}
           >
             {selectedArea.location_name} ({selectedArea.max_width}×{selectedArea.max_height}cm)
@@ -197,7 +197,7 @@ const MockupCanvas = ({
             <ZoomOut className="w-4 h-4" />
           </button>
           <span
-            className="text-xs font-mono text-muted-foreground w-12 text-center"
+            className="text-xs text-muted-foreground w-12 text-center"
             aria-live="polite"
             aria-label={`Zoom atual: ${zoom}%`}
           >
@@ -238,7 +238,7 @@ const MockupCanvas = ({
                     style={{ position: "absolute", left: i * 20 }}
                   >
                     <span
-                      className={`text-caption font-mono text-muted-foreground ${i % 5 !== 0 ? "invisible" : ""}`}
+                      className={`text-caption text-muted-foreground ${i % 5 !== 0 ? "invisible" : ""}`}
                     >
                       {i}
                     </span>
@@ -256,7 +256,7 @@ const MockupCanvas = ({
                     style={{ position: "absolute", top: i * 20 }}
                   >
                     <span
-                      className={`text-caption font-mono text-muted-foreground mr-0.5 ${i % 5 !== 0 ? "invisible" : ""}`}
+                      className={`text-caption text-muted-foreground mr-0.5 ${i % 5 !== 0 ? "invisible" : ""}`}
                     >
                       {i}
                     </span>
@@ -316,13 +316,13 @@ const MockupCanvas = ({
               height: areaH,
             }}
           >
-            <span className="absolute -top-5 left-0 whitespace-nowrap text-caption font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+            <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-1.5 py-0.5 rounded">
               {selectedArea.location_name}
             </span>
-            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground">
+            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">
               {selectedArea.max_width}cm
             </span>
-            <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground rotate-90">
+            <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption text-muted-foreground rotate-90">
               {selectedArea.max_height}cm
             </span>
 
@@ -406,7 +406,7 @@ const MockupCanvas = ({
                 aria-label="Upload de logo"
               >
                 <Upload className="w-6 h-6 text-primary/60 mb-1" aria-hidden="true" />
-                <span className="text-caption text-primary/60 font-mono">Soltar logo aqui</span>
+                <span className="text-caption text-primary/60 ">Soltar logo aqui</span>
                 <span className="text-caption text-muted-foreground mt-1">
                   ou clique para upload
                 </span>

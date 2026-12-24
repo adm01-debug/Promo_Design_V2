@@ -337,7 +337,7 @@ const MagicUpPrompts = () => {
             >
               <div className="flex items-start justify-between mb-2 gap-2">
                 <div className="min-w-0">
-                  <span className="text-caption font-mono uppercase text-primary bg-primary/10 px-2 py-0.5 rounded">
+                  <span className="text-caption uppercase text-primary bg-primary/10 px-2 py-0.5 rounded">
                     {p.category}
                   </span>
                   <h3
@@ -376,7 +376,7 @@ const MagicUpPrompts = () => {
                   </div>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground mb-3 font-mono leading-relaxed line-clamp-3">
+              <p className="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-3">
                 {p.prompt}
               </p>
               <div className="flex gap-2 mt-auto">

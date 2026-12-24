@@ -49,7 +49,7 @@ const EditorTopBar = ({
             Editor Multivistas
           </h1>
           <span
-            className="text-xs text-muted-foreground font-mono min-w-0 truncate"
+            className="text-xs text-muted-foreground min-w-0 truncate"
             title={productName}
             aria-label={`Produto: ${productName}`}
           >

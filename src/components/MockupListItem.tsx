@@ -63,9 +63,7 @@ const MockupListItem = ({
       {/* Content */}
       <div className="flex-1 min-w-0 flex flex-col justify-between py-1">
         <div className="space-y-1.5">
-          <span className="text-xs font-mono text-primary uppercase tracking-wider">
-            {category}
-          </span>
+          <span className="text-xs text-primary uppercase tracking-wider">{category}</span>
           <h3 className="font-display font-semibold text-foreground line-clamp-1 group-hover:text-primary transition-colors">
             {title}
           </h3>

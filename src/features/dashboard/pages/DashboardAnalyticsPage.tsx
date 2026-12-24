@@ -129,7 +129,7 @@ const DashboardAnalyticsPage = () => {
         {cards.map((c) => (
           <Card key={c.label}>
             <CardContent className="pt-6">
-              <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
+              <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground ">
                 {c.icon}
                 {c.label}
               </div>
@@ -190,7 +190,7 @@ const DashboardAnalyticsPage = () => {
               data.byFeature.slice(0, 6).map((f) => (
                 <div key={f.feature} className="flex items-center justify-between text-sm">
                   <span className="truncate">{f.feature}</span>
-                  <span className="text-muted-foreground font-mono tabular-nums">
+                  <span className="text-muted-foreground tabular-nums">
                     {currency(f.cost)}
                     <span className="text-xs"> · {f.calls}</span>
                   </span>
@@ -212,7 +212,7 @@ const DashboardAnalyticsPage = () => {
               data.byModel.slice(0, 6).map((m) => (
                 <div key={m.model} className="flex items-center justify-between text-sm">
                   <span className="truncate">{m.model}</span>
-                  <span className="text-muted-foreground font-mono tabular-nums">
+                  <span className="text-muted-foreground tabular-nums">
                     {currency(m.cost)}
                     <span className="text-xs"> · {m.calls}</span>
                   </span>

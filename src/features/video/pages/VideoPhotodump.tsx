@@ -129,7 +129,7 @@ const VideoPhotodump = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Product Photodump
           </h1>
-          <span className="hidden sm:inline text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded border border-border">
+          <span className="hidden sm:inline text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded border border-border">
             Cenas Diferentes, Mesmo Produto
           </span>
         </div>
@@ -238,7 +238,7 @@ const VideoPhotodump = () => {
                         >
                           <ChevronLeft className="w-3 h-3" /> Anterior
                         </Button>
-                        <span className="text-xs text-muted-foreground font-mono">
+                        <span className="text-xs text-muted-foreground ">
                           {page + 1} / {totalPages}
                         </span>
                         <Button
@@ -300,7 +300,7 @@ const VideoPhotodump = () => {
                 {/* Scenarios */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
                       Cenários ({selectedScenarios.length}/8)
                     </p>
                     <button

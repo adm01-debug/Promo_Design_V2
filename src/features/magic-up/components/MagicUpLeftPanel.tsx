@@ -48,7 +48,7 @@ const MagicUpLeftPanel = ({
 }: MagicUpLeftPanelProps) => (
   <div className="w-72 bg-surface-1 border-r border-border flex flex-col overflow-y-auto shrink-0">
     <div className="p-3 border-b border-border">
-      <h2 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2">
+      <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
         Produto de Referência
       </h2>
       {selectedProduct ? (
@@ -91,7 +91,7 @@ const MagicUpLeftPanel = ({
 
     {selectedProduct && (
       <div className="p-3 border-b border-border">
-        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2">
+        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
           Cores do Produto
         </h3>
         {colorVariants.length > 0 ? (
@@ -123,7 +123,7 @@ const MagicUpLeftPanel = ({
     )}
 
     <div className="p-3 border-b border-border">
-      <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2">
+      <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
         Estilo Visual
       </h3>
       <div className="grid grid-cols-2 gap-1.5">
@@ -164,7 +164,7 @@ const MagicUpLeftPanel = ({
     {selectedProduct && smartPrompt && (
       <div className="p-3 border-b border-border">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
+          <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
             Prompt Inteligente
           </h3>
           <Button
@@ -176,7 +176,7 @@ const MagicUpLeftPanel = ({
             <Wand2 className="w-3 h-3" /> Usar
           </Button>
         </div>
-        <p className="text-caption leading-[18px] text-muted-foreground font-mono bg-surface-2 rounded-lg p-2 border border-border">
+        <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2 border border-border">
           {smartPrompt}
         </p>
       </div>
@@ -185,7 +185,7 @@ const MagicUpLeftPanel = ({
     <div className="p-3">
       <div className="flex items-center gap-1.5 mb-3">
         <Target className="w-3.5 h-3.5 text-primary" />
-        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
+        <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
           Gerador de Campanha
         </h3>
       </div>
@@ -197,7 +197,7 @@ const MagicUpLeftPanel = ({
 
     {selectedProduct && (
       <div className="p-3 border-t border-border mt-auto">
-        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-1">
+        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-1">
           Detalhes
         </h3>
         <div className="space-y-1 text-caption">
@@ -208,8 +208,7 @@ const MagicUpLeftPanel = ({
           )}
           {selectedProduct.engraving_type && (
             <p className="text-muted-foreground">
-              Gravação:{" "}
-              <span className="text-primary font-mono">{selectedProduct.engraving_type}</span>
+              Gravação: <span className="text-primary ">{selectedProduct.engraving_type}</span>
             </p>
           )}
           {selectedProduct.shape_type && (

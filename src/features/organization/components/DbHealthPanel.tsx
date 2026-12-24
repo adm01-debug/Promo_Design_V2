@@ -142,7 +142,7 @@ export function DbHealthPanel() {
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-caption uppercase text-muted-foreground font-mono flex items-center justify-between">
+              <div className="text-caption uppercase text-muted-foreground flex items-center justify-between">
                 <span>Conexões</span>
                 {typeof h.connections.saturation_pct === "number" && (
                   <Badge variant="outline" className={`${saturationColor} text-caption h-3.5 px-1`}>
@@ -163,7 +163,7 @@ export function DbHealthPanel() {
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-caption uppercase text-muted-foreground font-mono flex items-center justify-between">
+              <div className="text-caption uppercase text-muted-foreground flex items-center justify-between">
                 <span>Cache hit</span>
                 {cacheStatus && (
                   <Badge
@@ -228,9 +228,7 @@ export function DbHealthPanel() {
               <div className="text-caption uppercase text-muted-foreground font-mono">
                 Temp files
               </div>
-              <div className="text-sm font-mono font-semibold mt-0.5">
-                {formatBytes(h.temp_bytes)}
-              </div>
+              <div className="text-sm font-semibold mt-0.5">{formatBytes(h.temp_bytes)}</div>
               <div className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Uso de disco temporário (queries que estouraram work_mem)
               </div>
