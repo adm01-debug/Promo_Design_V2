@@ -16,6 +16,7 @@ import {
 } from "recharts";
 import { formatNumberBr } from "@/lib/format";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
+import { CHART_COLORS } from "@/lib/chart-colors";
 
 const currency = (v: number) =>
   new Intl.NumberFormat("pt-BR", {
@@ -27,7 +28,6 @@ const currency = (v: number) =>
 const compact = (n: number) =>
   new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 
-const COLORS = ["#8b5cf6", "#f97316", "#0ea5e9", "#22c55e", "#f43f5e"];
 
 const DashboardAnalyticsPage = () => {
   const { currentOrgId } = useOrganizations();
@@ -168,7 +168,7 @@ const DashboardAnalyticsPage = () => {
                 />
                 <Bar dataKey="calls" radius={[4, 4, 0, 0]}>
                   {chartData.map((_, i) => (
-                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                    <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                   ))}
                 </Bar>
               </BarChart>
