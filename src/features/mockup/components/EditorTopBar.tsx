@@ -41,21 +41,22 @@ const EditorTopBar = ({
   return (
     <TooltipProvider>
       <div
-        className="h-12 bg-card border-b border-border flex items-center justify-between px-4 shrink-0"
+        className="min-h-12 bg-card border-b border-border flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 shrink-0"
         role="banner"
       >
-        <div className="flex items-center gap-3">
-          <h1 className="text-title-sm font-display font-semibold text-foreground">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:flex-1 md:basis-96 md:flex-nowrap">
+          <h1 className="text-title-sm font-display font-semibold text-foreground shrink-0">
             Editor Multivistas
           </h1>
           <span
-            className="text-xs text-muted-foreground font-mono"
+            className="text-xs text-muted-foreground font-mono min-w-0 truncate"
+            title={productName}
             aria-label={`Produto: ${productName}`}
           >
             {productName}
           </span>
           {isSaving !== undefined && (
-            <div className="flex items-center gap-1.5 xl:ml-2">
+            <div className="flex items-center gap-1.5 xl:ml-2 shrink-0">
               {isSaving ? (
                 <>
                   <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />
@@ -73,7 +74,7 @@ const EditorTopBar = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {allApproved && (
             <span className="text-caption font-semibold text-green-400 bg-green-400/10 px-2 py-1 rounded-md flex items-center gap-1">
               <Check className="w-3 h-3" /> Todas as vistas aprovadas

@@ -515,7 +515,7 @@ export default function BrandGuidelinesPage() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Button variant="ghost" size="sm" asChild className="mb-2">
             <Link to="/clients">
@@ -527,7 +527,7 @@ export default function BrandGuidelinesPage() {
             Identidade visual {client?.name ? `de ${client.name}` : "do cliente"}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {editable && (
             <Button variant="outline" onClick={runInfer} disabled={infer.isPending}>
               {infer.isPending ? (
