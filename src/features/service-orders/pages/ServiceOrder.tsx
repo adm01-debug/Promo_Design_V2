@@ -569,7 +569,8 @@ const ServiceOrder = () => {
                 <Input id="os-n-da-os" value={form.osNumber} readOnly className="font-mono bg-muted/50" />
               </FormField>
               <FormField id="os-data-de-solicita-o" label="Data de Solicitação">
-                <Input id="os-data-de-solicita-o"
+                <Input
+                  id="os-data-de-solicita-o"
                   type="date"
                   value={form.date}
                   onChange={(e) => update("date", e.target.value)}
@@ -652,16 +653,17 @@ const ServiceOrder = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField id="os-nome-do-produto" label="Nome do Produto" required>
-                <Input id="os-nome-do-produto"
-                  value={form.productName
-                aria-invalid={true}
-              >
+                <Input
+                  id="os-nome-do-produto"
+                  value={form.productName}
                   onChange={(e) => update("productName", e.target.value)}
+                  aria-invalid={!!errors.productName || undefined}
                   className={errors.productName ? "border-destructive" : ""}
                 />
               </FormField>
               <FormField id="os-sku" label="SKU">
-                <Input id="os-sku"
+                <Input
+                  id="os-sku"
                   value={form.productSku}
                   onChange={(e) => update("productSku", e.target.value)}
                   className="font-mono"
@@ -784,10 +786,9 @@ const ServiceOrder = () => {
                   min="1"
                   placeholder="500"
                   value={form.quantity
-                aria-invalid={true}
-              >
-                  onChange={(e) => update("quantity", e.target.value)}
-                  className={`font-mono ${errors.quantity ? "border-destructive" : ""}`}
+                  value={form.                  }
+                  onChange={(e) => update("                  ", e.target.value)}
+                  className={}
                 />
               </FormField>
               <FormField id="os-qtd-compra" label="Qtd. Compra">
