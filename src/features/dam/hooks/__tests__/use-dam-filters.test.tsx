@@ -3,6 +3,7 @@ import { renderHook, act } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import React from "react";
 import { useDamFilters } from "../use-dam-filters";
+import { CUSTOM_SIZE_KEY } from "../../lib/dam-constants";
 
 const ARCHIVED_KEY = "dam-include-archived";
 
@@ -196,6 +197,29 @@ describe("useDamFilters — filtros de tamanho e data (UI da biblioteca)", () =>
     act(() => result.current.reset());
     expect(result.current.state.sizeRange).toBe("all");
     expect(result.current.state.updatedRange).toBe("all");
+    expect(result.current.state.customSize).toBeNull();
+  });
+
+  it("abre /dam sem parâmetros com customSize nulo e sem sizeUnit no endereço", () => {
+    localStorage.setItem(
+      CUSTOM_SIZE_KEY,
+      JSON.stringify({ minBytes: null, maxBytes: null, unit: "MB", minRaw: "", maxRaw: "" }),
+    );
+    const { result } = renderHook(() => useFiltersWithLocation(), {
+      wrapper: wrapper(["/dam"]),
+    });
+    expect(result.current.filters.state.customSize).toBeNull();
+    expect(result.current.location.search).not.toContain("sizeUnit");
+  });
+
+  it("ignores a stored customSize without bytes range", () => {
+    localStorage.setItem(
+      CUSTOM_SIZE_KEY,
+      JSON.stringify({ minBytes: null, maxBytes: null, unit: "MB", minRaw: "", maxRaw: "" }),
+    );
+    const { result } = renderHook(() => useDamFilters(), {
+      wrapper: wrapper(["/dam"]),
+    });
     expect(result.current.state.customSize).toBeNull();
   });
 });

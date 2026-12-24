@@ -184,6 +184,7 @@ export function DamLibraryHeader({
                 {o.label}
               </SelectItem>
             ))}
+            {state.customSize && <SelectItem value="custom">Personalizado</SelectItem>}
           </SelectContent>
         </Select>
         <SizeRangeFilter value={state.customSize} onChange={setCustomSize} className="h-9" />

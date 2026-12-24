@@ -150,9 +150,9 @@ export function VersionTimeline({
                       </Tooltip>
                     </TooltipProvider>
                     <div
-                      className={`group rounded-md border p-2 transition-colors hover:bg-accent ${
+                      className={`group rounded-md border p-2 transition-colors hover:bg-muted ${
                         isSelected
-                          ? "border-primary ring-2 ring-primary/40 bg-accent/50"
+                          ? "border-primary ring-2 ring-primary/40 bg-primary/10"
                           : "border-border"
                       }`}
                     >

@@ -228,9 +228,9 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
             return (
               <li key={v.id}>
                 <div
-                  className={`group w-full flex items-center gap-3 p-2 rounded-md border transition-colors hover:bg-accent ${
+                  className={`group w-full flex items-center gap-3 p-2 rounded-md border transition-colors hover:bg-muted ${
                     isSelected
-                      ? "border-primary ring-2 ring-primary/40 bg-accent/50"
+                      ? "border-primary ring-2 ring-primary/40 bg-primary/10"
                       : "border-border"
                   }`}
                 >
