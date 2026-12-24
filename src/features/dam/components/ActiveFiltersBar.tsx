@@ -67,91 +67,56 @@ export function ActiveFiltersBar({
       <span className="text-xs text-muted-foreground">Filtros ativos:</span>
 
       {search && (
-        <Chip
-          label={`Busca: ${search}`}
+        <FilterChip
           onRemove={onClearSearch}
-          ariaLabel={`Remover filtro de busca ${search}`}
-        />
+          removeLabel={`Remover filtro de busca ${search}`}
+        >{`Busca: ${search}`}</FilterChip>
       )}
 
       {assetTypes.map((t) => (
-        <Chip
-          key={t}
-          label={`Tipo: ${TYPE_LABELS[t]}`}
+        <FilterChip
           onRemove={() => onRemoveType(t)}
-          ariaLabel={`Remover filtro de tipo ${TYPE_LABELS[t]}`}
-        />
+          removeLabel={`Remover filtro de tipo ${TYPE_LABELS[t]}`}
+        >{`Tipo: ${TYPE_LABELS[t]}`}</FilterChip>
       ))}
 
       {clientId !== "all" && (
-        <Chip
-          label={`Cliente: ${clientId === "none" ? "Sem cliente" : (clientLabel ?? "—")}`}
+        <FilterChip
           onRemove={onClearClient}
-          ariaLabel="Remover filtro de cliente"
-        />
+          removeLabel={"Remover filtro de cliente"}
+        >{`Cliente: ${clientId === "none" ? "Sem cliente" : (clientLabel ?? "—")}`}</FilterChip>
       )}
 
       {tags.length > 0 && (
-        <Chip
-          label={`Tags: ${tags.join(", ")} (${tagsMode === "all" ? "Todas" : "Qualquer"})`}
+        <FilterChip
           onRemove={() => tags.forEach((t) => onRemoveTag(t))}
-          ariaLabel="Remover todas as tags"
-        />
+          removeLabel={"Remover todas as tags"}
+        >{`Tags: ${tags.join(", ")} (${tagsMode === "all" ? "Todas" : "Qualquer"})`}</FilterChip>
       )}
 
       {includeArchived && (
-        <Chip
-          label="Arquivados incluídos"
-          onRemove={onClearArchived}
-          ariaLabel="Ocultar arquivados"
-        />
+        <FilterChip onRemove={onClearArchived} removeLabel={"Ocultar arquivados"}>
+          {"Arquivados incluídos"}
+        </FilterChip>
       )}
 
       {sizeLabel && (
-        <Chip
-          label={`Tamanho: ${sizeLabel}`}
+        <FilterChip
           onRemove={onClearSize}
-          ariaLabel={`Remover filtro de tamanho ${sizeLabel}`}
-        />
+          removeLabel={`Remover filtro de tamanho ${sizeLabel}`}
+        >{`Tamanho: ${sizeLabel}`}</FilterChip>
       )}
 
       {updatedLabel && (
-        <Chip
-          label={`Modificado: ${updatedLabel}`}
+        <FilterChip
           onRemove={onClearUpdated}
-          ariaLabel={`Remover filtro de data ${updatedLabel}`}
-        />
+          removeLabel={`Remover filtro de data ${updatedLabel}`}
+        >{`Modificado: ${updatedLabel}`}</FilterChip>
       )}
 
       <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={onClearAll}>
         Limpar tudo
       </Button>
     </div>
-  );
-}
-
-function Chip({
-  label,
-  onRemove,
-  ariaLabel,
-}: {
-  label: string;
-  onRemove?: () => void;
-  ariaLabel: string;
-}) {
-  return (
-    <Badge variant="secondary" className="gap-1 pr-1 max-w-[280px]">
-      <span className="truncate">{label}</span>
-      {onRemove && (
-        <button
-          type="button"
-          onClick={onRemove}
-          className="rounded hover:bg-background/50 p-0.5 shrink-0"
-          aria-label={ariaLabel}
-        >
-          <X className="w-4 h-4 shrink-0" />
-        </button>
-      )}
-    </Badge>
   );
 }
