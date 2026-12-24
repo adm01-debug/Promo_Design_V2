@@ -107,7 +107,9 @@ const CatalogProductGrid = ({
               <div className="flex flex-1 items-start justify-between gap-2 min-w-0">
                 <div className="min-w-0 flex-1">
                   <h3 className="font-semibold text-sm truncate">{p.name}</h3>
-                  {p.sku && <p className="text-xs text-muted-foreground font-mono mt-0.5">{p.sku}</p>}
+                  {p.sku && (
+                    <p className="text-xs text-muted-foreground font-mono mt-0.5">{p.sku}</p>
+                  )}
                   <div className="flex flex-wrap items-center gap-1 mt-1.5">
                     {p.categoryName && (
                       <Badge variant="secondary" className="text-caption px-1.5 py-0">
@@ -168,12 +170,14 @@ const CatalogProductGrid = ({
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => onDelete(p.id)}>Excluir</AlertDialogAction>
+                        <AlertDialogAction onClick={() => onDelete(p.id)}>
+                          Excluir
+                        </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
                 </div>
-            </div>
+              </div>
             </div>
             {(p.material || p.colors) && (
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
