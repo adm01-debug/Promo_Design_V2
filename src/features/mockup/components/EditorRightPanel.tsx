@@ -472,8 +472,9 @@ const EditorRightPanel = () => {
           </div>
         )}
         {logoColors.length > 0 && (
-          <FormField id="editor-cores-detectadas" label="Cores Detectadas">
-            <div id="editor-cores-detectadas" className="flex gap-1 mt-2 flex-wrap">
+          <div className="mt-3">
+            <label className="text-caption text-muted-foreground uppercase">Cores Detectadas</label>
+            <div className="flex gap-1 mt-2 flex-wrap">
               {logoColors.slice(0, 6).map((color, i) => (
                 <div
                   key={i}
@@ -483,12 +484,13 @@ const EditorRightPanel = () => {
                 />
               ))}
             </div>
-          </FormField>
+          </div>
         )}
         {aiSuggestions.length > 0 && (
           <div className="mt-4 pt-3 border-t border-border">
-            <FormField id="editor-hist-rico-ia" label="Histórico IA">
-              <Button id="editor-hist-rico-ia"
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-caption text-muted-foreground uppercase">Histórico IA</label>
+              <Button
                 variant="ghost"
                 size="xs"
 
@@ -496,7 +498,7 @@ const EditorRightPanel = () => {
               >
                 Limpar
               </Button>
-            </FormField>
+            </div>
             <div className="space-y-2 max-h-[120px] overflow-y-auto pr-1">
               {aiSuggestions
                 .slice()
@@ -548,8 +550,9 @@ const EditorRightPanel = () => {
           Aparência
         </h3>
         <div className="space-y-3">
-          <FormField id="editor-blend-mode" label="Blend Mode">
-            <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
+          <div>
+            <label className="text-caption text-muted-foreground mb-2 block">Blend Mode</label>
+            <div className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <button
                   key={bm.id}
@@ -561,11 +564,12 @@ const EditorRightPanel = () => {
                 </button>
               ))}
             </div>
-          </FormField>
+          </div>
           <div>
-            <FormField id="editor-opacidade" label="Opacidade">
-              <span id="editor-opacidade" className="text-caption text-primary">{logoOpacity}%</span>
-            </FormField>
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-caption text-muted-foreground">Opacidade</label>
+              <span className="text-caption text-primary">{logoOpacity}%</span>
+            </div>
             <Slider
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
@@ -574,22 +578,25 @@ const EditorRightPanel = () => {
               step={5}
             />
           </div>
-          <FormField id="editor-textura" label="Textura">
-            <Switch id="editor-textura" checked={showTexture} onCheckedChange={setShowTexture} aria-label="Textura" />
-          </FormField>
+          <div className="flex items-center justify-between">
+            <label className="text-caption text-muted-foreground">Textura</label>
+            <Switch checked={showTexture} onCheckedChange={setShowTexture} aria-label="Textura" />
+          </div>
           <div>
-            <FormField id="editor-sombra" label="Sombra">
-              <Switch id="editor-sombra"
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-caption text-muted-foreground">Sombra</label>
+              <Switch
                 checked={shadowEnabled}
                 onCheckedChange={setShadowEnabled}
                 aria-label="Sombra"
               />
-            </FormField>
+            </div>
             {shadowEnabled && (
               <div className="mt-2">
-                <FormField id="editor-intensidade" label="Intensidade">
-                  <span id="editor-intensidade" className="text-caption text-primary">{shadowIntensity}%</span>
-                </FormField>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-caption text-muted-foreground">Intensidade</label>
+                  <span className="text-caption text-primary">{shadowIntensity}%</span>
+                </div>
                 <Slider
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
@@ -622,8 +629,9 @@ const EditorRightPanel = () => {
             <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
-        <FormField id="editor-superf-cie" label="Superfície">
-          <div id="editor-superf-cie" className="grid grid-cols-2 gap-1">
+        <div>
+          <label className="text-caption text-muted-foreground mb-2 block">Superfície</label>
+          <div className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
@@ -635,7 +643,7 @@ const EditorRightPanel = () => {
               </button>
             ))}
           </div>
-        </FormField>
+        </div>
       </section>
 
       {/* Position */}
@@ -648,11 +656,12 @@ const EditorRightPanel = () => {
         </h3>
         <div className="space-y-3">
           <div>
-            <FormField id="editor-escala" label="Escala">
-              <span id="editor-escala" className="text-caption text-primary">
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-caption text-muted-foreground">Escala</label>
+              <span className="text-caption text-primary">
                 {Math.round(currentPlacement.scale * 100)}%
               </span>
-            </FormField>
+            </div>
             <Slider
               value={[currentPlacement.scale * 100]}
               onValueChange={([v]) => updatePlacement({ scale: v / 100 })}
@@ -662,9 +671,10 @@ const EditorRightPanel = () => {
             />
           </div>
           <div>
-            <FormField id="editor-rota-o" label="Rotação">
-              <span id="editor-rota-o" className="text-caption text-primary">{currentPlacement.rotation}°</span>
-            </FormField>
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-caption text-muted-foreground">Rotação</label>
+              <span className="text-caption text-primary">{currentPlacement.rotation}°</span>
+            </div>
             <Slider
               value={[currentPlacement.rotation]}
               onValueChange={([v]) => updatePlacement({ rotation: v })}
@@ -714,8 +724,11 @@ const EditorRightPanel = () => {
         </h2>
 
         <div className="space-y-3">
-          <FormField id="editor-formato" label="Formato">
-            <div id="editor-formato" className="grid grid-cols-3 gap-1">
+          <div>
+            <label className="text-caption text-muted-foreground uppercase mb-2 block">
+              Formato
+            </label>
+            <div className="grid grid-cols-3 gap-1">
               {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
                 <button
                   key={fmt}
@@ -726,14 +739,15 @@ const EditorRightPanel = () => {
                 </button>
               ))}
             </div>
-          </FormField>
+          </div>
 
           <div>
-            <FormField id="editor-qualidade-tamanho" label="Qualidade / Tamanho">
-              <span id="editor-qualidade-tamanho" className="text-caption text-primary">
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-caption text-muted-foreground">Qualidade / Tamanho</label>
+              <span className="text-caption text-primary">
                 {exportScale}x ({1200 * exportScale}px)
               </span>
-            </FormField>
+            </div>
             <div className="grid grid-cols-3 gap-1">
               {[1, 2, 3].map((s) => (
                 <button
@@ -748,22 +762,24 @@ const EditorRightPanel = () => {
           </div>
 
           <div className="space-y-2">
-            <FormField id="editor-marca-d-gua" label="Marca d'água">
-              <Switch id="editor-marca-d-gua"
+            <div className="flex items-center justify-between">
+              <label className="text-caption text-muted-foreground uppercase">Marca d'água</label>
+              <Switch
                 checked={watermarkConfig.include}
                 onCheckedChange={(v) => setWatermarkConfig({ ...watermarkConfig, include: v })}
                 aria-label="Incluir marca-d'água"
               />
-            </FormField>
+            </div>
 
             {watermarkConfig.include && (
               <div className="space-y-3 p-2 bg-muted/30 rounded-lg border border-border/50 animate-in fade-in slide-in-from-top-1">
                 <div>
-                  <FormField id="editor-opacidade" label="Opacidade">
-                    <span id="editor-opacidade" className="text-caption text-primary">
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-caption text-muted-foreground">Opacidade</label>
+                    <span className="text-caption text-primary">
                       {Math.round(watermarkConfig.opacity * 100)}%
                     </span>
-                  </FormField>
+                  </div>
                   <Slider
                     value={[watermarkConfig.opacity * 100]}
                     onValueChange={([v]) =>
@@ -775,11 +791,12 @@ const EditorRightPanel = () => {
                   />
                 </div>
                 <div>
-                  <FormField id="editor-escala" label="Escala">
-                    <span id="editor-escala" className="text-caption text-primary">
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-caption text-muted-foreground">Escala</label>
+                    <span className="text-caption text-primary">
                       {Math.round(watermarkConfig.scale * 100)}%
                     </span>
-                  </FormField>
+                  </div>
                   <Slider
                     value={[watermarkConfig.scale * 100]}
                     onValueChange={([v]) =>
@@ -790,8 +807,9 @@ const EditorRightPanel = () => {
                     step={10}
                   />
                 </div>
-                <FormField id="editor-posi-o" label="Posição">
-                  <div id="editor-posi-o" className="grid grid-cols-3 gap-1">
+                <div>
+                  <label className="text-caption text-muted-foreground mb-1 block">Posição</label>
+                  <div className="grid grid-cols-3 gap-1">
                     {(
                       ["center", "top-left", "top-right", "bottom-left", "bottom-right"] as const
                     ).map((pos) => (
@@ -804,18 +822,19 @@ const EditorRightPanel = () => {
                       </button>
                     ))}
                   </div>
-                </FormField>
+                </div>
               </div>
             )}
           </div>
 
           {exportFormat !== "png" && (
             <div>
-              <FormField id="editor-compress-o" label="Compressão">
-                <span id="editor-compress-o" className="text-caption text-primary">
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-caption text-muted-foreground">Compressão</label>
+                <span className="text-caption text-primary">
                   {Math.round(exportQuality * 100)}%
                 </span>
-              </FormField>
+              </div>
               <Slider
                 value={[exportQuality * 100]}
                 onValueChange={([v]) => setExportQuality(v / 100)}
