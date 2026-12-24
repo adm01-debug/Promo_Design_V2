@@ -170,12 +170,12 @@ const CharacterCreator = ({
     </div>
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label
+        <span
           id="personagem-consist-ncia-do-personag"
           className="text-caption text-muted-foreground uppercase tracking-wider"
         >
           Consistência do Personagem
-        </label>
+        </span>
         <span className="text-caption text-primary">{consistency}%</span>
       </div>
       <Slider
