@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { StatCard } from "@/components/StatCard";
 import { OsWebhookQueueTable } from "./OsWebhookQueueTable";
 import {
   useOsWebhookQueue,
@@ -63,18 +64,8 @@ export function OsWebhookQueueTab() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {summary.map((item) => (
-          <Card key={item.label}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-body font-medium text-muted-foreground">
-                {item.label}
-              </CardTitle>
-              <item.icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{item.value}</p>
-            </CardContent>
-          </Card>
+        {summary.map((item, i) => (
+          <StatCard key={item.label} index={i} icon={item.icon} value={item.value} label={item.label} />
         ))}
       </div>
 

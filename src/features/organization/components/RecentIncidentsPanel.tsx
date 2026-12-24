@@ -4,6 +4,7 @@ import { typedRpc } from "../lib/typed-rpc";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { StatCard } from "@/components/StatCard";
 import {
   Select,
   SelectContent,
@@ -156,30 +157,29 @@ export function RecentIncidentsPanel() {
         <div className="text-sm text-destructive">Erro ao carregar: {(error as Error).message}</div>
       ) : (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <StatTile
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <StatCard
               icon={Activity}
               label="Total"
               value={totalIncidents}
-              tone={isCritical ? "critical" : "ok"}
+              tone={isCritical ? "destructive" : "success"}
             />
-            <StatTile
+            <StatCard
               icon={AlertOctagon}
               label="Falhas manut."
               value={data?.maintenance_error_count ?? 0}
-              tone={(data?.maintenance_error_count ?? 0) > 0 ? "critical" : "ok"}
+              tone={(data?.maintenance_error_count ?? 0) > 0 ? "destructive" : "success"}
             />
-            <StatTile
+            <StatCard
               icon={Bell}
               label="Alertas"
               value={data?.alert_count ?? 0}
-              tone={(data?.alert_count ?? 0) > 0 ? "warning" : "ok"}
+              tone={(data?.alert_count ?? 0) > 0 ? "warning" : "success"}
             />
-            <StatTile
+            <StatCard
               icon={Clock}
               label="Janela"
               value={`${data?.window_minutes ?? minutes}min`}
-              tone="neutral"
             />
           </div>
 
@@ -292,36 +292,5 @@ export function RecentIncidentsPanel() {
         </>
       )}
     </Card>
-  );
-}
-
-function StatTile({
-  icon: Icon,
-  label,
-  value,
-  tone,
-}: {
-  icon: typeof Activity;
-  label: string;
-  value: number | string;
-  tone: "ok" | "warning" | "critical" | "neutral";
-}) {
-  const toneClass =
-    tone === "critical"
-      ? "text-destructive bg-destructive/10 border-destructive/30"
-      : tone === "warning"
-        ? "text-amber-500 bg-amber-500/10 border-amber-500/30"
-        : tone === "ok"
-          ? "text-emerald-500 bg-emerald-500/10 border-emerald-500/30"
-          : "text-muted-foreground bg-muted/40 border-border";
-
-  return (
-    <div className={`p-3 rounded-lg border ${toneClass}`}>
-      <div className="flex items-center gap-2 text-caption uppercase tracking-wide opacity-80">
-        <Icon className="h-4.5 w-4.5" />
-        {label}
-      </div>
-      <div className="text-2xl font-semibold mt-1">{value}</div>
-    </div>
   );
 }

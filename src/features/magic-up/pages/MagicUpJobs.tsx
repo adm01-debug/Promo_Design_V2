@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { FilterChip } from "@/components/FilterChip";
+import { StatCard } from "@/components/StatCard";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
 
 type StatusFilter = "all" | MagicUpJob["status"];

@@ -42,6 +42,7 @@ import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryD
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
 import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
+import { StatCard } from "@/components/StatCard";
 
 const MagicUpHistory = () => {
   const { items, toggleFavorite, deleteItem } = useMagicUpHistory();
