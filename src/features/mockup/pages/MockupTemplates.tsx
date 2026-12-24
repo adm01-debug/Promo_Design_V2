@@ -166,7 +166,7 @@ const MockupTemplates = () => {
                     <Clock className="w-3 h-3" />
                     {formatDistanceToNow(new Date(t.updatedAt), { addSuffix: true, locale: ptBR })}
                   </div>
-                  <div className="flex gap-1 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="flex gap-1 mt-2">
                     <Button
                       variant="ghost"
                       size="sm"

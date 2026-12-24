@@ -512,7 +512,7 @@ const MagicUpHistory = () => {
                 >
                   <div className="aspect-square bg-surface-2 relative flex items-center justify-center">
                     <img src={item.imageUrl} alt="" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/10 transition-opacity flex items-center justify-center gap-2">
                       <Button
                         variant="ghost"
                         size="sm"

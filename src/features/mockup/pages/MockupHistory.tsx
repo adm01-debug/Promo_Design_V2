@@ -91,7 +91,7 @@ const MockupHistory = () => {
                 ) : (
                   <Package className="w-10 h-10 text-muted-foreground/30" />
                 )}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity gap-2">
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:hidden bg-black/40 transition-opacity gap-2">
                   <Button
                     variant="secondary"
                     size="sm"

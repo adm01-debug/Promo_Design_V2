@@ -327,8 +327,8 @@ const ServiceOrderList = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="sticky top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-4">
-        <div className="flex items-center justify-between mb-4">
+      <div className="lg:sticky lg:top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h1 className="text-lg font-display font-bold text-foreground">Ordens de Serviço</h1>
             <p className="text-xs text-muted-foreground">
@@ -360,7 +360,7 @@ const ServiceOrderList = () => {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col lg:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
@@ -370,21 +370,24 @@ const ServiceOrderList = () => {
               className="pl-9"
             />
           </div>
-          <div className="flex gap-2">
-            {STATUS_FILTERS.map((f) => (
-              <Button
-                key={f.value}
-                variant={statusFilter === f.value ? "default" : "outline"}
-                size="sm"
-                className="text-xs"
-                onClick={() => handleFilterChange(f.value)}
-              >
-                {f.label}
-              </Button>
-            ))}
+          <div className="flex items-center gap-2">
+            <div className="flex w-0 flex-1 gap-2 overflow-x-auto lg:w-auto lg:flex-none lg:overflow-visible">
+              {STATUS_FILTERS.map((f) => (
+                <Button
+                  key={f.value}
+                  variant={statusFilter === f.value ? "default" : "outline"}
+                  size="sm"
+                  className="shrink-0 text-xs"
+                  onClick={() => handleFilterChange(f.value)}
+                >
+                  {f.label}
+                </Button>
+              ))}
+            </div>
             <Button
               variant="ghost"
               size="icon"
+              className="shrink-0"
               aria-label={sortDesc ? "Ordenar por data crescente" : "Ordenar por data decrescente"}
               onClick={() => setSortDesc(!sortDesc)}
             >
@@ -394,8 +397,8 @@ const ServiceOrderList = () => {
         </div>
 
         {/* Advanced filters: product + creation date range — all URL-synced */}
-        <div className="flex flex-wrap items-end gap-2 mt-3">
-          <div className="flex flex-col">
+        <div className="grid grid-cols-2 items-end gap-2 mt-3 lg:flex lg:flex-wrap">
+          <div className="col-span-2 flex flex-col lg:col-auto">
             <label className="text-caption font-mono text-muted-foreground uppercase mb-1">
               Produto
             </label>
@@ -405,7 +408,7 @@ const ServiceOrderList = () => {
                 value={productQuery}
                 onChange={(e) => handleProductChange(e.target.value)}
                 placeholder="Nome ou SKU…"
-                className="h-8 w-[200px] pl-7 text-xs"
+                className="h-8 w-full pl-7 text-xs lg:w-[200px]"
               />
             </div>
           </div>
@@ -419,7 +422,7 @@ const ServiceOrderList = () => {
                   variant="outline"
                   size="sm"
                   className={cn(
-                    "h-8 w-[160px] justify-start text-left text-xs font-normal",
+                    "h-8 w-full justify-start text-left text-xs font-normal lg:w-[160px]",
                     !dateFrom && "text-muted-foreground",
                   )}
                 >
@@ -448,7 +451,7 @@ const ServiceOrderList = () => {
                   variant="outline"
                   size="sm"
                   className={cn(
-                    "h-8 w-[160px] justify-start text-left text-xs font-normal",
+                    "h-8 w-full justify-start text-left text-xs font-normal lg:w-[160px]",
                     !dateTo && "text-muted-foreground",
                   )}
                 >

@@ -178,7 +178,7 @@ const MagicUpGenerate = () => {
           {/* Prompt input */}
           <div className="p-4 border-b border-border">
             <div className="flex gap-3">
-              <div className="flex-1 relative">
+              <div className="flex-1 min-w-0">
                 <textarea
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
@@ -187,13 +187,12 @@ const MagicUpGenerate = () => {
                       ? `Descreva detalhes extras para "${selectedProduct.name}" ou use o prompt inteligente...`
                       : "Descreva a imagem publicitária que você deseja gerar..."
                   }
-                  className="w-full h-24 px-4 py-3 rounded-xl bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary"
+                  className="w-full h-28 px-4 py-3 rounded-xl bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary"
                 />
-                <div className="absolute bottom-3 right-3 flex gap-2">
+                <div className="mt-2 flex flex-wrap justify-end gap-2">
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 text-xs gap-1"
                     onClick={() => setShowPromptBank(!showPromptBank)}
                   >
                     <Wand2 className="w-3.5 h-3.5" /> Prompts
@@ -201,7 +200,6 @@ const MagicUpGenerate = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-7 text-xs gap-1.5"
                     onClick={handleGenerateBatch}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >
@@ -214,7 +212,7 @@ const MagicUpGenerate = () => {
                   </Button>
                   <Button
                     size="sm"
-                    className="h-7 text-xs gap-1.5 bg-gradient-primary text-primary-foreground"
+                    className="bg-gradient-primary text-primary-foreground"
                     onClick={handleGenerate}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >

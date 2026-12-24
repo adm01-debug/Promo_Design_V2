@@ -381,7 +381,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           </Tooltip>
                         )}
                       </button>
-                      <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
                         <Button
                           size="icon"
                           variant="ghost"
