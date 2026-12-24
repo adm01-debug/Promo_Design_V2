@@ -49,7 +49,7 @@ const MockupDrafts = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
             Rascunhos
           </h1>
           <p className="text-sm text-muted-foreground">

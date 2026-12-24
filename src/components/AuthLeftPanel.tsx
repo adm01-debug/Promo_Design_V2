@@ -49,7 +49,7 @@ const AuthLeftPanel = () => (
         <Layers className="w-5 h-5 text-primary-foreground" />
       </div>
       <div>
-        <span className="text-lg font-display font-bold text-foreground">Promo Design</span>
+        <span className="text-lg font-display font-semibold text-foreground">Promo Design</span>
         <span className="block text-caption tracking-[0.3em] uppercase text-primary">
           Design Suite
         </span>
@@ -61,7 +61,7 @@ const AuthLeftPanel = () => (
       transition={{ delay: 0.2 }}
       className="relative z-base space-y-6"
     >
-      <h2 className="text-4xl xl:text-5xl font-display font-bold text-foreground leading-tight my-auto">
+      <h2 className="text-4xl xl:text-5xl font-display font-semibold text-foreground leading-tight my-auto">
         Gerencie seus brindes
         <br />
         com{" "}

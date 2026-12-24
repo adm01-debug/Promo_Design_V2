@@ -13,7 +13,7 @@ const IntegrationsPage = () => {
   return (
     <div className="container mx-auto space-y-6 py-6">
       <header>
-        <h1 className="flex items-center gap-2 text-title font-bold">
+        <h1 className="flex items-center gap-2 text-title font-semibold">
           <PlugZap className="w-5 h-5" aria-hidden="true" />
           Integrações
         </h1>

@@ -64,7 +64,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
           <Shield className="w-6 h-6 text-primary" />
         </div>
-        <h2 className="text-xl font-bold">Verificação de Segurança</h2>
+        <h2 className="text-xl font-semibold">Verificação de Segurança</h2>
         <p className="text-sm text-muted-foreground">
           Sua conta possui MFA ativado. Insira o código de 6 dígitos do seu aplicativo autenticador.
         </p>

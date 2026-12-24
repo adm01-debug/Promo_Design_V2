@@ -37,7 +37,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
                 <AssetThumbnail asset={logo} className="w-full h-full" />
               </div>
             ) : (
-              <div className="w-9 h-9rounded bg-white/15 flex items-center justify-center font-bold">
+              <div className="w-9 h-9rounded bg-white/15 flex items-center justify-center font-semibold">
                 {clientName.charAt(0).toUpperCase()}
               </div>
             )}
@@ -46,7 +46,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
                 fontFamily: `"${heading}", sans-serif`,
                 visibility: allReady ? "visible" : "hidden",
               }}
-              className="font-bold text-lg"
+              className="font-semibold text-lg"
             >
               {clientName}
             </span>
@@ -81,7 +81,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
               fontFamily: `"${heading}", sans-serif`,
               visibility: allReady ? "visible" : "hidden",
             }}
-            className="text-3xl font-bold mb-2"
+            className="text-3xl font-semibold mb-2"
           >
             Sua marca em ação
           </h2>
@@ -98,7 +98,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
             className="aspect-square rounded-md mb-3"
             style={{ background: `linear-gradient(135deg, ${c1}, ${c3})` }}
           />
-          <div style={{ fontFamily: `"${heading}", sans-serif` }} className="font-bold text-sm">
+          <div style={{ fontFamily: `"${heading}", sans-serif` }} className="font-semibold text-sm">
             Produto Premium
           </div>
           <div
@@ -120,7 +120,10 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
           style={{ backgroundColor: c2, color: bestTextColor(c2) }}
         >
           <div>
-            <div style={{ fontFamily: `"${heading}", sans-serif` }} className="font-bold text-lg">
+            <div
+              style={{ fontFamily: `"${heading}", sans-serif` }}
+              className="font-semibold text-lg"
+            >
               Promoção
             </div>
             <div
@@ -145,7 +148,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
         <Card className="p-4 bg-card border-2" style={{ borderColor: c1 }}>
           <div
             style={{ fontFamily: `"${heading}", sans-serif`, color: c1 }}
-            className="font-bold text-lg"
+            className="font-semibold text-lg"
           >
             Outline style
           </div>

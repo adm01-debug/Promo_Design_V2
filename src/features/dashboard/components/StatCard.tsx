@@ -32,7 +32,7 @@ export const StatCard = ({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between">
-            <p className="text-xl sm:text-2xl font-bold text-foreground font-display tabular-nums">
+            <p className="text-xl sm:text-2xl font-semibold text-foreground font-display tabular-nums">
               {value === null ? "—" : count}
             </p>
             {value !== null && sparkData && <MiniSparkline data={sparkData} />}

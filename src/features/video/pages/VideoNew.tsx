@@ -672,7 +672,7 @@ const VideoNew = () => {
                     />
                     <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card via-card/80 to-transparent z-floating">
                       <p
-                        className="text-xs font-bold text-foreground line-clamp-2"
+                        className="text-xs font-semibold text-foreground line-clamp-2"
                         title={selectedProduct.name}
                       >
                         {selectedProduct.name}
@@ -714,7 +714,7 @@ const VideoNew = () => {
                     characterAvatar={selectedCharacter}
                   />
                   <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card to-transparent z-floating">
-                    <p className="text-sm font-bold text-foreground">{selectedProduct.name}</p>
+                    <p className="text-sm font-semibold text-foreground">{selectedProduct.name}</p>
                     <p className="text-caption text-muted-foreground mt-1">
                       {aspectRatio} · {duration}s · {videoStyle} ·{" "}
                       {creationMode === "template" ? selectedTemplateMeta?.name : "IA"}
@@ -722,7 +722,7 @@ const VideoNew = () => {
                   </div>
                 </div>
                 <div className="text-center space-y-3 max-w-md mb-auto shrink-0">
-                  <h2 className="text-lg font-display font-bold text-foreground">
+                  <h2 className="text-lg font-display font-semibold text-foreground">
                     Pronto para gerar
                   </h2>
                   <p className="text-sm text-muted-foreground">

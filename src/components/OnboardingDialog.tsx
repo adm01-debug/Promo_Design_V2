@@ -65,7 +65,7 @@ const OnboardingDialog = () => {
           >
             <Layers className="w-7 h-7 text-primary-foreground" />
           </motion.div>
-          <h2 className="text-xl font-display font-bold text-foreground">
+          <h2 className="text-xl font-display font-semibold text-foreground">
             Bem-vindo ao <span className="text-gradient-primary">Promo Design</span>
           </h2>
           <p className="text-sm text-muted-foreground mt-1 mb-6">

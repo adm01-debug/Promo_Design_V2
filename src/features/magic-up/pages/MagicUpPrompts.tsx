@@ -159,7 +159,7 @@ const MagicUpPrompts = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-bold">
+          <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-semibold">
             Banco de Prompts
           </h1>
           <p className="text-sm text-muted-foreground">

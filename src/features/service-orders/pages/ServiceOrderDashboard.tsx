@@ -106,7 +106,7 @@ const ServiceOrderDashboard = () => {
   const header = (
     <div className="px-6 pt-6 pb-2 flex items-center justify-between">
       <div>
-        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground flex items-center gap-2">
+        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground flex items-center gap-2">
           <BarChart3 className="w-5 h-5 text-primary" />
           Dashboard — Ordens de Serviço
         </h1>
@@ -174,7 +174,7 @@ const ServiceOrderDashboard = () => {
                   className={`absolute top-0 right-0 w-20 h-20 rounded-bl-full ${cfg.bg} opacity-50`}
                 />
                 <div className={`${cfg.color} mb-2`}>{icon}</div>
-                <p className="text-3xl font-bold text-foreground">{metrics.byStatus[key]}</p>
+                <p className="text-3xl font-semibold text-foreground">{metrics.byStatus[key]}</p>
                 <p className="text-xs text-muted-foreground mt-1 inline-flex items-center">
                   {cfg.icon && <cfg.icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />}
                   {cfg.label}

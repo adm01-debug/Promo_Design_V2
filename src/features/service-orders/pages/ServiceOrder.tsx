@@ -506,7 +506,7 @@ const ServiceOrder = () => {
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </Button>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
             Ordem de Serviço
           </h1>
         </div>

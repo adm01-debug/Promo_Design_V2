@@ -194,7 +194,7 @@ const ClientApprovalPage = () => {
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             Aprovação segura de mockup
           </div>
-          <h1 className="text-2xl font-display font-bold text-foreground">
+          <h1 className="text-2xl font-display font-semibold text-foreground">
             {data?.mockup?.name ?? "Aprovação de mockup"}
           </h1>
           {data?.mockup?.product_name && (
