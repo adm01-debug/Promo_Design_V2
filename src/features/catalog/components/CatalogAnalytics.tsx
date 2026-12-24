@@ -101,9 +101,7 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
                     <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip
-                  {...chartTooltip}
-                />
+                <Tooltip {...chartTooltip} />
               </PieChart>
             </ResponsiveContainer>
             <div className="flex flex-wrap gap-2 mt-2 justify-center">
@@ -129,20 +127,9 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
             </h3>
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={materialChartData} layout="vertical" margin={{ left: 10, right: 20 }}>
-                <XAxis
-                  type="number"
-                  allowDecimals={false}
-                  tick={chartTick}
-                />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={100}
-                  tick={chartTick}
-                />
-                <Tooltip
-                  {...chartTooltip}
-                />
+                <XAxis type="number" allowDecimals={false} tick={chartTick} />
+                <YAxis type="category" dataKey="name" width={100} tick={chartTick} />
+                <Tooltip {...chartTooltip} />
                 <Bar
                   dataKey="count"
                   name="Produtos"

@@ -117,12 +117,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={weeklyData} barGap={2}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-              <XAxis
-                dataKey="label"
-                tick={chartTick}
-                axisLine={false}
-                tickLine={false}
-              />
+              <XAxis dataKey="label" tick={chartTick} axisLine={false} tickLine={false} />
               <YAxis
                 allowDecimals={false}
                 tick={chartTick}
@@ -130,10 +125,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
                 tickLine={false}
                 width={24}
               />
-              <Tooltip
-                {...chartTooltip}
-                labelStyle={{ color: "hsl(var(--foreground))" }}
-              />
+              <Tooltip {...chartTooltip} labelStyle={{ color: "hsl(var(--foreground))" }} />
               <Bar dataKey="os" name="Ordens" fill="hsl(var(--primary))" radius={[3, 3, 0, 0]} />
               <Bar
                 dataKey="mockups"

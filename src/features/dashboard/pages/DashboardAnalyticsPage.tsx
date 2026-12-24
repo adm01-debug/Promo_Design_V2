@@ -158,8 +158,9 @@ const DashboardAnalyticsPage = () => {
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                 <XAxis dataKey="label" tick={chartTick} interval="preserveStartEnd" />
-                <YAxis tick={chartTick} />
+                <YAxis allowDecimals={false} tick={chartTick} />
                 <Tooltip
+                  {...chartTooltip}
                   formatter={(value, name) =>
                     name === "calls" ? [`${value}`, "Chamadas"] : [currency(Number(value)), "Custo"]
                   }

@@ -32,7 +32,7 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-import { chartLegend, chartTick, chartTooltip } from "@/lib/chart-theme";
+import { chartLegend, chartTick } from "@/lib/chart-theme";
 
 const CHART_COLORS = [
   "hsl(160, 60%, 45%)",
@@ -348,13 +348,7 @@ const ServiceOrderDashboard = () => {
                     ))}
                   </Pie>
                   <Tooltip content={<CustomTooltip />} />
-                  <Legend
-                    verticalAlign="bottom"
-                    wrapperStyle={{ paddingTop: 8 }}
-                    formatter={(value: string) => (
-                      <span className="text-xs text-muted-foreground">{value}</span>
-                    )}
-                  />
+                  <Legend verticalAlign="bottom" wrapperStyle={{ paddingTop: 8, ...chartLegend }} />
                 </PieChart>
               </ResponsiveContainer>
             )}
@@ -382,17 +376,8 @@ const ServiceOrderDashboard = () => {
                   layout="vertical"
                   margin={{ left: 10, right: 20 }}
                 >
-                  <XAxis
-                    type="number"
-                    allowDecimals={false}
-                    tick={chartTick}
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="name"
-                    width={110}
-                    tick={chartTick}
-                  />
+                  <XAxis type="number" allowDecimals={false} tick={chartTick} />
+                  <YAxis type="category" dataKey="name" width={110} tick={chartTick} />
                   <Tooltip content={<CustomTooltip />} />
                   <Bar dataKey="count" name="Ordens" radius={[0, 4, 4, 0]} barSize={18}>
                     {metrics.techniqueBarData.map((_, i) => (
@@ -421,14 +406,8 @@ const ServiceOrderDashboard = () => {
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={metrics.monthlyTrend} margin={{ left: -10, right: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis
-                  dataKey="month"
-                  tick={chartTick}
-                />
-                <YAxis
-                  allowDecimals={false}
-                  tick={chartTick}
-                />
+                <XAxis dataKey="month" tick={chartTick} />
+                <YAxis allowDecimals={false} tick={chartTick} />
                 <Tooltip content={<CustomTooltip />} />
                 <Line
                   type="monotone"
@@ -446,11 +425,7 @@ const ServiceOrderDashboard = () => {
                   strokeWidth={2}
                   dot={{ r: 4, fill: "hsl(155, 60%, 45%)" }}
                 />
-                <Legend
-                  formatter={(value: string) => (
-                    <span className="text-xs text-muted-foreground">{value}</span>
-                  )}
-                />
+                <Legend wrapperStyle={chartLegend} />
               </LineChart>
             </ResponsiveContainer>
           </motion.div>

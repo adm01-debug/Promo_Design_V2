@@ -125,11 +125,9 @@ export function RemixOriginPanel() {
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                    <XAxis dataKey="day" tick={chartTick} stroke="currentColor" />
-                    <YAxis allowDecimals={false} tick={chartTick} stroke="currentColor" />
-                    <Tooltip
-                      {...chartTooltip}
-                    />
+                    <XAxis dataKey="day" tick={chartTick} />
+                    <YAxis allowDecimals={false} tick={chartTick} />
+                    <Tooltip {...chartTooltip} />
                     <Legend wrapperStyle={chartLegend} />
                     <Area
                       type="monotone"

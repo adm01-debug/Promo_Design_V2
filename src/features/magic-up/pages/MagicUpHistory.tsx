@@ -272,12 +272,7 @@ const MagicUpHistory = () => {
                     stroke="hsl(var(--border))"
                     vertical={false}
                   />
-                  <XAxis
-                    dataKey="day"
-                    tick={chartTick}
-                    axisLine={false}
-                    tickLine={false}
-                  />
+                  <XAxis dataKey="day" tick={chartTick} axisLine={false} tickLine={false} />
                   <YAxis
                     allowDecimals={false}
                     tick={chartTick}
@@ -285,9 +280,7 @@ const MagicUpHistory = () => {
                     tickLine={false}
                     width={20}
                   />
-                  <Tooltip
-                    {...chartTooltip}
-                  />
+                  <Tooltip {...chartTooltip} />
                   <Area
                     type="monotone"
                     dataKey="count"
@@ -320,9 +313,7 @@ const MagicUpHistory = () => {
                         <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                       ))}
                     </Pie>
-                    <Tooltip
-                      {...chartTooltip}
-                    />
+                    <Tooltip {...chartTooltip} />
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="flex flex-wrap gap-2 justify-center">

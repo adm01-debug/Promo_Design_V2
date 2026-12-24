@@ -506,7 +506,9 @@ const ServiceOrder = () => {
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </Button>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">Ordem de Serviço</h1>
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">
+            Ordem de Serviço
+          </h1>
         </div>
         <div className="w-full max-w-4xl mx-auto p-4 md:p-6 md:pb-20 space-y-6">
           {isLoading || isFetching ? (
