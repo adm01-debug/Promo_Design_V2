@@ -860,7 +860,7 @@ const MockupEditor = () => {
                     type="button"
                     className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer rounded transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     onClick={() => fileInputRef.current?.click()}
-                    aria-label="Enviar logo da arte"
+                    aria-label="Escolher logo"
                   >
                     <Upload className="w-5 h-5 text-primary mb-1" />
                     <span className="text-caption text-primary ">Soltar logo aqui</span>

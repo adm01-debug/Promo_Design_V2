@@ -279,7 +279,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             alt={asset.name}
             role="button"
             tabIndex={0}
-            aria-label={zoom === "fit" ? "Ampliar imagem" : "Reduzir imagem"}
+            aria-label={zoom === "fit" ? `Ampliar ${asset.name}` : `Reduzir ${asset.name}`}
             onClick={handleImageClick}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {

@@ -141,7 +141,7 @@ const ArtUploadField = ({
         <div
           role="button"
           tabIndex={0}
-          aria-label="Enviar arte: arraste ou clique para selecionar"
+          aria-label="Escolher arte"
           onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}

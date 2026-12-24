@@ -154,6 +154,12 @@ const VideoHistory = () => {
                 className="group relative rounded-xl border border-border bg-card overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-card hover:border-primary/40 hover:shadow-elevated"
               >
                 <div className="aspect-video bg-surface-2 relative flex items-center justify-center overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => void openVideo(video.video_url)}
+                    aria-label={`Abrir ${video.name}`}
+                    className="absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  />
                   {video.thumbnail_url ? (
                     <img
                       src={video.thumbnail_url}
