@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 interface ProjectCardProps {
   title: string;
@@ -49,15 +50,18 @@ const ProjectCard = ({
         <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
         {/* Favorite */}
-        <button
+        <Button
+          variant="ghost"
+          size="icon-sm"
           onClick={() => setFav(!fav)}
           aria-label={fav ? "Remover dos favoritos" : "Adicionar aos favoritos"}
-          className="absolute top-2 right-2 z-10 p-2 rounded-md glass opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+          aria-pressed={fav}
+          className="absolute top-2 right-2 z-10 glass p-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
         >
           <Star
             className={`w-4.5 h-4.5 transition-colors ${fav ? "fill-warning text-warning" : "text-foreground"}`}
           />
-        </button>
+        </Button>
 
         {/* Hover Actions */}
         <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0">
