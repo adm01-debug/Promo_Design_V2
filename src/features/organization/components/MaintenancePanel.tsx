@@ -168,7 +168,7 @@ export function MaintenancePanel() {
                 variant="destructive"
                 size="sm"
                 disabled={cleanupMutation.isPending || totalPending === 0}
-                className="gap-1.5"
+                className="gap-2"
               >
                 {cleanupMutation.isPending ? (
                   <Loader2 className="h-4.5 w-4.5 animate-spin" />
@@ -211,7 +211,7 @@ export function MaintenancePanel() {
           ) : history.length === 0 ? (
             <p className="text-xs text-muted-foreground">Nenhuma execução registrada ainda.</p>
           ) : (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {history.map((run) => {
                 const meta = STATUS_META[run.status];
                 const Icon = meta.icon;
@@ -220,12 +220,12 @@ export function MaintenancePanel() {
                 return (
                   <div
                     key={run.id}
-                    className="flex items-center justify-between p-2.5 rounded-md border text-xs"
+                    className="flex items-center justify-between p-2 rounded-md border text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <Icon className={`h-4.5 w-4.5 shrink-0 ${meta.className}`} />
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <Badge variant="outline" className="text-caption uppercase h-4 px-1">
                             {run.source}
                           </Badge>

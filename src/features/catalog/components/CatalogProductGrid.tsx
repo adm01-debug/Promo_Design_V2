@@ -112,16 +112,16 @@ const CatalogProductGrid = ({
                   {p.sku && (
                     <p className="text-xs text-muted-foreground font-mono mt-0.5">{p.sku}</p>
                   )}
-                  <div className="flex flex-wrap items-center gap-1 mt-1.5">
+                  <div className="flex flex-wrap items-center gap-1 mt-2">
                     {p.categoryName && (
-                      <Badge variant="secondary" className="text-caption px-1.5 py-0">
+                      <Badge variant="secondary" className="text-caption px-2 py-0">
                         {p.categoryName}
                       </Badge>
                     )}
                     {!p.active && (
                       <Badge
                         variant="outline"
-                        className="text-caption px-1.5 py-0 text-destructive border-destructive/30"
+                        className="text-caption px-2 py-0 text-destructive border-destructive/30"
                       >
                         Inativo
                       </Badge>

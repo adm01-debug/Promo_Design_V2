@@ -269,7 +269,7 @@ const ClientApprovalPage = () => {
           <>
             <div className="bg-card border border-border rounded-xl overflow-hidden shadow-card">
               <div className="flex items-center justify-between px-4 py-2 border-b border-border">
-                <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+                <span className="text-xs text-muted-foreground flex items-center gap-2">
                   <Package className="w-4.5 h-4.5" aria-hidden="true" />
                   Arte{data.mockup.product_name ? ` ${data.mockup.product_name}` : " do mockup"}
                 </span>
@@ -302,7 +302,7 @@ const ClientApprovalPage = () => {
               </div>
               {availableViews.length > 1 && (
                 <div
-                  className="flex items-center gap-1.5 px-4 py-2 border-b border-border overflow-x-auto"
+                  className="flex items-center gap-2 px-4 py-2 border-b border-border overflow-x-auto"
                   role="group"
                   aria-label="Face do produto"
                 >
@@ -417,9 +417,9 @@ const ClientApprovalPage = () => {
                   disabled={!!submitting}
                 >
                   {submitting === "rejected" ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
+                    <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
                   ) : (
-                    <X className="w-4 h-4 mr-2" aria-hidden="true" />
+                    <X className="w-4 h-4 " aria-hidden="true" />
                   )}
                   Rejeitar
                 </Button>
@@ -429,9 +429,9 @@ const ClientApprovalPage = () => {
                   disabled={!!submitting}
                 >
                   {submitting === "approved" ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
+                    <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
                   ) : (
-                    <Check className="w-4 h-4 mr-2" aria-hidden="true" />
+                    <Check className="w-4 h-4 " aria-hidden="true" />
                   )}
                   Aprovar
                 </Button>

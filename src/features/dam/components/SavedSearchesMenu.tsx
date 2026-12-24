@@ -253,17 +253,17 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" aria-label="Filtros salvos">
-              <Bookmark className="w-4 h-4 mr-2" />
+              <Bookmark className="w-4 h-4 " />
               Filtros salvos
               {activeId && (
-                <Badge variant="secondary" className="ml-2 text-caption px-1.5 py-0">
+                <Badge variant="secondary" className="ml-2 text-caption px-2 py-0">
                   Ativo
                 </Badge>
               )}
               {!activeId && partialMatch && (
                 <Badge
                   variant="outline"
-                  className="ml-2 text-caption px-1.5 py-0 border-warning/40 text-warning"
+                  className="ml-2 text-caption px-2 py-0 border-warning/40 text-warning"
                   title={`Quase: ${partialMatch.diffs.length} diferença(s)`}
                 >
                   ~{partialMatch.diffs.length}
@@ -274,11 +274,11 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
           <DropdownMenuContent align="end" className="w-80">
             <DropdownMenuLabel>Filtros salvos</DropdownMenuLabel>
             <DropdownMenuItem onSelect={() => setSaveOpen(true)} className="cursor-pointer">
-              <Plus className="w-4 h-4 mr-2" />
+              <Plus className="w-4 h-4 " />
               Salvar filtros atuais…
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={handleExportFilters} className="cursor-pointer">
-              <Download className="w-4 h-4 mr-2" />
+              <Download className="w-4 h-4 " />
               Exportar filtros (JSON)
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -288,7 +288,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
               }}
               className="cursor-pointer"
             >
-              <Upload className="w-4 h-4 mr-2" />
+              <Upload className="w-4 h-4 " />
               Importar filtros (JSON)…
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -336,7 +336,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                       <button
                         type="button"
                         onClick={() => onApply(s.filters)}
-                        className="flex-1 flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent text-left min-w-0"
+                        className="flex-1 flex items-center gap-2 px-2 py-1 text-sm rounded-sm hover:bg-accent text-left min-w-0"
                       >
                         {s.is_pinned && <Pin className="w-4 h-4 text-muted-foreground shrink-0" />}
                         <span className="truncate flex-1">{s.name}</span>

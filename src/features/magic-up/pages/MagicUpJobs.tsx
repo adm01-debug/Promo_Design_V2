@@ -127,7 +127,7 @@ const MagicUpJobs = () => {
             </button>
           ))}
         </div>
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="flex gap-2 flex-wrap">
           {STATUS_FILTERS.map((f) => (
             <FilterChip
               key={f.value}
@@ -144,7 +144,7 @@ const MagicUpJobs = () => {
       <div className="flex-1 overflow-auto p-4">
         {isLoading && jobs.length === 0 ? (
           <div className="h-full flex items-center justify-center text-muted-foreground text-sm">
-            <Loader2 className="w-4 h-4 animate-spin mr-2" /> Carregando jobs...
+            <Loader2 className="w-4 h-4 animate-spin " /> Carregando jobs...
           </div>
         ) : isError ? (
           <div className="h-full flex items-center justify-center">

@@ -140,7 +140,7 @@ export function LiveActivityPanel() {
               }
             }}
           >
-            <Lock className="h-4 w-4 mr-1" /> Verificar locks &gt; 30s
+            <Lock className="h-4 w-4 " /> Verificar locks &gt; 30s
           </Button>
         </div>
       </CardHeader>
@@ -218,9 +218,7 @@ export function LiveActivityPanel() {
                             </Badge>
                           </td>
                           <td className="py-2 pr-3 font-mono">
-                            {long && (
-                              <AlertTriangle className="inline h-4 w-4 text-amber-500 mr-1" />
-                            )}
+                            {long && <AlertTriangle className="inline h-4 w-4 text-amber-500 " />}
                             {formatDuration(a.duration_ms)}
                           </td>
                           <td className="py-2 pr-3 text-muted-foreground">

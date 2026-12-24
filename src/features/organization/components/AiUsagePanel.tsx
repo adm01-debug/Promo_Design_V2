@@ -90,7 +90,7 @@ export function AiUsagePanel({ organizationId }: Props) {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-1.5 text-caption uppercase tracking-wider text-muted-foreground font-mono">
+            <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
               <Coins className="w-4 h-4 shrink-0" aria-hidden="true" /> Gasto
             </div>
             <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
@@ -98,7 +98,7 @@ export function AiUsagePanel({ organizationId }: Props) {
             </div>
           </div>
           <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-1.5 text-caption uppercase tracking-wider text-muted-foreground font-mono">
+            <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
               <Zap className="w-4 h-4 shrink-0" aria-hidden="true" /> Chamadas
             </div>
             <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
@@ -106,7 +106,7 @@ export function AiUsagePanel({ organizationId }: Props) {
             </div>
           </div>
           <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-1.5 text-caption uppercase tracking-wider text-muted-foreground font-mono">
+            <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
               Tokens (in / out)
             </div>
             <div className="mt-1 text-sm font-semibold text-foreground tabular-nums">
@@ -117,7 +117,7 @@ export function AiUsagePanel({ organizationId }: Props) {
         </div>
 
         {data.quota > 0 && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Cota mensal</span>
               <span className="font-mono tabular-nums">
@@ -144,7 +144,7 @@ export function AiUsagePanel({ organizationId }: Props) {
             <div className="text-caption uppercase tracking-wider text-muted-foreground font-mono mb-2">
               Top features
             </div>
-            <ul className="space-y-1.5">
+            <ul className="space-y-2">
               {data.byFeature.slice(0, 5).map((f) => (
                 <li key={f.feature} className="flex items-center justify-between text-xs">
                   <span className="text-foreground truncate">{f.feature}</span>

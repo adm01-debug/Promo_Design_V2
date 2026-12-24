@@ -284,7 +284,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
 
       {/* Active chips */}
       {hasAny && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {state.from && (
             <FilterChip
               onRemove={() => onChange({ ...state, from: undefined })}

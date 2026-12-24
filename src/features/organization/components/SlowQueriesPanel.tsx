@@ -110,14 +110,14 @@ export function SlowQueriesPanel() {
           Nenhuma query registrada ainda ou pg_stat_statements ainda não capturou dados suficientes.
         </p>
       ) : (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {items.map((q, i) => {
             const meta = meanStatus(q.mean_exec_ms);
             const isOpen = expanded === i;
             const cacheEff = q.shared_blks_hit + q.shared_blks_read;
             const cacheHit = cacheEff > 0 ? (q.shared_blks_hit / cacheEff) * 100 : 100;
             return (
-              <Card key={i} className="p-2.5 text-xs space-y-1.5">
+              <Card key={i} className="p-2 text-xs space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <Badge
@@ -161,7 +161,7 @@ export function SlowQueriesPanel() {
                   </div>
                 </div>
                 <pre
-                  className={`text-caption font-mono bg-muted/40 rounded p-1.5 whitespace-pre-wrap break-all ${isOpen ? "" : "line-clamp-2"}`}
+                  className={`text-caption font-mono bg-muted/40 rounded p-2 whitespace-pre-wrap break-all ${isOpen ? "" : "line-clamp-2"}`}
                 >
                   {q.query}
                 </pre>

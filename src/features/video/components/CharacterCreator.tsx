@@ -96,7 +96,7 @@ const CharacterCreator = ({
       <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Traços de Personalidade
       </label>
-      <div className="flex gap-1.5 flex-wrap">
+      <div className="flex gap-2 flex-wrap">
         {traitOptions.map((trait) => (
           <FilterChip
             key={trait}
@@ -112,7 +112,7 @@ const CharacterCreator = ({
       <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Figurinos
       </label>
-      <div className="flex gap-1.5 flex-wrap">
+      <div className="flex gap-2 flex-wrap">
         {outfitOptions.map((outfit) => (
           <FilterChip
             key={outfit}
@@ -128,7 +128,7 @@ const CharacterCreator = ({
       <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Poses com Produto
       </label>
-      <div className="flex gap-1.5 flex-wrap">
+      <div className="flex gap-2 flex-wrap">
         {poseOptions.map((pose) => (
           <FilterChip
             key={pose}

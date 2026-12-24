@@ -29,7 +29,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-1.5 mb-1">
+      <div className="flex items-center gap-2 mb-1">
         <Lightbulb className="w-4.5 h-4.5 text-primary" />
         <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
           Galeria de Inspiração
@@ -74,14 +74,14 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
               }
             }}
           >
-            <div className="text-2xl text-center mb-1.5">{item.thumbnail}</div>
+            <div className="text-2xl text-center mb-2">{item.thumbnail}</div>
             <p className="text-caption text-muted-foreground line-clamp-3 leading-relaxed mb-2">
               {item.prompt}
             </p>
             <div className="flex gap-1">
               <button
                 onClick={() => onUsePrompt(item.prompt)}
-                className="flex-1 flex items-center justify-center gap-1 h-8 px-1.5 rounded bg-primary/10 text-primary text-caption hover:bg-primary/20 transition-colors"
+                className="flex-1 flex items-center justify-center gap-1 h-8 px-2 rounded bg-primary/10 text-primary text-caption hover:bg-primary/20 transition-colors"
               >
                 <Send className="w-4 h-4 shrink-0" /> Usar
               </button>
@@ -90,12 +90,12 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
                   navigator.clipboard.writeText(item.prompt);
                   toast.success("Prompt copiado!");
                 }}
-                className="flex h-8 items-center rounded bg-surface-2 border border-border px-1.5 text-muted-foreground text-caption hover:text-foreground transition-colors"
+                className="flex h-8 items-center rounded bg-surface-2 border border-border px-2 text-muted-foreground text-caption hover:text-foreground transition-colors"
               >
                 <Copy className="w-4 h-4 shrink-0" />
               </button>
             </div>
-            <div className="flex gap-1 mt-1.5 flex-wrap">
+            <div className="flex gap-1 mt-2 flex-wrap">
               {item.tags.map((tag) => (
                 <span
                   key={tag}

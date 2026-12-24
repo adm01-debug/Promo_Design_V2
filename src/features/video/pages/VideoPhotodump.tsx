@@ -136,7 +136,7 @@ const VideoPhotodump = () => {
         {selectedProduct && (
           <Button
             size="sm"
-            className="text-xs gap-1.5 bg-gradient-accent text-accent-foreground"
+            className="text-xs gap-2 bg-gradient-accent text-accent-foreground"
             onClick={handleGenerate}
             disabled={isGenerating || selectedScenarios.length === 0}
           >
@@ -317,7 +317,7 @@ const VideoPhotodump = () => {
                         <button
                           key={scenario.id}
                           onClick={() => toggleScenario(scenario.id)}
-                          className={`flex items-center gap-2 p-2.5 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
+                          className={`flex items-center gap-2 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                             isSelected
                               ? "border-primary bg-primary/10"
                               : "border-border hover:border-primary/40"

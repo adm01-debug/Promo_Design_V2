@@ -146,7 +146,7 @@ export function LastHourOverviewPanel() {
             size="sm"
             onClick={() => refetch()}
             disabled={isFetching}
-            className="h-8 gap-1.5"
+            className="h-8 gap-2"
           >
             {isFetching ? (
               <Loader2 className="h-4.5 w-4.5 animate-spin" />

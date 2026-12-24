@@ -71,7 +71,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
 
         <div className="space-y-1">
           <Label className="text-xs text-muted-foreground">Tipo</Label>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {TYPES.map((t) => {
               const active = state.assetTypes.includes(t.value);
               return (
@@ -166,7 +166,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
             {isLoading ? "Carregando..." : `${total} ${total === 1 ? "asset" : "assets"}`}
           </span>
           {state.sort === "relevance" && state.search.trim().length >= MIN_SEARCH_LENGTH && (
-            <Badge variant="secondary" className="text-caption py-0 px-1.5 font-normal">
+            <Badge variant="secondary" className="text-caption py-0 px-2 font-normal">
               por relevância
             </Badge>
           )}

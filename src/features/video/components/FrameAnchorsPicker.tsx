@@ -46,11 +46,11 @@ const FrameField = ({
   const invalid = trimmed.length > 0 && !isValidFrameUrl(trimmed);
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={inputId}
-          className="flex items-center gap-1.5 text-caption font-medium text-foreground"
+          className="flex items-center gap-2 text-caption font-medium text-foreground"
         >
           <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
           {label}

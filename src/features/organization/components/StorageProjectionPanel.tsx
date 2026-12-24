@@ -120,7 +120,7 @@ export function StorageProjectionPanel() {
           Snapshots insuficientes (mínimo 3 por tabela). Capture manualmente para acelerar.
         </p>
       ) : (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {projections.slice(0, 8).map((p) => {
             const growing = p.slopeBytesPerDay > 0;
             const alertClose = p.daysTo1GB !== null && p.daysTo1GB < 90;

@@ -77,7 +77,7 @@ const NotificationItem = ({
       data-event-type={notification.eventType}
       aria-label={`OS ${notification.osNumber}${notification.productName ? ` — ${notification.productName}` : ""}: ${getEventLabel(notification)}${notification.read ? "" : " (não lida)"}`}
       className={cn(
-        "w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "w-full text-left flex items-start gap-3 px-3 py-2 rounded-lg transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         notification.read
           ? "opacity-60 hover:opacity-80"
           : notification.eventType === "audit_alert"
@@ -274,7 +274,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
             {unreadCount > 0 && (
               <button
                 onClick={markAllRead}
-                className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Marcar todas como lidas"
               >
                 <CheckCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -283,7 +283,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
             {notifications.length > 0 && (
               <button
                 onClick={clearAll}
-                className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Limpar todas as notificações"
               >
                 <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -293,7 +293,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
         </div>
 
         {/* List */}
-        <div className="max-h-80 overflow-y-auto p-1.5 space-y-0.5" data-notif-scroll="true">
+        <div className="max-h-80 overflow-y-auto p-2 space-y-0.5" data-notif-scroll="true">
           {notifications.length === 0 ? (
             <div
               className="flex flex-col items-center justify-center py-10 text-muted-foreground"
@@ -326,7 +326,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                     type="button"
                     onClick={() => void fetchNextPage()}
                     disabled={isFetchingNextPage}
-                    className="inline-flex items-center gap-1.5 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
+                    className="inline-flex items-center gap-2 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
                     aria-label="Carregar mais notificações"
                   >
                     {isFetchingNextPage ? (

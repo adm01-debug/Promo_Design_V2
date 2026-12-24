@@ -240,7 +240,7 @@ const VideoNew = () => {
                   onClick={() => {
                     if (s === "product" || selectedProduct) setStep(s);
                   }}
-                  className={`px-2.5 py-1 rounded-md transition-colors ${step === s ? "bg-primary/20 text-primary font-medium" : "hover:text-foreground"}`}
+                  className={`px-2 py-1 rounded-md transition-colors ${step === s ? "bg-primary/20 text-primary font-medium" : "hover:text-foreground"}`}
                 >
                   {i + 1}. {s === "product" ? "Produto" : s === "config" ? "Configurar" : "Preview"}
                 </button>
@@ -501,14 +501,14 @@ const VideoNew = () => {
                     <div className="flex gap-2">
                       <button
                         onClick={() => setCreationMode("template")}
-                        className={`flex-1 flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "template" ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                        className={`flex-1 flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "template" ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                       >
                         <Film className="w-5 h-5 text-primary" />
                         <span className="text-xs font-medium text-foreground">Template</span>
                       </button>
                       <button
                         onClick={() => setCreationMode("ai")}
-                        className={`flex-1 flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "ai" ? "border-secondary bg-secondary/10" : "border-border hover:border-primary/40"}`}
+                        className={`flex-1 flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "ai" ? "border-secondary bg-secondary/10" : "border-border hover:border-primary/40"}`}
                       >
                         <Sparkles className="w-5 h-5 text-secondary" />
                         <span className="text-xs font-medium text-foreground">IA</span>
@@ -524,7 +524,7 @@ const VideoNew = () => {
                         <button
                           key={ar.value}
                           onClick={() => setAspectRatio(ar.value)}
-                          className={`flex flex-col items-center gap-1 p-2.5 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${aspectRatio === ar.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                          className={`flex flex-col items-center gap-1 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${aspectRatio === ar.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                         >
                           <ar.icon
                             className={`w-4 h-4 ${aspectRatio === ar.value ? "text-primary" : "text-muted-foreground"}`}
@@ -545,7 +545,7 @@ const VideoNew = () => {
                         <button
                           key={d}
                           onClick={() => setDuration(d)}
-                          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${duration === d ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                          className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${duration === d ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                         >
                           <Clock
                             className={`w-4.5 h-4.5 ${duration === d ? "text-primary" : "text-muted-foreground"}`}
@@ -684,10 +684,10 @@ const VideoNew = () => {
                       </div>
                     </div>
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-floating">
-                      <span className="text-caption text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
+                      <span className="text-caption text-muted-foreground bg-surface-1/80 px-2 py-0.5 rounded">
                         {creationMode === "template" ? selectedTemplateMeta?.name : "IA Gen"}
                       </span>
-                      <span className="text-caption text-primary bg-surface-1/80 px-1.5 py-0.5 rounded">
+                      <span className="text-caption text-primary bg-surface-1/80 px-2 py-0.5 rounded">
                         PREVIEW
                       </span>
                     </div>
@@ -756,7 +756,7 @@ const VideoNew = () => {
                     </div>
                   )}
                   <div className="flex items-center justify-center gap-3 pt-2">
-                    <Button variant="outline" onClick={() => setStep("config")} className="gap-1.5">
+                    <Button variant="outline" onClick={() => setStep("config")} className="gap-2">
                       <ChevronLeft className="w-4.5 h-4.5" /> Ajustar
                     </Button>
                     {isPolling && job ? (

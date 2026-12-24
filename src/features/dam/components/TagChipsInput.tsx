@@ -124,7 +124,7 @@ export function TagChipsInput({
   return (
     <div className="relative">
       <div
-        className={`flex flex-wrap gap-1.5 p-2 rounded-md border bg-background min-h-10 cursor-text ${
+        className={`flex flex-wrap gap-2 p-2 rounded-md border bg-background min-h-10 cursor-text ${
           error ? "border-destructive" : "border-input"
         }`}
         onClick={() => inputRef.current?.focus()}
@@ -174,7 +174,7 @@ export function TagChipsInput({
                 addTag(tag);
               }}
               className={cn(
-                "w-full flex items-center justify-between gap-2 text-left px-2 py-1.5 text-sm rounded transition-colors",
+                "w-full flex items-center justify-between gap-2 text-left px-2 py-1 text-sm rounded transition-colors",
                 used ? "bg-primary/10 text-primary cursor-default" : "hover:bg-accent",
               )}
               aria-disabled={used}

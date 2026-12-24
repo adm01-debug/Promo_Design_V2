@@ -139,7 +139,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
           <div className="flex items-center gap-1">
             {hasActiveFilters && (
               <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={resetFilters}>
-                <X className="w-4 h-4 mr-1" />
+                <X className="w-4 h-4 " />
                 Limpar filtros
               </Button>
             )}
@@ -174,7 +174,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
                 {timelineFollowSort ? "" : "(padrão: mais recente → mais antiga)"}
               </Label>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <span className="text-caption">Agrupar por:</span>
               <ToggleGroup
                 type="single"

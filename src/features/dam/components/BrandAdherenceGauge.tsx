@@ -70,7 +70,7 @@ export function BrandAdherenceGauge({
       {!compact && (
         <div className="flex-1 space-y-2">
           <p className="text-xs font-medium text-foreground">Aderência à marca</p>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <BreakdownBar label="Cores" value={result.breakdown.colors} weight={40} />
             <BreakdownBar label="Contraste" value={result.breakdown.contrast} weight={20} />
             <BreakdownBar label="Placement" value={result.breakdown.placement} weight={20} />

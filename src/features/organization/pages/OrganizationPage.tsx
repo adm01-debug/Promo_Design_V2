@@ -104,7 +104,7 @@ const OrganizationPage = () => {
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button>
-              <Plus className="h-4 w-4 mr-2" /> Nova organização
+              <Plus className="h-4 w-4 " /> Nova organização
             </Button>
           </DialogTrigger>
           <DialogContent>
@@ -195,7 +195,7 @@ const OrganizationPage = () => {
             {canManage && (
               <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
                 <DialogTrigger asChild>
-                  <Button size="sm" className="h-8 gap-1.5">
+                  <Button size="sm" className="h-8 gap-2">
                     <Plus className="h-4.5 w-4.5" /> Convidar
                   </Button>
                 </DialogTrigger>
@@ -244,7 +244,7 @@ const OrganizationPage = () => {
                     <Button
                       onClick={handleInvite}
                       disabled={createInvite.isPending || !inviteEmail.trim()}
-                      className="gap-1.5"
+                      className="gap-2"
                     >
                       {createInvite.isPending ? (
                         <Loader2 className="h-4.5 w-4.5 animate-spin" />

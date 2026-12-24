@@ -277,7 +277,7 @@ const AuditLogPage = () => {
             </div>
             {isLoading && rows.length > 0 && (
               <span
-                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+                className="inline-flex items-center gap-2 text-xs text-muted-foreground"
                 aria-live="polite"
                 data-testid="audit-page-loading"
               >

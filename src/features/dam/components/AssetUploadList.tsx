@@ -95,7 +95,7 @@ export function AssetUploadList({
               <div className="text-xs text-muted-foreground">
                 {formatBytes(e.file.size)}
                 {e.status === "uploading" && e.phase && (
-                  <span className="ml-1.5 text-caption">{UPLOAD_PHASE_LABELS[e.phase]}</span>
+                  <span className="ml-2 text-caption">{UPLOAD_PHASE_LABELS[e.phase]}</span>
                 )}
               </div>
 
