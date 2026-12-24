@@ -62,8 +62,8 @@ const LEVEL_META: Record<
     score: 100,
   },
   good: {
-    color: "text-sky-500",
-    bg: "bg-sky-500/10 border-sky-500/30",
+    color: "text-info",
+    bg: "bg-info/10 border-info/30",
     icon: ShieldCheck,
     label: "Saudável",
     score: 80,

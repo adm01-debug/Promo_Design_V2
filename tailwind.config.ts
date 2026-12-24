@@ -70,6 +70,10 @@ export default {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
         },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))",
+        },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
@@ -109,6 +113,9 @@ export default {
       },
       textColor: {
         primary: { DEFAULT: "hsl(var(--primary-text))" },
+        success: { DEFAULT: "hsl(var(--success-text))" },
+        warning: { DEFAULT: "hsl(var(--warning-text))" },
+        info: { DEFAULT: "hsl(var(--info-text))" },
       },
       borderRadius: {
         lg: "var(--radius)",

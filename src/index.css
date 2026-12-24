@@ -33,10 +33,16 @@
     --destructive-foreground: 0 0% 98%;
 
     --success: 152 60% 45%;
-    --success-foreground: 0 0% 98%;
+    --success-foreground: 240 10% 6%;
+    --success-text: 152 60% 45%;
+
+    --info: 217 91% 66%;
+    --info-foreground: 240 10% 6%;
+    --info-text: 217 91% 66%;
 
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 8%;
+    --warning-text: 38 92% 50%;
 
     --border: 240 6% 18%;
     --input: 240 6% 18%;
@@ -116,11 +122,17 @@
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 152 55% 38%;
+    --success: 152 55% 31%;
     --success-foreground: 0 0% 100%;
+    --success-text: 152 55% 27%;
+
+    --info: 217 91% 50%;
+    --info-foreground: 0 0% 100%;
+    --info-text: 217 91% 42%;
 
     --warning: 38 92% 45%;
     --warning-foreground: 0 0% 8%;
+    --warning-text: 38 92% 26%;
 
     --border: 240 6% 85%;
     --input: 240 6% 85%;

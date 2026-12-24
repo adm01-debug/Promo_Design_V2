@@ -55,7 +55,7 @@ export function DbHealthPanel() {
     ? h.cache_hit_ratio >= 99
       ? { color: "text-emerald-500", label: "excelente" }
       : h.cache_hit_ratio >= 95
-        ? { color: "text-sky-500", label: "bom" }
+        ? { color: "text-info", label: "bom" }
         : h.cache_hit_ratio >= 90
           ? { color: "text-amber-500", label: "atenção" }
           : { color: "text-destructive", label: "crítico" }

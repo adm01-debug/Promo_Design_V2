@@ -38,7 +38,7 @@ export function MonthlyGrowthPanel() {
   const rankMeta = (pct: number): { color: string; label: string } => {
     if (pct >= 50) return { color: "text-destructive", label: "acelerado" };
     if (pct >= 20) return { color: "text-amber-500", label: "elevado" };
-    if (pct >= 5) return { color: "text-sky-500", label: "moderado" };
+    if (pct >= 5) return { color: "text-info", label: "moderado" };
     if (pct >= 0) return { color: "text-muted-foreground", label: "estável" };
     return { color: "text-emerald-500", label: "reduziu" };
   };
