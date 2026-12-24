@@ -211,7 +211,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Na tela de rascunhos a 375, 1366 e 1920 px, com o mouse sobre um cartão comum e sobre um marcado como modelo, os três botões ficam inteiros dentro da borda do cartão e Excluir abre a confirmação. Comando: `grep -c 'size="icon"' src/features/mockup/pages/MockupDrafts.tsx` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e011"></a>
 
@@ -243,7 +243,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/generate a 1366x768, com um produto escolhido, o painel esquerdo tem um só elemento com `scrollHeight` maior que `clientHeight` e rolagem (o próprio painel); rolando até o fim aparecem os campos da campanha, 6 inspirações, o botão Ver mais e os detalhes do produto. Comando: `grep -hE 'max-h-\[300px\]|p-3 flex-1 overflow-auto' src/features/magic-up/components/InspirationGallery.tsx src/features/magic-up/components/MagicUpLeftPanel.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e013"></a>
 
@@ -259,7 +259,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/generate a 375, 1366 e 1920 px, o retângulo de cada botão (Prompts, Gerar lote, Gerar) não cruza o do campo de texto; em 1366 px um prompt de 4 linhas aparece inteiro. Comando: `grep -c 'absolute bottom-3 right-3' src/features/magic-up/pages/MagicUpGenerate.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e014"></a>
 
@@ -371,7 +371,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders a 375x812: document.documentElement.scrollWidth = 375, Exportar PDF, Nova OS e o botão de ordenar inteiros na tela, a faixa de filtros rola até Canceladas, e com a página rolada 500 px há 4 ou mais ordens inteiras visíveis (na simulação, 5). Em 1366x768 o topo continua preso, com 196 px. Comando: `grep -c '"sticky top-0 z-30' src/features/service-orders/pages/ServiceOrderList.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e021"></a>
 
@@ -467,7 +467,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order, com o aplicativo claro e o sistema escuro, getComputedStyle(document.documentElement).colorScheme = "light"; com o aplicativo escuro e o sistema claro, = "dark"; nos dois casos o ícone do campo de data aparece. Comando: `grep -c 'color-scheme:' src/index.css` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e027"></a>
 
@@ -1693,7 +1693,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam a 1366x768, ao abrir um arquivo, Baixar fica inteiro acima de 768 px sem rolar e é o único botão cheio da gaveta além de Excluir; a distância entre a estrela e o X é de 8 px ou mais. Comando: `rg -o 'Abrir na pré-visualização' src/features/dam/components/AssetDetailDrawer.tsx | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e103"></a>
 
@@ -2193,7 +2193,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812 com toque emulado, em /mockup/drafts, /mockup/templates, /catalog e /magicup/history, a opacidade calculada do bloco de ações é 1 sem passar o mouse. Em 1366x768, com Tab até o botão Baixar de /magicup/history, a opacidade da camada é 1. Os ícones brancos têm fundo escuro próprio no toque. No catálogo, os 3 botões não cobrem o nome do produto. Comando: `rg -n 'opacity-0' src --glob '!src/components/ui/**' --glob '!**/*.test.*' --glob '!**/__tests__/**' | grep 'group-hover:opacity-100' | grep -v 'group-focus-within' | wc -l` devolve hoje `19` e deve devolver `3`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e134"></a>
 

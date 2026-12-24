@@ -174,6 +174,7 @@ const CatalogProductGrid = ({
                   </AlertDialog>
                 </div>
             </div>
+            </div>
             {(p.material || p.colors) && (
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                 {p.material && <span>📦 {p.material}</span>}
