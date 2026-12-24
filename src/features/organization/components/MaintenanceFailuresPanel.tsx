@@ -161,7 +161,7 @@ export function MaintenanceFailuresPanel() {
             disabled={query.isFetching}
             title="Atualizar"
             aria-label="Atualizar falhas de manutenção"
-            className="h-7 w-7"
+            className="h-8 w-8"
           >
             <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
           </Button>

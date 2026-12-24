@@ -148,13 +148,13 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
               size="sm"
               value={view}
               onValueChange={(v) => v && setView(v as ViewMode)}
-              className="h-7"
+              className="h-8"
               aria-label="Modo de visualização do histórico"
             >
-              <ToggleGroupItem value="list" className="h-7 px-2" aria-label="Lista">
+              <ToggleGroupItem value="list" className="h-8 px-2" aria-label="Lista">
                 <List className="w-4.5 h-4.5" />
               </ToggleGroupItem>
-              <ToggleGroupItem value="timeline" className="h-7 px-2" aria-label="Timeline">
+              <ToggleGroupItem value="timeline" className="h-8 px-2" aria-label="Timeline">
                 <GitCommit className="w-4.5 h-4.5" />
               </ToggleGroupItem>
             </ToggleGroup>
@@ -181,19 +181,19 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
                 size="sm"
                 value={timelineGrouping}
                 onValueChange={(v) => v && setTimelineGrouping(v as TimelineGrouping)}
-                className="h-7"
+                className="h-8"
                 aria-label="Granularidade do agrupamento da timeline"
               >
-                <ToggleGroupItem value="auto" className="h-7 px-2 text-caption">
+                <ToggleGroupItem value="auto" className="h-8 px-2 text-caption">
                   Auto
                 </ToggleGroupItem>
-                <ToggleGroupItem value="month" className="h-7 px-2 text-caption">
+                <ToggleGroupItem value="month" className="h-8 px-2 text-caption">
                   Mês
                 </ToggleGroupItem>
-                <ToggleGroupItem value="week" className="h-7 px-2 text-caption">
+                <ToggleGroupItem value="week" className="h-8 px-2 text-caption">
                   Semana
                 </ToggleGroupItem>
-                <ToggleGroupItem value="day" className="h-7 px-2 text-caption">
+                <ToggleGroupItem value="day" className="h-8 px-2 text-caption">
                   Dia
                 </ToggleGroupItem>
               </ToggleGroup>

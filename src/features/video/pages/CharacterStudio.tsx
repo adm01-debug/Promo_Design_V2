@@ -423,10 +423,7 @@ const CharacterStudio = () => {
                   >
                     <Camera className="w-4 h-4 shrink-0" /> Gerar Foto
                   </Button>
-                  <Button
-                    className="gap-2 text-xs bg-gradient-to-r from-primary to-secondary text-white border-none"
-                    onClick={() => handleUseInVideo(atual)}
-                  >
+                  <Button className="gap-2 text-xs" onClick={() => handleUseInVideo(atual)}>
                     <Video className="w-4 h-4 shrink-0" /> Usar no Vídeo
                   </Button>
                 </div>

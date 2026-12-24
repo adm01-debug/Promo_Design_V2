@@ -205,7 +205,7 @@ const OnboardingTour = () => {
             {/* Header */}
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                   <MapPin className="w-4.5 h-4.5 text-primary" />
                 </div>
                 <div>

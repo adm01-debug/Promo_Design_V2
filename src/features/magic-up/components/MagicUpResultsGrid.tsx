@@ -25,7 +25,7 @@ const MagicUpResultsGrid = ({
   if (jobsLoading) {
     return (
       <div className="flex flex-col items-center justify-center h-full">
-        <Loader2 className="w-7 h-7 text-primary animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
         <p className="text-xs text-muted-foreground">Carregando gerações…</p>
       </div>
     );

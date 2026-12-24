@@ -209,7 +209,7 @@ const MagicUpGenerate = () => {
                   </Button>
                   <Button
                     size="sm"
-                    className="bg-gradient-primary text-primary-foreground"
+                    className=""
                     onClick={handleGenerate}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >

@@ -63,7 +63,7 @@ const OnboardingDialog = () => {
             animate={{ scale: 1, opacity: 1 }}
             className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center mx-auto mb-4 shadow-glow"
           >
-            <Layers className="w-7 h-7 text-primary-foreground" />
+            <Layers className="w-8 h-8 text-primary-foreground" />
           </motion.div>
           <h2 className="text-section font-display font-semibold text-foreground">
             Bem-vindo ao <span className="text-gradient-primary">Promo Design</span>

@@ -272,27 +272,27 @@ export function AssetAuditTrail({ asset }: Props) {
               className="justify-start flex-wrap gap-1"
               size="sm"
             >
-              <ToggleGroupItem value="ALL" className="h-7 px-2 text-xs gap-1">
+              <ToggleGroupItem value="ALL" className="h-8 px-2 text-xs gap-1">
                 Todos
                 <Badge variant="secondary" className="text-caption ml-0.5">
                   {entries.length}
                 </Badge>
               </ToggleGroupItem>
-              <ToggleGroupItem value="INSERT" className="h-7 px-2 text-xs gap-1">
+              <ToggleGroupItem value="INSERT" className="h-8 px-2 text-xs gap-1">
                 <Plus className="w-4 h-4 shrink-0" />
                 Criados
                 <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.INSERT}
                 </Badge>
               </ToggleGroupItem>
-              <ToggleGroupItem value="UPDATE" className="h-7 px-2 text-xs gap-1">
+              <ToggleGroupItem value="UPDATE" className="h-8 px-2 text-xs gap-1">
                 <Pencil className="w-4 h-4 shrink-0" />
                 Atualizados
                 <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.UPDATE}
                 </Badge>
               </ToggleGroupItem>
-              <ToggleGroupItem value="DELETE" className="h-7 px-2 text-xs gap-1">
+              <ToggleGroupItem value="DELETE" className="h-8 px-2 text-xs gap-1">
                 <Trash2 className="w-4 h-4 shrink-0" />
                 Removidos
                 <Badge variant="secondary" className="text-caption ml-0.5">

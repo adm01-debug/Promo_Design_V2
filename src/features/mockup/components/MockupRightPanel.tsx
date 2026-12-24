@@ -528,7 +528,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
       {/* Actions */}
       <div className="p-4 mt-auto space-y-2">
         <Button
-          className="w-full gap-2 text-xs bg-green-600 hover:bg-green-700 text-white"
+          className="w-full gap-2 text-xs"
           onClick={() => {
             const params = new URLSearchParams({
               product: selectedProduct.name,

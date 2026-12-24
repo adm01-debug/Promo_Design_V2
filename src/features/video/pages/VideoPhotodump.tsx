@@ -136,7 +136,7 @@ const VideoPhotodump = () => {
         {selectedProduct && (
           <Button
             size="sm"
-            className="text-xs gap-2 bg-gradient-accent text-accent-foreground"
+            className="text-xs gap-2"
             onClick={handleGenerate}
             disabled={isGenerating || selectedScenarios.length === 0}
           >
@@ -338,7 +338,8 @@ const VideoPhotodump = () => {
                 </div>
 
                 <Button
-                  className="w-full gap-2 bg-gradient-accent text-accent-foreground h-11"
+                  size="lg"
+                  className="w-full gap-2"
                   onClick={handleGenerate}
                   disabled={isGenerating || selectedScenarios.length === 0}
                 >

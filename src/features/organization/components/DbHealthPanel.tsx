@@ -90,7 +90,7 @@ export function DbHealthPanel() {
           size="icon"
           onClick={() => query.refetch()}
           disabled={query.isFetching}
-          className="h-7 w-7"
+          className="h-8 w-8"
           title="Atualizar"
           aria-label="Atualizar saúde do Postgres"
         >

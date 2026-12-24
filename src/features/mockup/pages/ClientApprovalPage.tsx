@@ -418,7 +418,8 @@ const ClientApprovalPage = () => {
                   Rejeitar
                 </Button>
                 <Button
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                  variant="success"
+                  className="flex-1"
                   onClick={() => handleDecide("approved")}
                   disabled={!!submitting}
                 >

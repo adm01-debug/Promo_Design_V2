@@ -135,7 +135,7 @@ export function MaintenanceStorageSection() {
               size="sm"
               onClick={() => snapshotMutation.mutate()}
               disabled={snapshotMutation.isPending}
-              className="gap-2 h-7 text-xs"
+              className="gap-2 h-8 text-xs"
               title="Captura um snapshot manual do tamanho atual"
             >
               <Camera className="h-4 w-4 shrink-0" />

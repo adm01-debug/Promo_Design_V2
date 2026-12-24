@@ -769,7 +769,7 @@ const VideoNew = () => {
                       </Button>
                     ) : (
                       <Button
-                        className="gap-2 bg-gradient-accent text-accent-foreground px-6"
+                        className="gap-2 px-6"
                         disabled={isEnqueuing || !currentOrgId || finalPrompt.length < 10}
                         onClick={() =>
                           currentOrgId &&
