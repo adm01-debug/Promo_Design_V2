@@ -43,7 +43,7 @@ function fmtMs(v: number): string {
 function meanStatus(ms: number): { color: string; label: string } {
   if (ms >= 500) return { color: "text-destructive", label: "crítico" };
   if (ms >= 100) return { color: "text-amber-500", label: "lento" };
-  if (ms >= 20) return { color: "text-sky-500", label: "ok" };
+  if (ms >= 20) return { color: "text-info", label: "ok" };
   return { color: "text-emerald-500", label: "rápido" };
 }
 

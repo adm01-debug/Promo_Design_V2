@@ -14,7 +14,7 @@ import type { TechniqueMapEntry } from "../hooks/use-technique-map";
 
 interface TechniqueMapTableProps {
   entries: TechniqueMapEntry[];
-  /** Owner/admin da organizacao: sem permissao, a coluna de acoes nao aparece. */
+  /** Owner/admin da organização: sem permissao, a coluna de acoes não aparece. */
   canManage?: boolean;
   /** Chave que esta sendo salva ou excluida, para desabilitar a linha. */
   busyTechnique?: string | null;
@@ -23,9 +23,9 @@ interface TechniqueMapTableProps {
 }
 
 /**
- * Leitura do mapa tecnica-da-OS -> tecnica do Fast Gravacoes: e o que decide se
- * o job nasce no Fast Gravacoes. Tecnica fora do mapa gera fg_technique_id NULL
- * na fila (marcada como "Tecnica nao mapeada").
+ * Leitura do mapa tecnica-da-OS -> tecnica do Fast Gravações: e o que decide se
+ * o job nasce no Fast Gravações. Tecnica fora do mapa gera fg_technique_id NULL
+ * na fila (marcada como "Técnica não mapeada").
  */
 export function TechniqueMapTable({
   entries,
@@ -38,9 +38,9 @@ export function TechniqueMapTable({
     return (
       <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
         <ListTree className="h-8 w-8 text-muted-foreground" aria-hidden="true" />
-        <p className="text-sm font-medium">Nenhuma tecnica mapeada</p>
+        <p className="text-sm font-medium">Nenhuma técnica mapeada</p>
         <p className="text-sm text-muted-foreground">
-          O mapa de tecnicas do Fast Gravacoes esta vazio, entao nenhuma OS gera job la.
+          O mapa de técnicas do Fast Gravações esta vazio, entao nenhuma OS gera job la.
         </p>
       </div>
     );
@@ -50,12 +50,12 @@ export function TechniqueMapTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead scope="col">Tecnica na ordem de servico</TableHead>
-          <TableHead scope="col">Tecnica no Fast Gravacoes</TableHead>
+          <TableHead scope="col">Técnica na ordem de serviço</TableHead>
+          <TableHead scope="col">Técnica no Fast Gravações</TableHead>
           <TableHead scope="col">Atualizado em</TableHead>
           {canManage && (
             <TableHead scope="col" className="text-right">
-              Acoes
+              Ações
             </TableHead>
           )}
         </TableRow>
@@ -79,7 +79,7 @@ export function TechniqueMapTable({
                       variant="outline"
                       disabled={busy}
                       onClick={() => onEdit?.(entry)}
-                      aria-label={`Editar mapeamento da tecnica ${entry.promo_technique}`}
+                      aria-label={`Editar mapeamento da técnica ${entry.promo_technique}`}
                     >
                       <Pencil className="h-4 w-4" aria-hidden="true" />
                       <span className="ml-2">Editar</span>
@@ -90,7 +90,7 @@ export function TechniqueMapTable({
                       variant="outline"
                       disabled={busy}
                       onClick={() => onDelete?.(entry)}
-                      aria-label={`Excluir mapeamento da tecnica ${entry.promo_technique}`}
+                      aria-label={`Excluir mapeamento da técnica ${entry.promo_technique}`}
                     >
                       {busy ? (
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

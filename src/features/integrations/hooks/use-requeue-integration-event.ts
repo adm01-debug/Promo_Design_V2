@@ -14,13 +14,13 @@ const requeueIntegrationEventSchema = z.object({
 export type RequeueIntegrationEventResult = z.infer<typeof requeueIntegrationEventSchema>;
 
 const ERROR_MESSAGES: Record<string, string> = {
-  ERR_EVENT_NOT_FOUND: "Este evento nao existe mais na fila.",
-  ERR_NOT_MEMBER: "Voce nao tem acesso a este registro.",
-  ERR_ALREADY_DELIVERED: "Este evento ja foi entregue ao sistema de destino.",
+  ERR_EVENT_NOT_FOUND: "Este evento não existe mais na fila.",
+  ERR_NOT_MEMBER: "Você não tem acesso a este registro.",
+  ERR_ALREADY_DELIVERED: "Este evento já foi entregue ao sistema de destino.",
 };
 
 /**
- * Devolve um evento preso da fila multi-destino para o proximo ciclo do
+ * Devolve um evento preso da fila multi-destino para o próximo ciclo do
  * integration-dispatcher (status pending, tentativas zeradas). A RPC
  * requeue_integration_event valida a permissao no banco.
  */
@@ -41,14 +41,14 @@ export function useRequeueIntegrationEvent() {
       queryClient.invalidateQueries({ queryKey: ["integration-queue"] });
       toast({
         title: "Evento reprocessado",
-        description: "O evento voltou para a fila e sera enviado no proximo ciclo.",
+        description: "O evento voltou para a fila e será enviado no próximo ciclo.",
       });
     },
     onError: (error: Error) => {
       const known = Object.entries(ERROR_MESSAGES).find(([code]) => error.message.includes(code));
       toast({
         title: "Falha ao reprocessar",
-        description: known?.[1] ?? "Nao foi possivel reprocessar o evento.",
+        description: known?.[1] ?? "Não foi possível reprocessar o evento.",
         variant: "destructive",
       });
     },

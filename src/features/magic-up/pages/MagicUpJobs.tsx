@@ -39,7 +39,7 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
     },
     processing: {
       label: "Processando",
-      className: "bg-blue-500/10 text-blue-500 border-blue-500/30",
+      className: "bg-info/10 text-info border-info/30",
       Icon: Loader2,
     },
     done: {

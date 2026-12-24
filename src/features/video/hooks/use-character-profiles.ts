@@ -65,12 +65,12 @@ function rowToProfile(r: {
 }
 
 /**
- * Personagens do Character Studio da organizacao atual.
+ * Personagens do Character Studio da organização atual.
  *
  * Vivem em `public.character_profiles` (RLS por `is_member_of`), portanto
  * aparecem em qualquer dispositivo do time. O `localStorage` antigo e lido uma
  * unica vez: o que existir la e migrado para a tabela e a chave e apagada, para
- * que dois navegadores nao ressuscitem perfis ja removidos no servidor.
+ * que dois navegadores não ressuscitem perfis ja removidos no servidor.
  */
 export function useCharacterProfiles(seed: CharacterProfile[] = []) {
   const qc = useQueryClient();
@@ -148,7 +148,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Nao foi possivel salvar o personagem: ${e.message}`),
+    onError: (e: Error) => toast.error(`Não foi possível salvar o personagem: ${e.message}`),
   });
 
   const remove = useMutation({
@@ -159,7 +159,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Nao foi possivel excluir o personagem: ${e.message}`),
+    onError: (e: Error) => toast.error(`Não foi possível excluir o personagem: ${e.message}`),
   });
 
   const toggleFavorite = useMutation({
@@ -173,7 +173,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Nao foi possivel favoritar: ${e.message}`),
+    onError: (e: Error) => toast.error(`Não foi possível favoritar: ${e.message}`),
   });
 
   const characters = query.isSuccess ? (query.data ?? []) : seed;

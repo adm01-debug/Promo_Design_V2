@@ -12,7 +12,7 @@ export interface BrandAdherenceGaugeProps {
 function toneFor(score: number): { ring: string; label: string; text: string } {
   if (score >= 80)
     return { ring: "stroke-emerald-400", label: "Excelente", text: "text-emerald-400" };
-  if (score >= 60) return { ring: "stroke-sky-400", label: "Bom", text: "text-sky-400" };
+  if (score >= 60) return { ring: "stroke-info", label: "Bom", text: "text-info" };
   if (score >= 40) return { ring: "stroke-amber-400", label: "Atenção", text: "text-amber-400" };
   return { ring: "stroke-rose-400", label: "Crítico", text: "text-rose-400" };
 }
