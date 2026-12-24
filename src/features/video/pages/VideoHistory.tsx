@@ -165,14 +165,14 @@ const VideoHistory = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="group rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-all cursor-pointer shadow-card hover:shadow-elevated"
+                className="group rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-card hover:shadow-elevated"
               >
                 <div className="aspect-video bg-surface-2 relative flex items-center justify-center overflow-hidden">
                   {video.thumbnail_url ? (
                     <img
                       src={video.thumbnail_url}
                       alt={video.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                     />
                   ) : (
                     <Play className="w-10 h-10 text-muted-foreground" />
@@ -200,7 +200,7 @@ const VideoHistory = () => {
                       e.stopPropagation();
                       deleteVideo.mutate(video.id);
                     }}
-                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/20 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/60 hover:bg-destructive transition-all"
+                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/20 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/60 hover:bg-destructive transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

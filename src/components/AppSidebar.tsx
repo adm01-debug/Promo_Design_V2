@@ -243,7 +243,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
         aria-expanded={isExpanded}
         aria-controls={`submenu-${mod.id}`}
         aria-label={collapsed ? mod.label : undefined}
-        className={`w-full flex items-center gap-3 h-10 px-3 [@media(pointer:coarse)]:h-11 rounded-lg transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+        className={`w-full flex items-center gap-3 h-10 px-3 [@media(pointer:coarse)]:h-11 rounded-lg transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
           isActive
             ? "bg-sidebar-accent text-sidebar-accent-foreground"
             : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
@@ -376,7 +376,6 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                                 <motion.span
                                   layoutId="active-child-indicator"
                                   className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-full bg-primary"
-                                  
                                 />
                               )}
                               <child.icon className="w-3.5 h-3.5" aria-hidden="true" />

@@ -281,7 +281,7 @@ export default function DamCollectionsPage() {
                   setSelectedId(c.id);
                 }
               }}
-              className="p-5 cursor-pointer hover:shadow-elevated transition-all flex flex-col gap-3"
+              className="p-5 cursor-pointer hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col gap-3"
             >
               <div className="flex items-start justify-between">
                 <FolderOpen className="w-8 h-8 text-muted-foreground" />

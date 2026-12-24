@@ -272,7 +272,7 @@ const OnboardingTour = () => {
               {Array.from({ length: totalSteps }).map((_, i) => (
                 <div
                   key={i}
-                  className={`w-1.5 h-1.5 rounded-full transition-all ${
+                  className={`w-1.5 h-1.5 rounded-full transition-colors ${
                     i === currentStep
                       ? "w-4 bg-primary"
                       : i < currentStep

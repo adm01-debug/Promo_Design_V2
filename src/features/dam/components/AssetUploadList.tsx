@@ -113,7 +113,7 @@ export function AssetUploadList({
                   }
                 >
                   <div
-                    className="h-full bg-primary transition-all"
+                    className="h-full bg-primary transition-[width]"
                     style={{ width: `${Math.min(100, Math.max(0, e.progress))}%` }}
                   />
                 </div>

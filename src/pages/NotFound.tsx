@@ -68,7 +68,7 @@ const NotFound = () => {
                 className={
                   i === 0
                     ? "gap-2"
-                    : "gap-2 border-border hover:border-primary/40 hover:bg-muted transition-all"
+                    : "gap-2 border-border hover:border-primary/40 hover:bg-muted transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                 }
               >
                 <s.icon className={i === 0 ? "w-4 h-4" : "w-4 h-4 text-primary"} />

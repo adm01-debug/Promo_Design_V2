@@ -72,7 +72,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.03 }}
-            className="rounded-lg border border-border bg-surface-2 p-2 hover:border-primary/40 transition-all group cursor-pointer"
+            className="rounded-lg border border-border bg-surface-2 p-2 hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] group cursor-pointer"
             onClick={() => onUsePrompt(item.prompt)}
           >
             <div className="text-2xl text-center mb-1.5">{item.thumbnail}</div>

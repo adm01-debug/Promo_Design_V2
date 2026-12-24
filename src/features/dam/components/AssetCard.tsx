@@ -31,7 +31,7 @@ export function AssetCard({
       onMouseEnter={onHover}
       onMouseLeave={onHoverEnd}
       className={cn(
-        "overflow-hidden cursor-pointer hover:shadow-elevated transition-all group",
+        "overflow-hidden cursor-pointer hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] group",
         isQuickActive && "ring-2 ring-primary ring-offset-2 ring-offset-background",
         asset.is_archived && "opacity-75",
       )}

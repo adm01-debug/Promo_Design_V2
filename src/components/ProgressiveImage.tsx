@@ -103,7 +103,7 @@ const ProgressiveImage = ({
         onLoad={() => setLoaded(true)}
         className={cn(
           className,
-          "transition-[filter,opacity] duration-300",
+          "transition-[filter,opacity] duration-200",
           loaded ? "opacity-100 blur-0" : lqip ? "opacity-90 blur-[2px]" : "opacity-0",
         )}
       />

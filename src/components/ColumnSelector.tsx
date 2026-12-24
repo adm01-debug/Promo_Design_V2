@@ -112,7 +112,7 @@ export function ColumnSelector({ value, onChange, className }: ColumnSelectorPro
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  "h-9 w-9 min-w-0 p-0 relative transition-all duration-200",
+                  "h-9 w-9 min-w-0 p-0 relative transition-[color,background-color,border-color,box-shadow,transform] duration-200",
                   value === opt.value
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",

@@ -703,7 +703,7 @@ const MockupEditor = () => {
               <img
                 src={productImage}
                 alt={productName}
-                className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+                className={`w-full h-full object-contain pointer-events-none transition-opacity duration-200 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
                 draggable={false}
                 style={{
                   transform: currentView.bgRotation
@@ -885,7 +885,7 @@ const MockupEditor = () => {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setActiveView(view.id)}
-                  className={`relative shrink-0 w-[110px] rounded-lg border-2 transition-all overflow-hidden ${activeView === view.id ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/40"}`}
+                  className={`relative shrink-0 w-[110px] rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden ${activeView === view.id ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/40"}`}
                   aria-label={`Mudar para vista ${view.label}`}
                   aria-current={activeView === view.id ? "page" : undefined}
                 >

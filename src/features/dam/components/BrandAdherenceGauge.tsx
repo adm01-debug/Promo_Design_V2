@@ -50,7 +50,7 @@ export function BrandAdherenceGauge({
             strokeWidth="8"
             strokeLinecap="round"
             className={cn(
-              "fill-none transition-[stroke-dashoffset] duration-700 ease-out",
+              "fill-none transition-[stroke-dashoffset] duration-200 ease-out",
               tone.ring,
             )}
             strokeDasharray={circumference}
@@ -99,7 +99,7 @@ function BreakdownBar({ label, value, weight }: { label: string; value: number; 
       <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-muted/50">
         <div
           className={cn(
-            "h-full rounded-full transition-all duration-500",
+            "h-full rounded-full transition-[width] duration-200",
             tone.ring.replace("stroke-", "bg-"),
           )}
           style={{ width: `${value}%` }}

@@ -530,7 +530,7 @@ const EditorRightPanel = () => {
                         toast.success("Versão da IA restaurada");
                       }
                     }}
-                    className="w-full text-left p-2 rounded bg-muted/50 hover:bg-primary/5 border border-border hover:border-primary/20 transition-all group"
+                    className="w-full text-left p-2 rounded bg-muted/50 hover:bg-primary/5 border border-border hover:border-primary/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-[9px] font-bold text-primary flex items-center gap-1">
@@ -573,7 +573,7 @@ const EditorRightPanel = () => {
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
                   title={bm.desc}
-                  className={`px-2 py-1.5 rounded text-caption transition-all ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {bm.label}
                 </button>
@@ -656,7 +656,7 @@ const EditorRightPanel = () => {
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
                 title={preset.description}
-                className={`px-2 py-1.5 rounded text-caption transition-all ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {preset.label}
               </button>
@@ -720,7 +720,7 @@ const EditorRightPanel = () => {
             <button
               key={view.id}
               onClick={() => toggleApproval(view.id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all text-xs ${approvedViews.has(view.id) ? "border-green-500/40 bg-green-500/10 text-green-400" : "border-border hover:border-primary/40 text-muted-foreground"}`}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-green-500/40 bg-green-500/10 text-green-400" : "border-border hover:border-primary/40 text-muted-foreground"}`}
             >
               <span className="flex items-center gap-2">
                 <span>{view.icon}</span>
@@ -754,7 +754,7 @@ const EditorRightPanel = () => {
                 <button
                   key={fmt}
                   onClick={() => setExportFormat(fmt)}
-                  className={`px-2 py-1.5 rounded text-caption font-mono uppercase transition-all ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1.5 rounded text-caption font-mono uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {fmt}
                 </button>
@@ -776,7 +776,7 @@ const EditorRightPanel = () => {
                 <button
                   key={s}
                   onClick={() => setExportScale(s)}
-                  className={`px-1 py-1 rounded text-caption transition-all ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
+                  className={`px-1 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
                 >
                   {s}x
                 </button>
@@ -843,7 +843,7 @@ const EditorRightPanel = () => {
                       <button
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
-                        className={`px-1 py-1 rounded text-[8px] uppercase border transition-all ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
+                        className={`px-1 py-1 rounded text-[8px] uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}
                       </button>
