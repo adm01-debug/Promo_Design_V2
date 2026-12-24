@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import type { AuditFilterState } from "../components/AuditFilters";
 
 export function useAuditShortcuts({
@@ -13,7 +13,6 @@ export function useAuditShortcuts({
   setFilters: (s: AuditFilterState) => void;
   setAlertsOpen: (open: boolean) => void;
 }) {
-  const { toast } = useToast();
 
   useEffect(() => {
     let pendingG = false;
@@ -47,7 +46,7 @@ export function useAuditShortcuts({
             tableName: undefined,
             userId: undefined,
           });
-          toast({ title: "Filtros limpos" });
+          toast("Filtros limpos")
         }
         return;
       }
@@ -87,5 +86,5 @@ export function useAuditShortcuts({
       window.removeEventListener("keydown", handler);
       window.clearTimeout(pendingGTimer);
     };
-  }, [hasAnyFilter, currentOrgId, setFilters, setAlertsOpen, toast]);
+  }, [hasAnyFilter, currentOrgId, setFilters, setAlertsOpen]);
 }

@@ -19,7 +19,16 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
+vi.mock("sonner", () => {
+  const toast = Object.assign(vi.fn(), {
+    success: vi.fn(),
+    error: vi.fn(),
+    warning: vi.fn(),
+    info: vi.fn(),
+  });
+  mocks.toast.mockImplementation(toast);
+  return { toast, Toaster: () => null };
+});
 
 vi.mock("../../hooks/use-client-contacts", () => ({
   useClientContacts: () => ({

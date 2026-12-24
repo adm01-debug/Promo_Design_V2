@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useCreateAuditAlertRule } from "../hooks/use-audit-alerts";
 import type { AuditAdvancedCondition, AuditAdvancedOp } from "../hooks/use-audit-alerts";
 import type { AuditAction } from "../hooks/use-audit-log";
@@ -62,7 +62,6 @@ export function AuditAlertRuleForm({
   members,
   prefill,
 }: Props) {
-  const { toast } = useToast();
   const create = useCreateAuditAlertRule();
 
   const [name, setName] = useState("");
@@ -92,7 +91,7 @@ export function AuditAlertRuleForm({
   const handleSubmit = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      toast({ title: "Dê um nome para a regra", variant: "destructive" });
+      toast.error("Dê um nome para a regra");
       return;
     }
     try {
@@ -110,15 +109,11 @@ export function AuditAlertRuleForm({
           .map((c) => ({ ...c, key: c.key.trim(), value: c.value.trim() }))
           .filter((c) => c.key.length > 0),
       });
-      toast({ title: "Regra criada", description: trimmed });
+      toast.success("Regra criada", { description: trimmed });
       reset();
       onOpenChange(false);
     } catch (err) {
-      toast({
-        title: "Erro ao criar regra",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error("Erro ao criar regra", { description: (err as Error).message });
     }
   };
 

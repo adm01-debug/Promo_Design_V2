@@ -19,7 +19,7 @@ import {
 import { formatDistanceToNow } from "date-fns";
 import { formatBytes } from "@/lib/format";
 import { ptBR } from "date-fns/locale";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { AssetThumbnail } from "./AssetThumbnail";
 import { getAssetSignedUrl, useLatestAssetVersion, type Asset } from "../hooks/use-assets";
 import type { Client } from "@/features/clients/hooks/use-clients";
@@ -103,9 +103,9 @@ function PanelBody({
     if (!url) return;
     try {
       await navigator.clipboard.writeText(url);
-      toast({ title: "Link copiado", description: "URL temporária válida por 1 hora." });
+      toast.success("Link copiado", { description: "URL temporária válida por 1 hora." });
     } catch {
-      toast({ title: "Não foi possível copiar", variant: "destructive" });
+      toast.error("Não foi possível copiar");
     }
   };
 
@@ -219,8 +219,7 @@ function PanelBody({
                   type="button"
                   onClick={() => {
                     onApplyTag(t);
-                    toast({
-                      title: "Filtro aplicado",
+                    toast.success("Filtro aplicado", {
                       description: `Tag "${t}" adicionada aos filtros.`,
                     });
                   }}

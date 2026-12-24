@@ -35,7 +35,7 @@ import {
   ContactRound,
   MoreHorizontal,
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -57,7 +57,6 @@ const ClientsPage = () => {
   const { currentOrgId, can } = useOrganizations();
   const { clients, addClient, updateClient, deleteClient, isLoading, isError, refetch } =
     useClients(currentOrgId);
-  const { toast } = useToast();
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -102,11 +101,7 @@ const ClientsPage = () => {
         if (batch.length < CHUNK) break;
       }
       if (data.length === 0) {
-        toast({
-          title: "Sem dados",
-          description: "Cliente não tem OSs no período selecionado.",
-          variant: "destructive",
-        });
+        toast.error("Sem dados", { description: "Cliente não tem OSs no período selecionado." });
         return;
       }
       setSummaryProgress({
@@ -131,9 +126,9 @@ const ClientsPage = () => {
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
-      toast({ title: "Resumo gerado", description: `${orders.length} OS(s) incluídas.` });
+      toast.success("Resumo gerado", { description: `${orders.length} OS(s) incluídas.` });
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message });
     } finally {
       setGeneratingSummary(false);
       setSummaryProgress(null);
@@ -173,16 +168,16 @@ const ClientsPage = () => {
 
   const handleSave = async () => {
     if (!form.name.trim()) {
-      toast({ title: "Nome obrigatório", variant: "destructive" });
+      toast.error("Nome obrigatório");
       return;
     }
     try {
       if (editingId) await updateClient.mutateAsync({ id: editingId, patch: form });
       else await addClient.mutateAsync(form);
-      toast({ title: editingId ? "Cliente atualizado" : "Cliente criado" });
+      toast.success(editingId ? "Cliente atualizado" : "Cliente criado");
       setOpen(false);
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message });
     }
   };
 
@@ -190,9 +185,9 @@ const ClientsPage = () => {
     if (!confirm("Excluir este cliente?")) return;
     try {
       await deleteClient.mutateAsync(id);
-      toast({ title: "Cliente excluído" });
+      toast.success("Cliente excluído");
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message });
     }
   };
 

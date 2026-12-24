@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { format } from "date-fns";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { fetchAuditExport, type AuditFilters } from "../hooks/use-audit-log";
 import { buildAuditCsv, downloadCsv } from "../lib/audit-csv";
 
@@ -14,7 +14,6 @@ export function useAuditExport({
   userLabel: (uid: string) => string;
 }) {
   const [exporting, setExporting] = useState(false);
-  const { toast } = useToast();
 
   const handleExport = async () => {
     if (!currentOrgId) return;
@@ -32,13 +31,9 @@ export function useAuditExport({
         })),
       );
       downloadCsv(`auditoria-${format(new Date(), "yyyyMMdd-HHmm")}.csv`, csv);
-      toast({ title: "Exportado", description: `${all.length} eventos baixados.` });
+      toast.success("Exportado", { description: `${all.length} eventos baixados.` })
     } catch (err) {
-      toast({
-        title: "Erro ao exportar",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error("Erro ao exportar", { description: (err as Error).message })
     } finally {
       setExporting(false);
     }

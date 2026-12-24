@@ -19,7 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   useAuditSavedViews,
   useCreateAuditSavedView,
@@ -134,7 +134,6 @@ export function AuditSavedViewsMenu({
   currentPageSize,
   onApply,
 }: Props) {
-  const { toast } = useToast();
   const { data: views = [], isLoading } = useAuditSavedViews(organizationId);
   const create = useCreateAuditSavedView();
   const remove = useDeleteAuditSavedView();
@@ -161,20 +160,16 @@ export function AuditSavedViewsMenu({
   const handleSave = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      toast({ title: "Dê um nome para a vista", variant: "destructive" });
+      toast.error("Dê um nome para a vista");
       return;
     }
     const action = resolveSaveAction(views, saveTarget, trimmed);
     if (action.kind === "limit") {
-      toast({
-        title: "Limite atingido",
-        description: `Você já tem ${MAX_VIEWS} vistas salvas.`,
-        variant: "destructive",
-      });
+      toast.error("Limite atingido", { description: `Você já tem ${MAX_VIEWS} vistas salvas.` });
       return;
     }
     if (action.kind === "name_taken") {
-      toast({ title: "Já existe uma vista com esse nome", variant: "destructive" });
+      toast.error("Já existe uma vista com esse nome");
       return;
     }
     try {
@@ -183,22 +178,20 @@ export function AuditSavedViewsMenu({
           id: action.view.id,
           patch: { name: trimmed, filters: currentPayload },
         });
-        toast({ title: "Vista atualizada", description: trimmed });
+        toast.success("Vista atualizada", { description: trimmed });
       } else {
         await create.mutateAsync({
           organization_id: organizationId,
           name: trimmed,
           filters: currentPayload,
         });
-        toast({ title: "Vista salva", description: trimmed });
+        toast.success("Vista salva", { description: trimmed });
       }
       setName("");
       setSaveOpen(false);
     } catch (err) {
-      toast({
-        title: action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista",
+      toast.error(action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista", {
         description: (err as Error).message,
-        variant: "destructive",
       });
     }
   };
@@ -208,13 +201,9 @@ export function AuditSavedViewsMenu({
     e.stopPropagation();
     try {
       await remove.mutateAsync(v.id);
-      toast({ title: "Vista removida", description: v.name });
+      toast.success("Vista removida", { description: v.name });
     } catch (err) {
-      toast({
-        title: "Erro ao remover",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error("Erro ao remover", { description: (err as Error).message });
     }
   };
 

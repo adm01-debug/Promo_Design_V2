@@ -1241,7 +1241,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com o app no tema claro e o computador no escuro, [data-sonner-toaster] tem data-theme="light"; em /clients, salvar e errar mostram o mesmo tipo de aviso, no mesmo canto, com o X sempre visível; o comando devolve 0 Comando: `rg -l 'use-toast|ui/toaster' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' | wc -l` devolve hoje `22` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e075"></a>
 
