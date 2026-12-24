@@ -113,7 +113,7 @@ export function ActiveFiltersBar({
         >{`Modificado: ${updatedLabel}`}</FilterChip>
       )}
 
-      <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={onClearAll}>
+      <Button variant="ghost" size="xs" onClick={onClearAll}>
         Limpar tudo
       </Button>
     </div>

@@ -35,7 +35,7 @@ function renderValue(field: TrackedField, value: unknown) {
         {value.map((c, i) => (
           <div key={i} className="flex flex-col items-center gap-0.5">
             <div
-              className="w-7 h-7 rounded border border-border"
+              className="w-8 h-8 rounded border border-border"
               style={{ backgroundColor: String(c) }}
             />
             <span className="text-caption font-mono">{String(c)}</span>

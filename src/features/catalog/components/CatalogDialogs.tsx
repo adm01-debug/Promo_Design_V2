@@ -136,8 +136,8 @@ export const ProductFormDialog = ({
         <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
         </DialogClose>
-        <Button onClick={onSave} disabled={isSaving}>
-          {isSaving ? "Salvando..." : "Salvar"}
+        <Button onClick={onSave} disabled={isSaving} loading={isSaving}>
+          Salvar
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -194,8 +194,8 @@ export const CategoryDialog = ({
                 <AlertDialogTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 text-destructive"
+                    size="icon-sm"
+                    className="text-destructive"
                     aria-label={`Excluir categoria ${c.name}`}
                   >
                     <Trash2 className="w-4.5 h-4.5" />

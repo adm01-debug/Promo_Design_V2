@@ -125,7 +125,7 @@ export function SloBaselinePanel() {
             onClick={() => query.refetch()}
             disabled={query.isFetching}
             title="Atualizar"
-            className="h-7 w-7"
+            className="h-8 w-8"
             aria-label="Atualizar linha de base do SLO"
           >
             <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />

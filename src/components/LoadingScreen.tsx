@@ -28,7 +28,7 @@ const LoadingScreen = () => (
         transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
         className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow"
       >
-        <Layers className="w-7 h-7 text-primary-foreground" />
+        <Layers className="w-8 h-8 text-primary-foreground" />
       </motion.div>
     </motion.div>
 

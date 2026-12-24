@@ -136,8 +136,8 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
             {value && (
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-6 px-2 text-xs"
+                size="xs"
+
                 onClick={clear}
                 aria-label="Limpar filtro de tamanho"
               >

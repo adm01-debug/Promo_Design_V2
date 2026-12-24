@@ -64,11 +64,7 @@ export function UnusedIndexesPanel() {
           }}
           disabled={query.isFetching}
         >
-          {query.isFetching ? (
-            <Loader2 className="h-4.5 w-4.5 animate-spin" />
-          ) : (
-            <RefreshCcw className="h-4.5 w-4.5" />
-          )}
+          <RefreshCcw className="h-4.5 w-4.5" />
         </Button>
       </CardHeader>
       <CardContent>

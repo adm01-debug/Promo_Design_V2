@@ -135,9 +135,9 @@ export function MaintenanceDurationPanel() {
           </Select>
           <Button
             variant="outline"
-            size="sm"
+            size="xs"
             onClick={exportCsv}
-            className="h-7 gap-2 text-xs"
+            className="gap-2"
             title="Exporta até 1000 execuções recentes"
           >
             <Download className="h-4 w-4 shrink-0" /> CSV
@@ -148,7 +148,7 @@ export function MaintenanceDurationPanel() {
             onClick={() => query.refetch()}
             disabled={query.isFetching}
             title="Atualizar"
-            className="h-7 w-7"
+            className="h-8 w-8"
             aria-label="Atualizar duração de manutenções"
           >
             <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />

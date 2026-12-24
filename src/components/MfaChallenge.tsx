@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Shield, Loader2, ArrowLeft } from "lucide-react";
+import { Shield, ArrowLeft } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
 interface MfaChallengeProps {
@@ -96,7 +96,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
             disabled={loading || code.length < 6}
             className="w-full bg-gradient-primary"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin " /> : "Verificar Código"}
+            Verificar Código
           </Button>
           {onCancel && (
             <Button

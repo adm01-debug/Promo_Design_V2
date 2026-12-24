@@ -77,7 +77,7 @@ export function BrandPreviewCard({
                       <button
                         type="button"
                         onClick={() => copyHex(c.hex)}
-                        className="relative w-7 h-7 rounded-full border-2 border-white/30 hover:scale-110 transition-transform cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                        className="relative w-8 h-8 rounded-full border-2 border-white/30 hover:scale-110 transition-transform cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                         style={{ backgroundColor: c.hex }}
                         aria-label={`Copiar cor ${c.name || c.hex.toUpperCase()}`}
                       />

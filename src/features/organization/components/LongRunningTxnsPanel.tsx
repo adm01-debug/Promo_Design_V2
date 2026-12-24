@@ -135,11 +135,7 @@ export function LongRunningTxnsPanel() {
             />
           </div>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
-            {isFetching ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <RefreshCcw className="h-4 w-4 shrink-0" />
-            )}
+            <RefreshCcw className="h-4 w-4 shrink-0" />
           </Button>
         </div>
       </div>
@@ -230,11 +226,7 @@ export function LongRunningTxnsPanel() {
                         t.is_system ? "Backend de sistema — proteção ativa" : "Encerrar backend"
                       }
                     >
-                      {terminatingPid === t.pid ? (
-                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
-                      ) : (
-                        <Skull className="h-4.5 w-4.5" />
-                      )}
+                      <Skull className="h-4.5 w-4.5" />
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>

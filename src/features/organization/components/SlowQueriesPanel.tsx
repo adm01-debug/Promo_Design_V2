@@ -79,7 +79,7 @@ export function SlowQueriesPanel() {
             variant="outline"
             size="sm"
             onClick={() => setLimit((l) => (l === 15 ? 30 : 15))}
-            className="h-7 text-xs"
+            className="h-8 text-xs"
           >
             Top {limit}
           </Button>
@@ -88,7 +88,7 @@ export function SlowQueriesPanel() {
             size="icon"
             onClick={() => query.refetch()}
             disabled={query.isFetching}
-            className="h-7 w-7"
+            className="h-8 w-8"
             title="Atualizar"
             aria-label="Atualizar queries lentas"
           >

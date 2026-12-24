@@ -17,7 +17,6 @@ import {
   Trash2,
   Square,
   Share2,
-  Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -1077,11 +1076,7 @@ const MockupEditor = () => {
                     disabled={isCreatingApproval}
                     className="w-full"
                   >
-                    {isCreatingApproval ? (
-                      <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
-                    ) : (
-                      <Share2 className="w-4 h-4 " aria-hidden="true" />
-                    )}
+                    <Share2 className="w-4 h-4 " aria-hidden="true" />
                     Gerar link de aprovação
                   </Button>
                 </DialogFooter>

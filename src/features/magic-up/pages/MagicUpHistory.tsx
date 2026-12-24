@@ -344,8 +344,8 @@ const MagicUpHistory = () => {
             {filterFavorites && (
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                size="xs"
+                className="p-0 text-muted-foreground hover:text-foreground"
                 onClick={clearFavoritesFilter}
                 title='Limpar filtro "Somente favoritos"'
                 aria-label='Limpar filtro "Somente favoritos"'
@@ -502,8 +502,8 @@ const MagicUpHistory = () => {
                     <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/10 [@media(hover:none)]:opacity-100">
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="text-white h-8 w-8 p-0"
+                        size="xs"
+                        className="text-white p-0"
                         aria-label="Ver detalhes"
                         onClick={() => setSelectedItem(item)}
                       >
@@ -514,16 +514,16 @@ const MagicUpHistory = () => {
                       </span>
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className={`h-8 w-8 p-0 ${item.favorite ? "text-accent" : "text-white"}`}
+                        size="icon-sm"
+                        className={`p-0 ${item.favorite ? "text-accent" : "text-white"}`}
                         onClick={() => toggleFavorite(item.id)}
                       >
                         <Heart className={`w-4 h-4 ${item.favorite ? "fill-current" : ""}`} />
                       </Button>
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="text-white h-8 w-8 p-0 hover:text-destructive"
+                        size="xs"
+                        className="text-white p-0 hover:text-destructive"
                         onClick={() => handleDelete(item.id)}
                       >
                         <Trash2 className="w-4 h-4 shrink-0" />

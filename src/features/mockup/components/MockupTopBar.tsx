@@ -1,13 +1,4 @@
-import {
-  Undo2,
-  Redo2,
-  Save,
-  FileText,
-  Download,
-  Loader2,
-  ChevronDown,
-  LayoutTemplate,
-} from "lucide-react";
+import { Undo2, Redo2, Save, FileText, Download, ChevronDown, LayoutTemplate } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -74,8 +65,8 @@ const MockupTopBar = ({
         <>
           <Button
             variant="ghost"
-            size="sm"
-            className="text-xs gap-1 h-8"
+            size="xs"
+            className="gap-1"
             onClick={undo}
             disabled={historyIdx <= 0}
           >
@@ -83,8 +74,8 @@ const MockupTopBar = ({
           </Button>
           <Button
             variant="ghost"
-            size="sm"
-            className="text-xs gap-1 h-8"
+            size="xs"
+            className="gap-1"
             onClick={redo}
             disabled={historyIdx >= historyLength - 1}
           >
@@ -99,17 +90,12 @@ const MockupTopBar = ({
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
-                className="text-xs gap-2 h-8 border border-dashed border-primary/40 text-primary"
+                size="xs"
+                className="gap-2 border border-dashed border-primary/40 text-primary"
                 onClick={onSaveAsTemplate}
                 disabled={isSaving}
               >
-                {isSaving ? (
-                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                ) : (
-                  <LayoutTemplate className="w-4.5 h-4.5" />
-                )}{" "}
-                Salvar como Template
+                <LayoutTemplate className="w-4.5 h-4.5" /> Salvar como Template
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -118,30 +104,14 @@ const MockupTopBar = ({
           </Tooltip>
         </TooltipProvider>
       )}
-      <Button
-        variant="ghost"
-        size="sm"
-        className="text-xs gap-2 h-8"
-        onClick={onSave}
-        disabled={isSaving}
-      >
-        {isSaving ? (
-          <Loader2 className="w-4.5 h-4.5 animate-spin" />
-        ) : (
-          <Save className="w-4.5 h-4.5" />
-        )}{" "}
-        {draftId ? "Atualizar" : "Salvar"}
+      <Button variant="ghost" size="xs" className="gap-2" onClick={onSave} disabled={isSaving}>
+        <Save className="w-4.5 h-4.5" /> {draftId ? "Atualizar" : "Salvar"}
       </Button>
-      <Button variant="outline" size="sm" className="text-xs gap-2 h-8" onClick={onExportPdf}>
+      <Button variant="outline" size="xs" className="gap-2" onClick={onExportPdf}>
         <FileText className="w-4.5 h-4.5" /> PDF
       </Button>
-      <Button size="sm" className="text-xs gap-2 h-8" onClick={onExportPng} disabled={isExporting}>
-        {isExporting ? (
-          <Loader2 className="w-4.5 h-4.5 animate-spin" />
-        ) : (
-          <Download className="w-4.5 h-4.5" />
-        )}{" "}
-        PNG HD
+      <Button size="xs" className="gap-2" onClick={onExportPng} disabled={isExporting}>
+        <Download className="w-4.5 h-4.5" /> PNG HD
       </Button>
     </div>
   </div>

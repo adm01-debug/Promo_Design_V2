@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { ListTree, Loader2, Pencil, Trash2 } from "lucide-react";
+import { ListTree, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -92,11 +92,7 @@ export function TechniqueMapTable({
                       onClick={() => onDelete?.(entry)}
                       aria-label={`Excluir mapeamento da técnica ${entry.promo_technique}`}
                     >
-                      {busy ? (
-                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      ) : (
-                        <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      )}
+                      <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span className="ml-2">Excluir</span>
                     </Button>
                   </div>

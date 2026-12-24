@@ -1,13 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock3,
-  ListPlus,
-  Loader2,
-  RefreshCw,
-  Send,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock3, ListPlus, RefreshCw, Send } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -247,11 +239,7 @@ export function IntegrationQueueTab() {
         </div>
 
         <Button type="button" variant="outline" onClick={() => refetch()} disabled={isFetching}>
-          {isFetching ? (
-            <Loader2 className=" h-4 w-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <RefreshCw className=" h-4 w-4" aria-hidden="true" />
-          )}
+          <RefreshCw className=" h-4 w-4" aria-hidden="true" />
           Atualizar
         </Button>
       </div>

@@ -169,8 +169,8 @@ const MagicUpLeftPanel = ({
           </h3>
           <Button
             variant="ghost"
-            size="sm"
-            className="h-8 text-caption px-3 gap-2 text-primary"
+            size="xs"
+            className="gap-2 text-primary"
             onClick={applySmartPrompt}
           >
             <Wand2 className="w-4 h-4 shrink-0" /> Usar

@@ -148,7 +148,7 @@ export function SnapshotHistoryDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 h-7 text-xs">
+        <Button variant="outline" size="xs" className="gap-2">
           <LineChart className="h-4 w-4 shrink-0" />
           Ver histórico completo
         </Button>
@@ -216,7 +216,7 @@ export function SnapshotHistoryDialog() {
           </div>
 
           {hasFilters && (
-            <Button variant="ghost" size="sm" onClick={resetFilters} className="h-8 gap-2 text-xs">
+            <Button variant="ghost" size="xs" onClick={resetFilters} className="gap-2">
               <X className="h-4 w-4 shrink-0" /> Limpar
             </Button>
           )}
@@ -232,7 +232,7 @@ export function SnapshotHistoryDialog() {
               disabled={query.isFetching}
               title="Recarregar"
               aria-label="Recarregar histórico de snapshots"
-              className="h-8 w-8"
+              className="h-8 w"
             >
               <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
             </Button>

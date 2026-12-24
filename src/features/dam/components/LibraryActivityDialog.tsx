@@ -102,19 +102,19 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
           className="justify-start flex-wrap gap-1"
           size="sm"
         >
-          <ToggleGroupItem value="ALL" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="ALL" className="h-8 px-2 text-xs">
             Todos
           </ToggleGroupItem>
-          <ToggleGroupItem value="UPLOAD" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="UPLOAD" className="h-8 px-2 text-xs">
             Uploads
           </ToggleGroupItem>
-          <ToggleGroupItem value="UPDATE" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="UPDATE" className="h-8 px-2 text-xs">
             Edições
           </ToggleGroupItem>
-          <ToggleGroupItem value="ARCHIVE" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="ARCHIVE" className="h-8 px-2 text-xs">
             Arquivar/Restaurar
           </ToggleGroupItem>
-          <ToggleGroupItem value="DELETE" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="DELETE" className="h-8 px-2 text-xs">
             Removidos
           </ToggleGroupItem>
         </ToggleGroup>
@@ -162,8 +162,8 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                     <Button
                       asChild
                       variant="ghost"
-                      size="sm"
-                      className="h-7 px-2 text-xs shrink-0"
+                      size="xs"
+                      className="shrink-0"
                       title="Abrir evento de auditoria"
                     >
                       <Link to={`/audit/event/${e.id}`}>

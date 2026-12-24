@@ -184,8 +184,8 @@ export default function DamCollectionsPage() {
                     {canManage && (
                       <Button
                         variant="secondary"
-                        size="icon"
-                        className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
+                        size="icon-sm"
+                        className="absolute top-2 right-2 z-base bg-background/80 shadow-card"
                         aria-label={`Remover ${a.name} da coleção`}
                         onClick={() => handleToggleAsset(a)}
                       >
@@ -210,7 +210,6 @@ export default function DamCollectionsPage() {
                   <Images className="w-5 h-5 text-muted-foreground" />
                   Biblioteca para adicionar
                 </h2>
-                {allLoading && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
               </div>
               {allLoading ? (
                 <Card className="p-8 text-center text-muted-foreground flex items-center justify-center gap-2">
@@ -229,8 +228,8 @@ export default function DamCollectionsPage() {
                       <div key={a.id} className="relative group">
                         <Button
                           variant="secondary"
-                          size="icon"
-                          className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
+                          size="icon-sm"
+                          className="absolute top-2 right-2 z-base bg-background/80 shadow-card"
                           aria-label={`Adicionar ${a.name} à coleção`}
                           onClick={() => handleToggleAsset(a)}
                           disabled={addAsset.isPending || removeAsset.isPending}
@@ -289,8 +288,7 @@ export default function DamCollectionsPage() {
                   <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
+                      size="icon-sm"
                       aria-label={`Renomear ${c.name}`}
                       onClick={() => {
                         setRenaming({ id: c.id, name: c.name });
@@ -301,8 +299,8 @@ export default function DamCollectionsPage() {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 text-destructive"
+                      size="icon-sm"
+                      className="text-destructive"
                       aria-label={`Excluir ${c.name}`}
                       onClick={() => handleRemove(c.id, c.name)}
                     >
@@ -367,7 +365,6 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleCreate} disabled={!createName.trim() || create.isPending}>
-              {create.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Criar
             </Button>
           </DialogFooter>
@@ -395,7 +392,6 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleRename} disabled={!renameName.trim() || rename.isPending}>
-              {rename.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>

@@ -172,9 +172,9 @@ export function AssetListView({
                 <TableCell className="text-right">
                   {a.is_archived ? (
                     <Button
-                      size="sm"
+                      size="xs"
                       variant="outline"
-                      className="h-7 gap-1 text-xs"
+                      className="gap-1"
                       onClick={(e) => {
                         e.stopPropagation();
                         onRestore(a);

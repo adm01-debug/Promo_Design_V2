@@ -1,18 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  Plus,
-  Copy,
-  Wand2,
-  Pencil,
-  Trash2,
-  Loader2,
-  AlertCircle,
-  Check,
-  X,
-  BookOpen,
-} from "lucide-react";
+import { Plus, Copy, Wand2, Pencil, Trash2, AlertCircle, Check, X, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";
@@ -248,14 +237,14 @@ const MagicUpPrompts = () => {
               onChange={(e) => setForm({ ...form, tags: e.target.value })}
             />
           </div>
-          <Button type="submit" size="sm" className="gap-2" disabled={!formReady || saving}>
-            {saving ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" />
-            ) : editing ? (
-              <Check className="w-4.5 h-4.5" />
-            ) : (
-              <Plus className="w-4.5 h-4.5" />
-            )}
+          <Button
+            loading={saving}
+            type="submit"
+            size="sm"
+            className="gap-2"
+            disabled={!formReady || saving}
+          >
+            {editing ? <Check className="w-4.5 h-4.5" /> : <Plus className="w-4.5 h-4.5" />}
             {editing ? "Salvar alterações" : "Criar prompt"}
           </Button>
         </form>
@@ -337,8 +326,7 @@ const MagicUpPrompts = () => {
                   <div className="flex gap-1 shrink-0">
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
+                      size="icon-sm"
                       title="Editar"
                       onClick={() => startEdit(p as MagicUpPrompt)}
                     >
@@ -347,8 +335,8 @@ const MagicUpPrompts = () => {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10"
+                      size="icon-sm"
+                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(p.id, node);
@@ -367,16 +355,16 @@ const MagicUpPrompts = () => {
               </p>
               <div className="flex gap-2 mt-auto">
                 <Button
-                  size="sm"
-                  className="h-7 text-xs gap-1 bg-gradient-primary text-primary-foreground"
+                  size="xs"
+                  className="gap-1 bg-gradient-primary text-primary-foreground"
                   onClick={() => applyPrompt(p.prompt)}
                 >
                   <Wand2 className="w-4 h-4 shrink-0" /> Usar
                 </Button>
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="h-7 text-xs gap-1"
+                  size="xs"
+                  className="gap-1"
                   onClick={() => {
                     void navigator.clipboard.writeText(p.prompt);
                     toast.success("Prompt copiado");
@@ -437,7 +425,6 @@ const MagicUpPrompts = () => {
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >
-                {remove.isPending && <Loader2 className="w-4.5 h-4.5 animate-spin" />}
                 Excluir
               </Button>
             </div>

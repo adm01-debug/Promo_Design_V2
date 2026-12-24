@@ -175,8 +175,8 @@ const MockupTemplates = () => {
                   <div className="flex gap-1 mt-2">
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-7 text-xs gap-1"
+                      size="xs"
+                      className="gap-1"
                       onClick={(e) => {
                         e.stopPropagation();
                         void handleClone(t.id);
@@ -186,8 +186,8 @@ const MockupTemplates = () => {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-7 text-xs gap-1 text-destructive"
+                      size="xs"
+                      className="gap-1 text-destructive"
                       onClick={(e) => {
                         e.stopPropagation();
                         setDeleteId(t.id);

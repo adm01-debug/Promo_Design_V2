@@ -9,9 +9,9 @@ const ThemeToggle = () => {
   return (
     <Button
       variant="ghost"
-      size="sm"
+      size="xs"
       onClick={toggleTheme}
-      className="h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 p-0 text-muted-foreground hover:text-foreground"
+      className="[@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 p-0 text-muted-foreground hover:text-foreground"
       title={rotulo}
       aria-label={rotulo}
     >

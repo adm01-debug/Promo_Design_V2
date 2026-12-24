@@ -69,9 +69,9 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
                 <Button
                   key={level}
                   type="button"
-                  size="sm"
+                  size="xs"
                   variant={zoom === level ? "default" : "outline"}
-                  className="h-7 px-2 text-xs"
+
                   onClick={() => {
                     setZoom(level);
                     setIframeLoading(true);
