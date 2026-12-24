@@ -86,5 +86,5 @@ export function useAuditShortcuts({
       window.removeEventListener("keydown", handler);
       window.clearTimeout(pendingGTimer);
     };
-  }, [hasAnyFilter, currentOrgId, setFilters, setAlertsOpen, toast]);
+  }, [hasAnyFilter, currentOrgId, setFilters, setAlertsOpen]);
 }

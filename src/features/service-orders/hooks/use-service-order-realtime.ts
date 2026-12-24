@@ -41,7 +41,7 @@ export function useServiceOrderRealtime() {
         toast(`OS ${row.os_number} atualizada`, { description: `${row.product_name} → ${statusLabel}` })
       }
     }
-  }, [user, queryClient, toast]);
+  }, [user, queryClient]);
 
   useVisibilityPolling(poll, POLL_INTERVAL, !!user, "Service Orders");
 }
