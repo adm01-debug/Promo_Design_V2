@@ -156,6 +156,9 @@ const CharacterStudio = () => {
   const filteredChars = characters.filter((c) =>
     c.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
+  const atual = isCreating
+    ? null
+    : (characters.find((c) => c.id === selectedChar?.id) ?? filteredChars[0] ?? null);
   const deleteChar = (id: string) => {
     removeCharacter(id);
     if (selectedChar?.id === id) setSelectedChar(null);
@@ -202,7 +205,7 @@ const CharacterStudio = () => {
         </div>
         <div className="flex items-center gap-2">
           <span className="text-caption font-mono text-muted-foreground">
-            {characters.length} personagens
+            {characters.length} {characters.length === 1 ? "personagem" : "personagens"}
           </span>
           <Button size="sm" className="text-xs gap-1.5 h-8" onClick={() => setIsCreating(true)}>
             <Plus className="w-3.5 h-3.5" /> Novo Personagem
@@ -236,10 +239,10 @@ const CharacterStudio = () => {
                 }}
                 role="button"
                 tabIndex={0}
-                className={`w-full rounded-xl border-2 p-3 text-left transition-all cursor-pointer ${selectedChar?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
+                className={`w-full rounded-xl border-2 p-3 text-left transition-all cursor-pointer ${atual?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
               >
                 <div className="flex items-start gap-3">
-                  <div className="text-3xl">{char.avatar}</div>
+                  <div className="text-2xl leading-none">{char.avatar}</div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <span
@@ -313,9 +316,9 @@ const CharacterStudio = () => {
                 outfitOptions={OUTFIT_OPTIONS}
                 poseOptions={POSE_OPTIONS}
               />
-            ) : selectedChar ? (
+            ) : atual ? (
               <motion.div
-                key={selectedChar.id}
+                key={atual.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -323,16 +326,16 @@ const CharacterStudio = () => {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-20 h-20 rounded-2xl bg-muted border-2 border-border flex items-center justify-center text-5xl">
-                      {selectedChar.avatar}
+                    <div className="w-16 h-16 rounded-2xl bg-muted border-2 border-border flex items-center justify-center text-2xl">
+                      {atual.avatar}
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-foreground">{selectedChar.name}</h2>
+                      <h2 className="text-lg font-bold text-foreground">{atual.name}</h2>
                       <span className="text-xs text-primary font-mono">
-                        {CHARACTER_STYLES.find((s) => s.id === selectedChar.style)?.label}
+                        {CHARACTER_STYLES.find((s) => s.id === atual.style)?.label}
                       </span>
                       <div className="flex gap-1.5 mt-2 flex-wrap">
-                        {selectedChar.traits.map((t) => (
+                        {atual.traits.map((t) => (
                           <span
                             key={t}
                             className="text-[9px] px-2 py-0.5 rounded-full bg-primary/10 text-primary"
@@ -349,7 +352,7 @@ const CharacterStudio = () => {
                       size="sm"
                       className="h-8 text-xs gap-1"
                       onClick={() => {
-                        navigator.clipboard.writeText(generatePrompt(selectedChar));
+                        navigator.clipboard.writeText(generatePrompt(atual));
                         toast.success("Prompt do personagem copiado!");
                       }}
                     >
@@ -359,7 +362,7 @@ const CharacterStudio = () => {
                       variant="ghost"
                       size="sm"
                       className="h-8 text-xs text-destructive gap-1"
-                      onClick={() => deleteChar(selectedChar.id)}
+                      onClick={() => deleteChar(atual.id)}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>
@@ -370,7 +373,7 @@ const CharacterStudio = () => {
                     Prompt Gerado Automaticamente
                   </label>
                   <p className="text-xs text-foreground leading-relaxed font-mono">
-                    {generatePrompt(selectedChar)}
+                    {generatePrompt(atual)}
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -379,7 +382,7 @@ const CharacterStudio = () => {
                       Figurinos
                     </label>
                     <div className="space-y-1">
-                      {selectedChar.outfits.map((o) => (
+                      {atual.outfits.map((o) => (
                         <div
                           key={o}
                           className="flex items-center gap-2 text-xs text-foreground bg-muted rounded-lg px-3 py-2"
@@ -394,7 +397,7 @@ const CharacterStudio = () => {
                       Poses com Produto
                     </label>
                     <div className="space-y-1">
-                      {selectedChar.poses.map((p) => (
+                      {atual.poses.map((p) => (
                         <div
                           key={p}
                           className="flex items-center gap-2 text-xs text-foreground bg-muted rounded-lg px-3 py-2"
@@ -409,19 +412,19 @@ const CharacterStudio = () => {
                   <Button
                     variant="outline"
                     className="gap-2 text-xs"
-                    onClick={() => void handleGeneratePhoto(selectedChar)}
+                    onClick={() => void handleGeneratePhoto(atual)}
                   >
                     <Camera className="w-4 h-4" /> Gerar Foto
                   </Button>
                   <Button
                     className="gap-2 text-xs bg-gradient-to-r from-primary to-secondary text-white border-none"
-                    onClick={() => handleUseInVideo(selectedChar)}
+                    onClick={() => handleUseInVideo(atual)}
                   >
                     <Video className="w-4 h-4" /> Usar no Vídeo
                   </Button>
                 </div>
               </motion.div>
-            ) : (
+            ) : characters.length === 0 ? (
               <motion.div
                 key="empty"
                 initial={{ opacity: 0 }}
@@ -429,7 +432,9 @@ const CharacterStudio = () => {
                 className="flex-1 flex flex-col items-center justify-center text-center p-8"
               >
                 <User className="w-16 h-16 text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">Character Studio</h3>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  Nenhum personagem ainda
+                </h3>
                 <p className="text-sm text-muted-foreground max-w-md mb-6">
                   Crie personagens consistentes que interagem com seus produtos em diferentes
                   cenários.
@@ -438,6 +443,10 @@ const CharacterStudio = () => {
                   <Plus className="w-4 h-4" /> Criar Primeiro Personagem
                 </Button>
               </motion.div>
+            ) : (
+              <p key="sem-resultado" className="m-auto text-sm text-muted-foreground">
+                Nenhum personagem com esse nome.
+              </p>
             )}
           </AnimatePresence>
         </div>
