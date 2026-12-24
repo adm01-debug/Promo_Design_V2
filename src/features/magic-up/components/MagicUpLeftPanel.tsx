@@ -67,15 +67,18 @@ const MagicUpLeftPanel = ({
             <p className="text-xs font-semibold text-foreground truncate">{selectedProduct.name}</p>
             <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Remover produto"
             onClick={() => {
               setSelectedProduct(null);
               setPrompt("");
             }}
-            className="p-1 rounded text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground"
           >
-            <X className="w-4.5 h-4.5" />
-          </button>
+            <X className="w-4.5 h-4.5" aria-hidden="true" />
+          </Button>
         </div>
       ) : (
         <Button
@@ -129,7 +132,9 @@ const MagicUpLeftPanel = ({
       <div className="grid grid-cols-2 gap-2">
         {[...STYLE_OPTIONS, ...customStyles].map((style) =>
           "prompt" in style && style.prompt ? (
-            <button
+            <Button
+              variant="outline"
+              size="xs"
               key={style.id}
               onClick={() => {
                 setSelectedStyle(style.id);
@@ -143,9 +148,11 @@ const MagicUpLeftPanel = ({
               }`}
             >
               {style.emoji} {style.label}
-            </button>
+            </Button>
           ) : (
-            <button
+            <Button
+              variant="outline"
+              size="xs"
               key={style.id}
               onClick={() => setSelectedStyle(style.id)}
               className={`px-2 py-1 rounded-md text-xs text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
@@ -155,7 +162,7 @@ const MagicUpLeftPanel = ({
               }`}
             >
               {style.emoji} {style.label}
-            </button>
+            </Button>
           ),
         )}
       </div>
