@@ -99,7 +99,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768 e 1920x1080, `document.documentElement.scrollHeight === innerHeight` nas 14 telas de altura cheia e na lista de OS sem nenhuma ordem. No painel de OS sem nenhuma ordem a igualdade vale a 1920x1080; a 1366x768 ele rola só porque o próprio conteúdo passa da janela. O menu mede 240 px aberto e 64 px recolhido, e a borda esquerda do conteúdo encosta nele nos dois casos. Comando: `grep -rhoE '(min-)?h-screen' src/features/video src/features/magic-up src/features/service-orders src/features/mockup/pages/MockupNew.tsx src/features/mockup/pages/MockupEditor.tsx src/pages/Settings.tsx src/pages/ArchitectureDocs.tsx | wc -l` devolve hoje `18` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e004"></a>
 

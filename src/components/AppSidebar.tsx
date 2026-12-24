@@ -1,6 +1,7 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
 import { useServiceOrders } from "@/features/service-orders";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -126,6 +127,25 @@ const modules = [
   },
 ];
 
+/** Caminhos que a tela aberta ocupa no menu (ordem do mais específico ao mais genérico). */
+const ALIAS_PATH: Record<string, string> = {
+  "/mockup/service-order": "/mockup/service-orders",
+  "/mockup/editor": "/mockup/drafts",
+};
+
+const casaCaminho = (pathname: string, path: string) =>
+  pathname === path || (path !== "/" && pathname.startsWith(path + "/"));
+
+/** Item do menu que representa a tela aberta: em caso de empate vence o caminho mais longo. */
+function itemAtivo(pathname: string, candidatos: string[]): string | null {
+  const alvo = ALIAS_PATH[pathname] ?? pathname;
+  let melhor: string | null = null;
+  for (const c of candidatos) {
+    if (casaCaminho(alvo, c) && (!melhor || c.length > melhor.length)) melhor = c;
+  }
+  return melhor;
+}
+
 interface AppSidebarProps {
   onCollapseChange?: (collapsed: boolean) => void;
   /** Dentro da gaveta do celular: sempre aberta e sem o botão de recolher */
@@ -139,11 +159,24 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   const [collapsed, setCollapsedState] = useState(false);
 
   const [expandedModule, setExpandedModule] = useState<string | null>(() => {
-    if (location.pathname.startsWith("/magicup")) return "magicup";
-    if (location.pathname.startsWith("/video")) return "video";
-    if (location.pathname === "/" || location.pathname.startsWith("/dashboard")) return "dashboard";
-    return "mockup";
+    const mod = modules.find((m) => itemAtivo(location.pathname, m.children.map((c) => c.path)));
+    return mod ? mod.id : null;
   });
+  const ativoRef = useRef<HTMLAnchorElement | null>(null);
+
+  // Abre o módulo da tela aberta quando a navegação muda de módulo, sem fechar o que a pessoa abriu
+  useEffect(() => {
+    const mod = modules.find((m) => itemAtivo(location.pathname, m.children.map((c) => c.path)));
+    if (mod) setExpandedModule(mod.id);
+  }, [location.pathname]);
+
+  // Traz o item ativo à vista depois da animação de abertura (200 ms)
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      ativoRef.current?.scrollIntoView({ block: "nearest" });
+    }, 220);
+    return () => window.clearTimeout(t);
+  }, [location.pathname, expandedModule, collapsed]);
 
   // Badge counts (sobre o conjunto completo de ordens, não só a 1ª página)
   const { orders } = useServiceOrders({ fetchAll: true });
@@ -166,7 +199,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   };
 
   const ModuleButton = ({ mod }: { mod: (typeof modules)[0] }) => {
-    const isActive = location.pathname.startsWith(mod.path);
+    const isActive = mod.children.some((c) => itemAtivo(location.pathname, [c.path]));
     const isExpanded = expandedModule === mod.id && !collapsed;
     const btn = (
       <button
@@ -287,10 +320,15 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                       role="list"
                     >
                       {mod.children.map((child) => {
-                        const childActive = location.pathname === child.path;
+                        const itemMaisLongo = itemAtivo(
+                          location.pathname,
+                          mod.children.map((c) => c.path),
+                        );
+                        const childActive = itemMaisLongo === child.path;
                         return (
                           <li key={child.path}>
                             <Link
+                              ref={childActive ? ativoRef : undefined}
                               to={child.path}
                               aria-current={childActive ? "page" : undefined}
                               className={`relative flex items-center gap-2.5 px-3 py-2 [@media(pointer:coarse)]:min-h-11 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
@@ -385,50 +423,80 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
           </Tooltip>
         </div>
 
-        <Link
+        <NavLink
+          end
           to="/settings"
           aria-label="Configurações"
-          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className={({ isActive }) =>
+            cn(
+              "flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
+            )
+          }
         >
           <Settings className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Configurações</span>}
-        </Link>
+        </NavLink>
 
-        <Link
+        <NavLink
+          end
           to="/organization"
           aria-label="Organização"
-          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className={({ isActive }) =>
+            cn(
+              "flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
+            )
+          }
         >
           <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Organização</span>}
-        </Link>
+        </NavLink>
 
-        <Link
+        <NavLink
+          end
           to="/integrations"
           aria-label="Integrações"
-          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className={({ isActive }) =>
+            cn(
+              "flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
+            )
+          }
         >
           <Webhook className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Integrações</span>}
-        </Link>
+        </NavLink>
 
-        <Link
+        <NavLink
+          end
           to="/audit"
           aria-label="Trilha de auditoria"
-          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className={({ isActive }) =>
+            cn(
+              "flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
+            )
+          }
         >
           <ScrollText className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Auditoria</span>}
-        </Link>
+        </NavLink>
 
-        <Link
+        <NavLink
+          end
           to="/docs"
           aria-label="Documentação técnica"
-          className="flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className={({ isActive }) =>
+            cn(
+              "flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
+            )
+          }
         >
           <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Documentação</span>}
-        </Link>
+        </NavLink>
 
         <AlertDialog>
           <AlertDialogTrigger asChild>
