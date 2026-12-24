@@ -28,7 +28,6 @@ const currency = (v: number) =>
 const compact = (n: number) =>
   new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 
-
 const DashboardAnalyticsPage = () => {
   const { currentOrgId } = useOrganizations();
   const { data, isLoading, refetch } = useAnalytics(currentOrgId);

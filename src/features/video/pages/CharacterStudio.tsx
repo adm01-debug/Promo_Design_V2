@@ -275,7 +275,7 @@ const CharacterStudio = () => {
                         className="inline-flex p-0.5 cursor-pointer"
                       >
                         <Heart
-                          className={`w-4.5 h-4.5 ${char.favorite ? "fill-red-500 text-red-500" : "text-muted-foreground"}`}
+                          className={`w-4.5 h-4.5 ${char.favorite ? "fill-accent text-accent" : "text-muted-foreground"}`}
                         />
                       </span>
                     </div>

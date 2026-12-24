@@ -156,7 +156,7 @@ const MagicUpStyles = () => {
                 aria-describedby={slugError ? "style-slug-error" : undefined}
               />
               {slugError && (
-                <p id="style-slug-error" className="text-caption text-red-500">
+                <p id="style-slug-error" className="text-caption text-destructive">
                   {slugError}
                 </p>
               )}
@@ -197,7 +197,7 @@ const MagicUpStyles = () => {
               }
             />
             {form.prompt && form.prompt.trim().length < 3 && (
-              <p id="style-prompt-error" className="text-caption text-red-500">
+              <p id="style-prompt-error" className="text-caption text-destructive">
                 Mínimo de 3 caracteres
               </p>
             )}
@@ -284,7 +284,7 @@ const MagicUpStyles = () => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-7 w-7 text-red-500 hover:text-red-600 hover:bg-red-500/10"
+                      className="h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(style.id, node);
@@ -351,7 +351,7 @@ const MagicUpStyles = () => {
         >
           <div className="rounded-xl border border-border bg-card p-6 max-w-sm w-full shadow-elevated">
             <div className="flex items-start gap-3 mb-3">
-              <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
               <div>
                 <h3
                   id="confirm-delete-title"
