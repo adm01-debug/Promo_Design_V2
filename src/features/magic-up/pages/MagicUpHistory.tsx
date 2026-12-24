@@ -566,7 +566,10 @@ const MagicUpHistory = () => {
                   </div>
                   <div className="p-3">
                     {item.productName && (
-                      <p className="text-caption text-primary font-mono mb-1 line-clamp-2">
+                      <p
+                        className="text-caption text-primary font-mono mb-1 line-clamp-2"
+                        title={item.productName}
+                      >
                         {item.productName}
                       </p>
                     )}

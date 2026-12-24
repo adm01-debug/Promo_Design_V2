@@ -341,7 +341,12 @@ const MagicUpPrompts = () => {
                   <span className="text-caption font-mono uppercase text-primary bg-primary/10 px-2 py-0.5 rounded">
                     {p.category}
                   </span>
-                  <h3 className="text-sm font-semibold text-foreground mt-2 truncate">{p.title}</h3>
+                  <h3
+                    className="text-sm font-semibold text-foreground mt-2 line-clamp-2"
+                    title={p.title}
+                  >
+                    {p.title}
+                  </h3>
                 </div>
                 {p.isCustom && (
                   <div className="flex gap-1 shrink-0">

@@ -175,7 +175,10 @@ const MockupCompare = () => {
           {[left, right].map((d, i) => (
             <div key={i} className="rounded-xl border border-border bg-card p-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-foreground truncate">
+                <h3
+                  className="text-sm font-semibold text-foreground line-clamp-2"
+                  title={`${i === 0 ? "Versão A" : "Versão B"} — ${d?.name ?? "Sem seleção"}`}
+                >
                   {i === 0 ? "Versão A" : "Versão B"} — {d?.name ?? "Sem seleção"}
                 </h3>
                 {d?.isTemplate && (

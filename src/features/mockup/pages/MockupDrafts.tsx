@@ -46,7 +46,6 @@ const MockupDrafts = () => {
     }
   };
 
-
   const dailyDraftData = useMemo(() => {
     const map: Record<string, number> = {};
     const now = new Date();
@@ -170,16 +169,27 @@ const MockupDrafts = () => {
                   )}
                 </div>
                 <div className="p-3">
-                  <h3 className="text-sm font-semibold text-foreground truncate">{draft.name}</h3>
+                  <h3
+                    className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
+                    title={draft.name}
+                  >
+                    {draft.name}
+                  </h3>
                   {draft.productName && (
-                    <p className="text-caption text-muted-foreground line-clamp-2">
+                    <p
+                      className="text-caption text-muted-foreground line-clamp-2 truncate"
+                      title={draft.productName}
+                    >
                       {draft.productName}
                     </p>
                   )}
                   <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
                     <Clock className="w-3 h-3" />
                     <span title={formatDateTimeBr(draft.updatedAt)}>
-                      {formatDistanceToNow(new Date(draft.updatedAt), { addSuffix: true, locale: ptBR })}
+                      {formatDistanceToNow(new Date(draft.updatedAt), {
+                        addSuffix: true,
+                        locale: ptBR,
+                      })}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1 mt-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">

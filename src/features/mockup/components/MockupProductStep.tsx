@@ -91,14 +91,21 @@ const MockupProductStep = ({
                     }}
                   />
                   {product.allows_personalization && (
-                    <span className="absolute top-1 right-1 text-[8px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded font-mono">
-                      PERS
+                    <span className="absolute top-1 right-1 text-xs bg-background/90 text-foreground border border-border px-2 py-0.5 rounded-md font-medium">
+                      Personalizável
                     </span>
                   )}
                 </div>
                 <div className="p-2 bg-card">
-                  <h3 className="text-xs font-semibold text-foreground truncate">{product.name}</h3>
-                  <p className="text-caption text-muted-foreground truncate">{product.sku}</p>
+                  <h3
+                    className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
+                    title={product.name}
+                  >
+                    {product.name}
+                  </h3>
+                  <p className="text-caption text-muted-foreground truncate" title={product.sku}>
+                    {product.sku}
+                  </p>
                 </div>
               </button>
             ))}

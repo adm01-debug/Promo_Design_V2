@@ -3,7 +3,7 @@ import {
   Grid3X3,
   Ruler,
   AlignCenter,
-  Maximize,
+  Crosshair,
   FlipHorizontal,
   FlipVertical,
   RotateCw,
@@ -154,7 +154,7 @@ const MockupCanvas = ({
             title="Centralizar logo"
             aria-label="Centralizar logo"
           >
-            <Maximize className="w-4 h-4" />
+            <Crosshair className="w-4 h-4" />
           </button>
           <button
             onClick={() => setPlacement((p) => ({ ...p, flipH: !p.flipH }))}

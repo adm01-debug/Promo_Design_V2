@@ -404,7 +404,10 @@ const VideoCinema = () => {
                       <span className="text-caption font-semibold text-foreground line-clamp-2">
                         {setup.label}
                       </span>
-                      <span className="text-[8px] text-muted-foreground block truncate">
+                      <span
+                        className="text-[8px] text-muted-foreground block truncate"
+                        title={setup.desc}
+                      >
                         {setup.desc}
                       </span>
                     </div>

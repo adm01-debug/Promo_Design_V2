@@ -3,14 +3,12 @@ import {
   Download,
   FileText,
   Loader2,
-  ChevronLeft,
   FileDown,
   PlusCircle,
   PanelRight,
   Share2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface EditorTopBarProps {
@@ -40,8 +38,6 @@ const EditorTopBar = ({
   isSaving,
   isCreatingApproval,
 }: EditorTopBarProps) => {
-  const navigate = useNavigate();
-
   return (
     <TooltipProvider>
       <div
@@ -49,16 +45,6 @@ const EditorTopBar = ({
         role="banner"
       >
         <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8 text-xs gap-1"
-            onClick={() => navigate(-1)}
-            aria-label="Voltar para página anterior"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" /> Voltar
-          </Button>
-          <div className="w-px h-5 bg-border" aria-hidden="true" />
           <h1 className="text-sm font-semibold text-foreground">Editor Multivistas</h1>
           <span
             className="text-xs text-muted-foreground font-mono"
@@ -100,7 +86,7 @@ const EditorTopBar = ({
                 className="text-xs gap-1.5 h-8 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
                 onClick={onOpenServiceOrder}
               >
-                <PlusCircle className="w-3.5 h-3.5 text-success" /> CRIAR O.S.
+                <PlusCircle className="w-3.5 h-3.5 text-success" /> Criar OS
               </Button>
             </TooltipTrigger>
             <TooltipContent>Importar dados para Ordem de Serviço</TooltipContent>
@@ -114,7 +100,7 @@ const EditorTopBar = ({
                 className="text-xs gap-1.5 h-8"
                 onClick={onExportPdf}
               >
-                <FileText className="w-3.5 h-3.5" /> PDF APROVAÇÃO
+                <FileText className="w-3.5 h-3.5" /> PDF de aprovação
               </Button>
             </TooltipTrigger>
             <TooltipContent>Gerar PDF para aprovação do cliente</TooltipContent>
@@ -134,7 +120,7 @@ const EditorTopBar = ({
                 ) : (
                   <Share2 className="w-3.5 h-3.5" />
                 )}{" "}
-                APROVAR CLIENTE
+                Enviar para aprovação
               </Button>
             </TooltipTrigger>
             <TooltipContent>Gerar link público para o cliente aprovar o mockup</TooltipContent>
@@ -148,7 +134,7 @@ const EditorTopBar = ({
                 className="text-xs gap-1.5 h-8"
                 onClick={onExportArt}
               >
-                <FileDown className="w-3.5 h-3.5" /> ARTE FINAL
+                <FileDown className="w-3.5 h-3.5" /> Arte final
               </Button>
             </TooltipTrigger>
             <TooltipContent>Exportar PDF técnico para produção</TooltipContent>
