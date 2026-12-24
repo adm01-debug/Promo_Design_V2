@@ -229,7 +229,7 @@ describe("IntegrationQueueTab", () => {
     renderTab();
 
     expect(screen.getByRole("button", { name: "Novo mapeamento" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Editar mapeamento da tecnica laser co2" }));
+    fireEvent.click(screen.getByRole("button", { name: "Editar mapeamento da técnica laser co2" }));
 
     expect(fieldValue("Técnica no Fast Gravações")).toBe("laser");
     fireEvent.change(screen.getByLabelText("Técnica no Fast Gravações"), {
@@ -257,7 +257,7 @@ describe("IntegrationQueueTab", () => {
     renderTab();
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Excluir mapeamento da tecnica laser co2" }),
+      screen.getByRole("button", { name: "Excluir mapeamento da técnica laser co2" }),
     );
 
     expect(deleteMutate).not.toHaveBeenCalled();
