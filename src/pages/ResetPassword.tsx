@@ -63,7 +63,7 @@ const ResetPassword = () => {
           <div className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center mx-auto mb-4 shadow-glow">
             <Layers className="w-7 h-7 text-primary-foreground" />
           </div>
-          <h1 className="text-xl font-display font-bold text-foreground">Redefinir senha</h1>
+          <h1 className="text-xl font-display font-semibold text-foreground">Redefinir senha</h1>
         </div>
         <div className="bg-card border border-border rounded-lg p-6">
           {success ? (

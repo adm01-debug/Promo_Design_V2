@@ -72,7 +72,7 @@ function StatCard({ icon, label, value, tone, hint }: StatCardProps) {
           <p className="text-caption uppercase tracking-wider text-muted-foreground font-mono">
             {label}
           </p>
-          <p className="text-2xl font-bold tabular-nums">{value}</p>
+          <p className="text-2xl font-semibold tabular-nums">{value}</p>
           {hint && <p className="text-caption text-muted-foreground truncate">{hint}</p>}
         </div>
         <div className={`shrink-0 ${TONE_ICON[tone]}`} aria-hidden>

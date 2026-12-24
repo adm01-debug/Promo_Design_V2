@@ -329,7 +329,7 @@ const CharacterStudio = () => {
                       {atual.avatar}
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-foreground">{atual.name}</h2>
+                      <h2 className="text-lg font-semibold text-foreground">{atual.name}</h2>
                       <span className="text-xs text-primary ">
                         {CHARACTER_STYLES.find((s) => s.id === atual.style)?.label}
                       </span>

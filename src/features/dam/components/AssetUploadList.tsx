@@ -68,7 +68,7 @@ export function AssetUploadList({
             ) : e.kind === "ai" || e.kind === "psd" ? (
               <div className="w-10 h-10 rounded bg-muted flex flex-col items-center justify-center">
                 <FileType className="w-4 h-4 text-muted-foreground" />
-                <span className="text-caption font-bold text-muted-foreground uppercase mt-0.5">
+                <span className="text-caption font-semibold text-muted-foreground uppercase mt-0.5">
                   {e.kind}
                 </span>
               </div>

@@ -48,13 +48,13 @@ export function BrandPreviewCard({
               <AssetThumbnail asset={logo} className="w-full h-full" />
             </div>
           ) : (
-            <div className="w-20 h-20 rounded-lg bg-white/10 flex items-center justify-center text-2xl font-bold flex-shrink-0">
+            <div className="w-20 h-20 rounded-lg bg-white/10 flex items-center justify-center text-2xl font-semibold flex-shrink-0">
               {clientName.charAt(0).toUpperCase()}
             </div>
           )}
           <div className="flex-1 min-w-0">
             <div
-              className="text-2xl font-bold break-words"
+              className="text-2xl font-semibold break-words"
               style={{
                 fontFamily: `"${headingFont}", sans-serif`,
                 visibility: allReady ? "visible" : "hidden",
@@ -99,7 +99,7 @@ export function BrandPreviewCard({
           <div>
             <div className="text-xs uppercase text-muted-foreground mb-2">Tipografia</div>
             <div
-              className="text-2xl font-bold"
+              className="text-2xl font-semibold"
               style={{ fontFamily: `"${headingFont}", sans-serif` }}
             >
               {headingFont}

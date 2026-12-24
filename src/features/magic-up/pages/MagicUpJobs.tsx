@@ -119,7 +119,7 @@ const MagicUpJobs = () => {
                   : "border-border bg-card hover:border-primary/30"
               }`}
             >
-              <p className="text-base font-bold text-foreground">{counts[s]}</p>
+              <p className="text-base font-semibold text-foreground">{counts[s]}</p>
               <p className="text-caption text-muted-foreground">
                 {STATUS_FILTERS.find((f) => f.value === s)?.label}
               </p>

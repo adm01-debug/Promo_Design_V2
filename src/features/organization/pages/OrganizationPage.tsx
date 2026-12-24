@@ -96,7 +96,7 @@ const OrganizationPage = () => {
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground flex items-center gap-2">
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground flex items-center gap-2">
             <Building2 className="w-5 h-5" /> Organizações
           </h1>
           <p className="text-muted-foreground">Gerencie workspaces, membros e papéis.</p>

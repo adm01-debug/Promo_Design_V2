@@ -57,7 +57,7 @@ const DashboardAnalyticsPage = () => {
 
   const header = (
     <header>
-      <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground tracking-tight flex items-center gap-2">
+      <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground tracking-tight flex items-center gap-2">
         <BarChart3 className="w-5 h-5 text-primary" aria-hidden="true" />
         Analytics de uso
       </h1>
@@ -133,7 +133,7 @@ const DashboardAnalyticsPage = () => {
                 {c.icon}
                 {c.label}
               </div>
-              <div className="mt-1 text-2xl font-bold font-display text-foreground tabular-nums">
+              <div className="mt-1 text-2xl font-semibold font-display text-foreground tabular-nums">
                 {c.value}
                 {c.suffix}
               </div>

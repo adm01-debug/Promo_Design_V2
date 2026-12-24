@@ -404,7 +404,7 @@ const EditorRightPanel = () => {
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-1.5 text-primary">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span className="text-caption font-bold uppercase tracking-wider">
+                <span className="text-caption font-semibold uppercase tracking-wider">
                   Sugestão de IA
                 </span>
               </div>
@@ -435,7 +435,7 @@ const EditorRightPanel = () => {
                     <span className="text-muted-foreground line-through">
                       {Math.round(currentPlacement.x)}, {Math.round(currentPlacement.y)}
                     </span>
-                    <span className="text-primary font-bold">
+                    <span className="text-primary font-semibold">
                       {Math.round(suggestedPlacement.placement.x)},{" "}
                       {Math.round(suggestedPlacement.placement.y)}
                     </span>
@@ -449,7 +449,7 @@ const EditorRightPanel = () => {
                     <span className="text-muted-foreground line-through">
                       {Math.round(currentPlacement.scale * 100)}% / {currentPlacement.rotation}°
                     </span>
-                    <span className="text-primary font-bold">
+                    <span className="text-primary font-semibold">
                       {Math.round(suggestedPlacement.placement.scale * 100)}% /{" "}
                       {suggestedPlacement.placement.rotation}°
                     </span>
@@ -527,7 +527,7 @@ const EditorRightPanel = () => {
                     className="w-full text-left p-2 rounded bg-muted/50 hover:bg-primary/5 border border-border hover:border-primary/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
                   >
                     <div className="mb-1 flex flex-wrap items-center justify-between gap-1">
-                      <span className="text-caption font-bold text-primary flex items-center gap-1">
+                      <span className="text-caption font-semibold text-primary flex items-center gap-1">
                         <Sparkles className="w-2.5 h-2.5" />
                         {s.type === "placement" ? "Posição" : "Fundo"}
                       </span>

@@ -930,7 +930,7 @@ const MockupEditor = () => {
               aria-label="Progresso de aprovação"
             >
               <div className="text-caption text-muted-foreground uppercase mb-2">Aprovação</div>
-              <div className="text-2xl font-bold text-foreground" aria-live="polite">
+              <div className="text-2xl font-semibold text-foreground" aria-live="polite">
                 {approvedViews.size}
                 <span className="text-muted-foreground text-lg">/{VIEWS.length}</span>
               </div>

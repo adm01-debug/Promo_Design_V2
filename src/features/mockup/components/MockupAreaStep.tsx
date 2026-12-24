@@ -46,7 +46,7 @@ const MockupAreaStep = ({
         </div>
       )}
       <div>
-        <h2 className="text-lg font-bold text-foreground">{selectedProduct.name}</h2>
+        <h2 className="text-lg font-semibold text-foreground">{selectedProduct.name}</h2>
         <p className="text-sm text-muted-foreground">
           {selectedProduct.sku} · {selectedProduct.brand || "Sem marca"}
         </p>

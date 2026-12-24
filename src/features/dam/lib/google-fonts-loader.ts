@@ -9,7 +9,7 @@ function prescanExisting() {
   if (prescanned || typeof document === "undefined") return;
   prescanned = true;
   const links = document.head.querySelectorAll<HTMLLinkElement>(
-    'link[href*="fonts.googleapis.com"]',
+    'link[href*="fonts.googleapis.com"]:not([data-app-font])',
   );
   links.forEach((link) => {
     const match = link.href.match(/family=([^:&]+)/);

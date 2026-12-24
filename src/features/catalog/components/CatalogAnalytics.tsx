@@ -63,19 +63,19 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
     >
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{products.length}</p>
+          <p className="text-2xl font-semibold text-foreground">{products.length}</p>
           <p className="text-xs text-muted-foreground">Total de Produtos</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{activeCount}</p>
+          <p className="text-2xl font-semibold text-foreground">{activeCount}</p>
           <p className="text-xs text-muted-foreground">Ativos</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{inactiveCount}</p>
+          <p className="text-2xl font-semibold text-foreground">{inactiveCount}</p>
           <p className="text-xs text-muted-foreground">Inativos</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{categories.length}</p>
+          <p className="text-2xl font-semibold text-foreground">{categories.length}</p>
           <p className="text-xs text-muted-foreground">Categorias</p>
         </div>
       </div>
