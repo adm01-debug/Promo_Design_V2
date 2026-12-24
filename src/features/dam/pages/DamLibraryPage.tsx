@@ -1,3 +1,9 @@
+import { SavedSearchesMenu } from "../components/SavedSearchesMenu";
+import { SizeRangeFilter } from "../components/SizeRangeFilter";
+import { SearchField } from "@/components/SearchField";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { HardDrive } from "lucide-react";
+import type { SizeRangeKey, SortValue, UpdatedRangeKey } from "../lib/dam-constants";
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -66,6 +72,7 @@ export default function DamLibraryPage() {
     setTags,
     setTagsMode,
     setIncludeArchived,
+    setSort,
     setPage,
     setPageSize,
     setSizeRange,
@@ -96,6 +103,21 @@ export default function DamLibraryPage() {
 
   const [activityOpen, setActivityOpen] = useState(false);
   const debouncedSearch = useDebounce(search, 300);
+  const currentSavedFilters = {
+    _v: 1 as const,
+    search: debouncedSearch.trim(),
+    assetTypes,
+    clientId,
+    tags,
+    tagsMode,
+    includeArchived,
+    archivedOnly,
+    ocrOnly,
+    sort,
+    sizeRange,
+    updatedRange,
+    customSize,
+  };
 
   const results = useDamLibraryResults(currentOrgId || "", state, debouncedSearch);
   const {
@@ -174,13 +196,66 @@ export default function DamLibraryPage() {
         />
 
         <div className="flex flex-wrap gap-3 items-center">
-          <div className="flex-1 min-w-[240px]">
-            <Input
-              placeholder="Buscar por nome ou conteúdo..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
+          <SearchField
+            value={search}
+            onValueChange={setSearch}
+            label="Buscar na biblioteca"
+            placeholder="Buscar por nome ou conteúdo..."
+            size="sm"
+            className="min-w-[240px] flex-1"
+          />
+          <SavedSearchesMenu
+            currentFilters={currentSavedFilters}
+            onApply={(snap) => {
+              setSearch(snap.search ?? "");
+              setAssetTypes(snap.assetTypes ?? []);
+              setClientId((snap.clientId as string) ?? "all");
+              setTags(snap.tags ?? []);
+              setTagsMode(snap.tagsMode ?? "all");
+              setIncludeArchived(Boolean(snap.includeArchived));
+              setSort((snap.sort as SortValue) ?? "created_desc");
+            }}
+          />
+          <Select
+            value={updatedRange}
+            onValueChange={(v) => setUpdatedRange(v as UpdatedRangeKey)}
+          >
+            <SelectTrigger className="h-9 w-[150px]" aria-label="Filtrar por data de modificação">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {UPDATED_RANGE_OPTIONS.map((o) => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select
+            value={customSize ? "custom" : sizeRange}
+            onValueChange={(v) => {
+              if (v === "custom") return;
+              setCustomSize(null);
+              setSizeRange(v as SizeRangeKey);
+            }}
+          >
+            <SelectTrigger className="h-9 w-[160px]" aria-label="Filtrar por tamanho do arquivo">
+              <HardDrive className="w-3.5 h-3.5 mr-1.5 text-muted-foreground" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {SIZE_RANGE_OPTIONS.map((o) => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <SizeRangeFilter
+            value={customSize}
+            onChange={filters.setCustomSize}
+            className="h-9"
+          />
           <div className="flex items-center gap-2">
             <Toggle
               pressed={includeArchived}
