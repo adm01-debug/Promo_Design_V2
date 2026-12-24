@@ -13,6 +13,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import type { CatalogProduct } from "@/features/catalog";
+import { chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const CHART_COLORS = [
   "hsl(190, 95%, 55%)",
@@ -101,12 +102,7 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
                   ))}
                 </Pie>
                 <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
+                  {...chartTooltip}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -136,21 +132,16 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
                 <XAxis
                   type="number"
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                  tick={chartTick}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
                   width={100}
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                  tick={chartTick}
                 />
                 <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
+                  {...chartTooltip}
                 />
                 <Bar
                   dataKey="count"

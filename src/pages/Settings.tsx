@@ -389,7 +389,7 @@ const Settings = () => {
   return (
     <div className="bg-background">
       <div className="sticky top-14 md:top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-4">
-        <h1 className="text-lg font-display font-bold text-foreground">Configurações</h1>
+        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">Configurações</h1>
         <p className="text-xs text-muted-foreground">Preferências do Promo Design</p>
       </div>
 

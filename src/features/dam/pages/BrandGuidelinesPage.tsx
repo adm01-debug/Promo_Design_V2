@@ -522,7 +522,7 @@ export default function BrandGuidelinesPage() {
               <ArrowLeft className="w-4 h-4 mr-1" /> Clientes
             </Link>
           </Button>
-          <h1 className="text-2xl font-bold">Brand Guidelines</h1>
+          <h1 className="text-title font-bold">Brand Guidelines</h1>
           <p className="text-sm text-muted-foreground">
             Identidade visual {client?.name ? `de ${client.name}` : "do cliente"}
           </p>

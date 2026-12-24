@@ -41,6 +41,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
+import { chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const CHART_COLORS = [
   "hsl(190, 95%, 55%)",
@@ -273,24 +274,19 @@ const MagicUpHistory = () => {
                   />
                   <XAxis
                     dataKey="day"
-                    tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                    tick={chartTick}
                     axisLine={false}
                     tickLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                    tick={chartTick}
                     axisLine={false}
                     tickLine={false}
                     width={20}
                   />
                   <Tooltip
-                    contentStyle={{
-                      background: "hsl(var(--card))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: 8,
-                      fontSize: 11,
-                    }}
+                    {...chartTooltip}
                   />
                   <Area
                     type="monotone"
@@ -325,12 +321,7 @@ const MagicUpHistory = () => {
                       ))}
                     </Pie>
                     <Tooltip
-                      contentStyle={{
-                        background: "hsl(var(--card))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: 8,
-                        fontSize: 11,
-                      }}
+                      {...chartTooltip}
                     />
                   </PieChart>
                 </ResponsiveContainer>

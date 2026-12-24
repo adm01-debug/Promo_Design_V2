@@ -136,7 +136,7 @@ export default function BrandHistoryPage() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <h1 className="text-xl font-semibold mt-2 flex items-center gap-2">
+        <h1 className="mt-2 flex items-center gap-2 font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">
           <HistoryIcon className="h-5 w-5 shrink-0" /> Histórico de versões —{" "}
           {client?.name ?? "cliente"}
         </h1>

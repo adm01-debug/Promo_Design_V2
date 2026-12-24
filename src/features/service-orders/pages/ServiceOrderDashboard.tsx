@@ -32,6 +32,7 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
+import { chartLegend, chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const CHART_COLORS = [
   "hsl(160, 60%, 45%)",
@@ -105,7 +106,7 @@ const ServiceOrderDashboard = () => {
   const header = (
     <div className="px-6 pt-6 pb-2 flex items-center justify-between">
       <div>
-        <h1 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
+        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground flex items-center gap-2">
           <BarChart3 className="w-5 h-5 text-primary" />
           Dashboard — Ordens de Serviço
         </h1>
@@ -384,13 +385,13 @@ const ServiceOrderDashboard = () => {
                   <XAxis
                     type="number"
                     allowDecimals={false}
-                    tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                    tick={chartTick}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
                     width={110}
-                    tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                    tick={chartTick}
                   />
                   <Tooltip content={<CustomTooltip />} />
                   <Bar dataKey="count" name="Ordens" radius={[0, 4, 4, 0]} barSize={18}>
@@ -422,11 +423,11 @@ const ServiceOrderDashboard = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis
                   dataKey="month"
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                  tick={chartTick}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                  tick={chartTick}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Line

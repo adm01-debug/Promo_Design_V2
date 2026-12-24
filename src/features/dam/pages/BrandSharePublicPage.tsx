@@ -103,7 +103,7 @@ const BrandSharePublicPage = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-6">
         <Card className="w-full max-w-md text-center p-8">
           <Lock className="w-10 h-10 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-          <h1 className="text-lg font-semibold">Link indisponível</h1>
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">Link indisponível</h1>
           <p className="text-sm text-muted-foreground mt-2">{error}</p>
           <Button variant="outline" className="mt-6" asChild>
             <Link to="https://promo-design-v2.vercel.app">Ir para o site</Link>
@@ -122,7 +122,7 @@ const BrandSharePublicPage = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-6">
         <Card className="w-full max-w-md text-center p-8">
           <Clock className="w-10 h-10 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-          <h1 className="text-lg font-semibold">Manual indisponível</h1>
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">Manual indisponível</h1>
           <p className="text-sm text-muted-foreground mt-2">
             {data ? (statusLabel[data.status] ?? "Manual indisponível.") : "Manual indisponível."}
           </p>
@@ -150,7 +150,7 @@ const BrandSharePublicPage = () => {
         <div className="max-w-3xl mx-auto px-6 py-6 flex items-start justify-between gap-4">
           <div>
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2 mb-1">
-              <h1 className="text-2xl font-bold whitespace-nowrap">Manual de Marca</h1>
+              <h1 className="text-title font-bold whitespace-nowrap">Manual de Marca</h1>
               <Badge variant="secondary" className="gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 {clientName}

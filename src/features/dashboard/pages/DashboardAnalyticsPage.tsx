@@ -15,6 +15,7 @@ import {
   Cell,
 } from "recharts";
 import { formatNumberBr } from "@/lib/format";
+import { chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const currency = (v: number) =>
   new Intl.NumberFormat("pt-BR", {
@@ -56,8 +57,8 @@ const DashboardAnalyticsPage = () => {
 
   const header = (
     <header>
-      <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-2">
-        <BarChart3 className="w-6 h-6 text-primary" aria-hidden="true" />
+      <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground tracking-tight flex items-center gap-2">
+        <BarChart3 className="w-5 h-5 text-primary" aria-hidden="true" />
         Analytics de uso
       </h1>
       <p className="text-muted-foreground mt-2">
@@ -156,8 +157,8 @@ const DashboardAnalyticsPage = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis dataKey="label" tick={{ fontSize: 11 }} interval="preserveStartEnd" />
-                <YAxis tick={{ fontSize: 11 }} />
+                <XAxis dataKey="label" tick={chartTick} interval="preserveStartEnd" />
+                <YAxis tick={chartTick} />
                 <Tooltip
                   formatter={(value, name) =>
                     name === "calls" ? [`${value}`, "Chamadas"] : [currency(Number(value)), "Custo"]

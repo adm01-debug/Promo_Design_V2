@@ -49,7 +49,7 @@ const MockupDrafts = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-display font-bold text-foreground">Rascunhos</h1>
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">Rascunhos</h1>
           <p className="text-sm text-muted-foreground">
             {drafts.length} {drafts.length === 1 ? "rascunho salvo" : "rascunhos salvos"} na nuvem
           </p>

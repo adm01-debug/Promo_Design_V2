@@ -24,6 +24,7 @@ import { downloadCsv } from "@/features/audit/lib/audit-csv";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useRemixOriginTimeseries } from "@/features/video/hooks/use-remix-origin-timeseries";
 import { useRemixPopularity } from "@/features/video/hooks/use-remix-popularity";
+import { chartLegend, chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const PERIODS = [7, 30, 90] as const;
 
@@ -124,17 +125,12 @@ export function RemixOriginPanel() {
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                    <XAxis dataKey="day" tick={{ fontSize: 11 }} stroke="currentColor" />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="currentColor" />
+                    <XAxis dataKey="day" tick={chartTick} stroke="currentColor" />
+                    <YAxis allowDecimals={false} tick={chartTick} stroke="currentColor" />
                     <Tooltip
-                      contentStyle={{
-                        background: "hsl(var(--card))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: 8,
-                        fontSize: 12,
-                      }}
+                      {...chartTooltip}
                     />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <Legend wrapperStyle={chartLegend} />
                     <Area
                       type="monotone"
                       dataKey="Feed"

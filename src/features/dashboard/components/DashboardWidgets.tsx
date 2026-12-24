@@ -17,6 +17,7 @@ import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/componen
 import { StatCard } from "./StatCard";
 import { quickActions, columnClasses } from "../constants";
 import type { buildMonthlyHeatmap } from "../helpers";
+import { chartTick, chartTooltip } from "@/lib/chart-theme";
 
 export interface WidgetProps {
   stats: {
@@ -118,24 +119,19 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                tick={chartTick}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 allowDecimals={false}
-                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                tick={chartTick}
                 axisLine={false}
                 tickLine={false}
                 width={24}
               />
               <Tooltip
-                contentStyle={{
-                  background: "hsl(var(--card))",
-                  border: "1px solid hsl(var(--border))",
-                  borderRadius: 8,
-                  fontSize: 11,
-                }}
+                {...chartTooltip}
                 labelStyle={{ color: "hsl(var(--foreground))" }}
               />
               <Bar dataKey="os" name="Ordens" fill="hsl(var(--primary))" radius={[3, 3, 0, 0]} />
