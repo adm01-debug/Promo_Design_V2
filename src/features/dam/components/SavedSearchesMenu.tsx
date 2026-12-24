@@ -112,9 +112,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast("Filtros exportados", { description: "JSON baixado com sucesso." })
+      toast("Filtros exportados", { description: "JSON baixado com sucesso." });
     } catch (e) {
-      toast.error("Erro ao exportar", { description: (e as Error).message })
+      toast.error("Erro ao exportar", { description: (e as Error).message });
     }
   };
 
@@ -125,9 +125,11 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       const raw = json?.filters ?? json;
       const parsed = migrateSavedFilters(raw);
       onApply(parsed);
-      toast("Filtros importados", { description: "Snapshot aplicado." })
+      toast("Filtros importados", { description: "Snapshot aplicado." });
     } catch (e) {
-      toast.error("Arquivo inválido", { description: (e as Error).message ?? "JSON não corresponde ao formato esperado." })
+      toast.error("Arquivo inválido", {
+        description: (e as Error).message ?? "JSON não corresponde ao formato esperado.",
+      });
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
@@ -157,24 +159,26 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const handleSave = async () => {
     const trimmed = name.trim();
     if (trimmed.length < 2) {
-      toast.error("Nome muito curto", { description: "Use pelo menos 2 caracteres." })
+      toast.error("Nome muito curto", { description: "Use pelo menos 2 caracteres." });
       return;
     }
     if (items.length >= SAVED_SEARCH_LIMIT) {
-      toast.error("Limite atingido", { description: `Máximo de ${SAVED_SEARCH_LIMIT} filtros salvos.` })
+      toast.error("Limite atingido", {
+        description: `Máximo de ${SAVED_SEARCH_LIMIT} filtros salvos.`,
+      });
       return;
     }
     if (items.some((s) => s.name.toLowerCase() === trimmed.toLowerCase())) {
-      toast.error("Nome duplicado", { description: "Já existe um filtro com esse nome." })
+      toast.error("Nome duplicado", { description: "Já existe um filtro com esse nome." });
       return;
     }
     try {
       await create.mutateAsync({ name: trimmed, filters: currentFilters });
-      toast("Filtros salvos", { description: `"${trimmed}" foi adicionado.` })
+      toast("Filtros salvos", { description: `"${trimmed}" foi adicionado.` });
       setName("");
       setSaveOpen(false);
     } catch (e) {
-      toast.error("Erro ao salvar", { description: (e as Error).message })
+      toast.error("Erro ao salvar", { description: (e as Error).message });
     }
   };
 
@@ -182,27 +186,29 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     const trimmed = renameValue.trim();
     if (trimmed.length < 2) return;
     if (items.some((s) => s.id !== id && s.name.toLowerCase() === trimmed.toLowerCase())) {
-      toast.error("Nome duplicado")
+      toast.error("Nome duplicado");
       return;
     }
     try {
       await update.mutateAsync({ id, patch: { name: trimmed } });
-      toast("Renomeado")
+      toast("Renomeado");
       setRenameId(null);
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message })
+      toast.error("Erro", { description: (e as Error).message });
     }
   };
 
   const handleTogglePin = async (s: SavedSearch) => {
     if (!s.is_pinned && pinnedCount >= PINNED_LIMIT) {
-      toast.error("Limite de fixados", { description: `Máximo de ${PINNED_LIMIT} filtros fixados.` })
+      toast.error("Limite de fixados", {
+        description: `Máximo de ${PINNED_LIMIT} filtros fixados.`,
+      });
       return;
     }
     try {
       await update.mutateAsync({ id: s.id, patch: { is_pinned: !s.is_pinned } });
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message })
+      toast.error("Erro", { description: (e as Error).message });
     }
   };
 
@@ -231,7 +237,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
         },
       });
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message })
+      toast.error("Erro", { description: (e as Error).message });
     }
   };
 

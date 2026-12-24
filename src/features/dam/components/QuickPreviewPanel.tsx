@@ -103,9 +103,9 @@ function PanelBody({
     if (!url) return;
     try {
       await navigator.clipboard.writeText(url);
-      toast("Link copiado", { description: "URL temporária válida por 1 hora." })
+      toast("Link copiado", { description: "URL temporária válida por 1 hora." });
     } catch {
-      toast.error("Não foi possível copiar")
+      toast.error("Não foi possível copiar");
     }
   };
 
@@ -219,7 +219,7 @@ function PanelBody({
                   type="button"
                   onClick={() => {
                     onApplyTag(t);
-                    toast("Filtro aplicado", { description: `Tag "${t}" adicionada aos filtros.` })
+                    toast("Filtro aplicado", { description: `Tag "${t}" adicionada aos filtros.` });
                   }}
                   className="text-caption px-1.5 py-0 inline-flex items-center rounded-md border border-border bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
                   title={`Filtrar por tag "${t}"`}

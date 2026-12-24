@@ -86,11 +86,13 @@ export function LongRunningTxnsPanel() {
       });
       if (err) throw err;
       const okRes = res;
-      toast(okRes?.ok ? "Backend encerrado" : "Falha ao encerrar", { description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s` })
+      toast(okRes?.ok ? "Backend encerrado" : "Falha ao encerrar", {
+        description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s`,
+      });
       setReason("");
       await refetch();
     } catch (e) {
-      toast.error("Erro ao encerrar", { description: e instanceof Error ? e.message : String(e) })
+      toast.error("Erro ao encerrar", { description: e instanceof Error ? e.message : String(e) });
     } finally {
       setTerminatingPid(null);
     }

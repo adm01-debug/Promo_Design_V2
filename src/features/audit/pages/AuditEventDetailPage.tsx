@@ -41,7 +41,7 @@ function MetaRow({
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      toast("Copiado", { description: value })
+      toast("Copiado", { description: value });
     } catch {
       /* noop */
     }
@@ -82,7 +82,7 @@ function JsonBlock({ title, value }: { title: string; value: unknown }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(json);
-      toast("JSON copiado", { description: title })
+      toast("JSON copiado", { description: title });
     } catch {
       /* noop */
     }

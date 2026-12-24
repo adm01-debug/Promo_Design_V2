@@ -101,7 +101,7 @@ const ClientsPage = () => {
         if (batch.length < CHUNK) break;
       }
       if (data.length === 0) {
-        toast.error("Sem dados", { description: "Cliente não tem OSs no período selecionado." })
+        toast.error("Sem dados", { description: "Cliente não tem OSs no período selecionado." });
         return;
       }
       setSummaryProgress({
@@ -126,9 +126,9 @@ const ClientsPage = () => {
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
-      toast("Resumo gerado", { description: `${orders.length} OS(s) incluídas.` })
+      toast("Resumo gerado", { description: `${orders.length} OS(s) incluídas.` });
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message })
+      toast.error("Erro", { description: (e as Error).message });
     } finally {
       setGeneratingSummary(false);
       setSummaryProgress(null);
@@ -168,16 +168,16 @@ const ClientsPage = () => {
 
   const handleSave = async () => {
     if (!form.name.trim()) {
-      toast.error("Nome obrigatório")
+      toast.error("Nome obrigatório");
       return;
     }
     try {
       if (editingId) await updateClient.mutateAsync({ id: editingId, patch: form });
       else await addClient.mutateAsync(form);
-      toast(editingId ? "Cliente atualizado" : "Cliente criado")
+      toast(editingId ? "Cliente atualizado" : "Cliente criado");
       setOpen(false);
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message })
+      toast.error("Erro", { description: (e as Error).message });
     }
   };
 
@@ -185,9 +185,9 @@ const ClientsPage = () => {
     if (!confirm("Excluir este cliente?")) return;
     try {
       await deleteClient.mutateAsync(id);
-      toast("Cliente excluído")
+      toast("Cliente excluído");
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message })
+      toast.error("Erro", { description: (e as Error).message });
     }
   };
 

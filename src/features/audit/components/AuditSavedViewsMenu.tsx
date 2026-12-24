@@ -160,16 +160,16 @@ export function AuditSavedViewsMenu({
   const handleSave = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      toast.error("Dê um nome para a vista")
+      toast.error("Dê um nome para a vista");
       return;
     }
     const action = resolveSaveAction(views, saveTarget, trimmed);
     if (action.kind === "limit") {
-      toast.error("Limite atingido", { description: `Você já tem ${MAX_VIEWS} vistas salvas.` })
+      toast.error("Limite atingido", { description: `Você já tem ${MAX_VIEWS} vistas salvas.` });
       return;
     }
     if (action.kind === "name_taken") {
-      toast.error("Já existe uma vista com esse nome")
+      toast.error("Já existe uma vista com esse nome");
       return;
     }
     try {
@@ -178,19 +178,21 @@ export function AuditSavedViewsMenu({
           id: action.view.id,
           patch: { name: trimmed, filters: currentPayload },
         });
-        toast("Vista atualizada", { description: trimmed })
+        toast("Vista atualizada", { description: trimmed });
       } else {
         await create.mutateAsync({
           organization_id: organizationId,
           name: trimmed,
           filters: currentPayload,
         });
-        toast("Vista salva", { description: trimmed })
+        toast("Vista salva", { description: trimmed });
       }
       setName("");
       setSaveOpen(false);
     } catch (err) {
-      toast.error(action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista", { description: (err as Error).message })
+      toast.error(action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista", {
+        description: (err as Error).message,
+      });
     }
   };
 
@@ -199,9 +201,9 @@ export function AuditSavedViewsMenu({
     e.stopPropagation();
     try {
       await remove.mutateAsync(v.id);
-      toast("Vista removida", { description: v.name })
+      toast("Vista removida", { description: v.name });
     } catch (err) {
-      toast.error("Erro ao remover", { description: (err as Error).message })
+      toast.error("Erro ao remover", { description: (err as Error).message });
     }
   };
 

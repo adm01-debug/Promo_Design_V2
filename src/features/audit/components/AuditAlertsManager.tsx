@@ -51,16 +51,16 @@ export function AuditAlertsManager({
     try {
       await update.mutateAsync({ id: rule.id, patch: { is_active: value } });
     } catch (err) {
-      toast.error("Erro ao alterar regra", { description: (err as Error).message })
+      toast.error("Erro ao alterar regra", { description: (err as Error).message });
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       await remove.mutateAsync(id);
-      toast("Regra removida")
+      toast("Regra removida");
     } catch (err) {
-      toast.error("Erro ao remover", { description: (err as Error).message })
+      toast.error("Erro ao remover", { description: (err as Error).message });
     }
   };
 

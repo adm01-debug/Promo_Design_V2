@@ -71,11 +71,11 @@ const OrganizationPage = () => {
     if (!newName.trim()) return;
     try {
       await createOrg.mutateAsync(newName.trim());
-      toast("Organização criada", { description: newName })
+      toast("Organização criada", { description: newName });
       setOpen(false);
       setNewName("");
     } catch (e) {
-      toast.error("Erro ao criar", { description: (e as Error).message })
+      toast.error("Erro ao criar", { description: (e as Error).message });
     }
   };
 
