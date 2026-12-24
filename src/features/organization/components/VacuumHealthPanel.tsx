@@ -193,7 +193,8 @@ export function VacuumHealthPanel() {
                                 size="sm"
                                 variant="destructive"
                                 disabled={busy}
-                                title="VACUUM FULL (bloqueia a tabela)"
+                                                                aria-label={tabela ? `VACUUM FULL em ${tabela}` : "VACUUM FULL"}
+                                                                title="VACUUM FULL (bloqueia a tabela)"
                               >
                                 <Zap className="h-4 w-4 shrink-0" />
                               </Button>

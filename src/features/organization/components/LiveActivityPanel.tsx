@@ -243,7 +243,8 @@ export function LiveActivityPanel() {
                                     size="sm"
                                     variant="destructive"
                                     disabled={isKilling}
-                                    title="Terminar sessão (pg_terminate_backend)"
+                                                                        aria-label="Encerrar sessão"
+                                                                        title="Terminar sess
                                   >
                                     <Skull className="h-4 w-4 shrink-0" />
                                   </Button>
