@@ -96,7 +96,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
             disabled={loading || code.length < 6}
             className="w-full bg-gradient-primary"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin " /> : "Verificar Código"}
+            Verificar Código
           </Button>
           {onCancel && (
             <Button
