@@ -74,7 +74,7 @@ const RecipeCard = ({
             )}
             {popularity && popularity.remixes > 0 && (
               <span
-                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-accent/15 text-accent-foreground font-medium"
+                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-accent/15 text-foreground font-medium"
                 title={`${popularity.remixes} remix(es) por ${popularity.uniqueUsers} usuário(s) — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
               >
                 <Flame className="w-3 h-3" aria-hidden="true" />
@@ -291,7 +291,7 @@ const VideoInspiration = () => {
               aria-pressed={sort === value}
               className={`text-[11px] px-2.5 py-1.5 rounded-md border transition-colors ${
                 sort === value
-                  ? "bg-accent/20 border-accent/40 text-accent-foreground font-medium"
+                  ? "bg-accent/20 border-accent/40 text-foreground font-medium"
                   : "bg-surface-2 border-border text-muted-foreground hover:text-foreground"
               }`}
             >

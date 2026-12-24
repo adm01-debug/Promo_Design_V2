@@ -261,7 +261,7 @@ const VideoNew = () => {
             <Sparkles className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
               <span className="text-caption font-mono text-muted-foreground uppercase">Remix:</span>
-              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
+              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-foreground font-medium">
                 {remixRecipe.title}
               </span>
               <span className="text-caption text-muted-foreground">{remixRecipe.description}</span>
@@ -287,12 +287,12 @@ const VideoNew = () => {
                 </span>
               )}
               {moodboard.palette && (
-                <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-secondary-foreground font-medium">
+                <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-foreground font-medium">
                   {PALETTE_LABELS[moodboard.palette]}
                 </span>
               )}
               {moodboard.scenes.length > 0 && (
-                <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
+                <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-foreground font-medium">
                   {moodboard.scenes.length} cenário{moodboard.scenes.length > 1 ? "s" : ""}
                 </span>
               )}
@@ -318,10 +318,10 @@ const VideoNew = () => {
               <span className="text-caption font-mono text-muted-foreground uppercase">
                 Cinema:
               </span>
-              <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-secondary-foreground font-medium">
+              <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-foreground font-medium">
                 {cinema.presetLabel}
               </span>
-              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-medium">
+              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-foreground font-medium">
                 {cinema.lightingLabel}
               </span>
               {cinema.letterbox && (

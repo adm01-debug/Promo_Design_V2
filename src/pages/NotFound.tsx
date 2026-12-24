@@ -27,20 +27,11 @@ const NotFound = () => {
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
-          className="relative mb-6"
+          className="mb-6"
         >
-          <span className="text-[120px] md:text-[160px] font-display font-bold text-gradient-primary leading-none select-none">
+          <span className="text-4xl font-display font-bold text-gradient-primary leading-10 select-none">
             404
           </span>
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-glow">
-              <Layers className="w-8 h-8 text-primary-foreground" />
-            </div>
-          </motion.div>
         </motion.div>
 
         <motion.h1
@@ -71,13 +62,17 @@ const NotFound = () => {
           transition={{ delay: 0.5 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6"
         >
-          {suggestions.map((s) => (
+          {suggestions.map((s, i) => (
             <Link key={s.path} to={s.path}>
               <Button
-                variant="outline"
-                className="gap-2 border-border hover:border-primary/40 hover:bg-muted transition-all"
+                variant={i === 0 ? "default" : "outline"}
+                className={
+                  i === 0
+                    ? "gap-2"
+                    : "gap-2 border-border hover:border-primary/40 hover:bg-muted transition-all"
+                }
               >
-                <s.icon className="w-4 h-4 text-primary" />
+                <s.icon className={i === 0 ? "w-4 h-4" : "w-4 h-4 text-primary"} />
                 {s.label}
               </Button>
             </Link>
