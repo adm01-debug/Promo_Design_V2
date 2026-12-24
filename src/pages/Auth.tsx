@@ -185,13 +185,14 @@ const Auth = () => {
                         <div className="flex items-center justify-between">
                           <Label htmlFor="password">Senha</Label>
                           {mode === "login" && (
-                            <button
+                            <Button
                               type="button"
+                              variant="link"
                               onClick={() => setMode("forgot")}
-                              className="text-xs text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+                              className="h-auto p-0 text-xs"
                             >
                               Esqueceu a senha?
-                            </button>
+                            </Button>
                           )}
                         </div>
                         <div className="relative">
@@ -214,18 +215,20 @@ const Auth = () => {
                             aria-invalid={!!passwordError}
                             aria-describedby={passwordError ? "password-error" : undefined}
                           />
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon-sm"
                             onClick={() => setShowPassword(!showPassword)}
                             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                           >
                             {showPassword ? (
                               <EyeOff className="w-4 h-4 shrink-0" aria-hidden="true" />
                             ) : (
                               <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
                             )}
-                          </button>
+                          </Button>
                         </div>
                         {passwordError && (
                           <p id="password-error" className="text-xs text-destructive mt-1">
@@ -354,12 +357,14 @@ const Auth = () => {
               </p>
             )}
             {mode === "forgot" && (
-              <button
+              <Button
+                type="button"
+                variant="link"
                 onClick={() => setMode("login")}
-                className="text-primary hover:underline font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+                className="h-auto p-0 text-xs font-medium"
               >
                 Voltar ao login
-              </button>
+              </Button>
             )}
           </div>
 
