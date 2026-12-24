@@ -243,7 +243,7 @@ const VideoMoodboard = () => {
                     className="w-6 h-6 rounded-full border-2 border-border hover:border-destructive transition-colors relative group"
                     style={{ backgroundColor: c }}
                   >
-                    <X className="w-3 h-3 text-white absolute inset-0 m-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <X className="w-3 h-3 text-white absolute inset-0 m-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" />
                   </button>
                 ))}
                 {customColors.length < 5 && (
@@ -357,7 +357,7 @@ const VideoMoodboard = () => {
                   <img src={img} alt={`Ref ${i + 1}`} className="w-full h-full object-cover" />
                   <button
                     onClick={() => setReferenceImages((prev) => prev.filter((_, idx) => idx !== i))}
-                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
                   >
                     <X className="w-3 h-3" />
                   </button>

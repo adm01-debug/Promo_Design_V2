@@ -182,19 +182,21 @@ const MockupDrafts = () => {
                       {formatDistanceToNow(new Date(draft.updatedAt), { addSuffix: true, locale: ptBR })}
                     </span>
                   </div>
-                  <div className="flex gap-1 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="flex flex-wrap items-center gap-1 mt-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 text-xs gap-1"
+                      className="h-8 text-xs gap-1"
                       onClick={() => navigate(`/mockup/new?draft=${draft.id}`)}
                     >
                       <Edit3 className="w-3 h-3" /> Editar
                     </Button>
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-7 text-xs gap-1"
+                      size="icon"
+                      className="h-8 w-8"
+                      aria-label="Usar como modelo"
+                      title={draft.isTemplate ? "Deixar de usar como modelo" : "Usar como modelo"}
                       disabled={isSettingTemplate}
                       onClick={() => void handleToggleTemplate(draft)}
                       aria-pressed={draft.isTemplate}
@@ -202,15 +204,16 @@ const MockupDrafts = () => {
                       <Star
                         className={`w-3 h-3 ${draft.isTemplate ? "fill-amber-400 text-amber-400" : ""}`}
                       />
-                      {draft.isTemplate ? "Template" : "Usar como Template"}
                     </Button>
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-7 text-xs gap-1 text-destructive"
+                      size="icon"
+                      className="h-8 w-8 text-destructive"
+                      aria-label={`Excluir rascunho ${draft.name}`}
+                      title="Excluir rascunho"
                       onClick={() => setDeleteId(draft.id)}
                     >
-                      <Trash2 className="w-3 h-3" /> Excluir
+                      <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>

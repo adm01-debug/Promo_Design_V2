@@ -176,7 +176,7 @@ const VideoHistory = () => {
                   ) : (
                     <Play className="w-10 h-10 text-muted-foreground" />
                   )}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/10 transition-opacity flex items-center justify-center gap-2">
                     <Button
                       variant="secondary"
                       size="sm"
@@ -199,7 +199,7 @@ const VideoHistory = () => {
                       e.stopPropagation();
                       deleteVideo.mutate(video.id);
                     }}
-                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/20 text-white opacity-0 group-hover:opacity-100 hover:bg-destructive transition-all"
+                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/20 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/60 hover:bg-destructive transition-all"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
