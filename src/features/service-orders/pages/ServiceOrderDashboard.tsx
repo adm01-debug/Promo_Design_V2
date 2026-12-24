@@ -182,64 +182,80 @@ const ServiceOrderDashboard = () => {
 
         {/* Deliveries + Overdue */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className={`rounded-xl border p-5 ${
-                metrics.overdue.length > 0
-                  ? "bg-destructive/5 border-destructive/20"
-                  : "bg-card border-border"
-              }`}
-            >
-              <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-2">
-                <Clock className="w-4 h-4 text-destructive" />
-                Entregas Atrasadas
-              </h2>
-              {metrics.overdue.length === 0 ? (
-                <p className="text-xs text-emerald-400 text-center py-2">
-                  ✓ Nenhuma entrega atrasada
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  {metrics.overdue.slice(0, 5).map((o) => (
-                    <div
-                      key={o.id}
-                      className="flex items-center justify-between bg-destructive/10 rounded-lg px-3 py-2 cursor-pointer hover:bg-destructive/15 transition-colors"
-                      onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
-                    >
-                      <div>
-                        <p className="text-xs font-semibold text-foreground">{o.productName}</p>
-                        <p className="text-caption leading-[18px] text-destructive">
-                          {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground mt-2 text-center font-mono">
-                {metrics.overdue.length} atrasada(s)
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className={`rounded-xl border p-5 ${
+              metrics.overdue.length > 0
+                ? "bg-destructive/5 border-destructive/20"
+                : "bg-card border-border"
+            }`}
+          >
+            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-2">
+              <Clock className="w-4 h-4 text-destructive" />
+              Entregas Atrasadas
+            </h2>
+            {metrics.overdue.length === 0 ? (
+              <p className="text-xs text-emerald-400 text-center py-2">
+                ✓ Nenhuma entrega atrasada
               </p>
-            </motion.div>
+            ) : (
+              <div className="space-y-2">
+                {metrics.overdue.slice(0, showAllOverdue ? undefined : 5).map((o) => (
+                  <div
+                    key={o.id}
+                    className="flex items-center justify-between bg-destructive/10 rounded-lg px-3 py-2 cursor-pointer hover:bg-destructive/15 transition-colors"
+                    onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-foreground">{o.productName}</p>
+                      <p className="text-caption leading-[18px] text-destructive">
+                        {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {metrics.overdue.length > 5 ? (
+              <Button
+                variant="link"
+                size="sm"
+                className="mt-1 w-full text-destructive"
+                onClick={() => setShowAllOverdue((v) => !v)}
+              >
+                {showAllOverdue
+                  ? "Mostrar só 5"
+                  : `Ver todas as ${metrics.overdue.length} atrasadas`}
+              </Button>
+            ) : (
+              <p className="text-xs text-muted-foreground mt-2 text-center">
+                {metrics.overdue.length === 1
+                  ? "1 atrasada"
+                  : `${metrics.overdue.length} atrasadas`}
+              </p>
+            )}
+          </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="bg-card rounded-xl border border-border p-5"
-            >
-              <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
-                <Calendar className="w-4 h-4 text-primary" />
-                Entregas do Mês
-              </h2>
-              {metrics.deliveriesThisMonth.length === 0 ? (
-                <p className="text-xs text-muted-foreground text-center py-4">
-                  Nenhuma entrega programada
-                </p>
-              ) : (
-                <div className="space-y-2 max-h-40 overflow-y-auto">
-                  {metrics.deliveriesThisMonth.map((o) => {
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="bg-card rounded-xl border border-border p-5"
+          >
+            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
+              <Calendar className="w-4 h-4 text-primary" />
+              Entregas do Mês
+            </h2>
+            {metrics.deliveriesThisMonth.length === 0 ? (
+              <p className="text-xs text-muted-foreground text-center py-4">
+                Nenhuma entrega programada
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {(showAllDeliveries ? entregasOrdenadas : entregasOrdenadas.slice(0, 5)).map(
+                  (o) => {
                     const cfg = STATUS_CONFIG[o.status] ?? STATUS_CONFIG.aberta;
                     return (
                       <div
@@ -265,13 +281,29 @@ const ServiceOrderDashboard = () => {
                         </span>
                       </div>
                     );
-                  })}
-                </div>
-              )}
+                  },
+                )}
+              </div>
+            )}
+            {entregasOrdenadas.length > 5 ? (
+              <Button
+                variant="link"
+                size="sm"
+                className="mt-2 w-full"
+                onClick={() => setShowAllDeliveries((v) => !v)}
+              >
+                {showAllDeliveries
+                  ? "Mostrar só 5"
+                  : `Ver todas as ${entregasOrdenadas.length} entregas`}
+              </Button>
+            ) : (
               <p className="text-xs text-muted-foreground mt-3 text-center">
-                {metrics.deliveriesThisMonth.length} entrega(s)
+                {entregasOrdenadas.length === 1
+                  ? "1 entrega"
+                  : `${entregasOrdenadas.length} entregas`}
               </p>
-            </motion.div>
+            )}
+          </motion.div>
         </div>
 
         {/* Charts Row */}
@@ -418,7 +450,6 @@ const ServiceOrderDashboard = () => {
               </LineChart>
             </ResponsiveContainer>
           </motion.div>
-        </div>
         </div>
       </div>
     </div>
