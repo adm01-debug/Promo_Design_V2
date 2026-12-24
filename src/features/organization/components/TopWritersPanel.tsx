@@ -59,8 +59,8 @@ export function TopWritersPanel() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="font-semibold flex items-center gap-2">
-          <TrendingUp className="h-4 w-4" /> Top escritores (autovacuum tuning)
-          {isFetching && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
+          <TrendingUp className="h-4 w-4 shrink-0" /> Top escritores (autovacuum tuning)
+          {isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -102,7 +102,7 @@ export function TopWritersPanel() {
                           <span className="text-muted-foreground">—</span>
                         ) : (
                           <Badge variant={hotLow ? "destructive" : "secondary"} className="gap-1">
-                            {hotLow && <AlertTriangle className="h-3 w-3" />}
+                            {hotLow && <AlertTriangle className="h-4 w-4 shrink-0" />}
                             {r.hot_update_ratio}%
                           </Badge>
                         )}

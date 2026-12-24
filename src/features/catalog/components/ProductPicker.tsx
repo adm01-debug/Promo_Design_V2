@@ -67,7 +67,7 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
     >
       <DialogTrigger asChild>
         <Button type="button" variant="outline" size="sm" className="gap-2 text-xs">
-          <Package className="w-3.5 h-3.5" />
+          <Package className="w-4.5 h-4.5" />
           {value.name ? "Trocar produto" : "Buscar no catálogo"}
         </Button>
       </DialogTrigger>
@@ -157,7 +157,7 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
               disabled={page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 shrink-0" />
             </Button>
             <span className="text-xs text-muted-foreground">
               {page + 1} de {pageCount} · {total} produtos
@@ -169,7 +169,7 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
               disabled={page + 1 >= pageCount}
               onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 shrink-0" />
             </Button>
           </div>
         )}

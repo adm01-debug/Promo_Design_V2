@@ -116,7 +116,7 @@ const MockupProductStep = ({
                 onClick={() => setPage((p) => p - 1)}
                 className="text-xs"
               >
-                <ChevronLeft className="w-3 h-3" /> Anterior
+                <ChevronLeft className="w-4 h-4 shrink-0" /> Anterior
               </Button>
               <span className="text-xs text-muted-foreground ">
                 {page + 1} / {totalPages}
@@ -128,7 +128,7 @@ const MockupProductStep = ({
                 onClick={() => setPage((p) => p + 1)}
                 className="text-xs"
               >
-                Próximo <ChevronDown className="w-3 h-3 rotate-[-90deg]" />
+                Próximo <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
               </Button>
             </div>
           )}

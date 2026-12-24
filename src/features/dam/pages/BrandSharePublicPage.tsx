@@ -156,12 +156,12 @@ const BrandSharePublicPage = () => {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2 mb-1">
               <h1 className="text-title font-semibold whitespace-nowrap">Manual de Marca</h1>
               <Badge variant="secondary" className="gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <ShieldCheck className="w-4.5 h-4.5" aria-hidden="true" />
                 {clientName}
               </Badge>
             </div>
             <p className="text-sm text-muted-foreground flex items-center gap-1.5">
-              <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" />
+              <CalendarClock className="w-4.5 h-4.5" aria-hidden="true" />
               Atualizado em{" "}
               {format(new Date(g.updated_at), "d 'de' MMMM 'de' yyyy", { locale: ptBR })}
             </p>

@@ -122,7 +122,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
             value ? `Tamanho personalizado: ${activeLabel}` : "Definir tamanho personalizado"
           }
         >
-          <HardDrive className="w-3.5 h-3.5 mr-1.5" />
+          <HardDrive className="w-4.5 h-4.5 mr-1.5" />
           {value ? (
             <span className="flex items-center gap-1.5">
               <span className="text-xs">{activeLabel}</span>
@@ -147,7 +147,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
                 onClick={clear}
                 aria-label="Limpar filtro de tamanho"
               >
-                <X className="w-3 h-3 mr-1" />
+                <X className="w-4 h-4 mr-1" />
                 Limpar
               </Button>
             )}

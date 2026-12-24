@@ -74,7 +74,7 @@ const MagicUpLeftPanel = ({
             }}
             className="p-1 rounded text-muted-foreground hover:text-foreground"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4.5 h-4.5" />
           </button>
         </div>
       ) : (
@@ -84,7 +84,7 @@ const MagicUpLeftPanel = ({
           className="w-full text-xs gap-1.5"
           onClick={onOpenProductPicker}
         >
-          <Package className="w-3.5 h-3.5" /> Selecionar Produto
+          <Package className="w-4.5 h-4.5" /> Selecionar Produto
         </Button>
       )}
     </div>
@@ -173,7 +173,7 @@ const MagicUpLeftPanel = ({
             className="h-8 text-caption px-3 gap-2 text-primary"
             onClick={applySmartPrompt}
           >
-            <Wand2 className="w-3 h-3" /> Usar
+            <Wand2 className="w-4 h-4 shrink-0" /> Usar
           </Button>
         </div>
         <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2 border border-border">
@@ -184,7 +184,7 @@ const MagicUpLeftPanel = ({
 
     <div className="p-3">
       <div className="flex items-center gap-1.5 mb-3">
-        <Target className="w-3.5 h-3.5 text-primary" />
+        <Target className="w-4.5 h-4.5 text-primary" />
         <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
           Gerador de Campanha
         </h3>

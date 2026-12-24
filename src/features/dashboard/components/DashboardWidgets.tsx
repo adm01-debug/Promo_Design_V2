@@ -175,11 +175,11 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
           </div>
           <div className="flex items-center gap-1.5 text-caption text-muted-foreground">
             <span>Menos</span>
-            <div className="w-2.5 h-2.5 rounded-sm bg-muted/50" />
-            <div className="w-2.5 h-2.5 rounded-sm bg-primary/20" />
-            <div className="w-2.5 h-2.5 rounded-sm bg-primary/40" />
-            <div className="w-2.5 h-2.5 rounded-sm bg-primary/70" />
-            <div className="w-2.5 h-2.5 rounded-sm bg-primary" />
+            <div className="w-4 h-4 rounded-sm bg-muted/50" />
+            <div className="w-4 h-4 rounded-sm bg-primary/20" />
+            <div className="w-4 h-4 rounded-sm bg-primary/40" />
+            <div className="w-4 h-4 rounded-sm bg-primary/70" />
+            <div className="w-4 h-4 rounded-sm bg-primary" />
             <span>Mais</span>
           </div>
         </div>

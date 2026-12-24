@@ -142,7 +142,7 @@ export function RecentIncidentsPanel() {
             {isFetching ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <RefreshCcw className="h-4 w-4" />
+              <RefreshCcw className="h-4 w-4 shrink-0" />
             )}
           </Button>
         </div>
@@ -318,7 +318,7 @@ function StatTile({
   return (
     <div className={`p-3 rounded-lg border ${toneClass}`}>
       <div className="flex items-center gap-2 text-caption uppercase tracking-wide opacity-80">
-        <Icon className="h-3.5 w-3.5" />
+        <Icon className="h-4.5 w-4.5" />
         {label}
       </div>
       <div className="text-2xl font-semibold mt-1">{value}</div>

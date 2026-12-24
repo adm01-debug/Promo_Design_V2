@@ -61,9 +61,9 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
         disabled={loading}
       >
         {loading ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          <Loader2 className="h-4.5 w-4.5 animate-spin" />
         ) : (
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw className="h-4.5 w-4.5" />
         )}
         Atualizar arte
       </Button>

@@ -87,7 +87,7 @@ export function AuditAlertsManager({
               className="w-full"
               data-testid="audit-alerts-new-rule"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4 shrink-0" />
               Nova regra{" "}
               {prefill && Object.keys(prefill).length > 0 ? "(a partir dos filtros)" : ""}
             </Button>
@@ -204,7 +204,7 @@ function RuleSection({
                   onClick={() => onDelete(r.id)}
                   data-testid={`audit-alert-rule-delete-${r.id}`}
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <Trash2 className="h-4.5 w-4.5" />
                 </Button>
               </div>
             )}

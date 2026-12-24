@@ -32,7 +32,7 @@ const MagicUpHistoryDetail = ({
         aria-label="Fechar detalhes"
         className="inline-flex h-8 w-8 items-center justify-center rounded text-muted-foreground hover:text-foreground max-md:h-11 max-md:w-11"
       >
-        <X className="h-4 w-4" />
+        <X className="h-4 w-4 shrink-0" />
       </button>
     </div>
     <div className="flex-1 overflow-auto">
@@ -89,7 +89,7 @@ const MagicUpHistoryDetail = ({
           className={`flex-1 gap-1.5 text-xs ${item.favorite ? "text-accent border-accent/40" : ""}`}
           onClick={() => onToggleFavorite(item.id)}
         >
-          <Heart className={`w-3.5 h-3.5 ${item.favorite ? "fill-current" : ""}`} />
+          <Heart className={`w-4.5 h-4.5 ${item.favorite ? "fill-current" : ""}`} />
           {item.favorite ? "Desfav." : "Favoritar"}
         </Button>
         <Button
@@ -98,7 +98,7 @@ const MagicUpHistoryDetail = ({
           className="flex-1 gap-1.5 text-xs text-destructive hover:bg-destructive/10"
           onClick={() => onDelete(item.id)}
         >
-          <Trash2 className="w-3.5 h-3.5" /> Excluir
+          <Trash2 className="w-4.5 h-4.5" /> Excluir
         </Button>
       </div>
     </div>

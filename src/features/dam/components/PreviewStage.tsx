@@ -183,7 +183,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 title="Ajustar à tela (Z)"
                 className="h-8 px-2 text-xs gap-1"
               >
-                <Minimize2 className="w-3.5 h-3.5" />
+                <Minimize2 className="w-4.5 h-4.5" />
                 Ajustar
               </Button>
               <Button
@@ -194,7 +194,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 title="Tamanho real 100% (Z)"
                 className="h-8 px-2 text-xs gap-1"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                <Maximize2 className="w-4.5 h-4.5" />
                 100%
               </Button>
             </div>
@@ -209,7 +209,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 aria-label="Copiar URL"
                 className="h-8 px-2 text-xs gap-1"
               >
-                {copied ? <Check className="w-3.5 h-3.5" /> : <LinkIcon className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-4.5 h-4.5" /> : <LinkIcon className="w-4.5 h-4.5" />}
                 {copied ? "Copiado" : "Copiar"}
                 <span className="sr-only" aria-live="polite">
                   {copied ? "URL copiada para a área de transferência" : ""}
@@ -230,7 +230,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 aria-label="Baixar arquivo"
                 className="h-8 px-2 text-xs gap-1"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4.5 h-4.5" />
                 Baixar
               </Button>
             </TooltipTrigger>
@@ -248,7 +248,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 aria-label="Abrir detalhes do asset"
                 className="h-8 px-2 text-xs gap-1"
               >
-                <Info className="w-3.5 h-3.5" />
+                <Info className="w-4.5 h-4.5" />
                 Detalhes
               </Button>
             </TooltipTrigger>

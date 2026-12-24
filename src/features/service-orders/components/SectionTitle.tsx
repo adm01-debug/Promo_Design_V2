@@ -8,7 +8,7 @@ interface SectionTitleProps {
 const SectionTitle = ({ icon: Icon, title }: SectionTitleProps) => (
   <div className="flex items-center gap-2 mb-4">
     <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
-      <Icon className="w-3.5 h-3.5 text-primary" />
+      <Icon className="w-4.5 h-4.5 text-primary" />
     </div>
     <h3 className="text-sm font-semibold text-foreground tracking-tight">{title}</h3>
   </div>

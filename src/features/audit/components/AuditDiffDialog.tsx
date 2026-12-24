@@ -42,7 +42,7 @@ export function AuditDiffDialog({ entry, userLabel, onClose }: Props) {
             <span className="font-mono">{userLabel || entry.user_id}</span>
             <Button asChild size="sm" variant="ghost" className="h-7 px-2 ml-auto">
               <Link to={`/audit/event/${entry.id}`} onClick={onClose}>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-4.5 w-4.5" />
                 Abrir página completa
               </Link>
             </Button>

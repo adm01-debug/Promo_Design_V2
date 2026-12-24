@@ -126,7 +126,7 @@ const NotificationItem = ({
           )}
         </p>
         <p className="text-caption text-muted-foreground mt-0.5 flex items-center gap-1">
-          <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           {getEventLabel(notification)}
         </p>
       </div>
@@ -277,7 +277,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                 className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Marcar todas como lidas"
               >
-                <CheckCheck className="w-4 h-4" aria-hidden="true" />
+                <CheckCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             )}
             {notifications.length > 0 && (
@@ -286,7 +286,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                 className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Limpar todas as notificações"
               >
-                <Trash2 className="w-4 h-4" aria-hidden="true" />
+                <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -331,7 +331,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                   >
                     {isFetchingNextPage ? (
                       <>
-                        <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" />
+                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                         Carregando…
                       </>
                     ) : (

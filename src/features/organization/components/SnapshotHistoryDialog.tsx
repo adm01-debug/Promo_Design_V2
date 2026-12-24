@@ -149,14 +149,14 @@ export function SnapshotHistoryDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-1.5 h-7 text-xs">
-          <LineChart className="h-3 w-3" />
+          <LineChart className="h-4 w-4 shrink-0" />
           Ver histórico completo
         </Button>
       </DialogTrigger>
       <DialogContent size="lg" className="flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <LineChart className="h-4 w-4" /> Histórico de snapshots de crescimento
+            <LineChart className="h-4 w-4 shrink-0" /> Histórico de snapshots de crescimento
           </DialogTitle>
           <DialogDescription>
             Inspecione tamanhos, linhas e deltas por período. Deltas são calculados contra o
@@ -222,7 +222,7 @@ export function SnapshotHistoryDialog() {
               onClick={resetFilters}
               className="h-8 gap-1.5 text-xs"
             >
-              <X className="h-3 w-3" /> Limpar
+              <X className="h-4 w-4 shrink-0" /> Limpar
             </Button>
           )}
 
@@ -239,7 +239,7 @@ export function SnapshotHistoryDialog() {
               aria-label="Recarregar histórico de snapshots"
               className="h-8 w-8"
             >
-              <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+              <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
             </Button>
           </div>
         </div>
@@ -314,7 +314,7 @@ export function SnapshotHistoryDialog() {
                         <span
                           className={`inline-flex items-center gap-1 font-mono text-xs ${color}`}
                         >
-                          <Icon className="h-3 w-3" />
+                          <Icon className="h-4 w-4 shrink-0" />
                           {!hasDelta
                             ? "—"
                             : `${positive ? "+" : ""}${formatBytes(Math.abs(r.delta ?? 0))}${

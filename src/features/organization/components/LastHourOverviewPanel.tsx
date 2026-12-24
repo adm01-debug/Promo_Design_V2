@@ -149,9 +149,9 @@ export function LastHourOverviewPanel() {
             className="h-8 gap-1.5"
           >
             {isFetching ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-4.5 w-4.5 animate-spin" />
             ) : (
-              <RefreshCcw className="h-3.5 w-3.5" />
+              <RefreshCcw className="h-4.5 w-4.5" />
             )}
             Atualizar
           </Button>
@@ -160,14 +160,14 @@ export function LastHourOverviewPanel() {
 
       {isForbidden && (
         <div className="flex items-center gap-2 p-3 rounded-md border border-amber-500/30 bg-amber-500/5 text-xs text-amber-600 dark:text-amber-400">
-          <ShieldAlert className="h-4 w-4" />
+          <ShieldAlert className="h-4 w-4 shrink-0" />
           Você não tem permissão para visualizar métricas consolidadas desta organização.
         </div>
       )}
 
       {!isForbidden && errorMessage && (
         <div className="flex items-center gap-2 p-3 rounded-md border border-destructive/30 bg-destructive/5 text-xs text-destructive">
-          <AlertOctagon className="h-4 w-4" />
+          <AlertOctagon className="h-4 w-4 shrink-0" />
           Falha ao carregar visão consolidada: {errorMessage}
         </div>
       )}
@@ -180,7 +180,7 @@ export function LastHourOverviewPanel() {
 
       {payload && !hasIncidents && !errorMessage && (
         <div className="flex items-center gap-2 p-3 rounded-md border border-emerald-500/30 bg-emerald-500/5 text-xs text-emerald-600 dark:text-emerald-400">
-          <CheckCircle2 className="h-4 w-4" />
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           Nenhum incidente registrado nos últimos {payload.window_minutes} minutos.
         </div>
       )}

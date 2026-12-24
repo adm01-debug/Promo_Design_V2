@@ -175,7 +175,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         className="h-6 px-2 text-xs"
                         onClick={() => setEditingTags(true)}
                       >
-                        <Pencil className="w-3 h-3 mr-1" /> Editar
+                        <Pencil className="w-4 h-4 mr-1" /> Editar
                       </Button>
                     )}
                   </div>
@@ -196,7 +196,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         disabled={savingTags}
                         onClick={() => setEditingTags(false)}
                       >
-                        <X className="w-3.5 h-3.5 mr-1" /> Cancelar
+                        <X className="w-4.5 h-4.5 mr-1" /> Cancelar
                       </Button>
                       <Button
                         size="sm"
@@ -205,9 +205,9 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         onClick={handleSaveTags}
                       >
                         {savingTags ? (
-                          <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />
+                          <Loader2 className="w-4.5 h-4.5 mr-1 animate-spin" />
                         ) : (
-                          <Check className="w-3.5 h-3.5 mr-1" />
+                          <Check className="w-4.5 h-4.5 mr-1" />
                         )}
                         Salvar
                       </Button>

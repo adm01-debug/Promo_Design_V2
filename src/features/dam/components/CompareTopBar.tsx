@@ -30,7 +30,7 @@ export function CompareTopBar({ count, max, onClear, onExit, onExitAndClear }: P
           className="h-8 px-2 text-xs gap-1"
           title="Limpar a seleção atual (mantém o modo comparação)"
         >
-          <Trash2 className="w-3.5 h-3.5" /> Limpar
+          <Trash2 className="w-4.5 h-4.5" /> Limpar
         </Button>
         <Button
           variant="ghost"
@@ -39,7 +39,7 @@ export function CompareTopBar({ count, max, onClear, onExit, onExitAndClear }: P
           className="h-8 px-2 text-xs gap-1"
           title="Voltar para a pré-visualização (mantém a seleção salva)"
         >
-          <X className="w-3.5 h-3.5" /> Sair (M)
+          <X className="w-4.5 h-4.5" /> Sair (M)
         </Button>
         <Button
           variant="outline"
@@ -49,7 +49,7 @@ export function CompareTopBar({ count, max, onClear, onExit, onExitAndClear }: P
           title="Sair do modo comparação e limpar a seleção"
           aria-label="Sair do modo comparação e limpar a seleção"
         >
-          <LogOut className="w-3.5 h-3.5" /> Sair e limpar
+          <LogOut className="w-4.5 h-4.5" /> Sair e limpar
         </Button>
       </div>
     </div>

@@ -119,7 +119,7 @@ const ServiceOrderDashboard = () => {
         )}
       </div>
       <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-orders")}>
-        Ver Todas <ArrowRight className="w-3.5 h-3.5" />
+        Ver Todas <ArrowRight className="w-4.5 h-4.5" />
       </Button>
     </div>
   );

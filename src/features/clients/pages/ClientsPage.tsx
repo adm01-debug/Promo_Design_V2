@@ -304,11 +304,11 @@ const ClientsPage = () => {
                   <div className="mt-auto flex flex-wrap items-center gap-1 pt-2">
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/clients/${c.id}/brand`}>
-                        <Palette className="h-3 w-3 mr-1" /> Brand
+                        <Palette className="h-4 w-4 mr-1" /> Brand
                       </Link>
                     </Button>
                     <Button variant="ghost" size="sm" onClick={() => setContactsClient(c)}>
-                      <ContactRound className="h-3 w-3 mr-1" /> Contatos
+                      <ContactRound className="h-4 w-4 mr-1" /> Contatos
                     </Button>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>

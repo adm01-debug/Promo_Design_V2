@@ -52,7 +52,7 @@ const MockupTopBar = ({
       <div className="flex items-center gap-1 text-xs text-muted-foreground">
         {(["product", "area", "canvas"] as const).map((s, i) => (
           <span key={s} className="flex items-center gap-1">
-            {i > 0 && <ChevronDown className="w-3 h-3 rotate-[-90deg]" />}
+            {i > 0 && <ChevronDown className="w-4 h-4 rotate-[-90deg]" />}
             <button
               onClick={() => {
                 if (s === "product") setStep(s);
@@ -79,7 +79,7 @@ const MockupTopBar = ({
             onClick={undo}
             disabled={historyIdx <= 0}
           >
-            <Undo2 className="w-3 h-3" />
+            <Undo2 className="w-4 h-4 shrink-0" />
           </Button>
           <Button
             variant="ghost"
@@ -88,7 +88,7 @@ const MockupTopBar = ({
             onClick={redo}
             disabled={historyIdx >= historyLength - 1}
           >
-            <Redo2 className="w-3 h-3" />
+            <Redo2 className="w-4 h-4 shrink-0" />
           </Button>
           <div className="w-px h-5 bg-border" />
         </>
@@ -105,9 +105,9 @@ const MockupTopBar = ({
                 disabled={isSaving}
               >
                 {isSaving ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
                 ) : (
-                  <LayoutTemplate className="w-3.5 h-3.5" />
+                  <LayoutTemplate className="w-4.5 h-4.5" />
                 )}{" "}
                 Salvar como Template
               </Button>
@@ -126,14 +126,14 @@ const MockupTopBar = ({
         disabled={isSaving}
       >
         {isSaving ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          <Loader2 className="w-4.5 h-4.5 animate-spin" />
         ) : (
-          <Save className="w-3.5 h-3.5" />
+          <Save className="w-4.5 h-4.5" />
         )}{" "}
         {draftId ? "Atualizar" : "Salvar"}
       </Button>
       <Button variant="outline" size="sm" className="text-xs gap-1.5 h-8" onClick={onExportPdf}>
-        <FileText className="w-3.5 h-3.5" /> PDF
+        <FileText className="w-4.5 h-4.5" /> PDF
       </Button>
       <Button
         size="sm"
@@ -142,9 +142,9 @@ const MockupTopBar = ({
         disabled={isExporting}
       >
         {isExporting ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          <Loader2 className="w-4.5 h-4.5 animate-spin" />
         ) : (
-          <Download className="w-3.5 h-3.5" />
+          <Download className="w-4.5 h-4.5" />
         )}{" "}
         PNG HD
       </Button>

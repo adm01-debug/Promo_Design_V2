@@ -589,7 +589,7 @@ const MockupEditor = () => {
                 aria-label="Desfazer"
                 disabled={historyIndex[activeView] <= 0}
               >
-                <Undo2 className="w-4 h-4" />
+                <Undo2 className="w-4 h-4 shrink-0" />
               </button>
               <button
                 onClick={redo}
@@ -598,7 +598,7 @@ const MockupEditor = () => {
                 aria-label="Refazer"
                 disabled={historyIndex[activeView] >= (history[activeView]?.length || 0) - 1}
               >
-                <Redo2 className="w-4 h-4" />
+                <Redo2 className="w-4 h-4 shrink-0" />
               </button>
               <div className="w-px h-5 bg-border xl:mx-1" />
               <button
@@ -608,7 +608,7 @@ const MockupEditor = () => {
                 aria-pressed={showGrid}
                 aria-label="Alternar grade"
               >
-                <Grid3X3 className="w-4 h-4" aria-hidden="true" />
+                <Grid3X3 className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
               <div className="w-px h-5 bg-border xl:mx-1" />
               <button
@@ -617,7 +617,7 @@ const MockupEditor = () => {
                 title="Centralizar"
                 aria-label="Centralizar logo"
               >
-                <Crosshair className="w-4 h-4" aria-hidden="true" />
+                <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
               <button
                 onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
@@ -626,7 +626,7 @@ const MockupEditor = () => {
                 aria-label="Espelhar horizontal"
                 tabIndex={-1}
               >
-                <FlipHorizontal className="w-4 h-4" aria-hidden="true" />
+                <FlipHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
               <button
                 onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
@@ -635,7 +635,7 @@ const MockupEditor = () => {
                 aria-label="Espelhar vertical"
                 tabIndex={-1}
               >
-                <FlipVertical className="w-4 h-4" aria-hidden="true" />
+                <FlipVertical className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
               <button
                 onClick={() => updatePlacement({ rotation: currentPlacement.rotation + 15 })}
@@ -644,7 +644,7 @@ const MockupEditor = () => {
                 aria-label="Rotacionar logo"
                 tabIndex={-1}
               >
-                <RotateCw className="w-4 h-4" aria-hidden="true" />
+                <RotateCw className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
 
               <div className="w-px h-5 bg-border xl:mx-1" />
@@ -659,7 +659,7 @@ const MockupEditor = () => {
                 className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Diminuir zoom"
               >
-                <ZoomOut className="w-4 h-4" aria-hidden="true" />
+                <ZoomOut className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
               <span className="text-xs text-muted-foreground w-12 text-center" aria-live="polite">
                 {zoom}%
@@ -669,7 +669,7 @@ const MockupEditor = () => {
                 className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Aumentar zoom"
               >
-                <ZoomIn className="w-4 h-4" aria-hidden="true" />
+                <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -786,7 +786,7 @@ const MockupEditor = () => {
                         aria-label="Redimensionar logo"
                       >
                         <GripVertical
-                          className="w-2.5 h-2.5 text-primary-foreground rotate-[-45deg]"
+                          className="w-4 h-4 text-primary-foreground rotate-[-45deg]"
                           aria-hidden="true"
                         />
                       </div>
@@ -913,7 +913,7 @@ const MockupEditor = () => {
                         className="absolute top-1 right-1 w-5 h-5 rounded-full bg-green-500 flex items-center justify-center shadow"
                         title="Aprovado"
                       >
-                        <Check className="w-3 h-3 text-white" />
+                        <Check className="w-4 h-4 text-white" />
                       </div>
                     )}
                   </div>
@@ -1077,9 +1077,9 @@ const MockupEditor = () => {
                     }}
                   >
                     {copiedApproval ? (
-                      <Check className="w-3.5 h-3.5 text-green-500" aria-hidden="true" />
+                      <Check className="w-4.5 h-4.5 text-green-500" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Copy className="w-4.5 h-4.5" aria-hidden="true" />
                     )}{" "}
                     {copiedApproval ? "Copiado" : "Copiar"}
                   </Button>

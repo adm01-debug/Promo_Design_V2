@@ -144,13 +144,13 @@ function PanelBody({
                 className="gap-1 text-muted-foreground"
                 aria-label="Verificando versão"
               >
-                <Loader2 className="w-3 h-3 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
                 Verificando…
               </Badge>
             )}
             {!versionLoading && hasUpdate && (
               <Badge className="gap-1 bg-primary/15 text-primary hover:bg-primary/15 border-primary/30">
-                <Sparkles className="w-3 h-3" /> Nova versão
+                <Sparkles className="w-4 h-4 shrink-0" /> Nova versão
               </Badge>
             )}
           </div>
@@ -166,7 +166,7 @@ function PanelBody({
           title={pinned ? "Desafixar" : "Fixar"}
           className="h-8 w-8 shrink-0"
         >
-          {pinned ? <PinOff className="w-3.5 h-3.5" /> : <Pin className="w-3.5 h-3.5" />}
+          {pinned ? <PinOff className="w-4.5 h-4.5" /> : <Pin className="w-4.5 h-4.5" />}
         </Button>
       </div>
 
@@ -201,7 +201,7 @@ function PanelBody({
         <dt className="text-muted-foreground">Versão atual</dt>
         <dd className="text-right">
           {versionLoading ? (
-            <Skeleton className="inline-block h-3 w-10 align-middle" />
+            <Skeleton className="inline-block h-4 w-10 align-middle" />
           ) : (
             `v${latestQuery.data?.latest?.version ?? asset.version}`
           )}
@@ -261,7 +261,7 @@ function PanelBody({
 
       <div className="flex flex-col gap-1.5">
         <Button size="sm" onClick={onOpenDetails} className="w-full">
-          <ExternalLink className="w-3.5 h-3.5 mr-2" /> Abrir detalhes
+          <ExternalLink className="w-4.5 h-4.5 mr-2" /> Abrir detalhes
         </Button>
         <Button
           size="sm"
@@ -271,7 +271,7 @@ function PanelBody({
           disabled={!canCompare}
           title={canCompare ? "Comparar com versão anterior" : "Nenhuma versão anterior disponível"}
         >
-          <GitCompare className="w-3.5 h-3.5 mr-2" /> Comparar versões
+          <GitCompare className="w-4.5 h-4.5 mr-2" /> Comparar versões
         </Button>
         <div className="flex gap-1.5">
           <Button
@@ -281,7 +281,7 @@ function PanelBody({
             onClick={handleCopy}
             disabled={!url}
           >
-            <Copy className="w-3.5 h-3.5 mr-1.5" /> Copiar URL
+            <Copy className="w-4.5 h-4.5 mr-1.5" /> Copiar URL
           </Button>
           <Button
             size="sm"
@@ -290,7 +290,7 @@ function PanelBody({
             onClick={handleDownload}
             disabled={!url}
           >
-            <Download className="w-3.5 h-3.5 mr-1.5" /> Baixar
+            <Download className="w-4.5 h-4.5 mr-1.5" /> Baixar
           </Button>
         </div>
       </div>

@@ -1531,7 +1531,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/favorites a 1366 com o detalhe aberto a galeria tem 800 px de largura ou mais e a altura toda; em 375, em Favoritos e no Histórico, o detalhe cobre a tela inteira e fechar volta à galeria na mesma posição de rolagem. Comando: `grep -c 'max-md:fixed' src/features/magic-up/components/MagicUpHistoryDetail.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E040
-- Status: [ ]
+- Status: [x]
 
 <a id="e093"></a>
 
@@ -1725,7 +1725,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam/trash a 1366: sem seleção não existe botão desligado de ação e o contador fica em 1 linha; com 1 marcado, os 3 botões aparecem na linha da seleção; entre a caixa e a etiqueta há 4 px ou mais em todos os cartões. Em 375 px não há rolagem lateral. Comando: `rg -o 'arquivado\(s\)|disabled=\{!hasSelection' src/features/dam/pages/DamTrashPage.tsx | wc -l` devolve hoje `4` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E040
-- Status: [ ]
+- Status: [x]
 
 <a id="e105"></a>
 

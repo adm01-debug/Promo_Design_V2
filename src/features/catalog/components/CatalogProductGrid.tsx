@@ -150,7 +150,7 @@ const CatalogProductGrid = ({
                     aria-label={`Editar ${p.name}`}
                     onClick={() => onEdit(p)}
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
+                    <Edit3 className="w-4.5 h-4.5" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
@@ -160,7 +160,7 @@ const CatalogProductGrid = ({
                         className="h-7 w-7 text-destructive"
                         aria-label={`Excluir ${p.name}`}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4.5 h-4.5" />
                       </Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>

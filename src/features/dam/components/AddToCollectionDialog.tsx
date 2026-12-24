@@ -86,9 +86,9 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                   {busyId === c.id ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : isMember ? (
-                    <Check className="w-4 h-4" />
+                    <Check className="w-4 h-4 shrink-0" />
                   ) : (
-                    <FolderPlus className="w-4 h-4" />
+                    <FolderPlus className="w-4 h-4 shrink-0" />
                   )}
                   {isMember ? "Adicionado" : "Adicionar"}
                 </Button>

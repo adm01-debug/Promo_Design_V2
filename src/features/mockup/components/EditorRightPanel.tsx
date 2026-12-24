@@ -300,7 +300,7 @@ const EditorRightPanel = () => {
             onClick={() => fileInputRef.current?.click()}
             aria-label="Fazer upload de imagem"
           >
-            <Upload className="w-3.5 h-3.5 mr-1" aria-hidden="true" />{" "}
+            <Upload className="w-4.5 h-4.5 mr-1" aria-hidden="true" />{" "}
             {logoFile ? logoFile.name.slice(0, 10) : "Upload"}
           </Button>
           <Button
@@ -312,16 +312,16 @@ const EditorRightPanel = () => {
             aria-label="Escolher da biblioteca DAM"
           >
             {isLoadingFromDam ? (
-              <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" aria-hidden="true" />
+              <Loader2 className="w-4.5 h-4.5 mr-1 animate-spin" aria-hidden="true" />
             ) : (
-              <Library className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
+              <Library className="w-4.5 h-4.5 mr-1" aria-hidden="true" />
             )}
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam && (
           <p className="text-caption text-primary mt-1.5 flex items-center gap-1">
-            <Loader2 className="w-3 h-3 animate-spin" /> Baixando logo do DAM…
+            <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
           </p>
         )}
         {logoPreview && (
@@ -332,7 +332,11 @@ const EditorRightPanel = () => {
               className="h-7 text-xs flex-1 gap-1"
               onClick={() => setShowLogo(!showLogo)}
             >
-              {showLogo ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}{" "}
+              {showLogo ? (
+                <Eye className="w-4 h-4 shrink-0" />
+              ) : (
+                <EyeOff className="w-4 h-4 shrink-0" />
+              )}{" "}
               {showLogo ? "Ocultar" : "Mostrar"}
             </Button>
             <Button
@@ -350,7 +354,7 @@ const EditorRightPanel = () => {
               aria-label="Remover logo"
               title="Remover logo e voltar ao estado vazio"
             >
-              <Trash2 className="w-3 h-3" /> Remover
+              <Trash2 className="w-4 h-4 shrink-0" /> Remover
             </Button>
           </div>
         )}
@@ -365,9 +369,9 @@ const EditorRightPanel = () => {
                 disabled={isSuggestingPlacement || isRemovingBg}
               >
                 {isSuggestingPlacement ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Sparkles className="w-3 h-3 text-primary" />
+                  <Sparkles className="w-4 h-4 text-primary" />
                 )}{" "}
                 Sugerir
               </Button>
@@ -379,9 +383,9 @@ const EditorRightPanel = () => {
                 disabled={isRemovingBg || isSuggestingPlacement}
               >
                 {isRemovingBg ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Sparkles className="w-3 h-3 text-primary" />
+                  <Sparkles className="w-4 h-4 text-primary" />
                 )}{" "}
                 Limpar Fundo
               </Button>
@@ -393,7 +397,7 @@ const EditorRightPanel = () => {
                 className="w-full h-8 text-caption px-3 gap-2 text-destructive hover:bg-destructive/10"
                 onClick={cancelAIRequest}
               >
-                <XCircle className="w-3 h-3" /> Cancelar IA
+                <XCircle className="w-4 h-4 shrink-0" /> Cancelar IA
               </Button>
             )}
           </div>
@@ -403,7 +407,7 @@ const EditorRightPanel = () => {
           <div className="mt-3 p-3 bg-primary/5 border border-primary/20 rounded-lg space-y-2 animate-in fade-in slide-in-from-top-2">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-1.5 text-primary">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-4.5 h-4.5" />
                 <span className="text-caption font-semibold uppercase tracking-wider">
                   Sugestão de IA
                 </span>
@@ -418,12 +422,12 @@ const EditorRightPanel = () => {
                 }}
                 aria-label="Descartar sugestão de posicionamento da IA"
               >
-                <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <XCircle className="w-4.5 h-4.5" aria-hidden="true" />
               </Button>
             </div>
 
             <p className="text-caption leading-[18px] text-muted-foreground flex gap-1.5">
-              <Info className="w-3 h-3 shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 shrink-0 mt-0.5" />
               {suggestedPlacement.reasoning}
             </p>
 
@@ -465,7 +469,11 @@ const EditorRightPanel = () => {
                 className="flex-1 h-8 text-caption px-3 gap-2"
                 onClick={() => setIsPreviewingAI(!isPreviewingAI)}
               >
-                {isPreviewingAI ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                {isPreviewingAI ? (
+                  <EyeOff className="w-4 h-4 shrink-0" />
+                ) : (
+                  <Eye className="w-4 h-4 shrink-0" />
+                )}
                 {isPreviewingAI ? "Ver Atual" : "Ver Sugestão"}
               </Button>
               <Button
@@ -473,7 +481,7 @@ const EditorRightPanel = () => {
                 className="flex-1 h-8 text-caption px-3 gap-2 bg-primary hover:bg-primary/90"
                 onClick={applySuggestedPlacement}
               >
-                <Check className="w-3 h-3" /> Aplicar
+                <Check className="w-4 h-4 shrink-0" /> Aplicar
               </Button>
             </div>
           </div>
@@ -528,7 +536,7 @@ const EditorRightPanel = () => {
                   >
                     <div className="mb-1 flex flex-wrap items-center justify-between gap-1">
                       <span className="text-caption font-semibold text-primary flex items-center gap-1">
-                        <Sparkles className="w-2.5 h-2.5" />
+                        <Sparkles className="w-4 h-4 shrink-0" />
                         {s.type === "placement" ? "Posição" : "Fundo"}
                       </span>
                       <span className="text-caption text-muted-foreground ">
@@ -633,7 +641,7 @@ const EditorRightPanel = () => {
             disabled={!logoPreview}
             onClick={() => logoPreview && autoFitLogo(logoPreview)}
           >
-            <Maximize className="w-3 h-3" /> Encaixar
+            <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
         <div>
@@ -855,7 +863,7 @@ const EditorRightPanel = () => {
 
         <div className="space-y-2 pt-2">
           <Button className="w-full gap-2 text-xs" onClick={handleExportPdf}>
-            <Printer className="w-3.5 h-3.5" /> PDF de aprovação
+            <Printer className="w-4.5 h-4.5" /> PDF de aprovação
           </Button>
           <Button
             variant="outline"
@@ -864,9 +872,9 @@ const EditorRightPanel = () => {
             disabled={isExporting}
           >
             {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4.5 h-4.5 animate-spin" />
             ) : (
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-4.5 h-4.5" />
             )}{" "}
             Exportar {exportFormat.toUpperCase()}
           </Button>

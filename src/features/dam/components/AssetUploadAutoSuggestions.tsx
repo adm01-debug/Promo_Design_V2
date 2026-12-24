@@ -36,7 +36,7 @@ export function AssetUploadAutoSuggestions({
           onClick={onAddAll}
           disabled={remainingSlots <= 0}
         >
-          <Plus className="w-3 h-3" />
+          <Plus className="w-4 h-4 shrink-0" />
           Adicionar todas
         </Button>
       </div>

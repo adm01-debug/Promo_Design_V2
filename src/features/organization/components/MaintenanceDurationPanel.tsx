@@ -140,7 +140,7 @@ export function MaintenanceDurationPanel() {
             className="h-7 gap-1.5 text-xs"
             title="Exporta até 1000 execuções recentes"
           >
-            <Download className="h-3 w-3" /> CSV
+            <Download className="h-4 w-4 shrink-0" /> CSV
           </Button>
           <Button
             variant="ghost"
@@ -151,7 +151,7 @@ export function MaintenanceDurationPanel() {
             className="h-7 w-7"
             aria-label="Atualizar duração de manutenções"
           >
-            <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+            <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </div>

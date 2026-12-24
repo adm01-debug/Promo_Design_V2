@@ -100,7 +100,7 @@ const MockupDrafts = () => {
                   )}
                   {draft.isTemplate && (
                     <span className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
-                      <Star className="w-3 h-3" /> Template
+                      <Star className="w-4 h-4 shrink-0" /> Template
                     </span>
                   )}
                 </div>
@@ -120,7 +120,7 @@ const MockupDrafts = () => {
                     </p>
                   )}
                   <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
-                    <Clock className="w-3 h-3" />
+                    <Clock className="w-4 h-4 shrink-0" />
                     <span title={formatDateTimeBr(draft.updatedAt)}>
                       {formatDistanceToNow(new Date(draft.updatedAt), {
                         addSuffix: true,
@@ -135,7 +135,7 @@ const MockupDrafts = () => {
                       className="h-8 text-xs gap-1"
                       onClick={() => navigate(`/mockup/new?draft=${draft.id}`)}
                     >
-                      <Edit3 className="w-3 h-3" /> Editar
+                      <Edit3 className="w-4 h-4 shrink-0" /> Editar
                     </Button>
                     <Button
                       variant="ghost"
@@ -148,7 +148,7 @@ const MockupDrafts = () => {
                       aria-pressed={draft.isTemplate}
                     >
                       <Star
-                        className={`w-3 h-3 ${draft.isTemplate ? "fill-amber-400 text-amber-400" : ""}`}
+                        className={`w-4 h-4 ${draft.isTemplate ? "fill-amber-400 text-amber-400" : ""}`}
                       />
                     </Button>
                     <Button
@@ -159,7 +159,7 @@ const MockupDrafts = () => {
                       title="Excluir rascunho"
                       onClick={() => setDeleteId(draft.id)}
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-4 h-4 shrink-0" />
                     </Button>
                   </div>
                 </div>

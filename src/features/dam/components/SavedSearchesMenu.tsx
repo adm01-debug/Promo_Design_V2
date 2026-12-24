@@ -328,7 +328,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         onClick={() => handleRename(s.id)}
                         aria-label="Confirmar"
                       >
-                        <Check className="w-3.5 h-3.5" />
+                        <Check className="w-4.5 h-4.5" />
                       </Button>
                     </div>
                   ) : (
@@ -338,7 +338,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         onClick={() => onApply(s.filters)}
                         className="flex-1 flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent text-left min-w-0"
                       >
-                        {s.is_pinned && <Pin className="w-3 h-3 text-muted-foreground shrink-0" />}
+                        {s.is_pinned && <Pin className="w-4 h-4 text-muted-foreground shrink-0" />}
                         <span className="truncate flex-1">{s.name}</span>
                         {isActive && (
                           <Badge variant="secondary" className="text-caption px-1 py-0 shrink-0">
@@ -372,9 +372,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           title={s.is_pinned ? "Desafixar" : "Fixar"}
                         >
                           {s.is_pinned ? (
-                            <PinOff className="w-3.5 h-3.5" />
+                            <PinOff className="w-4.5 h-4.5" />
                           ) : (
-                            <Pin className="w-3.5 h-3.5" />
+                            <Pin className="w-4.5 h-4.5" />
                           )}
                         </Button>
                         <Button
@@ -388,7 +388,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           aria-label="Renomear"
                           title="Renomear"
                         >
-                          <Pencil className="w-3.5 h-3.5" />
+                          <Pencil className="w-4.5 h-4.5" />
                         </Button>
                         <Button
                           size="icon"
@@ -398,7 +398,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           aria-label="Excluir"
                           title="Excluir"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-4.5 h-4.5" />
                         </Button>
                       </div>
                     </div>

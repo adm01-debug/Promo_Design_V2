@@ -202,10 +202,10 @@ export default function DamLibraryPage() {
               size="sm"
             >
               <ToggleGroupItem value="grid">
-                <LayoutGrid className="w-4 h-4" />
+                <LayoutGrid className="w-4 h-4 shrink-0" />
               </ToggleGroupItem>
               <ToggleGroupItem value="list">
-                <List className="w-4 h-4" />
+                <List className="w-4 h-4 shrink-0" />
               </ToggleGroupItem>
             </ToggleGroup>
           </div>

@@ -13,6 +13,7 @@ interface AssetCardProps {
   onHoverEnd?: () => void;
   isQuickActive?: boolean;
   onRestore?: (asset: Asset) => void;
+  badgeClassName?: string;
 }
 
 export function AssetCard({
@@ -22,6 +23,7 @@ export function AssetCard({
   onHoverEnd,
   isQuickActive,
   onRestore,
+  badgeClassName,
 }: AssetCardProps) {
   return (
     <Card
@@ -38,7 +40,10 @@ export function AssetCard({
     >
       <div className="relative aspect-[4/3] bg-muted">
         <AssetThumbnail asset={asset} className="w-full h-full" />
-        <Badge variant="secondary" className="absolute top-2 left-2 capitalize">
+        <Badge
+          variant="secondary"
+          className={cn("absolute top-2 left-2 capitalize", badgeClassName)}
+        >
           {asset.asset_type}
         </Badge>
         {asset.version > 1 && (
@@ -52,7 +57,7 @@ export function AssetCard({
             className="absolute bottom-2 right-2 gap-1 px-2 py-0.5 text-caption bg-background/80 backdrop-blur-sm"
             title="Asset arquivado"
           >
-            <Archive className="w-3 h-3" />
+            <Archive className="w-4 h-4 shrink-0" />
             Arquivado
           </Badge>
         )}
@@ -62,7 +67,7 @@ export function AssetCard({
             className="absolute bottom-2 left-2 gap-1 px-2 py-0.5 text-caption bg-primary/90 backdrop-blur-sm"
             title="Encontrado pelo texto interno (OCR)"
           >
-            <ScanText className="w-3 h-3" />
+            <ScanText className="w-4 h-4 shrink-0" />
             OCR
           </Badge>
         )}
@@ -78,7 +83,7 @@ export function AssetCard({
               }}
               title="Restaurar asset"
             >
-              <ArchiveRestore className="w-3.5 h-3.5" />
+              <ArchiveRestore className="w-4.5 h-4.5" />
               Restaurar
             </Button>
           </div>

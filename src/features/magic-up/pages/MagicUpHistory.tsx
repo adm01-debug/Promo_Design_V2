@@ -231,7 +231,7 @@ const MagicUpHistory = () => {
             className="text-xs gap-1 text-muted-foreground"
             onClick={clearFilters}
           >
-            <X className="w-3 h-3" /> Limpar filtros
+            <X className="w-4 h-4 shrink-0" /> Limpar filtros
           </Button>
         )}
       </div>
@@ -256,7 +256,7 @@ const MagicUpHistory = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="rounded-lg border border-border bg-card p-4">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
-                <TrendingUp className="w-3.5 h-3.5 text-primary" /> Gerações (14 dias)
+                <TrendingUp className="w-4.5 h-4.5 text-primary" /> Gerações (14 dias)
               </h3>
               <ResponsiveContainer width="100%" height={120}>
                 <AreaChart data={dailyChartData}>
@@ -354,7 +354,7 @@ const MagicUpHistory = () => {
               aria-pressed={filterFavorites}
               onClick={() => setFilterFavorites((v) => !v)}
             >
-              <Heart className={`w-3.5 h-3.5 ${filterFavorites ? "fill-current" : ""}`} /> Favoritos
+              <Heart className={`w-4.5 h-4.5 ${filterFavorites ? "fill-current" : ""}`} /> Favoritos
             </Button>
             {filterFavorites && (
               <Button
@@ -365,7 +365,7 @@ const MagicUpHistory = () => {
                 title='Limpar filtro "Somente favoritos"'
                 aria-label='Limpar filtro "Somente favoritos"'
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4.5 h-4.5" />
               </Button>
             )}
           </div>
@@ -375,7 +375,7 @@ const MagicUpHistory = () => {
             className="gap-1.5 text-xs"
             onClick={() => setShowFilters(!showFilters)}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" /> Filtros
+            <SlidersHorizontal className="w-4.5 h-4.5" /> Filtros
           </Button>
         </div>
         <AnimatePresence>
@@ -422,7 +422,7 @@ const MagicUpHistory = () => {
                           !dateFrom && "text-muted-foreground",
                         )}
                       >
-                        <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                        <Calendar className="w-4.5 h-4.5 mr-1.5" />
                         {dateFrom ? format(dateFrom, "dd/MM/yyyy") : "Selecionar"}
                       </Button>
                     </PopoverTrigger>
@@ -451,7 +451,7 @@ const MagicUpHistory = () => {
                           !dateTo && "text-muted-foreground",
                         )}
                       >
-                        <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                        <Calendar className="w-4.5 h-4.5 mr-1.5" />
                         {dateTo ? format(dateTo, "dd/MM/yyyy") : "Selecionar"}
                       </Button>
                     </PopoverTrigger>
@@ -516,7 +516,7 @@ const MagicUpHistory = () => {
                           setSelectedItem(item);
                         }}
                       >
-                        <Eye className="w-4 h-4" />
+                        <Eye className="w-4 h-4 shrink-0" />
                       </Button>
                       <span onClick={(e) => e.stopPropagation()}>
                         <DownloadMenu imageUrl={item.imageUrl} fileName={`magicup-${item.id}`} />
@@ -541,7 +541,7 @@ const MagicUpHistory = () => {
                           handleDelete(item.id);
                         }}
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4 shrink-0" />
                       </Button>
                     </div>
                     <div className="absolute top-2 left-2 flex gap-1">

@@ -181,11 +181,11 @@ const CatalogPage = () => {
             onClick={() => setCatDialogOpen(true)}
             className="gap-1.5"
           >
-            <Tag className="w-4 h-4" />
+            <Tag className="w-4 h-4 shrink-0" />
             Categorias
           </Button>
           <Button size="sm" onClick={openNew} className="gap-1.5">
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             Novo Produto
           </Button>
         </div>

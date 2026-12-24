@@ -162,7 +162,7 @@ const CharacterCreator = ({
         Cancelar
       </Button>
       <Button onClick={onCreate} className="flex-1 gap-2">
-        <Sparkles className="w-4 h-4" /> Criar Personagem
+        <Sparkles className="w-4 h-4 shrink-0" /> Criar Personagem
       </Button>
     </div>
   </motion.div>

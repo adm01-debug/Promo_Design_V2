@@ -239,7 +239,7 @@ export function AssetAuditTrail({ asset }: Props) {
           className="w-full flex items-center justify-between text-sm font-medium hover:text-foreground/80 transition-colors"
         >
           <span className="flex items-center gap-2">
-            <History className="w-4 h-4" />
+            <History className="w-4 h-4 shrink-0" />
             Histórico de auditoria
             {entries.length > 0 && (
               <Badge variant="secondary" className="text-caption">
@@ -279,21 +279,21 @@ export function AssetAuditTrail({ asset }: Props) {
                 </Badge>
               </ToggleGroupItem>
               <ToggleGroupItem value="INSERT" className="h-7 px-2 text-xs gap-1">
-                <Plus className="w-3 h-3" />
+                <Plus className="w-4 h-4 shrink-0" />
                 Criados
                 <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.INSERT}
                 </Badge>
               </ToggleGroupItem>
               <ToggleGroupItem value="UPDATE" className="h-7 px-2 text-xs gap-1">
-                <Pencil className="w-3 h-3" />
+                <Pencil className="w-4 h-4 shrink-0" />
                 Atualizados
                 <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.UPDATE}
                 </Badge>
               </ToggleGroupItem>
               <ToggleGroupItem value="DELETE" className="h-7 px-2 text-xs gap-1">
-                <Trash2 className="w-3 h-3" />
+                <Trash2 className="w-4 h-4 shrink-0" />
                 Removidos
                 <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.DELETE}
@@ -352,9 +352,9 @@ export function AssetAuditTrail({ asset }: Props) {
                 title={sortDir === "desc" ? "Mais recentes primeiro" : "Mais antigos primeiro"}
               >
                 {sortDir === "desc" ? (
-                  <ArrowDownWideNarrow className="w-3 h-3" />
+                  <ArrowDownWideNarrow className="w-4 h-4 shrink-0" />
                 ) : (
-                  <ArrowUpWideNarrow className="w-3 h-3" />
+                  <ArrowUpWideNarrow className="w-4 h-4 shrink-0" />
                 )}
                 Data
               </Button>
@@ -366,7 +366,7 @@ export function AssetAuditTrail({ asset }: Props) {
                   className="h-7 px-2 text-xs gap-1"
                   onClick={clearExtra}
                 >
-                  <X className="w-3 h-3" />
+                  <X className="w-4 h-4 shrink-0" />
                   Limpar
                 </Button>
               )}
@@ -390,7 +390,7 @@ export function AssetAuditTrail({ asset }: Props) {
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
                           <Badge variant={meta.variant} className="text-caption gap-1">
-                            <Icon className="w-3 h-3" />
+                            <Icon className="w-4 h-4 shrink-0" />
                             {meta.label}
                           </Badge>
                           {e.version !== null && (
@@ -419,7 +419,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                   : "Sem versão anterior para comparar"
                               }
                             >
-                              <GitCompare className="w-3 h-3 mr-1" />
+                              <GitCompare className="w-4 h-4 mr-1" />
                               Comparar com anterior
                             </Button>
                             {canCompare && (
@@ -431,7 +431,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                 title="Copiar link direto deste diff"
                                 aria-label="Copiar link direto deste diff"
                               >
-                                <Link2 className="w-3 h-3" />
+                                <Link2 className="w-4 h-4 shrink-0" />
                               </Button>
                             )}
                           </div>

@@ -77,7 +77,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
 
       {isLoading && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-6 justify-center">
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          <Loader2 className="w-4.5 h-4.5 animate-spin" />
           Carregando histórico…
         </div>
       )}
@@ -115,7 +115,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                   >
                     <ChevronDown
                       className={cn(
-                        "w-3.5 h-3.5 text-muted-foreground shrink-0 transition-transform",
+                        "w-4.5 h-4.5 text-muted-foreground shrink-0 transition-transform",
                         isOpen && "rotate-180",
                       )}
                     />
@@ -129,7 +129,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                         </span>
                         {row.applied && (
                           <Badge className="h-5 px-2 gap-1 text-caption bg-primary/20 text-primary border-primary/30">
-                            <Check className="w-2.5 h-2.5" /> Aplicada
+                            <Check className="w-4 h-4 shrink-0" /> Aplicada
                           </Badge>
                         )}
                         <span className="text-caption text-muted-foreground">
@@ -226,7 +226,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                         className="h-7 text-xs"
                         onClick={() => onReview(row)}
                       >
-                        <Sparkles className="w-3 h-3 mr-1" />
+                        <Sparkles className="w-4 h-4 mr-1" />
                         Revisar proposta
                       </Button>
                     </div>

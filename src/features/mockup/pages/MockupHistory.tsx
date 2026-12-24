@@ -99,7 +99,7 @@ const MockupHistory = () => {
                       navigate(`/mockup/new?draft=${m.id}`);
                     }}
                   >
-                    <Eye className="w-3.5 h-3.5" /> Editar
+                    <Eye className="w-4.5 h-4.5" /> Editar
                   </Button>
                 </div>
               </div>
@@ -119,7 +119,7 @@ const MockupHistory = () => {
                   </p>
                 )}
                 <div className="flex items-center gap-2 mt-2 text-caption text-muted-foreground">
-                  <Clock className="w-3 h-3" />
+                  <Clock className="w-4 h-4 shrink-0" />
                   {formatDistanceToNow(new Date(m.updatedAt), { addSuffix: true, locale: ptBR })}
                 </div>
               </div>

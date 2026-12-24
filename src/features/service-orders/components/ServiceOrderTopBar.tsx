@@ -64,7 +64,7 @@ const ServiceOrderTopBar = ({
           onClick={() => navigate(-1)}
           aria-label="Voltar para a lista de ordens"
         >
-          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
         </Button>
         <div>
           <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
@@ -78,9 +78,9 @@ const ServiceOrderTopBar = ({
               aria-label={copied ? "Número da OS copiado" : "Copiar número da OS"}
             >
               {copied ? (
-                <CheckCircle2 className="w-3 h-3 text-emerald-500" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" aria-hidden="true" />
               ) : (
-                <Copy className="w-3 h-3" aria-hidden="true" />
+                <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -116,28 +116,28 @@ const ServiceOrderTopBar = ({
           onClick={onSave}
           disabled={saved}
         >
-          <CheckCircle2 className="w-3.5 h-3.5" /> {saved ? "Salvo" : "Salvar"}
+          <CheckCircle2 className="w-4.5 h-4.5" /> {saved ? "Salvo" : "Salvar"}
         </Button>
         <Button variant="outline" size="sm" className="gap-2 text-xs" onClick={onPreviewPdf}>
-          <Eye className="w-3.5 h-3.5" /> Preview
+          <Eye className="w-4.5 h-4.5" /> Preview
         </Button>
         <Button variant="outline" size="sm" className="gap-2 text-xs" onClick={onPrint}>
-          <Printer className="w-3.5 h-3.5" /> Imprimir
+          <Printer className="w-4.5 h-4.5" /> Imprimir
         </Button>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button size="sm" className="gap-2 text-xs">
-              <Download className="w-3.5 h-3.5" /> Download{" "}
-              <FileDown className="w-3.5 h-3.5 opacity-50" />
+              <Download className="w-4.5 h-4.5" /> Download{" "}
+              <FileDown className="w-4.5 h-4.5 opacity-50" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={onDownloadPdf} className="gap-2 text-xs">
-              <Download className="w-3.5 h-3.5" /> Ordem de Serviço (PDF)
+              <Download className="w-4.5 h-4.5" /> Ordem de Serviço (PDF)
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onDownloadFinalArt} className="gap-2 text-xs">
-              <FileDown className="w-3.5 h-3.5" /> Arte Final Otimizada (PDF)
+              <FileDown className="w-4.5 h-4.5" /> Arte Final Otimizada (PDF)
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

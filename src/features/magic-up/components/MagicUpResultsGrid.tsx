@@ -50,7 +50,7 @@ const MagicUpResultsGrid = ({
             className="gap-1.5 text-xs"
             onClick={onOpenProductPicker}
           >
-            <Package className="w-3.5 h-3.5" /> Começar com um Produto
+            <Package className="w-4.5 h-4.5" /> Começar com um Produto
           </Button>
         )}
       </div>
@@ -107,7 +107,7 @@ const MagicUpResultsGrid = ({
                     toast.success("Link da imagem copiado");
                   }}
                 >
-                  <Copy className="w-4 h-4" />
+                  <Copy className="w-4 h-4 shrink-0" />
                 </Button>
               </div>
             )}

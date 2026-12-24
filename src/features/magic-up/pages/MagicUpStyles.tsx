@@ -138,7 +138,7 @@ const MagicUpStyles = () => {
                   resetForm();
                 }}
               >
-                <X className="w-3.5 h-3.5" /> Cancelar
+                <X className="w-4.5 h-4.5" /> Cancelar
               </Button>
             )}
           </div>
@@ -210,11 +210,11 @@ const MagicUpStyles = () => {
               disabled={!formReady || create.isPending || update.isPending}
             >
               {create.isPending || update.isPending ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-4.5 h-4.5 animate-spin" />
               ) : editing ? (
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-4.5 h-4.5" />
               ) : (
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-4.5 h-4.5" />
               )}
               {editing ? "Salvar alterações" : "Criar estilo"}
             </Button>
@@ -278,7 +278,7 @@ const MagicUpStyles = () => {
                       title="Editar"
                       onClick={() => startEdit(style)}
                     >
-                      <Pencil className="w-3.5 h-3.5" />
+                      <Pencil className="w-4.5 h-4.5" />
                       <span className="sr-only">Editar {style.name}</span>
                     </Button>
                     <Button
@@ -292,7 +292,7 @@ const MagicUpStyles = () => {
                       }}
                       onClick={() => setConfirmDelete(style)}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4.5 h-4.5" />
                       <span className="sr-only">Excluir {style.name}</span>
                     </Button>
                   </div>
@@ -378,7 +378,7 @@ const MagicUpStyles = () => {
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >
-                {remove.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                {remove.isPending && <Loader2 className="w-4.5 h-4.5 animate-spin" />}
                 Excluir
               </Button>
             </div>

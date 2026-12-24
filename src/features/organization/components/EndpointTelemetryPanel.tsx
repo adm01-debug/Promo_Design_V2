@@ -78,7 +78,7 @@ function DeltaBadge({ delta, invert = false, className }: DeltaBadgeProps) {
       )}
       title={`Atual: ${delta.current} · Período anterior: ${delta.previous}`}
     >
-      <Icon className="h-3 w-3" aria-hidden />
+      <Icon className="h-4 w-4 shrink-0" aria-hidden />
       {label}
     </span>
   );
@@ -165,7 +165,7 @@ export function EndpointTelemetryPanel() {
             disabled={endpoints.length === 0}
             aria-label="Exportar telemetria em CSV"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4 shrink-0" />
           </Button>
         </div>
       </CardHeader>

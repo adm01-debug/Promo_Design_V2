@@ -77,7 +77,7 @@ export function MotionPresetPicker({
           onClick={() => onChange([])}
           className="inline-flex items-center gap-1 text-caption text-muted-foreground hover:text-destructive"
         >
-          <X className="h-3 w-3" aria-hidden />
+          <X className="h-4 w-4 shrink-0" aria-hidden />
           Limpar seleção
         </button>
       )}

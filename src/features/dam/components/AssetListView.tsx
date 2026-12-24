@@ -62,11 +62,11 @@ export function AssetListView({
                   >
                     Tamanho
                     {sizeSortDir === "desc" ? (
-                      <ArrowDown className="w-3 h-3" />
+                      <ArrowDown className="w-4 h-4 shrink-0" />
                     ) : sizeSortDir === "asc" ? (
-                      <ArrowUp className="w-3 h-3" />
+                      <ArrowUp className="w-4 h-4 shrink-0" />
                     ) : (
-                      <ArrowUpDown className="w-3 h-3 opacity-50" />
+                      <ArrowUpDown className="w-4 h-4 opacity-50" />
                     )}
                   </button>
                 ) : (
@@ -107,7 +107,7 @@ export function AssetListView({
                       className="text-caption gap-1 px-2 py-0.5"
                       title="Encontrado pelo texto interno (OCR)"
                     >
-                      <ScanText className="w-3 h-3" /> OCR
+                      <ScanText className="w-4 h-4 shrink-0" /> OCR
                     </Badge>
                   )}
                 </div>
@@ -166,7 +166,7 @@ export function AssetListView({
                       }}
                       title="Restaurar asset"
                     >
-                      <ArchiveRestore className="w-3.5 h-3.5" />
+                      <ArchiveRestore className="w-4.5 h-4.5" />
                       Restaurar
                     </Button>
                   ) : (

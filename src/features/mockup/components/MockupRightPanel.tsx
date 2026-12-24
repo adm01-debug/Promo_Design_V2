@@ -182,7 +182,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             className="text-xs"
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="w-3.5 h-3.5 mr-1" /> Upload
+            <Upload className="w-4.5 h-4.5 mr-1" /> Upload
           </Button>
           <Button
             variant="outline"
@@ -192,16 +192,16 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             disabled={isLoadingFromDam}
           >
             {isLoadingFromDam ? (
-              <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />
+              <Loader2 className="w-4.5 h-4.5 mr-1 animate-spin" />
             ) : (
-              <Library className="w-3.5 h-3.5 mr-1" />
+              <Library className="w-4.5 h-4.5 mr-1" />
             )}
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam ? (
           <p className="text-caption text-primary mt-1.5 flex items-center gap-1">
-            <Loader2 className="w-3 h-3 animate-spin" /> Baixando logo do DAM…
+            <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
           </p>
         ) : (
           logoFile && (
@@ -216,7 +216,11 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               className="h-7 text-xs flex-1 gap-1"
               onClick={() => setShowLogo(!showLogo)}
             >
-              {showLogo ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}{" "}
+              {showLogo ? (
+                <Eye className="w-4 h-4 shrink-0" />
+              ) : (
+                <EyeOff className="w-4 h-4 shrink-0" />
+              )}{" "}
               {showLogo ? "Ocultar" : "Mostrar"}
             </Button>
             <Button
@@ -230,7 +234,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               aria-label="Remover logo"
               title="Remover logo e voltar ao estado vazio"
             >
-              <Trash2 className="w-3 h-3" /> Remover
+              <Trash2 className="w-4 h-4 shrink-0" /> Remover
             </Button>
           </div>
         )}
@@ -255,7 +259,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         {logoPreview && (
           <div className="mt-3 space-y-1.5">
             <label className="text-caption text-muted-foreground uppercase flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-primary" /> IA
+              <Sparkles className="w-4 h-4 text-primary" /> IA
             </label>
             <Button
               variant="outline"
@@ -265,9 +269,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               onClick={handleRemoveBg}
             >
               {isRemovingBg ? (
-                <Loader2 className="w-3 h-3 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <ImageOff className="w-3 h-3" />
+                <ImageOff className="w-4 h-4 shrink-0" />
               )}{" "}
               {isRemovingBg ? "Removendo fundo..." : "Remover Fundo"}
             </Button>
@@ -279,7 +283,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
       <div className="p-4 border-b border-border">
         <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
           <h3 className="text-caption text-muted-foreground uppercase tracking-wider flex items-center gap-1">
-            <Wand2 className="w-3 h-3 text-primary" /> IA Posicionamento
+            <Wand2 className="w-4 h-4 text-primary" /> IA Posicionamento
           </h3>
           {!suggestedPlacement ? (
             <Button
@@ -290,9 +294,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               onClick={handleSuggestPlacement}
             >
               {isSuggestingPlacement ? (
-                <Loader2 className="w-3 h-3 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Sparkles className="w-3 h-3" />
+                <Sparkles className="w-4 h-4 shrink-0" />
               )}{" "}
               {isSuggestingPlacement ? "Analisando..." : "Sugerir"}
             </Button>
@@ -319,7 +323,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         </div>
         {isSuggestingPlacement && (
           <div className="flex items-center gap-2 text-caption text-primary animate-pulse mb-2">
-            <Loader2 className="w-3 h-3 animate-spin" />
+            <Loader2 className="w-4 h-4 animate-spin" />
             <span>IA está analisando o produto e a logo...</span>
           </div>
         )}
@@ -410,7 +414,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             disabled={!logoPreview}
             onClick={() => logoPreview && autoFitLogo(logoPreview)}
           >
-            <Maximize className="w-3 h-3" /> Encaixar
+            <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
         <div>
@@ -553,7 +557,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             navigate(`/mockup/service-order?${params.toString()}`);
           }}
         >
-          <FileText className="w-3.5 h-3.5" /> Gerar Ordem de Serviço
+          <FileText className="w-4.5 h-4.5" /> Gerar Ordem de Serviço
         </Button>
         <Button
           variant="secondary"
@@ -571,7 +575,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             navigate(`/mockup/editor?${params.toString()}`);
           }}
         >
-          <Layers className="w-3.5 h-3.5" /> Editor Multivistas
+          <Layers className="w-4.5 h-4.5" /> Editor Multivistas
         </Button>
         <div>
           <label className="text-caption text-muted-foreground uppercase mb-1.5 block">
@@ -590,7 +594,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
         </div>
         <Button className="w-full gap-2 text-xs" onClick={handleExportPdf}>
-          <FileText className="w-3.5 h-3.5" /> Layout Aprovação (PDF)
+          <FileText className="w-4.5 h-4.5" /> Layout Aprovação (PDF)
         </Button>
         <Button
           variant="outline"
@@ -599,9 +603,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           disabled={isExporting}
         >
           {isExporting ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <Loader2 className="w-4.5 h-4.5 animate-spin" />
           ) : (
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-4.5 h-4.5" />
           )}{" "}
           {exportFormat.toUpperCase()} Alta Resolução
         </Button>

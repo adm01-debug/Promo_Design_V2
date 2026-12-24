@@ -116,7 +116,7 @@ const AppLayout = () => {
               aria-haspopup="dialog"
               onClick={() => setMobileOpen(true)}
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Button>
             <Breadcrumbs className="h-auto flex-1 px-0" />
           </header>

@@ -167,7 +167,7 @@ const MagicUpGenerate = () => {
         <div className="flex-1 flex flex-col">
           {jobsError && (
             <Alert variant="destructive" className="mb-4">
-              <AlertCircle className="h-4 w-4" />
+              <AlertCircle className="h-4 w-4 shrink-0" />
               <AlertTitle>Erro ao carregar a fila</AlertTitle>
               <AlertDescription>
                 {jobsErrorObj instanceof Error
@@ -196,7 +196,7 @@ const MagicUpGenerate = () => {
                     size="sm"
                     onClick={() => setShowPromptBank(!showPromptBank)}
                   >
-                    <Wand2 className="w-3.5 h-3.5" /> Prompts
+                    <Wand2 className="w-4.5 h-4.5" /> Prompts
                   </Button>
                   <Button
                     variant="outline"
@@ -205,9 +205,9 @@ const MagicUpGenerate = () => {
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >
                     {enqueueBatch.isPending ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <Loader2 className="w-4.5 h-4.5 animate-spin" />
                     ) : (
-                      <Layers className="w-3.5 h-3.5" />
+                      <Layers className="w-4.5 h-4.5" />
                     )}{" "}
                     Gerar lote
                   </Button>
@@ -218,9 +218,9 @@ const MagicUpGenerate = () => {
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >
                     {enqueueBatch.isPending ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <Loader2 className="w-4.5 h-4.5 animate-spin" />
                     ) : (
-                      <Send className="w-3.5 h-3.5" />
+                      <Send className="w-4.5 h-4.5" />
                     )}{" "}
                     Gerar
                   </Button>
@@ -233,7 +233,7 @@ const MagicUpGenerate = () => {
                   onClick={applySmartPrompt}
                   className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs text-primary hover:bg-primary/20 transition-colors flex items-center gap-1"
                 >
-                  <Sparkles className="w-3 h-3" /> Prompt Inteligente
+                  <Sparkles className="w-4 h-4 shrink-0" /> Prompt Inteligente
                 </button>
               )}
               {allStyles.slice(0, 6).map((style) => (

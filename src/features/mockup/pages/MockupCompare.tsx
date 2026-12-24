@@ -193,7 +193,7 @@ const MockupCompare = () => {
                 </h3>
                 {d?.isTemplate && (
                   <span className="text-caption font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-md flex items-center gap-1">
-                    <LayoutTemplate className="w-3 h-3" /> Template
+                    <LayoutTemplate className="w-4 h-4 shrink-0" /> Template
                   </span>
                 )}
               </div>

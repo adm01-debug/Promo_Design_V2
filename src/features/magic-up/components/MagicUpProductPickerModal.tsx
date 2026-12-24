@@ -53,7 +53,7 @@ const MagicUpProductPickerModal = ({
               onClick={onClose}
               className="p-1 rounded text-muted-foreground hover:text-foreground"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4 shrink-0" />
             </button>
           </div>
 
@@ -131,7 +131,7 @@ const MagicUpProductPickerModal = ({
                 onClick={() => setProductPage((p) => p - 1)}
                 className="text-xs"
               >
-                <ChevronLeft className="w-3 h-3" />
+                <ChevronLeft className="w-4 h-4 shrink-0" />
               </Button>
               <span className="text-xs text-muted-foreground ">
                 {productPage + 1} / {Math.ceil(totalProducts / 12)}
@@ -143,7 +143,7 @@ const MagicUpProductPickerModal = ({
                 onClick={() => setProductPage((p) => p + 1)}
                 className="text-xs"
               >
-                <ChevronDown className="w-3 h-3 rotate-[-90deg]" />
+                <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
               </Button>
             </div>
           )}

@@ -199,7 +199,7 @@ export function PdfPageSelectorDialog({
                       {url ? (
                         <img src={url} alt={`Pág. ${p}`} className="w-full h-full object-contain" />
                       ) : (
-                        <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />
+                        <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
                       )}
                       <span className="absolute bottom-0 left-0 right-0 bg-background/80 text-caption px-1 py-0.5 text-center tabular-nums">
                         {p}
@@ -207,7 +207,7 @@ export function PdfPageSelectorDialog({
                       </span>
                       {isSel && (
                         <span className="absolute top-1 right-1 bg-primary text-primary-foreground rounded-full p-0.5">
-                          <Check className="w-3 h-3" />
+                          <Check className="w-4 h-4 shrink-0" />
                         </span>
                       )}
                     </button>

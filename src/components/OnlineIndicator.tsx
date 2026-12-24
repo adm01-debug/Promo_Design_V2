@@ -21,12 +21,12 @@ const OnlineIndicator = () => {
         >
           {online ? (
             <>
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-4.5 h-4.5" />
               Conexão lenta com o servidor ({latencyMs}ms) — salvamentos podem demorar
             </>
           ) : (
             <>
-              <WifiOff className="w-3.5 h-3.5" />
+              <WifiOff className="w-4.5 h-4.5" />
               Você está offline — navegação continua, mas alterações não serão salvas
             </>
           )}

@@ -251,13 +251,13 @@ const ClientContactsDialog = ({
                         <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted-foreground">
                           {contact.email && (
                             <span className="inline-flex items-center gap-1">
-                              <Mail className="h-3 w-3" />
+                              <Mail className="h-4 w-4 shrink-0" />
                               {contact.email}
                             </span>
                           )}
                           {contact.phone && (
                             <span className="inline-flex items-center gap-1">
-                              <Phone className="h-3 w-3" />
+                              <Phone className="h-4 w-4 shrink-0" />
                               {contact.phone}
                             </span>
                           )}
@@ -274,7 +274,7 @@ const ClientContactsDialog = ({
                             disabled={setPrimary.isPending}
                             onClick={() => void handleSetPrimary(contact.id)}
                           >
-                            <Star className="h-3.5 w-3.5" />
+                            <Star className="h-4.5 w-4.5" />
                           </Button>
                         )}
                         <Button
@@ -283,7 +283,7 @@ const ClientContactsDialog = ({
                           aria-label={`Editar ${contact.name}`}
                           onClick={() => startEdit(contact)}
                         >
-                          <Pencil className="h-3.5 w-3.5" />
+                          <Pencil className="h-4.5 w-4.5" />
                         </Button>
                         <Button
                           variant="ghost"
@@ -292,7 +292,7 @@ const ClientContactsDialog = ({
                           disabled={deleteContact.isPending}
                           onClick={() => void handleDelete(contact.id)}
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4.5 w-4.5" />
                         </Button>
                       </div>
                     )}

@@ -276,7 +276,7 @@ export function CompareGrid({ assets, onRemove }: Props) {
           ⌫ remove
         </span>
         <Button variant="ghost" size="sm" onClick={reset} className="h-8 px-2 text-xs gap-1">
-          <RotateCcw className="w-3.5 h-3.5" /> Reset
+          <RotateCcw className="w-4.5 h-4.5" /> Reset
         </Button>
         <Button
           variant={mode === "fit" ? "default" : "ghost"}
@@ -284,7 +284,7 @@ export function CompareGrid({ assets, onRemove }: Props) {
           onClick={reset}
           className="h-8 px-2 text-xs gap-1"
         >
-          <Minimize2 className="w-3.5 h-3.5" /> Ajustar
+          <Minimize2 className="w-4.5 h-4.5" /> Ajustar
         </Button>
         <Button
           variant={mode === "actual" ? "default" : "ghost"}
@@ -292,7 +292,7 @@ export function CompareGrid({ assets, onRemove }: Props) {
           onClick={setActual}
           className="h-8 px-2 text-xs gap-1"
         >
-          <Maximize2 className="w-3.5 h-3.5" /> 100%
+          <Maximize2 className="w-4.5 h-4.5" /> 100%
         </Button>
       </div>
 
@@ -385,7 +385,7 @@ function CompareCell({
           aria-label={`Remover ${asset.name} da comparação (Backspace)`}
           title={`Remover ${asset.name} (Backspace ou Delete)`}
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="w-4.5 h-4.5" />
         </Button>
       </div>
       <div
@@ -447,7 +447,7 @@ function CompareCell({
         }}
       >
         {loading ? (
-          <Skeleton className="w-3/4 h-3/4" />
+          <Skeleton className="w-4/4 h-4/4" />
         ) : !isImage ? (
           <div className="flex flex-col items-center gap-2 text-muted-foreground">
             <FileText className="w-12 h-12" />

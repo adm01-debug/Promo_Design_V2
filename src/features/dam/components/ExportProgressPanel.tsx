@@ -19,10 +19,10 @@ import { useState } from "react";
 
 function statusIcon(s: ExportJob["status"]) {
   if (s === "running" || s === "queued")
-    return <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />;
-  if (s === "done") return <CheckCircle2 className="w-3.5 h-3.5 text-primary" />;
-  if (s === "canceled") return <Ban className="w-3.5 h-3.5 text-muted-foreground" />;
-  return <AlertCircle className="w-3.5 h-3.5 text-destructive" />;
+    return <Loader2 className="w-4.5 h-4.5 animate-spin text-primary" />;
+  if (s === "done") return <CheckCircle2 className="w-4.5 h-4.5 text-primary" />;
+  if (s === "canceled") return <Ban className="w-4.5 h-4.5 text-muted-foreground" />;
+  return <AlertCircle className="w-4.5 h-4.5 text-destructive" />;
 }
 
 function statusLabel(s: ExportJob["status"]): string {
@@ -64,7 +64,7 @@ function JobRow({ job }: { job: ExportJob }) {
             title="Cancelar exportação"
             aria-label={`Cancelar ${job.label}`}
           >
-            <XCircle className="w-3.5 h-3.5 text-destructive" />
+            <XCircle className="w-4.5 h-4.5 text-destructive" />
           </Button>
         )}
         {finished && (
@@ -76,7 +76,7 @@ function JobRow({ job }: { job: ExportJob }) {
             title="Remover da fila"
             aria-label={`Remover ${job.label}`}
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4.5 h-4.5" />
           </Button>
         )}
       </div>
@@ -143,7 +143,7 @@ export function ExportProgressPanel() {
             title="Limpar concluídas"
             aria-label="Limpar exportações concluídas"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-4.5 h-4.5" />
           </Button>
         )}
         <Button
@@ -155,9 +155,9 @@ export function ExportProgressPanel() {
           aria-label={collapsed ? "Expandir painel" : "Recolher painel"}
         >
           {collapsed ? (
-            <ChevronUp className="w-3.5 h-3.5" />
+            <ChevronUp className="w-4.5 h-4.5" />
           ) : (
-            <ChevronDown className="w-3.5 h-3.5" />
+            <ChevronDown className="w-4.5 h-4.5" />
           )}
         </Button>
         <Button
@@ -168,7 +168,7 @@ export function ExportProgressPanel() {
           title="Fechar painel"
           aria-label="Fechar painel"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="w-4.5 h-4.5" />
         </Button>
       </div>
       {!collapsed && (

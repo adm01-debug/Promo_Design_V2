@@ -96,7 +96,7 @@ export function RemixOriginPanel() {
             onClick={handleExportCsv}
             disabled={!popularity || popularity.items.length === 0}
           >
-            <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="mr-1.5 h-4.5 w-4.5" aria-hidden="true" />
             CSV
           </Button>
         </div>
