@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useServiceOrders, STATUS_CONFIG, type OsStatus } from "@/features/service-orders";
@@ -92,6 +92,16 @@ const ServiceOrderDashboard = () => {
   /** Falha sem nada guardado para mostrar: nunca vira zero nem "nenhuma atrasada". */
   const semDados = isError && orders.length === 0;
 
+  const [showAllOverdue, setShowAllOverdue] = useState(false);
+  const [showAllDeliveries, setShowAllDeliveries] = useState(false);
+  const entregasOrdenadas = useMemo(
+    () =>
+      [...metrics.deliveriesThisMonth].sort((a, b) =>
+        (a.deliveryDate ?? "").localeCompare(b.deliveryDate ?? ""),
+      ),
+    [metrics.deliveriesThisMonth],
+  );
+
   const header = (
     <div className="px-6 pt-6 pb-2 flex items-center justify-between">
       <div>
@@ -168,6 +178,100 @@ const ServiceOrderDashboard = () => {
               </motion.div>
             );
           })}
+        </div>
+
+        {/* Deliveries + Overdue */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className={`rounded-xl border p-5 ${
+                metrics.overdue.length > 0
+                  ? "bg-destructive/5 border-destructive/20"
+                  : "bg-card border-border"
+              }`}
+            >
+              <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-2">
+                <Clock className="w-4 h-4 text-destructive" />
+                Entregas Atrasadas
+              </h2>
+              {metrics.overdue.length === 0 ? (
+                <p className="text-xs text-emerald-400 text-center py-2">
+                  ✓ Nenhuma entrega atrasada
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {metrics.overdue.slice(0, 5).map((o) => (
+                    <div
+                      key={o.id}
+                      className="flex items-center justify-between bg-destructive/10 rounded-lg px-3 py-2 cursor-pointer hover:bg-destructive/15 transition-colors"
+                      onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
+                    >
+                      <div>
+                        <p className="text-xs font-semibold text-foreground">{o.productName}</p>
+                        <p className="text-caption leading-[18px] text-destructive">
+                          {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <p className="text-xs text-muted-foreground mt-2 text-center font-mono">
+                {metrics.overdue.length} atrasada(s)
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="bg-card rounded-xl border border-border p-5"
+            >
+              <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
+                <Calendar className="w-4 h-4 text-primary" />
+                Entregas do Mês
+              </h2>
+              {metrics.deliveriesThisMonth.length === 0 ? (
+                <p className="text-xs text-muted-foreground text-center py-4">
+                  Nenhuma entrega programada
+                </p>
+              ) : (
+                <div className="space-y-2 max-h-40 overflow-y-auto">
+                  {metrics.deliveriesThisMonth.map((o) => {
+                    const cfg = STATUS_CONFIG[o.status] ?? STATUS_CONFIG.aberta;
+                    return (
+                      <div
+                        key={o.id}
+                        className="flex items-center justify-between bg-muted/30 rounded-lg px-3 py-2 cursor-pointer hover:bg-muted/50 transition-colors"
+                        onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
+                      >
+                        <div className="flex-1 min-w-0">
+                          <p
+                            className="text-xs font-semibold text-foreground truncate"
+                            title={o.productName}
+                          >
+                            {o.productName}
+                          </p>
+                          <p className="text-caption leading-[18px] text-muted-foreground">
+                            {o.clientName} • {formatDateBr(o.deliveryDate)}
+                          </p>
+                        </div>
+                        <span
+                          className={`text-caption font-medium px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}
+                        >
+                          {cfg.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+              <p className="text-xs text-muted-foreground mt-3 text-center">
+                {metrics.deliveriesThisMonth.length} entrega(s)
+              </p>
+            </motion.div>
         </div>
 
         {/* Charts Row */}
@@ -265,8 +369,8 @@ const ServiceOrderDashboard = () => {
           </motion.div>
         </div>
 
-        {/* Monthly Trend + Deliveries */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Monthly Trend */}
+        <div className="grid grid-cols-1 gap-6">
           {/* Monthly Trend Line Chart */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -314,100 +418,7 @@ const ServiceOrderDashboard = () => {
               </LineChart>
             </ResponsiveContainer>
           </motion.div>
-
-          {/* Deliveries + Overdue */}
-          <div className="space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="bg-card rounded-xl border border-border p-5"
-            >
-              <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
-                <Calendar className="w-4 h-4 text-primary" />
-                Entregas do Mês
-              </h2>
-              {metrics.deliveriesThisMonth.length === 0 ? (
-                <p className="text-xs text-muted-foreground text-center py-4">
-                  Nenhuma entrega programada
-                </p>
-              ) : (
-                <div className="space-y-2 max-h-40 overflow-y-auto">
-                  {metrics.deliveriesThisMonth.map((o) => {
-                    const cfg = STATUS_CONFIG[o.status] ?? STATUS_CONFIG.aberta;
-                    return (
-                      <div
-                        key={o.id}
-                        className="flex items-center justify-between bg-muted/30 rounded-lg px-3 py-2 cursor-pointer hover:bg-muted/50 transition-colors"
-                        onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
-                      >
-                        <div className="flex-1 min-w-0">
-                          <p
-                            className="text-xs font-semibold text-foreground truncate"
-                            title={o.productName}
-                          >
-                            {o.productName}
-                          </p>
-                          <p className="text-caption leading-[18px] text-muted-foreground">
-                            {o.clientName} • {formatDateBr(o.deliveryDate)}
-                          </p>
-                        </div>
-                        <span
-                          className={`text-caption font-medium px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}
-                        >
-                          {cfg.label}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground mt-3 text-center">
-                {metrics.deliveriesThisMonth.length} entrega(s)
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className={`rounded-xl border p-5 ${
-                metrics.overdue.length > 0
-                  ? "bg-destructive/5 border-destructive/20"
-                  : "bg-card border-border"
-              }`}
-            >
-              <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-2">
-                <Clock className="w-4 h-4 text-destructive" />
-                Entregas Atrasadas
-              </h2>
-              {metrics.overdue.length === 0 ? (
-                <p className="text-xs text-emerald-400 text-center py-2">
-                  ✓ Nenhuma entrega atrasada
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  {metrics.overdue.slice(0, 5).map((o) => (
-                    <div
-                      key={o.id}
-                      className="flex items-center justify-between bg-destructive/10 rounded-lg px-3 py-2 cursor-pointer hover:bg-destructive/15 transition-colors"
-                      onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
-                    >
-                      <div>
-                        <p className="text-xs font-semibold text-foreground">{o.productName}</p>
-                        <p className="text-caption leading-[18px] text-destructive">
-                          {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground mt-2 text-center font-mono">
-                {metrics.overdue.length} atrasada(s)
-              </p>
-            </motion.div>
-          </div>
+        </div>
         </div>
       </div>
     </div>
