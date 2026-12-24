@@ -158,7 +158,7 @@ const MagicUpPrompts = () => {
           </p>
         </div>
         <Button
-          variant={showForm ? "ghost" : "outline"}
+          variant={showForm ? "ghost" : "default"}
           size="sm"
           className="gap-2"
           onClick={() => {
@@ -356,7 +356,8 @@ const MagicUpPrompts = () => {
               <div className="flex gap-2 mt-auto">
                 <Button
                   size="xs"
-                  className="gap-1 bg-gradient-primary text-primary-foreground"
+                  variant="outline"
+                  className="gap-1"
                   onClick={() => applyPrompt(p.prompt)}
                 >
                   <Wand2 className="w-4 h-4 shrink-0" /> Usar
