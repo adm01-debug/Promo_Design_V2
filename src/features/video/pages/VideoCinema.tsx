@@ -299,7 +299,7 @@ const VideoCinema = () => {
                     <span className="text-xs font-semibold text-foreground block">
                       {preset.label}
                     </span>
-                    <span className="text-[8px] text-muted-foreground leading-tight block mt-0.5">
+                    <span className="text-caption text-muted-foreground leading-tight block mt-0.5">
                       {preset.desc}
                     </span>
                   </button>
@@ -374,8 +374,8 @@ const VideoCinema = () => {
                       className="w-full"
                     />
                     <div className="flex justify-between mt-0.5">
-                      <span className="text-[8px] text-muted-foreground">{ctrl.leftLabel}</span>
-                      <span className="text-[8px] text-muted-foreground">{ctrl.rightLabel}</span>
+                      <span className="text-caption text-muted-foreground">{ctrl.leftLabel}</span>
+                      <span className="text-caption text-muted-foreground">{ctrl.rightLabel}</span>
                     </div>
                   </div>
                 ))}
@@ -402,7 +402,7 @@ const VideoCinema = () => {
                         {setup.label}
                       </span>
                       <span
-                        className="text-[8px] text-muted-foreground block truncate"
+                        className="text-caption text-muted-foreground block truncate"
                         title={setup.desc}
                       >
                         {setup.desc}
@@ -426,7 +426,7 @@ const VideoCinema = () => {
                     <span className="text-xs font-semibold text-foreground">
                       Letterbox (2.39:1)
                     </span>
-                    <span className="text-[9px] text-muted-foreground block">
+                    <span className="text-caption text-muted-foreground block">
                       Barras cinematográficas
                     </span>
                   </div>
@@ -439,7 +439,7 @@ const VideoCinema = () => {
                 <label className="flex items-center justify-between p-2.5 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
                   <div>
                     <span className="text-xs font-semibold text-foreground">Film Grain</span>
-                    <span className="text-[9px] text-muted-foreground block">
+                    <span className="text-caption text-muted-foreground block">
                       Textura analógica sutil
                     </span>
                   </div>

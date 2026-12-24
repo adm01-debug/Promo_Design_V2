@@ -688,10 +688,10 @@ const VideoNew = () => {
                       </div>
                     </div>
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-floating">
-                      <span className="text-[8px] font-mono text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
+                      <span className="text-caption font-mono text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
                         {creationMode === "template" ? selectedTemplateMeta?.name : "IA Gen"}
                       </span>
-                      <span className="text-[8px] font-mono text-primary bg-surface-1/80 px-1.5 py-0.5 rounded">
+                      <span className="text-caption font-mono text-primary bg-surface-1/80 px-1.5 py-0.5 rounded">
                         PREVIEW
                       </span>
                     </div>

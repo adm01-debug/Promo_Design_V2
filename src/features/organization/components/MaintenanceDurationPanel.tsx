@@ -186,7 +186,7 @@ export function MaintenanceDurationPanel() {
                       { label: "max", value: s.max },
                     ].map((m) => (
                       <div key={m.label} className="p-1 rounded bg-muted/40">
-                        <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                        <div className="text-caption uppercase text-muted-foreground font-mono">
                           {m.label}
                         </div>
                         <div className="text-caption font-mono font-medium">{fmtMs(m.value)}</div>

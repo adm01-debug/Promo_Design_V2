@@ -228,7 +228,7 @@ export function MaintenancePanel() {
                         <div className="flex items-center gap-1.5">
                           <Badge
                             variant="outline"
-                            className="text-[9px] uppercase font-mono h-4 px-1"
+                            className="text-caption uppercase font-mono h-4 px-1"
                           >
                             {run.source}
                           </Badge>

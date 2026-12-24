@@ -546,12 +546,12 @@ const MagicUpHistory = () => {
                     </div>
                     <div className="absolute top-2 left-2 flex gap-1">
                       {item.favorite && (
-                        <span className="bg-accent/90 text-accent-foreground text-[8px] px-1.5 py-0.5 rounded font-mono">
+                        <span className="bg-accent/90 text-accent-foreground text-caption px-1.5 py-0.5 rounded font-mono">
                           ★ FAV
                         </span>
                       )}
                       {item.style && (
-                        <span className="bg-primary text-primary-foreground text-[8px] px-1.5 py-0.5 rounded font-mono">
+                        <span className="bg-primary text-primary-foreground text-caption px-1.5 py-0.5 rounded font-mono">
                           {item.style}
                         </span>
                       )}

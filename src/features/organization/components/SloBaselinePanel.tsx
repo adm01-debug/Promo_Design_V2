@@ -162,29 +162,29 @@ export function SloBaselinePanel() {
                 </div>
                 <div className="grid grid-cols-3 gap-1 text-center">
                   <div className="p-1 rounded bg-muted/40">
-                    <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                    <div className="text-caption uppercase text-muted-foreground font-mono">
                       baseline p95
                     </div>
                     <div className="text-caption font-mono font-medium">
                       {fmtMs(r.baseline_p95_ms)}
                     </div>
-                    <div className="text-[9px] text-muted-foreground font-mono">
+                    <div className="text-caption text-muted-foreground font-mono">
                       n={r.baseline_samples}
                     </div>
                   </div>
                   <div className="p-1 rounded bg-muted/40">
-                    <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                    <div className="text-caption uppercase text-muted-foreground font-mono">
                       recente p95
                     </div>
                     <div className="text-caption font-mono font-medium">
                       {fmtMs(r.recent_p95_ms)}
                     </div>
-                    <div className="text-[9px] text-muted-foreground font-mono">
+                    <div className="text-caption text-muted-foreground font-mono">
                       n={r.recent_samples}
                     </div>
                   </div>
                   <div className="p-1 rounded bg-muted/40">
-                    <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                    <div className="text-caption uppercase text-muted-foreground font-mono">
                       razão
                     </div>
                     <div

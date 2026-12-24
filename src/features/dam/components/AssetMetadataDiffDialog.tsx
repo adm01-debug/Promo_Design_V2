@@ -38,7 +38,7 @@ function renderValue(field: TrackedField, value: unknown) {
               className="w-7 h-7 rounded border border-border"
               style={{ backgroundColor: String(c) }}
             />
-            <span className="text-[9px] font-mono">{String(c)}</span>
+            <span className="text-caption font-mono">{String(c)}</span>
           </div>
         ))}
       </div>

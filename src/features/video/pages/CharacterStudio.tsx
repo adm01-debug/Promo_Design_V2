@@ -278,7 +278,7 @@ const CharacterStudio = () => {
                       {char.traits.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="text-[8px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground"
+                          className="text-caption px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground"
                         >
                           {t}
                         </span>
@@ -337,7 +337,7 @@ const CharacterStudio = () => {
                         {atual.traits.map((t) => (
                           <span
                             key={t}
-                            className="text-[9px] px-2 py-0.5 rounded-full bg-primary/10 text-primary"
+                            className="text-caption px-2 py-0.5 rounded-full bg-primary/10 text-primary"
                           >
                             {t}
                           </span>

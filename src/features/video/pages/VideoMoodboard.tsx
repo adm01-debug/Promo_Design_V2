@@ -194,7 +194,7 @@ const VideoMoodboard = () => {
                     className={`w-6 h-6 ${selectedTone === tone.value ? "text-primary" : "text-muted-foreground"}`}
                   />
                   <span className="text-xs font-semibold text-foreground">{tone.label}</span>
-                  <span className="text-[9px] text-muted-foreground text-center">{tone.desc}</span>
+                  <span className="text-caption text-muted-foreground text-center">{tone.desc}</span>
                 </button>
               ))}
             </div>
@@ -230,7 +230,7 @@ const VideoMoodboard = () => {
                     ))}
                   </div>
                   <span className="text-xs font-semibold text-foreground">{mood.label}</span>
-                  <span className="text-[9px] text-muted-foreground text-center">{mood.desc}</span>
+                  <span className="text-caption text-muted-foreground text-center">{mood.desc}</span>
                 </button>
               ))}
             </div>
@@ -291,7 +291,7 @@ const VideoMoodboard = () => {
                       <span className="text-xs font-semibold text-foreground block">
                         {scene.label}
                       </span>
-                      <span className="text-[9px] text-muted-foreground">{scene.desc}</span>
+                      <span className="text-caption text-muted-foreground">{scene.desc}</span>
                     </div>
                     {isSelected && <Check className="w-4 h-4 text-primary ml-auto shrink-0" />}
                   </button>
@@ -369,7 +369,7 @@ const VideoMoodboard = () => {
               {referenceImages.length < 6 && (
                 <label className="aspect-square rounded-lg border-2 border-dashed border-border hover:border-primary/40 flex flex-col items-center justify-center cursor-pointer transition-colors">
                   <ImageIcon className="w-5 h-5 text-muted-foreground mb-1" />
-                  <span className="text-[8px] text-muted-foreground">Upload</span>
+                  <span className="text-caption text-muted-foreground">Upload</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -380,7 +380,7 @@ const VideoMoodboard = () => {
                 </label>
               )}
             </div>
-            <p className="text-[9px] text-muted-foreground mt-1.5">
+            <p className="text-caption text-muted-foreground mt-1.5">
               Suba imagens que representem a estética desejada — elas guiarão o estilo de geração
             </p>
           </motion.section>

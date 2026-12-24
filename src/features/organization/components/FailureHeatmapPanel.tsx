@@ -75,7 +75,7 @@ export function FailureHeatmapPanel() {
         </p>
       ) : (
         <div className="space-y-1">
-          <div className="flex items-center gap-1 pl-8 text-[9px] text-muted-foreground font-mono">
+          <div className="flex items-center gap-1 pl-8 text-caption text-muted-foreground font-mono">
             {Array.from({ length: 24 }, (_, h) => (
               <div key={h} className="w-4 text-center">
                 {h % 3 === 0 ? h : ""}

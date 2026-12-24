@@ -329,7 +329,7 @@ const VideoPhotodump = () => {
                               {scenario.label}
                             </span>
                             <span
-                              className="text-[8px] text-muted-foreground block truncate"
+                              className="text-caption text-muted-foreground block truncate"
                               title={scenario.desc}
                             >
                               {scenario.desc}
