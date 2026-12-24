@@ -724,10 +724,11 @@ const EditorRightPanel = () => {
         <div className="space-y-2">
           {views.map((view) => (
             <Button
-              key={fmt}
+              key={view.id}
               variant="outline"
-              onClick={() => setExportFormat(fmt)}
-              aria-pressed={exportFormat === fmt}
+              onClick={() => toggleApproval(view.id)}
+              aria-pressed={approvedViews.has(view.id)}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-success/40 bg-success/10 text-success" : "border-border hover:border-primary/40 text-muted-foreground"}`}
             >
               <span className="flex items-center gap-2">
                 <span>{view.icon}</span>
@@ -756,14 +757,10 @@ const EditorRightPanel = () => {
             <div id="editor-formato" className="grid grid-cols-3 gap-1">
               {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
                 <Button
-                  key={view.id}
-                  variant="outline"
-                  onClick={() => toggleApproval(view.id)}
-                  aria-pressed={approvedViews.has(view.id)}
-                  className={`h-auto w-full justify-between gap-2 px-3 py-2 text-xs font-normal ${approvedViews.has(view.id) ? "border-success/40 bg-success/10 text-success" : "border-border text-muted-foreground"}`}
                   key={fmt}
+                  variant="outline"
                   onClick={() => setExportFormat(fmt)}
-                  className={`px-2 py-1 rounded text-caption uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  aria-pressed={exportFormat === fmt}
                 >
                   {fmt}
                 </Button>
