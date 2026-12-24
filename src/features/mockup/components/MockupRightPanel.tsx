@@ -134,7 +134,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-lg bg-muted border border-border flex items-center justify-center p-1 shrink-0">
             {selectedProductImage && (
-              <img src={selectedProductImage} alt="" className="w-full h-full object-contain" />
+              <img src={selectedProductImage} alt="" className="w-full h-full object-contain" / />
             )}
           </div>
           <div className="min-w-0">
@@ -148,9 +148,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </span>
         )}
         {colorVariants.length > 0 && (
-          <div className="mt-3">
-            <label className="text-caption text-muted-foreground uppercase">Cor</label>
-            <div className="flex gap-2 mt-2 flex-wrap">
+          <FormField id="mockup-cor" label="Cor">
+            <div id="mockup-cor" className="flex gap-2 mt-2 flex-wrap">
               {colorVariants.map((v) => (
                 <button
                   key={v.id}
@@ -158,10 +157,10 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
                   className={`w-6 h-6 rounded-full border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedVariant?.id === v.id ? "border-primary scale-110 ring-2 ring-primary/20" : "border-border hover:border-primary/40"}`}
                   style={{ backgroundColor: v.color_hex || "#ccc" }}
                   title={v.color_name || v.name}
-                />
+                / />
               ))}
             </div>
-          </div>
+          </FormField>
         )}
       </div>
 
@@ -174,7 +173,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           accept="image/*"
           className="hidden"
           onChange={(e) => e.target.files?.[0] && handleLogoUpload(e.target.files[0])}
-        />
+        / />
         <div className="grid grid-cols-2 gap-2">
           <Button
             variant="outline"
@@ -182,7 +181,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             className="text-xs"
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="w-4.5 h-4.5 " /> Upload
+            <Upload className="w-4.5 h-4.5 " / /> Upload
           </Button>
           <Button
             variant="outline"
@@ -191,13 +190,13 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             onClick={() => setDamPickerOpen(true)}
             disabled={isLoadingFromDam}
           >
-            <Library className="w-4.5 h-4.5 " />
+            <Library className="w-4.5 h-4.5 " / />
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam ? (
           <p className="text-caption text-primary mt-2 flex items-center gap-1">
-            <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
+            <Loader2 className="w-4 h-4 animate-spin" / /> Baixando logo do DAM…
           </p>
         ) : (
           logoFile && (
@@ -213,9 +212,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               onClick={() => setShowLogo(!showLogo)}
             >
               {showLogo ? (
-                <Eye className="w-4 h-4 shrink-0" />
+                <Eye className="w-4 h-4 shrink-0" / />
               ) : (
-                <EyeOff className="w-4 h-4 shrink-0" />
+                <EyeOff className="w-4 h-4 shrink-0" / />
               )}{" "}
               {showLogo ? "Ocultar" : "Mostrar"}
             </Button>
@@ -230,44 +229,40 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               aria-label="Remover logo"
               title="Remover logo e voltar ao estado vazio"
             >
-              <Trash2 className="w-4 h-4 shrink-0" /> Remover
+              <Trash2 className="w-4 h-4 shrink-0" / /> Remover
             </Button>
           </div>
         )}
         {logoColors.length > 0 && (
-          <div className="mt-3">
-            <label className="text-caption text-muted-foreground uppercase">Cores Detectadas</label>
-            <div className="flex gap-1 mt-2 flex-wrap">
+          <FormField id="mockup-cores-detectadas" label="Cores Detectadas">
+            <div id="mockup-cores-detectadas" className="flex gap-1 mt-2 flex-wrap">
               {logoColors.slice(0, 6).map((color, i) => (
                 <div
                   key={i}
                   className="w-5 h-5 rounded border border-border"
                   style={{ backgroundColor: color }}
                   title={color}
-                />
+                / />
               ))}
               <span className="text-caption text-muted-foreground self-center ml-1">
                 {logoColors.length} cores
               </span>
             </div>
-          </div>
+          </FormField>
         )}
         {logoPreview && (
-          <div className="mt-3 space-y-2">
-            <label className="text-caption text-muted-foreground uppercase flex items-center gap-1">
-              <Sparkles className="w-4 h-4 text-primary" /> IA
-            </label>
-            <Button
+          <FormField id="mockup-sparkles-classname-w-4-h-4-text-primary-ia" label="<Sparkles className="w-4 h-4 text-primary" /> IA">
+            <Button id="mockup-sparkles-classname-w-4-h-4-text-primary-ia"
               variant="outline"
               size="sm"
               className="w-full text-xs gap-2 border-primary/30 hover:bg-primary/10"
               disabled={isRemovingBg}
               onClick={handleRemoveBg}
             >
-              <ImageOff className="w-4 h-4 shrink-0" />{" "}
+              <ImageOff className="w-4 h-4 shrink-0" / />{" "}
               {isRemovingBg ? "Removendo fundo..." : "Remover Fundo"}
             </Button>
-          </div>
+          </FormField>
         )}
       </div>
 
@@ -275,7 +270,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
       <div className="p-4 border-b border-border">
         <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
           <h3 className="text-caption text-muted-foreground uppercase tracking-wider flex items-center gap-1">
-            <Wand2 className="w-4 h-4 text-primary" /> IA Posicionamento
+            <Wand2 className="w-4 h-4 text-primary" / /> IA Posicionamento
           </h3>
           {!suggestedPlacement ? (
             <Button
@@ -285,7 +280,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               disabled={isSuggestingPlacement}
               onClick={handleSuggestPlacement}
             >
-              <Sparkles className="w-4 h-4 shrink-0" />{" "}
+              <Sparkles className="w-4 h-4 shrink-0" / />{" "}
               {isSuggestingPlacement ? "Analisando..." : "Sugerir"}
             </Button>
           ) : (
@@ -311,7 +306,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         </div>
         {isSuggestingPlacement && (
           <div className="flex items-center gap-2 text-caption text-primary animate-pulse mb-2">
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Loader2 className="w-4 h-4 animate-spin" / />
             <span>IA está analisando o produto e a logo...</span>
           </div>
         )}
@@ -336,9 +331,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           Aparência
         </h3>
         <div className="space-y-3">
-          <div>
-            <label className="text-caption text-muted-foreground mb-2 block">Blend Mode</label>
-            <div className="grid grid-cols-2 gap-1">
+          <FormField id="mockup-blend-mode" label="Blend Mode">
+            <div id="mockup-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <button
                   key={bm.id}
@@ -349,42 +343,39 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
                 </button>
               ))}
             </div>
-          </div>
+          </FormField>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption text-muted-foreground">Opacidade</label>
-              <span className="text-caption text-primary">{logoOpacity}%</span>
-            </div>
+            <FormField id="mockup-opacidade" label="Opacidade">
+              <span id="mockup-opacidade" className="text-caption text-primary">{logoOpacity}%</span>
+            </FormField>
             <Slider
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
               min={10}
               max={100}
               step={5}
-            />
+            / />
           </div>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption text-muted-foreground">Sombra</label>
-              <Switch
+            <FormField id="mockup-sombra" label="Sombra">
+              <Switch id="mockup-sombra"
                 checked={shadowEnabled}
                 onCheckedChange={setShadowEnabled}
                 aria-label="Sombra"
-              />
-            </div>
+              /aria-labelledby="mockup-sombra" />
+            </FormField>
             {shadowEnabled && (
               <div className="mt-2">
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-caption text-muted-foreground">Intensidade</label>
-                  <span className="text-caption text-primary">{shadowIntensity}%</span>
-                </div>
+                <FormField id="mockup-intensidade" label="Intensidade">
+                  <span id="mockup-intensidade" className="text-caption text-primary">{shadowIntensity}%</span>
+                </FormField>
                 <Slider
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
                   min={10}
                   max={80}
                   step={5}
-                />
+                / />
               </div>
             )}
           </div>
@@ -402,12 +393,11 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             disabled={!logoPreview}
             onClick={() => logoPreview && autoFitLogo(logoPreview)}
           >
-            <Maximize className="w-4 h-4 shrink-0" /> Encaixar
+            <Maximize className="w-4 h-4 shrink-0" / /> Encaixar
           </Button>
         </div>
-        <div>
-          <label className="text-caption text-muted-foreground mb-2 block">Superfície</label>
-          <div className="grid grid-cols-2 gap-1">
+        <FormField id="mockup-superf-cie" label="Superfície">
+          <div id="mockup-superf-cie" className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
@@ -423,7 +413,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             <div className="mt-2 flex items-center gap-2">
               <div
                 className={`w-1.5 h-1.5 rounded-full ${isWarping ? "bg-yellow-500 animate-pulse" : warpedLogoUrl ? "bg-green-500" : "bg-muted-foreground"}`}
-              />
+              / />
               <span className="text-caption text-muted-foreground">
                 {isWarping
                   ? "Aplicando mesh warp..."
@@ -433,7 +423,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               </span>
             </div>
           )}
-        </div>
+        </FormField>
       </div>
 
       {/* Position */}
@@ -443,32 +433,30 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         </h3>
         <div className="space-y-3">
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption text-muted-foreground">Escala</label>
-              <span className="text-caption text-primary">
+            <FormField id="mockup-escala" label="Escala">
+              <span id="mockup-escala" className="text-caption text-primary">
                 {Math.round(placement.scale * 100)}%
               </span>
-            </div>
+            </FormField>
             <Slider
               value={[placement.scale * 100]}
               onValueChange={([v]) => setPlacement((p) => ({ ...p, scale: v / 100 }))}
               min={10}
               max={200}
               step={5}
-            />
+            / />
           </div>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption text-muted-foreground">Rotação</label>
-              <span className="text-caption text-primary">{placement.rotation}°</span>
-            </div>
+            <FormField id="mockup-rota-o" label="Rotação">
+              <span id="mockup-rota-o" className="text-caption text-primary">{placement.rotation}°</span>
+            </FormField>
             <Slider
               value={[placement.rotation]}
               onValueChange={([v]) => setPlacement((p) => ({ ...p, rotation: v }))}
               min={-180}
               max={180}
               step={5}
-            />
+            / />
           </div>
         </div>
       </div>
@@ -545,7 +533,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             navigate(`/mockup/service-order?${params.toString()}`);
           }}
         >
-          <FileText className="w-4.5 h-4.5" /> Gerar Ordem de Serviço
+          <FileText className="w-4.5 h-4.5" / /> Gerar Ordem de Serviço
         </Button>
         <Button
           variant="secondary"
@@ -563,11 +551,10 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             navigate(`/mockup/editor?${params.toString()}`);
           }}
         >
-          <Layers className="w-4.5 h-4.5" /> Editor Multivistas
+          <Layers className="w-4.5 h-4.5" / /> Editor Multivistas
         </Button>
-        <div>
-          <label className="text-caption text-muted-foreground uppercase mb-2 block">Formato</label>
-          <div className="grid grid-cols-3 gap-1">
+        <FormField id="mockup-formato" label="Formato">
+          <div id="mockup-formato" className="grid grid-cols-3 gap-1">
             {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
               <button
                 key={fmt}
@@ -578,9 +565,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               </button>
             ))}
           </div>
-        </div>
+        </FormField>
         <Button className="w-full gap-2 text-xs" onClick={handleExportPdf}>
-          <FileText className="w-4.5 h-4.5" /> Layout Aprovação (PDF)
+          <FileText className="w-4.5 h-4.5" / /> Layout Aprovação (PDF)
         </Button>
         <Button
           variant="outline"
@@ -588,7 +575,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           onClick={handleExportPng}
           disabled={isExporting}
         >
-          <Download className="w-4.5 h-4.5" /> {exportFormat.toUpperCase()} Alta Resolução
+          <Download className="w-4.5 h-4.5" / /> {exportFormat.toUpperCase()} Alta Resolução
         </Button>
       </div>
 
@@ -608,7 +595,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             setIsLoadingFromDam(false);
           }
         }}
-      />
+      / />
     </div>
   );
 };
