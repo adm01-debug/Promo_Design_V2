@@ -488,7 +488,8 @@ const EditorRightPanel = () => {
         {aiSuggestions.length > 0 && (
           <div className="mt-4 pt-3 border-t border-border">
             <FormField id="editor-hist-rico-ia" label="Histórico IA">
-              <Button id="editor-hist-rico-ia"
+              <Button
+                id="editor-hist-rico-ia"
                 variant="ghost"
                 size="xs"
 
@@ -563,9 +564,10 @@ const EditorRightPanel = () => {
             </div>
           </FormField>
           <div>
-            <span id="editor-opacidade" className="text-caption text-primary">{logoOpacity}%</span>
+            <span id="editor-opacidade" className="text-caption text-primary">
+              {logoOpacity}%
+            </span>
             <Slider
-
               aria-labelledby="editor-opacidade"
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
@@ -575,21 +577,30 @@ const EditorRightPanel = () => {
             />
           </div>
           <FormField id="editor-textura" label="Textura">
-            <Switch aria-labelledby="editor-textura" checked={showTexture} onCheckedChange={setShowTexture} aria-label="Textura" />
+            <Switch
+              aria-labelledby="editor-textura"
+              checked={showTexture}
+              onCheckedChange={setShowTexture}
+              aria-label="Textura"
+            />
           </FormField>
           <div>
-            <FormField id="editor-sombra" label="Sombra">
-              <Switch aria-labelledby="editor-sombra"
+            <div>
+              <Switch
+                aria-labelledby="editor-sombra"
                 checked={shadowEnabled}
                 onCheckedChange={setShadowEnabled}
                 aria-label="Sombra"
               />
-            </FormField>
+            </div>
             {shadowEnabled && (
               <div className="mt-2">
-                <span id="editor-intensidade" className="text-caption text-primary">{shadowIntensity}%</span>
+                <FormField id="editor-intensidade" label="Intensidade">
+                  <span id="editor-intensidade" className="text-caption text-primary">
+                    {shadowIntensity}%
+                  </span>
+                </FormField>
                 <Slider
-
                   aria-labelledby="editor-intensidade"
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
@@ -648,11 +659,12 @@ const EditorRightPanel = () => {
         </h3>
         <div className="space-y-3">
           <div>
-            <span id="editor-escala" className="text-caption text-primary">
+            <FormField id="editor-escala" label="Escala">
+              <span id="editor-escala" className="text-caption text-primary">
                 {Math.round(currentPlacement.scale * 100)}%
               </span>
+            </FormField>
             <Slider
-
               aria-labelledby="editor-escala"
               value={[currentPlacement.scale * 100]}
               onValueChange={([v]) => updatePlacement({ scale: v / 100 })}
@@ -662,9 +674,12 @@ const EditorRightPanel = () => {
             />
           </div>
           <div>
-            <span id="editor-rota-o" className="text-caption text-primary">{currentPlacement.rotation}°</span>
+            <FormField id="editor-rota-o" label="Rotação">
+              <span id="editor-rota-o" className="text-caption text-primary">
+                {currentPlacement.rotation}°
+              </span>
+            </FormField>
             <Slider
-
               aria-labelledby="editor-rota-o"
               value={[currentPlacement.rotation]}
               onValueChange={([v]) => updatePlacement({ rotation: v })}
@@ -729,9 +744,11 @@ const EditorRightPanel = () => {
           </FormField>
 
           <div>
-            <span id="editor-qualidade-tamanho" className="text-caption text-primary">
-              {exportScale}x ({1200 * exportScale}px)
-            </span>
+            <FormField id="editor-qualidade-tamanho" label="Qualidade / Tamanho">
+              <span id="editor-qualidade-tamanho" className="text-caption text-primary">
+                {exportScale}x ({1200 * exportScale}px)
+              </span>
+            </FormField>
             <div className="grid grid-cols-3 gap-1">
               {[1, 2, 3].map((s) => (
                 <button
@@ -747,7 +764,8 @@ const EditorRightPanel = () => {
 
           <div className="space-y-2">
             <FormField id="editor-marca-d-gua" label="Marca d'água">
-              <Switch aria-labelledby="editor-marca-d-gua"
+              <Switch
+                aria-labelledby="editor-marca-d-gua"
                 checked={watermarkConfig.include}
                 onCheckedChange={(v) => setWatermarkConfig({ ...watermarkConfig, include: v })}
                 aria-label="Incluir marca-d'água"
@@ -757,13 +775,11 @@ const EditorRightPanel = () => {
             {watermarkConfig.include && (
               <div className="space-y-3 p-2 bg-muted/30 rounded-lg border border-border/50 animate-in fade-in slide-in-from-top-1">
                 <div>
-                  <FormField id="editor-opacidade" label="Opacidade">
-                    <span id="editor-opacidade" className="text-caption text-primary">
-                      {Math.round(watermarkConfig.opacity * 100)}%
-                    </span>
+                  <span id="editor-opacidade" className="text-caption text-primary">
+                    {Math.round(watermarkConfig.opacity * 100)}%
+                  </span>
                   <Slider
-
-                    aria-labelledby="editor-qualidade-tamanho"
+                    aria-labelledby="editor-opacidade"
                     value={[watermarkConfig.opacity * 100]}
                     onValueChange={([v]) =>
                       setWatermarkConfig({ ...watermarkConfig, opacity: v / 100 })
@@ -775,10 +791,9 @@ const EditorRightPanel = () => {
                 </div>
                 <div>
                   <span id="editor-escala" className="text-caption text-primary">
-                      {Math.round(watermarkConfig.scale * 100)}%
-                    </span>
+                    {Math.round(watermarkConfig.scale * 100)}%
+                  </span>
                   <Slider
-
                     aria-labelledby="editor-escala"
                     value={[watermarkConfig.scale * 100]}
                     onValueChange={([v]) =>
@@ -810,11 +825,12 @@ const EditorRightPanel = () => {
 
           {exportFormat !== "png" && (
             <div>
-              <span id="editor-compress-o" className="text-caption text-primary">
+              <FormField id="editor-compress-o" label="Compressão">
+                <span id="editor-compress-o" className="text-caption text-primary">
                   {Math.round(exportQuality * 100)}%
                 </span>
+              </FormField>
               <Slider
-
                 aria-labelledby="editor-compress-o"
                 value={[exportQuality * 100]}
                 onValueChange={([v]) => setExportQuality(v / 100)}
