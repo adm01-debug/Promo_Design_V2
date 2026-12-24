@@ -597,12 +597,12 @@ const ServiceOrder = () => {
             <SectionTitle icon={User} title="Dados do Cliente" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField id="os-nome-do-contato" label="Nome do Contato" required>
-                <Input id="os-nome-do-contato"
-                  placeholder="João Silva"
-                  value={form.clientName
-                aria-invalid={true}
-              >
+                <Input
+                  id="os-nome-do-contato"
+                  placeholder="Jo?o Silva"
+                  value={form.clientName}
                   onChange={(e) => update("clientName", e.target.value)}
+                  aria-invalid={!!errors.clientName || undefined}
                   className={errors.clientName ? "border-destructive" : ""}
                 />
               </FormField>
