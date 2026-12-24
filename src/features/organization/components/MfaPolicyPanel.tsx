@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { Loader2, Save, ShieldCheck, ShieldAlert, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 
@@ -115,7 +114,7 @@ export function MfaPolicyPanel() {
                     aria-label={`Exigir MFA para ${role.label}`}
                   />
                   <span className="space-y-0.5">
-                    <Label className="text-sm font-medium pointer-events-none">{role.label}</Label>
+                    <span className="text-sm font-medium pointer-events-none">{role.label}</span>
                     <span className="block text-xs text-muted-foreground">{role.hint}</span>
                   </span>
                 </label>

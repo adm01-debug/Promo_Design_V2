@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { TagCounter } from "@/components/ui/tag-counter";
-import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 
 interface Props {
@@ -22,9 +21,9 @@ export function AssetUploadAutoSuggestions({
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Label className="text-caption font-medium text-muted-foreground uppercase tracking-wider">
+          <p className="text-caption font-medium text-muted-foreground uppercase tracking-wider">
             Sugestões automáticas
-          </Label>
+          </p>
           <TagCounter count={suggestions.length} max={12} className="h-5 px-2 text-caption" />
         </div>
         <Button

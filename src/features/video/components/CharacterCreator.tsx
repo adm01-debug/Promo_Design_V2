@@ -64,10 +64,14 @@ const CharacterCreator = ({
       </p>
     </div>
     <div>
-      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <Label
+        htmlFor="personagem-nome-do-personagem"
+        className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+      >
         Nome do Personagem
-      </label>
+      </Label>
       <Input
+        id="personagem-nome-do-personagem"
         type="text"
         placeholder="Ex: Ana — Embaixadora Premium"
         value={newName}
@@ -75,10 +79,17 @@ const CharacterCreator = ({
       />
     </div>
     <div>
-      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-estilo-visual"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Estilo Visual
-      </label>
-      <div className="grid grid-cols-3 gap-2">
+      </p>
+      <div
+        className="grid grid-cols-3 gap-2"
+        role="group"
+        aria-labelledby="personagem-estilo-visual"
+      >
         {styles.map((style) => (
           <button
             key={style.id}
@@ -93,10 +104,17 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-tra-os-de-personalidade"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Traços de Personalidade
-      </label>
-      <div className="flex gap-2 flex-wrap">
+      </p>
+      <div
+        className="flex gap-2 flex-wrap"
+        role="group"
+        aria-labelledby="personagem-tra-os-de-personalidade"
+      >
         {traitOptions.map((trait) => (
           <FilterChip
             key={trait}
@@ -109,10 +127,13 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-figurinos"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Figurinos
-      </label>
-      <div className="flex gap-2 flex-wrap">
+      </p>
+      <div className="flex gap-2 flex-wrap" role="group" aria-labelledby="personagem-figurinos">
         {outfitOptions.map((outfit) => (
           <FilterChip
             key={outfit}
@@ -125,10 +146,17 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-poses-com-produto"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Poses com Produto
-      </label>
-      <div className="flex gap-2 flex-wrap">
+      </p>
+      <div
+        className="flex gap-2 flex-wrap"
+        role="group"
+        aria-labelledby="personagem-poses-com-produto"
+      >
         {poseOptions.map((pose) => (
           <FilterChip
             key={pose}
@@ -142,12 +170,16 @@ const CharacterCreator = ({
     </div>
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label className="text-caption text-muted-foreground uppercase tracking-wider">
+        <span
+          id="personagem-consist-ncia-do-personag"
+          className="text-caption text-muted-foreground uppercase tracking-wider"
+        >
           Consistência do Personagem
-        </label>
+        </span>
         <span className="text-caption text-primary">{consistency}%</span>
       </div>
       <Slider
+        aria-labelledby="personagem-consist-ncia-do-personag"
         value={[consistency]}
         onValueChange={([v]) => setConsistency(v)}
         min={50}

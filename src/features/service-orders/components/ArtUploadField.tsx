@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Upload, X, FileImage, Loader2, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { UPLOAD_TOO_LARGE_MESSAGE, exceedsUploadLimit } from "@/lib/upload-limits";
 
@@ -57,7 +56,7 @@ const ArtUploadField = ({
   return (
     <div className="md:col-span-2">
       <div className="flex items-center justify-between mb-2">
-        <Label className="text-xs text-muted-foreground">Arquivo da Arte</Label>
+        <p className="text-xs text-muted-foreground">Arquivo da Arte</p>
         {onPickFromDam && !artFileDataUrl && !artFile && (
           <Button variant="outline" size="xs" className="gap-2" onClick={onPickFromDam}>
             <Library className="w-4 h-4 shrink-0" /> Escolher do DAM

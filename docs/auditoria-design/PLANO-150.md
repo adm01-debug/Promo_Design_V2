@@ -1097,7 +1097,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order a 1366 px, clicar no rótulo leva o foco ao campo (em lista, abre as opções); campo com aria-invalid="true" mostra borda --destructive; clicar com o mouse no seletor não mostra anel e chegar com Tab mostra; o comando devolve 12 (rótulos que envolvem o próprio campo) Comando: `rg -U -P -o '<(label|Label)\b(?![^\x3e]*htmlFor)' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l` devolve hoje `125` e deve devolver `12`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E035, E061, E062
-- Status: [ ]
+- Status: [x]
 
 <a id="e066"></a>
 

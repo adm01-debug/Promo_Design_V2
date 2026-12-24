@@ -376,18 +376,24 @@ const CharacterStudio = () => {
                   </div>
                 </div>
                 <div className="rounded-xl border border-border bg-muted p-4">
-                  <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+                  <p
+                    id="estudio-prompt-gerado-automatica"
+                    className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                  >
                     Prompt Gerado Automaticamente
-                  </label>
+                  </p>
                   <p className="text-xs text-foreground leading-relaxed ">
                     {generatePrompt(atual)}
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+                    <p
+                      id="estudio-figurinos"
+                      className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                    >
                       Figurinos
-                    </label>
+                    </p>
                     <div className="space-y-1">
                       {atual.outfits.map((o) => (
                         <div
@@ -400,9 +406,12 @@ const CharacterStudio = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+                    <p
+                      id="estudio-poses-com-produto"
+                      className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                    >
                       Poses com Produto
-                    </label>
+                    </p>
                     <div className="space-y-1">
                       {atual.poses.map((p) => (
                         <div
