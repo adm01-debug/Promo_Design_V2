@@ -730,9 +730,8 @@ const EditorRightPanel = () => {
 
           <div>
             <span id="editor-qualidade-tamanho" className="text-caption text-primary">
-                {exportScale}x ({1200 * exportScale}px)
-              </span>
-            </FormField>
+              {exportScale}x ({1200 * exportScale}px)
+            </span>
             <div className="grid grid-cols-3 gap-1">
               {[1, 2, 3].map((s) => (
                 <button

@@ -251,18 +251,17 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </FormField>
         )}
         {logoPreview && (
-          <FormField id="mockup-sparkles-classname-w-4-h-4-text-primary-ia" label="<Sparkles className="w-4 h-4 text-primary" /> IA">
-            <Button id="mockup-sparkles-classname-w-4-h-4-text-primary-ia"
-              variant="outline"
-              size="sm"
-              className="w-full text-xs gap-2 border-primary/30 hover:bg-primary/10"
-              disabled={isRemovingBg}
-              onClick={handleRemoveBg}
-            >
-              <ImageOff className="w-4 h-4 shrink-0" />{" "}
-              {isRemovingBg ? "Removendo fundo..." : "Remover Fundo"}
-            </Button>
-          </FormField>
+          <Button
+            id="mockup-sparkles-classname-w-4-h-4-text-primary-ia"
+            variant="outline"
+            size="sm"
+            className="w-full text-xs gap-2 border-primary/30 hover:bg-primary/10"
+            disabled={isRemovingBg}
+            onClick={handleRemoveBg}
+          >
+            <ImageOff className="w-4 h-4 shrink-0" />{" "}
+            {isRemovingBg ? "Removendo fundo..." : "Remover Fundo"}
+          </Button>
         )}
       </div>
 
@@ -345,9 +344,10 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             </div>
           </FormField>
           <div>
-            <span id="mockup-opacidade" className="text-caption text-primary">{logoOpacity}%</span>
+            <span id="mockup-opacidade" className="text-caption text-primary">
+              {logoOpacity}%
+            </span>
             <Slider
-
               aria-labelledby="mockup-opacidade"
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
@@ -358,7 +358,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
           <div>
             <FormField id="mockup-sombra" label="Sombra">
-              <Switch aria-labelledby="mockup-sombra"
+              <Switch
+                aria-labelledby="mockup-sombra"
                 checked={shadowEnabled}
                 onCheckedChange={setShadowEnabled}
                 aria-label="Sombra"
@@ -366,9 +367,10 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             </FormField>
             {shadowEnabled && (
               <div className="mt-2">
-                <span id="mockup-intensidade" className="text-caption text-primary">{shadowIntensity}%</span>
+                <span id="mockup-intensidade" className="text-caption text-primary">
+                  {shadowIntensity}%
+                </span>
                 <Slider
-
                   aria-labelledby="mockup-intensidade"
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
@@ -434,10 +436,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <div className="space-y-3">
           <div>
             <span id="mockup-escala" className="text-caption text-primary">
-                {Math.round(placement.scale * 100)}%
-              </span>
+              {Math.round(placement.scale * 100)}%
+            </span>
             <Slider
-
               aria-labelledby="mockup-escala"
               value={[placement.scale * 100]}
               onValueChange={([v]) => setPlacement((p) => ({ ...p, scale: v / 100 }))}
@@ -447,9 +448,10 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             />
           </div>
           <div>
-            <span id="mockup-rota-o" className="text-caption text-primary">{placement.rotation}°</span>
+            <span id="mockup-rota-o" className="text-caption text-primary">
+              {placement.rotation}°
+            </span>
             <Slider
-
               aria-labelledby="mockup-rota-o"
               value={[placement.rotation]}
               onValueChange={([v]) => setPlacement((p) => ({ ...p, rotation: v }))}
