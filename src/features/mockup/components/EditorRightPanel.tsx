@@ -724,18 +724,10 @@ const EditorRightPanel = () => {
         <div className="space-y-2">
           {views.map((view) => (
             <Button
-              key={s}
+              key={fmt}
               variant="outline"
-              onClick={() => setExportScale(s)}
-              aria-pressed={exportScale === s}
-              className={
-                exportScale === s
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "bg-muted text-muted-foreground"
-              }
-              key={view.id}
-              onClick={() => toggleApproval(view.id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-success/40 bg-success/10 text-success" : "border-border hover:border-primary/40 text-muted-foreground"}`}
+              onClick={() => setExportFormat(fmt)}
+              aria-pressed={exportFormat === fmt}
             >
               <span className="flex items-center gap-2">
                 <span>{view.icon}</span>
