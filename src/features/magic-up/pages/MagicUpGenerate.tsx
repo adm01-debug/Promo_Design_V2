@@ -1,7 +1,7 @@
 ﻿import { useState, useMemo, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Wand2, Sparkles, Send, Loader2, AlertCircle, Layers } from "lucide-react";
+import { Wand2, Sparkles, Send, AlertCircle, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SAMPLE_PROMPTS, PROMPT_CATEGORIES } from "@/features/magic-up";
 import { useProducts, useCategories, useProductVariants } from "@/features/mockup";
@@ -205,12 +205,7 @@ const MagicUpGenerate = () => {
                     onClick={handleGenerateBatch}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >
-                    {enqueueBatch.isPending ? (
-                      <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                    ) : (
-                      <Layers className="w-4.5 h-4.5" />
-                    )}{" "}
-                    Gerar lote
+                    <Layers className="w-4.5 h-4.5" /> Gerar lote
                   </Button>
                   <Button
                     size="sm"
@@ -218,12 +213,7 @@ const MagicUpGenerate = () => {
                     onClick={handleGenerate}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >
-                    {enqueueBatch.isPending ? (
-                      <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                    ) : (
-                      <Send className="w-4.5 h-4.5" />
-                    )}{" "}
-                    Gerar
+                    <Send className="w-4.5 h-4.5" /> Gerar
                   </Button>
                 </div>
               </div>

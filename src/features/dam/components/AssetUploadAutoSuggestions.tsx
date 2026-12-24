@@ -30,8 +30,8 @@ export function AssetUploadAutoSuggestions({
         <Button
           type="button"
           variant="ghost"
-          size="sm"
-          className="h-8 text-caption px-3 text-primary hover:text-primary hover:bg-primary/5"
+          size="xs"
+          className="text-primary hover:text-primary hover:bg-primary/5"
           onClick={onAddAll}
           disabled={remainingSlots <= 0}
         >

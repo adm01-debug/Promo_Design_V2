@@ -146,12 +146,11 @@ export function MaintenanceFailuresPanel() {
           </Select>
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             onClick={exportCsv}
             disabled={!data || (data.failures?.length ?? 0) === 0}
             title="Exportar falhas em CSV"
             aria-label="Exportar falhas em CSV"
-            className="h-7 w-7"
           >
             <Download className="h-4.5 w-4.5" />
           </Button>

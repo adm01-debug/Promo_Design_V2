@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { motion } from "framer-motion";
-import { Lock, Loader2, CheckCircle, Layers } from "lucide-react";
+import { Lock, CheckCircle, Layers } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import PasswordStrength from "@/components/PasswordStrength";
@@ -96,7 +96,7 @@ const ResetPassword = () => {
                 disabled={loading}
                 className="w-full bg-gradient-primary text-primary-foreground"
               >
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Salvar nova senha"}
+                Salvar nova senha
               </Button>
             </form>
           )}

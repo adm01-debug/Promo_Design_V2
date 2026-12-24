@@ -102,10 +102,7 @@ const OnboardingDialog = () => {
         </div>
 
         <div className="p-6 pt-4 flex justify-center">
-          <Button
-            onClick={handleClose}
-            className="bg-gradient-primary text-primary-foreground px-8"
-          >
+          <Button onClick={handleClose} className="bg-gradient-primary text-primary-foreground px">
             Começar a criar
           </Button>
         </div>

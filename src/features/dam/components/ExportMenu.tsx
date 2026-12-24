@@ -366,8 +366,8 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
       {queueCount > 0 && (
         <Button
           variant="outline"
-          size="sm"
-          className="h-8 gap-2 relative"
+          size="xs"
+          className="gap-2 relative"
           onClick={() => setPanelOpen(true)}
           title="Mostrar fila de exportações"
           aria-label="Mostrar fila de exportações"
@@ -385,18 +385,14 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
       {pref && (
         <Button
           variant="outline"
-          size="sm"
-          className="h-8 gap-2 rounded-r-none border-r-0"
+          size="xs"
+          className="gap-2 rounded-r-none border-r-0"
           disabled={quickDisabled}
           onClick={runQuickExport}
           title={`Repetir última exportação: ${quickLabel}`}
           aria-label={`Repetir última exportação: ${quickLabel}`}
         >
-          {isExporting ? (
-            <Loader2 className="w-4.5 h-4.5 animate-spin" />
-          ) : (
-            <Star className="w-4.5 h-4.5 fill-current" />
-          )}
+          <Star className="w-4.5 h-4.5 fill-current" />
           {quickLabel}
         </Button>
       )}
@@ -404,8 +400,8 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            size="sm"
-            className={pref ? "h-8 gap-1 px-2 rounded-l-none" : "h-8 gap-2"}
+            size="xs"
+            className={pref ? "gap-1 rounded-l-none" : "gap-2"}
             disabled={isExporting}
             aria-label="Abrir menu de exportação"
           >

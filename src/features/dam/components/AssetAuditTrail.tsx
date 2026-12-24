@@ -319,7 +319,7 @@ export function AssetAuditTrail({ asset }: Props) {
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" className="h-7 px-2 text-xs gap-1">
+                  <Button variant="outline" size="xs" className="gap-1">
                     Campo
                     {fieldFilter.length > 0 && (
                       <Badge variant="secondary" className="text-caption ml-0.5">
@@ -346,8 +346,8 @@ export function AssetAuditTrail({ asset }: Props) {
 
               <Button
                 variant="outline"
-                size="sm"
-                className="h-7 px-2 text-xs gap-1"
+                size="xs"
+                className="gap-1"
                 onClick={() => setSortDir((d) => (d === "desc" ? "asc" : "desc"))}
                 title={sortDir === "desc" ? "Mais recentes primeiro" : "Mais antigos primeiro"}
               >
@@ -360,12 +360,7 @@ export function AssetAuditTrail({ asset }: Props) {
               </Button>
 
               {hasExtraFilters && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-7 px-2 text-xs gap-1"
-                  onClick={clearExtra}
-                >
+                <Button variant="ghost" size="xs" className="gap-1" onClick={clearExtra}>
                   <X className="w-4 h-4 shrink-0" />
                   Limpar
                 </Button>
@@ -409,8 +404,8 @@ export function AssetAuditTrail({ asset }: Props) {
                           <div className="flex items-center gap-0.5 shrink-0">
                             <Button
                               variant="ghost"
-                              size="sm"
-                              className="h-7 px-2 text-xs"
+                              size="xs"
+
                               onClick={() => openDiff(e)}
                               disabled={!canCompare}
                               title={
@@ -425,8 +420,7 @@ export function AssetAuditTrail({ asset }: Props) {
                             {canCompare && (
                               <Button
                                 variant="ghost"
-                                size="icon"
-                                className="h-7 w-7"
+                                size="icon-sm"
                                 onClick={() => copyDeepLink(e)}
                                 title="Copiar link direto deste diff"
                                 aria-label="Copiar link direto deste diff"
@@ -506,8 +500,8 @@ export function AssetAuditTrail({ asset }: Props) {
               >
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="h-7 px-3 text-xs"
+                  size="xs"
+
                   onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 >
                   Carregar mais ({filteredEntries.length - visibleEntries.length} restantes)

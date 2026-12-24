@@ -11,7 +11,6 @@ import {
   ArchiveRestore,
   Trash2,
   GitBranch,
-  Loader2,
   Star,
   Pencil,
   Check,
@@ -87,8 +86,8 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
             </Badge>
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 w-8 p-0 shrink-0 ml-auto"
+              size="xs"
+              className="p-0 shrink-0 ml-auto"
               aria-pressed={isFavorite(asset.id)}
               aria-label={isFavorite(asset.id) ? "Desfavoritar (F)" : "Favoritar (F)"}
               onClick={() => {
@@ -171,8 +170,8 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     {canEdit && !editingTags && (
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-6 px-2 text-xs"
+                        size="xs"
+
                         onClick={() => setEditingTags(true)}
                       >
                         <Pencil className="w-4 h-4 " /> Editar
@@ -191,24 +190,20 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     <div className="flex items-center justify-end gap-2">
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7"
+                        size="xs"
+
                         disabled={savingTags}
                         onClick={() => setEditingTags(false)}
                       >
                         <X className="w-4.5 h-4.5 " /> Cancelar
                       </Button>
                       <Button
-                        size="sm"
-                        className="h-7"
+                        size="xs"
+
                         disabled={savingTags || !!tagError}
                         onClick={handleSaveTags}
                       >
-                        {savingTags ? (
-                          <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                        ) : (
-                          <Check className="w-4.5 h-4.5 " />
-                        )}
+                        <Check className="w-4.5 h-4.5 " />
                         Salvar
                       </Button>
                     </div>

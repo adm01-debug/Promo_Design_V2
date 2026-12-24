@@ -36,7 +36,7 @@ function ratioBadge(value: number | null, goodThreshold = 99, warnThreshold = 95
 }
 
 export function CacheHitPanel() {
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "cache_hit"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<CacheHitResponse>(
@@ -57,7 +57,6 @@ export function CacheHitPanel() {
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="font-semibold flex items-center gap-2">
           <Zap className="h-4 w-4 shrink-0" /> Cache Hit Ratio & uso de índices
-          {isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
         </CardTitle>
       </CardHeader>
       <CardContent>

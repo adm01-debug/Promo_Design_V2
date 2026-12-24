@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Inbox, ListPlus, Loader2, RotateCcw, TriangleAlert } from "lucide-react";
+import { Inbox, ListPlus, RotateCcw, TriangleAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -129,9 +129,9 @@ export function IntegrationQueueTable({
                     {canManageMap && (
                       <Button
                         type="button"
-                        size="sm"
+                        size="xs"
                         variant="ghost"
-                        className="h-6 px-2 text-xs"
+
                         onClick={() => onMapTechnique?.(event.technique ?? "")}
                         aria-label={`Mapear a técnica ${event.technique ?? "da OS"} no Fast Gravações`}
                       >
@@ -194,11 +194,7 @@ export function IntegrationQueueTable({
                     DESTINATION_LABEL[event.destination] ?? event.destination
                   }`}
                 >
-                  {requeueing ? (
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  )}
+                  <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="ml-2">Reprocessar</span>
                 </Button>
               </TableCell>

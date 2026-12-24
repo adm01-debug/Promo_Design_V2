@@ -140,11 +140,7 @@ export function RecentIncidentsPanel() {
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
-            {isFetching ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <RefreshCcw className="h-4 w-4 shrink-0" />
-            )}
+            <RefreshCcw className="h-4 w-4 shrink-0" />
           </Button>
         </div>
       </div>

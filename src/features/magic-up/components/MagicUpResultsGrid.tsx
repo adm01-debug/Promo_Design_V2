@@ -99,8 +99,8 @@ const MagicUpResultsGrid = ({
                 <DownloadMenu imageUrl={job.result_image_url} fileName={`magicup-${job.id}`} />
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="text-white h-8 w-8 p-0"
+                  size="xs"
+                  className="text-white p-0"
                   aria-label="Copiar link da imagem"
                   onClick={() => {
                     void navigator.clipboard.writeText(job.result_image_url as string);

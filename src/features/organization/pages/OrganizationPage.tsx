@@ -22,17 +22,7 @@ import {
   DialogTrigger,
   DialogFooter,
 } from "@/components/ui/dialog";
-import {
-  Building2,
-  Plus,
-  Trash2,
-  Crown,
-  Mail,
-  Send,
-  X as XIcon,
-  Clock,
-  Loader2,
-} from "lucide-react";
+import { Building2, Plus, Trash2, Crown, Mail, Send, X as XIcon, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizationInvites } from "../hooks/use-invites";
 import { AiUsagePanel } from "../components/AiUsagePanel";
@@ -195,7 +185,7 @@ const OrganizationPage = () => {
             {canManage && (
               <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
                 <DialogTrigger asChild>
-                  <Button size="sm" className="h-8 gap-2">
+                  <Button size="xs" className="gap-2">
                     <Plus className="h-4.5 w-4.5" /> Convidar
                   </Button>
                 </DialogTrigger>
@@ -246,11 +236,7 @@ const OrganizationPage = () => {
                       disabled={createInvite.isPending || !inviteEmail.trim()}
                       className="gap-2"
                     >
-                      {createInvite.isPending ? (
-                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
-                      ) : (
-                        <Send className="h-4.5 w-4.5" />
-                      )}
+                      <Send className="h-4.5 w-4.5" />
                       Enviar Convite
                     </Button>
                   </DialogFooter>
@@ -348,8 +334,8 @@ const OrganizationPage = () => {
                         {canManage && (
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                            size="icon-sm"
+                            className="text-muted-foreground hover:text-destructive"
                             onClick={() => deleteInvite.mutate(inv.id)}
                             title="Cancelar convite"
                             aria-label="Cancelar convite"

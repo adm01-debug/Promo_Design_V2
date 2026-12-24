@@ -149,8 +149,8 @@ export function ActiveFiltersSummaryPanel({
         )}
         <Button
           variant="ghost"
-          size="sm"
-          className="ml-auto h-6 px-2 text-caption"
+          size="xs"
+          className="ml-auto"
           onClick={onResetAll}
           aria-label="Limpar todos os filtros"
         >
@@ -158,8 +158,7 @@ export function ActiveFiltersSummaryPanel({
         </Button>
         <Button
           variant="ghost"
-          size="icon"
-          className="h-6 w-6"
+          size="icon-sm"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Recolher painel de filtros" : "Expandir painel de filtros"}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RefreshCw, Sparkles, Loader2 } from "lucide-react";
+import { RefreshCw, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
@@ -60,11 +60,7 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
         onClick={handleClick}
         disabled={loading}
       >
-        {loading ? (
-          <Loader2 className="h-4.5 w-4.5 animate-spin" />
-        ) : (
-          <RefreshCw className="h-4.5 w-4.5" />
-        )}
+        <RefreshCw className="h-4.5 w-4.5" />
         Atualizar arte
       </Button>
     </div>

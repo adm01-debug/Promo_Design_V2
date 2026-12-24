@@ -161,11 +161,11 @@ function PanelBody({
         </div>
         <Button
           variant={pinned ? "default" : "outline"}
-          size="icon"
+          size="icon-sm"
           onClick={onTogglePin}
           aria-label={pinned ? "Desafixar" : "Fixar"}
           title={pinned ? "Desafixar" : "Fixar"}
-          className="h-8 w-8 shrink-0"
+          className="shrink-0"
         >
           {pinned ? <PinOff className="w-4.5 h-4.5" /> : <Pin className="w-4.5 h-4.5" />}
         </Button>

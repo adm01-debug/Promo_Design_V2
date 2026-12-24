@@ -13,7 +13,6 @@ import {
   Shield,
   QrCode,
   Smartphone,
-  Loader2,
 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -296,22 +295,21 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
               />
             </div>
             <Button
-              size="sm"
-              className="h-8 text-xs"
+              size="xs"
+
               disabled={code.length !== 6 || verify.isPending}
               onClick={() => {
                 if (!factorId) return;
                 verify.mutate({ factorId, code }, { onSuccess: () => setCode("") });
               }}
             >
-              {verify.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Verificar
             </Button>
             {enrollment && (
               <Button
-                size="sm"
+                size="xs"
                 variant="ghost"
-                className="h-8 text-xs"
+
                 onClick={() => {
                   setCode("");
                   resetEnrollment();
@@ -326,16 +324,12 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
 
       {!isMfaStrong && !factorId && (
         <Button
-          size="sm"
-          className="h-8 text-xs gap-2"
+          size="xs"
+          className="gap-2"
           disabled={enroll.isPending}
           onClick={() => enroll.mutate()}
         >
-          {enroll.isPending ? (
-            <Loader2 className="w-4.5 h-4.5 animate-spin" />
-          ) : (
-            <QrCode className="w-4.5 h-4.5" />
-          )}
+          <QrCode className="w-4.5 h-4.5" />
           Configurar 2FA
         </Button>
       )}
@@ -344,16 +338,12 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button
-              size="sm"
+              size="xs"
               variant="outline"
-              className="h-8 text-xs gap-2 text-destructive"
+              className="gap-2 text-destructive"
               disabled={unenroll.isPending}
             >
-              {unenroll.isPending ? (
-                <Loader2 className="w-4.5 h-4.5 animate-spin" />
-              ) : (
-                <Shield className="w-4.5 h-4.5" />
-              )}
+              <Shield className="w-4.5 h-4.5" />
               Desativar 2FA
             </Button>
           </AlertDialogTrigger>

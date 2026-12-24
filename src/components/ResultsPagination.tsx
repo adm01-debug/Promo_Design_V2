@@ -215,7 +215,7 @@ function GoToPage({
         aria-label={`Ir para página (1 a ${totalPages})`}
       />
       <span className="text-xs text-muted-foreground whitespace-nowrap">de {totalPages}</span>
-      <Button type="submit" size="sm" variant="outline" className="h-8">
+      <Button type="submit" size="xs" variant="outline">
         Ir
       </Button>
     </form>

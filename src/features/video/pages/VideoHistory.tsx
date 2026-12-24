@@ -173,16 +173,16 @@ const VideoHistory = () => {
                   <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/10 [@media(hover:none)]:opacity-100">
                     <Button
                       variant="secondary"
-                      size="sm"
-                      className="pointer-events-auto h-8 gap-1 text-xs"
+                      size="xs"
+                      className="pointer-events-auto gap-1"
                       onClick={() => void openVideo(video.video_url)}
                     >
                       <Eye className="w-4 h-4 shrink-0" /> Ver
                     </Button>
                     <Button
                       variant="secondary"
-                      size="sm"
-                      className="pointer-events-auto h-8 gap-1 text-xs"
+                      size="xs"
+                      className="pointer-events-auto gap-1"
                       onClick={() => void downloadVideo(video.video_url, `${video.name}.mp4`)}
                     >
                       <Download className="w-4 h-4 shrink-0" /> Baixar

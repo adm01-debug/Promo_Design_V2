@@ -138,7 +138,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
           </span>
           <div className="flex items-center gap-1">
             {hasActiveFilters && (
-              <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={resetFilters}>
+              <Button variant="ghost" size="xs" onClick={resetFilters}>
                 <X className="w-4 h-4 " />
                 Limpar filtros
               </Button>
@@ -282,8 +282,8 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
           {filteredVersions.length > PAGE_SIZE * 2 && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs text-muted-foreground"
+              size="xs"
+              className="text-muted-foreground"
               onClick={() => setVisibleCount(filteredVersions.length)}
             >
               Mostrar todas ({filteredVersions.length})
@@ -296,8 +296,8 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
         <div className="flex justify-center pt-1">
           <Button
             variant="ghost"
-            size="sm"
-            className="h-7 text-xs text-muted-foreground"
+            size="xs"
+            className="text-muted-foreground"
             onClick={() => setVisibleCount(PAGE_SIZE)}
           >
             Recolher

@@ -21,7 +21,7 @@ import {
 import { useAssetUpload } from "../hooks/use-asset-upload";
 import { useAssets, type Asset, type AssetType } from "../hooks/use-assets";
 import { useClients } from "@/features/clients/hooks/use-clients";
-import { Upload, History, Loader2 } from "lucide-react";
+import { Upload, History } from "lucide-react";
 import { toast } from "sonner";
 import { TagChipsInput } from "./TagChipsInput";
 import { TagCounter } from "@/components/ui/tag-counter";
@@ -382,17 +382,12 @@ export function AssetUploadDialog({
               Cancelar
             </Button>
             <Button
+              loading={isUploading}
               onClick={handleSubmit}
               disabled={isUploading || entries.length === 0 || !!tagError}
               className="min-w-32 bg-gradient-primary"
             >
-              {isUploading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" /> Enviando...
-                </>
-              ) : (
-                `Enviar ${entries.length} arquivo(s)`
-              )}
+              {`Enviar ${entries.length} arquivo(s)`}
             </Button>
           </DialogFooter>
         </DialogContent>

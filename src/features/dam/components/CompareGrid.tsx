@@ -275,22 +275,22 @@ export function CompareGrid({ assets, onRemove }: Props) {
           Sincronizado · scroll/pinch · arraste/1 dedo · setas movem · +/- zoom · 0 reset · 1 100% ·
           ⌫ remove
         </span>
-        <Button variant="ghost" size="sm" onClick={reset} className="h-8 px-2 text-xs gap-1">
+        <Button variant="ghost" size="xs" onClick={reset} className="gap-1">
           <RotateCcw className="w-4.5 h-4.5" /> Reset
         </Button>
         <Button
           variant={mode === "fit" ? "default" : "ghost"}
-          size="sm"
+          size="xs"
           onClick={reset}
-          className="h-8 px-2 text-xs gap-1"
+          className="gap-1"
         >
           <Minimize2 className="w-4.5 h-4.5" /> Ajustar
         </Button>
         <Button
           variant={mode === "actual" ? "default" : "ghost"}
-          size="sm"
+          size="xs"
           onClick={setActual}
-          className="h-8 px-2 text-xs gap-1"
+          className="gap-1"
         >
           <Maximize2 className="w-4.5 h-4.5" /> 100%
         </Button>
@@ -379,9 +379,9 @@ function CompareCell({
         </span>
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           onClick={onRemove}
-          className="h-6 w-6 shrink-0"
+          className="shrink-0"
           aria-label={`Remover ${asset.name} da comparação (Backspace)`}
           title={`Remover ${asset.name} (Backspace ou Delete)`}
         >

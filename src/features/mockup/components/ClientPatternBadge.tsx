@@ -67,15 +67,15 @@ export function ClientPatternBadge({
 
       <div className="flex gap-2">
         <Button
-          size="sm"
+          size="xs"
           variant="default"
-          className="h-7 flex-1 text-caption"
+          className="flex-1"
           onClick={() => onApply(recommendation)}
         >
           Usar padrão
         </Button>
         {onDismiss && (
-          <Button size="sm" variant="ghost" className="h-7 text-caption" onClick={onDismiss}>
+          <Button size="xs" variant="ghost" onClick={onDismiss}>
             Ignorar
           </Button>
         )}

@@ -6,7 +6,7 @@ import EmptyState from "@/components/EmptyState";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Trash2, ArchiveRestore, Loader2 } from "lucide-react";
+import { Trash2, ArchiveRestore } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useAssets, MIN_SEARCH_LENGTH, type Asset } from "../hooks/use-assets";
@@ -154,11 +154,7 @@ export default function DamTrashPage() {
                   disabled={!canDelete || restoreMany.isPending}
                   onClick={handleRestoreSelected}
                 >
-                  {restoreMany.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin " />
-                  ) : (
-                    <ArchiveRestore className="w-4 h-4 " />
-                  )}
+                  <ArchiveRestore className="w-4 h-4 " />
                   Restaurar selecionados
                 </Button>
                 <Button
@@ -167,11 +163,7 @@ export default function DamTrashPage() {
                   disabled={!canDelete || purgeMany.isPending}
                   onClick={handlePurgeSelected}
                 >
-                  {purgeMany.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin " />
-                  ) : (
-                    <Trash2 className="w-4 h-4 " />
-                  )}
+                  <Trash2 className="w-4 h-4 " />
                   Excluir definitivamente
                 </Button>
               </div>

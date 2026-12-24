@@ -114,11 +114,7 @@ export function TableBloatPanel() {
           }}
           disabled={query.isFetching}
         >
-          {query.isFetching ? (
-            <Loader2 className="h-4.5 w-4.5 animate-spin" />
-          ) : (
-            <RefreshCcw className="h-4.5 w-4.5" />
-          )}
+          <RefreshCcw className="h-4.5 w-4.5" />
         </Button>
       </CardHeader>
       <CardContent>
@@ -186,18 +182,14 @@ export function TableBloatPanel() {
                       </td>
                       <td className="px-3 py-2 text-right">
                         <Button
-                          size="sm"
+                          size="xs"
                           variant="ghost"
-                          className="h-7 gap-1 px-2 text-caption"
+                          className="gap-1"
                           disabled={analyzing === row.table_name}
                           onClick={() => runAnalyze(row.table_name)}
                           title="Executa ANALYZE nesta tabela (atualiza estatísticas do planner)"
                         >
-                          {analyzing === row.table_name ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <Sparkles className="h-4 w-4 shrink-0" />
-                          )}
+                          <Sparkles className="h-4 w-4 shrink-0" />
                           Analisar
                         </Button>
                       </td>

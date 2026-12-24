@@ -162,8 +162,8 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                     <Button
                       asChild
                       variant="ghost"
-                      size="sm"
-                      className="h-7 px-2 text-xs shrink-0"
+                      size="xs"
+                      className="shrink-0"
                       title="Abrir evento de auditoria"
                     >
                       <Link to={`/audit/event/${e.id}`}>

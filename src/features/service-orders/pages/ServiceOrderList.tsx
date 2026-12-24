@@ -13,7 +13,6 @@ import {
   ArrowUpDown,
   CheckCircle2,
   Download,
-  Loader2,
   X,
   Copy,
 } from "lucide-react";
@@ -348,11 +347,7 @@ const ServiceOrderList = () => {
               onClick={handleExportPdf}
               disabled={exporting || total === 0 || loadingAllFiltered}
             >
-              {exporting ? (
-                <Loader2 className="w-4.5 h-4.5 animate-spin" />
-              ) : (
-                <Download className="w-4.5 h-4.5" />
-              )}
+              <Download className="w-4.5 h-4.5" />
               Exportar PDF
             </Button>
             <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-order")}>
@@ -415,9 +410,9 @@ const ServiceOrderList = () => {
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="xs"
                   className={cn(
-                    "h-8 w-full justify-start text-left text-xs font-normal lg:w-[160px]",
+                    "w-full justify-start text-left font-normal lg:w-[160px]",
                     !dateFrom && "text-muted-foreground",
                   )}
                 >
@@ -442,9 +437,9 @@ const ServiceOrderList = () => {
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="xs"
                   className={cn(
-                    "h-8 w-full justify-start text-left text-xs font-normal lg:w-[160px]",
+                    "w-full justify-start text-left font-normal lg:w-[160px]",
                     !dateTo && "text-muted-foreground",
                   )}
                 >
@@ -466,8 +461,8 @@ const ServiceOrderList = () => {
           {hasActiveFilters && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 gap-1 text-xs text-muted-foreground ml-auto"
+              size="xs"
+              className="gap-1 text-muted-foreground ml-auto"
               onClick={clearAllFilters}
               title="Remove todos os filtros e limpa a URL"
             >
@@ -575,8 +570,7 @@ const ServiceOrderList = () => {
                         <div className="flex items-center gap-1">
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-8 w-8"
+                            size="icon-sm"
                             onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
                             aria-label={`Abrir OS ${order.osNumber}`}
                           >
@@ -587,8 +581,7 @@ const ServiceOrderList = () => {
                             <DropdownMenuTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon"
-                                className="h-8 w-8"
+                                size="icon-sm"
                                 aria-label={`Ações da OS ${order.osNumber}`}
                               >
                                 <MoreHorizontal className="w-4.5 h-4.5" />
