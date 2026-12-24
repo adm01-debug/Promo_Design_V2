@@ -98,7 +98,7 @@ const MagicUpProductPickerModal = ({
                   <button
                     key={product.id}
                     onClick={() => onSelect(product)}
-                    className="flex flex-col rounded-lg border border-border hover:border-primary/40 overflow-hidden text-left transition-all hover:shadow-elevated"
+                    className="flex flex-col rounded-lg border border-border hover:border-primary/40 overflow-hidden text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:shadow-elevated"
                   >
                     <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
                       <img

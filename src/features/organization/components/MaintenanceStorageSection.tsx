@@ -241,7 +241,7 @@ export function MaintenanceStorageSection() {
                   </div>
                   <div className="h-1.5 bg-muted rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-primary/70 transition-all"
+                      className="h-full bg-primary/70 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

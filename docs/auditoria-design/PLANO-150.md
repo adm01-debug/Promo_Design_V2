@@ -709,7 +709,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: com 300 imagens no Histórico do Magic Up, todos os cartões têm opacidade 1 até 400 ms depois de a lista chegar; no Dashboard, o primeiro número pintado em cada cartão já é o valor final. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' 'transition-all|duration-(300|500|700)|type: "spring"' src | wc -l` devolve hoje `107` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e042"></a>
 

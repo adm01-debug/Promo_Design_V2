@@ -75,7 +75,7 @@ const MockupProductStep = ({
               <button
                 key={product.id}
                 onClick={() => onSelect(product)}
-                className={`group rounded-lg border transition-all overflow-hidden text-left ${
+                className={`group rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left ${
                   selectedProductId === product.id
                     ? "border-primary ring-2 ring-primary/20"
                     : "border-border hover:border-primary/40"

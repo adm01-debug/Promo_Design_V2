@@ -130,7 +130,7 @@ const MockupTemplates = () => {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-all cursor-pointer shadow-card hover:shadow-elevated"
+                className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-card hover:shadow-elevated"
                 onClick={() => handleUse(t.id)}
                 role="button"
                 tabIndex={0}
@@ -146,7 +146,7 @@ const MockupTemplates = () => {
                     <img
                       src={t.thumbnailUrl}
                       alt={t.name}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
                     />
                   ) : (
                     <Package className="w-10 h-10 text-muted-foreground/30" />

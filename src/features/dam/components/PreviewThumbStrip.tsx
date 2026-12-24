@@ -55,7 +55,7 @@ export function PreviewThumbStrip({
             ref={(el) => (itemRefs.current[i] = el)}
             onClick={handleClick}
             className={cn(
-              "relative shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition-all",
+              "relative shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity]",
               isSelected
                 ? "border-primary ring-2 ring-primary/40"
                 : isActive

@@ -96,7 +96,7 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
               <button
                 key={opt.id}
                 onClick={() => axis.onChange(opt.id)}
-                className={`px-2.5 py-1.5 rounded-md text-xs transition-all ${
+                className={`px-2.5 py-1.5 rounded-md text-xs transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                   axis.value === opt.id
                     ? "bg-primary/20 text-primary border border-primary/40"
                     : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"

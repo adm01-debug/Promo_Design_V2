@@ -155,7 +155,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
                 <button
                   key={v.id}
                   onClick={() => setSelectedVariant(selectedVariant?.id === v.id ? null : v)}
-                  className={`w-6 h-6 rounded-full border-2 transition-all ${selectedVariant?.id === v.id ? "border-primary scale-110 ring-2 ring-primary/20" : "border-border hover:border-primary/40"}`}
+                  className={`w-6 h-6 rounded-full border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedVariant?.id === v.id ? "border-primary scale-110 ring-2 ring-primary/20" : "border-border hover:border-primary/40"}`}
                   style={{ backgroundColor: v.color_hex || "#ccc" }}
                   title={v.color_name || v.name}
                 />
@@ -357,7 +357,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
                 <button
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
-                  className={`px-2 py-1.5 rounded text-caption transition-all ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {bm.label}
                 </button>
@@ -433,7 +433,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
                 title={preset.description}
-                className={`px-2 py-1.5 rounded text-caption transition-all ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {preset.label}
               </button>
@@ -594,7 +594,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               <button
                 key={fmt}
                 onClick={() => setExportFormat(fmt)}
-                className={`px-2 py-1.5 rounded text-caption font-mono uppercase transition-all ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={`px-2 py-1.5 rounded text-caption font-mono uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {fmt}
               </button>
