@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { formatDateTimeBr } from "@/lib/format";
+import { StatCard } from "@/components/StatCard";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,6 +25,15 @@ const MockupDrafts = () => {
   const { drafts, isLoading, deleteDraft, setTemplate, isSettingTemplate } = useMockupDrafts();
   const navigate = useNavigate();
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const templates = drafts.filter((d) => d.isTemplate).length;
+  const newest = drafts.reduce<(typeof drafts)[number] | null>((acc, d) => {
+    const at = new Date(d.updatedAt).getTime();
+    if (Number.isNaN(at)) return acc;
+    return !acc || at > new Date(acc.updatedAt).getTime() ? d : acc;
+  }, null);
+  const lastSaved = newest
+    ? formatDistanceToNow(new Date(newest.updatedAt), { locale: ptBR, addSuffix: true })
+    : null;
 
   const handleDelete = async () => {
     if (!deleteId) return;
@@ -78,6 +88,11 @@ const MockupDrafts = () => {
           />
         </div>
       ) : (
+        <div className="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <StatCard inline label="Rascunhos salvos" value={drafts.length} />
+          <StatCard inline label="Templates" value={templates} />
+          <StatCard inline label="Último salvo" value={lastSaved} />
+        </div>
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <AnimatePresence>
             {drafts.map((draft) => (
