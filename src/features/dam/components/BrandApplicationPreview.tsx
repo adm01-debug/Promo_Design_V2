@@ -120,7 +120,10 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
           style={{ backgroundColor: c2, color: bestTextColor(c2) }}
         >
           <div>
-            <div style={{ fontFamily: `"${heading}", sans-serif` }} className="font-semibold text-lg">
+            <div
+              style={{ fontFamily: `"${heading}", sans-serif` }}
+              className="font-semibold text-lg"
+            >
               Promoção
             </div>
             <div

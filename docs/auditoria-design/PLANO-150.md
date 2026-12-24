@@ -887,7 +887,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, no Dashboard: a aba de rede mostra só os pesos 400, 500 e 600 de Inter, 600 e 700 de Space Grotesk e 400 de JetBrains Mono; com fonts.googleapis.com bloqueado, o texto aparece na fonte do sistema operacional e não em Arial ou Times. Comando: `grep -c 'wght@300' index.html` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 <a id="e053"></a>
 
