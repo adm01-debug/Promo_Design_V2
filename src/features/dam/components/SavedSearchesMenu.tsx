@@ -324,7 +324,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                       <Button
                         size="icon-sm"
                         variant="ghost"
-                     -7"
                         onClick={() => handleRename(s.id)}
                         aria-label="Confirmar"
                       >
@@ -366,7 +365,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         <Button
                           size="icon-sm"
                           variant="ghost"
-                       -7"
                           onClick={() => handleTogglePin(s)}
                           aria-label={s.is_pinned ? "Desafixar" : "Fixar"}
                           title={s.is_pinned ? "Desafixar" : "Fixar"}
@@ -380,7 +378,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         <Button
                           size="icon-sm"
                           variant="ghost"
-                       -7"
                           onClick={() => {
                             setRenameId(s.id);
                             setRenameValue(s.name);
@@ -393,7 +390,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         <Button
                           size="icon-sm"
                           variant="ghost"
-                       className="text-destructive"
+                          className="text-destructive"
                           onClick={() => setConfirmDeleteId(s.id)}
                           aria-label="Excluir"
                           title="Excluir"

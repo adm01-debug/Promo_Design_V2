@@ -54,7 +54,7 @@ export function CopyVersionLinkButton({ asset }: { asset: Asset }) {
             type="button"
             size="icon-sm"
             variant="ghost"
-         className="shrink-0 opacity-60 hover:opacity-100"00"
+            className="shrink-0 opacity-60 hover:opacity-100"
             onClick={handleCopy}
             aria-label={`Copiar link da versão ${asset.version}`}
           >

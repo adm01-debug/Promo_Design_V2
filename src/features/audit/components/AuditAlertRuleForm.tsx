@@ -306,7 +306,6 @@ export function AuditAlertRuleForm({
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                 -8"
                     onClick={() =>
                       setAdvancedConditions((prev) => prev.filter((_, i) => i !== idx))
                     }

@@ -576,7 +576,6 @@ const ServiceOrderList = () => {
                           <Button
                             variant="ghost"
                             size="icon-sm"
-                         -8"
                             onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
                             aria-label={`Abrir OS ${order.osNumber}`}
                           >
@@ -588,7 +587,6 @@ const ServiceOrderList = () => {
                               <Button
                                 variant="ghost"
                                 size="icon-sm"
-                             -8"
                                 aria-label={`Ações da OS ${order.osNumber}`}
                               >
                                 <MoreHorizontal className="w-4.5 h-4.5" />

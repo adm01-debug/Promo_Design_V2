@@ -130,7 +130,6 @@ const DashboardWidgetsPage = () => {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                   -8"
                       onClick={() => move(index, -1)}
                       disabled={index === 0}
                       aria-label={`Mover ${meta.label} para cima`}
@@ -140,7 +139,6 @@ const DashboardWidgetsPage = () => {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                   -8"
                       onClick={() => move(index, 1)}
                       disabled={index === widgetOrder.length - 1}
                       aria-label={`Mover ${meta.label} para baixo`}

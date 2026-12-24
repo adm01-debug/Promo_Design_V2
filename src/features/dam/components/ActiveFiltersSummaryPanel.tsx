@@ -159,7 +159,6 @@ export function ActiveFiltersSummaryPanel({
         <Button
           variant="ghost"
           size="icon-sm"
-       -6"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Recolher painel de filtros" : "Expandir painel de filtros"}

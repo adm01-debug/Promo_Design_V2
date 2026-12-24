@@ -151,7 +151,6 @@ export function MaintenanceFailuresPanel() {
             disabled={!data || (data.failures?.length ?? 0) === 0}
             title="Exportar falhas em CSV"
             aria-label="Exportar falhas em CSV"
-         -7"
           >
             <Download className="h-4.5 w-4.5" />
           </Button>

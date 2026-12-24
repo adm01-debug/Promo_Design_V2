@@ -165,7 +165,7 @@ function PanelBody({
           onClick={onTogglePin}
           aria-label={pinned ? "Desafixar" : "Fixar"}
           title={pinned ? "Desafixar" : "Fixar"}
-       className="shrink-0"-0"
+          className="shrink-0"
         >
           {pinned ? <PinOff className="w-4.5 h-4.5" /> : <Pin className="w-4.5 h-4.5" />}
         </Button>

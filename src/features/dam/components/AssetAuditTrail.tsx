@@ -360,12 +360,7 @@ export function AssetAuditTrail({ asset }: Props) {
               </Button>
 
               {hasExtraFilters && (
-                <Button
-                  variant="ghost"
-                  size="xs"
-                  className="gap-1"
-                  onClick={clearExtra}
-                >
+                <Button variant="ghost" size="xs" className="gap-1" onClick={clearExtra}>
                   <X className="w-4 h-4 shrink-0" />
                   Limpar
                 </Button>
@@ -410,7 +405,7 @@ export function AssetAuditTrail({ asset }: Props) {
                             <Button
                               variant="ghost"
                               size="xs"
-                              
+
                               onClick={() => openDiff(e)}
                               disabled={!canCompare}
                               title={
@@ -426,7 +421,6 @@ export function AssetAuditTrail({ asset }: Props) {
                               <Button
                                 variant="ghost"
                                 size="icon-sm"
-                             -7"
                                 onClick={() => copyDeepLink(e)}
                                 title="Copiar link direto deste diff"
                                 aria-label="Copiar link direto deste diff"
@@ -507,7 +501,7 @@ export function AssetAuditTrail({ asset }: Props) {
                 <Button
                   variant="ghost"
                   size="xs"
-                  
+
                   onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 >
                   Carregar mais ({filteredEntries.length - visibleEntries.length} restantes)

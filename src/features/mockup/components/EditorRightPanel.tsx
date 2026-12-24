@@ -415,7 +415,6 @@ const EditorRightPanel = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
-             -5"
                 onClick={() => {
                   setSuggestedPlacement(null);
                   setIsPreviewingAI(false);
@@ -508,7 +507,7 @@ const EditorRightPanel = () => {
               <Button
                 variant="ghost"
                 size="xs"
-                
+
                 onClick={clearAISuggestions}
               >
                 Limpar

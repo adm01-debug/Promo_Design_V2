@@ -274,7 +274,6 @@ const MagicUpStyles = () => {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                   -7"
                       title="Editar"
                       onClick={() => startEdit(style)}
                     >
@@ -284,7 +283,7 @@ const MagicUpStyles = () => {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                   className="text-destructive hover:text-destructive hover:bg-destructive/10"10"
+                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(style.id, node);

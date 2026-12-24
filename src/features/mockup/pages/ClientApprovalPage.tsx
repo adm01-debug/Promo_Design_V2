@@ -277,7 +277,6 @@ const ClientApprovalPage = () => {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                 -7"
                     onClick={() => setZoom((z) => Math.max(50, z - 25))}
                     aria-label="Diminuir zoom"
                   >
@@ -292,7 +291,6 @@ const ClientApprovalPage = () => {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                 -7"
                     onClick={() => setZoom((z) => Math.min(200, z + 25))}
                     aria-label="Aumentar zoom"
                   >

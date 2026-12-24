@@ -68,7 +68,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
               type="button"
               size="icon-sm"
               variant="ghost"
-           className="hover:bg-transparent opacity-60 hover:opacity-100"00"
+              className="hover:bg-transparent opacity-60 hover:opacity-100"
               onClick={() => onRemove(i)}
               aria-label={`Remover regra: ${item}`}
             >

@@ -59,7 +59,6 @@ function JobRow({ job }: { job: ExportJob }) {
           <Button
             variant="ghost"
             size="icon-sm"
-         -6"
             onClick={() => cancel(job.id)}
             title="Cancelar exportação"
             aria-label={`Cancelar ${job.label}`}
@@ -71,7 +70,6 @@ function JobRow({ job }: { job: ExportJob }) {
           <Button
             variant="ghost"
             size="icon-sm"
-         -6"
             onClick={() => remove(job.id)}
             title="Remover da fila"
             aria-label={`Remover ${job.label}`}
@@ -136,7 +134,6 @@ export function ExportProgressPanel() {
           <Button
             variant="ghost"
             size="icon-sm"
-         -6"
             onClick={clearFinished}
             title="Limpar concluídas"
             aria-label="Limpar exportações concluídas"
@@ -147,7 +144,6 @@ export function ExportProgressPanel() {
         <Button
           variant="ghost"
           size="icon-sm"
-       -6"
           onClick={() => setCollapsed((v) => !v)}
           title={collapsed ? "Expandir" : "Recolher"}
           aria-label={collapsed ? "Expandir painel" : "Recolher painel"}
@@ -161,7 +157,6 @@ export function ExportProgressPanel() {
         <Button
           variant="ghost"
           size="icon-sm"
-       -6"
           onClick={() => setOpen(false)}
           title="Fechar painel"
           aria-label="Fechar painel"

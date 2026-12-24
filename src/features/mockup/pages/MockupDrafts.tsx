@@ -156,7 +156,6 @@ const MockupDrafts = () => {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                     -8"
                         aria-label="Usar como modelo"
                         title={draft.isTemplate ? "Deixar de usar como modelo" : "Usar como modelo"}
                         disabled={isSettingTemplate}
@@ -170,7 +169,7 @@ const MockupDrafts = () => {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                     className="text-destructive"
+                        className="text-destructive"
                         aria-label={`Excluir rascunho ${draft.name}`}
                         title="Excluir rascunho"
                         onClick={() => setDeleteId(draft.id)}

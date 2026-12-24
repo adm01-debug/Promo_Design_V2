@@ -381,7 +381,7 @@ function CompareCell({
           variant="ghost"
           size="icon-sm"
           onClick={onRemove}
-       className="shrink-0"-0"
+          className="shrink-0"
           aria-label={`Remover ${asset.name} da comparação (Backspace)`}
           title={`Remover ${asset.name} (Backspace ou Delete)`}
         >

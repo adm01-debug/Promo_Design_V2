@@ -132,7 +132,6 @@ const CatalogProductGrid = ({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                 -7"
                     onClick={() => onToggleActive(p)}
                     title={p.active ? "Desativar" : "Ativar"}
                     aria-label={`${p.active ? "Desativar" : "Ativar"} ${p.name}`}
@@ -146,7 +145,6 @@ const CatalogProductGrid = ({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                 -7"
                     aria-label={`Editar ${p.name}`}
                     onClick={() => onEdit(p)}
                   >
@@ -157,7 +155,7 @@ const CatalogProductGrid = ({
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                     className="text-destructive"
+                        className="text-destructive"
                         aria-label={`Excluir ${p.name}`}
                       >
                         <Trash2 className="w-4.5 h-4.5" />
