@@ -54,15 +54,15 @@
     --surface-2: 240 7% 12%;
     --surface-3: 240 6% 16%;
 
-    --glow-primary: 190 95% 55%;
-    --glow-secondary: 260 60% 60%;
-    --glow-accent: 330 80% 60%;
+    --glow-primary: var(--primary);
+    --glow-secondary: var(--secondary);
+    --glow-accent: var(--accent);
 
-    --gradient-primary: linear-gradient(135deg, hsl(190 95% 55%), hsl(260 60% 60%));
-    --gradient-accent: linear-gradient(135deg, hsl(260 60% 60%), hsl(330 80% 60%));
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)) 120%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
     --gradient-surface: linear-gradient(180deg, hsl(240 8% 11%), hsl(240 10% 6%));
 
-    --shadow-glow: 0 0 40px -10px hsl(190 95% 55% / 0.3);
+    --shadow-glow: 0 0 40px -10px hsl(var(--primary) / 0.3);
     --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.4);
     --shadow-elevated: 0 8px 40px -8px hsl(0 0% 0% / 0.6);
 
@@ -135,15 +135,15 @@
     --surface-2: 240 5% 94%;
     --surface-3: 240 5% 90%;
 
-    --glow-primary: 190 95% 40%;
-    --glow-secondary: 260 50% 55%;
-    --glow-accent: 330 70% 50%;
+    --glow-primary: var(--primary);
+    --glow-secondary: var(--secondary);
+    --glow-accent: var(--accent);
 
-    --gradient-primary: linear-gradient(135deg, hsl(190 95% 40%), hsl(260 50% 55%));
-    --gradient-accent: linear-gradient(135deg, hsl(260 50% 55%), hsl(330 70% 50%));
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)) 120%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
     --gradient-surface: linear-gradient(180deg, hsl(0 0% 97%), hsl(0 0% 98%));
 
-    --shadow-glow: 0 0 40px -10px hsl(190 95% 40% / 0.15);
+    --shadow-glow: 0 0 40px -10px hsl(var(--primary) / 0.15);
     --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.08);
     --shadow-elevated: 0 8px 40px -8px hsl(0 0% 0% / 0.12);
 

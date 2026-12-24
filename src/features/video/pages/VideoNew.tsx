@@ -476,7 +476,7 @@ const VideoNew = () => {
                 exit={{ opacity: 0 }}
                 className="flex-1 flex overflow-hidden"
               >
-                <div className="w-[380px] border-r border-border overflow-y-auto p-4 space-y-6 shrink-0">
+                <div className="w-[380px] border-r border-border overflow-y-auto px-4 pt-4 space-y-6 shrink-0">
                   <div className="flex items-center gap-3 p-3 rounded-xl bg-surface-2 border border-border">
                     <div className="w-14 h-14 rounded-lg bg-surface-1 border border-border flex items-center justify-center p-1 shrink-0">
                       <img
@@ -661,14 +661,14 @@ const VideoNew = () => {
                     override={promptOverride}
                     onOverrideChange={setPromptOverride}
                   />
-                  <Button
-                    className="w-full gap-2 bg-gradient-primary text-primary-foreground h-11"
-                    onClick={() => setStep("preview")}
-                  >
+                </div>
+                <div className="sticky bottom-0 z-10 -mx-4 border-t border-border bg-background p-4">
+                  <Button className="w-full" onClick={() => setStep("preview")}>
                     <Play className="w-4 h-4" />
                     Pré-visualizar
                   </Button>
                 </div>
+                <div className="hidden"></div>
                 <div className="flex-1 flex items-center justify-center bg-surface-1 p-8">
                   <div
                     className={`${ASPECT_PREVIEW[aspectRatio]} max-w-full shrink-0 rounded-lg bg-card border-2 border-border overflow-hidden relative flex flex-col items-center justify-center`}
@@ -711,10 +711,10 @@ const VideoNew = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex-1 flex flex-col items-center justify-center p-8"
+                className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center p-6"
               >
                 <div
-                  className={`${ASPECT_PREVIEW[aspectRatio]} max-w-full shrink-0 rounded-lg bg-card border-2 border-border overflow-hidden relative flex items-center justify-center mb-6`}
+                  className={`${ASPECT_PREVIEW[aspectRatio]} max-w-full shrink-0 mt-auto rounded-lg bg-card border-2 border-border overflow-hidden relative flex items-center justify-center mb-6`}
                 >
                   <VideoPreviewAnimation
                     templateId={creationMode === "template" ? selectedTemplate : "minimal"}
@@ -732,7 +732,7 @@ const VideoNew = () => {
                     </p>
                   </div>
                 </div>
-                <div className="text-center space-y-3 max-w-md">
+                <div className="text-center space-y-3 max-w-md mb-auto shrink-0">
                   <h2 className="text-lg font-display font-bold text-foreground">
                     Pronto para gerar
                   </h2>
