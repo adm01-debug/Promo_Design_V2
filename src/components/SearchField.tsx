@@ -34,7 +34,11 @@ const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
         placeholder={placeholder}
         aria-label={label}
         autoFocus={autoFocus}
-        className={cn("pl-10", value ? "pr-10" : "", size === "sm" ? "h-9" : "h-10")}
+        className={cn(
+          "text-base md:text-sm pl-10",
+          value ? "pr-10" : "",
+          size === "sm" ? "h-9" : "h-10",
+        )}
       />
       {value ? (
         <button

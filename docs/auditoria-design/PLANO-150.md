@@ -1081,7 +1081,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders, /dam e /magicup/history a 1366 px, busca, seletores e botões da mesma linha medem 36 px e têm o mesmo centro vertical; a 375 px a busca de /magicup/history tem 220 px ou mais; em /dam e /dam/trash há lupa no campo; o comando devolve 0 Comando: `rg -U -o '<Search\b[^\x3e]*?absolute' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/SearchField.tsx' --no-filename | grep -c '<Search'` devolve hoje `20` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E062
-- Status: [ ]
+- Status: [x]
 
 <a id="e065"></a>
 
