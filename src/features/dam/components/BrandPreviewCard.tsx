@@ -185,18 +185,6 @@ export function BrandPreviewCard({
                       >
                         {c.hex.toUpperCase()}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => copyHex(c.hex)}
-                        className="block w-full rounded text-left font-mono text-caption text-muted-foreground transition-colors hover:text-foreground"
-                        aria-label={`Copiar HEX ${c.hex.toUpperCase()}`}
-                        type="button"
-                        onClick={() => copyHex(c.hex)}
-                        className="block text-left w-full font-mono text-caption text-muted-foreground hover:text-foreground rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        aria-label={`Copiar HEX ${c.hex.toUpperCase()}`}
-                      >
-                        {c.hex.toUpperCase()}
-                      </Button>
                     </div>
                     <span className="text-xs text-muted-foreground shrink-0">
                       Texto {w.ratioWhite >= w.ratioBlack ? "branco" : "preto"}

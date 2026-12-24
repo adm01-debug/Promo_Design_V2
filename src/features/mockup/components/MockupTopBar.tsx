@@ -54,7 +54,9 @@ const MockupTopBar = ({
                 else if (s === "area" && hasProduct) setStep(s);
                 else if (s === "canvas" && hasArea) setStep(s);
               }}
-              className={step === s ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground"}
+              className={
+                step === s ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground"
+              }
               onClick={() => {
                 if (s === "product") setStep(s);
                 else if (s === "area" && hasProduct) setStep(s);

@@ -606,7 +606,7 @@ const MockupEditor = () => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => setShowGrid(!showGrid)}
-            className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
+                className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
                 title="Grade"
                 aria-pressed={showGrid}
                 aria-label="Alternar grade"

@@ -123,7 +123,9 @@ const MockupAreaStep = ({
               onClick={() => onSelectArea(area)}
               aria-pressed={selectedArea?.id === area.id}
               className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
-                selectedArea?.id === area.id ? "border-primary bg-primary/10" : "border-border bg-card"
+                selectedArea?.id === area.id
+                  ? "border-primary bg-primary/10"
+                  : "border-border bg-card"
               }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
@@ -172,7 +174,9 @@ const MockupAreaStep = ({
               onClick={() => onSelectArea(area)}
               aria-pressed={selectedArea?.id === area.id}
               className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
-                selectedArea?.id === area.id ? "border-primary bg-primary/10" : "border-border bg-card"
+                selectedArea?.id === area.id
+                  ? "border-primary bg-primary/10"
+                  : "border-border bg-card"
               }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
