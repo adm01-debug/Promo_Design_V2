@@ -89,7 +89,7 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
                 <p className="flex items-center gap-1 text-muted-foreground">
                   <time dateTime={entry.changed_at}>{formatDate(entry.changed_at)}</time>
                   <span aria-hidden="true">·</span>
-                  <UserRound className="h-3 w-3" aria-hidden="true" />
+                  <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {user?.id === entry.user_id ? "Você" : "Outro usuário"}
                 </p>
               </div>

@@ -41,7 +41,7 @@ export function AssetDetailOcrSection({
     <div className="space-y-2 rounded-lg border border-border p-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-medium">
-          <ScanText className="w-4 h-4" />
+          <ScanText className="w-4 h-4 shrink-0" />
           Texto na imagem (OCR)
           <Badge
             variant={
@@ -70,7 +70,7 @@ export function AssetDetailOcrSection({
                 {ocrClearing ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Eraser className="w-4 h-4" />
+                  <Eraser className="w-4 h-4 shrink-0" />
                 )}
               </Button>
             )}

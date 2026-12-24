@@ -193,7 +193,7 @@ const AuditLogPage = () => {
                 className="hidden md:inline-flex items-center gap-1 px-2 font-mono text-caption cursor-help"
                 aria-label="Atalhos de teclado disponíveis nesta tela"
               >
-                <Keyboard className="h-3 w-3" />/ · Esc · g a
+                <Keyboard className="h-4 w-4 shrink-0" />/ · Esc · g a
               </Badge>
             </TooltipTrigger>
             <TooltipContent className="text-xs">
@@ -233,7 +233,7 @@ const AuditLogPage = () => {
             variant="outline"
             data-testid="audit-alerts-button"
           >
-            <Bell className="h-4 w-4" />
+            <Bell className="h-4 w-4 shrink-0" />
             Alertas
           </Button>
           <Button
@@ -246,7 +246,7 @@ const AuditLogPage = () => {
             {exporting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4 shrink-0" />
             )}
             {exporting ? "Exportando…" : "Exportar CSV"}
           </Button>
@@ -281,7 +281,7 @@ const AuditLogPage = () => {
                 aria-live="polite"
                 data-testid="audit-page-loading"
               >
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <Loader2 className="h-4.5 w-4.5 animate-spin" />
                 Atualizando…
               </span>
             )}
@@ -370,7 +370,7 @@ const AuditLogPage = () => {
                             className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
                             title="Copiar ID"
                           >
-                            {e.record_id.slice(0, 8)}… <Copy className="h-3 w-3" />
+                            {e.record_id.slice(0, 8)}… <Copy className="h-4 w-4 shrink-0" />
                           </button>
                         ) : (
                           <span className="text-xs text-muted-foreground">—</span>
@@ -379,7 +379,7 @@ const AuditLogPage = () => {
                       <TableCell className="text-right">
                         <div className="inline-flex items-center gap-1">
                           <Button size="sm" variant="ghost" onClick={() => setSelected(e)}>
-                            <Eye className="h-4 w-4" /> Ver
+                            <Eye className="h-4 w-4 shrink-0" /> Ver
                           </Button>
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -390,7 +390,7 @@ const AuditLogPage = () => {
                                 aria-label="Abrir página completa"
                               >
                                 <Link to={`/audit/event/${e.id}`}>
-                                  <ExternalLink className="h-4 w-4" />
+                                  <ExternalLink className="h-4 w-4 shrink-0" />
                                 </Link>
                               </Button>
                             </TooltipTrigger>

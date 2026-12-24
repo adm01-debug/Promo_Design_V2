@@ -141,7 +141,7 @@ export function AssetUploadList({
                       className="h-8 text-caption px-3 text-primary"
                       onClick={() => onOpenPdfSelector(e.id)}
                     >
-                      <Layers className="w-3 h-3" />
+                      <Layers className="w-4 h-4 shrink-0" />
                       {e.pdfPages && e.pdfPages.length > 1
                         ? `${e.pdfPages.length} selecionadas`
                         : "Selecionar..."}
@@ -168,7 +168,7 @@ export function AssetUploadList({
                 onClick={() => onRemove(e.id)}
                 disabled={isUploading}
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 shrink-0" />
               </Button>
             )}
           </li>

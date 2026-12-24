@@ -59,14 +59,14 @@ const EditorTopBar = ({
             <div className="flex items-center gap-1.5 xl:ml-2 shrink-0">
               {isSaving ? (
                 <>
-                  <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />
+                  <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
                   <span className="text-caption text-muted-foreground font-medium">
                     Salvando...
                   </span>
                 </>
               ) : (
                 <>
-                  <Check className="w-3 h-3 text-green-500" />
+                  <Check className="w-4 h-4 text-green-500" />
                   <span className="text-caption text-green-500 font-medium">Salvo na nuvem</span>
                 </>
               )}
@@ -77,7 +77,7 @@ const EditorTopBar = ({
         <div className="flex flex-wrap items-center gap-2">
           {allApproved && (
             <span className="text-caption font-semibold text-green-400 bg-green-400/10 px-2 py-1 rounded-md flex items-center gap-1">
-              <Check className="w-3 h-3" /> Todas as vistas aprovadas
+              <Check className="w-4 h-4 shrink-0" /> Todas as vistas aprovadas
             </span>
           )}
 
@@ -89,7 +89,7 @@ const EditorTopBar = ({
                 className="text-xs gap-1.5 h-8 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
                 onClick={onOpenServiceOrder}
               >
-                <PlusCircle className="w-3.5 h-3.5 text-success" /> Criar OS
+                <PlusCircle className="w-4.5 h-4.5 text-success" /> Criar OS
               </Button>
             </TooltipTrigger>
             <TooltipContent>Importar dados para Ordem de Serviço</TooltipContent>
@@ -103,7 +103,7 @@ const EditorTopBar = ({
                 className="text-xs gap-1.5 h-8"
                 onClick={onExportPdf}
               >
-                <FileText className="w-3.5 h-3.5" /> PDF de aprovação
+                <FileText className="w-4.5 h-4.5" /> PDF de aprovação
               </Button>
             </TooltipTrigger>
             <TooltipContent>Gerar PDF para aprovação do cliente</TooltipContent>
@@ -119,9 +119,9 @@ const EditorTopBar = ({
                 disabled={isCreatingApproval}
               >
                 {isCreatingApproval ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
                 ) : (
-                  <Share2 className="w-3.5 h-3.5" />
+                  <Share2 className="w-4.5 h-4.5" />
                 )}{" "}
                 Enviar para aprovação
               </Button>
@@ -137,7 +137,7 @@ const EditorTopBar = ({
                 className="text-xs gap-1.5 h-8"
                 onClick={onExportArt}
               >
-                <FileDown className="w-3.5 h-3.5" /> Arte final
+                <FileDown className="w-4.5 h-4.5" /> Arte final
               </Button>
             </TooltipTrigger>
             <TooltipContent>Exportar PDF técnico para produção</TooltipContent>
@@ -152,9 +152,9 @@ const EditorTopBar = ({
                 disabled={isExporting}
               >
                 {isExporting ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
                 ) : (
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-4.5 h-4.5" />
                 )}{" "}
                 PNG HD
               </Button>
@@ -170,7 +170,7 @@ const EditorTopBar = ({
               onClick={onTogglePanel}
               aria-label="Alternar painel lateral"
             >
-              <PanelRight className="w-4 h-4" />
+              <PanelRight className="w-4 h-4 shrink-0" />
             </Button>
           )}
         </div>

@@ -61,7 +61,7 @@ const EditorViewThumbnails = ({
           />
           {approvedViews.has(view.id) && (
             <div className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-green-500 flex items-center justify-center">
-              <Check className="w-2.5 h-2.5 text-white" />
+              <Check className="w-4 h-4 text-white" />
             </div>
           )}
         </div>

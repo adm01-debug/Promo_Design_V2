@@ -38,7 +38,7 @@ const ScrollToTop = () => {
           className="fixed top-2 right-3 md:top-auto md:bottom-6 md:right-6 z-floating w-10 h-10 rounded-full border border-border bg-card text-foreground shadow-elevated flex items-center justify-center hover:bg-accent transition-colors"
           aria-label="Voltar ao topo"
         >
-          <ArrowUp className="w-4 h-4" />
+          <ArrowUp className="w-4 h-4 shrink-0" />
         </motion.button>
       )}
     </AnimatePresence>

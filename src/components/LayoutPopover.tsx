@@ -22,7 +22,7 @@ export function LayoutPopover({
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className="gap-1.5 h-8">
-          <Settings2 className="h-3.5 w-3.5" />
+          <Settings2 className="h-4.5 w-4.5" />
           <span className="hidden sm:inline text-xs">Layout</span>
         </Button>
       </PopoverTrigger>
@@ -41,7 +41,7 @@ export function LayoutPopover({
                 )}
                 onClick={() => setViewMode("grid")}
               >
-                <LayoutGrid className="h-3.5 w-3.5" />
+                <LayoutGrid className="h-4.5 w-4.5" />
                 Grid
               </Button>
               <Button
@@ -53,7 +53,7 @@ export function LayoutPopover({
                 )}
                 onClick={() => setViewMode("list")}
               >
-                <List className="h-3.5 w-3.5" />
+                <List className="h-4.5 w-4.5" />
                 Lista
               </Button>
             </div>

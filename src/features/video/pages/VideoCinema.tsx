@@ -146,7 +146,7 @@ const VideoCinema = () => {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" className="text-xs gap-1" onClick={resetAll}>
-            <RotateCcw className="w-3 h-3" /> Reset
+            <RotateCcw className="w-4 h-4 shrink-0" /> Reset
           </Button>
           <Button
             variant="outline"
@@ -154,7 +154,7 @@ const VideoCinema = () => {
             className="text-xs gap-1.5"
             onClick={handleExportFrame}
           >
-            <Download className="w-3.5 h-3.5" /> Exportar
+            <Download className="w-4.5 h-4.5" /> Exportar
           </Button>
           <Button
             size="sm"
@@ -173,7 +173,7 @@ const VideoCinema = () => {
               navigate("/video/new");
             }}
           >
-            <Sparkles className="w-3.5 h-3.5" /> Aplicar ao Vídeo
+            <Sparkles className="w-4.5 h-4.5" /> Aplicar ao Vídeo
           </Button>
         </div>
       </div>
@@ -249,7 +249,7 @@ const VideoCinema = () => {
           </div>
           {products.length > 0 && (
             <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-floating flex items-center gap-2 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl">
-              <Package className="w-3 h-3 text-white/50 shrink-0" />
+              <Package className="w-4 h-4 text-white/50 shrink-0" />
               {products.slice(0, 6).map((p, i) => (
                 <button
                   key={p.id}
@@ -275,7 +275,7 @@ const VideoCinema = () => {
           <div className="p-4 space-y-6">
             <section>
               <div className="flex items-center gap-1.5 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
+                <Sparkles className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Color Grading
                 </h3>
@@ -309,7 +309,7 @@ const VideoCinema = () => {
 
             <section>
               <div className="flex items-center gap-1.5 mb-3">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
+                <SlidersHorizontal className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Ajustes Manuais
                 </h3>
@@ -360,7 +360,7 @@ const VideoCinema = () => {
                   <div key={ctrl.label}>
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-1.5">
-                        <ctrl.icon className="w-3 h-3 text-muted-foreground" />
+                        <ctrl.icon className="w-4 h-4 text-muted-foreground" />
                         <span className="text-caption text-foreground">{ctrl.label}</span>
                       </div>
                       <span className="text-caption text-primary">{ctrl.value}</span>
@@ -384,7 +384,7 @@ const VideoCinema = () => {
 
             <section>
               <div className="flex items-center gap-1.5 mb-3">
-                <Sun className="w-3.5 h-3.5 text-primary" />
+                <Sun className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Iluminação
                 </h3>
@@ -415,7 +415,7 @@ const VideoCinema = () => {
 
             <section>
               <div className="flex items-center gap-1.5 mb-3">
-                <Eye className="w-3.5 h-3.5 text-primary" />
+                <Eye className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Efeitos
                 </h3>

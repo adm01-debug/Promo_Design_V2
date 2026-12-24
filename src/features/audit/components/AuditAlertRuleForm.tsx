@@ -241,7 +241,7 @@ export function AuditAlertRuleForm({
                 data-testid="audit-alert-rule-advanced-toggle"
               >
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform ${advancedOpen ? "rotate-180" : ""}`}
+                  className={`h-4.5 w-4.5 transition-transform ${advancedOpen ? "rotate-180" : ""}`}
                 />
                 Condições avançadas
                 {advancedConditions.length > 0 && (
@@ -312,7 +312,7 @@ export function AuditAlertRuleForm({
                     }
                     aria-label="Remover condição"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4.5 w-4.5" />
                   </Button>
                 </div>
               ))}
@@ -326,7 +326,7 @@ export function AuditAlertRuleForm({
                 }
                 data-testid="audit-alert-rule-advanced-add"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-4.5 w-4.5" />
                 Adicionar condição
               </Button>
             </CollapsibleContent>

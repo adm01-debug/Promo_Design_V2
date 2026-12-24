@@ -102,7 +102,7 @@ function DiagnosticsPanel() {
             disabled={entries.length === 0}
             className="text-xs"
           >
-            <Download className="w-3 h-3 mr-1" /> JSON
+            <Download className="w-4 h-4 mr-1" /> JSON
           </Button>
           <Button
             variant="ghost"
@@ -111,7 +111,7 @@ function DiagnosticsPanel() {
             disabled={entries.length === 0}
             className="text-xs text-destructive"
           >
-            <Trash2 className="w-3 h-3 mr-1" /> Limpar
+            <Trash2 className="w-4 h-4 mr-1" /> Limpar
           </Button>
         </div>
       </div>
@@ -140,9 +140,9 @@ function DiagnosticsPanel() {
                     {new Date(e.timestamp).toLocaleTimeString("pt-BR")}
                   </span>
                   {isOpen ? (
-                    <ChevronUp className="w-3 h-3 text-muted-foreground" />
+                    <ChevronUp className="w-4 h-4 text-muted-foreground" />
                   ) : (
-                    <ChevronDown className="w-3 h-3 text-muted-foreground" />
+                    <ChevronDown className="w-4 h-4 text-muted-foreground" />
                   )}
                 </div>
                 {isOpen && (
@@ -304,7 +304,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
                 verify.mutate({ factorId, code }, { onSuccess: () => setCode("") });
               }}
             >
-              {verify.isPending && <Loader2 className="w-3 h-3 mr-1.5 animate-spin" />}
+              {verify.isPending && <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />}
               Verificar
             </Button>
             {enrollment && (
@@ -332,9 +332,9 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
           onClick={() => enroll.mutate()}
         >
           {enroll.isPending ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <Loader2 className="w-4.5 h-4.5 animate-spin" />
           ) : (
-            <QrCode className="w-3.5 h-3.5" />
+            <QrCode className="w-4.5 h-4.5" />
           )}
           Configurar 2FA
         </Button>
@@ -350,9 +350,9 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
               disabled={unenroll.isPending}
             >
               {unenroll.isPending ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-4.5 h-4.5 animate-spin" />
               ) : (
-                <Shield className="w-3.5 h-3.5" />
+                <Shield className="w-4.5 h-4.5" />
               )}
               Desativar 2FA
             </Button>
@@ -415,11 +415,11 @@ const Settings = () => {
               }}
             >
               <ToggleGroupItem value="light" aria-label="Tema claro" className="gap-2 px-3">
-                <Sun className="h-4 w-4" aria-hidden="true" />
+                <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Claro
               </ToggleGroupItem>
               <ToggleGroupItem value="dark" aria-label="Tema escuro" className="gap-2 px-3">
-                <Moon className="h-4 w-4" aria-hidden="true" />
+                <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Escuro
               </ToggleGroupItem>
             </ToggleGroup>

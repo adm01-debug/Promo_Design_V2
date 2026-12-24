@@ -100,7 +100,7 @@ export function VacuumHealthPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Wrench className="h-4 w-4" />
+          <Wrench className="h-4 w-4 shrink-0" />
           Saúde de vacuum/analyze
           {items.length > 0 && (
             <>
@@ -121,7 +121,7 @@ export function VacuumHealthPanel() {
 
         {query.isError && (
           <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
+            <AlertCircle className="h-4 w-4 shrink-0" />
             <AlertTitle>Falha ao carregar</AlertTitle>
             <AlertDescription>
               {(query.error as Error)?.message ?? "Erro desconhecido"}
@@ -173,9 +173,9 @@ export function VacuumHealthPanel() {
                             title="VACUUM padrão"
                           >
                             {busy && running === `${i.table_name}:standard` ? (
-                              <Loader2 className="h-3 w-3 animate-spin" />
+                              <Loader2 className="h-4 w-4 animate-spin" />
                             ) : (
-                              <Play className="h-3 w-3" />
+                              <Play className="h-4 w-4 shrink-0" />
                             )}
                           </Button>
                           <Button
@@ -195,7 +195,7 @@ export function VacuumHealthPanel() {
                                 disabled={busy}
                                 title="VACUUM FULL (bloqueia a tabela)"
                               >
-                                <Zap className="h-3 w-3" />
+                                <Zap className="h-4 w-4 shrink-0" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>

@@ -51,7 +51,7 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
           className="hover:text-foreground transition-colors"
           aria-label="Ir para o Dashboard"
         >
-          <Home className="w-3.5 h-3.5" />
+          <Home className="w-4.5 h-4.5" />
         </Link>
 
         {segments.map((seg, i) => {
@@ -61,7 +61,7 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
 
           return (
             <span key={path} className="flex min-w-0 items-center gap-1.5">
-              <ChevronRight className="w-3 h-3 text-muted-foreground/50" />
+              <ChevronRight className="w-4 h-4 text-muted-foreground/50" />
               {isLast ? (
                 <span className="truncate text-foreground font-medium">{label}</span>
               ) : (

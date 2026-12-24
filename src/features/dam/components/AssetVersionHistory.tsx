@@ -84,7 +84,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
   if (versions.length <= 1) {
     return (
       <div className="text-sm text-muted-foreground flex items-center gap-2 py-3">
-        <History className="w-4 h-4" />
+        <History className="w-4 h-4 shrink-0" />
         Nenhuma versão anterior. Use "Nova versão" para criar uma.
       </div>
     );
@@ -139,7 +139,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
           <div className="flex items-center gap-1">
             {hasActiveFilters && (
               <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={resetFilters}>
-                <X className="w-3 h-3 mr-1" />
+                <X className="w-4 h-4 mr-1" />
                 Limpar filtros
               </Button>
             )}
@@ -152,10 +152,10 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
               aria-label="Modo de visualização do histórico"
             >
               <ToggleGroupItem value="list" className="h-7 px-2" aria-label="Lista">
-                <List className="w-3.5 h-3.5" />
+                <List className="w-4.5 h-4.5" />
               </ToggleGroupItem>
               <ToggleGroupItem value="timeline" className="h-7 px-2" aria-label="Timeline">
-                <GitCommit className="w-3.5 h-3.5" />
+                <GitCommit className="w-4.5 h-4.5" />
               </ToggleGroupItem>
             </ToggleGroup>
           </div>

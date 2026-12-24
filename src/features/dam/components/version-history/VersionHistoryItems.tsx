@@ -58,7 +58,11 @@ export function CopyVersionLinkButton({ asset }: { asset: Asset }) {
             onClick={handleCopy}
             aria-label={`Copiar link da versão ${asset.version}`}
           >
-            {copied ? <Check className="w-4 h-4 text-success" /> : <Link2 className="w-4 h-4" />}
+            {copied ? (
+              <Check className="w-4 h-4 text-success" />
+            ) : (
+              <Link2 className="w-4 h-4 shrink-0" />
+            )}
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" align="end">
@@ -84,7 +88,7 @@ export function VersionDescription({ description }: { description: string | null
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <Icon className="w-3 h-3 mt-0.5 shrink-0 opacity-70" />
+            <Icon className="w-4 h-4 mt-0.5 shrink-0 opacity-70" />
             <span className="truncate">{label}</span>
           </div>
         </TooltipTrigger>

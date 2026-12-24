@@ -919,7 +919,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 23. Na tela, em 1366 px, em /mockup/service-orders: todos os ícones das linhas medem 16 por 16 px, a linha não ganha quebra nova e nenhum botão muda de altura. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '\bw-(2\.5|3|3\.5) h-(2\.5|3|3\.5)\b|\bh-(2\.5|3|3\.5) w-(2\.5|3|3\.5)\b' src | wc -l` devolve hoje `532` e deve devolver `23`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e055"></a>
 

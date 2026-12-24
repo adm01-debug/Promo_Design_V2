@@ -304,7 +304,7 @@ export function HealthDashboardPanel() {
             </div>
 
             <p className="text-caption leading-[18px] text-muted-foreground flex items-center gap-1 pt-1 border-t">
-              <Activity className="h-3 w-3" />
+              <Activity className="h-4 w-4 shrink-0" />
               Score composto ponderado (retenção, execuções, snapshot, SLO). Atualiza a cada 60s.
             </p>
           </>

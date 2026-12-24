@@ -198,7 +198,7 @@ export const CategoryDialog = ({
                     className="h-7 w-7 text-destructive"
                     aria-label={`Excluir categoria ${c.name}`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4.5 h-4.5" />
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -236,7 +236,7 @@ export const CategoryDialog = ({
             onClick={onAddCategory}
             disabled={!newCatName.trim() || isAdding}
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             Criar categoria
           </Button>
         </div>

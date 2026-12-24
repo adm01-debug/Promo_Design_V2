@@ -262,7 +262,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
               </span>
             )}
             <ChevronRight
-              className={`w-3.5 h-3.5 transition-transform ${isExpanded ? "rotate-90" : ""}`}
+              className={`w-4.5 h-4.5 transition-transform ${isExpanded ? "rotate-90" : ""}`}
               aria-hidden="true"
             />
           </>
@@ -378,7 +378,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                                   className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-full bg-primary"
                                 />
                               )}
-                              <child.icon className="w-3.5 h-3.5" aria-hidden="true" />
+                              <child.icon className="w-4.5 h-4.5" aria-hidden="true" />
                               {child.label}
                             </Link>
                           </li>
@@ -402,7 +402,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
               </AvatarFallback>
             </Avatar>
             <span
-              className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-success rounded-full border-2 border-sidebar"
+              className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-success rounded-full border-2 border-sidebar"
               aria-label="Online"
             />
           </div>
@@ -430,7 +430,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                 aria-label="Abrir atalhos de teclado"
                 className="inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                <Keyboard className="w-4 h-4" aria-hidden="true" />
+                <Keyboard className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </TooltipTrigger>
             <TooltipContent side={collapsed ? "right" : "top"}>
@@ -448,7 +448,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                 aria-label="Reiniciar tour de onboarding"
                 className="inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </TooltipTrigger>
             <TooltipContent side={collapsed ? "right" : "top"}>

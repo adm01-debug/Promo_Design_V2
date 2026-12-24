@@ -180,7 +180,7 @@ const MagicUpPrompts = () => {
             }
           }}
         >
-          {showForm ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+          {showForm ? <X className="w-4.5 h-4.5" /> : <Plus className="w-4.5 h-4.5" />}
           {showForm ? "Cancelar" : "Novo Prompt"}
         </Button>
       </div>
@@ -249,11 +249,11 @@ const MagicUpPrompts = () => {
           </div>
           <Button type="submit" size="sm" className="gap-1.5" disabled={!formReady || saving}>
             {saving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4.5 h-4.5 animate-spin" />
             ) : editing ? (
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-4.5 h-4.5" />
             ) : (
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-4.5 h-4.5" />
             )}
             {editing ? "Salvar alterações" : "Criar prompt"}
           </Button>
@@ -300,7 +300,7 @@ const MagicUpPrompts = () => {
 
       {isError && (
         <div className="mb-4 flex items-center gap-2 text-xs text-destructive" role="alert">
-          <AlertCircle className="w-4 h-4" />
+          <AlertCircle className="w-4 h-4 shrink-0" />
           {error instanceof Error
             ? error.message
             : "Não foi possível carregar os prompts da organização."}{" "}
@@ -356,7 +356,7 @@ const MagicUpPrompts = () => {
                       title="Editar"
                       onClick={() => startEdit(p as MagicUpPrompt)}
                     >
-                      <Pencil className="w-3.5 h-3.5" />
+                      <Pencil className="w-4.5 h-4.5" />
                       <span className="sr-only">Editar {p.title}</span>
                     </Button>
                     <Button
@@ -370,7 +370,7 @@ const MagicUpPrompts = () => {
                       }}
                       onClick={() => setConfirmDelete(p as MagicUpPrompt)}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4.5 h-4.5" />
                       <span className="sr-only">Excluir {p.title}</span>
                     </Button>
                   </div>
@@ -385,7 +385,7 @@ const MagicUpPrompts = () => {
                   className="h-7 text-xs gap-1 bg-gradient-primary text-primary-foreground"
                   onClick={() => applyPrompt(p.prompt)}
                 >
-                  <Wand2 className="w-3 h-3" /> Usar
+                  <Wand2 className="w-4 h-4 shrink-0" /> Usar
                 </Button>
                 <Button
                   variant="ghost"
@@ -396,7 +396,7 @@ const MagicUpPrompts = () => {
                     toast.success("Prompt copiado");
                   }}
                 >
-                  <Copy className="w-3 h-3" /> Copiar
+                  <Copy className="w-4 h-4 shrink-0" /> Copiar
                 </Button>
               </div>
               {p.tags.length > 0 && (
@@ -451,7 +451,7 @@ const MagicUpPrompts = () => {
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >
-                {remove.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                {remove.isPending && <Loader2 className="w-4.5 h-4.5 animate-spin" />}
                 Excluir
               </Button>
             </div>

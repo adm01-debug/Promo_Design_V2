@@ -83,7 +83,7 @@ export function MfaPolicyPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4" /> Autenticação de dois fatores obrigatória
+          <ShieldCheck className="h-4 w-4 shrink-0" /> Autenticação de dois fatores obrigatória
         </CardTitle>
         <CardDescription>
           Marque os papéis que só podem gravar dados com um segundo fator verificado (AAL2). Vale
@@ -154,7 +154,7 @@ export function MfaPolicyPanel() {
               disabled={!query.data || mutation.isPending || selected.length === 0}
               onClick={() => setSelected([])}
             >
-              <RotateCcw className="h-3 w-3" /> Limpar
+              <RotateCcw className="h-4 w-4 shrink-0" /> Limpar
             </Button>
             <Button
               size="sm"
@@ -163,9 +163,9 @@ export function MfaPolicyPanel() {
               onClick={() => mutation.mutate(selected)}
             >
               {mutation.isPending ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Save className="h-3 w-3" />
+                <Save className="h-4 w-4 shrink-0" />
               )}
               Salvar
             </Button>

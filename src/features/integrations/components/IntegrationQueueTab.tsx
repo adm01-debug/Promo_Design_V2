@@ -153,7 +153,7 @@ export function IntegrationQueueTab() {
     <div className="space-y-6">
       {stuck > 0 && (
         <Alert variant="destructive">
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <AlertTitle>A fila não está sendo enviada</AlertTitle>
           <AlertDescription>
             {stuck === 1
@@ -167,7 +167,7 @@ export function IntegrationQueueTab() {
 
       {unmapped > 0 && (
         <Alert>
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <AlertTitle>Técnica sem mapeamento para o Fast Gravações</AlertTitle>
           <AlertDescription>
             {unmapped === 1
@@ -181,7 +181,7 @@ export function IntegrationQueueTab() {
 
       {skipped > 0 && (
         <Alert>
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <AlertTitle>Eventos ignorados pelo dispatcher</AlertTitle>
           <AlertDescription>
             {skipped === 1
@@ -270,7 +270,7 @@ export function IntegrationQueueTab() {
             </div>
           ) : isError ? (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <AlertTitle>Não foi possível carregar a fila</AlertTitle>
               <AlertDescription>
                 {error instanceof Error ? error.message : "Erro desconhecido ao consultar a fila."}
@@ -314,7 +314,7 @@ export function IntegrationQueueTab() {
             </div>
           ) : techniqueMap.isError ? (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <AlertTitle>Não foi possível carregar o mapa de técnicas</AlertTitle>
               <AlertDescription>
                 {techniqueMap.error instanceof Error

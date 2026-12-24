@@ -76,7 +76,7 @@ export function AiUsagePanel({ organizationId }: Props) {
           </CardTitle>
           {isCritical && (
             <Badge variant="destructive" className="gap-1">
-              <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+              <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
               Cota quase esgotada
             </Badge>
           )}
@@ -91,7 +91,7 @@ export function AiUsagePanel({ organizationId }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="rounded-lg border border-border bg-muted/30 p-3">
             <div className="flex items-center gap-1.5 text-caption uppercase tracking-wider text-muted-foreground font-mono">
-              <Coins className="w-3 h-3" aria-hidden="true" /> Gasto
+              <Coins className="w-4 h-4 shrink-0" aria-hidden="true" /> Gasto
             </div>
             <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
               {currency(data.totalCost)}
@@ -99,7 +99,7 @@ export function AiUsagePanel({ organizationId }: Props) {
           </div>
           <div className="rounded-lg border border-border bg-muted/30 p-3">
             <div className="flex items-center gap-1.5 text-caption uppercase tracking-wider text-muted-foreground font-mono">
-              <Zap className="w-3 h-3" aria-hidden="true" /> Chamadas
+              <Zap className="w-4 h-4 shrink-0" aria-hidden="true" /> Chamadas
             </div>
             <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
               {compact(data.totalCalls)}

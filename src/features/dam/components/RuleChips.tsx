@@ -61,7 +61,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
           variant="outline"
           className={`${colorClass} gap-1.5 py-1 pl-2 pr-1 text-xs font-normal items-start max-w-full`}
         >
-          <Icon className="w-3 h-3 flex-shrink-0" />
+          <Icon className="w-4 h-4 flex-shrink-0" />
           <span className="min-w-0 break-words whitespace-normal">{item}</span>
           {editable && onRemove && (
             <Button
@@ -72,7 +72,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
               onClick={() => onRemove(i)}
               aria-label={`Remover regra: ${item}`}
             >
-              <X className="w-3 h-3" />
+              <X className="w-4 h-4 shrink-0" />
             </Button>
           )}
         </Badge>
@@ -83,7 +83,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
             invalid ? "border-destructive text-destructive" : inputColorClass
           }`}
         >
-          <Plus className="w-3 h-3 flex-shrink-0 opacity-70" />
+          <Plus className="w-4 h-4 flex-shrink-0 opacity-70" />
           <input
             type="text"
             value={draft}

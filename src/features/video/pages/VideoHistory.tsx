@@ -64,7 +64,7 @@ const VideoHistory = () => {
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
             <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-primary" /> Atividade
+              <TrendingUp className="w-4.5 h-4.5 text-primary" /> Atividade
             </h3>
             <div className="h-[80px] flex items-end gap-1">
               {/* Simple dummy bar chart for activity since we don't have daily counts yet */}
@@ -79,7 +79,7 @@ const VideoHistory = () => {
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
             <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
-              <Film className="w-3.5 h-3.5 text-primary" /> Por Formato
+              <Film className="w-4.5 h-4.5 text-primary" /> Por Formato
             </h3>
             <div className="h-[80px]">
               {pieData.length > 0 ? (
@@ -170,7 +170,7 @@ const VideoHistory = () => {
                       className="h-8 text-xs gap-1"
                       onClick={() => void openVideo(video.video_url)}
                     >
-                      <Eye className="w-3 h-3" /> Ver
+                      <Eye className="w-4 h-4 shrink-0" /> Ver
                     </Button>
                     <Button
                       variant="secondary"
@@ -178,7 +178,7 @@ const VideoHistory = () => {
                       className="h-8 text-xs gap-1"
                       onClick={() => void downloadVideo(video.video_url, `${video.name}.mp4`)}
                     >
-                      <Download className="w-3 h-3" /> Baixar
+                      <Download className="w-4 h-4 shrink-0" /> Baixar
                     </Button>
                   </div>
                   <button
@@ -188,7 +188,7 @@ const VideoHistory = () => {
                     }}
                     className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/20 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/60 hover:bg-destructive transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4.5 h-4.5" />
                   </button>
                 </div>
                 <div className="p-4">
@@ -204,7 +204,7 @@ const VideoHistory = () => {
                     </span>
                     <span className="text-caption">·</span>
                     <span className="flex items-center gap-1 text-caption">
-                      <Clock className="w-2.5 h-2.5" />{" "}
+                      <Clock className="w-4 h-4 shrink-0" />{" "}
                       {format(new Date(video.created_at), "dd MMM yyyy", { locale: ptBR })}
                     </span>
                   </div>

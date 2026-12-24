@@ -53,7 +53,7 @@ const MagicUpFavorites = () => {
             className="text-xs gap-1 text-muted-foreground"
             onClick={() => setSearch("")}
           >
-            <X className="w-3 h-3" /> Limpar busca
+            <X className="w-4 h-4 shrink-0" /> Limpar busca
           </Button>
         )}
       </div>
@@ -111,7 +111,7 @@ const MagicUpFavorites = () => {
                           setSelectedItem(item);
                         }}
                       >
-                        <Eye className="w-4 h-4" />
+                        <Eye className="w-4 h-4 shrink-0" />
                       </Button>
                       <span onClick={(e) => e.stopPropagation()}>
                         <DownloadMenu imageUrl={item.imageUrl} fileName={`magicup-${item.id}`} />
@@ -136,7 +136,7 @@ const MagicUpFavorites = () => {
                           handleDelete(item.id);
                         }}
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4 shrink-0" />
                       </Button>
                     </div>
                     <div className="absolute top-2 left-2 flex gap-1">

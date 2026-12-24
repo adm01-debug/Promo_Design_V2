@@ -52,7 +52,7 @@ const FrameField = ({
           htmlFor={inputId}
           className="flex items-center gap-1.5 text-caption font-medium text-foreground"
         >
-          <Icon className="h-3 w-3 text-primary" aria-hidden="true" />
+          <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
           {label}
         </label>
         <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ const FrameField = ({
               onClick={() => onChange(suggestedUrl)}
               className="flex items-center gap-1 text-caption text-primary hover:underline"
             >
-              <Sparkles className="h-3 w-3" aria-hidden="true" /> usar produto
+              <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" /> usar produto
             </button>
           )}
           {trimmed && (
@@ -71,7 +71,7 @@ const FrameField = ({
               onClick={() => onChange("")}
               className="flex items-center gap-1 text-caption text-muted-foreground hover:text-destructive"
             >
-              <FlagOff className="h-3 w-3" aria-hidden="true" /> limpar
+              <FlagOff className="h-4 w-4 shrink-0" aria-hidden="true" /> limpar
             </button>
           )}
         </div>

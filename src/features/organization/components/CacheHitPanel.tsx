@@ -56,8 +56,8 @@ export function CacheHitPanel() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="font-semibold flex items-center gap-2">
-          <Zap className="h-4 w-4" /> Cache Hit Ratio & uso de índices
-          {isFetching && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
+          <Zap className="h-4 w-4 shrink-0" /> Cache Hit Ratio & uso de índices
+          {isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -108,7 +108,7 @@ export function CacheHitPanel() {
                       <tr key={t.table_name} className="border-b last:border-none">
                         <td className="py-2 pr-3 font-mono flex items-center gap-1">
                           {t.status === "warning" && (
-                            <AlertTriangle className="h-3 w-3 text-amber-500" />
+                            <AlertTriangle className="h-4 w-4 text-amber-500" />
                           )}
                           {t.table_name}
                         </td>

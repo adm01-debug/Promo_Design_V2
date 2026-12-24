@@ -35,7 +35,7 @@ export function GeneratedPromptPanel({
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
-          <Wand2 className="h-3.5 w-3.5 text-primary" aria-hidden />
+          <Wand2 className="h-4.5 w-4.5 text-primary" aria-hidden />
           Prompt gerado
         </p>
         <div className="flex items-center gap-1">
@@ -46,7 +46,7 @@ export function GeneratedPromptPanel({
               className="h-8 gap-2 text-caption px-3"
               onClick={() => onOverrideChange(null)}
             >
-              <RotateCcw className="h-3 w-3" aria-hidden />
+              <RotateCcw className="h-4 w-4 shrink-0" aria-hidden />
               Restaurar
             </Button>
           )}
@@ -58,9 +58,9 @@ export function GeneratedPromptPanel({
             aria-label="Copiar prompt"
           >
             {copied ? (
-              <Check className="h-3 w-3" aria-hidden />
+              <Check className="h-4 w-4 shrink-0" aria-hidden />
             ) : (
-              <Copy className="h-3 w-3" aria-hidden />
+              <Copy className="h-4 w-4 shrink-0" aria-hidden />
             )}
             {copied ? "Copiado" : "Copiar"}
           </Button>

@@ -68,7 +68,7 @@ function MetaRow({
             aria-label={`Copiar ${label}`}
             onClick={copy}
           >
-            <Copy className="h-3 w-3" />
+            <Copy className="h-4 w-4 shrink-0" />
           </Button>
         )}
       </div>
@@ -103,7 +103,7 @@ function JsonBlock({ title, value }: { title: string; value: unknown }) {
           onClick={copy}
           aria-label={`Copiar JSON ${title}`}
         >
-          <Copy className="h-3 w-3" />
+          <Copy className="h-4 w-4 shrink-0" />
           <span className="text-xs">Copiar</span>
         </Button>
       </div>
@@ -163,7 +163,7 @@ const AuditEventDetailPage = () => {
             </div>
             <Button asChild>
               <Link to="/audit">
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 shrink-0" />
                 Voltar para auditoria
               </Link>
             </Button>
@@ -178,7 +178,7 @@ const AuditEventDetailPage = () => {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-start gap-3">
           <Button variant="ghost" size="sm" onClick={goBack} aria-label="Voltar">
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 shrink-0" />
             Voltar
           </Button>
           <div>
@@ -223,11 +223,11 @@ const AuditEventDetailPage = () => {
                       event.record_id && navigator.clipboard.writeText(event.record_id)
                     }
                   >
-                    <Copy className="h-3 w-3" />
+                    <Copy className="h-4 w-4 shrink-0" />
                   </Button>
                   <Button asChild size="sm" variant="outline" className="h-7 px-2">
                     <Link to={`/audit?q=${event.record_id}`}>
-                      <ExternalLink className="h-3 w-3" />
+                      <ExternalLink className="h-4 w-4 shrink-0" />
                       Ver outros eventos
                     </Link>
                   </Button>

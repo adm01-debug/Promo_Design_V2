@@ -115,7 +115,7 @@ export function BrandRecommendationPanel() {
               disabled={daily.length === 0}
               aria-label="Exportar CSV das aplicações por dia"
             >
-              <Download className="mr-1 h-3.5 w-3.5" />
+              <Download className="mr-1 h-4.5 w-4.5" />
               CSV
             </Button>
             <Badge variant="outline" className="text-caption font-mono">
@@ -127,22 +127,22 @@ export function BrandRecommendationPanel() {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <MetricTile
-            icon={<TrendingUp className="h-3.5 w-3.5" />}
+            icon={<TrendingUp className="h-4.5 w-4.5" />}
             label="Aplicações"
             value={totals?.total_applied ?? 0}
           />
           <MetricTile
-            icon={<Users className="h-3.5 w-3.5" />}
+            icon={<Users className="h-4.5 w-4.5" />}
             label="Clientes únicos"
             value={totals?.unique_clients ?? 0}
           />
           <MetricTile
-            icon={<Target className="h-3.5 w-3.5" />}
+            icon={<Target className="h-4.5 w-4.5" />}
             label="Confiança média"
             value={`${confidencePct}%`}
           />
           <MetricTile
-            icon={<Sparkles className="h-3.5 w-3.5" />}
+            icon={<Sparkles className="h-4.5 w-4.5" />}
             label="Amostra média"
             value={totals?.avg_sample_size ?? 0}
           />

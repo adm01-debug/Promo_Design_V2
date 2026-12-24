@@ -70,11 +70,11 @@ const MockupListItem = ({
         </div>
         <div className="flex items-center gap-4 text-muted-foreground">
           <span className="flex items-center gap-1.5 text-xs">
-            <Clock className="w-3 h-3" /> {lastEdited}
+            <Clock className="w-4 h-4 shrink-0" /> {lastEdited}
           </span>
           {views > 0 && (
             <span className="flex items-center gap-1.5 text-xs">
-              <Eye className="w-3 h-3" /> {views}
+              <Eye className="w-4 h-4 shrink-0" /> {views}
             </span>
           )}
         </div>

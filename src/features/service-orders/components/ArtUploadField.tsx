@@ -65,7 +65,7 @@ const ArtUploadField = ({
             className="h-7 text-xs gap-1.5"
             onClick={onPickFromDam}
           >
-            <Library className="w-3 h-3" /> Escolher do DAM
+            <Library className="w-4 h-4 shrink-0" /> Escolher do DAM
           </Button>
         )}
       </div>
@@ -100,7 +100,7 @@ const ArtUploadField = ({
                   className="text-xs gap-1"
                   onClick={() => inputRef.current?.click()}
                 >
-                  <Upload className="w-3 h-3" /> Trocar
+                  <Upload className="w-4 h-4 shrink-0" /> Trocar
                 </Button>
                 <Button
                   variant="ghost"
@@ -108,7 +108,7 @@ const ArtUploadField = ({
                   className="text-xs gap-1 text-destructive"
                   onClick={onRemove}
                 >
-                  <X className="w-3 h-3" /> Remover
+                  <X className="w-4 h-4 shrink-0" /> Remover
                 </Button>
               </div>
             </div>
@@ -129,7 +129,7 @@ const ArtUploadField = ({
             className="text-xs gap-1 text-destructive"
             onClick={onRemove}
           >
-            <X className="w-3 h-3" /> Remover
+            <X className="w-4 h-4 shrink-0" /> Remover
           </Button>
         </div>
       ) : uploading ? (

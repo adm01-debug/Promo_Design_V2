@@ -127,7 +127,7 @@ const MockupCanvas = ({
             aria-label={showGrid ? "Esconder grade" : "Mostrar grade"}
             aria-pressed={showGrid}
           >
-            <Grid3X3 className="w-4 h-4" />
+            <Grid3X3 className="w-4 h-4 shrink-0" />
           </button>
           <button
             onClick={() => setShowRulers(!showRulers)}
@@ -136,7 +136,7 @@ const MockupCanvas = ({
             aria-label={showRulers ? "Esconder réguas" : "Mostrar réguas"}
             aria-pressed={showRulers}
           >
-            <Ruler className="w-4 h-4" />
+            <Ruler className="w-4 h-4 shrink-0" />
           </button>
           <button
             onClick={() => setShowGuides(!showGuides)}
@@ -145,7 +145,7 @@ const MockupCanvas = ({
             aria-label={showGuides ? "Esconder guias" : "Mostrar guias"}
             aria-pressed={showGuides}
           >
-            <AlignCenter className="w-4 h-4" />
+            <AlignCenter className="w-4 h-4 shrink-0" />
           </button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
           <button
@@ -154,7 +154,7 @@ const MockupCanvas = ({
             title="Centralizar logo"
             aria-label="Centralizar logo"
           >
-            <Crosshair className="w-4 h-4" />
+            <Crosshair className="w-4 h-4 shrink-0" />
           </button>
           <button
             onClick={() => setPlacement((p) => ({ ...p, flipH: !p.flipH }))}
@@ -162,7 +162,7 @@ const MockupCanvas = ({
             title="Espelhar Horizontal"
             aria-label="Espelhar Horizontal"
           >
-            <FlipHorizontal className="w-4 h-4" />
+            <FlipHorizontal className="w-4 h-4 shrink-0" />
           </button>
           <button
             onClick={() => setPlacement((p) => ({ ...p, flipV: !p.flipV }))}
@@ -170,7 +170,7 @@ const MockupCanvas = ({
             title="Espelhar Vertical"
             aria-label="Espelhar Vertical"
           >
-            <FlipVertical className="w-4 h-4" />
+            <FlipVertical className="w-4 h-4 shrink-0" />
           </button>
           <button
             onClick={() => setPlacement((p) => ({ ...p, rotation: p.rotation + 15 }))}
@@ -178,7 +178,7 @@ const MockupCanvas = ({
             title="Rotacionar"
             aria-label="Rotacionar 15 graus"
           >
-            <RotateCw className="w-4 h-4" />
+            <RotateCw className="w-4 h-4 shrink-0" />
           </button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
           <span
@@ -194,7 +194,7 @@ const MockupCanvas = ({
             className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Diminuir zoom"
           >
-            <ZoomOut className="w-4 h-4" />
+            <ZoomOut className="w-4 h-4 shrink-0" />
           </button>
           <span
             className="text-xs text-muted-foreground w-12 text-center"
@@ -208,7 +208,7 @@ const MockupCanvas = ({
             className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Aumentar zoom"
           >
-            <ZoomIn className="w-4 h-4" />
+            <ZoomIn className="w-4 h-4 shrink-0" />
           </button>
         </div>
       </div>
@@ -362,7 +362,7 @@ const MockupCanvas = ({
                   aria-label="Redimensionar logo"
                 >
                   <GripVertical
-                    className="w-2.5 h-2.5 text-primary-foreground rotate-[-45deg]"
+                    className="w-4 h-4 text-primary-foreground rotate-[-45deg]"
                     aria-hidden="true"
                   />
                 </button>
@@ -394,7 +394,7 @@ const MockupCanvas = ({
                   }}
                 />
                 <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-caption px-1 rounded flex items-center gap-1">
-                  <Sparkles className="w-2.5 h-2.5" /> Sugestão IA
+                  <Sparkles className="w-4 h-4 shrink-0" /> Sugestão IA
                 </div>
               </div>
             )}

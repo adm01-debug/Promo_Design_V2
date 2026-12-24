@@ -50,7 +50,7 @@ export function OsWebhookQueueTab() {
     <div className="space-y-6">
       {stuck > 0 && (
         <Alert variant="destructive">
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <AlertTitle>A fila não está sendo enviada</AlertTitle>
           <AlertDescription>
             {stuck === 1
@@ -140,7 +140,7 @@ export function OsWebhookQueueTab() {
             </div>
           ) : isError ? (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <AlertTitle>Não foi possível carregar a fila</AlertTitle>
               <AlertDescription>
                 {error instanceof Error ? error.message : "Erro desconhecido ao consultar a fila."}

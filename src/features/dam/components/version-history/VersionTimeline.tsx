@@ -115,7 +115,7 @@ export function VersionTimeline({
           <li key={group.key} className="space-y-3">
             <div className="relative pl-10">
               <div className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-muted border border-border flex items-center justify-center">
-                <History className="w-3.5 h-3.5 text-muted-foreground" />
+                <History className="w-4.5 h-4.5 text-muted-foreground" />
               </div>
               <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground capitalize">
                 {group.label}

@@ -86,7 +86,7 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
       {axes.map((axis) => (
         <div key={axis.label}>
           <div className="flex items-center gap-1.5 mb-2">
-            <axis.icon className="w-3.5 h-3.5 text-primary" />
+            <axis.icon className="w-4.5 h-4.5 text-primary" />
             <h4 className="text-caption text-muted-foreground uppercase tracking-wider">
               {axis.label}
             </h4>
@@ -124,7 +124,7 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
         className="w-full gap-1.5 text-xs bg-gradient-primary text-primary-foreground"
         onClick={() => onGenerate(generatedPrompt)}
       >
-        <Wand2 className="w-3.5 h-3.5" /> Usar este Prompt
+        <Wand2 className="w-4.5 h-4.5" /> Usar este Prompt
       </Button>
     </div>
   );

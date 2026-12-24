@@ -41,7 +41,7 @@ export function SequenceSaturationPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Hash className="h-4 w-4" /> Saturação de sequências
+          <Hash className="h-4 w-4 shrink-0" /> Saturação de sequências
           {alerts.length > 0 && (
             <Badge variant="outline" className="text-caption border-amber-500/40 text-amber-500">
               {alerts.length} em risco

@@ -377,7 +377,7 @@ export default function DamPreviewPage() {
                   variant="outline"
                   className="hidden lg:flex items-center gap-1 font-mono text-caption opacity-60"
                 >
-                  <Keyboard className="h-3 w-3" /> M · Espaço · Enter
+                  <Keyboard className="h-4 w-4 shrink-0" /> M · Espaço · Enter
                 </Badge>
               </TooltipTrigger>
               <TooltipContent className="text-xs">
@@ -402,7 +402,7 @@ export default function DamPreviewPage() {
             onClick={() => setCompareMode(!compareMode)}
             className="h-8 gap-2"
           >
-            <Layers className="h-4 w-4" /> {compareMode ? "Comparando" : "Comparar"}
+            <Layers className="h-4 w-4 shrink-0" /> {compareMode ? "Comparando" : "Comparar"}
             {compare.selectedIds.length > 0 && (
               <Badge variant="secondary" className="h-5 px-2 min-w-[1.25rem] text-caption ml-0.5">
                 {compare.selectedIds.length}
@@ -416,7 +416,11 @@ export default function DamPreviewPage() {
             className="h-8 gap-2"
             disabled={!activeAsset}
           >
-            {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}{" "}
+            {copied ? (
+              <Check className="h-4 w-4 shrink-0" />
+            ) : (
+              <Share2 className="h-4 w-4 shrink-0" />
+            )}{" "}
             {copied ? "Copiado" : "Compartilhar"}
           </Button>
           <ExportMenu

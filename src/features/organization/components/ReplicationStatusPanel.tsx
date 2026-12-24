@@ -93,7 +93,7 @@ export function ReplicationStatusPanel() {
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2">
-            <GitBranch className="h-4 w-4" />
+            <GitBranch className="h-4 w-4 shrink-0" />
             Replicação e WAL
             {result && (
               <Badge variant="outline" className="ml-2">
@@ -103,9 +103,9 @@ export function ReplicationStatusPanel() {
           </CardTitle>
           <Button size="sm" variant="outline" onClick={checkSlots} disabled={checking}>
             {checking ? (
-              <Loader2 className="h-3 w-3 animate-spin mr-1" />
+              <Loader2 className="h-4 w-4 animate-spin mr-1" />
             ) : (
-              <Bell className="h-3 w-3 mr-1" />
+              <Bell className="h-4 w-4 mr-1" />
             )}
             Verificar slots agora
           </Button>
@@ -120,7 +120,7 @@ export function ReplicationStatusPanel() {
 
         {query.isError && (
           <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
+            <AlertCircle className="h-4 w-4 shrink-0" />
             <AlertTitle>Falha ao carregar</AlertTitle>
             <AlertDescription>
               {(query.error as Error)?.message ?? "Erro desconhecido"}

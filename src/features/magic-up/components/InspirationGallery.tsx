@@ -29,7 +29,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-1.5 mb-1">
-        <Lightbulb className="w-3.5 h-3.5 text-primary" />
+        <Lightbulb className="w-4.5 h-4.5 text-primary" />
         <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
           Galeria de Inspiração
         </h3>
@@ -84,7 +84,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
                 }}
                 className="flex-1 flex items-center justify-center gap-1 h-8 px-1.5 rounded bg-primary/10 text-primary text-caption hover:bg-primary/20 transition-colors"
               >
-                <Send className="w-2.5 h-2.5" /> Usar
+                <Send className="w-4 h-4 shrink-0" /> Usar
               </button>
               <button
                 onClick={(e) => {
@@ -94,7 +94,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
                 }}
                 className="flex h-8 items-center rounded bg-surface-2 border border-border px-1.5 text-muted-foreground text-caption hover:text-foreground transition-colors"
               >
-                <Copy className="w-2.5 h-2.5" />
+                <Copy className="w-4 h-4 shrink-0" />
               </button>
             </div>
             <div className="flex gap-1 mt-1.5 flex-wrap">

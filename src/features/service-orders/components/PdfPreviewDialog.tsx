@@ -119,13 +119,13 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
             className="gap-2 mr-auto"
             onClick={() => onOpenChange(false)}
           >
-            <X className="w-3.5 h-3.5" /> Fechar
+            <X className="w-4.5 h-4.5" /> Fechar
           </Button>
           <Button variant="outline" size="sm" className="gap-2" onClick={handlePrint}>
-            <Printer className="w-3.5 h-3.5" /> Imprimir
+            <Printer className="w-4.5 h-4.5" /> Imprimir
           </Button>
           <Button size="sm" className="gap-2" onClick={handleDownload}>
-            <Download className="w-3.5 h-3.5" /> Baixar PDF
+            <Download className="w-4.5 h-4.5" /> Baixar PDF
           </Button>
         </DialogFooter>
       </DialogContent>

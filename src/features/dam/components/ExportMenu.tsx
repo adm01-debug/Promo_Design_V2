@@ -372,7 +372,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           title="Mostrar fila de exportações"
           aria-label="Mostrar fila de exportações"
         >
-          <ListChecks className="w-3.5 h-3.5" />
+          <ListChecks className="w-4.5 h-4.5" />
           Fila
           <Badge
             variant={runningCount > 0 ? "default" : "secondary"}
@@ -393,9 +393,9 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           aria-label={`Repetir última exportação: ${quickLabel}`}
         >
           {isExporting ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <Loader2 className="w-4.5 h-4.5 animate-spin" />
           ) : (
-            <Star className="w-3.5 h-3.5 fill-current" />
+            <Star className="w-4.5 h-4.5 fill-current" />
           )}
           {quickLabel}
         </Button>
@@ -411,18 +411,18 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           >
             {!pref &&
               (isExporting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-4.5 h-4.5 animate-spin" />
               ) : (
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4.5 h-4.5" />
               ))}
-            {pref ? <ChevronDown className="w-3.5 h-3.5" /> : "Exportar"}
+            {pref ? <ChevronDown className="w-4.5 h-4.5" /> : "Exportar"}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-64">
           {pref && (
             <>
               <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
-                <Star className="w-3 h-3 fill-current" /> Padrão salvo
+                <Star className="w-4 h-4 fill-current" /> Padrão salvo
               </DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => {
@@ -449,7 +449,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             disabled={total === 0 && selDisabled}
             className="text-xs text-muted-foreground"
           >
-            <Settings2 className="w-4 h-4" />
+            <Settings2 className="w-4 h-4 shrink-0" />
             <span className="flex-1">Configurar colunas…</span>
             <span className="text-caption">
               {csvColumns.length}/{CSV_COLUMNS.length}
@@ -459,7 +459,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportCsv(assets, "filtrados", "filtered")}
             disabled={total === 0}
           >
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span className="flex-1">CSV — Filtrados</span>
             <span className="text-xs text-muted-foreground">{total}</span>
           </DropdownMenuItem>
@@ -467,7 +467,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportCsv(selectedAssets, "selecao", "selection")}
             disabled={selDisabled}
           >
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span className="flex-1">CSV — Seleção</span>
             <span className="text-xs text-muted-foreground">{selCount}</span>
           </DropdownMenuItem>
@@ -477,7 +477,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZip(assets, "filtered")}
             disabled={total === 0 || isExporting}
           >
-            <FileArchive className="w-4 h-4" />
+            <FileArchive className="w-4 h-4 shrink-0" />
             <span className="flex-1">ZIP — Filtrados</span>
             <span className="text-xs text-muted-foreground">{total}</span>
           </DropdownMenuItem>
@@ -485,7 +485,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZip(selectedAssets, "selection")}
             disabled={selDisabled || isExporting}
           >
-            <FileArchive className="w-4 h-4" />
+            <FileArchive className="w-4 h-4 shrink-0" />
             <span className="flex-1">ZIP — Seleção</span>
             <span className="text-xs text-muted-foreground">{selCount}</span>
           </DropdownMenuItem>
@@ -495,7 +495,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZipByType(assets, "filtered")}
             disabled={total === 0 || isExporting}
           >
-            <FolderTree className="w-4 h-4" />
+            <FolderTree className="w-4 h-4 shrink-0" />
             <span className="flex-1">Por tipo — Filtrados</span>
             <span className="text-xs text-muted-foreground">{total}</span>
           </DropdownMenuItem>
@@ -503,7 +503,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZipByType(selectedAssets, "selection")}
             disabled={selDisabled || isExporting}
           >
-            <FolderTree className="w-4 h-4" />
+            <FolderTree className="w-4 h-4 shrink-0" />
             <span className="flex-1">Por tipo — Seleção</span>
             <span className="text-xs text-muted-foreground">{selCount}</span>
           </DropdownMenuItem>

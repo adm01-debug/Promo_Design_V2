@@ -275,7 +275,7 @@ export function AssetPicker(props: AssetPickerProps) {
               className="rounded-none h-9"
               onClick={() => setView("grid")}
             >
-              <LayoutGrid className="w-4 h-4" />
+              <LayoutGrid className="w-4 h-4 shrink-0" />
             </Button>
             <Button
               variant={view === "list" ? "secondary" : "ghost"}
@@ -283,7 +283,7 @@ export function AssetPicker(props: AssetPickerProps) {
               className="rounded-none h-9"
               onClick={() => setView("list")}
             >
-              <List className="w-4 h-4" />
+              <List className="w-4 h-4 shrink-0" />
             </Button>
           </div>
         </div>
@@ -322,7 +322,7 @@ export function AssetPicker(props: AssetPickerProps) {
                             : "bg-background/80 border-border",
                         )}
                       >
-                        {isSelected && <Check className="w-4 h-4" />}
+                        {isSelected && <Check className="w-4 h-4 shrink-0" />}
                       </div>
                     )}
                   </div>
@@ -359,7 +359,7 @@ export function AssetPicker(props: AssetPickerProps) {
                             : "border-border",
                         )}
                       >
-                        {isSelected && <Check className="w-3 h-3" />}
+                        {isSelected && <Check className="w-4 h-4 shrink-0" />}
                       </div>
                     )}
                   </button>

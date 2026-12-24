@@ -44,17 +44,17 @@ function isOcrSupported(asset: Asset): boolean {
 function StatusIcon({ status }: { status: LogEntry["status"] }) {
   switch (status) {
     case "pending":
-      return <MinusCircle className="w-3.5 h-3.5 text-muted-foreground" />;
+      return <MinusCircle className="w-4.5 h-4.5 text-muted-foreground" />;
     case "running":
-      return <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />;
+      return <Loader2 className="w-4.5 h-4.5 animate-spin text-primary" />;
     case "ok":
-      return <Check className="w-3.5 h-3.5 text-emerald-500" />;
+      return <Check className="w-4.5 h-4.5 text-emerald-500" />;
     case "empty":
-      return <MinusCircle className="w-3.5 h-3.5 text-muted-foreground" />;
+      return <MinusCircle className="w-4.5 h-4.5 text-muted-foreground" />;
     case "skipped":
-      return <AlertCircle className="w-3.5 h-3.5 text-amber-500" />;
+      return <AlertCircle className="w-4.5 h-4.5 text-amber-500" />;
     case "failed":
-      return <XIcon className="w-3.5 h-3.5 text-destructive" />;
+      return <XIcon className="w-4.5 h-4.5 text-destructive" />;
   }
 }
 
@@ -216,7 +216,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
       <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ScanText className="w-4 h-4" /> Reprocessar OCR em lote
+            <ScanText className="w-4 h-4 shrink-0" /> Reprocessar OCR em lote
           </DialogTitle>
           <DialogDescription>
             Selecione assets visíveis na biblioteca e execute a extração de texto um a um, com

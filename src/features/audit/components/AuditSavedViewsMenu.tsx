@@ -212,7 +212,7 @@ export function AuditSavedViewsMenu({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" data-testid="audit-views-button">
-            <Bookmark className="h-4 w-4" />
+            <Bookmark className="h-4 w-4 shrink-0" />
             {activeView ? activeView.name : "Vistas"}
           </Button>
         </DropdownMenuTrigger>
@@ -227,7 +227,11 @@ export function AuditSavedViewsMenu({
             disabled={!canSave}
             data-testid="audit-views-save-current"
           >
-            {saveTarget ? <RefreshCw className="h-4 w-4" /> : <BookmarkPlus className="h-4 w-4" />}
+            {saveTarget ? (
+              <RefreshCw className="h-4 w-4 shrink-0" />
+            ) : (
+              <BookmarkPlus className="h-4 w-4 shrink-0" />
+            )}
             {saveTarget ? "Atualizar vista ativa…" : "Salvar filtros atuais…"}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -258,9 +262,9 @@ export function AuditSavedViewsMenu({
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     {isActive ? (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
+                      <Check className="h-4.5 w-4.5 shrink-0 text-primary" />
                     ) : (
-                      <span className="w-3.5" />
+                      <span className="w-4.5" />
                     )}
                     <span className="truncate">{v.name}</span>
                   </span>
@@ -271,7 +275,7 @@ export function AuditSavedViewsMenu({
                     aria-label={`Remover vista ${v.name}`}
                     data-testid={`audit-view-delete-${v.id}`}
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4.5 w-4.5" />
                   </button>
                 </DropdownMenuItem>
               );

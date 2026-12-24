@@ -88,28 +88,28 @@ const DashboardAnalyticsPage = () => {
       value: currency(data.totalCost),
       suffix: "",
       hint: "Soma de cost_estimate",
-      icon: <Coins className="w-4 h-4" aria-hidden="true" />,
+      icon: <Coins className="w-4 h-4 shrink-0" aria-hidden="true" />,
     },
     {
       label: "Chamadas de IA",
       value: compact(data.totalCalls),
       suffix: "",
       hint: "total do mês",
-      icon: <Zap className="w-4 h-4" aria-hidden="true" />,
+      icon: <Zap className="w-4 h-4 shrink-0" aria-hidden="true" />,
     },
     {
       label: "Tokens (in/out)",
       value: compact(data.totalTokensIn + data.totalTokensOut),
       suffix: "",
       hint: `${compact(data.totalTokensIn)} in · ${compact(data.totalTokensOut)} out`,
-      icon: <Layers className="w-4 h-4" aria-hidden="true" />,
+      icon: <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />,
     },
     {
       label: "Dias ativos",
       value: String(data.activeDays),
       suffix: "",
       hint: `média de ${formatNumberBr(data.callsPerActiveDay, 1)} chamadas/dia`,
-      icon: <CalendarDays className="w-4 h-4" aria-hidden="true" />,
+      icon: <CalendarDays className="w-4 h-4 shrink-0" aria-hidden="true" />,
     },
   ];
 

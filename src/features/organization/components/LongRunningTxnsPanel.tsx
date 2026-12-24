@@ -138,7 +138,7 @@ export function LongRunningTxnsPanel() {
             {isFetching ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <RefreshCcw className="h-4 w-4" />
+              <RefreshCcw className="h-4 w-4 shrink-0" />
             )}
           </Button>
         </div>
@@ -231,9 +231,9 @@ export function LongRunningTxnsPanel() {
                       }
                     >
                       {terminatingPid === t.pid ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
                       ) : (
-                        <Skull className="h-3.5 w-3.5" />
+                        <Skull className="h-4.5 w-4.5" />
                       )}
                     </Button>
                   </AlertDialogTrigger>

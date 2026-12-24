@@ -81,7 +81,7 @@ export function TechniqueMapTable({
                       onClick={() => onEdit?.(entry)}
                       aria-label={`Editar mapeamento da técnica ${entry.promo_technique}`}
                     >
-                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                      <Pencil className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span className="ml-2">Editar</span>
                     </Button>
                     <Button
@@ -95,7 +95,7 @@ export function TechniqueMapTable({
                       {busy ? (
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                       ) : (
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                       )}
                       <span className="ml-2">Excluir</span>
                     </Button>

@@ -189,7 +189,7 @@ export default function DamCollectionsPage() {
                         aria-label={`Remover ${a.name} da coleção`}
                         onClick={() => handleToggleAsset(a)}
                       >
-                        <X className="w-4 h-4" />
+                        <X className="w-4 h-4 shrink-0" />
                       </Button>
                     )}
                     <AssetCard asset={a} onClick={() => setDetail(a)} />
@@ -235,7 +235,7 @@ export default function DamCollectionsPage() {
                           onClick={() => handleToggleAsset(a)}
                           disabled={addAsset.isPending || removeAsset.isPending}
                         >
-                          <FolderPlus className="w-4 h-4" />
+                          <FolderPlus className="w-4 h-4 shrink-0" />
                         </Button>
                         <AssetCard asset={a} onClick={() => setDetail(a)} />
                       </div>
@@ -297,7 +297,7 @@ export default function DamCollectionsPage() {
                         setRenameName(c.name);
                       }}
                     >
-                      <Pencil className="w-3.5 h-3.5" />
+                      <Pencil className="w-4.5 h-4.5" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -306,7 +306,7 @@ export default function DamCollectionsPage() {
                       aria-label={`Excluir ${c.name}`}
                       onClick={() => handleRemove(c.id, c.name)}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4.5 h-4.5" />
                     </Button>
                   </div>
                 )}
