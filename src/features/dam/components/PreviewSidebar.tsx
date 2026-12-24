@@ -139,6 +139,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
           <div className="space-y-1">
             <Label htmlFor="filtro-tags" className="text-xs text-muted-foreground">Tags</Label>
             <TagFilter
+              aria-labelledby="filtro-tags"
               availableTags={availableTags}
               selected={state.tags}
               onChange={setTags}

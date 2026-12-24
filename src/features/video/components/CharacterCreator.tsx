@@ -170,15 +170,16 @@ const CharacterCreator = ({
     </div>
     <div>
       <div className="flex items-center justify-between mb-2">
-        <Label
-          htmlFor="personagem-consist-ncia-do-personag"
+        <label
+          id="personagem-consist-ncia-do-personag"
           className="text-caption text-muted-foreground uppercase tracking-wider"
         >
           Consistência do Personagem
-        </Label>
+        </label>
         <span className="text-caption text-primary">{consistency}%</span>
       </div>
       <Slider
+        aria-labelledby="personagem-consist-ncia-do-personag"
         value={[consistency]}
         onValueChange={([v]) => setConsistency(v)}
         min={50}
