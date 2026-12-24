@@ -189,7 +189,7 @@ export function MaintenanceDurationPanel() {
                         <div className="text-[9px] uppercase text-muted-foreground font-mono">
                           {m.label}
                         </div>
-                        <div className="text-[11px] font-mono font-medium">{fmtMs(m.value)}</div>
+                        <div className="text-caption font-mono font-medium">{fmtMs(m.value)}</div>
                       </div>
                     ))}
                   </div>

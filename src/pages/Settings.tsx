@@ -146,7 +146,7 @@ function DiagnosticsPanel() {
                   )}
                 </div>
                 {isOpen && (
-                  <div className="mt-2 space-y-1 text-[11px] text-muted-foreground">
+                  <div className="mt-2 space-y-1 text-caption text-muted-foreground">
                     <p>
                       <strong className="text-foreground">URL:</strong> {e.url}
                     </p>

@@ -127,7 +127,7 @@ export function TopWritersPanel() {
                 })}
               </tbody>
             </table>
-            <p className="mt-3 text-[11px] text-muted-foreground">
+            <p className="mt-3 text-caption text-muted-foreground">
               HOT % baixo (&lt;30%) em tabelas com muitos updates indica falta de{" "}
               <code>fillfactor</code> ou índices demais — considere reduzir índices ou ajustar{" "}
               <code>fillfactor</code> para 80–90.

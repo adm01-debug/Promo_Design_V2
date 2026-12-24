@@ -114,7 +114,7 @@ export function LiveActivityPanel() {
           {isFetching && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
         </CardTitle>
         <div className="flex items-center gap-2">
-          <span className="text-[11px] text-muted-foreground">atualiza a cada 5s</span>
+          <span className="text-caption text-muted-foreground">atualiza a cada 5s</span>
           <Button
             size="sm"
             variant="outline"
@@ -173,7 +173,7 @@ export function LiveActivityPanel() {
                   {locks.map((l) => (
                     <div
                       key={`${l.blocked_pid}-${l.blocking_pid}`}
-                      className="text-[11px] font-mono"
+                      className="text-caption font-mono"
                     >
                       <div>
                         <span className="text-destructive">PID {l.blocked_pid}</span> aguarda{" "}
@@ -226,7 +226,7 @@ export function LiveActivityPanel() {
                           <td className="py-2 pr-3 text-muted-foreground">
                             {a.wait_event ? `${a.wait_event_type}:${a.wait_event}` : "—"}
                           </td>
-                          <td className="py-2 pr-3 font-mono text-[11px] max-w-md truncate">
+                          <td className="py-2 pr-3 font-mono text-caption max-w-md truncate">
                             {a.query}
                           </td>
                           <td className="py-2 pr-3 text-right whitespace-nowrap">

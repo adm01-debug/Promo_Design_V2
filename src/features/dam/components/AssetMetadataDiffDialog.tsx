@@ -46,7 +46,7 @@ function renderValue(field: TrackedField, value: unknown) {
   }
   if (typeof value === "object") {
     return (
-      <pre className="text-[11px] whitespace-pre-wrap break-all font-mono">
+      <pre className="text-caption whitespace-pre-wrap break-all font-mono">
         {JSON.stringify(value, null, 2)}
       </pre>
     );

@@ -133,7 +133,7 @@ export function SloBaselinePanel() {
         </div>
       </div>
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-caption text-muted-foreground">
         Compara o p95 dos últimos 7 dias com o baseline histórico. Regressão &ge; {threshold}×
         dispara alerta crítico.
       </p>
@@ -165,7 +165,7 @@ export function SloBaselinePanel() {
                     <div className="text-[9px] uppercase text-muted-foreground font-mono">
                       baseline p95
                     </div>
-                    <div className="text-[11px] font-mono font-medium">
+                    <div className="text-caption font-mono font-medium">
                       {fmtMs(r.baseline_p95_ms)}
                     </div>
                     <div className="text-[9px] text-muted-foreground font-mono">
@@ -176,7 +176,7 @@ export function SloBaselinePanel() {
                     <div className="text-[9px] uppercase text-muted-foreground font-mono">
                       recente p95
                     </div>
-                    <div className="text-[11px] font-mono font-medium">
+                    <div className="text-caption font-mono font-medium">
                       {fmtMs(r.recent_p95_ms)}
                     </div>
                     <div className="text-[9px] text-muted-foreground font-mono">
@@ -188,7 +188,7 @@ export function SloBaselinePanel() {
                       razão
                     </div>
                     <div
-                      className={`text-[11px] font-mono font-medium ${
+                      className={`text-caption font-mono font-medium ${
                         r.status === "critical"
                           ? "text-destructive"
                           : r.status === "warning"

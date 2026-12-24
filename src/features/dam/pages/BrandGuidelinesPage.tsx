@@ -719,7 +719,7 @@ export default function BrandGuidelinesPage() {
                   rows={6}
                   placeholder="Use sempre o logo em fundo branco..."
                 />
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   Uma regra por linha. As mudanças são aplicadas automaticamente.
                 </p>
               </CollapsibleContent>
@@ -757,7 +757,7 @@ export default function BrandGuidelinesPage() {
                   rows={6}
                   placeholder="Não distorça o logo..."
                 />
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   Uma regra por linha. As mudanças são aplicadas automaticamente.
                 </p>
               </CollapsibleContent>

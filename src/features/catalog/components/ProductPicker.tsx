@@ -150,7 +150,9 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{p.name}</p>
                       {p.sku && (
-                        <span className="text-[11px] text-muted-foreground font-mono">{p.sku}</span>
+                        <span className="text-caption text-muted-foreground font-mono">
+                          {p.sku}
+                        </span>
                       )}
                     </div>
                     {selected && <Check className="w-4 h-4 text-primary shrink-0" />}

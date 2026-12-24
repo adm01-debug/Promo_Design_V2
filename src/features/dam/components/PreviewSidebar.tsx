@@ -63,7 +63,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
             className="h-9"
           />
           {state.search.trim().length > 0 && state.search.trim().length < MIN_SEARCH_LENGTH && (
-            <p className="text-[11px] text-muted-foreground pt-0.5">
+            <p className="text-caption text-muted-foreground pt-0.5">
               Digite ao menos {MIN_SEARCH_LENGTH} caracteres para buscar
             </p>
           )}

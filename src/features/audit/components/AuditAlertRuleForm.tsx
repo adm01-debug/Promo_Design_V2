@@ -252,7 +252,7 @@ export function AuditAlertRuleForm({
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 space-y-2">
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 Todas as condições devem ser verdadeiras (AND) para a regra disparar.
               </p>
               {advancedConditions.map((cond, idx) => (
@@ -382,7 +382,7 @@ export function AuditAlertRuleForm({
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 Você sempre receberá suas próprias regras, mesmo que não esteja na lista.
               </p>
             </div>

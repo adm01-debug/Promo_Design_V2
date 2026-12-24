@@ -237,7 +237,7 @@ export function AssetPicker(props: AssetPickerProps) {
               autoFocus
             />
             {search.trim().length > 0 && search.trim().length < MIN_SEARCH_LENGTH && (
-              <p className="text-[11px] text-muted-foreground pt-0.5 pl-1">
+              <p className="text-caption text-muted-foreground pt-0.5 pl-1">
                 Digite ao menos {MIN_SEARCH_LENGTH} caracteres para buscar
               </p>
             )}

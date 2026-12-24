@@ -172,7 +172,7 @@ export function BrandRecommendationPanel() {
             <p className="text-xs font-medium text-muted-foreground">Origem</p>
             <div className="flex flex-wrap gap-1.5">
               {Object.entries(bySource).map(([source, count]) => (
-                <Badge key={source} variant="secondary" className="text-[11px]">
+                <Badge key={source} variant="secondary" className="text-caption">
                   {SOURCE_LABEL[source] ?? source} · {count}
                 </Badge>
               ))}

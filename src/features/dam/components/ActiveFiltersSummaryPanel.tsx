@@ -151,7 +151,7 @@ export function ActiveFiltersSummaryPanel({
         <Button
           variant="ghost"
           size="sm"
-          className="ml-auto h-6 px-2 text-[11px]"
+          className="ml-auto h-6 px-2 text-caption"
           onClick={onResetAll}
           aria-label="Limpar todos os filtros"
         >
@@ -178,7 +178,7 @@ export function ActiveFiltersSummaryPanel({
               onClick={chip.onClear}
               disabled={!chip.onClear}
               className={cn(
-                "inline-flex items-center gap-1 h-6 rounded-full border px-2 text-[11px] transition-colors",
+                "inline-flex items-center gap-1 h-6 rounded-full border px-2 text-caption transition-colors",
                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 chip.suspect
                   ? "border-warning/50 bg-warning/10 text-warning hover:bg-warning/20"
