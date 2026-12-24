@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { History, Link2, ScanText, Plus, RotateCcw, FolderArchive, PanelRight } from "lucide-react";
 import { SavedSearchesMenu } from "./SavedSearchesMenu";
@@ -52,7 +51,16 @@ export function DamLibraryHeader({
   debouncedSearch,
   organizationId,
 }: Props) {
-  const { state, setSort, setOcrOnly, setSizeRange, setUpdatedRange, setCustomSize } = filters;
+  const {
+    state,
+    setSort,
+    setOcrOnly,
+    setSizeRange,
+    setUpdatedRange,
+    setCustomSize,
+    setTags,
+    setTagsMode,
+  } = filters;
   const [copiedLink, setCopiedLink] = useState(false);
 
   const handleCopyLink = async () => {
@@ -109,16 +117,27 @@ export function DamLibraryHeader({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {state.sort !== "created_desc" && state.sort !== "relevance" && (
-          <Badge
-            variant="outline"
-            className="gap-1 pr-1 border-dashed cursor-pointer hover:bg-muted/40 transition"
-            onClick={() => setSort("created_desc")}
-            role="button"
+          <FilterChip
+            active
+            onRemove={() => setSort("created_desc")}
+            removeLabel="Remover ordenação aplicada"
           >
-            <span className="text-xs">
-              Ordenação: {SORT_OPTIONS.find((o) => o.value === state.sort)?.label ?? state.sort}
-            </span>
-          </Badge>
+            Ordenação: {SORT_OPTIONS.find((o) => o.value === state.sort)?.label ?? state.sort}
+          </FilterChip>
+        )}
+        {state.tags.length > 0 && (
+          <FilterChip active onRemove={() => setTags([])} removeLabel="Remover filtro de tags">
+            Tags: {state.tags.join(", ")}
+          </FilterChip>
+        )}
+        {state.tags.length > 1 && (
+          <FilterChip
+            active
+            onClick={() => setTagsMode(state.tagsMode === "all" ? "any" : "all")}
+            title="Alternar entre exigir todas as tags ou qualquer uma"
+          >
+            {state.tagsMode === "all" ? "Com todas as tags" : "Com qualquer tag"}
+          </FilterChip>
         )}
         <SavedSearchesMenu
           currentFilters={currentSavedFilters}

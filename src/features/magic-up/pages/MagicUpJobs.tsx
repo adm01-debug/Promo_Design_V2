@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import { FilterChip } from "@/components/FilterChip";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
 
 type StatusFilter = "all" | MagicUpJob["status"];
@@ -128,17 +129,13 @@ const MagicUpJobs = () => {
         </div>
         <div className="flex gap-1.5 flex-wrap">
           {STATUS_FILTERS.map((f) => (
-            <button
+            <FilterChip
               key={f.value}
+              active={statusFilter === f.value}
               onClick={() => setStatusFilter(f.value)}
-              className={`px-3 py-1 rounded-full text-xs transition-colors ${
-                statusFilter === f.value
-                  ? "bg-primary/20 text-primary"
-                  : "bg-surface-2 text-muted-foreground hover:text-foreground"
-              }`}
             >
               {f.label}
-            </button>
+            </FilterChip>
           ))}
         </div>
       </div>

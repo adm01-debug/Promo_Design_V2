@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { FilterChip } from "@/components/FilterChip";
 import { Input } from "@/components/ui/input";
 
 interface CharacterCreatorProps {
@@ -97,13 +98,13 @@ const CharacterCreator = ({
       </label>
       <div className="flex gap-1.5 flex-wrap">
         {traitOptions.map((trait) => (
-          <button
+          <FilterChip
             key={trait}
+            active={newTraits.includes(trait)}
             onClick={() => toggleItem(newTraits, trait, setNewTraits)}
-            className={`px-3 py-1.5 rounded-full text-caption border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newTraits.includes(trait) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {trait}
-          </button>
+          </FilterChip>
         ))}
       </div>
     </div>
@@ -113,13 +114,13 @@ const CharacterCreator = ({
       </label>
       <div className="flex gap-1.5 flex-wrap">
         {outfitOptions.map((outfit) => (
-          <button
+          <FilterChip
             key={outfit}
+            active={newOutfits.includes(outfit)}
             onClick={() => toggleItem(newOutfits, outfit, setNewOutfits)}
-            className={`px-3 py-1.5 rounded-full text-caption border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newOutfits.includes(outfit) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {outfit}
-          </button>
+          </FilterChip>
         ))}
       </div>
     </div>
@@ -129,13 +130,13 @@ const CharacterCreator = ({
       </label>
       <div className="flex gap-1.5 flex-wrap">
         {poseOptions.map((pose) => (
-          <button
+          <FilterChip
             key={pose}
+            active={newPoses.includes(pose)}
             onClick={() => toggleItem(newPoses, pose, setNewPoses)}
-            className={`px-3 py-1.5 rounded-full text-caption border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newPoses.includes(pose) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {pose}
-          </button>
+          </FilterChip>
         ))}
       </div>
     </div>

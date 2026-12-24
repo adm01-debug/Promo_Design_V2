@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FilterChip } from "@/components/FilterChip";
 import { Input } from "@/components/ui/input";
 
 type Tone = "energetico" | "sofisticado" | "minimalista" | "divertido" | "luxuoso" | "natural";
@@ -333,15 +334,13 @@ const VideoMoodboard = () => {
             </div>
             <div className="flex flex-wrap gap-2">
               {keywords.map((kw, i) => (
-                <span
+                <FilterChip
                   key={i}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-2 border border-border text-xs text-foreground"
+                  onRemove={() => setKeywords((prev) => prev.filter((_, j) => j !== i))}
+                  removeLabel={`Remover palavra-chave ${kw}`}
                 >
                   {kw}
-                  <button onClick={() => setKeywords((prev) => prev.filter((_, j) => j !== i))}>
-                    <X className="w-4 h-4 text-muted-foreground hover:text-destructive" />
-                  </button>
-                </span>
+                </FilterChip>
               ))}
             </div>
           </motion.section>

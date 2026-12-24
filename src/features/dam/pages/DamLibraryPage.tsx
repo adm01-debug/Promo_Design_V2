@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Toggle } from "@/components/ui/toggle";
 import {
@@ -210,17 +209,20 @@ export default function DamLibraryPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          role="group"
+          aria-label="Filtrar por tipo"
+          className="flex flex-wrap items-center gap-2"
+        >
           {TYPES.map((t) => {
             const active =
               t.value === "all"
                 ? assetTypes.length === 0
                 : assetTypes.includes(t.value as AssetType);
             return (
-              <Badge
+              <FilterChip
                 key={t.value}
-                variant={active ? "default" : "outline"}
-                className="cursor-pointer"
+                active={active}
                 onClick={() =>
                   setAssetTypes(
                     t.value === "all"
@@ -232,7 +234,7 @@ export default function DamLibraryPage() {
                 }
               >
                 {t.label}
-              </Badge>
+              </FilterChip>
             );
           })}
           {availableTags.length > 0 && (

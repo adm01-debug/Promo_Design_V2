@@ -1,9 +1,8 @@
 import { useMemo } from "react";
 import { format } from "date-fns";
-import { CalendarIcon, X } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -19,7 +18,6 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
 import type { AuditAction } from "../hooks/use-audit-log";
 
 export interface AuditFilterState {
@@ -288,79 +286,66 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
       {hasAny && (
         <div className="flex flex-wrap gap-1.5">
           {state.from && (
-            <Chip
-              label={`De: ${format(state.from, "dd/MM/yyyy")}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, from: undefined })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`De: ${format(state.from, "dd/MM/yyyy")}`}</FilterChip>
           )}
           {state.to && (
-            <Chip
-              label={`Até: ${format(state.to, "dd/MM/yyyy")}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, to: undefined })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`Até: ${format(state.to, "dd/MM/yyyy")}`}</FilterChip>
           )}
           {state.actions.map((a) => (
-            <Chip key={a} label={a} onRemove={() => toggleAction(a)} />
+            <FilterChip onRemove={() => toggleAction(a)} removeLabel={`Remover ${a}`}>
+              {a}
+            </FilterChip>
           ))}
           {state.tableName && (
-            <Chip
-              label={`Tabela: ${state.tableName}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, tableName: undefined })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`Tabela: ${state.tableName}`}</FilterChip>
           )}
           {state.userId && (
-            <Chip
-              label={`Usuário: ${members.find((m) => m.user_id === state.userId)?.label ?? state.userId.slice(0, 8)}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, userId: undefined })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`Usuário: ${members.find((m) => m.user_id === state.userId)?.label ?? state.userId.slice(0, 8)}`}</FilterChip>
           )}
           {state.recordIdQuery && (
-            <Chip
-              label={`ID: ${state.recordIdQuery}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, recordIdQuery: "" })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`ID: ${state.recordIdQuery}`}</FilterChip>
           )}
           {state.valueKey && (
-            <Chip
-              label={`Chave: ${state.valueKey}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, valueKey: "" })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`Chave: ${state.valueKey}`}</FilterChip>
           )}
           {state.valueQuery && (
-            <Chip
-              label={`Valor: ${state.valueQuery}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, valueQuery: "" })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`Valor: ${state.valueQuery}`}</FilterChip>
           )}
           {state.ipQuery && (
-            <Chip
-              label={`IP: ${state.ipQuery}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, ipQuery: "" })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`IP: ${state.ipQuery}`}</FilterChip>
           )}
           {state.userAgentQuery && (
-            <Chip
-              label={`UA: ${state.userAgentQuery}`}
+            <FilterChip
               onRemove={() => onChange({ ...state, userAgentQuery: "" })}
-            />
+              removeLabel={"Remover filtro aplicado"}
+            >{`UA: ${state.userAgentQuery}`}</FilterChip>
           )}
         </div>
       )}
     </div>
-  );
-}
-
-function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
-  return (
-    <Badge variant="secondary" className="gap-1 pr-1">
-      <span>{label}</span>
-      <button
-        onClick={onRemove}
-        className="rounded hover:bg-background/50 p-0.5"
-        aria-label="Remover"
-      >
-        <X className="h-4 w-4 shrink-0" />
-      </button>
-    </Badge>
   );
 }
