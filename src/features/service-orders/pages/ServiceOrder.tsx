@@ -565,34 +565,30 @@ const ServiceOrder = () => {
           <section className="bg-card rounded-xl border border-border p-6">
             <SectionTitle icon={FileText} title="Informações da OS" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Nº da OS</Label>
-                <Input value={form.osNumber} readOnly className="font-mono bg-muted/50" />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Data de Solicitação</Label>
-                <Input
+              <FormField id="os-01" label="Nº da OS">
+                <Input id="os-01"t value={form.osNumber} readOnly className="font-mono bg-muted/50" />
+              </FormField>
+              <FormField id="os-02" label="Data de Solicitação">
+                <Input id="os-02"t
                   type="date"
                   value={form.date}
                   onChange={(e) => update("date", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Data de Entrega</Label>
-                <Input
+              </FormField>
+              <FormField id="os-03" label="Data de Entrega">
+                <Input id="os-03"t
                   type="date"
                   value={form.deliveryDate}
                   onChange={(e) => update("deliveryDate", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Identificação Caixa</Label>
-                <Input
+              </FormField>
+              <FormField id="os-04" label="Identificação Caixa">
+                <Input id="os-04"t
                   placeholder="___/___"
                   value={form.identificacaoCaixa}
                   onChange={(e) => update("identificacaoCaixa", e.target.value)}
                 />
-              </div>
+              </FormField>
             </div>
           </section>
 
@@ -600,41 +596,38 @@ const ServiceOrder = () => {
           <section className="bg-card rounded-xl border border-border p-6">
             <SectionTitle icon={User} title="Dados do Cliente" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Nome do Contato *</Label>
-                <Input
+              <FormField id="os-05" label="Nome do Contato" required>
+                <Input id="os-05"t
                   placeholder="João Silva"
-                  value={form.clientName}
+                  value={form.clientName
+                aria-invalid={true}
+              >
                   onChange={(e) => update("clientName", e.target.value)}
                   className={errors.clientName ? "border-destructive" : ""}
                 />
-                {fieldError("clientName")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Empresa</Label>
-                <Input
+              </FormField>
+              <FormField id="os-06" label="Empresa">
+                <Input id="os-06"t
                   placeholder="Empresa LTDA"
                   value={form.clientCompany}
                   onChange={(e) => update("clientCompany", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Telefone</Label>
-                <Input
+              </FormField>
+              <FormField id="os-07" label="Telefone">
+                <Input id="os-07"t
                   placeholder="(11) 99999-9999"
                   value={form.clientPhone}
                   onChange={(e) => update("clientPhone", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">E-mail</Label>
-                <Input
+              </FormField>
+              <FormField id="os-08" label="E-mail">
+                <Input id="os-08"t
                   type="email"
                   placeholder="contato@empresa.com"
                   value={form.clientEmail}
                   onChange={(e) => update("clientEmail", e.target.value)}
                 />
-              </div>
+              </FormField>
             </div>
           </section>
 
@@ -658,39 +651,36 @@ const ServiceOrder = () => {
               />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Nome do Produto *</Label>
-                <Input
-                  value={form.productName}
+              <FormField id="os-09" label="Nome do Produto" required>
+                <Input id="os-09"t
+                  value={form.productName
+                aria-invalid={true}
+              >
                   onChange={(e) => update("productName", e.target.value)}
                   className={errors.productName ? "border-destructive" : ""}
                 />
-                {fieldError("productName")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">SKU</Label>
-                <Input
+              </FormField>
+              <FormField id="os-10" label="SKU">
+                <Input id="os-10"t
                   value={form.productSku}
                   onChange={(e) => update("productSku", e.target.value)}
                   className="font-mono"
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Material</Label>
-                <Input
+              </FormField>
+              <FormField id="os-11" label="Material">
+                <Input id="os-11"t
                   placeholder="Plástico, Metal, Tecido..."
                   value={form.productMaterial}
                   onChange={(e) => update("productMaterial", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Cor do Produto</Label>
-                <Input
+              </FormField>
+              <FormField id="os-12" label="Cor do Produto">
+                <Input id="os-12"t
                   placeholder="Branco, Preto, Azul..."
                   value={form.productColors}
                   onChange={(e) => update("productColors", e.target.value)}
                 />
-              </div>
+              </FormField>
             </div>
           </section>
 
@@ -698,9 +688,10 @@ const ServiceOrder = () => {
           <section className="bg-card rounded-xl border border-border p-6">
             <SectionTitle icon={Palette} title="Especificações de Gravação" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Técnica de Gravação *</Label>
-                <Select value={form.technique} onValueChange={(v) => update("technique", v)}>
+              <FormField id="os-13" label="Técnica de Gravação" required>
+                <Select id="os-13"t value={form.technique
+                aria-invalid={true}
+              > onValueChange={(v) => update("technique", v)}>
                   <SelectTrigger className={errors.technique ? "border-destructive" : ""}>
                     <SelectValue placeholder="Selecione..." />
                   </SelectTrigger>
@@ -712,69 +703,61 @@ const ServiceOrder = () => {
                     ))}
                   </SelectContent>
                 </Select>
-                {fieldError("technique")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Detalhe da Gravação</Label>
-                <Input
+              </FormField>
+              <FormField id="os-14" label="Detalhe da Gravação">
+                <Input id="os-14"t
                   placeholder="Gravação Laser Escuro, Serigrafia 2 cores..."
                   value={form.gravacaoDetalhe}
                   onChange={(e) => update("gravacaoDetalhe", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Área de Gravação</Label>
-                <Input
+              </FormField>
+              <FormField id="os-15" label="Área de Gravação">
+                <Input id="os-15"t
                   placeholder="Lado A, Frente, Tampa..."
                   value={form.areaName}
                   onChange={(e) => update("areaName", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Formato da Área</Label>
-                <Input
+              </FormField>
+              <FormField id="os-16" label="Formato da Área">
+                <Input id="os-16"t
                   placeholder="Retangular, Circular..."
                   value={form.areaShape}
                   onChange={(e) => update("areaShape", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Largura (cm)</Label>
-                <Input
+              </FormField>
+              <FormField id="os-17" label="Largura (cm)">
+                <Input id="os-17"t
                   type="number"
                   step="0.1"
                   value={form.areaWidth}
                   onChange={(e) => update("areaWidth", e.target.value)}
                   className="font-mono"
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Altura (cm)</Label>
-                <Input
+              </FormField>
+              <FormField id="os-18" label="Altura (cm)">
+                <Input id="os-18"t
                   type="number"
                   step="0.1"
                   value={form.areaHeight}
                   onChange={(e) => update("areaHeight", e.target.value)}
                   className="font-mono"
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Cores da Arte (Pantone)</Label>
-                <Input
+              </FormField>
+              <FormField id="os-19" label="Cores da Arte (Pantone)">
+                <Input id="os-19"t
                   placeholder="Pantone 186C, Pantone 300C..."
                   value={form.artColors}
                   onChange={(e) => update("artColors", e.target.value)}
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Resolução (DPI)</Label>
-                <Input
+              </FormField>
+              <FormField id="os-20" label="Resolução (DPI)">
+                <Input id="os-20"t
                   type="number"
                   value={form.artDpi}
                   onChange={(e) => update("artDpi", e.target.value)}
                   className="font-mono"
                 />
-              </div>
+              </FormField>
               <AssetVersionUpdateBanner
                 currentAssetId={form.artAssetId ?? null}
                 onUpdate={handleVersionUpdate}
@@ -795,21 +778,20 @@ const ServiceOrder = () => {
           <section className="bg-card rounded-xl border border-border p-6">
             <SectionTitle icon={Hash} title="Produção" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Quantidade (peças) *</Label>
-                <Input
+              <FormField id="os-21" label="Quantidade (peças)" required>
+                <Input id="os-21"t
                   type="number"
                   min="1"
                   placeholder="500"
-                  value={form.quantity}
+                  value={form.quantity
+                aria-invalid={true}
+              >
                   onChange={(e) => update("quantity", e.target.value)}
                   className={`font-mono ${errors.quantity ? "border-destructive" : ""}`}
                 />
-                {fieldError("quantity")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Qtd. Compra</Label>
-                <Input
+              </FormField>
+              <FormField id="os-22" label="Qtd. Compra">
+                <Input id="os-22"t
                   type="number"
                   min="1"
                   placeholder="Igual à quantidade"
@@ -817,12 +799,9 @@ const ServiceOrder = () => {
                   onChange={(e) => update("qtdCompra", e.target.value)}
                   className="font-mono"
                 />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">
-                  Qtd. Liberada para Personalização
-                </Label>
-                <Input
+              </FormField>
+              <FormField id="os-23" label="Qtd. Liberada para Personalização">
+                <Input id="os-23"t
                   type="number"
                   min="1"
                   placeholder="Igual à quantidade"
@@ -830,25 +809,25 @@ const ServiceOrder = () => {
                   onChange={(e) => update("qtdLiberada", e.target.value)}
                   className="font-mono"
                 />
-              </div>
+              </FormField>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-border">
               <div className="flex items-center justify-between gap-3 bg-muted/30 rounded-lg px-4 py-3">
-                <Label className="text-xs text-muted-foreground">Material de Evento?</Label>
+                <span className="text-xs text-muted-foreground">Material de Evento?</span>
                 <Switch
                   checked={form.materialEvento}
                   onCheckedChange={(v) => update("materialEvento", v)}
                 />
               </div>
               <div className="flex items-center justify-between gap-3 bg-muted/30 rounded-lg px-4 py-3">
-                <Label className="text-xs text-muted-foreground">Aprovar 1ª Peça?</Label>
+                <span className="text-xs text-muted-foreground">Aprovar 1ª Peça?</span>
                 <Switch
                   checked={form.aprovarPrimeiraPeca}
                   onCheckedChange={(v) => update("aprovarPrimeiraPeca", v)}
                 />
               </div>
               <div className="flex items-center justify-between gap-3 bg-muted/30 rounded-lg px-4 py-3">
-                <Label className="text-xs text-muted-foreground">Faz Parte de Kit?</Label>
+                <span className="text-xs text-muted-foreground">Faz Parte de Kit?</span>
                 <Switch
                   checked={form.fazParteKit}
                   onCheckedChange={(v) => update("fazParteKit", v)}
