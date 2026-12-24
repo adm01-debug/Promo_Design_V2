@@ -106,7 +106,7 @@ function BreakdownBar({ label, value, weight }: { label: string; value: number; 
         />
       </div>
       <span className={cn("w-10 text-right font-mono tabular-nums", tone.text)}>{value}</span>
-      <span className="w-8 text-right text-muted-foreground/60">{weight}%</span>
+      <span className="w-8 text-right text-muted-foreground">{weight}%</span>
     </div>
   );
 }

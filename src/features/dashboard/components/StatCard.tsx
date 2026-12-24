@@ -40,7 +40,7 @@ export const StatCard = ({
           <p className="text-caption text-muted-foreground">{label}</p>
         </div>
       </div>
-      {value !== null && <p className="text-caption text-primary/70 mt-2 font-medium">{change}</p>}
+      {value !== null && <p className="text-caption text-primary mt-2 font-medium">{change}</p>}
     </motion.div>
   );
 };

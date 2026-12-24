@@ -860,8 +860,8 @@ const MockupEditor = () => {
                     className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/10 transition-colors rounded"
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <Upload className="w-5 h-5 text-primary/60 mb-1" />
-                    <span className="text-caption text-primary/60 ">Soltar logo aqui</span>
+                    <Upload className="w-5 h-5 text-primary mb-1" />
+                    <span className="text-caption text-primary ">Soltar logo aqui</span>
                   </div>
                 )}
               </div>

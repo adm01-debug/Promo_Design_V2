@@ -935,7 +935,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, nos dois temas: descrições do menu, datas do Histórico do Magic Up, linha de criação e entrega da lista de OS e "4 abertas" no Dashboard com contraste de pelo menos 4,5 para 1. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' 'text-(muted-foreground|sidebar-foreground|foreground|primary)/[0-9]+' src | wc -l` devolve hoje `45` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E030, E032, E033
-- Status: [ ]
+- Status: [x]
 
 <a id="e056"></a>
 

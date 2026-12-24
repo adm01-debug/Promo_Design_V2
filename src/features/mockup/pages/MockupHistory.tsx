@@ -87,7 +87,7 @@ const MockupHistory = () => {
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
                   />
                 ) : (
-                  <Package className="w-10 h-10 text-muted-foreground/30" />
+                  <Package className="w-10 h-10 text-muted-foreground" />
                 )}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:hidden bg-black/40 transition-opacity gap-2">
                   <Button
