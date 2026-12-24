@@ -606,7 +606,7 @@ const MockupEditor = () => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => setShowGrid(!showGrid)}
-                className={`p-2 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
                 title="Grade"
                 aria-pressed={showGrid}
                 aria-label="Alternar grade"
@@ -627,7 +627,6 @@ const MockupEditor = () => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar horizontal"
                 aria-label="Espelhar horizontal"
                 tabIndex={-1}
@@ -638,7 +637,6 @@ const MockupEditor = () => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar vertical"
                 aria-label="Espelhar vertical"
                 tabIndex={-1}
@@ -649,7 +647,6 @@ const MockupEditor = () => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => updatePlacement({ rotation: currentPlacement.rotation + 15 })}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Rotacionar"
                 aria-label="Rotacionar logo"
                 tabIndex={-1}
@@ -668,7 +665,6 @@ const MockupEditor = () => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => setZoom(Math.max(50, zoom - 25))}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Diminuir zoom"
               >
                 <ZoomOut className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -680,7 +676,6 @@ const MockupEditor = () => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => setZoom(Math.min(300, zoom + 25))}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Aumentar zoom"
               >
                 <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />

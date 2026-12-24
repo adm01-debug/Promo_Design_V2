@@ -124,7 +124,7 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setShowGrid(!showGrid)}
-            className={`p-2 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
             title="Grid (G)"
             aria-label={showGrid ? "Esconder grade" : "Mostrar grade"}
             aria-pressed={showGrid}
@@ -135,7 +135,7 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setShowRulers(!showRulers)}
-            className={`p-2 rounded transition-colors ${showRulers ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showRulers ? "bg-primary/10 text-primary" : ""}`}
             title="Réguas (R)"
             aria-label={showRulers ? "Esconder réguas" : "Mostrar réguas"}
             aria-pressed={showRulers}
@@ -146,7 +146,7 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setShowGuides(!showGuides)}
-            className={`p-2 rounded transition-colors ${showGuides ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showGuides ? "bg-primary/10 text-primary" : ""}`}
             title="Guias"
             aria-label={showGuides ? "Esconder guias" : "Mostrar guias"}
             aria-pressed={showGuides}
@@ -167,7 +167,6 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipH: !p.flipH }))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Espelhar Horizontal"
             aria-label="Espelhar Horizontal"
           >
@@ -177,7 +176,6 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipV: !p.flipV }))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Espelhar Vertical"
             aria-label="Espelhar Vertical"
           >
@@ -187,7 +185,6 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, rotation: p.rotation + 15 }))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Rotacionar"
             aria-label="Rotacionar 15 graus"
           >
@@ -206,7 +203,6 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setZoom(Math.max(25, zoom - 25))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Diminuir zoom"
           >
             <ZoomOut className="w-4 h-4 shrink-0" />
@@ -222,7 +218,6 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setZoom(Math.min(400, zoom + 25))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Aumentar zoom"
           >
             <ZoomIn className="w-4 h-4 shrink-0" />
