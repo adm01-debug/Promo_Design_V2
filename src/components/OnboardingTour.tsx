@@ -250,8 +250,7 @@ const OnboardingTour = () => {
                 <Button
                   size="sm"
                   onClick={nextStep}
-                  className="h-8 px-3 text-xs bg-gradient-primary text-primary-foreground hover:opacity-90"
-                >
+                  className="h-8 px-3 text-xs bg-gradient-primary hover:bg-gradient-primary text-primary-foreground hover:opacity-90">
                   {isLast ? (
                     <>
                       <Sparkles className="w-4.5 h-4.5 " />

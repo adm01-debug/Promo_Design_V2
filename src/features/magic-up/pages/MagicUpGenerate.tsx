@@ -214,10 +214,9 @@ const MagicUpGenerate = () => {
                   </Button>
                   <Button
                     size="sm"
-                    className="bg-gradient-primary text-primary-foreground"
+                    className="bg-gradient-primary hover:bg-gradient-primary text-primary-foreground"
                     onClick={handleGenerate}
-                    disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
-                  >
+                    disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}>
                     {enqueueBatch.isPending ? (
                       <Loader2 className="w-4.5 h-4.5 animate-spin" />
                     ) : (

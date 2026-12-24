@@ -125,7 +125,7 @@ const RecipeCard = ({
       <div className="p-3 border-t border-border bg-surface-1 flex gap-2">
         <Button
           size="sm"
-          className="w-full text-xs gap-2 bg-gradient-primary text-primary-foreground"
+          className="w-full text-xs gap-2 bg-gradient-primary hover:bg-gradient-primary text-primary-foreground"
           onClick={() => onRemix(recipe)}
           aria-label={`Remixar receita ${recipe.title}`}
         >

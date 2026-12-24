@@ -136,10 +136,9 @@ const VideoPhotodump = () => {
         {selectedProduct && (
           <Button
             size="sm"
-            className="text-xs gap-2 bg-gradient-accent text-accent-foreground"
+            className="text-xs gap-2 bg-gradient-accent hover:bg-gradient-accent text-accent-foreground"
             onClick={handleGenerate}
-            disabled={isGenerating || selectedScenarios.length === 0}
-          >
+            disabled={isGenerating || selectedScenarios.length === 0}>
             {isGenerating ? (
               <Loader2 className="w-4.5 h-4.5 animate-spin" />
             ) : (
@@ -342,10 +341,9 @@ const VideoPhotodump = () => {
                 </div>
 
                 <Button
-                  className="w-full gap-2 bg-gradient-accent text-accent-foreground h-11"
+                  className="w-full gap-2 bg-gradient-accent hover:bg-gradient-accent text-accent-foreground h-11"
                   onClick={handleGenerate}
-                  disabled={isGenerating || selectedScenarios.length === 0}
-                >
+                  disabled={isGenerating || selectedScenarios.length === 0}>
                   {isGenerating ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (

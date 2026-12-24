@@ -384,8 +384,7 @@ export function AssetUploadDialog({
             <Button
               onClick={handleSubmit}
               disabled={isUploading || entries.length === 0 || !!tagError}
-              className="min-w-32 bg-gradient-primary"
-            >
+              className="min-w-32 bg-gradient-primary hover:bg-gradient-primary">
               {isUploading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" /> Enviando...

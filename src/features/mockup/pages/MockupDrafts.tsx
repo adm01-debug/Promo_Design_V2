@@ -67,7 +67,7 @@ const MockupDrafts = () => {
           </p>
         </div>
         <Link to="/mockup/new">
-          <Button className="bg-gradient-primary text-primary-foreground text-sm">
+          <Button className="bg-gradient-primary hover:bg-gradient-primary text-primary-foreground text-sm">
             Novo Mockup
           </Button>
         </Link>
