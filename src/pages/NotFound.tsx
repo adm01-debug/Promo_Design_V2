@@ -26,7 +26,6 @@ const NotFound = () => {
         <motion.div
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
           className="mb-6"
         >
           <span className="text-4xl font-display font-bold text-gradient-primary leading-10 select-none">

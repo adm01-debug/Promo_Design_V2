@@ -20,6 +20,13 @@ export default {
       },
     },
     extend: {
+      transitionTimingFunction: {
+        DEFAULT: "cubic-bezier(0.22, 1, 0.36, 1)",
+        standard: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      transitionDuration: {
+        250: "250ms",
+      },
       zIndex: {
         base: "10",
         sticky: "20",

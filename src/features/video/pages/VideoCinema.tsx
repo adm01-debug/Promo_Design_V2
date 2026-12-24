@@ -180,7 +180,7 @@ const VideoCinema = () => {
 
       <div className="flex-1 flex overflow-hidden">
         {/* Preview */}
-        <div className="flex-1 bg-black flex items-center justify-center relative overflow-hidden">
+        <div className="flex-1 bg-black flex items-center justify-center relative overflow-hidden isolate">
           <div className="relative w-full max-w-[calc((100dvh-14rem)*1.778)] aspect-video mx-auto">
             <div className="absolute inset-0 rounded-sm overflow-hidden" style={filterStyle}>
               <div
@@ -190,7 +190,7 @@ const VideoCinema = () => {
                 }}
               >
                 {selectedProduct ? (
-                  <div className="absolute inset-0 flex items-center justify-center z-10">
+                  <div className="absolute inset-0 flex items-center justify-center z-base">
                     <motion.img
                       key={`${selectedProduct.id}-${selectedPreset.id}`}
                       src={getProductImageUrl(selectedProduct)}
@@ -206,7 +206,7 @@ const VideoCinema = () => {
                   </div>
                 ) : (
                   <div className="flex items-center justify-center h-full">
-                    <div className="text-center z-10">
+                    <div className="text-center z-base">
                       <motion.div
                         key={selectedPreset.id}
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -224,10 +224,10 @@ const VideoCinema = () => {
                 )}
               </div>
             </div>
-            <div className="absolute inset-0 pointer-events-none z-10" style={vignetteStyle} />
+            <div className="absolute inset-0 pointer-events-none z-base" style={vignetteStyle} />
             {grain && (
               <div
-                className="absolute inset-0 pointer-events-none z-10 opacity-[0.08] mix-blend-overlay"
+                className="absolute inset-0 pointer-events-none z-base opacity-[0.08] mix-blend-overlay"
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
                 }}
@@ -235,11 +235,11 @@ const VideoCinema = () => {
             )}
             {letterbox && (
               <>
-                <div className="absolute top-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-10" />
-                <div className="absolute bottom-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-10" />
+                <div className="absolute top-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-base" />
+                <div className="absolute bottom-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-base" />
               </>
             )}
-            <div className="absolute bottom-4 left-4 z-20 flex items-center gap-3">
+            <div className="absolute bottom-4 left-4 z-sticky flex items-center gap-3">
               {selectedProduct && (
                 <span className="rounded bg-black/70 px-2 py-1 text-xs text-white">
                   {selectedProduct.name}
@@ -248,7 +248,7 @@ const VideoCinema = () => {
             </div>
           </div>
           {products.length > 0 && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-floating flex items-center gap-2 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl">
               <Package className="w-3 h-3 text-white/50 shrink-0" />
               {products.slice(0, 6).map((p, i) => (
                 <button

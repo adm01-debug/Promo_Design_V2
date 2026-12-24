@@ -185,7 +185,7 @@ export default function DamCollectionsPage() {
                       <Button
                         variant="secondary"
                         size="icon"
-                        className="absolute top-2 right-2 z-10 h-7 w-7 bg-background/80 shadow-card"
+                        className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
                         aria-label={`Remover ${a.name} da coleção`}
                         onClick={() => handleToggleAsset(a)}
                       >
@@ -230,7 +230,7 @@ export default function DamCollectionsPage() {
                         <Button
                           variant="secondary"
                           size="icon"
-                          className="absolute top-2 right-2 z-10 h-7 w-7 bg-background/80 shadow-card"
+                          className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
                           aria-label={`Adicionar ${a.name} à coleção`}
                           onClick={() => handleToggleAsset(a)}
                           disabled={addAsset.isPending || removeAsset.isPending}

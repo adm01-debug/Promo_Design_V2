@@ -281,7 +281,6 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
               className={`grid ${columnClasses[gridColumns] || columnClasses[4]} gap-3 sm:gap-4`}
             >
               {recentProjects.map((project, i) => (
@@ -294,7 +293,6 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
               className="flex flex-col gap-3"
             >
               {recentProjects.map((project, i) => (

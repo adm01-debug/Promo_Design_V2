@@ -95,10 +95,12 @@ export function useSaveTechniqueMapEntry() {
     onSuccess: (promoTechnique, { originalTechnique }) => {
       queryClient.invalidateQueries({ queryKey: ["integration-technique-map"] });
       queryClient.invalidateQueries({ queryKey: ["integration-queue"] });
-      toast.success(originalTechnique ? "Mapeamento atualizado" : "Mapeamento criado", { description: `A técnica "${promoTechnique}" agora gera job no Fast Gravações. Reprocesse os eventos presos para reenviar.` })
+      toast.success(originalTechnique ? "Mapeamento atualizado" : "Mapeamento criado", {
+        description: `A técnica "${promoTechnique}" agora gera job no Fast Gravações. Reprocesse os eventos presos para reenviar.`,
+      });
     },
     onError: (error: Error) => {
-      toast.error("Falha ao salvar o mapeamento", { description: techniqueMapErrorMessage(error) })
+      toast.error("Falha ao salvar o mapeamento", { description: techniqueMapErrorMessage(error) });
     },
   });
 }
@@ -125,10 +127,14 @@ export function useDeleteTechniqueMapEntry() {
     onSuccess: (promoTechnique) => {
       queryClient.invalidateQueries({ queryKey: ["integration-technique-map"] });
       queryClient.invalidateQueries({ queryKey: ["integration-queue"] });
-      toast.success("Mapeamento removido", { description: `A técnica "${promoTechnique}" não gera mais job no Fast Gravações.` })
+      toast.success("Mapeamento removido", {
+        description: `A técnica "${promoTechnique}" não gera mais job no Fast Gravações.`,
+      });
     },
     onError: (error: Error) => {
-      toast.error("Falha ao excluir o mapeamento", { description: techniqueMapErrorMessage(error) })
+      toast.error("Falha ao excluir o mapeamento", {
+        description: techniqueMapErrorMessage(error),
+      });
     },
   });
 }

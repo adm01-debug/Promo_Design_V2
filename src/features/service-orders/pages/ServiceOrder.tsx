@@ -497,7 +497,7 @@ const ServiceOrder = () => {
   if (semOrdem) {
     return (
       <div className="bg-background">
-        <div className="sticky top-14 md:top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-3 flex items-center gap-3">
+        <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-6 py-3 flex items-center gap-3">
           <Button
             variant="ghost"
             size="icon"

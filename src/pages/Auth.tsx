@@ -56,7 +56,9 @@ const Auth = () => {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast.success("E-mail enviado", { description: "Verifique sua caixa de entrada para redefinir a senha." })
+        toast.success("E-mail enviado", {
+          description: "Verifique sua caixa de entrada para redefinir a senha.",
+        });
         setMode("login");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -68,7 +70,9 @@ const Auth = () => {
         }
       }
     } catch (error: unknown) {
-      toast.error("Erro", { description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente." })
+      toast.error("Erro", {
+        description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente.",
+      });
     } finally {
       setLoading(false);
     }
@@ -291,8 +295,7 @@ const Auth = () => {
                           const { error } = await lovable.auth.signInWithOAuth("google", {
                             redirect_uri: window.location.origin,
                           });
-                          if (error)
-                            toast.error("Erro", { description: String(error) })
+                          if (error) toast.error("Erro", { description: String(error) });
                         }}
                       >
                         <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" aria-hidden="true">
@@ -324,8 +327,7 @@ const Auth = () => {
                           const { error } = await lovable.auth.signInWithOAuth("apple", {
                             redirect_uri: window.location.origin,
                           });
-                          if (error)
-                            toast.error("Erro", { description: String(error) })
+                          if (error) toast.error("Erro", { description: String(error) });
                         }}
                       >
                         <svg

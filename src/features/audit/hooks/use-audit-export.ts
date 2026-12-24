@@ -31,9 +31,9 @@ export function useAuditExport({
         })),
       );
       downloadCsv(`auditoria-${format(new Date(), "yyyyMMdd-HHmm")}.csv`, csv);
-      toast.success("Exportado", { description: `${all.length} eventos baixados.` })
+      toast.success("Exportado", { description: `${all.length} eventos baixados.` });
     } catch (err) {
-      toast.error("Erro ao exportar", { description: (err as Error).message })
+      toast.error("Erro ao exportar", { description: (err as Error).message });
     } finally {
       setExporting(false);
     }

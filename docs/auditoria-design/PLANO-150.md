@@ -677,7 +677,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: o cartão da lista de clientes tem no box-shadow o valor de --shadow-card e a janela Novo cliente, o de --shadow-elevated, nos dois temas. Comando: `rg -o --no-filename --pcre2 --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '(?<![-a-z])shadow-(sm|md|lg|xl|2xl|elegant|primary/[0-9]+)(?![a-z0-9])' src | wc -l` devolve hoje `61` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e040"></a>
 
@@ -693,7 +693,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 375 e 1366 px: com a janela Novo cliente aberta, o botão de voltar ao topo e a barra do topo do celular ficam atrás do véu; o aviso de salvo aparece por cima da janela; a lista de um campo de seleção aberto dentro da janela aparece por cima dela; o tour fica por cima de avisos, janelas, menu e barras. Comando: `rg -o --no-filename --pcre2 --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' '(?<![-a-z])z-(\[[0-9]+\]|[0-9]+)' src | wc -l` devolve hoje `75` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: E027, E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e041"></a>
 

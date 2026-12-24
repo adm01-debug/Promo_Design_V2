@@ -216,7 +216,7 @@ const MockupCanvas = ({
       {/* Canvas area */}
       <div
         ref={canvasContainerRef}
-        className="flex-1 flex items-center justify-center overflow-auto relative"
+        className="flex-1 flex items-center justify-center overflow-auto relative isolate"
         style={{
           background:
             "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
@@ -229,7 +229,7 @@ const MockupCanvas = ({
       >
         {showRulers && (
           <>
-            <div className="absolute top-0 left-8 right-0 h-6 bg-card/90 border-b border-border z-20 flex items-end overflow-hidden">
+            <div className="absolute top-0 left-8 right-0 h-6 bg-card/90 border-b border-border z-sticky flex items-end overflow-hidden">
               {Array.from({ length: Math.ceil((CANVAS_SIZE * (zoom / 100)) / 20) + 1 }).map(
                 (_, i) => (
                   <div
@@ -243,7 +243,7 @@ const MockupCanvas = ({
                 ),
               )}
             </div>
-            <div className="absolute top-6 left-0 bottom-0 w-6 bg-card/90 border-r border-border z-20 flex flex-col items-end overflow-hidden">
+            <div className="absolute top-6 left-0 bottom-0 w-6 bg-card/90 border-r border-border z-sticky flex flex-col items-end overflow-hidden">
               {Array.from({ length: Math.ceil((CANVAS_SIZE * (zoom / 100)) / 20) + 1 }).map(
                 (_, i) => (
                   <div
@@ -282,7 +282,7 @@ const MockupCanvas = ({
           )}
           {showGrid && (
             <div
-              className="absolute inset-0 pointer-events-none z-5"
+              className="absolute inset-0 pointer-events-none z-base"
               style={{
                 backgroundImage:
                   "linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px)",
@@ -292,8 +292,8 @@ const MockupCanvas = ({
           )}
           {showGuides && (
             <>
-              <div className="absolute top-0 bottom-0 left-1/2 w-px bg-primary/20 pointer-events-none z-5" />
-              <div className="absolute left-0 right-0 top-1/2 h-px bg-primary/20 pointer-events-none z-5" />
+              <div className="absolute top-0 bottom-0 left-1/2 w-px bg-primary/20 pointer-events-none z-base" />
+              <div className="absolute left-0 right-0 top-1/2 h-px bg-primary/20 pointer-events-none z-base" />
             </>
           )}
 

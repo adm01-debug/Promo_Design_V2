@@ -164,7 +164,6 @@ const OnboardingTour = () => {
           width: targetRect.width + 16,
           height: targetRect.height + 16,
         }}
-        transition={{ type: "spring", damping: 25, stiffness: 300 }}
       >
         <div className="absolute inset-0 rounded-xl animate-pulse-glow bg-primary/5" />
       </motion.div>
@@ -181,7 +180,6 @@ const OnboardingTour = () => {
           }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ type: "spring", damping: 25, stiffness: 350 }}
           className="fixed z-tour bg-card border border-border rounded-xl shadow-elevated p-0 overflow-hidden"
           style={{
             top: pos.top,

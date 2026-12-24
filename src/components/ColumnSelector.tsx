@@ -132,10 +132,9 @@ export function ColumnSelector({ value, onChange, className }: ColumnSelectorPro
                   <motion.div
                     layoutId="column-selector-bg"
                     className="absolute inset-1 rounded-md bg-primary shadow-card"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
-                <span className="relative z-10">{opt.icon}</span>
+                <span className="relative z-base">{opt.icon}</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">

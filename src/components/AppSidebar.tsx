@@ -168,14 +168,24 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   const [collapsed, setCollapsedState] = useState(() => (naGaveta ? false : lerRecolhido()));
 
   const [expandedModule, setExpandedModule] = useState<string | null>(() => {
-    const mod = modules.find((m) => itemAtivo(location.pathname, m.children.map((c) => c.path)));
+    const mod = modules.find((m) =>
+      itemAtivo(
+        location.pathname,
+        m.children.map((c) => c.path),
+      ),
+    );
     return mod ? mod.id : null;
   });
   const ativoRef = useRef<HTMLAnchorElement | null>(null);
 
   // Abre o módulo da tela aberta quando a navegação muda de módulo, sem fechar o que a pessoa abriu
   useEffect(() => {
-    const mod = modules.find((m) => itemAtivo(location.pathname, m.children.map((c) => c.path)));
+    const mod = modules.find((m) =>
+      itemAtivo(
+        location.pathname,
+        m.children.map((c) => c.path),
+      ),
+    );
     if (mod) setExpandedModule(mod.id);
   }, [location.pathname]);
 
@@ -335,7 +345,6 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                     id={`submenu-${mod.id}`}
                     role="region"
@@ -367,7 +376,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                                 <motion.span
                                   layoutId="active-child-indicator"
                                   className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-full bg-primary"
-                                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                                  
                                 />
                               )}
                               <child.icon className="w-3.5 h-3.5" aria-hidden="true" />

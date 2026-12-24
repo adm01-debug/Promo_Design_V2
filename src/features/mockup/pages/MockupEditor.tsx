@@ -952,7 +952,6 @@ const MockupEditor = () => {
               initial={{ x: 300, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: 300, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed inset-y-12 right-0 z-floating lg:relative lg:inset-y-0"
             >
               <MockupEditorProvider
