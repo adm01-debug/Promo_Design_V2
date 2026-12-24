@@ -551,7 +551,6 @@ const MagicUpHistory = () => {
                           Favorito
                         </span>
                       )}
-                      )}
                       {item.style && (
                         <span className="inline-flex items-center gap-1 rounded-sm bg-background/90 px-2 py-0.5 text-xs font-medium text-foreground">
                           {item.style}
