@@ -205,7 +205,7 @@ const VideoHistory = () => {
                   </button>
                 </div>
                 <div className="p-3">
-                  <h3 className="text-sm font-display font-semibold text-foreground truncate">
+                  <h3 className="text-sm font-display font-semibold text-foreground line-clamp-2" title={video.name}>
                     {video.name}
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">

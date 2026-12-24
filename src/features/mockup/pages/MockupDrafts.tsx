@@ -170,9 +170,11 @@ const MockupDrafts = () => {
                   )}
                 </div>
                 <div className="p-3">
-                  <h3 className="text-sm font-semibold text-foreground truncate">{draft.name}</h3>
+                  <h3 className="text-sm font-semibold text-foreground line-clamp-2 min-h-10" title={draft.name}>
+                    {draft.name}
+                  </h3>
                   {draft.productName && (
-                    <p className="text-caption text-muted-foreground line-clamp-2">
+                    <p className="text-caption text-muted-foreground line-clamp-2 truncate" title={draft.productName}>
                       {draft.productName}
                     </p>
                   )}

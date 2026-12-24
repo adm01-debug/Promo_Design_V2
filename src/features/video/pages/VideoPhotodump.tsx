@@ -278,7 +278,7 @@ const VideoPhotodump = () => {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-sm font-display font-semibold text-foreground truncate">
+                    <h3 className="text-sm font-display font-semibold text-foreground line-clamp-2" title={selectedProduct.name}>
                       {selectedProduct.name}
                     </h3>
                     <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>

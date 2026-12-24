@@ -419,7 +419,7 @@ const VideoNew = () => {
                               />
                             </div>
                             <div className="p-2 bg-card">
-                              <h3 className="text-xs font-semibold text-foreground truncate">
+                              <h3 className="text-xs font-semibold text-foreground line-clamp-2" title={product.name}>
                                 {product.name}
                               </h3>
                               <p className="text-caption text-muted-foreground truncate">
@@ -478,7 +478,7 @@ const VideoNew = () => {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-sm font-display font-semibold text-foreground truncate">
+                      <h3 className="text-sm font-display font-semibold text-foreground line-clamp-2" title={selectedProduct.name}>
                         {selectedProduct.name}
                       </h3>
                       <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
@@ -669,7 +669,7 @@ const VideoNew = () => {
                       characterAvatar={selectedCharacter}
                     />
                     <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card via-card/80 to-transparent z-30">
-                      <p className="text-xs font-display font-bold text-foreground truncate">
+                      <p className="text-xs font-display font-bold text-foreground line-clamp-2" title={selectedProduct.name}>
                         {selectedProduct.name}
                       </p>
                       <div className="flex items-center gap-2 mt-1">
