@@ -872,71 +872,44 @@ const MockupEditor = () => {
           </div>
 
           <section
-            className="h-[140px] bg-card border-t border-border flex items-center gap-3 px-4 overflow-x-auto shrink-0"
-            aria-label="Navegação rápida de vistas"
+            className={`bg-card border-t border-border flex items-center px-4 shrink-0 ${
+              isMobile ? "h-14 gap-2 overflow-x-auto" : "h-10 gap-2 text-xs"
+            }`}
+            aria-label={isMobile ? "Navegação rápida de vistas" : "Progresso de aprovação"}
           >
-            <nav className="flex items-center gap-3">
-              {VIEWS.map((view) => (
-                <motion.button
-                  key={view.id}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => setActiveView(view.id)}
-                  className={`relative shrink-0 w-[110px] rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden ${activeView === view.id ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/40"}`}
-                  aria-label={`Mudar para vista ${view.label}`}
-                  aria-current={activeView === view.id ? "page" : undefined}
-                >
-                  <div className="aspect-square bg-white flex items-center justify-center relative">
-                    <img
-                      src={productImage}
-                      alt={`Miniatura da vista ${view.label}`}
-                      className="w-full h-full object-contain p-1"
-                      style={{
-                        transform: view.bgRotation ? `rotate(${view.bgRotation}deg)` : undefined,
-                      }}
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/placeholder.svg";
-                      }}
-                    />
-                    <div
-                      className="absolute border border-dashed border-primary/30 bg-primary/5 rounded-sm"
-                      style={{
-                        left: `${view.areaPercent.x}%`,
-                        top: `${view.areaPercent.y}%`,
-                        width: `${view.areaPercent.w}%`,
-                        height: `${view.areaPercent.h}%`,
-                      }}
-                      aria-hidden="true"
-                    />
-                    {approvedViews.has(view.id) && (
-                      <div
-                        className="absolute top-1 right-1 w-5 h-5 rounded-full bg-green-500 flex items-center justify-center shadow"
-                        title="Aprovado"
-                      >
-                        <Check className="w-4 h-4 text-white" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-1.5 bg-card text-center">
-                    <span className="text-caption font-semibold text-foreground">{view.label}</span>
-                  </div>
-                </motion.button>
-              ))}
-            </nav>
-            <div className="shrink-0 w-px h-20 bg-border mx-2" role="separator" />
+            {isMobile && (
+              <nav className="flex items-center gap-2">
+                {VIEWS.map((view) => (
+                  <button
+                    key={view.id}
+                    type="button"
+                    onClick={() => setActiveView(view.id)}
+                    className={`shrink-0 h-11 px-3 text-xs rounded-lg border-2 transition-colors inline-flex items-center gap-1.5 ${
+                      activeView === view.id
+                        ? "border-primary text-foreground"
+                        : "border-border text-muted-foreground hover:border-primary/40"
+                    }`}
+                    aria-label={`Mudar para vista ${view.label}`}
+                    aria-current={activeView === view.id ? "page" : undefined}
+                  >
+                    {view.label}
+                    {approvedViews.has(view.id) && <Check className="h-4 w-4 text-success" />}
+                  </button>
+                ))}
+              </nav>
+            )}
             <div
-              className="shrink-0 flex flex-col items-center justify-center px-4"
+              className={`shrink-0 flex items-center gap-1.5 ${
+                isMobile ? "text-xs text-muted-foreground ml-auto" : "text-xs text-muted-foreground"
+              }`}
               role="status"
               aria-label="Progresso de aprovação"
+              aria-live="polite"
             >
-              <div className="text-caption text-muted-foreground uppercase mb-2">Aprovação</div>
-              <div className="text-2xl font-semibold text-foreground" aria-live="polite">
-                {approvedViews.size}
-                <span className="text-muted-foreground text-lg">/{VIEWS.length}</span>
-              </div>
-              {allApproved && (
-                <span className="text-caption text-green-400 font-semibold mt-1">✓ Completo</span>
-              )}
+              {allApproved && <Check className="h-4 w-4 text-success" aria-hidden="true" />}
+              <span>
+                Aprovação: {approvedViews.size} de {VIEWS.length} vistas
+              </span>
             </div>
           </section>
         </div>
