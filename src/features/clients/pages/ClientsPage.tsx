@@ -365,14 +365,14 @@ const ClientsPage = () => {
               <Label htmlFor="cliente-nome">Nome *</Label>
               <Input
                 value={form.name}
-                onChange={(e) => id="cliente-nome"> id="cliente-nome"> setForm({ ...form, name: e.target.value })}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="cliente-empresa">Empresa</Label>
               <Input
                 value={form.company ?? ""}
-                onChange={(e) => id="cliente-empresa"> id="cliente-empresa"> setForm({ ...form, company: e.target.value })}
+                onChange={(e) => setForm({ ...form, company: e.target.value })}
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -381,7 +381,7 @@ const ClientsPage = () => {
                 <Input
                   type="email"
                   value={form.email ?? ""}
-                  onChange={(e) => id="cliente-e-mail"> id="cliente-e-mail"> setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
@@ -389,7 +389,7 @@ const ClientsPage = () => {
                 <Input
                   inputMode="tel"
                   value={form.phone ?? ""}
-                  onChange={(e) => id="cliente-telefone"> id="cliente-telefone"> setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
+                  onChange={(e) => setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
                 />
               </div>
             </div>
@@ -398,7 +398,7 @@ const ClientsPage = () => {
               <Textarea
                 rows={3}
                 value={form.notes ?? ""}
-                onChange={(e) => id="cliente-observa-es"> id="cliente-observa-es"> setForm({ ...form, notes: e.target.value })}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
               />
             </div>
           </div>

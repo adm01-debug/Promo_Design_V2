@@ -209,9 +209,9 @@ const OrganizationPage = () => {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label>Papel</Label>
+                      <Label htmlFor="convite-papel">Papel</Label>
                       <Select value={inviteRole} onValueChange={(v) => setInviteRole(v as AppRole)}>
-                        <SelectTrigger>
+                        <SelectTrigger id="convite-papel">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
