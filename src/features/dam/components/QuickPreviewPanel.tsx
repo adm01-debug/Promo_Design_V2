@@ -78,7 +78,7 @@ function PanelBody({
   if (!asset) {
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 text-muted-foreground gap-2">
-        <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center">
+        <div className="w-14 h-14 rounded-lg bg-muted flex items-center justify-center">
           <ImageIcon className="w-7 h-7" />
         </div>
         <p className="text-sm font-medium">Prévia rápida</p>

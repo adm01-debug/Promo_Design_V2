@@ -661,7 +661,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order, / e /mockup/history (vazia) a 1366 px, o raio calculado é 8 px em botão, campo e lista, 12 px em cartão, janela e tela vazia, e 4 px na caixa de seleção. Comando: `grep -rhoE 'rounded(-[a-z]+)?-(2xl|3xl|\[[0-9.]+(px|rem)\])' src --include=*.tsx --include=*.ts --exclude=*.test.* --exclude=*.stories.* | wc -l` devolve hoje `36` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e039"></a>
 

@@ -391,7 +391,7 @@ const VideoMoodboard = () => {
             <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
               Preview do Moodboard
             </h3>
-            <div className="rounded-2xl border-2 border-border bg-card p-6">
+            <div className="rounded-lg border-2 border-border bg-card p-6">
               <div className="grid grid-cols-3 gap-4">
                 {/* Tone */}
                 <div className="space-y-2">
