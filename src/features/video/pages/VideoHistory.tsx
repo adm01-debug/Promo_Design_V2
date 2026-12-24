@@ -11,6 +11,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
+import { StatCard } from "@/components/StatCard";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -53,10 +54,12 @@ const VideoHistory = () => {
 
         {/* Analytics Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="rounded-xl border border-border bg-card p-4 flex flex-col justify-center">
-            <p className="text-2xl font-semibold text-foreground">{stats.total}</p>
-            <p className="text-xs text-muted-foreground">Total de Vídeos</p>
-          </div>
+          <StatCard
+            index={0}
+            value={stats.total}
+            label="Total de Vídeos"
+            className="flex flex-col justify-center"
+          />
           <div className="rounded-xl border border-border bg-card p-4">
             <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
               <TrendingUp className="w-4.5 h-4.5 text-primary" /> Atividade
