@@ -93,9 +93,7 @@ export const StatCard = ({
       ) : (
         body
       )}
-      {!inline && tip && (
-        <p className="mt-2 truncate text-caption text-muted-foreground">{tip}</p>
-      )}
+      {!inline && tip && <p className="mt-2 truncate text-caption text-muted-foreground">{tip}</p>}
     </>
   );
 
@@ -121,24 +119,6 @@ export const StatCard = ({
       ) : (
         <div className={base}>{content}</div>
       )}
-    </motion.div>
-  );
-};
-      <div className="flex items-center gap-3">
-        <div className="w-9 h-9sm:w-10 sm:h-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
-          <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between">
-            <p className="text-xl sm:text-2xl font-semibold text-foreground font-display tabular-nums">
-              {value === null ? "—" : count}
-            </p>
-            {value !== null && sparkData && <MiniSparkline data={sparkData} />}
-          </div>
-          <p className="text-caption text-muted-foreground">{label}</p>
-        </div>
-      </div>
-      {value !== null && <p className="text-caption text-primary mt-2 font-medium">{change}</p>}
     </motion.div>
   );
 };

@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { StatCard } from "@/components/StatCard";
 import { HeartPulse, Loader2, RefreshCcw, AlertTriangle } from "lucide-react";
 import { formatBytes } from "@/lib/format";

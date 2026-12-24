@@ -88,99 +88,101 @@ const MockupDrafts = () => {
           />
         </div>
       ) : (
-        <div className="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <StatCard inline label="Rascunhos salvos" value={drafts.length} />
-          <StatCard inline label="Templates" value={templates} />
-          <StatCard inline label="Último salvo" value={lastSaved} />
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          <AnimatePresence>
-            {drafts.map((draft) => (
-              <motion.div
-                key={draft.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-colors"
-              >
-                <div className="aspect-video bg-muted/30 relative flex items-center justify-center overflow-hidden">
-                  {draft.thumbnailUrl ? (
-                    <img
-                      src={draft.thumbnailUrl}
-                      alt={draft.name}
-                      className="w-full h-full object-contain"
-                    />
-                  ) : (
-                    <Package className="w-8 h-8 text-muted-foreground" />
-                  )}
-                  {draft.isTemplate && (
-                    <span className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
-                      <Star className="w-4 h-4 shrink-0" /> Template
-                    </span>
-                  )}
-                </div>
-                <div className="p-4">
-                  <h3
-                    className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
-                    title={draft.name}
-                  >
-                    {draft.name}
-                  </h3>
-                  {draft.productName && (
-                    <p
-                      className="text-caption text-muted-foreground line-clamp-2 truncate"
-                      title={draft.productName}
-                    >
-                      {draft.productName}
-                    </p>
-                  )}
-                  <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
-                    <Clock className="w-4 h-4 shrink-0" />
-                    <span title={formatDateTimeBr(draft.updatedAt)}>
-                      {formatDistanceToNow(new Date(draft.updatedAt), {
-                        addSuffix: true,
-                        locale: ptBR,
-                      })}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1 mt-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 text-xs gap-1"
-                      onClick={() => navigate(`/mockup/new?draft=${draft.id}`)}
-                    >
-                      <Edit3 className="w-4 h-4 shrink-0" /> Editar
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
-                      aria-label="Usar como modelo"
-                      title={draft.isTemplate ? "Deixar de usar como modelo" : "Usar como modelo"}
-                      disabled={isSettingTemplate}
-                      onClick={() => void handleToggleTemplate(draft)}
-                      aria-pressed={draft.isTemplate}
-                    >
-                      <Star
-                        className={`w-4 h-4 ${draft.isTemplate ? "fill-amber-400 text-amber-400" : ""}`}
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <StatCard inline label="Rascunhos salvos" value={drafts.length} />
+            <StatCard inline label="Templates" value={templates} />
+            <StatCard inline label="Último salvo" value={lastSaved} />
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <AnimatePresence>
+              {drafts.map((draft) => (
+                <motion.div
+                  key={draft.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-colors"
+                >
+                  <div className="aspect-video bg-muted/30 relative flex items-center justify-center overflow-hidden">
+                    {draft.thumbnailUrl ? (
+                      <img
+                        src={draft.thumbnailUrl}
+                        alt={draft.name}
+                        className="w-full h-full object-contain"
                       />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-destructive"
-                      aria-label={`Excluir rascunho ${draft.name}`}
-                      title="Excluir rascunho"
-                      onClick={() => setDeleteId(draft.id)}
-                    >
-                      <Trash2 className="w-4 h-4 shrink-0" />
-                    </Button>
+                    ) : (
+                      <Package className="w-8 h-8 text-muted-foreground" />
+                    )}
+                    {draft.isTemplate && (
+                      <span className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
+                        <Star className="w-4 h-4 shrink-0" /> Template
+                      </span>
+                    )}
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                  <div className="p-4">
+                    <h3
+                      className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
+                      title={draft.name}
+                    >
+                      {draft.name}
+                    </h3>
+                    {draft.productName && (
+                      <p
+                        className="text-caption text-muted-foreground line-clamp-2 truncate"
+                        title={draft.productName}
+                      >
+                        {draft.productName}
+                      </p>
+                    )}
+                    <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
+                      <Clock className="w-4 h-4 shrink-0" />
+                      <span title={formatDateTimeBr(draft.updatedAt)}>
+                        {formatDistanceToNow(new Date(draft.updatedAt), {
+                          addSuffix: true,
+                          locale: ptBR,
+                        })}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1 mt-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 text-xs gap-1"
+                        onClick={() => navigate(`/mockup/new?draft=${draft.id}`)}
+                      >
+                        <Edit3 className="w-4 h-4 shrink-0" /> Editar
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        aria-label="Usar como modelo"
+                        title={draft.isTemplate ? "Deixar de usar como modelo" : "Usar como modelo"}
+                        disabled={isSettingTemplate}
+                        onClick={() => void handleToggleTemplate(draft)}
+                        aria-pressed={draft.isTemplate}
+                      >
+                        <Star
+                          className={`w-4 h-4 ${draft.isTemplate ? "fill-amber-400 text-amber-400" : ""}`}
+                        />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 text-destructive"
+                        aria-label={`Excluir rascunho ${draft.name}`}
+                        title="Excluir rascunho"
+                        onClick={() => setDeleteId(draft.id)}
+                      >
+                        <Trash2 className="w-4 h-4 shrink-0" />
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
         </div>
       )}
 
