@@ -222,7 +222,7 @@ export function MaintenancePanel() {
                       <Icon className={`h-4.5 w-4.5 shrink-0 ${meta.className}`} />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="text-caption uppercase h-4 px-1">
+                          <Badge variant="outline" className="uppercase ">
                             {run.source}
                           </Badge>
                           <span className="text-muted-foreground">

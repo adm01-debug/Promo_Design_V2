@@ -732,7 +732,7 @@ const MockupEditor = () => {
                   height: `${currentView.areaPercent.h}%`,
                 }}
               >
-                <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-2 py-0.5 rounded">
+                <span className="absolute -top-5 left-0 whitespace-nowrap text-primary bg-primary/10 px-2 .5 rounded">
                   {currentView.label}
                 </span>
                 <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">

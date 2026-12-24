@@ -128,7 +128,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                           })}
                         </span>
                         {row.applied && (
-                          <Badge className="h-5 px-2 gap-1 text-caption bg-primary/20 text-primary border-primary/30">
+                          <Badge className="px-2 gap-1 bg-primary/20 text-primary border-primary/30">
                             <Check className="w-4 h-4 shrink-0" /> Aplicada
                           </Badge>
                         )}
@@ -172,9 +172,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                   {/* Inputs */}
                   <div className="text-caption text-muted-foreground">
                     <b className="text-foreground">Inputs:</b>{" "}
-                    <code className="text-caption bg-muted/50 px-1 py-0.5 rounded">
-                      {JSON.stringify(row.inputs)}
-                    </code>
+                    <code className="bg-muted/50 .5 rounded">{JSON.stringify(row.inputs)}</code>
                   </div>
 
                   {/* Diff por seção */}

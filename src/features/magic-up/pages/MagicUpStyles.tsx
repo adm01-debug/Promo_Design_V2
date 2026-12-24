@@ -112,7 +112,7 @@ const MagicUpStyles = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Estilos — Magic Up
           </h1>
-          <span className="text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
             {styles.length}
           </span>
         </div>

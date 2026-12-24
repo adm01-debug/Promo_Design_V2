@@ -218,7 +218,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
-              Copiar URL <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">C</kbd>
+              Copiar URL <kbd className="ml-1 rounded bg-muted font-mono">C</kbd>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
@@ -236,8 +236,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
-              Baixar arquivo{" "}
-              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">D</kbd>
+              Baixar arquivo <kbd className="ml-1 rounded bg-muted font-mono">D</kbd>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
@@ -254,8 +253,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
-              Abrir detalhes{" "}
-              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">Enter</kbd>
+              Abrir detalhes <kbd className="ml-1 rounded bg-muted font-mono">Enter</kbd>
             </TooltipContent>
           </Tooltip>
         </div>

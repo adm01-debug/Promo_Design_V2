@@ -201,7 +201,7 @@ export function PdfPageSelectorDialog({
                       ) : (
                         <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
                       )}
-                      <span className="absolute bottom-0 left-0 right-0 bg-background/80 text-caption px-1 py-0.5 text-center tabular-nums">
+                      <span className="absolute bottom-0 left-0 right-0 bg-background/80 .5 text-center tabular-nums">
                         {p}
                         {isPrimary && " ★"}
                       </span>

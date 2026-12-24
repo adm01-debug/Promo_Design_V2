@@ -262,9 +262,7 @@ const ServiceOrderDashboard = () => {
                             {o.clientName} • {formatDateBr(o.deliveryDate)}
                           </p>
                         </div>
-                        <span
-                          className={`text-caption font-medium px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}
-                        >
+                        <span className={`font-medium px-2 .5 rounded-full ${cfg.bg} ${cfg.color}`}>
                           {cfg.label}
                         </span>
                       </Link>

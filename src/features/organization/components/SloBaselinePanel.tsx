@@ -93,7 +93,7 @@ export function SloBaselinePanel() {
         <h3 className="text-section font-semibold flex items-center gap-2">
           <Gauge className="h-4 w-4 text-muted-foreground" /> SLO — regressão de p95
           {anyCritical && (
-            <Badge variant="destructive" className="text-caption h-5 px-2">
+            <Badge variant="destructive" className="px-2">
               Regressão detectada
             </Badge>
           )}
@@ -154,7 +154,7 @@ export function SloBaselinePanel() {
               <Card key={r.source} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs truncate">{SOURCE_LABELS[r.source] ?? r.source}</span>
-                  <Badge variant="outline" className={`text-caption h-5 px-2 ${meta.className}`}>
+                  <Badge variant="outline" className={`px-2 ${meta.className}`}>
                     {meta.label}
                   </Badge>
                 </div>

@@ -302,7 +302,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                           </span>
                         )}
                         {log.durationMs !== undefined && (
-                          <Badge variant="outline" className="h-5 px-2 text-caption">
+                          <Badge variant="outline" className="px-2">
                             {log.durationMs}ms
                           </Badge>
                         )}

@@ -234,7 +234,7 @@ const EditorRightPanel = () => {
         </div>
         {technique && (
           <span
-            className="inline-block text-caption text-primary mt-2 bg-primary/10 px-2 py-0.5 rounded"
+            className="inline-block text-primary mt-2 bg-primary/10 px-2 .5 rounded"
             aria-label={`Técnica: ${technique}`}
           >
             {technique}
@@ -755,7 +755,7 @@ const EditorRightPanel = () => {
                 <button
                   key={s}
                   onClick={() => setExportScale(s)}
-                  className={`px-1 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
+                  className={`py-1 rounded transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
                 >
                   {s}x
                 </button>
@@ -813,7 +813,7 @@ const EditorRightPanel = () => {
                       <button
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
-                        className={`h-8 px-1 rounded text-caption uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
+                        className={`h-8 rounded uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}
                       </button>

@@ -81,10 +81,7 @@ export function MonthlyGrowthPanel() {
                     />
                   )}
                   <span className="font-mono text-muted-foreground truncate">{g.table}</span>
-                  <Badge
-                    variant="outline"
-                    className={`${meta.color} text-caption h-4 px-1 shrink-0`}
-                  >
+                  <Badge variant="outline" className={`${meta.color} shrink-0`}>
                     {meta.label}
                   </Badge>
                 </div>

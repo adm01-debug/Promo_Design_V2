@@ -249,7 +249,7 @@ const VideoNew = () => {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-caption text-muted-foreground uppercase px-1 sm:px-2 py-0.5 rounded bg-surface-2 border border-border">
+          <span className="text-muted-foreground uppercase sm:px-2 .5 rounded bg-surface-2 border border-border">
             {aspectRatio}
           </span>
         </div>
@@ -262,7 +262,7 @@ const VideoNew = () => {
             <Sparkles className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
               <span className="text-caption text-muted-foreground uppercase">Remix:</span>
-              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-foreground font-medium">
+              <span className="px-2 .5 rounded-full bg-accent/10 text-foreground font-medium">
                 {remixRecipe.title}
               </span>
               <span className="text-caption text-muted-foreground">{remixRecipe.description}</span>
@@ -281,17 +281,17 @@ const VideoNew = () => {
             <div className="flex-1 flex items-center gap-2 flex-wrap">
               <span className="text-caption text-muted-foreground uppercase">Moodboard:</span>
               {moodboard.tone && (
-                <span className="text-caption px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
+                <span className="px-2 .5 rounded-full bg-primary/10 text-primary font-medium">
                   {TONE_LABELS[moodboard.tone]}
                 </span>
               )}
               {moodboard.palette && (
-                <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-foreground font-medium">
+                <span className="px-2 .5 rounded-full bg-secondary/10 text-foreground font-medium">
                   {PALETTE_LABELS[moodboard.palette]}
                 </span>
               )}
               {moodboard.scenes.length > 0 && (
-                <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-foreground font-medium">
+                <span className="px-2 .5 rounded-full bg-accent/10 text-foreground font-medium">
                   {moodboard.scenes.length} cenário{moodboard.scenes.length > 1 ? "s" : ""}
                 </span>
               )}
@@ -315,10 +315,10 @@ const VideoNew = () => {
             <Film className="w-4 h-4 text-secondary shrink-0" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
               <span className="text-caption text-muted-foreground uppercase">Cinema:</span>
-              <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-foreground font-medium">
+              <span className="px-2 .5 rounded-full bg-secondary/10 text-foreground font-medium">
                 {cinema.presetLabel}
               </span>
-              <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-foreground font-medium">
+              <span className="px-2 .5 rounded-full bg-accent/10 text-foreground font-medium">
                 {cinema.lightingLabel}
               </span>
               {cinema.letterbox && (
@@ -684,12 +684,10 @@ const VideoNew = () => {
                       </div>
                     </div>
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-floating">
-                      <span className="text-caption text-muted-foreground bg-surface-1/80 px-2 py-0.5 rounded">
+                      <span className="text-muted-foreground bg-surface-1/80 px-2 .5 rounded">
                         {creationMode === "template" ? selectedTemplateMeta?.name : "IA Gen"}
                       </span>
-                      <span className="text-caption text-primary bg-surface-1/80 px-2 py-0.5 rounded">
-                        PREVIEW
-                      </span>
+                      <span className="text-primary bg-surface-1/80 px-2 .5 rounded">PREVIEW</span>
                     </div>
                   </div>
                 </div>

@@ -287,7 +287,7 @@ export function HealthDashboardPanel() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold">{s.label}</span>
-                        <Badge variant="outline" className={`${meta.color} text-caption h-4 px-1`}>
+                        <Badge variant="outline" className={`${meta.color} `}>
                           {meta.label}
                         </Badge>
                       </div>

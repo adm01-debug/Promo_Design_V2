@@ -271,10 +271,7 @@ export function MaintenanceFailuresPanel() {
                               <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                             )}
                             <Icon className={`h-4.5 w-4.5 shrink-0 ${meta.className}`} />
-                            <Badge
-                              variant="outline"
-                              className="text-caption uppercase font-mono h-4 px-1 shrink-0"
-                            >
+                            <Badge variant="outline" className="uppercase font-mono shrink-0">
                               {SOURCE_LABELS[f.source] ?? f.source}
                             </Badge>
                             <span className="text-muted-foreground truncate">

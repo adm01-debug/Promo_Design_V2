@@ -150,7 +150,7 @@ const VideoMoodboard = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Moodboard Creator
           </h1>
-          <span className="text-caption text-muted-foreground bg-surface-2 px-1 sm:px-2 sm:py-0.5 leading-[14px] sm:leading-4 rounded border border-border">
+          <span className="text-muted-foreground bg-surface-2 sm:px-2 sm:.5 leading-[14px] sm:leading-4 rounded border border-border">
             Inspirado no Higgsfield
           </span>
         </div>
@@ -486,7 +486,7 @@ const VideoMoodboard = () => {
                     {keywords.map((kw, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-caption font-medium"
+                        className="px-2 .5 rounded-full bg-primary/10 text-primary font-medium"
                       >
                         {kw}
                       </span>

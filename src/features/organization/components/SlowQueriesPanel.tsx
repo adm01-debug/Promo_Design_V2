@@ -120,10 +120,7 @@ export function SlowQueriesPanel() {
               <Card key={i} className="p-2 text-xs space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Badge
-                      variant="outline"
-                      className={`${meta.color} text-caption h-4 px-1 shrink-0`}
-                    >
+                    <Badge variant="outline" className={`${meta.color} shrink-0`}>
                       {meta.label}
                     </Badge>
                     <span className="font-mono text-muted-foreground text-caption">#{i + 1}</span>

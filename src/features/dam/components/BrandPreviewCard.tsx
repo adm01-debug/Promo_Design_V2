@@ -85,7 +85,7 @@ export function BrandPreviewCard({
                     <TooltipContent>
                       {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}
                       :1 · vs preto {formatNumberBr(w.ratioBlack, 2)}:1
-                      <span className="mt-1 block text-caption leading-none px-1 text-muted-foreground">
+                      <span className="mt-1 block leading-none text-muted-foreground">
                         contraste {formatNumberBr(w.ratioWhite, 2)}:1
                       </span>
                     </TooltipContent>
