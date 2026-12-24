@@ -90,7 +90,7 @@ export default function DamTrashPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-title font-semibold flex items-center gap-2">
             <Trash2 className="w-6 h-6" />
@@ -100,42 +100,9 @@ export default function DamTrashPage() {
             Assets arquivados aguardando restauração ou exclusão definitiva
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Badge variant="secondary">{total} arquivado(s)</Badge>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!hasSelection}
-            onClick={() => setSelectedIds(new Set())}
-          >
-            Limpar seleção ({selectedIds.size})
-          </Button>
-          <Button
-            size="sm"
-            disabled={!hasSelection || !canDelete || restoreMany.isPending}
-            onClick={handleRestoreSelected}
-          >
-            {restoreMany.isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-            ) : (
-              <ArchiveRestore className="w-4 h-4 mr-2" />
-            )}
-            Restaurar selecionados
-          </Button>
-          <Button
-            variant="destructive"
-            size="sm"
-            disabled={!hasSelection || !canDelete || purgeMany.isPending}
-            onClick={handlePurgeSelected}
-          >
-            {purgeMany.isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-            ) : (
-              <Trash2 className="w-4 h-4 mr-2" />
-            )}
-            Excluir definitivamente
-          </Button>
-        </div>
+        <Badge variant="secondary" className="whitespace-nowrap">
+          {total} {total === 1 ? "arquivo" : "arquivos"}
+        </Badge>
       </header>
 
       <div className="flex-1 min-w-[240px] max-w-md">
@@ -169,13 +136,45 @@ export default function DamTrashPage() {
         )
       ) : (
         <>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 min-h-9 text-sm text-muted-foreground">
             <Checkbox
               checked={allSelected}
               onCheckedChange={toggleAll}
               aria-label="Selecionar todos os arquivados da página"
             />
             <span>Selecionar página ({assets.length})</span>
+            {hasSelection && (
+              <div className="ml-auto flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" onClick={() => setSelectedIds(new Set())}>
+                  Limpar seleção ({selectedIds.size})
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={!canDelete || restoreMany.isPending}
+                  onClick={handleRestoreSelected}
+                >
+                  {restoreMany.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <ArchiveRestore className="w-4 h-4 mr-2" />
+                  )}
+                  Restaurar selecionados
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  disabled={!canDelete || purgeMany.isPending}
+                  onClick={handlePurgeSelected}
+                >
+                  {purgeMany.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <Trash2 className="w-4 h-4 mr-2" />
+                  )}
+                  Excluir definitivamente
+                </Button>
+              </div>
+            )}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {assets.map((a) => (
@@ -185,10 +184,14 @@ export default function DamTrashPage() {
                     checked={selectedIds.has(a.id)}
                     onCheckedChange={() => toggleOne(a.id)}
                     aria-label={`Selecionar ${a.name}`}
-                    className="absolute top-2 left-2 z-base bg-background/80"
+                    className="absolute top-2 left-2 z-base h-5 w-5 bg-background"
                   />
                 )}
-                <AssetCard asset={a} onClick={() => setDetail(a)} />
+                <AssetCard
+                  asset={a}
+                  onClick={() => setDetail(a)}
+                  badgeClassName={canDelete ? "left-9" : undefined}
+                />
               </div>
             ))}
           </div>

@@ -23,12 +23,16 @@ const MagicUpHistoryDetail = ({
     initial={{ width: 0, opacity: 0 }}
     animate={{ width: 280, opacity: 1 }}
     exit={{ width: 0, opacity: 0 }}
-    className="bg-surface-1 border-l border-border flex flex-col overflow-hidden shrink-0"
+    className="bg-surface-1 border-l border-border flex flex-col overflow-hidden shrink-0 max-md:fixed max-md:inset-0 max-md:z-overlay max-md:!w-full max-md:border-l-0"
   >
     <div className="p-4 border-b border-border flex items-center justify-between">
       <h3 className="text-caption text-muted-foreground uppercase tracking-wider">Detalhes</h3>
-      <button onClick={onClose} className="p-1 rounded text-muted-foreground hover:text-foreground">
-        <X className="w-3.5 h-3.5" />
+      <button
+        onClick={onClose}
+        aria-label="Fechar detalhes"
+        className="inline-flex h-8 w-8 items-center justify-center rounded text-muted-foreground hover:text-foreground max-md:h-11 max-md:w-11"
+      >
+        <X className="h-4 w-4" />
       </button>
     </div>
     <div className="flex-1 overflow-auto">

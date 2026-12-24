@@ -13,6 +13,7 @@ interface AssetCardProps {
   onHoverEnd?: () => void;
   isQuickActive?: boolean;
   onRestore?: (asset: Asset) => void;
+  badgeClassName?: string;
 }
 
 export function AssetCard({
@@ -22,6 +23,7 @@ export function AssetCard({
   onHoverEnd,
   isQuickActive,
   onRestore,
+  badgeClassName,
 }: AssetCardProps) {
   return (
     <Card
@@ -38,7 +40,10 @@ export function AssetCard({
     >
       <div className="relative aspect-[4/3] bg-muted">
         <AssetThumbnail asset={asset} className="w-full h-full" />
-        <Badge variant="secondary" className="absolute top-2 left-2 capitalize">
+        <Badge
+          variant="secondary"
+          className={cn("absolute top-2 left-2 capitalize", badgeClassName)}
+        >
           {asset.asset_type}
         </Badge>
         {asset.version > 1 && (
