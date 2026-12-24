@@ -437,8 +437,8 @@ const Settings = () => {
                     Autenticação de Dois Fatores (2FA)
                   </h4>
                   <Badge
-                    variant={isMfaStrong ? "default" : "outline"}
-                    className={`text-caption ${isMfaStrong ? "bg-success" : "text-muted-foreground border-dashed"}`}
+                    variant={isMfaStrong ? "success" : "outline"}
+                    className={`text-caption ${isMfaStrong ? "" : "text-muted-foreground border-dashed"}`}
                   >
                     {isMfaStrong ? "Ativado" : "Recomendado"}
                   </Badge>

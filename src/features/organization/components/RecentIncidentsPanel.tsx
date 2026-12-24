@@ -73,9 +73,9 @@ const EVENT_TONE: Record<string, string> = {
   replication_slot_alert: "bg-warning/15 text-warning border-warning/30",
   maintenance_failure: "bg-destructive/15 text-destructive border-destructive/30",
   maintenance_failure_critical: "bg-destructive/25 text-destructive border-destructive/40",
-  slo_regression: "bg-accent/15 text-accent border-accent/30",
+  slo_regression: "bg-destructive/15 text-destructive border-destructive/30",
   lock_alert: "bg-destructive/15 text-destructive border-destructive/30",
-  connection_saturation_alert: "bg-accent/15 text-accent border-accent/30",
+  connection_saturation_alert: "bg-warning/15 text-warning border-warning/30",
   idle_in_txn_alert: "bg-warning/15 text-warning border-warning/30",
 };
 
