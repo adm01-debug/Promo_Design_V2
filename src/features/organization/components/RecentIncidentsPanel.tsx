@@ -252,7 +252,12 @@ export function RecentIncidentsPanel() {
                         >
                           {EVENT_LABELS[row.event_type] ?? row.event_type}
                         </Badge>
-                        {!row.read && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                        {!row.read && (
+                          <>
+                            <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
+                            <span className="sr-only">Não lido</span>
+                          </>
+                        )}
                         <span className="text-xs text-muted-foreground">
                           {formatDistanceToNow(parseISO(row.created_at), {
                             addSuffix: true,
@@ -261,7 +266,9 @@ export function RecentIncidentsPanel() {
                         </span>
                       </div>
                       {row.product_name && (
-                        <p className="text-xs text-foreground/90 mt-1 line-clamp-1">
+                        <p
+                          className={`mt-1 line-clamp-1 text-xs text-foreground/90 ${row.read ? "" : "font-semibold"}`}
+                        >
                           {row.product_name}
                         </p>
                       )}
