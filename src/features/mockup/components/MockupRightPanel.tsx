@@ -581,13 +581,19 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <FormField id="mockup-formato" label="Formato">
           <div id="mockup-formato" className="grid grid-cols-3 gap-1">
             {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
-              <button
+              <Button
+                key={fmt}
+                variant="outline"
+                size="xs"
+                onClick={() => setExportFormat(fmt)}
+                aria-pressed={exportFormat === fmt}
+                className={`px-2 uppercase ${exportFormat === fmt ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                 key={fmt}
                 onClick={() => setExportFormat(fmt)}
                 className={`px-2 py-1 rounded text-caption uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {fmt}
-              </button>
+              </Button>
             ))}
           </div>
         </FormField>
