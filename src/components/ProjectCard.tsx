@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MoreHorizontal, Clock, Eye, Star, Copy } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,19 +30,15 @@ const ProjectCard = ({
   path,
 }: ProjectCardProps) => {
   const [fav, setFav] = useState(false);
-  const navigate = useNavigate();
-
-  const handleClick = () => {
-    if (path) navigate(path);
-  };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="group relative rounded-xl overflow-hidden bg-card border border-border hover:border-glow shadow-card hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer"
-      onClick={handleClick}
+      className={`group relative rounded-xl overflow-hidden bg-card border border-border hover:border-glow shadow-card hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200${
+        path ? "" : " opacity-100"
+      }`}
     >
       {/* Thumbnail */}
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
@@ -56,12 +52,9 @@ const ProjectCard = ({
 
         {/* Favorite */}
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setFav(!fav);
-          }}
+          onClick={() => setFav(!fav)}
           aria-label={fav ? "Remover dos favoritos" : "Adicionar aos favoritos"}
-          className="absolute top-2 right-2 p-1.5 rounded-md glass opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+          className="absolute top-2 right-2 z-base p-1.5 rounded-md glass opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
         >
           <Star
             className={`w-4.5 h-4.5 transition-colors ${fav ? "fill-yellow-400 text-yellow-400" : "text-foreground"}`}
@@ -69,24 +62,22 @@ const ProjectCard = ({
         </button>
 
         {/* Hover Actions */}
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0">
+        <div className="absolute bottom-3 left-3 right-3 z-base flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0">
           <span className="px-2.5 py-1 rounded-md bg-gradient-primary text-primary-foreground text-xs font-semibold">
             Abrir
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                onClick={(e) => e.stopPropagation()}
                 aria-label="Mais opções"
-                className="p-1.5 rounded-md glass text-foreground hover:bg-surface-3"
+                className="pointer-events-auto p-1.5 rounded-md glass text-foreground hover:bg-surface-3"
               >
                 <MoreHorizontal className="w-4 h-4 shrink-0" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40">
               <DropdownMenuItem
-                onClick={(e) => {
-                  e.stopPropagation();
+                onClick={() => {
                   navigator.clipboard.writeText(title);
                   toast.success("Nome copiado!");
                 }}
@@ -101,12 +92,22 @@ const ProjectCard = ({
       {/* Info */}
       <div className="p-4">
         <div className="flex items-start justify-between mb-1">
-          <h3
-            className="font-display font-semibold text-foreground text-sm truncate pr-2"
-            title={title}
-          >
-            {title}
-          </h3>
+          {path ? (
+            <Link
+              to={path}
+              className="font-display font-semibold text-foreground text-sm truncate pr-2 after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+              title={title}
+            >
+              {title}
+            </Link>
+          ) : (
+            <h3
+              className="font-display font-semibold text-foreground text-sm truncate pr-2"
+              title={title}
+            >
+              {title}
+            </h3>
+          )}
         </div>
         <span className="text-xs text-primary uppercase tracking-wider">{category}</span>
         <div className="flex items-center gap-3 mt-3 text-muted-foreground">

@@ -862,7 +862,7 @@ const EditorRightPanel = () => {
         </div>
 
         <div className="space-y-2 pt-2">
-          <Button className="w-full gap-2 text-xs" onClick={handleExportPdf}>
+          <Button variant="outline" className="w-full gap-2 text-xs" onClick={handleExportPdf}>
             <Printer className="w-4.5 h-4.5" /> PDF de aprovação
           </Button>
           <Button
