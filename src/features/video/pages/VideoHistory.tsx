@@ -10,6 +10,7 @@ import { resolveVideoUrl } from "../lib/video-url";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { SearchField } from "@/components/SearchField";
+import { CHART_COLORS } from "@/lib/chart-colors";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -39,12 +40,6 @@ const VideoHistory = () => {
   };
 
   const pieData = Object.entries(stats.byFormat).map(([name, value]) => ({ name, value }));
-  const COLORS = [
-    "hsl(var(--primary))",
-    "hsl(var(--secondary))",
-    "hsl(var(--accent))",
-    "hsl(var(--muted))",
-  ];
 
   return (
     <div className="p-6 max-w-6xl">
@@ -95,7 +90,10 @@ const VideoHistory = () => {
                       stroke="none"
                     >
                       {pieData.map((_, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        <Cell
+                          key={`cell-${index}`}
+                          fill={CHART_COLORS[index % CHART_COLORS.length]}
+                        />
                       ))}
                     </Pie>
                   </PieChart>

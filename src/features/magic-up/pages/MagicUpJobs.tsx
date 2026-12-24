@@ -35,7 +35,7 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
   > = {
     queued: {
       label: "Na fila",
-      className: "bg-amber-500/10 text-amber-500 border-amber-500/30",
+      className: "bg-warning/10 text-warning border-warning/30",
       Icon: Clock,
     },
     processing: {
@@ -45,12 +45,12 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
     },
     done: {
       label: "Concluído",
-      className: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
+      className: "bg-success/10 text-success border-success/30",
       Icon: CheckCircle2,
     },
     failed: {
       label: "Falhou",
-      className: "bg-red-500/10 text-red-500 border-red-500/30",
+      className: "bg-destructive/10 text-destructive border-destructive/30",
       Icon: XCircle,
     },
     cancelled: {
@@ -222,7 +222,7 @@ const MagicUpJobs = () => {
                     </p>
                   )}
                   {job.error_message && (
-                    <p className="text-caption leading-[18px] text-red-500 mt-1 flex items-center gap-1">
+                    <p className="text-caption leading-[18px] text-destructive mt-1 flex items-center gap-1">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       {job.error_message}
                     </p>

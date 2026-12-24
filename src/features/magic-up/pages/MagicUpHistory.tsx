@@ -41,14 +41,7 @@ import {
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
 import { SearchField } from "@/components/SearchField";
-
-const CHART_COLORS = [
-  "hsl(190, 95%, 55%)",
-  "hsl(260, 60%, 60%)",
-  "hsl(330, 80%, 60%)",
-  "hsl(38, 92%, 50%)",
-  "hsl(152, 60%, 45%)",
-];
+import { CHART_COLORS } from "@/lib/chart-colors";
 
 const MagicUpHistory = () => {
   const { items, toggleFavorite, deleteItem } = useMagicUpHistory();
