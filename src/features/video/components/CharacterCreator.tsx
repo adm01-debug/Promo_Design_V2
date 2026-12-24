@@ -75,9 +75,7 @@ const CharacterCreator = ({
       />
     </div>
     <div>
-      <Label htmlFor="personagem-estilo-visual" className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
-        Estilo Visual
-      </Label>
+      <p id="personagem-estilo-visual" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Estilo Visual</p>
       <div className="grid grid-cols-3 gap-2">
         {styles.map((style) => (
           <button
@@ -93,9 +91,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <Label htmlFor="personagem-tra-os-de-personalidade" className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
-        Traços de Personalidade
-      </Label>
+      <p id="personagem-tra-os-de-personalidade" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Traços de Personalidade</p>
       <div className="flex gap-2 flex-wrap">
         {traitOptions.map((trait) => (
           <FilterChip
@@ -109,9 +105,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <Label htmlFor="personagem-figurinos" className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
-        Figurinos
-      </Label>
+      <p id="personagem-figurinos" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Figurinos</p>
       <div className="flex gap-2 flex-wrap">
         {outfitOptions.map((outfit) => (
           <FilterChip
@@ -125,9 +119,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
-      <Label htmlFor="personagem-poses-com-produto" className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
-        Poses com Produto
-      </Label>
+      <p id="personagem-poses-com-produto" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Poses com Produto</p>
       <div className="flex gap-2 flex-wrap">
         {poseOptions.map((pose) => (
           <FilterChip

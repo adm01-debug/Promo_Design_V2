@@ -380,7 +380,7 @@ const MagicUpHistory = () => {
                     value={filterProduct || "todos"}
                     onValueChange={(v) => setFilterProduct(v === "todos" ? null : v)}
                   >
-                    <SelectTrigger className="min-w-[180px]" aria-label="Filtrar por produto">
+                    <SelectTrigger className="min-w-[180px]" aria-label="Filtrar por produto" id="historico-produto">
                       <SelectValue placeholder="Todos os produtos" />
                     </SelectTrigger>
                     <SelectContent>
@@ -398,7 +398,7 @@ const MagicUpHistory = () => {
                     Data início
                   </Label>
                   <Popover>
-                    <PopoverTrigger asChild>
+                    <PopoverTrigger asChild id="historico-data-in-cio">
                       <Button
                         variant="outline"
                         size="sm"
@@ -427,7 +427,7 @@ const MagicUpHistory = () => {
                     Data fim
                   </Label>
                   <Popover>
-                    <PopoverTrigger asChild>
+                    <PopoverTrigger asChild id="historico-data-fim">
                       <Button
                         variant="outline"
                         size="sm"

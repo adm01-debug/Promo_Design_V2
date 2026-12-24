@@ -59,7 +59,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
           <Input
             placeholder="Nome, descrição, tag..."
             value={state.search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => id="filtro-buscar"> setSearch(e.target.value)}
             className="h-9"
           />
           {state.search.trim().length > 0 && state.search.trim().length < MIN_SEARCH_LENGTH && (
@@ -102,7 +102,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
             value={state.clientId}
             onValueChange={(v) => setClientId(v as typeof state.clientId)}
           >
-            <SelectTrigger className="h-9">
+            <SelectTrigger className="h-9" id="filtro-tipo"><SelectTrigger className="h-9" id="filtro-cliente">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -120,7 +120,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
         <div className="space-y-1">
           <Label htmlFor="filtro-ordena-o" className="text-xs text-muted-foreground">Ordenação</Label>
           <Select value={state.sort} onValueChange={(v) => setSort(v as typeof state.sort)}>
-            <SelectTrigger className="h-9">
+            <SelectTrigger className="h-9" id="filtro-ordena-o">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -319,7 +319,7 @@ export function AssetUploadDialog({
                   onValueChange={(v) => setAssetType(v as AssetType)}
                   disabled={isUploading || isVersionMode}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="asset-tipo-de-asset">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -337,7 +337,7 @@ export function AssetUploadDialog({
                   onValueChange={(v) => setClientId(v === "none" ? null : v)}
                   disabled={isUploading || isVersionMode}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="asset-cliente-projeto-opcional">
                     <SelectValue placeholder="Selecione um cliente" />
                   </SelectTrigger>
                   <SelectContent>
@@ -363,7 +363,7 @@ export function AssetUploadDialog({
                 onChange={setTags}
                 suggestions={tagSuggestions}
                 maxTags={MAX_TAGS}
-              />
+               id="asset-tags" />
               <AssetUploadAutoSuggestions
                 suggestions={autoSuggestions}
                 onAddTag={addAutoTag}

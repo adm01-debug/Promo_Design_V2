@@ -175,7 +175,7 @@ export function SnapshotHistoryDialog() {
                 setPage(1);
               }}
             >
-              <SelectTrigger className="w-[220px] h-9">
+              <SelectTrigger className="w-[220px] h-9" id="historico-tabela">
                 <SelectValue placeholder="Todas as tabelas" />
               </SelectTrigger>
               <SelectContent>
@@ -194,7 +194,7 @@ export function SnapshotHistoryDialog() {
             <Input
               type="date"
               value={fromDate}
-              onChange={(e) => {
+              onChange={(e) => id="historico-de"> {
                 setFromDate(e.target.value);
                 setPage(1);
               }}
@@ -207,7 +207,7 @@ export function SnapshotHistoryDialog() {
             <Input
               type="date"
               value={toDate}
-              onChange={(e) => {
+              onChange={(e) => id="historico-at"> {
                 setToDate(e.target.value);
                 setPage(1);
               }}
