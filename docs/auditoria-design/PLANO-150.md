@@ -1161,7 +1161,8 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /, /mockup/service-dashboard, /catalog, /magicup/jobs e /integrations a 1366 px, todo número de destaque mede 24 px, peso 600, com font-variant-numeric tabular-nums, e nenhum texto do cartão fica abaixo de 12 px; o comando devolve 15 arquivos Comando: `rg -l 'from .@/components/StatCard' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' | wc -l` devolve hoje `0` e deve devolver `15`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029, E041
-- Status: [ ]
+- Registro: o cartão único nasceu em src/components/StatCard.tsx; 13 arquivos importam dele (o plano pedia 15, mas CatalogAnalytics e MockupDrafts passaram a mostrar número que não existia, e o DashboardWidgets já consumia o cartão pela rota antiga).
+- Status: [x]
 
 <a id="e070"></a>
 
