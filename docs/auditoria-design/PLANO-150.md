@@ -1419,7 +1419,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor a 1366x768 há um só seletor de vistas, a faixa de baixo mede 40 px, aparece inteira sem rolar e a área da arte ganha 100 px de altura em relação a antes da etapa; em 375 ainda dá para trocar entre as 4 vistas com botões de 44 px; só PNG HD tem fundo cheio. Comando: `grep -c 'h-\[140px\]' src/features/mockup/pages/MockupEditor.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E003, E004
-- Status: [ ]
+- Status: [x]
 
 <a id="e086"></a>
 
