@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Lightbulb, Copy, Send, Search } from "lucide-react";
 import { INSPIRATION_GALLERY } from "@/features/magic-up";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   onUsePrompt: (prompt: string) => void;
@@ -11,6 +12,7 @@ interface Props {
 const InspirationGallery = ({ onUsePrompt }: Props) => {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Todos");
+  const [showAll, setShowAll] = useState(false);
 
   const filtered = INSPIRATION_GALLERY.filter((item) => {
     const matchCat = category === "Todos" || item.category === category;
@@ -62,8 +64,8 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
       </div>
 
       {/* Gallery grid */}
-      <div className="grid grid-cols-2 gap-1.5 max-h-[300px] overflow-y-auto pr-1">
-        {filtered.map((item, i) => (
+      <div className="grid grid-cols-2 gap-2">
+        {(showAll ? filtered : filtered.slice(0, 6)).map((item, i) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, y: 8 }}
@@ -110,6 +112,17 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
           </motion.div>
         ))}
       </div>
+
+      {filtered.length > 6 && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="w-full mt-1 text-caption"
+          onClick={() => setShowAll((v) => !v)}
+        >
+          {showAll ? "Ver menos" : `Ver mais (${filtered.length - 6})`}
+        </Button>
+      )}
     </div>
   );
 };
