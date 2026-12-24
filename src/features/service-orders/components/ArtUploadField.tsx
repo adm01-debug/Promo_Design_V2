@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Upload, X, FileImage, Loader2, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { UPLOAD_TOO_LARGE_MESSAGE, exceedsUploadLimit } from "@/lib/upload-limits";
 

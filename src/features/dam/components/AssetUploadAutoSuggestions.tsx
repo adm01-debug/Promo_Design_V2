@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { TagCounter } from "@/components/ui/tag-counter";
-import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 
 interface Props {
