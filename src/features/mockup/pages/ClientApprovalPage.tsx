@@ -414,11 +414,7 @@ const ClientApprovalPage = () => {
                   onClick={() => handleDecide("rejected")}
                   disabled={!!submitting}
                 >
-                  {submitting === "rejected" ? (
-                    <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
-                  ) : (
-                    <X className="w-4 h-4 " aria-hidden="true" />
-                  )}
+                  <X className="w-4 h-4 " aria-hidden="true" />
                   Rejeitar
                 </Button>
                 <Button
@@ -426,11 +422,7 @@ const ClientApprovalPage = () => {
                   onClick={() => handleDecide("approved")}
                   disabled={!!submitting}
                 >
-                  {submitting === "approved" ? (
-                    <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
-                  ) : (
-                    <Check className="w-4 h-4 " aria-hidden="true" />
-                  )}
+                  <Check className="w-4 h-4 " aria-hidden="true" />
                   Aprovar
                 </Button>
               </div>

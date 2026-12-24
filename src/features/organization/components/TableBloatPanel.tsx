@@ -189,11 +189,7 @@ export function TableBloatPanel() {
                           onClick={() => runAnalyze(row.table_name)}
                           title="Executa ANALYZE nesta tabela (atualiza estatísticas do planner)"
                         >
-                          {analyzing === row.table_name ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <Sparkles className="h-4 w-4 shrink-0" />
-                          )}
+                          <Sparkles className="h-4 w-4 shrink-0" />
                           Analisar
                         </Button>
                       </td>
