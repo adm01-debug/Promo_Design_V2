@@ -76,8 +76,7 @@ const MockupHistory = () => {
               key={m.id}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-card hover:shadow-elevated"
-              onClick={() => navigate(`/mockup/new?draft=${m.id}`)}
+              className="group relative rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-card hover:shadow-elevated"
             >
               <div className="aspect-video bg-muted/30 relative flex items-center justify-center overflow-hidden">
                 {m.thumbnailUrl ? (
@@ -89,26 +88,26 @@ const MockupHistory = () => {
                 ) : (
                   <Package className="w-10 h-10 text-muted-foreground" />
                 )}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:hidden bg-black/40 transition-opacity gap-2">
+                <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:hidden">
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="h-8 text-xs gap-1"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/mockup/new?draft=${m.id}`);
-                    }}
+                    className="pointer-events-auto h-8 text-xs gap-1"
+                    onClick={() => navigate(`/mockup/new?draft=${m.id}`)}
                   >
                     <Eye className="w-4.5 h-4.5" /> Editar
                   </Button>
                 </div>
               </div>
               <div className="p-4">
-                <h3
-                  className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
-                  title={m.name}
-                >
-                  {m.name}
+                <h3 className="text-sm font-semibold text-foreground line-clamp-2 min-h-10">
+                  <Link
+                    to={`/mockup/new?draft=${m.id}`}
+                    className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                    title={m.name}
+                  >
+                    {m.name}
+                  </Link>
                 </h3>
                 {m.productName && (
                   <p
