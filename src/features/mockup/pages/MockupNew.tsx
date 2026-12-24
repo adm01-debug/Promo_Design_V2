@@ -87,7 +87,7 @@ const MockupNew = () => {
   }, [editor.restoreDraft]);
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <MockupTopBar
         step={step}
         setStep={setStep}

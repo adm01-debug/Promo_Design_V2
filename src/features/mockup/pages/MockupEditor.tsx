@@ -544,7 +544,7 @@ const MockupEditor = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <EditorTopBar
         productName={productName}
         allApproved={allApproved}

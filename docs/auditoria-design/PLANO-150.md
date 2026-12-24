@@ -483,7 +483,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 375x812, com a página rolada 500 px em /mockup/service-order, /settings e /mockup/service-orders, o retângulo do título não cruza o do botão de menu (na simulação da OS: botão até 48 px, título a partir de 68 px). Sem internet, a 375 e 1366 px, logotipo, trilha e botão de menu ficam inteiros. A 1366 px, com um aviso na tela ou o painel de exportação aberto, o botão de voltar ao topo não aparece. Em /mockup/editor a 1366x768 o aviso do rascunho não cobre o painel direito. Comando: `cat src/components/AppLayout.tsx src/components/ScrollToTop.tsx src/components/OnlineIndicator.tsx | grep -cE 'fixed (top-3 left-3|bottom-6 right-6|top-0 left-0 right-0)'` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e028"></a>
 

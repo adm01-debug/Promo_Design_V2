@@ -9,7 +9,7 @@ const ArchitectureDocs = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="flex flex-col h-screen bg-background">
+    <div className="flex flex-col h-[calc(100dvh-var(--app-topbar))] bg-background">
       <header className="h-16 border-b flex items-center px-6 gap-4 shrink-0">
         <Button variant="ghost" size="icon" aria-label="Voltar" onClick={() => navigate(-1)}>
           <ChevronLeft className="w-5 h-5" />

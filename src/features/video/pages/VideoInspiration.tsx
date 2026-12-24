@@ -221,7 +221,7 @@ const VideoInspiration = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center gap-3 px-4 shrink-0">
         <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
         <h1 className="text-sm font-display font-semibold text-foreground">Feed de Inspiração</h1>

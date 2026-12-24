@@ -220,11 +220,12 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   };
 
   return (
-    <motion.aside
-      animate={{ width: collapsed ? 64 : 240 }}
-      transition={{ duration: 0.2 }}
+    <aside
+      data-sidebar={collapsed ? "collapsed" : "open"}
       className={`bg-sidebar border-r border-sidebar-border flex flex-col ${
-        naGaveta ? "relative h-full w-60" : "fixed left-0 top-0 z-40 h-screen touch-none"
+        naGaveta
+          ? "relative h-full w-60"
+          : "fixed left-0 top-0 z-40 h-screen touch-none w-[var(--app-sidebar)] transition-[width] duration-200"
       }`}
       role="navigation"
       aria-label="Barra lateral principal"
@@ -479,7 +480,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
           </button>
         )}
       </div>
-    </motion.aside>
+    </aside>
   );
 };
 

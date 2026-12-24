@@ -125,7 +125,7 @@ const ServiceOrderDashboard = () => {
 
   if (semDados || isLoading) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="bg-background">
         {header}
         {semDados ? (
           <ErrorState
@@ -152,7 +152,7 @@ const ServiceOrderDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background">
       {header}
 
       <div className="px-6 py-4 space-y-6">

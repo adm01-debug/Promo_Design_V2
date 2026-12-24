@@ -160,7 +160,8 @@ const AppLayout = () => {
           <ScrollToTop />
           <main
             id="main-content"
-            className={`flex-1 min-w-0 transition-all ${collapsed ? "ml-16" : "ml-[240px]"}`}
+            data-sidebar={collapsed ? "collapsed" : "open"}
+            className="flex-1 min-w-0 ml-[var(--app-sidebar)] duration-200 transition-[margin]"
           >
             <div className="p-4 pb-0 flex items-center gap-4">
               <Breadcrumbs />
