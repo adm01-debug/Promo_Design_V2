@@ -28,7 +28,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   if (isTimedOut && !user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
-        <h2 className="text-xl font-semibold mb-2">Erro de Autenticação</h2>
+        <h2 className="text-section font-semibold mb-2">Erro de Autenticação</h2>
         <p className="text-muted-foreground mb-4">
           Não foi possível verificar sua sessão. Por favor, tente novamente.
         </p>

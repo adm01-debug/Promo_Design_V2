@@ -82,7 +82,7 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {categoryChartData.length > 0 && (
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
               <Tag className="w-4 h-4 text-primary" /> Produtos por Categoria
             </h3>
             <ResponsiveContainer width="100%" height={180}>
@@ -122,7 +122,7 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
         )}
         {materialChartData.length > 0 && (
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
               <Package className="w-4 h-4 text-primary" /> Produtos por Material
             </h3>
             <ResponsiveContainer width="100%" height={180}>

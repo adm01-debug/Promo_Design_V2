@@ -117,7 +117,7 @@ export function LastHourOverviewPanel() {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
           <Activity className="h-4 w-4 text-primary shrink-0" />
-          <h2 className="text-sm font-semibold truncate">Visão consolidada</h2>
+          <h2 className="text-section font-semibold truncate">Visão consolidada</h2>
           {payload && (
             <Badge variant="outline" className="font-mono text-caption">
               atualizado{" "}

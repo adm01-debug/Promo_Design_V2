@@ -73,7 +73,7 @@ function DiagnosticsPanel() {
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
           <Bug className="w-4 h-4 text-primary" />
-          <h3 className="text-sm font-semibold text-foreground">Diagnóstico</h3>
+          <h3 className="text-section font-semibold text-foreground">Diagnóstico</h3>
           <Badge variant="secondary" className="text-xs">
             {entries.length}
           </Badge>
@@ -185,7 +185,7 @@ function PollingMetricsPanel() {
     <section className="bg-card rounded-xl border border-border p-6">
       <div className="flex items-center gap-2 mb-4">
         <Activity className="w-4 h-4 text-primary" />
-        <h3 className="text-sm font-semibold text-foreground">Polling & Rate Limiting</h3>
+        <h3 className="text-section font-semibold text-foreground">Polling & Rate Limiting</h3>
         <Badge variant="secondary" className="text-xs">
           {metrics.length} canais
         </Badge>
@@ -399,7 +399,7 @@ const Settings = () => {
         <section className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center gap-2 mb-4">
             <Palette className="w-4 h-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">Aparência</h3>
+            <h3 className="text-section font-semibold text-foreground">Aparência</h3>
           </div>
           <div className="flex items-center justify-between">
             <div>
@@ -428,7 +428,7 @@ const Settings = () => {
         <section className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center gap-2 mb-4">
             <Shield className="w-4 h-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">Segurança</h3>
+            <h3 className="text-section font-semibold text-foreground">Segurança</h3>
           </div>
           <div className="space-y-4">
             <div
@@ -486,7 +486,7 @@ const Settings = () => {
         <section className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center gap-2 mb-4">
             <Info className="w-4 h-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">Sobre</h3>
+            <h3 className="text-section font-semibold text-foreground">Sobre</h3>
           </div>
           <div className="space-y-2 text-sm text-muted-foreground">
             <p>

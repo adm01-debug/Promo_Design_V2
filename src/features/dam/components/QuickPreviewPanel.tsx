@@ -154,7 +154,7 @@ function PanelBody({
               </Badge>
             )}
           </div>
-          <h3 className="font-semibold text-sm mt-1.5 truncate" title={asset.name}>
+          <h3 className="font-semibold text-section mt-1.5 truncate" title={asset.name}>
             {asset.name}
           </h3>
         </div>

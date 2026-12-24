@@ -266,9 +266,7 @@ export function BrandGuidelinesInferDialog({
                           </span>
                           {f.usage && <span className="text-muted-foreground">{f.usage}</span>}
                           {f.source && (
-                            <span className="text-caption text-muted-foreground">
-                              {f.source}
-                            </span>
+                            <span className="text-caption text-muted-foreground">{f.source}</span>
                           )}
                         </div>
                       </label>
