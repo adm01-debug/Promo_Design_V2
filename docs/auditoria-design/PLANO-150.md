@@ -1225,7 +1225,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam a 1366 px, Tab passa por Todos, Logos e Artes, Enter liga o filtro e aria-pressed muda; todos os chips medem 32 px; o X de remover mede 24×24 px; em /mockup/service-orders só "Nova OS" tem cor cheia; o comando devolve 17 arquivos Comando: `rg -l '^\s*<FilterChip\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' | wc -l` devolve hoje `0` e deve devolver `17`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e074"></a>
 

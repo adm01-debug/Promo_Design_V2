@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Filter, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import type { Asset, AssetType } from "../hooks/use-assets";
 import type { DamFiltersState } from "../hooks/use-dam-filters";
 import { FilterChip } from "@/components/FilterChip";

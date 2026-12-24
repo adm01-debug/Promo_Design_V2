@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { History, Link2, ScanText, Plus, RotateCcw, FolderArchive, PanelRight } from "lucide-react";
 import { SavedSearchesMenu } from "./SavedSearchesMenu";

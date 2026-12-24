@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Badge } from "@/components/ui/badge";
-import { X, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { FilterChip } from "@/components/FilterChip";
-import { cn } from "@/lib/utils";
 
 interface Props {
   value: string[];

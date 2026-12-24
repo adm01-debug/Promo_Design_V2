@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, Tag as TagIcon, X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Check, Tag as TagIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -13,7 +12,6 @@ import {
 } from "@/components/ui/command";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FilterChip } from "@/components/FilterChip";
-import { cn } from "@/lib/utils";
 
 interface TagFilterProps {
   availableTags: string[];
