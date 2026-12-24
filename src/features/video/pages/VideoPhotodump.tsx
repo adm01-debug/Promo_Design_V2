@@ -375,11 +375,11 @@ const VideoPhotodump = () => {
                           transition={{ delay: i * 0.1 }}
                           className="rounded-xl border border-border bg-card overflow-hidden group"
                         >
-                          <div className="aspect-square bg-surface-2 flex items-center justify-center p-6 relative">
+                          <div className="relative aspect-square overflow-hidden bg-surface-2">
                             <img
                               src={img.url}
                               alt=""
-                              className="max-w-[70%] max-h-[70%] object-contain drop-shadow-xl"
+                              className="h-full w-full object-cover"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity flex items-end justify-center pb-3">
                               <Button

@@ -669,7 +669,7 @@ const VideoNew = () => {
                 </div>
                 <div className="flex-1 flex items-center justify-center bg-surface-1 p-8">
                   <div
-                    className={`${ASPECT_PREVIEW[aspectRatio]} w-full max-w-[340px] rounded-2xl bg-card border-2 border-border overflow-hidden relative flex flex-col items-center justify-center`}
+                    className={`${ASPECT_PREVIEW[aspectRatio]} max-w-full shrink-0 rounded-2xl bg-card border-2 border-border overflow-hidden relative flex flex-col items-center justify-center`}
                   >
                     <VideoPreviewAnimation
                       templateId={creationMode === "template" ? selectedTemplate : "minimal"}
@@ -712,7 +712,7 @@ const VideoNew = () => {
                 className="flex-1 flex flex-col items-center justify-center p-8"
               >
                 <div
-                  className={`${ASPECT_PREVIEW[aspectRatio]} w-full max-w-[400px] rounded-2xl bg-card border-2 border-border overflow-hidden relative flex items-center justify-center mb-6`}
+                  className={`${ASPECT_PREVIEW[aspectRatio]} max-w-full shrink-0 rounded-2xl bg-card border-2 border-border overflow-hidden relative flex items-center justify-center mb-6`}
                 >
                   <VideoPreviewAnimation
                     templateId={creationMode === "template" ? selectedTemplate : "minimal"}

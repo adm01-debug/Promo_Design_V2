@@ -192,8 +192,8 @@ export const TEMPLATES = [
 ];
 
 export const ASPECT_PREVIEW: Record<AspectRatio, string> = {
-  "9:16": "aspect-[9/16] max-h-[480px]",
-  "4:5": "aspect-[4/5] max-h-[480px]",
-  "1:1": "aspect-square max-h-[400px]",
-  "16:9": "aspect-video max-h-[340px]",
+  "9:16": "aspect-[9/16] w-[225px]",
+  "4:5": "aspect-[4/5] w-[288px]",
+  "1:1": "aspect-square w-[340px]",
+  "16:9": "aspect-video w-[400px]",
 };

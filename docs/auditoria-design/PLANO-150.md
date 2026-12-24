@@ -1435,7 +1435,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor nenhum botão está em caixa alta; os 2 botões que geram o PDF do cliente têm o mesmo nome; o seletor fechado mostra "Padrão da organização" inteiro; Centralizar e Encaixar têm ícones diferentes no editor e no Studio; existe um só botão de voltar, o da trilha. Comando: `grep -cE 'CRIAR O\.S\.|PDF APROVAÇÃO|APROVAR CLIENTE|ARTE FINAL' src/features/mockup/components/EditorTopBar.tsx` devolve hoje `4` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e087"></a>
 
@@ -2403,7 +2403,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, em /mockup/drafts, o cartão Mockup Caneta Metal Touch — Banco Horizonte mostra o nome inteiro em 2 linhas e os cartões da mesma linha têm a mesma altura. Com nomes longos, todo elemento com scrollWidth maior que clientWidth nas telas da lista tem title com o texto completo. O selo diz Personalizável, com contraste de 4,5:1 ou mais nos dois temas. Comando: `rg -n 'truncate[^"]*"\x3e' src/components/ProjectCard.tsx src/features/catalog/components/CatalogProductGrid.tsx src/features/service-orders/pages/ServiceOrderDashboard.tsx src/features/magic-up/components/MagicUpProductPickerModal.tsx src/features/magic-up/components/MagicUpResultsGrid.tsx src/features/magic-up/pages src/features/video/pages src/features/dam/pages/DamCollectionsPage.tsx src/features/mockup/pages src/features/mockup/components/MockupProductStep.tsx --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `32` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 10 — Blindagem
 

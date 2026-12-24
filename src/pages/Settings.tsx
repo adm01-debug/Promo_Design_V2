@@ -67,7 +67,7 @@ function DiagnosticsPanel() {
 
   return (
     <section className="bg-card rounded-xl border border-border p-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
           <Bug className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-semibold text-foreground">Diagnóstico</h3>
@@ -132,7 +132,7 @@ function DiagnosticsPanel() {
                   <Badge className={`text-caption uppercase ${levelColor[e.level] ?? ""}`}>
                     {e.level}
                   </Badge>
-                  <span className="text-xs text-foreground truncate flex-1">{e.message}</span>
+                  <span className="text-xs text-foreground truncate w-0 flex-1">{e.message}</span>
                   <span className="text-caption text-muted-foreground whitespace-nowrap">
                     {new Date(e.timestamp).toLocaleTimeString("pt-BR")}
                   </span>
