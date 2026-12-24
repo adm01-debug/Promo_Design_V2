@@ -127,7 +127,7 @@ export default function BrandHistoryPage() {
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
-                <Link to={`/clients/${clientId}/brand`}>Brand Guidelines</Link>
+                <Link to={`/clients/${clientId}/brand`}>Guia da marca</Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />

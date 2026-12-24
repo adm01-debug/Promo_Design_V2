@@ -237,7 +237,7 @@ const App = () => (
                         <Route path="/clients" element={guard("Clientes", <ClientsPage />)} />
                         <Route
                           path="/clients/:clientId/brand"
-                          element={guard("Brand Guidelines", <BrandGuidelinesPage />)}
+                          element={guard("Guia da marca", <BrandGuidelinesPage />)}
                         />
                         <Route
                           path="/clients/:clientId/brand/history"

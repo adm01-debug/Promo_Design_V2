@@ -509,7 +509,7 @@ export default function BrandGuidelinesPage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Brand Guidelines</BreadcrumbPage>
+            <BreadcrumbPage>Guia da marca</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -521,7 +521,7 @@ export default function BrandGuidelinesPage() {
               <ArrowLeft className="w-4 h-4 " /> Clientes
             </Link>
           </Button>
-          <h1 className="text-title font-semibold">Brand Guidelines</h1>
+          <h1 className="text-title font-semibold">Guia da marca</h1>
           <p className="text-sm text-muted-foreground">
             Identidade visual {client?.name ? `de ${client.name}` : "do cliente"}
           </p>
@@ -836,7 +836,7 @@ export default function BrandGuidelinesPage() {
 
       <div className="pt-4">
         <h2 className="text-section font-semibold mb-3 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-primary" /> Brand Preview
+          <Sparkles className="w-4 h-4 text-primary" /> Aplicação visual da identidade
         </h2>
         <Tabs defaultValue="card">
           <TabsList>

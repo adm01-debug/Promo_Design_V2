@@ -290,7 +290,7 @@ const EditorRightPanel = () => {
           id="logo-upload-input"
           accept="image/*"
           className="hidden"
-          aria-label="Upload de logo"
+          aria-label="Enviar logo"
           onChange={(e) => e.target.files?.[0] && handleLogoUpload(e.target.files[0])}
         />
         <div className="grid grid-cols-2 gap-2">
@@ -299,7 +299,7 @@ const EditorRightPanel = () => {
             size="sm"
             className="text-xs"
             onClick={() => fileInputRef.current?.click()}
-            aria-label="Fazer upload de imagem"
+            aria-label="Enviar imagem"
           >
             <Upload className="w-4.5 h-4.5 " aria-hidden="true" />{" "}
             {logoFile ? logoFile.name.slice(0, 10) : "Upload"}

@@ -745,7 +745,7 @@ const VideoNew = () => {
                       aria-live="polite"
                     >
                       <p className="text-caption uppercase tracking-wider text-muted-foreground">
-                        Status do job
+                        Andamento do vídeo
                       </p>
                       <p className="text-xs font-semibold text-foreground">
                         {JOB_STATUS_LABELS[job.status]}

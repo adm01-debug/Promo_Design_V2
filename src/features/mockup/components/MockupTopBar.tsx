@@ -99,7 +99,7 @@ const MockupTopBar = ({
                 onClick={onSaveAsTemplate}
                 disabled={isSaving}
               >
-                <LayoutTemplate className="w-4.5 h-4.5" /> Salvar como Template
+                <LayoutTemplate className="w-4.5 h-4.5" /> Salvar como modelo
               </Button>
             </TooltipTrigger>
             <TooltipContent>

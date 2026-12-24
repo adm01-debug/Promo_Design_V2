@@ -83,7 +83,7 @@ export function useMagicUpJobs() {
     onSuccess: (created) => {
       queryClient.setQueryData<MagicUpJob[]>(queryKey, (old = []) => [...created, ...old]);
       toast.success(
-        `Batch enfileirado com ${created.length} ${created.length === 1 ? "job" : "jobs"}`,
+        `${created.length === 1 ? "1 imagem na fila" : `${created.length} imagens na fila`}`,
       );
     },
     onError: (err) => {
