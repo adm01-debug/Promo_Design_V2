@@ -122,7 +122,7 @@ export function SlowQueriesPanel() {
                   <div className="flex items-center gap-2 min-w-0">
                     <Badge
                       variant="outline"
-                      className={`${meta.color} text-[9px] h-4 px-1 shrink-0`}
+                      className={`${meta.color} text-caption h-4 px-1 shrink-0`}
                     >
                       {meta.label}
                     </Badge>
@@ -168,13 +168,13 @@ export function SlowQueriesPanel() {
                 {isOpen && (
                   <div className="grid grid-cols-4 gap-1 pt-1">
                     <div className="p-1 rounded bg-muted/40 text-center">
-                      <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                      <div className="text-caption uppercase text-muted-foreground font-mono">
                         total
                       </div>
                       <div className="text-caption font-mono">{fmtMs(q.total_exec_ms)}</div>
                     </div>
                     <div className="p-1 rounded bg-muted/40 text-center">
-                      <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                      <div className="text-caption uppercase text-muted-foreground font-mono">
                         linhas
                       </div>
                       <div className="text-caption font-mono">
@@ -182,7 +182,7 @@ export function SlowQueriesPanel() {
                       </div>
                     </div>
                     <div className="p-1 rounded bg-muted/40 text-center">
-                      <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                      <div className="text-caption uppercase text-muted-foreground font-mono">
                         cache hit
                       </div>
                       <div
@@ -192,7 +192,7 @@ export function SlowQueriesPanel() {
                       </div>
                     </div>
                     <div className="p-1 rounded bg-muted/40 text-center">
-                      <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                      <div className="text-caption uppercase text-muted-foreground font-mono">
                         blks lidos
                       </div>
                       <div className="text-caption font-mono">

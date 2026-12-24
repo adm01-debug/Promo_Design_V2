@@ -239,7 +239,7 @@ export function HealthDashboardPanel() {
   return (
     <Card className={`border ${LEVEL_META[overall].bg} transition-colors`}>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <Heart className={`h-4 w-4 ${LEVEL_META[overall].color}`} /> Saúde do sistema
         </CardTitle>
       </CardHeader>
@@ -287,7 +287,7 @@ export function HealthDashboardPanel() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold">{s.label}</span>
-                        <Badge variant="outline" className={`${meta.color} text-[9px] h-4 px-1`}>
+                        <Badge variant="outline" className={`${meta.color} text-caption h-4 px-1`}>
                           {meta.label}
                         </Badge>
                       </div>

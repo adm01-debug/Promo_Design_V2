@@ -82,7 +82,7 @@ export function MfaPolicyPanel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4" /> Autenticação de dois fatores obrigatória
         </CardTitle>
         <CardDescription>

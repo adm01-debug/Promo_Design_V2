@@ -24,7 +24,7 @@ export const StatCard = ({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05 }}
-      className="p-3 sm:p-4 rounded-xl bg-card border border-border"
+      className="p-4 rounded-xl bg-card border border-border"
     >
       <div className="flex items-center gap-3">
         <div className="w-9 h-9sm:w-10 sm:h-10 rounded-lg bg-muted flex items-center justify-center shrink-0">

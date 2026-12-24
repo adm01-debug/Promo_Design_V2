@@ -167,7 +167,7 @@ export function MaintenanceDurationPanel() {
           {sources.map((src) => {
             const s = data.stats[src];
             return (
-              <Card key={src} className="p-3 space-y-2">
+              <Card key={src} className="p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono">{SOURCE_LABELS[src]}</span>
                   <span className="text-caption text-muted-foreground font-mono">
@@ -186,7 +186,7 @@ export function MaintenanceDurationPanel() {
                       { label: "max", value: s.max },
                     ].map((m) => (
                       <div key={m.label} className="p-1 rounded bg-muted/40">
-                        <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                        <div className="text-caption uppercase text-muted-foreground font-mono">
                           {m.label}
                         </div>
                         <div className="text-caption font-mono font-medium">{fmtMs(m.value)}</div>

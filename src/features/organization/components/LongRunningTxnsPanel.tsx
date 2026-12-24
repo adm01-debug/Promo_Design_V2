@@ -176,7 +176,7 @@ export function LongRunningTxnsPanel() {
           {(data?.transactions ?? []).map((t) => (
             <div
               key={t.pid}
-              className={`p-3 rounded-md border ${
+              className={`p-4 rounded-md border ${
                 t.status === "critical"
                   ? "border-destructive/30 bg-destructive/5"
                   : t.status === "warning"

@@ -37,9 +37,7 @@ const MagicUpResultsGrid = ({
         <div className="w-20 h-20 rounded-lg bg-surface-2 flex items-center justify-center mb-4">
           <ImageIcon className="w-9 h-9text-muted-foreground" />
         </div>
-        <p className="text-sm font-display font-semibold text-foreground mb-1">
-          Nenhuma geração ainda
-        </p>
+        <p className="text-sm font-semibold text-foreground mb-1">Nenhuma geração ainda</p>
         <p className="text-xs text-muted-foreground mb-4">
           {selectedProduct
             ? `Selecione um estilo e gere para "${selectedProduct.name}"`

@@ -743,7 +743,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 e 375 px, em /mockup/editor, /magicup/history e /video/cinema: nenhum texto com font-size de 7, 8 ou 9 px; as réguas mostram 0, 5, 10 sem números encostados e com um risco a cada 20 px; as pílulas da galeria medem 32 px de altura. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' 'text-\[(7|8|9)px\]' src | wc -l` devolve hoje `104` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e044"></a>
 
@@ -839,7 +839,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: título de cartão com 16 px, peso 600 e fonte Inter em /organization; "28 cliente(s)" com 14 px em /clients; cartões de /mockup/service-orders/dashboard e do Histórico do Magic Up com 16 px de respiro; título de janela em Space Grotesk. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '<CardTitle[^\n]*text-(xs|sm|base|lg|xl)' src | wc -l` devolve hoje `31` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e050"></a>
 

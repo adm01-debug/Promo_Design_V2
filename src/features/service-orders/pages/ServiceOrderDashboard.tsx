@@ -167,7 +167,7 @@ const ServiceOrderDashboard = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className="relative overflow-hidden rounded-xl border border-border bg-card p-5 cursor-pointer hover:border-primary/40 transition-colors"
+                className="relative overflow-hidden rounded-xl border border-border bg-card p-4 cursor-pointer hover:border-primary/40 transition-colors"
                 onClick={() => navigate("/mockup/service-orders")}
               >
                 <div
@@ -190,7 +190,7 @@ const ServiceOrderDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className={`rounded-xl border p-5 ${
+            className={`rounded-xl border p-4 ${
               metrics.overdue.length > 0
                 ? "bg-destructive/5 border-destructive/20"
                 : "bg-card border-border"
@@ -246,7 +246,7 @@ const ServiceOrderDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-card rounded-xl border border-border p-5"
+            className="bg-card rounded-xl border border-border p-4"
           >
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
               <Calendar className="w-4 h-4 text-primary" />
@@ -317,7 +317,7 @@ const ServiceOrderDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="bg-card rounded-xl border border-border p-5"
+            className="bg-card rounded-xl border border-border p-4"
           >
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-4">
               <ClipboardList className="w-4 h-4 text-primary" />
@@ -359,7 +359,7 @@ const ServiceOrderDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-card rounded-xl border border-border p-5 lg:col-span-2"
+            className="bg-card rounded-xl border border-border p-4 lg:col-span-2"
           >
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-4">
               <ClipboardList className="w-4 h-4 text-primary" />
@@ -397,7 +397,7 @@ const ServiceOrderDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="bg-card rounded-xl border border-border p-5"
+            className="bg-card rounded-xl border border-border p-4"
           >
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-4">
               <TrendingUp className="w-4 h-4 text-primary" />

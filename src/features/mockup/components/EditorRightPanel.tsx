@@ -430,7 +430,7 @@ const EditorRightPanel = () => {
             <div className="space-y-1.5 py-1.5 border-y border-primary/10">
               <div className="grid grid-cols-2 gap-1.5">
                 <div className="space-y-0.5">
-                  <span className="text-[9px] text-muted-foreground uppercase font-mono">
+                  <span className="text-caption text-muted-foreground uppercase font-mono">
                     Posição
                   </span>
                   <div className="flex flex-col text-caption font-mono leading-tight">
@@ -444,7 +444,7 @@ const EditorRightPanel = () => {
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[9px] text-muted-foreground uppercase font-mono">
+                  <span className="text-caption text-muted-foreground uppercase font-mono">
                     Escala / Rot
                   </span>
                   <div className="flex flex-col text-caption font-mono leading-tight">
@@ -506,7 +506,7 @@ const EditorRightPanel = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-5 text-[9px] px-1.5"
+                className="h-8 text-caption px-3"
                 onClick={clearAISuggestions}
               >
                 Limpar
@@ -532,19 +532,19 @@ const EditorRightPanel = () => {
                     }}
                     className="w-full text-left p-2 rounded bg-muted/50 hover:bg-primary/5 border border-border hover:border-primary/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[9px] font-bold text-primary flex items-center gap-1">
+                    <div className="mb-1 flex flex-wrap items-center justify-between gap-1">
+                      <span className="text-caption font-bold text-primary flex items-center gap-1">
                         <Sparkles className="w-2.5 h-2.5" />
                         {s.type === "placement" ? "Posição" : "Fundo"}
                       </span>
-                      <span className="text-[8px] text-muted-foreground font-mono">
+                      <span className="text-caption text-muted-foreground font-mono">
                         {new Date(s.timestamp).toLocaleTimeString("pt-BR", {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}
                       </span>
                     </div>
-                    <p className="text-[9px] text-muted-foreground line-clamp-2 group-hover:text-foreground transition-colors leading-tight">
+                    <p className="text-caption text-muted-foreground line-clamp-2 group-hover:text-foreground transition-colors leading-tight">
                       {s.data.reasoning || "Sugestão aplicada."}
                     </p>
                   </button>
@@ -800,8 +800,10 @@ const EditorRightPanel = () => {
               <div className="space-y-3 p-2 bg-muted/30 rounded-lg border border-border/50 animate-in fade-in slide-in-from-top-1">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[9px] font-mono text-muted-foreground">Opacidade</label>
-                    <span className="text-[9px] font-mono text-primary">
+                    <label className="text-caption font-mono text-muted-foreground">
+                      Opacidade
+                    </label>
+                    <span className="text-caption font-mono text-primary">
                       {Math.round(watermarkConfig.opacity * 100)}%
                     </span>
                   </div>
@@ -817,8 +819,8 @@ const EditorRightPanel = () => {
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[9px] font-mono text-muted-foreground">Escala</label>
-                    <span className="text-[9px] font-mono text-primary">
+                    <label className="text-caption font-mono text-muted-foreground">Escala</label>
+                    <span className="text-caption font-mono text-primary">
                       {Math.round(watermarkConfig.scale * 100)}%
                     </span>
                   </div>
@@ -833,7 +835,7 @@ const EditorRightPanel = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[9px] font-mono text-muted-foreground mb-1 block">
+                  <label className="text-caption font-mono text-muted-foreground mb-1 block">
                     Posição
                   </label>
                   <div className="grid grid-cols-3 gap-1">
@@ -843,7 +845,7 @@ const EditorRightPanel = () => {
                       <button
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
-                        className={`px-1 py-1 rounded text-[8px] uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
+                        className={`h-8 px-1 rounded text-caption uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}
                       </button>

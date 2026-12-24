@@ -351,7 +351,7 @@ const MagicUpStyles = () => {
           aria-labelledby="confirm-delete-title"
           aria-describedby="confirm-delete-desc"
         >
-          <div className="rounded-xl border border-border bg-card p-5 max-w-sm w-full shadow-elevated">
+          <div className="rounded-xl border border-border bg-card p-6 max-w-sm w-full shadow-elevated">
             <div className="flex items-start gap-3 mb-3">
               <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
               <div>

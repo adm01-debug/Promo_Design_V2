@@ -235,7 +235,11 @@ const ClientsPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>
+          <CardTitle
+            className={
+              isLoading || semDados ? undefined : "text-body font-medium text-muted-foreground"
+            }
+          >
             {isLoading
               ? "Carregando clientes…"
               : semDados

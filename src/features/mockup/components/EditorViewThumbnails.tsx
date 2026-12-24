@@ -65,7 +65,7 @@ const EditorViewThumbnails = ({
             </div>
           )}
         </div>
-        <span className="text-[9px] font-medium text-foreground mt-1 block">{view.label}</span>
+        <span className="text-caption font-medium text-foreground mt-1 block">{view.label}</span>
       </button>
     ))}
   </nav>

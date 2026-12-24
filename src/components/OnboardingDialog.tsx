@@ -84,7 +84,7 @@ const OnboardingDialog = () => {
               <Link
                 to={mod.path}
                 onClick={handleClose}
-                className="flex items-center gap-4 p-3 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors group"
+                className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors group"
               >
                 <div
                   className={`w-10 h-10 rounded-lg ${mod.bg} flex items-center justify-center shrink-0`}

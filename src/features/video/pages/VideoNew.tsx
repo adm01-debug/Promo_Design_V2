@@ -482,7 +482,7 @@ const VideoNew = () => {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3
-                        className="text-sm font-display font-semibold text-foreground line-clamp-2"
+                        className="text-sm font-semibold text-foreground line-clamp-2"
                         title={selectedProduct.name}
                       >
                         {selectedProduct.name}
@@ -676,7 +676,7 @@ const VideoNew = () => {
                     />
                     <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card via-card/80 to-transparent z-floating">
                       <p
-                        className="text-xs font-display font-bold text-foreground line-clamp-2"
+                        className="text-xs font-bold text-foreground line-clamp-2"
                         title={selectedProduct.name}
                       >
                         {selectedProduct.name}
@@ -688,10 +688,10 @@ const VideoNew = () => {
                       </div>
                     </div>
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-floating">
-                      <span className="text-[8px] font-mono text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
+                      <span className="text-caption font-mono text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
                         {creationMode === "template" ? selectedTemplateMeta?.name : "IA Gen"}
                       </span>
-                      <span className="text-[8px] font-mono text-primary bg-surface-1/80 px-1.5 py-0.5 rounded">
+                      <span className="text-caption font-mono text-primary bg-surface-1/80 px-1.5 py-0.5 rounded">
                         PREVIEW
                       </span>
                     </div>
@@ -718,9 +718,7 @@ const VideoNew = () => {
                     characterAvatar={selectedCharacter}
                   />
                   <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card to-transparent z-floating">
-                    <p className="text-sm font-display font-bold text-foreground">
-                      {selectedProduct.name}
-                    </p>
+                    <p className="text-sm font-bold text-foreground">{selectedProduct.name}</p>
                     <p className="text-caption text-muted-foreground mt-1">
                       {aspectRatio} · {duration}s · {videoStyle} ·{" "}
                       {creationMode === "template" ? selectedTemplateMeta?.name : "IA"}

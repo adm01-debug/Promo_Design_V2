@@ -46,7 +46,7 @@ export function UnusedIndexesPanel() {
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0">
         <div>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Database className="h-4 w-4" />
             Índices não utilizados
           </CardTitle>

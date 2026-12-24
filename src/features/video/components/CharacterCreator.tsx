@@ -153,7 +153,7 @@ const CharacterCreator = ({
         max={100}
         step={5}
       />
-      <p className="text-[9px] text-muted-foreground mt-1">
+      <p className="text-caption text-muted-foreground mt-1">
         Quanto maior, mais parecido o personagem será entre diferentes gerações
       </p>
     </div>

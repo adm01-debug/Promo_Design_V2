@@ -101,7 +101,7 @@ const DashboardWidgetsPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Layout do dashboard</CardTitle>
+          <CardTitle>Layout do dashboard</CardTitle>
           <CardDescription>
             {visibleCount} de {widgetOrder.length} widgets visíveis
           </CardDescription>

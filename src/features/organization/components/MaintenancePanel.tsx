@@ -98,7 +98,7 @@ export function MaintenancePanel() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2">
           <Database className="h-4 w-4" /> Manutenção do banco de dados
         </CardTitle>
         <Button
@@ -228,7 +228,7 @@ export function MaintenancePanel() {
                         <div className="flex items-center gap-1.5">
                           <Badge
                             variant="outline"
-                            className="text-[9px] uppercase font-mono h-4 px-1"
+                            className="text-caption uppercase font-mono h-4 px-1"
                           >
                             {run.source}
                           </Badge>

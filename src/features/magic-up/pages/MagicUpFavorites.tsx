@@ -140,7 +140,7 @@ const MagicUpFavorites = () => {
                   </div>
                   <div className="absolute top-2 left-2 flex gap-1">
                     {item.style && (
-                      <span className="bg-primary text-primary-foreground text-[8px] px-1.5 py-0.5 rounded font-mono">
+                      <span className="bg-primary text-primary-foreground text-caption px-1.5 py-0.5 rounded font-mono">
                         {item.style}
                       </span>
                     )}

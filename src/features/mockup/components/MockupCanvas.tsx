@@ -237,7 +237,11 @@ const MockupCanvas = ({
                     className="flex flex-col items-center"
                     style={{ position: "absolute", left: i * 20 }}
                   >
-                    <span className="text-[7px] font-mono text-muted-foreground">{i}</span>
+                    <span
+                      className={`text-caption font-mono text-muted-foreground ${i % 5 !== 0 ? "invisible" : ""}`}
+                    >
+                      {i}
+                    </span>
                     <div className="w-px h-2 bg-border" />
                   </div>
                 ),
@@ -251,8 +255,12 @@ const MockupCanvas = ({
                     className="flex items-center"
                     style={{ position: "absolute", top: i * 20 }}
                   >
-                    <span className="text-[7px] font-mono text-muted-foreground mr-1">{i}</span>
-                    <div className="h-px w-2 bg-border" />
+                    <span
+                      className={`text-caption font-mono text-muted-foreground mr-0.5 ${i % 5 !== 0 ? "invisible" : ""}`}
+                    >
+                      {i}
+                    </span>
+                    <div className="h-px w-1 bg-border" />
                   </div>
                 ),
               )}
@@ -308,13 +316,13 @@ const MockupCanvas = ({
               height: areaH,
             }}
           >
-            <span className="absolute -top-5 left-0 text-[9px] font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+            <span className="absolute -top-5 left-0 whitespace-nowrap text-caption font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
               {selectedArea.location_name}
             </span>
-            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-[8px] font-mono text-muted-foreground">
+            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground">
               {selectedArea.max_width}cm
             </span>
-            <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-[8px] font-mono text-muted-foreground rotate-90">
+            <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground rotate-90">
               {selectedArea.max_height}cm
             </span>
 
@@ -385,7 +393,7 @@ const MockupCanvas = ({
                       : {}),
                   }}
                 />
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[8px] px-1 rounded flex items-center gap-1">
+                <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-caption px-1 rounded flex items-center gap-1">
                   <Sparkles className="w-2.5 h-2.5" /> Sugestão IA
                 </div>
               </div>
@@ -399,7 +407,9 @@ const MockupCanvas = ({
               >
                 <Upload className="w-6 h-6 text-primary/60 mb-1" aria-hidden="true" />
                 <span className="text-caption text-primary/60 font-mono">Soltar logo aqui</span>
-                <span className="text-[8px] text-muted-foreground mt-1">ou clique para upload</span>
+                <span className="text-caption text-muted-foreground mt-1">
+                  ou clique para upload
+                </span>
               </button>
             )}
           </div>

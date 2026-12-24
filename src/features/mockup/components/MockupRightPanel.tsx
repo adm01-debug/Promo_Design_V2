@@ -250,7 +250,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
                   title={color}
                 />
               ))}
-              <span className="text-[9px] text-muted-foreground self-center ml-1">
+              <span className="text-caption text-muted-foreground self-center ml-1">
                 {logoColors.length} cores
               </span>
             </div>
@@ -322,20 +322,20 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           )}
         </div>
         {isSuggestingPlacement && (
-          <div className="flex items-center gap-2 text-[9px] text-primary animate-pulse mb-2">
+          <div className="flex items-center gap-2 text-caption text-primary animate-pulse mb-2">
             <Loader2 className="w-3 h-3 animate-spin" />
             <span>IA está analisando o produto e a logo...</span>
           </div>
         )}
         {aiReasoning && (
-          <p className="text-[9px] text-muted-foreground bg-primary/5 border border-primary/10 rounded p-2 mt-1.5 leading-relaxed">
+          <p className="text-caption text-muted-foreground bg-primary/5 border border-primary/10 rounded p-2 mt-1.5 leading-relaxed">
             💡 {aiReasoning}
           </p>
         )}
         {suggestedPlacement && !isSuggestingPlacement && (
           <div className="mt-2 p-2 rounded bg-primary/10 border border-primary/20">
-            <p className="text-[9px] font-semibold text-primary mb-1">Sugestão pronta!</p>
-            <p className="text-[9px] text-muted-foreground leading-tight">
+            <p className="text-caption font-semibold text-primary mb-1">Sugestão pronta!</p>
+            <p className="text-caption text-muted-foreground leading-tight">
               {suggestedPlacement.reasoning}
             </p>
           </div>
@@ -444,7 +444,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               <div
                 className={`w-1.5 h-1.5 rounded-full ${isWarping ? "bg-yellow-500 animate-pulse" : warpedLogoUrl ? "bg-green-500" : "bg-muted-foreground"}`}
               />
-              <span className="text-[9px] font-mono text-muted-foreground">
+              <span className="text-caption font-mono text-muted-foreground">
                 {isWarping
                   ? "Aplicando mesh warp..."
                   : warpedLogoUrl
@@ -521,7 +521,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2">
           Atalhos
         </h3>
-        <div className="space-y-1 text-[9px] text-muted-foreground">
+        <div className="space-y-1 text-caption text-muted-foreground">
           <div className="flex justify-between">
             <span>Undo / Redo</span>
             <span className="font-mono">⌘Z / ⌘Y</span>

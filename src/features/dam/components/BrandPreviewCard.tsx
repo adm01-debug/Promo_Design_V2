@@ -68,7 +68,7 @@ export function BrandPreviewCard({
             >
               Brand preview · aplicação visual da identidade
             </div>
-            <div className="flex gap-2 mt-3">
+            <div className="mt-3 flex gap-4 pb-5">
               {primary.slice(0, 5).map((c, i) => {
                 const w = wcagBoth(c.hex);
                 return (
@@ -85,6 +85,9 @@ export function BrandPreviewCard({
                     <TooltipContent>
                       {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}
                       :1 · vs preto {formatNumberBr(w.ratioBlack, 2)}:1
+                      <span className="mt-1 block text-caption leading-none px-1 text-muted-foreground">
+                        contraste {formatNumberBr(w.ratioWhite, 2)}:1
+                      </span>
                     </TooltipContent>
                   </Tooltip>
                 );

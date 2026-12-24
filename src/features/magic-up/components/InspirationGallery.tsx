@@ -45,12 +45,12 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
       />
 
       {/* Category pills */}
-      <div className="flex gap-1 flex-wrap">
+      <div className="flex gap-2 flex-wrap">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setCategory(cat)}
-            className={`px-2 py-0.5 rounded-full text-[9px] transition-colors ${
+            className={`h-8 px-3 rounded-full text-caption transition-colors ${
               category === cat
                 ? "bg-primary/20 text-primary"
                 : "bg-surface-2 text-muted-foreground hover:text-foreground"
@@ -73,7 +73,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
             onClick={() => onUsePrompt(item.prompt)}
           >
             <div className="text-2xl text-center mb-1.5">{item.thumbnail}</div>
-            <p className="text-[9px] text-muted-foreground line-clamp-3 leading-relaxed mb-2">
+            <p className="text-caption text-muted-foreground line-clamp-3 leading-relaxed mb-2">
               {item.prompt}
             </p>
             <div className="flex gap-1">
@@ -82,7 +82,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
                   e.stopPropagation();
                   onUsePrompt(item.prompt);
                 }}
-                className="flex-1 flex items-center justify-center gap-1 px-1.5 py-1 rounded bg-primary/10 text-primary text-[9px] hover:bg-primary/20 transition-colors"
+                className="flex-1 flex items-center justify-center gap-1 h-8 px-1.5 rounded bg-primary/10 text-primary text-caption hover:bg-primary/20 transition-colors"
               >
                 <Send className="w-2.5 h-2.5" /> Usar
               </button>
@@ -92,7 +92,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
                   navigator.clipboard.writeText(item.prompt);
                   toast.success("Prompt copiado!");
                 }}
-                className="px-1.5 py-1 rounded bg-surface-2 border border-border text-muted-foreground text-[9px] hover:text-foreground transition-colors"
+                className="flex h-8 items-center rounded bg-surface-2 border border-border px-1.5 text-muted-foreground text-caption hover:text-foreground transition-colors"
               >
                 <Copy className="w-2.5 h-2.5" />
               </button>
@@ -101,7 +101,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
               {item.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[8px] px-1 py-0.5 rounded bg-card border border-border text-muted-foreground"
+                  className="text-caption px-1 py-0.5 rounded bg-card border border-border text-muted-foreground"
                 >
                   {tag}
                 </span>
