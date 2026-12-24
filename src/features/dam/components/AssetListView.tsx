@@ -85,6 +85,13 @@ export function AssetListView({
               data-asset-id={a.id}
               className="cursor-pointer hover:bg-muted/50"
               onClick={() => onSelect(a)}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSelect(a);
+                }
+              }}
             >
               <TableCell>
                 <div className="w-10 h-10 rounded overflow-hidden bg-muted">
@@ -92,9 +99,17 @@ export function AssetListView({
                 </div>
               </TableCell>
               <TableCell>
-                <div className="font-medium text-sm truncate max-w-xs" title={a.name}>
+                <button
+                  type="button"
+                  className="max-w-xs truncate text-left text-sm font-medium focus-visible:outline-none focus-visible:underline"
+                  title={a.name}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelect(a);
+                  }}
+                >
                   {a.name}
-                </div>
+                </button>
                 <div className="flex items-center gap-1 mt-1">
                   {a.is_archived && (
                     <Badge variant="outline" className="text-caption">

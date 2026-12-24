@@ -151,9 +151,15 @@ const VideoHistory = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="group rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-card hover:shadow-elevated"
+                className="group relative rounded-xl border border-border bg-card overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-card hover:border-primary/40 hover:shadow-elevated"
               >
                 <div className="aspect-video bg-surface-2 relative flex items-center justify-center overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => void openVideo(video.video_url)}
+                    aria-label={`Abrir ${video.name}`}
+                    className="absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  />
                   {video.thumbnail_url ? (
                     <img
                       src={video.thumbnail_url}
@@ -163,11 +169,11 @@ const VideoHistory = () => {
                   ) : (
                     <Play className="w-10 h-10 text-muted-foreground" />
                   )}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/10 transition-opacity flex items-center justify-center gap-2">
+                  <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/10 [@media(hover:none)]:opacity-100">
                     <Button
                       variant="secondary"
                       size="sm"
-                      className="h-8 text-xs gap-1"
+                      className="pointer-events-auto h-8 gap-1 text-xs"
                       onClick={() => void openVideo(video.video_url)}
                     >
                       <Eye className="w-4 h-4 shrink-0" /> Ver
@@ -175,28 +181,30 @@ const VideoHistory = () => {
                     <Button
                       variant="secondary"
                       size="sm"
-                      className="h-8 text-xs gap-1"
+                      className="pointer-events-auto h-8 gap-1 text-xs"
                       onClick={() => void downloadVideo(video.video_url, `${video.name}.mp4`)}
                     >
                       <Download className="w-4 h-4 shrink-0" /> Baixar
                     </Button>
                   </div>
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      deleteVideo.mutate(video.id);
-                    }}
-                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/20 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/60 hover:bg-destructive transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                    onClick={() => deleteVideo.mutate(video.id)}
+                    aria-label={`Apagar ${video.name}`}
+                    className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-1.5 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
                   >
                     <Trash2 className="w-4.5 h-4.5" />
                   </button>
                 </div>
                 <div className="p-4">
-                  <h3
-                    className="text-sm font-semibold text-foreground line-clamp-2"
-                    title={video.name}
-                  >
-                    {video.name}
+                  <h3 className="text-sm font-semibold text-foreground line-clamp-2">
+                    <button
+                      type="button"
+                      onClick={() => void openVideo(video.video_url)}
+                      title={video.name}
+                      className="text-left after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                    >
+                      {video.name}
+                    </button>
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">
                     <span className="text-caption bg-surface-2 px-1.5 py-0.5 rounded border border-border">

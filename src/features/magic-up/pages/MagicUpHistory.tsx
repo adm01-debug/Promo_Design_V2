@@ -500,35 +500,38 @@ const MagicUpHistory = () => {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: i * 0.03 }}
-                  className={`rounded-xl border overflow-hidden group cursor-pointer transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedItem?.id === item.id ? "border-primary shadow-elevated bg-card" : "border-border bg-card hover:border-primary/40"}`}
+                  className={`rounded-xl border overflow-hidden group relative transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedItem?.id === item.id ? "border-primary shadow-elevated bg-card" : "border-border bg-card hover:border-primary/40"}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Ver detalhes da imagem ${item.productName ?? item.style ?? ""}`.trim()}
                   onClick={() => setSelectedItem(item)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedItem(item);
+                    }
+                  }}
                 >
                   <div className="aspect-square bg-surface-2 relative flex items-center justify-center">
                     <img src={item.imageUrl} alt="" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/10 transition-opacity flex items-center justify-center gap-2">
+                    <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/10 [@media(hover:none)]:opacity-100">
                       <Button
                         variant="ghost"
                         size="sm"
                         className="text-white h-8 w-8 p-0"
                         aria-label="Ver detalhes"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedItem(item);
-                        }}
+                        onClick={() => setSelectedItem(item)}
                       >
                         <Eye className="w-4 h-4 shrink-0" />
                       </Button>
-                      <span onClick={(e) => e.stopPropagation()}>
+                      <span>
                         <DownloadMenu imageUrl={item.imageUrl} fileName={`magicup-${item.id}`} />
                       </span>
                       <Button
                         variant="ghost"
                         size="sm"
                         className={`h-8 w-8 p-0 ${item.favorite ? "text-accent" : "text-white"}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleFavorite(item.id);
-                        }}
+                        onClick={() => toggleFavorite(item.id)}
                       >
                         <Heart className={`w-4 h-4 ${item.favorite ? "fill-current" : ""}`} />
                       </Button>
@@ -536,15 +539,12 @@ const MagicUpHistory = () => {
                         variant="ghost"
                         size="sm"
                         className="text-white h-8 w-8 p-0 hover:text-destructive"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDelete(item.id);
-                        }}
+                        onClick={() => handleDelete(item.id)}
                       >
                         <Trash2 className="w-4 h-4 shrink-0" />
                       </Button>
                     </div>
-                    <div className="absolute top-2 left-2 flex gap-1">
+                    <div className="pointer-events-none absolute top-2 left-2 z-10 flex gap-1">
                       {item.favorite && (
                         <span className="bg-accent/90 text-accent-foreground text-caption px-1.5 py-0.5 rounded ">
                           ★ FAV

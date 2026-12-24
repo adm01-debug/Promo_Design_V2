@@ -856,13 +856,15 @@ const MockupEditor = () => {
                 )}
 
                 {!logoPreview && (
-                  <div
-                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/10 transition-colors rounded"
+                  <button
+                    type="button"
+                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer rounded transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     onClick={() => fileInputRef.current?.click()}
+                    aria-label="Escolher logo"
                   >
                     <Upload className="w-5 h-5 text-primary mb-1" />
                     <span className="text-caption text-primary ">Soltar logo aqui</span>
-                  </div>
+                  </button>
                 )}
               </div>
               <div className="absolute top-2 left-2 bg-card/80 backdrop-blur-sm px-2 py-1 rounded text-caption font-semibold text-foreground">

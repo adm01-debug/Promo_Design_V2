@@ -236,8 +236,16 @@ const CharacterStudio = () => {
                   setSelectedChar(char);
                   setIsCreating(false);
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedChar(char);
+                    setIsCreating(false);
+                  }
+                }}
                 role="button"
                 tabIndex={0}
+                aria-label={`Abrir personagem ${char.name}`}
                 className={`w-full rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${atual?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
               >
                 <div className="flex items-start gap-3">

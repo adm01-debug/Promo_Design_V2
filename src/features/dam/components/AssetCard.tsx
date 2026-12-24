@@ -28,8 +28,20 @@ export function AssetCard({
   return (
     <Card
       role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      aria-label={onClick ? `Abrir ${asset.name}` : undefined}
       data-asset-id={asset.id}
       onClick={onClick}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
       onMouseEnter={onHover}
       onMouseLeave={onHoverEnd}
       className={cn(
