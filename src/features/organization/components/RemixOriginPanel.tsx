@@ -113,7 +113,7 @@ export function RemixOriginPanel() {
                 { label: "Link", value: totals?.deepLink ?? 0 },
               ].map((kpi) => (
                 <div key={kpi.label} className="rounded-lg border border-border bg-card p-3">
-                  <p className="text-[11px] uppercase text-muted-foreground">{kpi.label}</p>
+                  <p className="text-caption uppercase text-muted-foreground">{kpi.label}</p>
                   <p className="font-mono text-lg text-foreground">{kpi.value}</p>
                 </div>
               ))}

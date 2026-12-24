@@ -159,11 +159,11 @@ export function PdfPageSelectorDialog({
               aria-describedby={textError ? "pages-input-err" : undefined}
             />
             {textError ? (
-              <div id="pages-input-err" role="alert" className="text-[11px] text-destructive">
+              <div id="pages-input-err" role="alert" className="text-caption text-destructive">
                 {textError}
               </div>
             ) : (
-              <div className="text-[11px] text-muted-foreground">
+              <div className="text-caption text-muted-foreground">
                 {selected.length} página(s) selecionada(s)
                 {totalPages ? ` · total ${totalPages}` : ""}
                 {selected.length > 0 && <> · primária: pág. {selected[0]}</>}
@@ -216,7 +216,7 @@ export function PdfPageSelectorDialog({
               </div>
             )}
             {thumbsLoading && totalPages && (
-              <div className="text-[11px] text-muted-foreground text-center pt-2">
+              <div className="text-caption text-muted-foreground text-center pt-2">
                 Renderizando previews…
               </div>
             )}

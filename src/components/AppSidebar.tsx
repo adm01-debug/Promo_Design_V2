@@ -247,7 +247,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
           <>
             <div className="flex-1 text-left text-sm font-semibold">{mod.label}</div>
             {badgeCounts[mod.id as keyof typeof badgeCounts] > 0 && (
-              <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-primary/15 text-primary text-[11px] font-bold px-1">
+              <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-primary/15 text-primary text-caption font-bold px-1">
                 {badgeCounts[mod.id as keyof typeof badgeCounts]}
               </span>
             )}
@@ -403,7 +403,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
               <p className="text-xs font-semibold text-sidebar-accent-foreground truncate">
                 {user?.email ?? "Usuário"}
               </p>
-              <p className="text-[11px] text-sidebar-foreground/60" aria-live="polite">
+              <p className="text-caption text-sidebar-foreground/60" aria-live="polite">
                 Online
               </p>
             </div>

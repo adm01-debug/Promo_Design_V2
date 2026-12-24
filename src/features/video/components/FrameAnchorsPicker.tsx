@@ -50,7 +50,7 @@ const FrameField = ({
       <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={inputId}
-          className="flex items-center gap-1.5 text-[11px] font-medium text-foreground"
+          className="flex items-center gap-1.5 text-caption font-medium text-foreground"
         >
           <Icon className="h-3 w-3 text-primary" aria-hidden="true" />
           {label}

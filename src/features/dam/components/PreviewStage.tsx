@@ -165,7 +165,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 v{asset.version}
               </Badge>
             )}
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-caption text-muted-foreground">
               {asset.width && asset.height ? `${asset.width}×${asset.height} · ` : ""}
               {formatBytes(asset.file_size)}
             </span>

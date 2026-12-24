@@ -268,7 +268,7 @@ const VideoInspiration = () => {
               key={value}
               onClick={() => setCategory(value)}
               aria-pressed={category === value}
-              className={`text-[11px] px-2.5 py-1.5 rounded-md border transition-colors ${
+              className={`text-caption px-2.5 py-1.5 rounded-md border transition-colors ${
                 category === value
                   ? "bg-primary/20 border-primary/40 text-primary font-medium"
                   : "bg-surface-2 border-border text-muted-foreground hover:text-foreground"
@@ -303,7 +303,7 @@ const VideoInspiration = () => {
               key={value}
               onClick={() => setSort(value)}
               aria-pressed={sort === value}
-              className={`text-[11px] px-2.5 py-1.5 rounded-md border transition-colors ${
+              className={`text-caption px-2.5 py-1.5 rounded-md border transition-colors ${
                 sort === value
                   ? "bg-accent/20 border-accent/40 text-foreground font-medium"
                   : "bg-surface-2 border-border text-muted-foreground hover:text-foreground"
@@ -319,7 +319,7 @@ const VideoInspiration = () => {
         </div>
       </div>
       {sort === "client" && (
-        <p className="px-4 pb-3 text-[11px] text-muted-foreground shrink-0">
+        <p className="px-4 pb-3 text-caption text-muted-foreground shrink-0">
           {recommendation && recommendation.confidence > 0
             ? `Sugestões baseadas em ${recommendation.sampleSize} peça(s) (${recommendation.source === "client" ? "padrão do cliente" : "padrão da organização"}).`
             : "Ainda não há padrão histórico suficiente — exibindo a ordem curada."}

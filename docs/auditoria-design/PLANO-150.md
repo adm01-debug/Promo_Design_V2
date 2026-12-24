@@ -775,7 +775,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: as descrições dos 4 módulos do menu têm 12 px e ocupam uma linha só, com reticências se faltar espaço; o painel de notificações e o tour não têm texto de 11 px. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' 'text-\[(11px|0\.8rem)\]' src | wc -l` devolve hoje `99` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e046"></a>
 

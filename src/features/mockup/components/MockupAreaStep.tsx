@@ -137,7 +137,7 @@ const MockupAreaStep = ({
                 {area.is_curved && " · Curvo"}
               </p>
               {area.tecnica_nome && (
-                <p className="text-[11px] text-primary mt-1 truncate" title={area.tecnica_nome}>
+                <p className="text-caption text-primary mt-1 truncate" title={area.tecnica_nome}>
                   {area.tecnica_nome}
                 </p>
               )}
@@ -179,7 +179,7 @@ const MockupAreaStep = ({
                 {area.is_curved && " · Curvo"}
               </p>
               {area.tecnica_nome && (
-                <p className="text-[11px] text-primary mt-1 truncate" title={area.tecnica_nome}>
+                <p className="text-caption text-primary mt-1 truncate" title={area.tecnica_nome}>
                   {area.tecnica_nome}
                 </p>
               )}

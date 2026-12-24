@@ -745,7 +745,7 @@ const VideoNew = () => {
                     <p className="mb-1 text-caption font-mono uppercase tracking-wider text-muted-foreground">
                       Prompt final
                     </p>
-                    <p className="max-h-28 overflow-y-auto font-mono text-[11px] leading-relaxed text-foreground">
+                    <p className="max-h-28 overflow-y-auto font-mono text-caption leading-relaxed text-foreground">
                       {finalPrompt}
                     </p>
                   </div>
@@ -762,7 +762,7 @@ const VideoNew = () => {
                         {JOB_STATUS_LABELS[job.status]}
                       </p>
                       {job.error_message && (
-                        <p className="mt-1 text-[11px] text-destructive">{job.error_message}</p>
+                        <p className="mt-1 text-caption text-destructive">{job.error_message}</p>
                       )}
                     </div>
                   )}

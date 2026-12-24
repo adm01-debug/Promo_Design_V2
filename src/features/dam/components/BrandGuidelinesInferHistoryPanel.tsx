@@ -157,7 +157,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                 </CollapsibleTrigger>
                 <CollapsibleContent className="px-3 pb-3 pt-1 space-y-3">
                   {/* Meta */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-[11px]">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-caption">
                     <MetaItem label="Modelo" value={row.model ?? "—"} />
                     <MetaItem label="Assets usados" value={String(row.assets_used)} />
                     <MetaItem label="Sample size" value={String(row.sample_size)} />
@@ -170,7 +170,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                   )}
 
                   {/* Inputs */}
-                  <div className="text-[11px] text-muted-foreground">
+                  <div className="text-caption text-muted-foreground">
                     <b className="text-foreground">Inputs:</b>{" "}
                     <code className="text-caption bg-muted/50 px-1 py-0.5 rounded">
                       {JSON.stringify(row.inputs)}
@@ -185,7 +185,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                         (s.added?.length ?? 0) + (s.removed?.length ?? 0) + (s.kept?.length ?? 0);
                       if (total === 0) return null;
                       return (
-                        <div key={key} className="text-[11px]">
+                        <div key={key} className="text-caption">
                           <div className="font-medium mb-0.5">{sectionLabel(key)}</div>
                           <div className="flex flex-wrap gap-1">
                             {s.added.map((v) => (
@@ -245,7 +245,7 @@ function MetaItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded border border-border/60 px-2 py-1 bg-muted/30">
       <div className="text-[9px] uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className="text-[11px] font-mono truncate" title={value}>
+      <div className="text-caption font-mono truncate" title={value}>
         {value}
       </div>
     </div>

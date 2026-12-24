@@ -214,7 +214,7 @@ const OnboardingTour = () => {
                   <h3 className="text-sm font-display font-bold text-foreground leading-tight">
                     {step.title}
                   </h3>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-caption leading-[18px] text-muted-foreground">
                     Passo {currentStep + 1} de {totalSteps}
                   </p>
                 </div>
@@ -237,7 +237,7 @@ const OnboardingTour = () => {
             <div className="flex items-center justify-between pl-9">
               <button
                 onClick={skipTour}
-                className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                className="text-caption text-muted-foreground hover:text-foreground transition-colors"
               >
                 Pular tour
               </button>

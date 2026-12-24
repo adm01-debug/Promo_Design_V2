@@ -178,7 +178,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
               </Label>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px]">Agrupar por:</span>
+              <span className="text-caption">Agrupar por:</span>
               <ToggleGroup
                 type="single"
                 size="sm"
@@ -187,16 +187,16 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
                 className="h-7"
                 aria-label="Granularidade do agrupamento da timeline"
               >
-                <ToggleGroupItem value="auto" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="auto" className="h-7 px-2 text-caption">
                   Auto
                 </ToggleGroupItem>
-                <ToggleGroupItem value="month" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="month" className="h-7 px-2 text-caption">
                   Mês
                 </ToggleGroupItem>
-                <ToggleGroupItem value="week" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="week" className="h-7 px-2 text-caption">
                   Semana
                 </ToggleGroupItem>
-                <ToggleGroupItem value="day" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="day" className="h-7 px-2 text-caption">
                   Dia
                 </ToggleGroupItem>
               </ToggleGroup>

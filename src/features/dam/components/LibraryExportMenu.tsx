@@ -491,7 +491,7 @@ export function LibraryExportMenu({
             <span className="text-xs text-muted-foreground">{total.toLocaleString("pt-BR")}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <div className="px-2 py-1.5 text-[11px] text-muted-foreground space-y-1">
+          <div className="px-2 py-1.5 text-caption text-muted-foreground space-y-1">
             <div>"Página atual" exporta apenas o que está visível.</div>
             <div>"Todos os filtrados" busca todas as páginas.</div>
             {willTruncate && (
