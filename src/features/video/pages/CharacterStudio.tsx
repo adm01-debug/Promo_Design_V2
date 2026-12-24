@@ -219,16 +219,12 @@ const CharacterStudio = () => {
         {/* Left: Character List */}
         <div className="w-[320px] bg-card border-r border-border flex flex-col">
           <div className="p-3 border-b border-border">
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Buscar personagens..."
+            <SearchField
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-8"
+                onValueChange={ setSearchTerm(v); }
+                label="Buscar"
+                placeholder="Buscar personagens..."
               />
-            </div>
           </div>
           <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
             {filteredChars.map((char) => (

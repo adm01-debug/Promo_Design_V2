@@ -225,15 +225,7 @@ const ClientsPage = () => {
         )}
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          className="pl-9"
-          placeholder="Buscar por nome, empresa ou e-mail…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      <SearchField value={search} onValueChange={ setSearch(v); } label="Buscar" placeholder="Buscar por nome, empresa ou e-mail…" className="max-w-md" />
 
       <Card>
         <CardHeader>

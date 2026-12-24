@@ -192,15 +192,14 @@ const CatalogPage = () => {
       </motion.div>
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por nome ou SKU..."
+        <SearchField
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
+            onValueChange={ setSearch(v); }
+            label="Buscar"
+            placeholder="Buscar por nome ou SKU..."
+            size="sm"
+            className="flex-1"
           />
-        </div>
         <Select value={catFilter} onValueChange={setCatFilter}>
           <SelectTrigger className="w-48">
             <SelectValue placeholder="Categoria" />

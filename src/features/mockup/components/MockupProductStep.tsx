@@ -37,19 +37,10 @@ const MockupProductStep = ({
     className="flex-1 flex flex-col overflow-hidden"
   >
     <div className="p-4 border-b border-border shrink-0">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input
-          type="text"
-          placeholder="Buscar produto por nome ou SKU... (6.100+ produtos)"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
+      <SearchField value={search} onValueChange={
+            setSearch(v);
             setPage(() => 0);
-          }}
-          className="pl-10"
-        />
-      </div>
+          } label="Buscar" placeholder="Buscar produto por nome ou SKU... (6.100+ produtos)" />
     </div>
     <div className="flex-1 overflow-auto p-4">
       {productsLoading ? (

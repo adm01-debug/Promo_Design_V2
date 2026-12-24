@@ -85,16 +85,13 @@ const MockupTemplates = () => {
       </div>
 
       <div className="flex gap-3 mb-6">
-        <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Buscar por produto, SKU ou nome..."
+        <SearchField
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            onValueChange={ setSearch(v); }
+            label="Buscar"
+            placeholder="Buscar por produto, SKU ou nome..."
+            className="flex-1"
           />
-        </div>
       </div>
 
       {isLoading ? (

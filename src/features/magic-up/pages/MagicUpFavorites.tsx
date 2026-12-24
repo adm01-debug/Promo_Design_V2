@@ -59,16 +59,13 @@ const MagicUpFavorites = () => {
       </div>
 
       <div className="p-4 border-b border-border shrink-0">
-        <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Buscar nos favoritos..."
+        <SearchField
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            onValueChange={ setSearch(v); }
+            label="Buscar"
+            placeholder="Buscar nos favoritos..."
+            className="max-w-md"
           />
-        </div>
       </div>
 
       <div className="flex-1 overflow-auto p-4">
