@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Layers, Palette, BarChart3, Users, Shield } from "lucide-react";
+import { Layers, Palette, BarChart3, Users } from "lucide-react";
 
 const features = [
   {
@@ -61,7 +61,7 @@ const AuthLeftPanel = () => (
       transition={{ delay: 0.2 }}
       className="relative z-10 space-y-6"
     >
-      <h2 className="text-4xl xl:text-5xl font-display font-bold text-foreground leading-tight">
+      <h2 className="text-4xl xl:text-5xl font-display font-bold text-foreground leading-tight my-auto">
         Gerencie seus brindes
         <br />
         com{" "}
@@ -79,9 +79,9 @@ const AuthLeftPanel = () => (
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.1 }}
-            className="flex items-center gap-4 p-4 rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/30 transition-colors group"
+            className="flex items-center gap-4 p-4 rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm"
           >
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
               <feature.icon className="w-5 h-5 text-primary" aria-hidden="true" />
             </div>
             <div>
@@ -91,15 +91,6 @@ const AuthLeftPanel = () => (
           </motion.li>
         ))}
       </ul>
-    </motion.div>
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.6 }}
-      className="relative z-10 flex items-center gap-2 text-xs text-muted-foreground"
-    >
-      <Shield className="w-3.5 h-3.5" aria-hidden="true" />
-      <span>Conexão segura · Dados criptografados</span>
     </motion.div>
   </div>
 );
