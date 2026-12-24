@@ -103,7 +103,7 @@ const MockupHistory = () => {
                   </Button>
                 </div>
               </div>
-              <div className="p-3">
+              <div className="p-4">
                 <h3
                   className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
                   title={m.name}

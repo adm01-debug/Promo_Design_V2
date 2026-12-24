@@ -72,7 +72,7 @@ export function RemixOriginPanel() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <Clapperboard className="h-4 w-4 text-primary" aria-hidden="true" />
           Remixes de vídeo por origem
         </CardTitle>
@@ -113,7 +113,7 @@ export function RemixOriginPanel() {
                 { label: "Sugestão", value: totals?.clientSuggestion ?? 0 },
                 { label: "Link", value: totals?.deepLink ?? 0 },
               ].map((kpi) => (
-                <div key={kpi.label} className="rounded-lg border border-border bg-card p-3">
+                <div key={kpi.label} className="rounded-lg border border-border bg-card p-4">
                   <p className="text-caption uppercase text-muted-foreground">{kpi.label}</p>
                   <p className="font-mono text-lg text-foreground">{kpi.value}</p>
                 </div>

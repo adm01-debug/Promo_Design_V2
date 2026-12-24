@@ -153,7 +153,7 @@ const MagicUpJobs = () => {
           <div className="h-full flex items-center justify-center">
             <div className="text-center text-muted-foreground" role="alert">
               <AlertTriangle className="w-8 h-8 mx-auto mb-2 text-destructive opacity-70" />
-              <p className="text-sm font-display font-semibold text-foreground mb-1">
+              <p className="text-sm font-semibold text-foreground mb-1">
                 Não foi possível carregar a fila
               </p>
               <p className="text-xs">
@@ -181,7 +181,7 @@ const MagicUpJobs = () => {
         ) : (
           <div className="space-y-3">
             {filtered.map((job) => (
-              <div key={job.id} className="rounded-xl border border-border bg-card p-3 flex gap-3">
+              <div key={job.id} className="rounded-xl border border-border bg-card p-4 flex gap-3">
                 <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-2 border border-border flex items-center justify-center">
                   {job.result_image_url && job.result_image_url !== "/placeholder.svg" ? (
                     <img

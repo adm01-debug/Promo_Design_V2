@@ -158,7 +158,7 @@ function RuleSection({
           <div
             key={r.id}
             data-testid={`audit-alert-rule-${r.id}`}
-            className="rounded-lg border bg-card p-3 space-y-2"
+            className="rounded-lg border bg-card p-4 space-y-2"
           >
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-medium leading-snug flex-1">{r.name}</p>

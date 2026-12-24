@@ -274,7 +274,7 @@ export function MaintenanceFailuresPanel() {
                             <Icon className={`h-3.5 w-3.5 shrink-0 ${meta.className}`} />
                             <Badge
                               variant="outline"
-                              className="text-[9px] uppercase font-mono h-4 px-1 shrink-0"
+                              className="text-caption uppercase font-mono h-4 px-1 shrink-0"
                             >
                               {SOURCE_LABELS[f.source] ?? f.source}
                             </Badge>

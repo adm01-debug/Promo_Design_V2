@@ -240,21 +240,21 @@ const MagicUpHistory = () => {
       {items.length > 0 && (
         <div className="px-4 pt-3 border-b border-border pb-4">
           <div className="grid grid-cols-3 gap-3 mb-3">
-            <div className="rounded-lg border border-border bg-card p-3">
+            <div className="rounded-lg border border-border bg-card p-4">
               <p className="text-xl font-bold text-foreground">{items.length}</p>
               <p className="text-xs text-muted-foreground">Total Geradas</p>
             </div>
-            <div className="rounded-lg border border-border bg-card p-3">
+            <div className="rounded-lg border border-border bg-card p-4">
               <p className="text-xl font-bold text-foreground">{favCount}</p>
               <p className="text-xs text-muted-foreground">Favoritas</p>
             </div>
-            <div className="rounded-lg border border-border bg-card p-3">
+            <div className="rounded-lg border border-border bg-card p-4">
               <p className="text-xl font-bold text-foreground">{productNames.length}</p>
               <p className="text-xs text-muted-foreground">Produtos</p>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="rounded-lg border border-border bg-card p-3">
+            <div className="rounded-lg border border-border bg-card p-4">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5 text-primary" /> Gerações (14 dias)
               </h3>
@@ -292,7 +292,7 @@ const MagicUpHistory = () => {
               </ResponsiveContainer>
             </div>
             {styleChartData.length > 1 && (
-              <div className="rounded-lg border border-border bg-card p-3">
+              <div className="rounded-lg border border-border bg-card p-4">
                 <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2">
                   Por Estilo
                 </h3>
@@ -546,12 +546,12 @@ const MagicUpHistory = () => {
                     </div>
                     <div className="absolute top-2 left-2 flex gap-1">
                       {item.favorite && (
-                        <span className="bg-accent/90 text-accent-foreground text-[8px] px-1.5 py-0.5 rounded font-mono">
+                        <span className="bg-accent/90 text-accent-foreground text-caption px-1.5 py-0.5 rounded font-mono">
                           ★ FAV
                         </span>
                       )}
                       {item.style && (
-                        <span className="bg-primary text-primary-foreground text-[8px] px-1.5 py-0.5 rounded font-mono">
+                        <span className="bg-primary text-primary-foreground text-caption px-1.5 py-0.5 rounded font-mono">
                           {item.style}
                         </span>
                       )}

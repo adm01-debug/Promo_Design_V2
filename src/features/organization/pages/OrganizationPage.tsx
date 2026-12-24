@@ -184,7 +184,7 @@ const OrganizationPage = () => {
       {currentOrgId && (
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2 text-lg">
+            <CardTitle className="flex items-center gap-2">
               Membros
               {currentRole && (
                 <Badge variant="secondary" className="text-caption uppercase font-mono">
@@ -334,7 +334,7 @@ const OrganizationPage = () => {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <span className="text-sm font-medium truncate">{inv.email}</span>
-                            <Badge variant="secondary" className="text-[9px] uppercase">
+                            <Badge variant="secondary" className="text-caption uppercase">
                               {ROLE_LABEL[inv.role]}
                             </Badge>
                           </div>

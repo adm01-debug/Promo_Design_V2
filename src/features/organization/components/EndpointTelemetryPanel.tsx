@@ -115,7 +115,7 @@ export function EndpointTelemetryPanel() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-primary" />
             Telemetria por endpoint e conformidade
           </CardTitle>
@@ -138,7 +138,7 @@ export function EndpointTelemetryPanel() {
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
         <div>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-primary" />
             Telemetria por endpoint e conformidade
           </CardTitle>

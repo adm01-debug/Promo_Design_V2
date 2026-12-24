@@ -48,9 +48,7 @@ const MagicUpProductPickerModal = ({
           onClick={(e) => e.stopPropagation()}
         >
           <div className="p-4 border-b border-border flex items-center justify-between shrink-0">
-            <h2 className="text-sm font-display font-semibold text-foreground">
-              Selecionar Produto
-            </h2>
+            <h2 className="text-sm font-semibold text-foreground">Selecionar Produto</h2>
             <button
               onClick={onClose}
               className="p-1 rounded text-muted-foreground hover:text-foreground"
@@ -111,7 +109,10 @@ const MagicUpProductPickerModal = ({
                       <h3 className="text-caption font-semibold text-foreground line-clamp-2">
                         {product.name}
                       </h3>
-                      <p className="text-[9px] text-muted-foreground truncate" title={product.sku}>
+                      <p
+                        className="text-caption text-muted-foreground line-clamp-2"
+                        title={product.sku}
+                      >
                         {product.sku}
                       </p>
                     </div>

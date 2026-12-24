@@ -244,7 +244,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
 function MetaItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded border border-border/60 px-2 py-1 bg-muted/30">
-      <div className="text-[9px] uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="text-caption uppercase tracking-wide text-muted-foreground">{label}</div>
       <div className="text-caption font-mono truncate" title={value}>
         {value}
       </div>

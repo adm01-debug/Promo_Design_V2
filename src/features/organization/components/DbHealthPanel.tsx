@@ -133,17 +133,19 @@ export function DbHealthPanel() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Tamanho DB</div>
+              <div className="text-caption uppercase text-muted-foreground font-mono">
+                Tamanho DB
+              </div>
               <div className="text-sm font-mono font-semibold mt-0.5">
                 {formatBytes(h.db_size_bytes)}
               </div>
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono flex items-center justify-between">
+              <div className="text-caption uppercase text-muted-foreground font-mono flex items-center justify-between">
                 <span>Conexões</span>
                 {typeof h.connections.saturation_pct === "number" && (
-                  <Badge variant="outline" className={`${saturationColor} text-[8px] h-3.5 px-1`}>
+                  <Badge variant="outline" className={`${saturationColor} text-caption h-3.5 px-1`}>
                     {saturation.toFixed(0)}%
                   </Badge>
                 )}
@@ -161,10 +163,13 @@ export function DbHealthPanel() {
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono flex items-center justify-between">
+              <div className="text-caption uppercase text-muted-foreground font-mono flex items-center justify-between">
                 <span>Cache hit</span>
                 {cacheStatus && (
-                  <Badge variant="outline" className={`${cacheStatus.color} text-[8px] h-3.5 px-1`}>
+                  <Badge
+                    variant="outline"
+                    className={`${cacheStatus.color} text-caption h-3.5 px-1`}
+                  >
                     {cacheStatus.label}
                   </Badge>
                 )}
@@ -175,7 +180,9 @@ export function DbHealthPanel() {
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Deadlocks</div>
+              <div className="text-caption uppercase text-muted-foreground font-mono">
+                Deadlocks
+              </div>
               <div
                 className={`text-sm font-mono font-semibold mt-0.5 ${h.deadlocks > 0 ? "text-amber-500" : ""}`}
               >
@@ -185,7 +192,9 @@ export function DbHealthPanel() {
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Rollbacks</div>
+              <div className="text-caption uppercase text-muted-foreground font-mono">
+                Rollbacks
+              </div>
               <div
                 className={`text-sm font-mono font-semibold mt-0.5 ${rollbackPct > 5 ? "text-amber-500" : ""}`}
               >
@@ -197,14 +206,14 @@ export function DbHealthPanel() {
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Commits</div>
+              <div className="text-caption uppercase text-muted-foreground font-mono">Commits</div>
               <div className="text-sm font-mono font-semibold mt-0.5">
                 {h.xact_commit.toLocaleString("pt-BR")}
               </div>
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">
+              <div className="text-caption uppercase text-muted-foreground font-mono">
                 Txn mais longa
               </div>
               <div className={`text-sm font-mono font-semibold mt-0.5 ${longestTxnColor}`}>
@@ -216,7 +225,9 @@ export function DbHealthPanel() {
             </div>
 
             <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Temp files</div>
+              <div className="text-caption uppercase text-muted-foreground font-mono">
+                Temp files
+              </div>
               <div className="text-sm font-mono font-semibold mt-0.5">
                 {formatBytes(h.temp_bytes)}
               </div>

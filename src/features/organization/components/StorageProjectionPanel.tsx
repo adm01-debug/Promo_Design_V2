@@ -129,11 +129,14 @@ export function StorageProjectionPanel() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="font-mono text-muted-foreground truncate">{p.table}</span>
-                    <Badge variant="outline" className="text-[9px] h-4 px-1 shrink-0">
+                    <Badge variant="outline" className="text-caption h-4 px-1 shrink-0">
                       {p.samples} snapshots
                     </Badge>
                     {alertClose && (
-                      <Badge variant="destructive" className="text-[9px] h-4 px-1 shrink-0 gap-0.5">
+                      <Badge
+                        variant="destructive"
+                        className="text-caption h-4 px-1 shrink-0 gap-0.5"
+                      >
                         <AlertTriangle className="h-2.5 w-2.5" /> 1GB em{" "}
                         {Math.round(p.daysTo1GB ?? 0)}d
                       </Badge>
@@ -151,7 +154,7 @@ export function StorageProjectionPanel() {
                     { label: "+90d", value: p.in90d },
                   ].map((m) => (
                     <div key={m.label} className="p-1 rounded bg-muted/40 text-center">
-                      <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                      <div className="text-caption uppercase text-muted-foreground font-mono">
                         {m.label}
                       </div>
                       <div className="text-caption font-mono font-medium">

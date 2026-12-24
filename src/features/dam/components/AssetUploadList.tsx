@@ -68,7 +68,7 @@ export function AssetUploadList({
             ) : e.kind === "ai" || e.kind === "psd" ? (
               <div className="w-10 h-10 rounded bg-muted flex flex-col items-center justify-center">
                 <FileType className="w-4 h-4 text-muted-foreground" />
-                <span className="text-[8px] font-bold text-muted-foreground uppercase mt-0.5">
+                <span className="text-caption font-bold text-muted-foreground uppercase mt-0.5">
                   {e.kind}
                 </span>
               </div>
@@ -148,12 +148,12 @@ export function AssetUploadList({
                     </Button>
                   </div>
                   {e.pdfPages && e.pdfPages.length > 1 && (
-                    <div className="text-[9px] text-muted-foreground truncate italic">
+                    <div className="text-caption text-muted-foreground truncate italic">
                       Páginas: {formatPagesString(e.pdfPages)}
                     </div>
                   )}
                   {e.pdfPageError && (
-                    <div className="text-[9px] text-destructive">{e.pdfPageError}</div>
+                    <div className="text-caption text-destructive">{e.pdfPageError}</div>
                   )}
                 </div>
               )}

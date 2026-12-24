@@ -736,13 +736,13 @@ const MockupEditor = () => {
                   height: `${currentView.areaPercent.h}%`,
                 }}
               >
-                <span className="absolute -top-5 left-0 text-[9px] font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                <span className="absolute -top-5 left-0 whitespace-nowrap text-caption font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
                   {currentView.label}
                 </span>
-                <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-[8px] font-mono text-muted-foreground">
+                <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground">
                   {areaW}cm
                 </span>
-                <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-[8px] font-mono text-muted-foreground rotate-90">
+                <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground rotate-90">
                   {areaH}cm
                 </span>
                 {logoPreview && showLogo && (
@@ -864,7 +864,7 @@ const MockupEditor = () => {
                     onClick={() => fileInputRef.current?.click()}
                   >
                     <Upload className="w-5 h-5 text-primary/60 mb-1" />
-                    <span className="text-[9px] text-primary/60 font-mono">Soltar logo aqui</span>
+                    <span className="text-caption text-primary/60 font-mono">Soltar logo aqui</span>
                   </div>
                 )}
               </div>
@@ -940,7 +940,7 @@ const MockupEditor = () => {
                 <span className="text-muted-foreground text-lg">/{VIEWS.length}</span>
               </div>
               {allApproved && (
-                <span className="text-[9px] text-green-400 font-semibold mt-1">✓ Completo</span>
+                <span className="text-caption text-green-400 font-semibold mt-1">✓ Completo</span>
               )}
             </div>
           </section>

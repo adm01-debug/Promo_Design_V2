@@ -228,7 +228,7 @@ const MockupAreaStep = ({
               />
             </div>
             <span className="text-xs font-semibold text-foreground block">{t.name}</span>
-            <span className="text-[9px] text-muted-foreground">{t.category}</span>
+            <span className="text-caption text-muted-foreground">{t.category}</span>
           </button>
         ))}
       </div>

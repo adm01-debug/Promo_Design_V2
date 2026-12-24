@@ -204,7 +204,7 @@ const AuditEventDetailPage = () => {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Metadados</CardTitle>
+          <CardTitle>Metadados</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <MetaRow label="ID do evento" value={event.id} mono copyable />
@@ -251,7 +251,7 @@ const AuditEventDetailPage = () => {
 
       <Card>
         <CardHeader className="pb-3 flex-row items-center justify-between space-y-0">
-          <CardTitle className="text-base">Diff visual</CardTitle>
+          <CardTitle>Diff visual</CardTitle>
           {event.action === "UPDATE" && (
             <div className="flex items-center gap-2">
               <Switch id="only-changed" checked={onlyChanged} onCheckedChange={setOnlyChanged} />
@@ -273,7 +273,7 @@ const AuditEventDetailPage = () => {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">JSON cru</CardTitle>
+          <CardTitle>JSON cru</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <JsonBlock title="old_values" value={event.old_values} />
@@ -284,7 +284,7 @@ const AuditEventDetailPage = () => {
       {event.record_id && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">
+            <CardTitle>
               Histórico do registro{" "}
               <span className="text-xs font-normal text-muted-foreground">
                 ({history.length} eventos)
