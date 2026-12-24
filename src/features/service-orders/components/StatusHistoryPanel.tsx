@@ -64,9 +64,9 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
                 aria-hidden="true"
               />
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`inline-flex items-center rounded px-1.5 py-0.5 font-medium ${
+                    className={`inline-flex items-center rounded px-2 py-0.5 font-medium ${
                       entry.old_status
                         ? statusBadgeClass(entry.old_status)
                         : "text-muted-foreground bg-muted/40"
@@ -80,7 +80,7 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
                   </span>
                   <span className="sr-only">para</span>
                   <span
-                    className={`inline-flex items-center rounded px-1.5 py-0.5 font-medium ${statusBadgeClass(entry.new_status)}`}
+                    className={`inline-flex items-center rounded px-2 py-0.5 font-medium ${statusBadgeClass(entry.new_status)}`}
                   >
                     <StatusIcon status={entry.new_status} />
                     {statusLabel(entry.new_status)}

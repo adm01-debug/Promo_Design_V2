@@ -207,7 +207,7 @@ export function MaintenanceFailuresPanel() {
           </div>
 
           {/* Health per source */}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {(Object.keys(SOURCE_LABELS) as RunSource[]).map((src) => {
               const stats = data.by_source[src];
               const lastOk = data.last_success_by_source[src];
@@ -246,7 +246,7 @@ export function MaintenanceFailuresPanel() {
 
           {/* Recent failure list */}
           {problems + skippedCount > 0 ? (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <Bug className="h-4 w-4 shrink-0" /> Ocorrências recentes
               </div>
@@ -357,7 +357,7 @@ function SummaryTile({
           ? "text-emerald-500"
           : "text-foreground";
   return (
-    <Card className="p-2.5">
+    <Card className="p-2">
       <div className="text-caption uppercase text-muted-foreground font-mono">{label}</div>
       <div className={`text-xl font-semibold ${toneClass}`}>{value.toLocaleString("pt-BR")}</div>
       <div className="text-caption text-muted-foreground">{hint}</div>

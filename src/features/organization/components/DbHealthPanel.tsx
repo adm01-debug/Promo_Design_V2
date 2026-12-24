@@ -107,7 +107,7 @@ export function DbHealthPanel() {
       ) : (
         <>
           {showAlert && (
-            <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-2.5 text-xs">
+            <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-2 text-xs">
               <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 {saturation >= 80 && (
@@ -132,7 +132,7 @@ export function DbHealthPanel() {
           )}
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground font-mono">
                 Tamanho DB
               </div>
@@ -141,7 +141,7 @@ export function DbHealthPanel() {
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground flex items-center justify-between">
                 <span>Conexões</span>
                 {typeof h.connections.saturation_pct === "number" && (
@@ -162,7 +162,7 @@ export function DbHealthPanel() {
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground flex items-center justify-between">
                 <span>Cache hit</span>
                 {cacheStatus && (
@@ -179,7 +179,7 @@ export function DbHealthPanel() {
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground font-mono">
                 Deadlocks
               </div>
@@ -191,7 +191,7 @@ export function DbHealthPanel() {
               <div className="text-caption text-muted-foreground mt-0.5">acumulado desde boot</div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground font-mono">
                 Rollbacks
               </div>
@@ -205,14 +205,14 @@ export function DbHealthPanel() {
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground font-mono">Commits</div>
               <div className="text-sm font-mono font-semibold mt-0.5">
                 {h.xact_commit.toLocaleString("pt-BR")}
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground font-mono">
                 Txn mais longa
               </div>
@@ -224,7 +224,7 @@ export function DbHealthPanel() {
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
+            <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground font-mono">
                 Temp files
               </div>

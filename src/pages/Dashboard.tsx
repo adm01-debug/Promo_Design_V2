@@ -310,7 +310,7 @@ const Dashboard = () => {
                   <div className="flex items-center gap-2 w-full sm:w-auto">
                     <Button
                       size="sm"
-                      className="flex-1 sm:flex-none gap-1.5"
+                      className="flex-1 sm:flex-none gap-2"
                       onClick={() => acceptInvite.mutate(inv.token)}
                       disabled={acceptInvite.isPending}
                     >
@@ -326,7 +326,7 @@ const Dashboard = () => {
               ))}
             </div>
           )}
-          <h1 className="text-xl sm:text-2xl font-semibold text-foreground flex flex-wrap items-center gap-1.5">
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground flex flex-wrap items-center gap-2">
             <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               {greeting}
               {firstName ? "," : "!"}
@@ -381,7 +381,7 @@ const Dashboard = () => {
                 className={isEditing ? "bg-primary text-primary-foreground" : ""}
                 data-tour="customize"
               >
-                <Settings2 className="w-4 h-4 mr-1.5" />
+                <Settings2 className="w-4 h-4 mr-2" />
                 <span className="text-xs hidden sm:inline">
                   {isEditing ? "Concluir" : "Personalizar"}
                 </span>
@@ -402,7 +402,7 @@ const Dashboard = () => {
             exit={{ opacity: 0, height: 0 }}
             className="mb-4 overflow-hidden"
           >
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary/10 border border-primary/20 text-xs text-primary">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 text-xs text-primary">
               <Settings2 className="w-4 h-4 shrink-0" />
               <span>
                 Arraste os widgets pelas alças <strong>⠿</strong> para reorganizar o dashboard

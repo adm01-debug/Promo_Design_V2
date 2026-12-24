@@ -127,7 +127,7 @@ const MagicUpJobs = () => {
             </button>
           ))}
         </div>
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="flex gap-2 flex-wrap">
           {STATUS_FILTERS.map((f) => (
             <FilterChip
               key={f.value}

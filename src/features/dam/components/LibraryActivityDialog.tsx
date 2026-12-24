@@ -137,7 +137,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                 return (
                   <li
                     key={e.id}
-                    className="rounded-md border border-border bg-card/50 p-2.5 flex items-start justify-between gap-3"
+                    className="rounded-md border border-border bg-card/50 p-2 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">

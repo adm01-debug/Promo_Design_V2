@@ -62,7 +62,7 @@ const ArtUploadField = ({
           <Button
             variant="outline"
             size="sm"
-            className="h-7 text-xs gap-1.5"
+            className="h-7 text-xs gap-2"
             onClick={onPickFromDam}
           >
             <Library className="w-4 h-4 shrink-0" /> Escolher do DAM

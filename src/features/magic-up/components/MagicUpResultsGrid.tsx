@@ -47,7 +47,7 @@ const MagicUpResultsGrid = ({
           <Button
             variant="outline"
             size="sm"
-            className="gap-1.5 text-xs"
+            className="gap-2 text-xs"
             onClick={onOpenProductPicker}
           >
             <Package className="w-4.5 h-4.5" /> Começar com um Produto
@@ -128,7 +128,7 @@ const MagicUpResultsGrid = ({
 
       <div className="col-span-2 lg:col-span-4 flex items-center justify-between gap-3 rounded-lg border border-border bg-surface-2 px-3 py-2">
         <p className="text-caption text-muted-foreground line-clamp-1">{jobs[0]?.prompt}</p>
-        <Button asChild variant="outline" size="sm" className="gap-1.5 text-xs shrink-0">
+        <Button asChild variant="outline" size="sm" className="gap-2 text-xs shrink-0">
           <Link to="/magicup/jobs">Ver fila completa</Link>
         </Button>
       </div>

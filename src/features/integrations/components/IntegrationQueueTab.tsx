@@ -290,7 +290,7 @@ export function IntegrationQueueTab() {
 
       <Card>
         <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <CardTitle>Mapeamento de técnicas do Fast Gravações</CardTitle>
             <CardDescription>
               Técnica escrita na ordem de serviço e a técnica correspondente no Fast Gravações. O

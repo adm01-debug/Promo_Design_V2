@@ -103,7 +103,7 @@ export function RelatedFavorites({ asset, organizationId, onSelect }: Props) {
             <div className="aspect-square bg-muted">
               <AssetThumbnail asset={a} className="w-full h-full object-cover" />
             </div>
-            <div className="p-1.5 space-y-0.5">
+            <div className="p-2 space-y-0.5">
               <div className="text-caption truncate font-medium">{a.name}</div>
               <div className="text-caption text-muted-foreground truncate">
                 {sharedTags > 0

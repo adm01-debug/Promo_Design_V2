@@ -156,7 +156,7 @@ export function RetentionSettingsPanel() {
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 text-xs gap-1.5"
+              className="h-7 text-xs gap-2"
               disabled={!query.data || mutation.isPending}
               onClick={() => setForm(DEFAULTS)}
               title="Restaurar padrões (180 / 90 / 365)"
@@ -165,7 +165,7 @@ export function RetentionSettingsPanel() {
             </Button>
             <Button
               size="sm"
-              className="h-7 text-xs gap-1.5"
+              className="h-7 text-xs gap-2"
               disabled={!dirty || invalid || mutation.isPending}
               onClick={() => mutation.mutate(form)}
             >
@@ -181,7 +181,7 @@ export function RetentionSettingsPanel() {
                 <Button
                   variant="destructive"
                   size="sm"
-                  className="h-7 text-xs gap-1.5"
+                  className="h-7 text-xs gap-2"
                   disabled={cleanupMutation.isPending || !currentOrgId}
                   title="Aplicar retenção desta organização agora"
                 >

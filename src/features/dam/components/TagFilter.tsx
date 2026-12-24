@@ -46,7 +46,7 @@ export function TagFilter({
             <TagIcon className="w-4.5 h-4.5" />
             Tags{" "}
             {selected.length > 0 && (
-              <Badge variant="secondary" className="ml-1 px-1.5">
+              <Badge variant="secondary" className="ml-1 px-2">
                 {selected.length} · {mode === "all" ? "Todas" : "Qualquer"}
               </Badge>
             )}

@@ -384,7 +384,7 @@ export function LibraryExportMenu({
         <Button
           variant="outline"
           size="sm"
-          className="gap-1.5 mr-1"
+          className="gap-2 mr-1"
           disabled={busy}
           onClick={() => {
             void repeatExport(history[0]);
@@ -398,7 +398,7 @@ export function LibraryExportMenu({
       )}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm" className="gap-1.5" disabled={busy}>
+          <Button variant="outline" size="sm" className="gap-2" disabled={busy}>
             {busy ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
@@ -412,7 +412,7 @@ export function LibraryExportMenu({
         <DropdownMenuContent align="end" className="w-72">
           {history.length > 0 && (
             <>
-              <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
+              <DropdownMenuLabel className="text-xs flex items-center gap-2">
                 <History className="w-4 h-4 shrink-0" />
                 Histórico recente
               </DropdownMenuLabel>
@@ -451,7 +451,7 @@ export function LibraryExportMenu({
             <span className="text-xs text-muted-foreground">{count}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
+          <DropdownMenuLabel className="text-xs flex items-center gap-2">
             <Settings2 className="w-4 h-4 shrink-0" />
             Colunas
           </DropdownMenuLabel>
@@ -480,7 +480,7 @@ export function LibraryExportMenu({
             </span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
+          <DropdownMenuLabel className="text-xs flex items-center gap-2">
             <Database className="w-4 h-4 shrink-0" />
             Todos os filtrados
           </DropdownMenuLabel>
@@ -495,7 +495,7 @@ export function LibraryExportMenu({
             <span className="text-xs text-muted-foreground">{total.toLocaleString("pt-BR")}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <div className="px-2 py-1.5 text-caption text-muted-foreground space-y-1">
+          <div className="px-2 py-1 text-caption text-muted-foreground space-y-1">
             <div>"Página atual" exporta apenas o que está visível.</div>
             <div>"Todos os filtrados" busca todas as páginas.</div>
             {willTruncate && (

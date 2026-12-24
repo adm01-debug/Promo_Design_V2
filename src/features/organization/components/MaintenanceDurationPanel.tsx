@@ -137,7 +137,7 @@ export function MaintenanceDurationPanel() {
             variant="outline"
             size="sm"
             onClick={exportCsv}
-            className="h-7 gap-1.5 text-xs"
+            className="h-7 gap-2 text-xs"
             title="Exporta até 1000 execuções recentes"
           >
             <Download className="h-4 w-4 shrink-0" /> CSV

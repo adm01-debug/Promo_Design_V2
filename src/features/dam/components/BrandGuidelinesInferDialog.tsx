@@ -169,7 +169,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.primary_colors.map((c, i) => (
                       <label
                         key={i}
-                        className="flex items-center gap-3 p-1.5 rounded hover:bg-muted/50 cursor-pointer"
+                        className="flex items-center gap-3 p-2 rounded hover:bg-muted/50 cursor-pointer"
                       >
                         <Checkbox
                           checked={selection.primary_colors[i] ?? false}
@@ -207,7 +207,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.secondary_colors.map((c, i) => (
                       <label
                         key={i}
-                        className="flex items-center gap-3 p-1.5 rounded hover:bg-muted/50 cursor-pointer"
+                        className="flex items-center gap-3 p-2 rounded hover:bg-muted/50 cursor-pointer"
                       >
                         <Checkbox
                           checked={selection.secondary_colors[i] ?? false}
@@ -250,7 +250,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.fonts.map((f, i) => (
                       <label
                         key={i}
-                        className="flex items-start gap-3 p-1.5 rounded hover:bg-muted/50 cursor-pointer"
+                        className="flex items-start gap-3 p-2 rounded hover:bg-muted/50 cursor-pointer"
                       >
                         <Checkbox
                           checked={selection.fonts[i] ?? false}
@@ -293,7 +293,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.do_rules.map((r, i) => (
                       <label
                         key={i}
-                        className="flex items-start gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-xs"
+                        className="flex items-start gap-2 p-2 rounded hover:bg-muted/50 cursor-pointer text-xs"
                       >
                         <Checkbox
                           checked={selection.do_rules[i] ?? false}
@@ -325,7 +325,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.dont_rules.map((r, i) => (
                       <label
                         key={i}
-                        className="flex items-start gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-xs"
+                        className="flex items-start gap-2 p-2 rounded hover:bg-muted/50 cursor-pointer text-xs"
                       >
                         <Checkbox
                           checked={selection.dont_rules[i] ?? false}

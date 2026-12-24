@@ -306,7 +306,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
       >
         <Link
           to="/"
-          className="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+          className="flex items-center gap-2 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
           aria-label="Ir para o Dashboard — Promo Design"
         >
           <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center shrink-0">
@@ -366,7 +366,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                               ref={childActive ? ativoRef : undefined}
                               to={child.path}
                               aria-current={childActive ? "page" : undefined}
-                              className={`relative flex items-center gap-2.5 px-3 py-2 [@media(pointer:coarse)]:min-h-11 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                              className={`relative flex items-center gap-2 px-3 py-2 [@media(pointer:coarse)]:min-h-11 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                                 childActive
                                   ? "text-sidebar-primary bg-sidebar-accent/60 font-medium"
                                   : "text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent/30"

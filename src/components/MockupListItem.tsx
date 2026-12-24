@@ -55,7 +55,7 @@ const MockupListItem = ({
 
       {/* Content */}
       <div className="flex-1 min-w-0 flex flex-col justify-between py-1">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <span className="text-xs text-primary uppercase tracking-wider">{category}</span>
           {path ? (
             <Link
@@ -71,11 +71,11 @@ const MockupListItem = ({
           )}
         </div>
         <div className="flex items-center gap-4 text-muted-foreground">
-          <span className="flex items-center gap-1.5 text-xs">
+          <span className="flex items-center gap-2 text-xs">
             <Clock className="w-4 h-4 shrink-0" /> {lastEdited}
           </span>
           {views > 0 && (
-            <span className="flex items-center gap-1.5 text-xs">
+            <span className="flex items-center gap-2 text-xs">
               <Eye className="w-4 h-4 shrink-0" /> {views}
             </span>
           )}

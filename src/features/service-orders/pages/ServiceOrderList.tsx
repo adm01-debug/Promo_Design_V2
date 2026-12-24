@@ -421,7 +421,7 @@ const ServiceOrderList = () => {
                     !dateFrom && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-4.5 h-4.5 mr-1.5" />
+                  <Calendar className="w-4.5 h-4.5 mr-2" />
                   {dateFrom ? formatDate(dateFrom, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>
@@ -448,7 +448,7 @@ const ServiceOrderList = () => {
                     !dateTo && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-4.5 h-4.5 mr-1.5" />
+                  <Calendar className="w-4.5 h-4.5 mr-2" />
                   {dateTo ? formatDate(dateTo, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>

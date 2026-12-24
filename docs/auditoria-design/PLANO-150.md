@@ -645,7 +645,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /catalog, /magicup/history, /dashboard/analytics, /mockup/service-dashboard e /video/history a 1366 px, a primeira série tem a cor primária do tema e as cores mudam ao trocar de tema; com 4 formatos de vídeo a quarta fatia é âmbar e visível. Em /magicup/jobs as etiquetas de situação usam só as cores do padrão. Comando: `grep -rnE '(CHART_COLORS|COLORS) = \[' src/features | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E033, E034
-- Status: [ ]
+- Status: [x]
 
 <a id="e038"></a>
 

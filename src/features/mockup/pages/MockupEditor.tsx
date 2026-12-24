@@ -581,10 +581,10 @@ const MockupEditor = () => {
             role="toolbar"
             aria-label="Ferramentas de Edição"
           >
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <button
                 onClick={undo}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
                 title="Desfazer (Ctrl+Z)"
                 aria-label="Desfazer"
                 disabled={historyIndex[activeView] <= 0}
@@ -593,7 +593,7 @@ const MockupEditor = () => {
               </button>
               <button
                 onClick={redo}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
                 title="Refazer (Ctrl+Y)"
                 aria-label="Refazer"
                 disabled={historyIndex[activeView] >= (history[activeView]?.length || 0) - 1}
@@ -603,7 +603,7 @@ const MockupEditor = () => {
               <div className="w-px h-5 bg-border xl:mx-1" />
               <button
                 onClick={() => setShowGrid(!showGrid)}
-                className={`p-1.5 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+                className={`p-2 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
                 title="Grade"
                 aria-pressed={showGrid}
                 aria-label="Alternar grade"
@@ -613,7 +613,7 @@ const MockupEditor = () => {
               <div className="w-px h-5 bg-border xl:mx-1" />
               <button
                 onClick={centerLogo}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Centralizar"
                 aria-label="Centralizar logo"
               >
@@ -621,7 +621,7 @@ const MockupEditor = () => {
               </button>
               <button
                 onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar horizontal"
                 aria-label="Espelhar horizontal"
                 tabIndex={-1}
@@ -630,7 +630,7 @@ const MockupEditor = () => {
               </button>
               <button
                 onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar vertical"
                 aria-label="Espelhar vertical"
                 tabIndex={-1}
@@ -639,7 +639,7 @@ const MockupEditor = () => {
               </button>
               <button
                 onClick={() => updatePlacement({ rotation: currentPlacement.rotation + 15 })}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Rotacionar"
                 aria-label="Rotacionar logo"
                 tabIndex={-1}
@@ -656,7 +656,7 @@ const MockupEditor = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setZoom(Math.max(50, zoom - 25))}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Diminuir zoom"
               >
                 <ZoomOut className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -666,7 +666,7 @@ const MockupEditor = () => {
               </span>
               <button
                 onClick={() => setZoom(Math.min(300, zoom + 25))}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Aumentar zoom"
               >
                 <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -733,7 +733,7 @@ const MockupEditor = () => {
                   height: `${currentView.areaPercent.h}%`,
                 }}
               >
-                <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-2 py-0.5 rounded">
                   {currentView.label}
                 </span>
                 <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">
@@ -886,7 +886,7 @@ const MockupEditor = () => {
                     key={view.id}
                     type="button"
                     onClick={() => setActiveView(view.id)}
-                    className={`shrink-0 h-11 px-3 text-xs rounded-lg border-2 transition-colors inline-flex items-center gap-1.5 ${
+                    className={`shrink-0 h-11 px-3 text-xs rounded-lg border-2 transition-colors inline-flex items-center gap-2 ${
                       activeView === view.id
                         ? "border-primary text-foreground"
                         : "border-border text-muted-foreground hover:border-primary/40"
@@ -901,7 +901,7 @@ const MockupEditor = () => {
               </nav>
             )}
             <div
-              className={`shrink-0 flex items-center gap-1.5 ${
+              className={`shrink-0 flex items-center gap-2 ${
                 isMobile ? "text-xs text-muted-foreground ml-auto" : "text-xs text-muted-foreground"
               }`}
               role="status"
@@ -1062,7 +1062,7 @@ const MockupEditor = () => {
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor="approval-client-name">Nome do cliente (opcional)</Label>
                   <Input
                     id="approval-client-name"

@@ -149,7 +149,7 @@ export function BrandRecommendationPanel() {
         </div>
 
         {daily.length > 0 && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">Aplicações por dia</p>
             <div className="flex h-14 items-end gap-0.5 rounded-md border border-border/60 bg-muted/20 p-2">
               {daily.map((d) => {
@@ -168,9 +168,9 @@ export function BrandRecommendationPanel() {
         )}
 
         {Object.keys(bySource).length > 0 && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">Origem</p>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {Object.entries(bySource).map(([source, count]) => (
                 <Badge key={source} variant="secondary" className="text-caption">
                   {SOURCE_LABEL[source] ?? source} · {count}
@@ -181,11 +181,11 @@ export function BrandRecommendationPanel() {
         )}
 
         {recent.length > 0 ? (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">Últimas aplicações</p>
             <ul className="divide-y divide-border/60 rounded-md border border-border/60 bg-muted/20">
               {recent.slice(0, 5).map((item, i) => (
-                <li key={i} className="flex items-center justify-between gap-2 px-3 py-1.5 text-xs">
+                <li key={i} className="flex items-center justify-between gap-2 px-3 py-1 text-xs">
                   <span className="text-muted-foreground">
                     {formatDistanceToNow(new Date(item.created_at), {
                       locale: ptBR,
@@ -224,8 +224,8 @@ function MetricTile({
   value: number | string;
 }) {
   return (
-    <div className="rounded-md border border-border/60 bg-muted/20 p-2.5">
-      <div className="flex items-center gap-1.5 text-caption uppercase tracking-wide text-muted-foreground">
+    <div className="rounded-md border border-border/60 bg-muted/20 p-2">
+      <div className="flex items-center gap-2 text-caption uppercase tracking-wide text-muted-foreground">
         {icon}
         {label}
       </div>

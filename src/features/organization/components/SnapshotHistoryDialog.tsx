@@ -148,7 +148,7 @@ export function SnapshotHistoryDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-1.5 h-7 text-xs">
+        <Button variant="outline" size="sm" className="gap-2 h-7 text-xs">
           <LineChart className="h-4 w-4 shrink-0" />
           Ver histórico completo
         </Button>
@@ -220,7 +220,7 @@ export function SnapshotHistoryDialog() {
               variant="ghost"
               size="sm"
               onClick={resetFilters}
-              className="h-8 gap-1.5 text-xs"
+              className="h-8 gap-2 text-xs"
             >
               <X className="h-4 w-4 shrink-0" /> Limpar
             </Button>

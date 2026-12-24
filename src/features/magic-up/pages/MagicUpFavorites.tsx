@@ -141,7 +141,7 @@ const MagicUpFavorites = () => {
                     </div>
                     <div className="pointer-events-none absolute top-2 left-2 z-10 flex gap-1">
                       {item.style && (
-                        <span className="bg-primary text-primary-foreground text-caption px-1.5 py-0.5 rounded ">
+                        <span className="bg-primary text-primary-foreground text-caption px-2 py-0.5 rounded ">
                           {item.style}
                         </span>
                       )}
@@ -157,7 +157,7 @@ const MagicUpFavorites = () => {
                       </p>
                     )}
                     <p className="text-xs text-muted-foreground line-clamp-2">{item.prompt}</p>
-                    <p className="text-caption text-muted-foreground mt-1.5 ">
+                    <p className="text-caption text-muted-foreground mt-2 ">
                       {format(new Date(item.createdAt), "dd/MM/yyyy HH:mm")}
                     </p>
                   </div>

@@ -81,7 +81,7 @@ const MagicUpLeftPanel = ({
         <Button
           variant="outline"
           size="sm"
-          className="w-full text-xs gap-1.5"
+          className="w-full text-xs gap-2"
           onClick={onOpenProductPicker}
         >
           <Package className="w-4.5 h-4.5" /> Selecionar Produto
@@ -95,7 +95,7 @@ const MagicUpLeftPanel = ({
           Cores do Produto
         </h3>
         {colorVariants.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {colorVariants.map((v) => (
               <div
                 key={v.id}
@@ -126,7 +126,7 @@ const MagicUpLeftPanel = ({
       <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
         Estilo Visual
       </h3>
-      <div className="grid grid-cols-2 gap-1.5">
+      <div className="grid grid-cols-2 gap-2">
         {[...STYLE_OPTIONS, ...customStyles].map((style) =>
           "prompt" in style && style.prompt ? (
             <button
@@ -136,7 +136,7 @@ const MagicUpLeftPanel = ({
                 if (selectedProduct) setPrompt(String(style.prompt));
               }}
               title={String(style.prompt)}
-              className={`px-2 py-1.5 rounded-md text-xs text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+              className={`px-2 py-1 rounded-md text-xs text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 selectedStyle === style.id
                   ? "bg-primary/20 text-primary border border-primary/40"
                   : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
@@ -148,7 +148,7 @@ const MagicUpLeftPanel = ({
             <button
               key={style.id}
               onClick={() => setSelectedStyle(style.id)}
-              className={`px-2 py-1.5 rounded-md text-xs text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+              className={`px-2 py-1 rounded-md text-xs text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 selectedStyle === style.id
                   ? "bg-primary/20 text-primary border border-primary/40"
                   : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
@@ -183,7 +183,7 @@ const MagicUpLeftPanel = ({
     )}
 
     <div className="p-3">
-      <div className="flex items-center gap-1.5 mb-3">
+      <div className="flex items-center gap-2 mb-3">
         <Target className="w-4.5 h-4.5 text-primary" />
         <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
           Gerador de Campanha

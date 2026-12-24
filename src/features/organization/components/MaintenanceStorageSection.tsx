@@ -135,7 +135,7 @@ export function MaintenanceStorageSection() {
               size="sm"
               onClick={() => snapshotMutation.mutate()}
               disabled={snapshotMutation.isPending}
-              className="gap-1.5 h-7 text-xs"
+              className="gap-2 h-7 text-xs"
               title="Captura um snapshot manual do tamanho atual"
             >
               {snapshotMutation.isPending ? (
@@ -157,7 +157,7 @@ export function MaintenanceStorageSection() {
             métricas.
           </p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {growth.map((g) => {
               const hasBaseline = g.delta_bytes !== null && g.previous_bytes !== null;
               const positive = (g.delta_bytes ?? 0) > 0;
@@ -212,7 +212,7 @@ export function MaintenanceStorageSection() {
         ) : tables.length === 0 ? (
           <p className="text-xs text-muted-foreground">Sem dados disponíveis.</p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {tables.map((t) => {
               const pct = maxBytes > 0 ? (t.total_bytes / maxBytes) * 100 : 0;
               const series = sizeSeriesByTable.get(t.table) ?? [];

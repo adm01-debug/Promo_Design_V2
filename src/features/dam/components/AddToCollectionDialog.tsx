@@ -47,7 +47,7 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
         <DialogHeader>
           <DialogTitle>Adicionar a uma coleção</DialogTitle>
         </DialogHeader>
-        <div className="space-y-1.5 pt-1 max-h-72 overflow-y-auto">
+        <div className="space-y-2 pt-1 max-h-72 overflow-y-auto">
           {items.length === 0 && (
             <p className="text-sm text-muted-foreground">
               Nenhuma coleção ainda. Crie uma em Coleções na barra lateral.

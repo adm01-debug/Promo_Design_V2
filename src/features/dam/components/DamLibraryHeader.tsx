@@ -175,7 +175,7 @@ export function DamLibraryHeader({
           }}
         >
           <SelectTrigger className="h-9 w-[160px]" aria-label="Filtrar por tamanho do arquivo">
-            <HardDrive className="w-4.5 h-4.5 mr-1.5 text-muted-foreground" />
+            <HardDrive className="w-4.5 h-4.5 mr-2 text-muted-foreground" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

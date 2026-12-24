@@ -45,7 +45,7 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
       aria-label="Navegação"
     >
       <BackButton />
-      <div className="flex min-w-0 items-center gap-1.5">
+      <div className="flex min-w-0 items-center gap-2">
         <Link
           to="/"
           className="hover:text-foreground transition-colors"
@@ -60,7 +60,7 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
           const isLast = i === segments.length - 1;
 
           return (
-            <span key={path} className="flex min-w-0 items-center gap-1.5">
+            <span key={path} className="flex min-w-0 items-center gap-2">
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
               {isLast ? (
                 <span className="truncate text-foreground font-medium">{label}</span>

@@ -63,7 +63,7 @@ export function SequenceSaturationPanel() {
             Nenhuma sequência encontrada no schema public.
           </p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {rows.map((r) => (
               <div
                 key={`${r.schema_name}.${r.sequence_name}`}

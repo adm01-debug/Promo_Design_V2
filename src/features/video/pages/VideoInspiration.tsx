@@ -71,7 +71,7 @@ const RecipeCard = ({
       <div className="p-4 flex-1 flex flex-col gap-3">
         <div className="flex items-start justify-between gap-2">
           <h2 className="text-section font-semibold text-foreground">{recipe.title}</h2>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {affinity && affinity.score > 0 && (
               <span
                 className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-primary/15 text-primary font-medium"
@@ -97,7 +97,7 @@ const RecipeCard = ({
           </div>
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">{recipe.description}</p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {presets.map((preset) =>
             preset ? (
               <span
@@ -125,7 +125,7 @@ const RecipeCard = ({
       <div className="p-3 border-t border-border bg-surface-1 flex gap-2">
         <Button
           size="sm"
-          className="w-full text-xs gap-1.5 bg-gradient-primary text-primary-foreground"
+          className="w-full text-xs gap-2 bg-gradient-primary text-primary-foreground"
           onClick={() => onRemix(recipe)}
           aria-label={`Remixar receita ${recipe.title}`}
         >
@@ -258,7 +258,7 @@ const VideoInspiration = () => {
           placeholder="Buscar por estilo, técnica ou tag..."
           className="flex-1"
         />
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoria">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
           {CATEGORIES.map((value) => (
             <FilterChip key={value} active={category === value} onClick={() => setCategory(value)}>
               {value === "all" ? "Todas" : INSPIRATION_CATEGORY_LABELS[value]}
@@ -284,7 +284,7 @@ const VideoInspiration = () => {
             ))}
           </SelectContent>
         </Select>
-        <div className="flex gap-1.5" role="group" aria-label="Ordenação do feed">
+        <div className="flex gap-2" role="group" aria-label="Ordenação do feed">
           {(["curated", "popular", "client"] as const).map((value) => (
             <FilterChip key={value} active={sort === value} onClick={() => setSort(value)}>
               {value === "curated"

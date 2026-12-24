@@ -256,14 +256,14 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
               <Bookmark className="w-4 h-4 mr-2" />
               Filtros salvos
               {activeId && (
-                <Badge variant="secondary" className="ml-2 text-caption px-1.5 py-0">
+                <Badge variant="secondary" className="ml-2 text-caption px-2 py-0">
                   Ativo
                 </Badge>
               )}
               {!activeId && partialMatch && (
                 <Badge
                   variant="outline"
-                  className="ml-2 text-caption px-1.5 py-0 border-warning/40 text-warning"
+                  className="ml-2 text-caption px-2 py-0 border-warning/40 text-warning"
                   title={`Quase: ${partialMatch.diffs.length} diferença(s)`}
                 >
                   ~{partialMatch.diffs.length}
@@ -336,7 +336,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                       <button
                         type="button"
                         onClick={() => onApply(s.filters)}
-                        className="flex-1 flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent text-left min-w-0"
+                        className="flex-1 flex items-center gap-2 px-2 py-1 text-sm rounded-sm hover:bg-accent text-left min-w-0"
                       >
                         {s.is_pinned && <Pin className="w-4 h-4 text-muted-foreground shrink-0" />}
                         <span className="truncate flex-1">{s.name}</span>

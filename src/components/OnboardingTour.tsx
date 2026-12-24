@@ -268,7 +268,7 @@ const OnboardingTour = () => {
             </div>
 
             {/* Step dots */}
-            <div className="flex items-center justify-center gap-1.5 mt-3 pt-3 border-t border-border">
+            <div className="flex items-center justify-center gap-2 mt-3 pt-3 border-t border-border">
               {Array.from({ length: totalSteps }).map((_, i) => (
                 <div
                   key={i}

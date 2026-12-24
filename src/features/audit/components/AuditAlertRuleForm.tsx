@@ -131,7 +131,7 @@ export function AuditAlertRuleForm({
         </DialogHeader>
 
         <div className="space-y-4 py-2">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="alert-name">Nome</Label>
             <Input
               id="alert-name"
@@ -144,7 +144,7 @@ export function AuditAlertRuleForm({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>Ações</Label>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -170,7 +170,7 @@ export function AuditAlertRuleForm({
               </DropdownMenu>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>Tabela</Label>
               <Select
                 value={tableName ?? SENTINEL_ANY}
@@ -191,7 +191,7 @@ export function AuditAlertRuleForm({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>Usuário-alvo (opcional)</Label>
             <Select
               value={targetUserId ?? SENTINEL_ANY}
@@ -212,7 +212,7 @@ export function AuditAlertRuleForm({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="alert-vk">Chave JSON (opcional)</Label>
               <Input
                 id="alert-vk"
@@ -221,7 +221,7 @@ export function AuditAlertRuleForm({
                 placeholder="Ex.: status"
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="alert-vq">Valor contém</Label>
               <Input
                 id="alert-vq"
@@ -237,7 +237,7 @@ export function AuditAlertRuleForm({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 px-2 text-xs gap-1.5"
+                className="h-7 px-2 text-xs gap-2"
                 data-testid="audit-alert-rule-advanced-toggle"
               >
                 <ChevronDown
@@ -320,7 +320,7 @@ export function AuditAlertRuleForm({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 gap-1.5"
+                className="h-8 gap-2"
                 onClick={() =>
                   setAdvancedConditions((prev) => [...prev, { key: "", op: "contains", value: "" }])
                 }
@@ -332,7 +332,7 @@ export function AuditAlertRuleForm({
             </CollapsibleContent>
           </Collapsible>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>Quem recebe a notificação</Label>
             <Select
               value={recipientsMode}
@@ -350,7 +350,7 @@ export function AuditAlertRuleForm({
           </div>
 
           {recipientsMode === "users" && (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>Selecione os usuários</Label>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -389,7 +389,7 @@ export function AuditAlertRuleForm({
           )}
 
           {(actions.length > 0 || tableName || targetUserId) && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1">
               {actions.map((a) => (
                 <Badge key={a} variant="secondary">
                   {a}

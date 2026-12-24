@@ -80,7 +80,7 @@ function JobRow({ job }: { job: ExportJob }) {
           </Button>
         )}
       </div>
-      <div className="mt-1.5 flex items-center gap-2">
+      <div className="mt-2 flex items-center gap-2">
         <Progress
           value={pct}
           className={cn(
@@ -129,7 +129,7 @@ export function ExportProgressPanel() {
         <span className="text-xs font-semibold flex-1">
           Exportações
           {running > 0 && (
-            <span className="ml-1.5 text-muted-foreground font-normal">
+            <span className="ml-2 text-muted-foreground font-normal">
               · {running} em andamento
             </span>
           )}

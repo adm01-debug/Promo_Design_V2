@@ -62,7 +62,7 @@ export function IndexBloatPanel() {
             Nenhum índice acima do limite mínimo (1 MB).
           </p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {(query.data ?? []).map((r) => (
               <div
                 key={`${r.schema_name}.${r.index_name}`}

@@ -21,7 +21,7 @@ export function LayoutPopover({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-1.5 h-8">
+        <Button variant="outline" size="sm" className="gap-2 h-8">
           <Settings2 className="h-4.5 w-4.5" />
           <span className="hidden sm:inline text-xs">Layout</span>
         </Button>
@@ -36,7 +36,7 @@ export function LayoutPopover({
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "flex-1 h-8 gap-1.5 text-xs",
+                  "flex-1 h-8 gap-2 text-xs",
                   viewMode === "grid" && "bg-card shadow-card",
                 )}
                 onClick={() => setViewMode("grid")}
@@ -48,7 +48,7 @@ export function LayoutPopover({
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "flex-1 h-8 gap-1.5 text-xs",
+                  "flex-1 h-8 gap-2 text-xs",
                   viewMode === "list" && "bg-card shadow-card",
                 )}
                 onClick={() => setViewMode("list")}

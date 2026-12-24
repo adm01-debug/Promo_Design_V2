@@ -171,7 +171,7 @@ const MagicUpPrompts = () => {
         <Button
           variant={showForm ? "ghost" : "outline"}
           size="sm"
-          className="gap-1.5"
+          className="gap-2"
           onClick={() => {
             if (showForm) {
               resetForm();
@@ -195,7 +195,7 @@ const MagicUpPrompts = () => {
             {editing ? `Editando "${editing.title}"` : "Novo prompt da organização"}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="prompt-title">Título</Label>
               <Input
                 id="prompt-title"
@@ -205,7 +205,7 @@ const MagicUpPrompts = () => {
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="prompt-category">Categoria</Label>
               <Input
                 id="prompt-category"
@@ -222,7 +222,7 @@ const MagicUpPrompts = () => {
               </datalist>
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="prompt-body">
               Prompt (em inglês — instrução para o gerador de imagem)
             </Label>
@@ -239,7 +239,7 @@ const MagicUpPrompts = () => {
               geração.
             </p>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="prompt-tags">Tags (separadas por vírgula, até 5)</Label>
             <Input
               id="prompt-tags"
@@ -248,7 +248,7 @@ const MagicUpPrompts = () => {
               onChange={(e) => setForm({ ...form, tags: e.target.value })}
             />
           </div>
-          <Button type="submit" size="sm" className="gap-1.5" disabled={!formReady || saving}>
+          <Button type="submit" size="sm" className="gap-2" disabled={!formReady || saving}>
             {saving ? (
               <Loader2 className="w-4.5 h-4.5 animate-spin" />
             ) : editing ? (
@@ -390,7 +390,7 @@ const MagicUpPrompts = () => {
                   {p.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-caption px-1.5 py-0.5 rounded bg-surface-2 text-muted-foreground"
+                      className="text-caption px-2 py-0.5 rounded bg-surface-2 text-muted-foreground"
                     >
                       #{tag}
                     </span>
@@ -433,7 +433,7 @@ const MagicUpPrompts = () => {
               <Button
                 variant="destructive"
                 size="sm"
-                className="gap-1.5"
+                className="gap-2"
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >

@@ -86,7 +86,7 @@ const MagicUpHistoryDetail = ({
         <Button
           variant="outline"
           size="sm"
-          className={`flex-1 gap-1.5 text-xs ${item.favorite ? "text-accent border-accent/40" : ""}`}
+          className={`flex-1 gap-2 text-xs ${item.favorite ? "text-accent border-accent/40" : ""}`}
           onClick={() => onToggleFavorite(item.id)}
         >
           <Heart className={`w-4.5 h-4.5 ${item.favorite ? "fill-current" : ""}`} />
@@ -95,7 +95,7 @@ const MagicUpHistoryDetail = ({
         <Button
           variant="outline"
           size="sm"
-          className="flex-1 gap-1.5 text-xs text-destructive hover:bg-destructive/10"
+          className="flex-1 gap-2 text-xs text-destructive hover:bg-destructive/10"
           onClick={() => onDelete(item.id)}
         >
           <Trash2 className="w-4.5 h-4.5" /> Excluir

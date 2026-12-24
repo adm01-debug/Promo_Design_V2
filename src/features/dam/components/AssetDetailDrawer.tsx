@@ -164,7 +164,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
 
             {(asset.tags.length > 0 || canEdit) && (
               <div>
-                <div className="mb-1.5 flex items-center justify-between gap-2">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <div className="text-xs text-muted-foreground">Tags</div>
                   <div className="flex items-center gap-2">
                     {editingTags && <TagCounter count={tagsDraft.length} max={20} />}

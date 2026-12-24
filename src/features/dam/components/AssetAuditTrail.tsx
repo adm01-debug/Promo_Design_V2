@@ -300,7 +300,7 @@ export function AssetAuditTrail({ asset }: Props) {
                 </Badge>
               </ToggleGroupItem>
             </ToggleGroup>
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <Select value={userFilter} onValueChange={setUserFilter}>
                 <SelectTrigger className="h-9 px-2 w-auto min-w-[140px]">
                   <SelectValue placeholder="Usuário" />
@@ -385,7 +385,7 @@ export function AssetAuditTrail({ asset }: Props) {
                   return (
                     <li
                       key={e.id}
-                      className="rounded-md border border-border p-2.5 space-y-2 bg-card/50"
+                      className="rounded-md border border-border p-2 space-y-2 bg-card/50"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">

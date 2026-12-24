@@ -121,7 +121,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
             value ? `Tamanho personalizado: ${activeLabel}` : "Definir tamanho personalizado"
           }
         >
-          <HardDrive className="w-4.5 h-4.5 mr-1.5" />
+          <HardDrive className="w-4.5 h-4.5 mr-2" />
           {value ? (
             <span className="text-xs">{activeLabel}</span>
           ) : (

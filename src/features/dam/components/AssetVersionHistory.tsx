@@ -174,7 +174,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
                 {timelineFollowSort ? "" : "(padrão: mais recente → mais antiga)"}
               </Label>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <span className="text-caption">Agrupar por:</span>
               <ToggleGroup
                 type="single"

@@ -31,7 +31,7 @@ function renderValue(field: TrackedField, value: unknown) {
   if (field === "dominant_colors" && Array.isArray(value)) {
     if (value.length === 0) return <span className="text-muted-foreground italic">—</span>;
     return (
-      <div className="flex gap-1.5">
+      <div className="flex gap-2">
         {value.map((c, i) => (
           <div key={i} className="flex flex-col items-center gap-0.5">
             <div
@@ -89,7 +89,7 @@ function Column({
           <div
             key={field}
             className={cn(
-              "px-2 py-1.5 rounded space-y-1",
+              "px-2 py-1 rounded space-y-1",
               isChanged && "bg-amber-500/15 border border-amber-500/30",
             )}
           >

@@ -191,7 +191,7 @@ export default function BrandHistoryPage() {
                           type="button"
                           size="sm"
                           variant="ghost"
-                          className="h-6 px-1.5 text-xs"
+                          className="h-6 px-2 text-xs"
                           onClick={(e) => {
                             e.stopPropagation();
                             setCompareTo(isCmp ? null : r.id);

@@ -233,7 +233,7 @@ const EditorRightPanel = () => {
         </div>
         {technique && (
           <span
-            className="inline-block text-caption text-primary mt-2 bg-primary/10 px-1.5 py-0.5 rounded"
+            className="inline-block text-caption text-primary mt-2 bg-primary/10 px-2 py-0.5 rounded"
             aria-label={`Técnica: ${technique}`}
           >
             {technique}
@@ -292,7 +292,7 @@ const EditorRightPanel = () => {
           aria-label="Upload de logo"
           onChange={(e) => e.target.files?.[0] && handleLogoUpload(e.target.files[0])}
         />
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -320,7 +320,7 @@ const EditorRightPanel = () => {
           </Button>
         </div>
         {isLoadingFromDam && (
-          <p className="text-caption text-primary mt-1.5 flex items-center gap-1">
+          <p className="text-caption text-primary mt-2 flex items-center gap-1">
             <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
           </p>
         )}
@@ -406,7 +406,7 @@ const EditorRightPanel = () => {
         {suggestedPlacement && (
           <div className="mt-3 p-3 bg-primary/5 border border-primary/20 rounded-lg space-y-2 animate-in fade-in slide-in-from-top-2">
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-1.5 text-primary">
+              <div className="flex items-center gap-2 text-primary">
                 <Sparkles className="w-4.5 h-4.5" />
                 <span className="text-caption font-semibold uppercase tracking-wider">
                   Sugestão de IA
@@ -426,13 +426,13 @@ const EditorRightPanel = () => {
               </Button>
             </div>
 
-            <p className="text-caption leading-[18px] text-muted-foreground flex gap-1.5">
+            <p className="text-caption leading-[18px] text-muted-foreground flex gap-2">
               <Info className="w-4 h-4 shrink-0 mt-0.5" />
               {suggestedPlacement.reasoning}
             </p>
 
-            <div className="space-y-1.5 py-1.5 border-y border-primary/10">
-              <div className="grid grid-cols-2 gap-1.5">
+            <div className="space-y-2 py-1 border-y border-primary/10">
+              <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-0.5">
                   <span className="text-caption text-muted-foreground uppercase ">Posição</span>
                   <div className="flex flex-col text-caption leading-tight">
@@ -489,7 +489,7 @@ const EditorRightPanel = () => {
         {logoColors.length > 0 && (
           <div className="mt-3">
             <label className="text-caption text-muted-foreground uppercase">Cores Detectadas</label>
-            <div className="flex gap-1 mt-1.5 flex-wrap">
+            <div className="flex gap-1 mt-2 flex-wrap">
               {logoColors.slice(0, 6).map((color, i) => (
                 <div
                   key={i}
@@ -514,7 +514,7 @@ const EditorRightPanel = () => {
                 Limpar
               </Button>
             </div>
-            <div className="space-y-1.5 max-h-[120px] overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-[120px] overflow-y-auto pr-1">
               {aiSuggestions
                 .slice()
                 .reverse()
@@ -566,14 +566,14 @@ const EditorRightPanel = () => {
         </h3>
         <div className="space-y-3">
           <div>
-            <label className="text-caption text-muted-foreground mb-1.5 block">Blend Mode</label>
+            <label className="text-caption text-muted-foreground mb-2 block">Blend Mode</label>
             <div className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <button
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
                   title={bm.desc}
-                  className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {bm.label}
                 </button>
@@ -607,7 +607,7 @@ const EditorRightPanel = () => {
               />
             </div>
             {shadowEnabled && (
-              <div className="mt-1.5">
+              <div className="mt-2">
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-caption text-muted-foreground">Intensidade</label>
                   <span className="text-caption text-primary">{shadowIntensity}%</span>
@@ -645,14 +645,14 @@ const EditorRightPanel = () => {
           </Button>
         </div>
         <div>
-          <label className="text-caption text-muted-foreground mb-1.5 block">Superfície</label>
+          <label className="text-caption text-muted-foreground mb-2 block">Superfície</label>
           <div className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
                 title={preset.description}
-                className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {preset.label}
               </button>
@@ -709,7 +709,7 @@ const EditorRightPanel = () => {
         >
           Aprovação por Vista
         </h3>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {views.map((view) => (
             <button
               key={view.id}
@@ -740,7 +740,7 @@ const EditorRightPanel = () => {
 
         <div className="space-y-3">
           <div>
-            <label className="text-caption text-muted-foreground uppercase mb-1.5 block">
+            <label className="text-caption text-muted-foreground uppercase mb-2 block">
               Formato
             </label>
             <div className="grid grid-cols-3 gap-1">
@@ -748,7 +748,7 @@ const EditorRightPanel = () => {
                 <button
                   key={fmt}
                   onClick={() => setExportFormat(fmt)}
-                  className={`px-2 py-1.5 rounded text-caption uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1 rounded text-caption uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {fmt}
                 </button>

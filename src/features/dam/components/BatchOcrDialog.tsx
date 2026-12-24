@@ -270,7 +270,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                   <li
                     key={a.id}
                     className={cn(
-                      "flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs",
+                      "flex items-center gap-2 rounded-md border px-2 py-1 text-xs",
                       log?.status === "running" && "border-primary/50 bg-primary/5",
                       log?.status === "failed" && "border-destructive/40 bg-destructive/5",
                       log?.status === "ok" && "border-emerald-500/40 bg-emerald-500/5",
@@ -291,7 +291,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                       </div>
                     </div>
                     {log && (
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
                         <StatusIcon status={log.status} />
                         {log.message && (
                           <span
@@ -316,7 +316,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
         </ScrollArea>
 
         {(running || logEntries.length > 0) && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Progress value={progressPct} />
             <div className="flex flex-wrap items-center justify-between gap-2 text-caption text-muted-foreground">
               <span>

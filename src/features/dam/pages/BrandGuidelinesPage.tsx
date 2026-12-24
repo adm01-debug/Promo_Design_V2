@@ -82,7 +82,7 @@ function FontLivePreview({ name }: { name: string }) {
         Aa Bb Cc 0123 — {debounced}
       </span>
       {notFound && (
-        <span className="text-caption px-1.5 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/30">
+        <span className="text-caption px-2 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/30">
           ⚠ Fonte não encontrada no Google Fonts
         </span>
       )}
@@ -631,7 +631,7 @@ export default function BrandGuidelinesPage() {
         </div>
         <div className="space-y-2">
           {fonts.map((f, i) => (
-            <div key={i} className="space-y-1.5">
+            <div key={i} className="space-y-2">
               <div className="grid grid-cols-12 gap-2 items-center">
                 <Input
                   className="col-span-4"

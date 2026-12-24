@@ -198,11 +198,11 @@ export function RecentIncidentsPanel() {
               <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Falhas de manutenção
               </h4>
-              <div className="space-y-1.5 max-h-64 overflow-y-auto">
+              <div className="space-y-2 max-h-64 overflow-y-auto">
                 {(data?.maintenance_errors ?? []).map((row) => (
                   <div
                     key={row.id}
-                    className="flex items-start justify-between gap-3 p-2.5 rounded-md border border-destructive/20 bg-destructive/5"
+                    className="flex items-start justify-between gap-3 p-2 rounded-md border border-destructive/20 bg-destructive/5"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -238,11 +238,11 @@ export function RecentIncidentsPanel() {
               <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Alertas ({data?.alerts.length ?? 0})
               </h4>
-              <div className="space-y-1.5 max-h-64 overflow-y-auto">
+              <div className="space-y-2 max-h-64 overflow-y-auto">
                 {(data?.alerts ?? []).map((row) => (
                   <div
                     key={row.id}
-                    className="flex items-start justify-between gap-3 p-2.5 rounded-md border bg-card/50"
+                    className="flex items-start justify-between gap-3 p-2 rounded-md border bg-card/50"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">

@@ -65,7 +65,7 @@ export function MonthlyGrowthPanel() {
           Snapshots insuficientes há 30 dias. Aguarde a coleta ou capture manualmente.
         </p>
       ) : (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {growth.slice(0, 8).map((g, idx) => {
             const pct = g.delta_pct ?? 0;
             const meta = rankMeta(pct);
