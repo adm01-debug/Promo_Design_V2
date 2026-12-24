@@ -148,7 +148,7 @@ const CatalogPage = () => {
   };
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto p-4 md:p-6 space-y-6">
+    <div className="w-full max-w-[1600px] mx-auto p-4 md:p-6 md:pb-20 space-y-6">
       <CatalogAnalytics products={products} categories={categories} />
 
       <motion.div

@@ -95,22 +95,25 @@ const AppLayout = () => {
       <OnboardingDialog />
       <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
       <OnboardingTour />
-      <ScrollToTop />
 
       {isMobile ? (
         <>
-          <Button
-            ref={menuButtonRef}
-            variant="outline"
-            size="icon"
-            className="fixed top-3 left-3 z-50 h-11 w-11"
-            aria-label="Abrir menu"
-            aria-expanded={mobileOpen}
-            aria-haspopup="dialog"
-            onClick={() => setMobileOpen(true)}
-          >
-            <Menu className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          <header className="fixed inset-x-0 top-0 z-40 h-14 flex items-center px-3 bg-card border-b border-border">
+            <Button
+              ref={menuButtonRef}
+              variant="outline"
+              size="icon"
+              className="h-11 w-11"
+              aria-label="Abrir menu"
+              aria-expanded={mobileOpen}
+              aria-haspopup="dialog"
+              onClick={() => setMobileOpen(true)}
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </header>
+
+          <ScrollToTop />
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             {/* h-dvh: em tela com conteúdo mais largo que o aparelho, h-full passa da altura visível e esconde o Sair */}
@@ -154,6 +157,7 @@ const AppLayout = () => {
       ) : (
         <>
           <AppSidebar onCollapseChange={setCollapsed} />
+          <ScrollToTop />
           <main
             id="main-content"
             className={`flex-1 min-w-0 transition-all ${collapsed ? "ml-16" : "ml-[240px]"}`}

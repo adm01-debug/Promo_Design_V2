@@ -210,7 +210,7 @@ const MockupEditor = () => {
         if (state.selectedClientId !== undefined) setSelectedClientId(state.selectedClientId);
 
         draftLoadedRef.current = true;
-        toast.success("Rascunho carregado");
+        toast.success("Rascunho carregado", { position: "bottom-left", duration: 2000 });
       }
     }
     // Callbacks abaixo são omitidas propositalmente: são estáveis do hook e

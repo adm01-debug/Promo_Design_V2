@@ -485,7 +485,7 @@ const ServiceOrderList = () => {
       </div>
 
       {/* List */}
-      <div className="max-w-5xl mx-auto p-6">
+      <div className="max-w-5xl mx-auto p-6 md:pb-20">
         {isLoading ? (
           <div className="min-h-64" aria-busy="true" />
         ) : semLista ? (
