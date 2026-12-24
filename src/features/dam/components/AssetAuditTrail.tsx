@@ -234,7 +234,12 @@ export function AssetAuditTrail({ asset }: Props) {
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="mt-4 border-t pt-3">
       <CollapsibleTrigger asChild>
-        <button
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="h-auto w-full justify-between px-0 text-sm font-medium hover:bg-transparent"
           type="button"
           className="w-full flex items-center justify-between text-sm font-medium hover:text-muted-foreground transition-colors"
         >
@@ -248,7 +253,7 @@ export function AssetAuditTrail({ asset }: Props) {
             )}
           </span>
           <ChevronDown className={cn("w-4 h-4 transition-transform", open && "rotate-180")} />
-        </button>
+        </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="mt-3 space-y-2">
         {isLoading ? (

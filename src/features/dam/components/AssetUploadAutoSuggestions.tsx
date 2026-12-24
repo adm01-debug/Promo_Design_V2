@@ -40,7 +40,14 @@ export function AssetUploadAutoSuggestions({
       </div>
       <div className="flex flex-wrap gap-2">
         {suggestions.map((t) => (
-          <button
+          <Button
+            key={t}
+            type="button"
+            variant="outline"
+            size="xs"
+            onClick={() => onAddTag(t)}
+            aria-label={`Adicionar tag ${t}`}
+            className="font-normal text-foreground hover:border-primary/30 hover:bg-primary/5"
             key={t}
             type="button"
             onClick={() => onAddTag(t)}
@@ -48,7 +55,7 @@ export function AssetUploadAutoSuggestions({
             className="rounded-md border border-border px-2 .5 font-normal text-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

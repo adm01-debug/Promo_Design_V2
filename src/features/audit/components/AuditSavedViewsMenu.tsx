@@ -268,7 +268,14 @@ export function AuditSavedViewsMenu({
                     )}
                     <span className="truncate">{v.name}</span>
                   </span>
-                  <button
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-xs"
+                    onClick={(e) => handleDelete(v, e)}
+                    className="text-muted-foreground hover:text-destructive"
+                    aria-label={`Remover vista ${v.name}`}
+                    data-testid={`audit-view-delete-${v.id}`}
                     type="button"
                     onClick={(e) => handleDelete(v, e)}
                     className="rounded p-1 hover:bg-muted text-muted-foreground hover:text-destructive transition-colors"
@@ -276,7 +283,7 @@ export function AuditSavedViewsMenu({
                     data-testid={`audit-view-delete-${v.id}`}
                   >
                     <Trash2 className="h-4.5 w-4.5" />
-                  </button>
+                  </Button>
                 </DropdownMenuItem>
               );
             })
