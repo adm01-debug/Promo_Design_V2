@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
+import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -198,27 +199,15 @@ export default function DamTrashPage() {
         </>
       )}
 
-      {totalPages > 1 && (
-        <div className="flex justify-center gap-2 pt-6">
-          <Button
-            variant="outline"
-            disabled={page <= 1 || isFetching}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-          >
-            Anterior
-          </Button>
-          <span className="flex items-center text-sm text-muted-foreground">
-            Página {page} de {totalPages}
-          </span>
-          <Button
-            variant="outline"
-            disabled={page >= totalPages || isFetching}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            Próxima
-          </Button>
-        </div>
-      )}
+      <ResultsPagination
+        className="justify-center pt-6"
+        page={page}
+        pageSize={PAGE_SIZE}
+        total={total}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        itemNoun="arquivo"
+      />
 
       {detail && (
         <AssetDetailDrawer

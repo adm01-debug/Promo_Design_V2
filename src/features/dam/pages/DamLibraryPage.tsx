@@ -34,7 +34,6 @@ import { BatchOcrDialog } from "../components/BatchOcrDialog";
 import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { useDamFilters } from "../hooks/use-dam-filters";
 import { useDamLibraryResults } from "../hooks/use-dam-library-results";
-import { JumpToPage } from "../components/JumpToPage";
 import { formatCustomSizeLabel } from "../components/SizeRangeFilter";
 import { DamLibraryHeader } from "../components/DamLibraryHeader";
 import {
@@ -355,10 +354,8 @@ export default function DamLibraryPage() {
             onPageChange={setPage}
             pageSizeOptions={[24, 48, 96]}
             onPageSizeChange={setPageSize}
+            itemNoun="arquivo"
           />
-          <div className="w-full flex justify-end">
-            <JumpToPage currentPage={page} totalPages={totalPages} onJump={setPage} />
-          </div>
         </div>
       )}
 

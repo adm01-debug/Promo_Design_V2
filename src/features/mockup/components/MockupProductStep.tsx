@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { Loader2, Package, ChevronLeft, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Loader2, Package } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { SearchField } from "@/components/SearchField";
+import { ResultsPagination } from "@/components/ResultsPagination";
 
 interface MockupProductStepProps {
   search: string;
@@ -13,6 +13,8 @@ interface MockupProductStepProps {
   setPage: (fn: (p: number) => number) => void;
   products: DbProduct[];
   totalPages: number;
+  total: number;
+  pageSize: number;
   productsLoading: boolean;
   selectedProductId: string | null;
   onSelect: (product: DbProduct) => void;
@@ -25,6 +27,8 @@ const MockupProductStep = ({
   setPage,
   products,
   totalPages,
+  total,
+  pageSize,
   productsLoading,
   selectedProductId,
   onSelect,
@@ -107,31 +111,15 @@ const MockupProductStep = ({
               </button>
             ))}
           </div>
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-4 pt-4 border-t border-border">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={page === 0}
-                onClick={() => setPage((p) => p - 1)}
-                className="text-xs"
-              >
-                <ChevronLeft className="w-4 h-4 shrink-0" /> Anterior
-              </Button>
-              <span className="text-xs text-muted-foreground ">
-                {page + 1} / {totalPages}
-              </span>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={page >= totalPages - 1}
-                onClick={() => setPage((p) => p + 1)}
-                className="text-xs"
-              >
-                Próximo <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
-              </Button>
-            </div>
-          )}
+          <ResultsPagination
+            className="justify-center mt-4 pt-4 border-t border-border"
+            page={page + 1}
+            pageSize={pageSize}
+            total={total}
+            totalPages={totalPages}
+            onPageChange={(p) => setPage(() => p - 1)}
+            itemNoun="produto"
+          />
         </>
       )}
     </div>

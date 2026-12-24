@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Package, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import {
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { useProducts } from "@/features/mockup/hooks/use-products";
 import { SearchField } from "@/components/SearchField";
+import { ResultsPagination } from "@/components/ResultsPagination";
 
 interface ProductPickerProps {
   value: { name: string; sku: string; material: string; colors: string };
@@ -148,31 +149,15 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
           )}
         </div>
 
-        {pageCount > 1 && (
-          <div className="flex items-center justify-between pt-2 border-t border-border shrink-0">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={page === 0}
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
-            >
-              <ChevronLeft className="w-4 h-4 shrink-0" />
-            </Button>
-            <span className="text-xs text-muted-foreground">
-              {page + 1} de {pageCount} · {total} produtos
-            </span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={page + 1 >= pageCount}
-              onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
-            >
-              <ChevronRight className="w-4 h-4 shrink-0" />
-            </Button>
-          </div>
-        )}
+        <ResultsPagination
+          className="justify-center border-t border-border pt-2 shrink-0"
+          page={page + 1}
+          pageSize={PAGE_SIZE}
+          total={total}
+          totalPages={pageCount}
+          onPageChange={(p) => setPage(p - 1)}
+          itemNoun="produto"
+        />
       </DialogContent>
     </Dialog>
   );
