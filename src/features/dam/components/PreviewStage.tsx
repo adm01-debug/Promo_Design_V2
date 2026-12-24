@@ -151,12 +151,12 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
   return (
     <div className="flex-1 flex flex-col bg-muted/10 relative min-w-0">
       {/* Top bar with metadata */}
-      <div className="absolute top-3 left-3 right-3 z-10 flex items-start justify-between gap-3 pointer-events-none">
-        <div className="bg-background/90 backdrop-blur-sm border border-border rounded-lg p-3 max-w-md pointer-events-auto shadow-md">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 py-2">
+        <div className="min-w-0 max-w-md">
           <div className="font-semibold text-sm truncate" title={asset.name}>
             {asset.name}
           </div>
-          <div className="flex flex-wrap items-center gap-2 mt-1.5">
+          <div className="flex flex-wrap items-center gap-2 mt-1">
             <Badge variant="secondary" className="capitalize text-caption">
               {asset.asset_type}
             </Badge>
@@ -172,7 +172,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-background/90 backdrop-blur-sm border border-border rounded-lg p-1 pointer-events-auto shadow-md">
+        <div className="flex flex-wrap items-center gap-2">
           {isImage && (
             <div className="flex items-center gap-0.5 mr-1" role="group" aria-label="Zoom">
               <Button
@@ -261,7 +261,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
       </div>
 
       {/* Preview area */}
-      <div ref={scrollRef} className="flex-1 overflow-auto flex items-center justify-center p-12">
+      <div ref={scrollRef} className="flex-1 min-h-0 overflow-auto flex items-center justify-center px-16 pt-4 pb-12">
         {loading ? (
           <Loader2 className="w-8 h-8 text-muted-foreground animate-spin" />
         ) : !isImage ? (
