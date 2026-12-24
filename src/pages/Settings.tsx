@@ -131,9 +131,6 @@ function DiagnosticsPanel() {
                 onClick={() => setExpanded(isOpen ? null : key)}
                 aria-expanded={isOpen}
                 className="h-auto w-full justify-start p-3 text-left font-normal"
-                key={key}
-                onClick={() => setExpanded(isOpen ? null : key)}
-                className="w-full text-left rounded-lg border border-border bg-background p-3 hover:bg-accent/50 transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <Badge className={`text-caption uppercase ${levelColor[e.level] ?? ""}`}>
