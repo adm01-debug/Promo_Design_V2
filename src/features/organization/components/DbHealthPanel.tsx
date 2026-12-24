@@ -53,11 +53,11 @@ export function DbHealthPanel() {
   const h = query.data;
   const cacheStatus = h
     ? h.cache_hit_ratio >= 99
-      ? { color: "text-emerald-500", label: "excelente" }
+      ? { color: "text-success", label: "excelente" }
       : h.cache_hit_ratio >= 95
         ? { color: "text-info", label: "bom" }
         : h.cache_hit_ratio >= 90
-          ? { color: "text-amber-500", label: "atenção" }
+          ? { color: "text-warning", label: "atenção" }
           : { color: "text-destructive", label: "crítico" }
     : null;
 
@@ -66,15 +66,11 @@ export function DbHealthPanel() {
 
   const saturation = h?.connections.saturation_pct ?? 0;
   const saturationColor =
-    saturation >= 80
-      ? "text-destructive"
-      : saturation >= 60
-        ? "text-amber-500"
-        : "text-emerald-500";
+    saturation >= 80 ? "text-destructive" : saturation >= 60 ? "text-warning" : "text-success";
 
   const longestTxnMs = h?.longest_txn_ms ?? 0;
   const longestTxnColor =
-    longestTxnMs >= 60_000 ? "text-destructive" : longestTxnMs >= 5_000 ? "text-amber-500" : "";
+    longestTxnMs >= 60_000 ? "text-destructive" : longestTxnMs >= 5_000 ? "text-warning" : "";
 
   const idleInTxn = h?.connections.idle_in_transaction ?? 0;
   const showAlert = saturation >= 80 || idleInTxn >= 5 || longestTxnMs >= 60_000;
@@ -107,8 +103,8 @@ export function DbHealthPanel() {
       ) : (
         <>
           {showAlert && (
-            <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-2 text-xs">
-              <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 rounded-md border border-warning/40 bg-warning/5 p-2 text-xs">
+              <AlertTriangle className="h-4 w-4 text-warning shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 {saturation >= 80 && (
                   <p>
@@ -167,7 +163,7 @@ export function DbHealthPanel() {
                 Deadlocks
               </div>
               <div
-                className={`text-sm font-mono font-semibold mt-0.5 ${h.deadlocks > 0 ? "text-amber-500" : ""}`}
+                className={`text-sm font-mono font-semibold mt-0.5 ${h.deadlocks > 0 ? "text-warning" : ""}`}
               >
                 {h.deadlocks.toLocaleString("pt-BR")}
               </div>
@@ -179,7 +175,7 @@ export function DbHealthPanel() {
                 Rollbacks
               </div>
               <div
-                className={`text-sm font-mono font-semibold mt-0.5 ${rollbackPct > 5 ? "text-amber-500" : ""}`}
+                className={`text-sm font-mono font-semibold mt-0.5 ${rollbackPct > 5 ? "text-warning" : ""}`}
               >
                 {h.xact_rollback.toLocaleString("pt-BR")}
               </div>

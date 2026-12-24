@@ -144,7 +144,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
         </div>
         {selectedProduct.engraving_type && (
-          <span className="inline-block text-caption text-primary mt-2 bg-primary/10 px-2 py-0.5 rounded">
+          <span className="inline-block text-primary mt-2 bg-primary/10 px-2 .5 rounded">
             {selectedProduct.engraving_type}
           </span>
         )}
@@ -420,7 +420,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           {surfaceType !== "flat" && (
             <div className="mt-2 flex items-center gap-2">
               <div
-                className={`w-1.5 h-1.5 rounded-full ${isWarping ? "bg-yellow-500 animate-pulse" : warpedLogoUrl ? "bg-green-500" : "bg-muted-foreground"}`}
+                className={`w-1.5 h-1.5 rounded-full ${isWarping ? "bg-warning animate-pulse" : warpedLogoUrl ? "bg-success" : "bg-muted-foreground"}`}
               />
               <span className="text-caption text-muted-foreground">
                 {isWarping

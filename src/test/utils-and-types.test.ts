@@ -48,11 +48,11 @@ describe("cn() — class merging", () => {
   });
 
   it("resolves text color conflicts", () => {
-    expect(cn("text-red-500", "text-blue-500")).toBe("text-blue-500");
+    expect(cn("text-destructive", "text-info")).toBe("text-info");
   });
 
   it("resolves background color conflicts", () => {
-    expect(cn("bg-red-500", "bg-blue-500")).toBe("bg-blue-500");
+    expect(cn("bg-destructive", "bg-info")).toBe("bg-info");
   });
 
   it("keeps non-conflicting classes", () => {

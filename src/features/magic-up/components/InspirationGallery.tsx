@@ -101,7 +101,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
               {item.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-caption px-1 py-0.5 rounded bg-card border border-border text-muted-foreground"
+                  className=".5 rounded bg-card border border-border text-muted-foreground"
                 >
                   {tag}
                 </span>

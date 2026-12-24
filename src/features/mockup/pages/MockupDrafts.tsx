@@ -113,7 +113,7 @@ const MockupDrafts = () => {
                       <Package className="w-8 h-8 text-muted-foreground" />
                     )}
                     {draft.isTemplate && (
-                      <span className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
+                      <span className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white font-medium px-2 .5 rounded-md">
                         <Star className="w-4 h-4 shrink-0" /> Template
                       </span>
                     )}
@@ -161,7 +161,7 @@ const MockupDrafts = () => {
                         aria-pressed={draft.isTemplate}
                       >
                         <Star
-                          className={`w-4 h-4 ${draft.isTemplate ? "fill-amber-400 text-amber-400" : ""}`}
+                          className={`w-4 h-4 ${draft.isTemplate ? "fill-warning text-warning" : ""}`}
                         />
                       </Button>
                       <Button

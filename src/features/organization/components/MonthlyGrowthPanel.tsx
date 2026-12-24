@@ -37,10 +37,10 @@ export function MonthlyGrowthPanel() {
 
   const rankMeta = (pct: number): { color: string; label: string } => {
     if (pct >= 50) return { color: "text-destructive", label: "acelerado" };
-    if (pct >= 20) return { color: "text-amber-500", label: "elevado" };
+    if (pct >= 20) return { color: "text-warning", label: "elevado" };
     if (pct >= 5) return { color: "text-info", label: "moderado" };
     if (pct >= 0) return { color: "text-muted-foreground", label: "estável" };
-    return { color: "text-emerald-500", label: "reduziu" };
+    return { color: "text-success", label: "reduziu" };
   };
 
   return (
@@ -77,14 +77,11 @@ export function MonthlyGrowthPanel() {
                 <div className="flex items-center gap-2 min-w-0">
                   {idx < 3 && (
                     <Trophy
-                      className={`h-4.5 w-4.5 shrink-0 ${idx === 0 ? "text-amber-500" : idx === 1 ? "text-muted-foreground" : "text-orange-700"}`}
+                      className={`h-4.5 w-4.5 shrink-0 ${idx === 0 ? "text-warning" : "text-muted-foreground"}`}
                     />
                   )}
                   <span className="font-mono text-muted-foreground truncate">{g.table}</span>
-                  <Badge
-                    variant="outline"
-                    className={`${meta.color} text-caption h-4 px-1 shrink-0`}
-                  >
+                  <Badge variant="outline" className={`${meta.color} shrink-0`}>
                     {meta.label}
                   </Badge>
                 </div>

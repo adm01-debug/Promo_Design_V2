@@ -374,10 +374,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         >
           <ListChecks className="w-4.5 h-4.5" />
           Fila
-          <Badge
-            variant={runningCount > 0 ? "default" : "secondary"}
-            className="h-5 px-2 text-caption tabular-nums"
-          >
+          <Badge variant={runningCount > 0 ? "default" : "secondary"} className="px-2 tabular-nums">
             {runningCount > 0 ? `${runningCount}/${queueCount}` : queueCount}
           </Badge>
         </Button>

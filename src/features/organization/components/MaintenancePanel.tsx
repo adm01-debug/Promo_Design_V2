@@ -57,9 +57,9 @@ const STATUS_META: Record<
   MaintenanceRun["status"],
   { label: string; icon: typeof CheckCircle2; className: string }
 > = {
-  success: { label: "Sucesso", icon: CheckCircle2, className: "text-emerald-500" },
+  success: { label: "Sucesso", icon: CheckCircle2, className: "text-success" },
   error: { label: "Erro", icon: XCircle, className: "text-destructive" },
-  partial: { label: "Parcial", icon: AlertTriangle, className: "text-amber-500" },
+  partial: { label: "Parcial", icon: AlertTriangle, className: "text-warning" },
   skipped: { label: "Ignorada", icon: AlertTriangle, className: "text-muted-foreground" },
 };
 
@@ -222,7 +222,7 @@ export function MaintenancePanel() {
                       <Icon className={`h-4.5 w-4.5 shrink-0 ${meta.className}`} />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="text-caption uppercase h-4 px-1">
+                          <Badge variant="outline" className="uppercase ">
                             {run.source}
                           </Badge>
                           <span className="text-muted-foreground">

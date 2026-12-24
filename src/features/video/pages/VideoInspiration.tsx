@@ -74,7 +74,7 @@ const RecipeCard = ({
           <div className="flex items-center gap-2 shrink-0">
             {affinity && affinity.score > 0 && (
               <span
-                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-primary/15 text-primary font-medium"
+                className="inline-flex items-center gap-1 px-2 .5 rounded bg-primary/15 text-primary font-medium"
                 title={`Afinidade com o cliente: ${affinity.reasons.join("; ")}`}
               >
                 <Target className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -83,7 +83,7 @@ const RecipeCard = ({
             )}
             {popularity && popularity.remixes > 0 && (
               <span
-                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-accent/15 text-foreground font-medium"
+                className="inline-flex items-center gap-1 px-2 .5 rounded bg-accent/15 text-foreground font-medium"
                 title={`${popularity.remixes} remix(es) por ${popularity.uniqueUsers} usuário(s) — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
               >
                 <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -91,7 +91,7 @@ const RecipeCard = ({
               </span>
             )}
 
-            <span className="text-caption uppercase px-2 py-0.5 rounded bg-surface-2 border border-border text-muted-foreground">
+            <span className="uppercase px-2 .5 rounded bg-surface-2 border border-border text-muted-foreground">
               {recipe.aspectRatio}
             </span>
           </div>
@@ -102,7 +102,7 @@ const RecipeCard = ({
             preset ? (
               <span
                 key={preset.id}
-                className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
+                className="inline-flex items-center gap-1 px-2 .5 rounded-full bg-primary/10 text-primary font-medium"
               >
                 <preset.icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {preset.label}

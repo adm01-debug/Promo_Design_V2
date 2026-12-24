@@ -52,7 +52,7 @@ function JobRow({ job }: { job: ExportJob }) {
         <span className="text-xs font-medium truncate flex-1" title={job.label}>
           {job.label}
         </span>
-        <Badge variant="outline" className="text-caption h-5 px-2">
+        <Badge variant="outline" className="px-2">
           {job.kind}
         </Badge>
         {!finished && (

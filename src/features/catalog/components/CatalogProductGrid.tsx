@@ -114,14 +114,14 @@ const CatalogProductGrid = ({
                   )}
                   <div className="flex flex-wrap items-center gap-1 mt-2">
                     {p.categoryName && (
-                      <Badge variant="secondary" className="text-caption px-2 py-0">
+                      <Badge variant="secondary" className="px-2 ">
                         {p.categoryName}
                       </Badge>
                     )}
                     {!p.active && (
                       <Badge
                         variant="outline"
-                        className="text-caption px-2 py-0 text-destructive border-destructive/30"
+                        className="px-2 text-destructive border-destructive/30"
                       >
                         Inativo
                       </Badge>

@@ -120,7 +120,7 @@ export function AssetListView({
                   {a.ocr_match && (
                     <Badge
                       variant="default"
-                      className="text-caption gap-1 px-2 py-0.5"
+                      className="gap-1 px-2 .5"
                       title="Encontrado pelo texto interno (OCR)"
                     >
                       <ScanText className="w-4 h-4 shrink-0" /> OCR
@@ -142,7 +142,7 @@ export function AssetListView({
               <TableCell>
                 <div className="flex flex-wrap gap-1">
                   {a.tags.slice(0, 3).map((t) => (
-                    <Badge key={t} variant="outline" className="text-caption px-2 py-0.5">
+                    <Badge key={t} variant="outline" className="px-2 .5">
                       {t}
                     </Badge>
                   ))}

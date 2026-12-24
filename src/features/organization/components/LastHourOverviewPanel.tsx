@@ -115,7 +115,7 @@ export function LastHourOverviewPanel() {
       </div>
 
       {isForbidden && (
-        <div className="flex items-center gap-2 p-3 rounded-md border border-amber-500/30 bg-amber-500/5 text-xs text-amber-600 dark:text-amber-400">
+        <div className="flex items-center gap-2 p-3 rounded-md border border-warning/30 bg-warning/5 text-xs text-warning">
           <ShieldAlert className="h-4 w-4 shrink-0" />
           Você não tem permissão para visualizar métricas consolidadas desta organização.
         </div>
@@ -135,7 +135,7 @@ export function LastHourOverviewPanel() {
       )}
 
       {payload && !hasIncidents && !errorMessage && (
-        <div className="flex items-center gap-2 p-3 rounded-md border border-emerald-500/30 bg-emerald-500/5 text-xs text-emerald-600 dark:text-emerald-400">
+        <div className="flex items-center gap-2 p-3 rounded-md border border-success/30 bg-success/5 text-xs text-success">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           Nenhum incidente registrado nos últimos {payload.window_minutes} minutos.
         </div>

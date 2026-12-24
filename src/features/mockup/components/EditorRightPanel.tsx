@@ -234,7 +234,7 @@ const EditorRightPanel = () => {
         </div>
         {technique && (
           <span
-            className="inline-block text-caption text-primary mt-2 bg-primary/10 px-2 py-0.5 rounded"
+            className="inline-block text-primary mt-2 bg-primary/10 px-2 .5 rounded"
             aria-label={`Técnica: ${technique}`}
           >
             {technique}
@@ -705,14 +705,14 @@ const EditorRightPanel = () => {
             <button
               key={view.id}
               onClick={() => toggleApproval(view.id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-green-500/40 bg-green-500/10 text-green-400" : "border-border hover:border-primary/40 text-muted-foreground"}`}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-success/40 bg-success/10 text-success" : "border-border hover:border-primary/40 text-muted-foreground"}`}
             >
               <span className="flex items-center gap-2">
                 <span>{view.icon}</span>
                 <span className="font-medium">{view.label}</span>
               </span>
               {approvedViews.has(view.id) ? (
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-success" />
               ) : (
                 <div className="w-4 h-4 rounded-full border border-muted-foreground/40" />
               )}
@@ -755,7 +755,7 @@ const EditorRightPanel = () => {
                 <button
                   key={s}
                   onClick={() => setExportScale(s)}
-                  className={`px-1 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
+                  className={`py-1 rounded transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
                 >
                   {s}x
                 </button>
@@ -813,7 +813,7 @@ const EditorRightPanel = () => {
                       <button
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
-                        className={`h-8 px-1 rounded text-caption uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
+                        className={`h-8 rounded uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}
                       </button>

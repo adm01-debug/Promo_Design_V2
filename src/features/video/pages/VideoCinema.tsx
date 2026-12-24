@@ -140,7 +140,7 @@ const VideoCinema = () => {
         <div className="flex items-center gap-2 sm:gap-3">
           <Film className="w-4 h-4 text-primary" />
           <h1 className="text-title-sm font-display font-semibold text-foreground">Cinema Mode</h1>
-          <span className="text-caption text-muted-foreground bg-muted px-1 lg:px-2 lg:py-0.5 leading-[14px] lg:leading-4 rounded border border-border">
+          <span className="text-muted-foreground bg-muted lg:px-2 lg:.5 leading-[14px] lg:leading-4 rounded border border-border">
             Color Grading & Iluminação
           </span>
         </div>

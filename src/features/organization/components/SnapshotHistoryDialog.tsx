@@ -298,9 +298,9 @@ export function SnapshotHistoryDialog() {
                   const color = !hasDelta
                     ? "text-muted-foreground"
                     : positive
-                      ? "text-amber-500"
+                      ? "text-warning"
                       : negative
-                        ? "text-emerald-500"
+                        ? "text-success"
                         : "text-muted-foreground";
                   return (
                     <TableRow key={r.id}>

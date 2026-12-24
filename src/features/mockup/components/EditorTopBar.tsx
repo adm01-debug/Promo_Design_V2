@@ -66,8 +66,8 @@ const EditorTopBar = ({
                 </>
               ) : (
                 <>
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-caption text-green-500 font-medium">Salvo na nuvem</span>
+                  <Check className="w-4 h-4 text-success" />
+                  <span className="text-caption text-success font-medium">Salvo na nuvem</span>
                 </>
               )}
             </div>
@@ -76,7 +76,7 @@ const EditorTopBar = ({
 
         <div className="flex flex-wrap items-center gap-2">
           {allApproved && (
-            <span className="text-caption font-semibold text-green-400 bg-green-400/10 px-2 py-1 rounded-md flex items-center gap-1">
+            <span className="text-caption font-semibold text-success bg-success/10 px-2 py-1 rounded-md flex items-center gap-1">
               <Check className="w-4 h-4 shrink-0" /> Todas as vistas aprovadas
             </span>
           )}

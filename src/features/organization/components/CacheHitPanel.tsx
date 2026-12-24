@@ -107,7 +107,7 @@ export function CacheHitPanel() {
                       <tr key={t.table_name} className="border-b last:border-none">
                         <td className="py-2 pr-3 font-mono flex items-center gap-1">
                           {t.status === "warning" && (
-                            <AlertTriangle className="h-4 w-4 text-amber-500" />
+                            <AlertTriangle className="h-4 w-4 text-warning" />
                           )}
                           {t.table_name}
                         </td>

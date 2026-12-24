@@ -48,11 +48,11 @@ function StatusIcon({ status }: { status: LogEntry["status"] }) {
     case "running":
       return <Loader2 className="w-4.5 h-4.5 animate-spin text-primary" />;
     case "ok":
-      return <Check className="w-4.5 h-4.5 text-emerald-500" />;
+      return <Check className="w-4.5 h-4.5 text-success" />;
     case "empty":
       return <MinusCircle className="w-4.5 h-4.5 text-muted-foreground" />;
     case "skipped":
-      return <AlertCircle className="w-4.5 h-4.5 text-amber-500" />;
+      return <AlertCircle className="w-4.5 h-4.5 text-warning" />;
     case "failed":
       return <XIcon className="w-4.5 h-4.5 text-destructive" />;
   }
@@ -273,7 +273,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                       "flex items-center gap-2 rounded-md border px-2 py-1 text-xs",
                       log?.status === "running" && "border-primary/50 bg-primary/5",
                       log?.status === "failed" && "border-destructive/40 bg-destructive/5",
-                      log?.status === "ok" && "border-emerald-500/40 bg-emerald-500/5",
+                      log?.status === "ok" && "border-success/40 bg-success/5",
                     )}
                   >
                     <Checkbox
@@ -302,7 +302,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                           </span>
                         )}
                         {log.durationMs !== undefined && (
-                          <Badge variant="outline" className="h-5 px-2 text-caption">
+                          <Badge variant="outline" className="px-2">
                             {log.durationMs}ms
                           </Badge>
                         )}
@@ -323,10 +323,10 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                 {doneCount}/{totalToRun} concluídos · {progressPct}%
               </span>
               <span className="flex flex-wrap gap-2">
-                {summary.ok ? <span className="text-emerald-500">{summary.ok} ok</span> : null}
+                {summary.ok ? <span className="text-success">{summary.ok} ok</span> : null}
                 {summary.empty ? <span>{summary.empty} sem texto</span> : null}
                 {summary.skipped ? (
-                  <span className="text-amber-500">{summary.skipped} ignorados</span>
+                  <span className="text-warning">{summary.skipped} ignorados</span>
                 ) : null}
                 {summary.failed ? (
                   <span className="text-destructive">{summary.failed} falhas</span>

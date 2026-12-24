@@ -257,7 +257,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
           <>
             <div className="flex-1 text-left text-sm font-semibold">{mod.label}</div>
             {badgeCounts[mod.id as keyof typeof badgeCounts] > 0 && (
-              <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-primary/15 text-primary text-caption font-semibold px-1">
+              <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-primary/15 text-primary font-semibold ">
                 {badgeCounts[mod.id as keyof typeof badgeCounts]}
               </span>
             )}
