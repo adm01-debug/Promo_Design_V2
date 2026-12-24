@@ -145,9 +145,9 @@ export function AuditAlertRuleForm({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
-              <Label>Ações</Label>
+              <Label htmlFor="regra-a-es">Ações</Label>
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger asChild id="regra-a-es">
                   <Button
                     variant="outline"
                     className="w-full justify-start font-normal"
@@ -171,12 +171,12 @@ export function AuditAlertRuleForm({
             </div>
 
             <div className="space-y-2">
-              <Label>Tabela</Label>
+              <Label htmlFor="regra-tabela">Tabela</Label>
               <Select
                 value={tableName ?? SENTINEL_ANY}
                 onValueChange={(v) => setTableName(v === SENTINEL_ANY ? undefined : v)}
               >
-                <SelectTrigger data-testid="audit-alert-rule-table">
+                <SelectTrigger data-testid="audit-alert-rule-table" id="regra-tabela">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -192,12 +192,12 @@ export function AuditAlertRuleForm({
           </div>
 
           <div className="space-y-2">
-            <Label>Usuário-alvo (opcional)</Label>
+            <Label htmlFor="regra-usu-rio-alvo-opcional">Usuário-alvo (opcional)</Label>
             <Select
               value={targetUserId ?? SENTINEL_ANY}
               onValueChange={(v) => setTargetUserId(v === SENTINEL_ANY ? undefined : v)}
             >
-              <SelectTrigger>
+              <SelectTrigger id="regra-usu-rio-alvo-opcional">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -332,12 +332,15 @@ export function AuditAlertRuleForm({
           </Collapsible>
 
           <div className="space-y-2">
-            <Label>Quem recebe a notificação</Label>
+            <Label htmlFor="regra-quem-recebe-a-notifica-o">Quem recebe a notificação</Label>
             <Select
               value={recipientsMode}
               onValueChange={(v) => setRecipientsMode(v as RecipientsMode)}
             >
-              <SelectTrigger data-testid="audit-alert-rule-recipients-mode">
+              <SelectTrigger
+                data-testid="audit-alert-rule-recipients-mode"
+                id="regra-quem-recebe-a-notifica-o"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -350,9 +353,9 @@ export function AuditAlertRuleForm({
 
           {recipientsMode === "users" && (
             <div className="space-y-2">
-              <Label>Selecione os usuários</Label>
+              <Label htmlFor="regra-selecione-os-usu-rios">Selecione os usuários</Label>
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger asChild id="regra-selecione-os-usu-rios">
                   <Button
                     variant="outline"
                     className="w-full justify-start font-normal"

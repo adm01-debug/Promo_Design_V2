@@ -393,7 +393,7 @@ const Settings = () => {
           </div>
           <div className="flex items-center justify-between">
             <div>
-              <Label className="text-sm text-foreground">Tema</Label>
+              <p className="text-sm text-foreground">Tema</p>
               <p className="text-xs text-muted-foreground">Alterne entre tema claro e escuro</p>
             </div>
             <ToggleGroup

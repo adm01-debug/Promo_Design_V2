@@ -246,10 +246,11 @@ export function LongRunningTxnsPanel() {
                             {t.query}
                           </div>
                           <div>
-                            <label className="text-xs text-muted-foreground">
+                            <Label htmlFor="txn-motivo" className="text-xs text-muted-foreground">
                               Motivo (opcional, gravado em auditoria):
-                            </label>
+                            </Label>
                             <Input
+                              id="txn-motivo"
                               value={reason}
                               onChange={(e) => setReason(e.target.value)}
                               placeholder="Ex.: lock bloqueando produção"

@@ -71,29 +71,29 @@ export const ProductFormDialog = ({
       </DialogHeader>
       <div className="space-y-4">
         <div>
-          <Label>Nome *</Label>
+          <Label htmlFor="produto-nome">Nome *</Label>
           <Input
             value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            onChange={(e) => (id = "produto-nome" > setForm({ ...form, name: e.target.value }))}
             placeholder="Ex: Caneca Cerâmica 300ml"
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>SKU</Label>
+            <Label htmlFor="produto-sku">SKU</Label>
             <Input
               value={form.sku}
-              onChange={(e) => setForm({ ...form, sku: e.target.value })}
+              onChange={(e) => (id = "produto-sku" > setForm({ ...form, sku: e.target.value }))}
               placeholder="ABC-001"
             />
           </div>
           <div>
-            <Label>Categoria</Label>
+            <Label htmlFor="produto-categoria">Categoria</Label>
             <Select
               value={form.categoryId || "none"}
               onValueChange={(v) => setForm({ ...form, categoryId: v === "none" ? "" : v })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="produto-categoria">
                 <SelectValue placeholder="Selecionar" />
               </SelectTrigger>
               <SelectContent>
@@ -108,26 +108,32 @@ export const ProductFormDialog = ({
           </div>
         </div>
         <div>
-          <Label>Material</Label>
+          <Label htmlFor="produto-material">Material</Label>
           <Input
             value={form.material}
-            onChange={(e) => setForm({ ...form, material: e.target.value })}
+            onChange={(e) =>
+              (id = "produto-material" > setForm({ ...form, material: e.target.value }))
+            }
             placeholder="Ex: Cerâmica, Algodão, Metal"
           />
         </div>
         <div>
-          <Label>Cores disponíveis</Label>
+          <Label htmlFor="produto-cores-dispon-veis">Cores disponíveis</Label>
           <Input
             value={form.colors}
-            onChange={(e) => setForm({ ...form, colors: e.target.value })}
+            onChange={(e) =>
+              (id = "produto-cores-dispon-veis" > setForm({ ...form, colors: e.target.value }))
+            }
             placeholder="Ex: Branco, Preto, Azul"
           />
         </div>
         <div>
-          <Label>URL da imagem</Label>
+          <Label htmlFor="produto-url-da-imagem">URL da imagem</Label>
           <Input
             value={form.imageUrl}
-            onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+            onChange={(e) =>
+              (id = "produto-url-da-imagem" > setForm({ ...form, imageUrl: e.target.value }))
+            }
             placeholder="https://..."
           />
         </div>

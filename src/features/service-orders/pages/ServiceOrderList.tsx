@@ -393,21 +393,31 @@ const ServiceOrderList = () => {
         {/* Advanced filters: product + creation date range — all URL-synced */}
         <div className="grid grid-cols-2 items-end gap-2 mt-3 lg:flex lg:flex-wrap">
           <div className="col-span-2 flex flex-col lg:col-auto">
-            <label className="text-caption text-muted-foreground uppercase mb-1">Produto</label>
+            <Label
+              htmlFor="lista-produto"
+              className="text-caption text-muted-foreground uppercase mb-1"
+            >
+              Produto
+            </Label>
             <div className="relative">
               <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
               <Input
                 value={productQuery}
-                onChange={(e) => handleProductChange(e.target.value)}
+                onChange={(e) => (id = "lista-produto" > handleProductChange(e.target.value))}
                 placeholder="Nome ou SKU…"
                 className="h-9 w-full pl-7 lg:w-[200px]"
               />
             </div>
           </div>
           <div className="flex flex-col">
-            <label className="text-caption text-muted-foreground uppercase mb-1">Criada de</label>
+            <Label
+              htmlFor="lista-criada-de"
+              className="text-caption text-muted-foreground uppercase mb-1"
+            >
+              Criada de
+            </Label>
             <Popover>
-              <PopoverTrigger asChild>
+              <PopoverTrigger asChild id="lista-criada-de">
                 <Button
                   variant="outline"
                   size="xs"
@@ -432,9 +442,14 @@ const ServiceOrderList = () => {
             </Popover>
           </div>
           <div className="flex flex-col">
-            <label className="text-caption text-muted-foreground uppercase mb-1">Criada até</label>
+            <Label
+              htmlFor="lista-criada-at"
+              className="text-caption text-muted-foreground uppercase mb-1"
+            >
+              Criada até
+            </Label>
             <Popover>
-              <PopoverTrigger asChild>
+              <PopoverTrigger asChild id="lista-criada-at">
                 <Button
                   variant="outline"
                   size="xs"

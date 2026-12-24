@@ -373,14 +373,21 @@ const MagicUpHistory = () => {
             >
               <div className="flex gap-3 flex-wrap pt-1">
                 <div>
-                  <label className="text-caption text-muted-foreground uppercase block mb-1">
+                  <Label
+                    htmlFor="historico-produto"
+                    className="text-caption text-muted-foreground uppercase block mb-1"
+                  >
                     Produto
-                  </label>
+                  </Label>
                   <Select
                     value={filterProduct || "todos"}
                     onValueChange={(v) => setFilterProduct(v === "todos" ? null : v)}
                   >
-                    <SelectTrigger className="min-w-[180px]" aria-label="Filtrar por produto">
+                    <SelectTrigger
+                      className="min-w-[180px]"
+                      aria-label="Filtrar por produto"
+                      id="historico-produto"
+                    >
                       <SelectValue placeholder="Todos os produtos" />
                     </SelectTrigger>
                     <SelectContent>
@@ -394,11 +401,14 @@ const MagicUpHistory = () => {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-caption text-muted-foreground uppercase block mb-1">
+                  <Label
+                    htmlFor="historico-data-in-cio"
+                    className="text-caption text-muted-foreground uppercase block mb-1"
+                  >
                     Data início
-                  </label>
+                  </Label>
                   <Popover>
-                    <PopoverTrigger asChild>
+                    <PopoverTrigger asChild id="historico-data-in-cio">
                       <Button
                         variant="outline"
                         size="sm"
@@ -423,11 +433,14 @@ const MagicUpHistory = () => {
                   </Popover>
                 </div>
                 <div>
-                  <label className="text-caption text-muted-foreground uppercase block mb-1">
+                  <Label
+                    htmlFor="historico-data-fim"
+                    className="text-caption text-muted-foreground uppercase block mb-1"
+                  >
                     Data fim
-                  </label>
+                  </Label>
                   <Popover>
-                    <PopoverTrigger asChild>
+                    <PopoverTrigger asChild id="historico-data-fim">
                       <Button
                         variant="outline"
                         size="sm"

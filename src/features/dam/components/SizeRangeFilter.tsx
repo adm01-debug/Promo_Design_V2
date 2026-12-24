@@ -181,7 +181,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
           </div>
 
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Unidade</Label>
+            <p className="text-xs text-muted-foreground">Unidade</p>
             <Select value={unit} onValueChange={(v) => setUnit(v as SizeUnit)}>
               <SelectTrigger className="h-9" aria-label="Unidade de medida">
                 <SelectValue />
