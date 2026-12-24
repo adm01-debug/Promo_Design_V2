@@ -201,22 +201,6 @@ className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-defau
           </li>
         ))}
       </ol>
-    </div>
-  );
-} from "react";
-import { History } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import type { Asset } from "../../hooks/use-assets";
-import type { SortKey, TimelineGrouping } from "../../hooks/use-version-filters";
-import {
-  VersionThumb,
-  CopyVersionLinkButton,
-  VersionDescription,
-  VersionNodePreview,
-  formatDateTime,
-} from "./VersionHistoryItems";
-import { Button } from "@/components/ui/button";
 
 interface VersionTimelineProps {
   entries: Asset[];
