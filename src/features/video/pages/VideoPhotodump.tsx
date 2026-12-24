@@ -124,7 +124,7 @@ const VideoPhotodump = () => {
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       {/* Top Bar */}
-      <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
+      <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-3">
           <Camera className="w-4 h-4 text-accent" />
           <h1 className="text-title-sm font-display font-semibold text-foreground">
