@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { Asset, AssetType } from "../hooks/use-assets";
 import type { DamFiltersState } from "../hooks/use-dam-filters";
+import { FilterChip } from "@/components/FilterChip";
 import { diagnoseAssetRemoval, type DiagnosisCauseKind } from "../lib/filter-diagnosis";
 
 const TYPE_LABELS: Record<AssetType, string> = {
@@ -16,7 +17,7 @@ const TYPE_LABELS: Record<AssetType, string> = {
   other: "Outro",
 };
 
-interface FilterChip {
+interface FilterChipItem {
   kind: DiagnosisCauseKind;
   label: string;
   /** When true, this filter is most likely excluding the asset. */
@@ -61,8 +62,8 @@ export function ActiveFiltersSummaryPanel({
     return new Set(causes.map((c) => c.kind));
   }, [activeAsset, state, clientNameById]);
 
-  const chips = useMemo<FilterChip[]>(() => {
-    const items: FilterChip[] = [];
+  const chips = useMemo<FilterChipItem[]>(() => {
+    const items: FilterChipItem[] = [];
 
     if (state.search.trim()) {
       items.push({
@@ -172,19 +173,10 @@ export function ActiveFiltersSummaryPanel({
       {open && (
         <div className="px-4 pb-2 flex flex-wrap gap-1.5">
           {chips.map((chip) => (
-            <button
+            <FilterChip
               key={`${chip.kind}-${chip.label}`}
-              type="button"
+              active={chip.suspect}
               onClick={chip.onClear}
-              disabled={!chip.onClear}
-              className={cn(
-                "inline-flex items-center gap-1 h-6 rounded-full border px-2 text-caption transition-colors",
-                "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                chip.suspect
-                  ? "border-warning/50 bg-warning/10 text-warning hover:bg-warning/20"
-                  : "border-border bg-background text-foreground hover:bg-muted",
-                !chip.onClear && "cursor-default opacity-80",
-              )}
               title={
                 chip.suspect
                   ? "Provavelmente exclui o asset atual — clique para remover"
@@ -193,14 +185,8 @@ export function ActiveFiltersSummaryPanel({
                     : undefined
               }
             >
-              {chip.suspect && <AlertTriangle className="w-4 h-4 shrink-0" />}
-              <span className="truncate max-w-[220px]">{chip.label}</span>
-              {chip.onClear && (
-                <span aria-hidden className="text-muted-foreground">
-                  ×
-                </span>
-              )}
-            </button>
+              {chip.suspect ? `⚠ ${chip.label}` : chip.label}
+            </FilterChip>
           ))}
         </div>
       )}

@@ -25,6 +25,7 @@ import {
   useMagicUpPrompts,
   type MagicUpPrompt,
 } from "@/features/magic-up/hooks/use-magic-up-prompts";
+import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
@@ -273,28 +274,13 @@ const MagicUpPrompts = () => {
 
       {/* Categories */}
       <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-        <button
-          onClick={() => setCategory("Todos")}
-          className={`px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
-            category === "Todos"
-              ? "bg-primary/20 text-primary border border-primary/40"
-              : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground"
-          }`}
-        >
+        <FilterChip active={category === "Todos"} onClick={() => setCategory("Todos")}>
           Todos
-        </button>
+        </FilterChip>
         {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
-              category === cat
-                ? "bg-primary/20 text-primary border border-primary/40"
-                : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground"
-            }`}
-          >
+          <FilterChip key={cat} active={category === cat} onClick={() => setCategory(cat)}>
             {cat}
-          </button>
+          </FilterChip>
         ))}
       </div>
 

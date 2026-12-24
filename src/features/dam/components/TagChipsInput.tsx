@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Badge } from "@/components/ui/badge";
 import { X, Check } from "lucide-react";
+import { FilterChip } from "@/components/FilterChip";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -131,20 +132,9 @@ export function TagChipsInput({
         onClick={() => inputRef.current?.focus()}
       >
         {value.map((tag) => (
-          <Badge key={tag} variant="secondary" className="gap-1">
+          <FilterChip key={tag} onRemove={() => removeTag(tag)} removeLabel={`Remover ${tag}`}>
             {tag}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                removeTag(tag);
-              }}
-              className="hover:text-destructive"
-              aria-label={`Remover ${tag}`}
-            >
-              <X className="w-4 h-4 shrink-0" />
-            </button>
-          </Badge>
+          </FilterChip>
         ))}
         <input
           ref={inputRef}
