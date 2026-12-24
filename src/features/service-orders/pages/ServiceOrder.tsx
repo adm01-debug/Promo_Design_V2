@@ -483,17 +483,6 @@ const ServiceOrder = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleSave, handlePrint, saved, semOrdem]);
 
-  const fieldError = (field: string) =>
-    errors[field] ? (
-      <motion.p
-        initial={{ x: -4, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        className="text-caption text-destructive mt-1 font-medium"
-      >
-        {errors[field]}
-      </motion.p>
-    ) : null;
-
   if (semOrdem) {
     return (
       <div className="bg-background">
