@@ -109,16 +109,13 @@ export function DamLibraryHeader({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {state.sort !== "created_desc" && state.sort !== "relevance" && (
-          <Badge
-            variant="outline"
-            className="gap-1 pr-1 border-dashed cursor-pointer hover:bg-muted/40 transition"
-            onClick={() => setSort("created_desc")}
-            role="button"
+          <FilterChip
+            active
+            onRemove={() => setSort("created_desc")}
+            removeLabel="Remover ordenação aplicada"
           >
-            <span className="text-xs">
-              Ordenação: {SORT_OPTIONS.find((o) => o.value === state.sort)?.label ?? state.sort}
-            </span>
-          </Badge>
+            Ordenação: {SORT_OPTIONS.find((o) => o.value === state.sort)?.label ?? state.sort}
+          </FilterChip>
         )}
         <SavedSearchesMenu
           currentFilters={currentSavedFilters}

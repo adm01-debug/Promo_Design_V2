@@ -373,15 +373,14 @@ const ServiceOrderList = () => {
           <div className="flex items-center gap-2">
             <div className="flex w-0 flex-1 gap-2 overflow-x-auto lg:w-auto lg:flex-none lg:overflow-visible">
               {STATUS_FILTERS.map((f) => (
-                <Button
+                <FilterChip
                   key={f.value}
-                  variant={statusFilter === f.value ? "default" : "outline"}
-                  size="sm"
-                  className="shrink-0 text-xs"
+                  active={statusFilter === f.value}
+                  className="shrink-0"
                   onClick={() => handleFilterChange(f.value)}
                 >
                   {f.label}
-                </Button>
+                </FilterChip>
               ))}
             </div>
             <Button
