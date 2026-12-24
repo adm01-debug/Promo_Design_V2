@@ -12,13 +12,12 @@ import {
   Calendar,
   ArrowUpDown,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Download,
   Loader2,
   X,
   Copy,
 } from "lucide-react";
+import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -665,27 +664,16 @@ const ServiceOrderList = () => {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 mt-6">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 1}
-                  onClick={() => setPage(page - 1)}
-                >
-                  <ChevronLeft className="w-4 h-4 shrink-0" />
-                </Button>
-                <span className="text-sm text-muted-foreground font-mono">
-                  {page} / {totalPages}
-                </span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page >= totalPages}
-                  onClick={() => setPage(page + 1)}
-                >
-                  <ChevronRight className="w-4 h-4 shrink-0" />
-                </Button>
-              </div>
+              <ResultsPagination
+                className="mt-6"
+                page={page}
+                pageSize={PAGE_SIZE}
+                total={total}
+                totalPages={totalPages}
+                onPageChange={setPage}
+                itemNoun="ordem"
+                itemNounPlural="ordens"
+              />
             )}
           </>
         )}
