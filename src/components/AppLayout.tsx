@@ -20,7 +20,14 @@ const AppLayout = () => {
   const isMobile = useIsMobile();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  // Mesmo estado do menu recolhido guardado por AppSidebar (promo.sidebar-collapsed)
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("promo.sidebar-collapsed") === "1";
+    } catch {
+      return false;
+    }
+  });
   const location = useLocation();
   const navigate = useNavigate();
   const touchStartRef = useRef<number | null>(null);

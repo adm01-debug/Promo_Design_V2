@@ -2049,7 +2049,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366x768: recolher (o menu mede 64 px), recarregar e continuar em 64 px, com o conteúdo começando em x = 64; clicar no ícone do Magic Up leva o menu a 240 px com os 6 itens do Magic Up à mostra; recarregar mantém 240 px. A 375 px o menu abre com 240 px mesmo com o recolhido guardado. Comando: `grep -c 'collapsed ? undefined' src/components/AppSidebar.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E123
-- Status: [ ]
+- Status: [x]
 
 <a id="e125"></a>
 
