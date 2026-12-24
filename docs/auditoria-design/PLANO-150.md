@@ -2340,7 +2340,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, no texto visível (innerText) de /dam, /dam/collections, /dam/trash, guia da marca, guia público, /magicup/jobs, OS aberta e editor de mockup, fora do menu, da trilha e do título da tela, não aparecem asset, Brand, Template, Preview, Upload, Download, job nem batch. `OS OS-` não aparece em nenhuma tela. Os cartões da Biblioteca mostram Arte, Foto, Documento e Outro. Comando: `rg -n 'Novo asset|Biblioteca de Assets|Lixeira de Assets|asset\(s\)|Tipo de asset|CRIAR O\.S\.|Brand Guidelines|Brand Preview|Brand preview|Manual de Marca|quick brown fox|Preview do PDF|Preview \+ Baixar|Salvar como Template|Templates Rápidos|Upload de logo|Fazer upload|Escolher do DAM|Nenhum job|Batch enfileirado|Status do job|Carregando jobs' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | grep -Ev ':[0-9]+:[[:space:]]*([/][/]|[*]|[/][*])' | wc -l` devolve hoje `43` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: M
 - Depende de: E086, E102, E105, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e143"></a>
 
