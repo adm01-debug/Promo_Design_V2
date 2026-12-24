@@ -6,7 +6,9 @@ import EmptyState from "@/components/EmptyState";
 import { Link, useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
 import { toast } from "sonner";
-import { format } from "date-fns";
+import { formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { formatDateTimeBr } from "@/lib/format";
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer } from "recharts";
 import {
   AlertDialog,
@@ -42,16 +44,6 @@ const MockupDrafts = () => {
     } catch {
       toast.error("Erro ao atualizar template.");
     }
-  };
-
-  const formatDate = (iso: string) => {
-    const d = new Date(iso);
-    return d.toLocaleDateString("pt-BR", {
-      day: "2-digit",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
   };
 
   const dailyDraftData = useMemo(() => {
@@ -185,7 +177,9 @@ const MockupDrafts = () => {
                   )}
                   <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
                     <Clock className="w-3 h-3" />
-                    {formatDate(draft.updatedAt)}
+                    <span title={formatDateTimeBr(draft.updatedAt)}>
+                      {formatDistanceToNow(new Date(draft.updatedAt), { addSuffix: true, locale: ptBR })}
+                    </span>
                   </div>
                   <div className="flex gap-1 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Button

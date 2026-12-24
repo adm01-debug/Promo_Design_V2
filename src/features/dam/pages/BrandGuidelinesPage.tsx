@@ -65,6 +65,7 @@ import {
   useMarkInferHistoryApplied,
   type InferHistoryRow,
 } from "../hooks/use-brand-guidelines-infer";
+import { formatNumberBr } from "@/lib/format";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -201,7 +202,7 @@ function ColorList({
                   </TooltipTrigger>
                   <TooltipContent>
                     {valid
-                      ? `Contraste vs branco ${w.ratioWhite.toFixed(2)}:1 · vs preto ${w.ratioBlack.toFixed(2)}:1`
+                      ? `Contraste vs branco ${formatNumberBr(w.ratioWhite, 2)}:1 · vs preto ${formatNumberBr(w.ratioBlack, 2)}:1`
                       : "HEX inválido — corrija para ver o contraste"}
                   </TooltipContent>
                 </Tooltip>

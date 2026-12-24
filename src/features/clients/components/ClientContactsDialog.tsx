@@ -29,6 +29,7 @@ import {
   type ClientContactInput,
 } from "../hooks/use-client-contacts";
 import type { Client } from "../hooks/use-clients";
+import { maskPhoneInput } from "@/lib/format";
 
 const emptyDraft: ClientContactInput = {
   name: "",
@@ -178,8 +179,9 @@ const ClientContactsDialog = ({
                   <Label htmlFor="contact-phone">Telefone</Label>
                   <Input
                     id="contact-phone"
+                    inputMode="tel"
                     value={draft.phone ?? ""}
-                    onChange={(e) => setDraft({ ...draft, phone: e.target.value })}
+                    onChange={(e) => setDraft({ ...draft, phone: maskPhoneInput(e.target.value) })}
                   />
                 </div>
               </div>

@@ -7,6 +7,7 @@ import type { ColorEntry, FontEntry } from "../hooks/use-brand-guidelines";
 import { useGoogleFonts } from "../lib/google-fonts-loader";
 import { wcagBoth, bestTextColor, type WcagLevel } from "../lib/color-contrast";
 import { copyHexToClipboard } from "../lib/copy-hex";
+import { formatNumberBr } from "@/lib/format";
 
 interface BrandPreviewCardProps {
   clientName: string;
@@ -102,8 +103,8 @@ export function BrandPreviewCard({
                       </button>
                     </TooltipTrigger>
                     <TooltipContent>
-                      {c.name || c.hex.toUpperCase()} · vs branco {w.ratioWhite.toFixed(2)}:1 · vs
-                      preto {w.ratioBlack.toFixed(2)}:1
+                      {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}:1 · vs
+                      preto {formatNumberBr(w.ratioBlack, 2)}:1
                     </TooltipContent>
                   </Tooltip>
                 );
@@ -205,7 +206,7 @@ export function BrandPreviewCard({
                           </Badge>
                         </TooltipTrigger>
                         <TooltipContent>
-                          Contraste {w.ratioWhite.toFixed(2)}:1 vs branco
+                          Contraste {formatNumberBr(w.ratioWhite, 2)}:1 vs branco
                         </TooltipContent>
                       </Tooltip>
                       <Tooltip>
@@ -218,7 +219,7 @@ export function BrandPreviewCard({
                           </Badge>
                         </TooltipTrigger>
                         <TooltipContent>
-                          Contraste {w.ratioBlack.toFixed(2)}:1 vs preto
+                          Contraste {formatNumberBr(w.ratioBlack, 2)}:1 vs preto
                         </TooltipContent>
                       </Tooltip>
                     </div>

@@ -14,6 +14,7 @@ import {
   CartesianGrid,
   Cell,
 } from "recharts";
+import { formatNumberBr } from "@/lib/format";
 
 const currency = (v: number) =>
   new Intl.NumberFormat("pt-BR", {
@@ -106,7 +107,7 @@ const DashboardAnalyticsPage = () => {
       label: "Dias ativos",
       value: String(data.activeDays),
       suffix: "",
-      hint: `média de ${data.callsPerActiveDay.toFixed(1)} chamadas/dia`,
+      hint: `média de ${formatNumberBr(data.callsPerActiveDay, 1)} chamadas/dia`,
       icon: <CalendarDays className="w-4 h-4" aria-hidden="true" />,
     },
   ];

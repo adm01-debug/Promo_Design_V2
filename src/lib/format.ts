@@ -53,6 +53,17 @@ export function maskPhone(v: string): string {
   return v;
 }
 
+/**
+ * Mascara para usar no `onChange` de campo de telefone: só aplica quando o que
+ * foi digitado é um número nacional de até 11 dígitos. Começando com `+` (DDI)
+ * o texto fica como veio, porque a máscara embaralharia o código do país.
+ */
+export function maskPhoneInput(v: string): string {
+  const digitos = v.replace(/\D/g, "");
+  if (v.trim().startsWith("+") || digitos.length > 11) return v;
+  return maskPhone(v);
+}
+
 /** Data e hora de um carimbo ISO: dd/mm/aaaa hh:mm, no fuso de Brasília. */
 export function formatDateTimeBr(iso?: string | null): string {
   if (!iso) return "—";
