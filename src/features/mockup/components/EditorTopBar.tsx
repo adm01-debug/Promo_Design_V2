@@ -97,10 +97,10 @@ const EditorTopBar = ({
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs gap-1.5 h-8 border-green-200 hover:bg-green-50 text-green-700"
+                className="text-xs gap-1.5 h-8 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
                 onClick={onOpenServiceOrder}
               >
-                <PlusCircle className="w-3.5 h-3.5" /> CRIAR O.S.
+                <PlusCircle className="w-3.5 h-3.5 text-success" /> CRIAR O.S.
               </Button>
             </TooltipTrigger>
             <TooltipContent>Importar dados para Ordem de Serviço</TooltipContent>
