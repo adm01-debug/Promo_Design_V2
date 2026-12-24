@@ -3,6 +3,7 @@ import { useAnalytics } from "../hooks/use-analytics";
 import ErrorState from "@/components/ErrorState";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { StatCard } from "@/components/StatCard";
 import { BarChart3, CalendarDays, Coins, Layers, Zap } from "lucide-react";
 import {
   BarChart,
@@ -87,28 +88,28 @@ const DashboardAnalyticsPage = () => {
       value: currency(data.totalCost),
       suffix: "",
       hint: "Soma de cost_estimate",
-      icon: <Coins className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      icon: Coins,
     },
     {
       label: "Chamadas de IA",
       value: compact(data.totalCalls),
       suffix: "",
       hint: "total do mês",
-      icon: <Zap className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      icon: Zap,
     },
     {
       label: "Tokens (in/out)",
       value: compact(data.totalTokensIn + data.totalTokensOut),
       suffix: "",
       hint: `${compact(data.totalTokensIn)} in · ${compact(data.totalTokensOut)} out`,
-      icon: <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      icon: Layers,
     },
     {
       label: "Dias ativos",
       value: String(data.activeDays),
       suffix: "",
       hint: `média de ${formatNumberBr(data.callsPerActiveDay, 1)} chamadas/dia`,
-      icon: <CalendarDays className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      icon: CalendarDays,
     },
   ];
 
@@ -124,21 +125,16 @@ const DashboardAnalyticsPage = () => {
     <div className="container mx-auto max-w-5xl py-8 px-4 sm:px-6 space-y-8">
       {header}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {cards.map((c) => (
-          <Card key={c.label}>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground ">
-                {c.icon}
-                {c.label}
-              </div>
-              <div className="mt-1 text-2xl font-semibold font-display text-foreground tabular-nums">
-                {c.value}
-                {c.suffix}
-              </div>
-              <div className="text-xs text-muted-foreground mt-0.5">{c.hint}</div>
-            </CardContent>
-          </Card>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((c, i) => (
+          <StatCard
+            key={c.label}
+            index={i}
+            icon={c.icon}
+            label={c.label}
+            value={`${c.value}${c.suffix}`}
+            hint={c.hint}
+          />
         ))}
       </div>
 

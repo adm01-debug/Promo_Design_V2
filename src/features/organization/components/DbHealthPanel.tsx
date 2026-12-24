@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/StatCard";
 import { HeartPulse, Loader2, RefreshCcw, AlertTriangle } from "lucide-react";
 import { formatBytes } from "@/lib/format";
 
@@ -132,52 +133,35 @@ export function DbHealthPanel() {
           )}
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <div className="p-2 rounded-md border">
-              <div className="text-caption uppercase text-muted-foreground font-mono">
-                Tamanho DB
-              </div>
-              <div className="text-sm font-mono font-semibold mt-0.5">
-                {formatBytes(h.db_size_bytes)}
-              </div>
-            </div>
+            <StatCard inline label="Tamanho DB" value={formatBytes(h.db_size_bytes)} />
 
-            <div className="p-2 rounded-md border">
-              <div className="text-caption uppercase text-muted-foreground flex items-center justify-between">
-                <span>Conexões</span>
-                {typeof h.connections.saturation_pct === "number" && (
-                  <Badge variant="outline" className={`${saturationColor} text-caption h-4.5 px-1`}>
-                    {saturation.toFixed(0)}%
-                  </Badge>
-                )}
-              </div>
-              <div className="text-sm font-mono font-semibold mt-0.5">
-                {h.connections.total}
-                {h.connections.max ? (
-                  <span className="text-muted-foreground text-xs"> / {h.connections.max}</span>
-                ) : null}
-              </div>
-              <div className="text-caption text-muted-foreground mt-0.5">
-                {h.connections.active} ativas · {h.connections.idle} idle
-                {idleInTxn > 0 ? ` · ${idleInTxn} idle-txn` : ""}
-              </div>
-            </div>
+            <StatCard
+              inline
+              label="Conexões"
+              value={
+                <>
+                  {h.connections.total}
+                  {h.connections.max ? (
+                    <span className="text-xs text-muted-foreground"> / {h.connections.max}</span>
+                  ) : null}
+                  {typeof h.connections.saturation_pct === "number" && (
+                    <span className={`ml-1 text-caption ${saturationColor}`}>
+                      {saturation.toFixed(0)}%
+                    </span>
+                  )}
+                </>
+              }
+              hint={`${h.connections.active} ativas · ${h.connections.idle} idle${
+                idleInTxn > 0 ? ` · ${idleInTxn} idle-txn` : ""
+              }`}
+            />
 
-            <div className="p-2 rounded-md border">
-              <div className="text-caption uppercase text-muted-foreground flex items-center justify-between">
-                <span>Cache hit</span>
-                {cacheStatus && (
-                  <Badge
-                    variant="outline"
-                    className={`${cacheStatus.color} text-caption h-4.5 px-1`}
-                  >
-                    {cacheStatus.label}
-                  </Badge>
-                )}
-              </div>
-              <div className={`text-sm font-mono font-semibold mt-0.5 ${cacheStatus?.color ?? ""}`}>
-                {h.cache_hit_ratio.toFixed(2)}%
-              </div>
-            </div>
+            <StatCard
+              inline
+              label="Cache hit"
+              value={`${h.cache_hit_ratio.toFixed(2)}%`}
+              hint={cacheStatus?.label}
+            />
 
             <div className="p-2 rounded-md border">
               <div className="text-caption uppercase text-muted-foreground font-mono">

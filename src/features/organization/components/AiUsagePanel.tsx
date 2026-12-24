@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/StatCard";
 import { Sparkles, Zap, Coins, AlertTriangle } from "lucide-react";
 import { useAiUsage } from "../hooks/use-ai-usage";
 
@@ -88,32 +89,18 @@ export function AiUsagePanel({ organizationId }: Props) {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
-              <Coins className="w-4 h-4 shrink-0" aria-hidden="true" /> Gasto
-            </div>
-            <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
-              {currency(data.totalCost)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
-              <Zap className="w-4 h-4 shrink-0" aria-hidden="true" /> Chamadas
-            </div>
-            <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
-              {compact(data.totalCalls)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground font-mono">
-              Tokens (in / out)
-            </div>
-            <div className="mt-1 text-sm font-semibold text-foreground tabular-nums">
-              {compact(data.totalTokensIn)} <span className="text-muted-foreground">/</span>{" "}
-              {compact(data.totalTokensOut)}
-            </div>
-          </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <StatCard icon={Coins} label="Gasto" value={currency(data.totalCost)} />
+          <StatCard icon={Zap} label="Chamadas" value={compact(data.totalCalls)} />
+          <StatCard
+            label="Tokens (in / out)"
+            value={
+              <>
+                {compact(data.totalTokensIn)} <span className="text-muted-foreground">/</span>{" "}
+                {compact(data.totalTokensOut)}
+              </>
+            }
+          />
         </div>
 
         {data.quota > 0 && (
