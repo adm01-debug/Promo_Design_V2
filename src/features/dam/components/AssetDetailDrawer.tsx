@@ -78,15 +78,15 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
     <Sheet open={!!asset} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="w-full sm:max-w-xl overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="truncate flex items-center gap-2">
-            <span className="truncate">{asset.name}</span>
+          <SheetTitle className="flex items-center gap-2 pr-10">
+            <span className="truncate" title={asset.name}>{asset.name}</span>
             <Badge variant="secondary" className="shrink-0 text-caption">
               v{asset.version}
             </Badge>
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 w-7 p-0 shrink-0 ml-auto"
+              className="h-8 w-8 p-0 shrink-0 ml-auto"
               aria-pressed={isFavorite(asset.id)}
               aria-label={isFavorite(asset.id) ? "Desfavoritar (F)" : "Favoritar (F)"}
               onClick={() => {
@@ -111,8 +111,29 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
 
           <TabsContent value="details" className="space-y-4 mt-4">
             {isImage && url && (
-              <div className="bg-muted rounded-lg overflow-hidden flex items-center justify-center max-h-96">
-                <img src={url} alt={asset.name} className="max-w-full max-h-96 object-contain" />
+              <div className="bg-muted rounded-lg overflow-hidden flex items-center justify-center max-h-72">
+                <img src={url} alt={asset.name} className="max-w-full max-h-72 object-contain" />
+              </div>
+            )}
+
+            {(url || !isOnPreviewPage) && (
+              <div className="flex flex-wrap gap-2">
+                {url && (
+                  <Button size="sm" asChild>
+                    <a href={url} download={asset.name}>
+                      <Download className="w-4 h-4 mr-2" />
+                      Baixar
+                    </a>
+                  </Button>
+                )}
+                {!isOnPreviewPage && (
+                  <Button variant="outline" size="sm" asChild>
+                    <Link to={`/dam/preview?asset=${asset.id}`} onClick={onClose}>
+                      <Eye className="w-4 h-4 mr-2" />
+                      Abrir na pré-visualização
+                    </Link>
+                  </Button>
+                )}
               </div>
             )}
 
@@ -246,22 +267,6 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
             <Separator />
 
             <div className="flex flex-wrap gap-2">
-              {!isOnPreviewPage && (
-                <Button variant="outline" size="sm" asChild>
-                  <Link to={`/dam/preview?asset=${asset.id}`} onClick={onClose}>
-                    <Eye className="w-4 h-4 mr-2" />
-                    Abrir no Preview
-                  </Link>
-                </Button>
-              )}
-              {url && (
-                <Button variant="outline" size="sm" asChild>
-                  <a href={url} download={asset.name}>
-                    <Download className="w-4 h-4 mr-2" />
-                    Baixar
-                  </a>
-                </Button>
-              )}
               <Button variant="outline" size="sm" onClick={handleCopyUrl} disabled={!url}>
                 <Copy className="w-4 h-4 mr-2" />
                 Copiar URL
