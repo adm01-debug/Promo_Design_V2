@@ -97,7 +97,7 @@ const MagicUpResultsGrid = ({
             )}
 
             {job.status === "done" && job.result_image_url && (
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/10 transition-opacity flex items-center justify-center gap-2">
                 <DownloadMenu imageUrl={job.result_image_url} fileName={`magicup-${job.id}`} />
                 <Button
                   variant="ghost"

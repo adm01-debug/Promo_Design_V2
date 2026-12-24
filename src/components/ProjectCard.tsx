@@ -61,7 +61,7 @@ const ProjectCard = ({
             setFav(!fav);
           }}
           aria-label={fav ? "Remover dos favoritos" : "Adicionar aos favoritos"}
-          className="absolute top-2 right-2 p-1.5 rounded-md glass opacity-0 group-hover:opacity-100 transition-all"
+          className="absolute top-2 right-2 p-1.5 rounded-md glass opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-all"
         >
           <Star
             className={`w-3.5 h-3.5 transition-colors ${fav ? "fill-yellow-400 text-yellow-400" : "text-foreground"}`}
@@ -69,7 +69,7 @@ const ProjectCard = ({
         </button>
 
         {/* Hover Actions */}
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0">
           <span className="px-2.5 py-1 rounded-md bg-gradient-primary text-primary-foreground text-xs font-semibold">
             Abrir
           </span>

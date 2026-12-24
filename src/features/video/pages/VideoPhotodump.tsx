@@ -375,7 +375,7 @@ const VideoPhotodump = () => {
                               alt=""
                               className="max-w-[70%] max-h-[70%] object-contain drop-shadow-xl"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-3">
+                            <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity flex items-end justify-center pb-3">
                               <Button
                                 size="sm"
                                 variant="outline"
