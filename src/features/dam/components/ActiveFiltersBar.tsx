@@ -149,7 +149,7 @@ function Chip({
           className="rounded hover:bg-background/50 p-0.5 shrink-0"
           aria-label={ariaLabel}
         >
-          <X className="w-3 h-3" />
+          <X className="w-4 h-4 shrink-0" />
         </button>
       )}
     </Badge>

@@ -47,7 +47,7 @@ export function UnusedIndexesPanel() {
       <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <Database className="h-4 w-4" />
+            <Database className="h-4 w-4 shrink-0" />
             Índices não utilizados
           </CardTitle>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -65,9 +65,9 @@ export function UnusedIndexesPanel() {
           disabled={query.isFetching}
         >
           {query.isFetching ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Loader2 className="h-4.5 w-4.5 animate-spin" />
           ) : (
-            <RefreshCcw className="h-3.5 w-3.5" />
+            <RefreshCcw className="h-4.5 w-4.5" />
           )}
         </Button>
       </CardHeader>
@@ -78,7 +78,7 @@ export function UnusedIndexesPanel() {
           </div>
         ) : query.isError ? (
           <div className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
-            <AlertTriangle className="h-4 w-4" />
+            <AlertTriangle className="h-4 w-4 shrink-0" />
             {(query.error as Error)?.message ?? "Erro ao carregar"}
           </div>
         ) : items.length === 0 ? (

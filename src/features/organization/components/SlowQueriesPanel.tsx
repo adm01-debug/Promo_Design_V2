@@ -92,7 +92,7 @@ export function SlowQueriesPanel() {
             title="Atualizar"
             aria-label="Atualizar queries lentas"
           >
-            <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+            <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </div>
@@ -141,7 +141,7 @@ export function SlowQueriesPanel() {
                       title="Copiar query"
                       aria-label="Copiar query"
                     >
-                      <Copy className="h-3 w-3" />
+                      <Copy className="h-4 w-4 shrink-0" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -153,9 +153,9 @@ export function SlowQueriesPanel() {
                       aria-expanded={isOpen}
                     >
                       {isOpen ? (
-                        <ChevronUp className="h-3 w-3" />
+                        <ChevronUp className="h-4 w-4 shrink-0" />
                       ) : (
-                        <ChevronDown className="h-3 w-3" />
+                        <ChevronDown className="h-4 w-4 shrink-0" />
                       )}
                     </Button>
                   </div>

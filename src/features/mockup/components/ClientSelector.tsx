@@ -36,7 +36,7 @@ export function ClientSelector({
         htmlFor="mockup-editor-client-selector"
         className="text-caption text-muted-foreground uppercase tracking-wider mb-1.5 flex items-center gap-1"
       >
-        <Users className="h-3 w-3" aria-hidden="true" />
+        <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
         Cliente
       </label>
       <Select

@@ -191,7 +191,7 @@ const ClientApprovalPage = () => {
         {/* Header */}
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium mb-3">
-            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <ShieldCheck className="w-4.5 h-4.5" aria-hidden="true" />
             Aprovação segura de mockup
           </div>
           <h1 className="text-2xl font-display font-semibold text-foreground">
@@ -270,7 +270,7 @@ const ClientApprovalPage = () => {
             <div className="bg-card border border-border rounded-xl overflow-hidden shadow-card">
               <div className="flex items-center justify-between px-4 py-2 border-b border-border">
                 <span className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Package className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Package className="w-4.5 h-4.5" aria-hidden="true" />
                   Arte{data.mockup.product_name ? ` ${data.mockup.product_name}` : " do mockup"}
                 </span>
                 <div className="flex items-center gap-1" role="group" aria-label="Controle de zoom">
@@ -281,7 +281,7 @@ const ClientApprovalPage = () => {
                     onClick={() => setZoom((z) => Math.max(50, z - 25))}
                     aria-label="Diminuir zoom"
                   >
-                    <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ZoomOut className="w-4.5 h-4.5" aria-hidden="true" />
                   </Button>
                   <span
                     className="text-xs text-muted-foreground w-10 text-center"
@@ -296,7 +296,7 @@ const ClientApprovalPage = () => {
                     onClick={() => setZoom((z) => Math.min(200, z + 25))}
                     aria-label="Aumentar zoom"
                   >
-                    <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ZoomIn className="w-4.5 h-4.5" aria-hidden="true" />
                   </Button>
                 </div>
               </div>
@@ -393,7 +393,7 @@ const ClientApprovalPage = () => {
                 {/* Fora do quadro escalado: o texto da validade não encolhe no celular. */}
                 {data.expires_at && (
                   <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-caption text-muted-foreground flex items-center gap-1">
-                    <Clock className="w-3 h-3" aria-hidden="true" />
+                    <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
                     Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
                   </span>
                 )}

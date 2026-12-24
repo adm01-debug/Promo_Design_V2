@@ -350,14 +350,14 @@ const ServiceOrderList = () => {
               disabled={exporting || total === 0 || loadingAllFiltered}
             >
               {exporting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-4.5 h-4.5 animate-spin" />
               ) : (
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4.5 h-4.5" />
               )}
               Exportar PDF
             </Button>
             <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-order")}>
-              <Plus className="w-3.5 h-3.5" /> Nova OS
+              <Plus className="w-4.5 h-4.5" /> Nova OS
             </Button>
           </div>
         </div>
@@ -392,7 +392,7 @@ const ServiceOrderList = () => {
               aria-label={sortDesc ? "Ordenar por data crescente" : "Ordenar por data decrescente"}
               onClick={() => setSortDesc(!sortDesc)}
             >
-              <ArrowUpDown className="w-4 h-4" />
+              <ArrowUpDown className="w-4 h-4 shrink-0" />
             </Button>
           </div>
         </div>
@@ -402,7 +402,7 @@ const ServiceOrderList = () => {
           <div className="col-span-2 flex flex-col lg:col-auto">
             <label className="text-caption text-muted-foreground uppercase mb-1">Produto</label>
             <div className="relative">
-              <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+              <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
               <Input
                 value={productQuery}
                 onChange={(e) => handleProductChange(e.target.value)}
@@ -423,7 +423,7 @@ const ServiceOrderList = () => {
                     !dateFrom && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                  <Calendar className="w-4.5 h-4.5 mr-1.5" />
                   {dateFrom ? formatDate(dateFrom, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>
@@ -450,7 +450,7 @@ const ServiceOrderList = () => {
                     !dateTo && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                  <Calendar className="w-4.5 h-4.5 mr-1.5" />
                   {dateTo ? formatDate(dateTo, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>
@@ -473,7 +473,7 @@ const ServiceOrderList = () => {
               onClick={clearAllFilters}
               title="Remove todos os filtros e limpa a URL"
             >
-              <X className="w-3.5 h-3.5" /> Limpar filtros
+              <X className="w-4.5 h-4.5" /> Limpar filtros
             </Button>
           )}
         </div>
@@ -544,12 +544,12 @@ const ServiceOrderList = () => {
                           </div>
                           <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
                             <span className="flex items-center gap-1">
-                              <Package className="w-3 h-3" />
+                              <Package className="w-4 h-4 shrink-0" />
                               {order.productName || "Sem produto"}
                             </span>
                             {order.clientName && (
                               <span className="flex items-center gap-1">
-                                <FileText className="w-3 h-3" />
+                                <FileText className="w-4 h-4 shrink-0" />
                                 {order.clientName}
                                 {order.clientCompany && ` • ${order.clientCompany}`}
                               </span>
@@ -560,7 +560,7 @@ const ServiceOrderList = () => {
                           </div>
                           <div className="flex flex-wrap items-center gap-x-4 text-caption text-muted-foreground/60 mt-1">
                             <span className="flex items-center gap-1">
-                              <Calendar className="w-3 h-3" />
+                              <Calendar className="w-4 h-4 shrink-0" />
                               Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}
                             </span>
                             {order.deliveryDate && (
@@ -580,7 +580,7 @@ const ServiceOrderList = () => {
                             onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
                             aria-label={`Abrir OS ${order.osNumber}`}
                           >
-                            <Eye className="w-3.5 h-3.5" />
+                            <Eye className="w-4.5 h-4.5" />
                           </Button>
 
                           <DropdownMenu>
@@ -591,17 +591,17 @@ const ServiceOrderList = () => {
                                 className="h-8 w-8"
                                 aria-label={`Ações da OS ${order.osNumber}`}
                               >
-                                <MoreHorizontal className="w-3.5 h-3.5" />
+                                <MoreHorizontal className="w-4.5 h-4.5" />
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
                               <DropdownMenuItem
                                 onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
                               >
-                                <Eye className="w-3.5 h-3.5 mr-2" /> Visualizar / Editar
+                                <Eye className="w-4.5 h-4.5 mr-2" /> Visualizar / Editar
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => handleDuplicate(order)}>
-                                <Copy className="w-3.5 h-3.5 mr-2" /> Duplicar OS
+                                <Copy className="w-4.5 h-4.5 mr-2" /> Duplicar OS
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               {nextStatuses.length > 0 ? (
@@ -612,7 +612,7 @@ const ServiceOrderList = () => {
                                       onClick={() => handleChangeStatus(order.id, s)}
                                     >
                                       <CheckCircle2
-                                        className={`w-3.5 h-3.5 mr-2 ${STATUS_CONFIG[s].color}`}
+                                        className={`w-4.5 h-4.5 mr-2 ${STATUS_CONFIG[s].color}`}
                                       />
                                       {STATUS_CONFIG[s].label}
                                     </DropdownMenuItem>
@@ -633,7 +633,7 @@ const ServiceOrderList = () => {
                                     onSelect={(e) => e.preventDefault()}
                                     className="text-destructive"
                                   >
-                                    <Trash2 className="w-3.5 h-3.5 mr-2" /> Excluir
+                                    <Trash2 className="w-4.5 h-4.5 mr-2" /> Excluir
                                   </DropdownMenuItem>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
@@ -672,7 +672,7 @@ const ServiceOrderList = () => {
                   disabled={page <= 1}
                   onClick={() => setPage(page - 1)}
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4 shrink-0" />
                 </Button>
                 <span className="text-sm text-muted-foreground font-mono">
                   {page} / {totalPages}
@@ -683,7 +683,7 @@ const ServiceOrderList = () => {
                   disabled={page >= totalPages}
                   onClick={() => setPage(page + 1)}
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-4 h-4 shrink-0" />
                 </Button>
               </div>
             )}

@@ -32,34 +32,34 @@ function ActionBadge({ entry }: { entry: LibraryActivityEntry }) {
   if (entry.is_restore) {
     return (
       <Badge variant="default" className="text-caption gap-1">
-        <ArchiveRestore className="w-3 h-3" /> Restaurado
+        <ArchiveRestore className="w-4 h-4 shrink-0" /> Restaurado
       </Badge>
     );
   }
   if (entry.is_archive_change) {
     return (
       <Badge variant="secondary" className="text-caption gap-1">
-        <Archive className="w-3 h-3" /> Arquivado
+        <Archive className="w-4 h-4 shrink-0" /> Arquivado
       </Badge>
     );
   }
   if (entry.action === "INSERT") {
     return (
       <Badge variant="default" className="text-caption gap-1">
-        <Plus className="w-3 h-3" /> Upload
+        <Plus className="w-4 h-4 shrink-0" /> Upload
       </Badge>
     );
   }
   if (entry.action === "DELETE") {
     return (
       <Badge variant="destructive" className="text-caption gap-1">
-        <Trash2 className="w-3 h-3" /> Removido
+        <Trash2 className="w-4 h-4 shrink-0" /> Removido
       </Badge>
     );
   }
   return (
     <Badge variant="secondary" className="text-caption gap-1">
-      <Pencil className="w-3 h-3" /> Atualizado
+      <Pencil className="w-4 h-4 shrink-0" /> Atualizado
     </Badge>
   );
 }
@@ -167,7 +167,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                       title="Abrir evento de auditoria"
                     >
                       <Link to={`/audit/event/${e.id}`}>
-                        <ExternalLink className="w-3 h-3 mr-1" />
+                        <ExternalLink className="w-4 h-4 mr-1" />
                         Detalhes
                       </Link>
                     </Button>
@@ -185,7 +185,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
           <Button asChild variant="outline" size="sm">
             <Link to="/audit?table=assets">
               Ver auditoria completa
-              <ExternalLink className="w-3 h-3 ml-1" />
+              <ExternalLink className="w-4 h-4 ml-1" />
             </Link>
           </Button>
         </div>

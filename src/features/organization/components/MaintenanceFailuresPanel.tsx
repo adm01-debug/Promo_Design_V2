@@ -152,7 +152,7 @@ export function MaintenanceFailuresPanel() {
             aria-label="Exportar falhas em CSV"
             className="h-7 w-7"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-4.5 w-4.5" />
           </Button>
           <Button
             variant="ghost"
@@ -163,7 +163,7 @@ export function MaintenanceFailuresPanel() {
             aria-label="Atualizar falhas de manutenção"
             className="h-7 w-7"
           >
-            <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+            <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </div>
@@ -248,7 +248,7 @@ export function MaintenanceFailuresPanel() {
           {problems + skippedCount > 0 ? (
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <Bug className="h-3 w-3" /> Ocorrências recentes
+                <Bug className="h-4 w-4 shrink-0" /> Ocorrências recentes
               </div>
               {data.failures.length === 0 ? (
                 <p className="text-xs text-muted-foreground">Nada registrado neste período.</p>
@@ -267,11 +267,11 @@ export function MaintenanceFailuresPanel() {
                         <CollapsibleTrigger className="flex items-center justify-between w-full gap-2 text-left">
                           <div className="flex items-center gap-2 min-w-0">
                             {isOpen ? (
-                              <ChevronDown className="h-3 w-3 text-muted-foreground shrink-0" />
+                              <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />
                             ) : (
-                              <ChevronRight className="h-3 w-3 text-muted-foreground shrink-0" />
+                              <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                             )}
-                            <Icon className={`h-3.5 w-3.5 shrink-0 ${meta.className}`} />
+                            <Icon className={`h-4.5 w-4.5 shrink-0 ${meta.className}`} />
                             <Badge
                               variant="outline"
                               className="text-caption uppercase font-mono h-4 px-1 shrink-0"
@@ -327,7 +327,7 @@ export function MaintenanceFailuresPanel() {
             </div>
           ) : (
             <div className="flex items-center gap-2 p-2 rounded-md border text-xs text-emerald-500">
-              <CheckCircle2 className="h-3.5 w-3.5" /> Nenhuma falha registrada nos últimos{" "}
+              <CheckCircle2 className="h-4.5 w-4.5" /> Nenhuma falha registrada nos últimos{" "}
               {data.days_back} dias.
             </div>
           )}

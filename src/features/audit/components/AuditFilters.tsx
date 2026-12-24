@@ -111,7 +111,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               variant="outline"
               className={cn(!state.from && "text-muted-foreground")}
             >
-              <CalendarIcon className="h-4 w-4" />
+              <CalendarIcon className="h-4 w-4 shrink-0" />
               {state.from ? format(state.from, "dd/MM/yyyy") : "De"}
             </Button>
           </PopoverTrigger>
@@ -134,7 +134,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               variant="outline"
               className={cn(!state.to && "text-muted-foreground")}
             >
-              <CalendarIcon className="h-4 w-4" />
+              <CalendarIcon className="h-4 w-4 shrink-0" />
               {state.to ? format(state.to, "dd/MM/yyyy") : "Até"}
             </Button>
           </PopoverTrigger>
@@ -359,7 +359,7 @@ function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
         className="rounded hover:bg-background/50 p-0.5"
         aria-label="Remover"
       >
-        <X className="h-3 w-3" />
+        <X className="h-4 w-4 shrink-0" />
       </button>
     </Badge>
   );

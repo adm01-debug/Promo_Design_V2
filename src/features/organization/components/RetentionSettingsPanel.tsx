@@ -161,7 +161,7 @@ export function RetentionSettingsPanel() {
               onClick={() => setForm(DEFAULTS)}
               title="Restaurar padrões (180 / 90 / 365)"
             >
-              <RotateCcw className="h-3 w-3" /> Padrões
+              <RotateCcw className="h-4 w-4 shrink-0" /> Padrões
             </Button>
             <Button
               size="sm"
@@ -170,9 +170,9 @@ export function RetentionSettingsPanel() {
               onClick={() => mutation.mutate(form)}
             >
               {mutation.isPending ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Save className="h-3 w-3" />
+                <Save className="h-4 w-4 shrink-0" />
               )}
               Salvar
             </Button>
@@ -186,9 +186,9 @@ export function RetentionSettingsPanel() {
                   title="Aplicar retenção desta organização agora"
                 >
                   {cleanupMutation.isPending ? (
-                    <Loader2 className="h-3 w-3 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Trash2 className="h-3 w-3" />
+                    <Trash2 className="h-4 w-4 shrink-0" />
                   )}
                   Limpar org
                 </Button>

@@ -196,7 +196,7 @@ const OrganizationPage = () => {
               <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
                 <DialogTrigger asChild>
                   <Button size="sm" className="h-8 gap-1.5">
-                    <Plus className="h-3.5 w-3.5" /> Convidar
+                    <Plus className="h-4.5 w-4.5" /> Convidar
                   </Button>
                 </DialogTrigger>
                 <DialogContent>
@@ -247,9 +247,9 @@ const OrganizationPage = () => {
                       className="gap-1.5"
                     >
                       {createInvite.isPending ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
                       ) : (
-                        <Send className="h-3.5 w-3.5" />
+                        <Send className="h-4.5 w-4.5" />
                       )}
                       Enviar Convite
                     </Button>
@@ -304,7 +304,7 @@ const OrganizationPage = () => {
                             onClick={() => removeMember.mutate(m.id)}
                             aria-label="Remover"
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="h-4 w-4 shrink-0" />
                           </Button>
                         )}
                       </div>
@@ -354,7 +354,7 @@ const OrganizationPage = () => {
                             title="Cancelar convite"
                             aria-label="Cancelar convite"
                           >
-                            <XIcon className="h-3.5 w-3.5" />
+                            <XIcon className="h-4.5 w-4.5" />
                           </Button>
                         )}
                       </div>

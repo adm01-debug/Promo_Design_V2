@@ -135,7 +135,7 @@ export function IntegrationQueueTable({
                         onClick={() => onMapTechnique?.(event.technique ?? "")}
                         aria-label={`Mapear a técnica ${event.technique ?? "da OS"} no Fast Gravações`}
                       >
-                        <ListPlus className="h-3 w-3" aria-hidden="true" />
+                        <ListPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span className="ml-1">Mapear</span>
                       </Button>
                     )}
@@ -197,7 +197,7 @@ export function IntegrationQueueTable({
                   {requeueing ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   ) : (
-                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                   )}
                   <span className="ml-2">Reprocessar</span>
                 </Button>

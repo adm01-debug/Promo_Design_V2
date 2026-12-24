@@ -221,9 +221,9 @@ const Auth = () => {
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                           >
                             {showPassword ? (
-                              <EyeOff className="w-4 h-4" aria-hidden="true" />
+                              <EyeOff className="w-4 h-4 shrink-0" aria-hidden="true" />
                             ) : (
-                              <Eye className="w-4 h-4" aria-hidden="true" />
+                              <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
                             )}
                           </button>
                         </div>
@@ -364,7 +364,7 @@ const Auth = () => {
           </div>
 
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground pt-2 mt-4">
-            <Shield className="w-3.5 h-3.5" aria-hidden="true" />
+            <Shield className="w-4.5 h-4.5" aria-hidden="true" />
             <span>Conexão segura · Dados criptografados</span>
           </div>
         </motion.div>

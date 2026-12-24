@@ -15,7 +15,11 @@ const ThemeToggle = () => {
       title={rotulo}
       aria-label={rotulo}
     >
-      {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+      {theme === "dark" ? (
+        <Sun className="w-4 h-4 shrink-0" />
+      ) : (
+        <Moon className="w-4 h-4 shrink-0" />
+      )}
     </Button>
   );
 };

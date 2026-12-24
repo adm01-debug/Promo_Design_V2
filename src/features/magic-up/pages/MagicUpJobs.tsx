@@ -63,7 +63,7 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
     <span
       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-caption font-medium ${className}`}
     >
-      <Icon className={`w-3 h-3 ${status === "processing" ? "animate-spin" : ""}`} />
+      <Icon className={`w-4 h-4 ${status === "processing" ? "animate-spin" : ""}`} />
       {label}
     </span>
   );
@@ -214,7 +214,7 @@ const MagicUpJobs = () => {
                         disabled={cancelJob.isPending}
                         onClick={() => cancelJob.mutate(job.id)}
                       >
-                        <XCircle className="w-3.5 h-3.5" /> Cancelar
+                        <XCircle className="w-4.5 h-4.5" /> Cancelar
                       </Button>
                     )}
                   </div>
@@ -226,7 +226,7 @@ const MagicUpJobs = () => {
                   )}
                   {job.error_message && (
                     <p className="text-caption leading-[18px] text-red-500 mt-1 flex items-center gap-1">
-                      <AlertCircle className="w-3 h-3 shrink-0" />
+                      <AlertCircle className="w-4 h-4 shrink-0" />
                       {job.error_message}
                     </p>
                   )}

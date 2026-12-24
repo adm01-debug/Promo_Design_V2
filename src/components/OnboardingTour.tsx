@@ -206,7 +206,7 @@ const OnboardingTour = () => {
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                  <MapPin className="w-3.5 h-3.5 text-primary" />
+                  <MapPin className="w-4.5 h-4.5 text-primary" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-foreground leading-tight">
@@ -222,7 +222,7 @@ const OnboardingTour = () => {
                 className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                 aria-label="Fechar tour"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 shrink-0" />
               </button>
             </div>
 
@@ -243,7 +243,7 @@ const OnboardingTour = () => {
               <div className="flex items-center gap-2">
                 {!isFirst && (
                   <Button variant="ghost" size="sm" onClick={prevStep} className="h-8 px-2 text-xs">
-                    <ArrowLeft className="w-3.5 h-3.5 mr-1" />
+                    <ArrowLeft className="w-4.5 h-4.5 mr-1" />
                     Anterior
                   </Button>
                 )}
@@ -254,13 +254,13 @@ const OnboardingTour = () => {
                 >
                   {isLast ? (
                     <>
-                      <Sparkles className="w-3.5 h-3.5 mr-1" />
+                      <Sparkles className="w-4.5 h-4.5 mr-1" />
                       Concluir
                     </>
                   ) : (
                     <>
                       Próximo
-                      <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                      <ArrowRight className="w-4.5 h-4.5 ml-1" />
                     </>
                   )}
                 </Button>

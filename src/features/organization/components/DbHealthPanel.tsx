@@ -94,7 +94,7 @@ export function DbHealthPanel() {
           title="Atualizar"
           aria-label="Atualizar saúde do Postgres"
         >
-          <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+          <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
         </Button>
       </div>
 
@@ -145,7 +145,7 @@ export function DbHealthPanel() {
               <div className="text-caption uppercase text-muted-foreground flex items-center justify-between">
                 <span>Conexões</span>
                 {typeof h.connections.saturation_pct === "number" && (
-                  <Badge variant="outline" className={`${saturationColor} text-caption h-3.5 px-1`}>
+                  <Badge variant="outline" className={`${saturationColor} text-caption h-4.5 px-1`}>
                     {saturation.toFixed(0)}%
                   </Badge>
                 )}
@@ -168,7 +168,7 @@ export function DbHealthPanel() {
                 {cacheStatus && (
                   <Badge
                     variant="outline"
-                    className={`${cacheStatus.color} text-caption h-3.5 px-1`}
+                    className={`${cacheStatus.color} text-caption h-4.5 px-1`}
                   >
                     {cacheStatus.label}
                   </Badge>

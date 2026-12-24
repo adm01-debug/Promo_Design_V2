@@ -96,11 +96,11 @@ export function FailureHeatmapPanel() {
           ))}
           <div className="flex items-center gap-2 pt-2 text-caption text-muted-foreground">
             <span>Menos</span>
-            <div className="w-3 h-3 rounded-sm bg-muted/30" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/30" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/50" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/70" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/90" />
+            <div className="w-4 h-4 rounded-sm bg-muted/30" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/30" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/50" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/70" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/90" />
             <span>Mais</span>
           </div>
         </div>

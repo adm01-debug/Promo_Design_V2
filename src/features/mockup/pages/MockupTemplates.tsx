@@ -149,7 +149,7 @@ const MockupTemplates = () => {
                     <Package className="w-10 h-10 text-muted-foreground/30" />
                   )}
                   <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
-                    <LayoutTemplate className="w-3 h-3" /> Template
+                    <LayoutTemplate className="w-4 h-4 shrink-0" /> Template
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity" />
                 </div>
@@ -169,7 +169,7 @@ const MockupTemplates = () => {
                     </p>
                   )}
                   <div className="flex items-center gap-2 mt-2 text-caption text-muted-foreground">
-                    <Clock className="w-3 h-3" />
+                    <Clock className="w-4 h-4 shrink-0" />
                     {formatDistanceToNow(new Date(t.updatedAt), { addSuffix: true, locale: ptBR })}
                   </div>
                   <div className="flex gap-1 mt-2">
@@ -182,7 +182,7 @@ const MockupTemplates = () => {
                         void handleClone(t.id);
                       }}
                     >
-                      <Copy className="w-3 h-3" /> Clonar
+                      <Copy className="w-4 h-4 shrink-0" /> Clonar
                     </Button>
                     <Button
                       variant="ghost"
@@ -193,7 +193,7 @@ const MockupTemplates = () => {
                         setDeleteId(t.id);
                       }}
                     >
-                      <Trash2 className="w-3 h-3" /> Excluir
+                      <Trash2 className="w-4 h-4 shrink-0" /> Excluir
                     </Button>
                   </div>
                 </div>
@@ -205,7 +205,7 @@ const MockupTemplates = () => {
 
       <div className="mt-8 rounded-xl border border-border bg-card p-4">
         <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2">
-          <Check className="w-3.5 h-3.5 inline-block mr-1 text-primary" />
+          <Check className="w-4.5 h-4.5 inline-block mr-1 text-primary" />
           Dica
         </h3>
         <p className="text-sm text-foreground">

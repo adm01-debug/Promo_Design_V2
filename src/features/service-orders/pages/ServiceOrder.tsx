@@ -504,7 +504,7 @@ const ServiceOrder = () => {
             onClick={() => navigate("/mockup/service-orders")}
             aria-label="Voltar para a lista de ordens"
           >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Button>
           <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
             Ordem de Serviço
@@ -884,7 +884,7 @@ const ServiceOrder = () => {
 
           <div className="flex flex-col sm:flex-row gap-3 pb-10">
             <Button size="lg" className="flex-1 gap-2" onClick={handleSave} disabled={saved}>
-              <CheckCircle2 className="w-4 h-4" />{" "}
+              <CheckCircle2 className="w-4 h-4 shrink-0" />{" "}
               {saved ? "OS Salva ✓" : "Salvar Ordem de Serviço"}
             </Button>
             <Button
@@ -893,7 +893,7 @@ const ServiceOrder = () => {
               className="flex-1 gap-2"
               onClick={handlePreviewPdf}
             >
-              <Eye className="w-4 h-4" /> Preview do PDF
+              <Eye className="w-4 h-4 shrink-0" /> Preview do PDF
             </Button>
             <Button
               size="lg"
@@ -901,7 +901,7 @@ const ServiceOrder = () => {
               className="flex-1 gap-2"
               onClick={handleDownloadPdf}
             >
-              <Download className="w-4 h-4" /> Preview + Baixar
+              <Download className="w-4 h-4 shrink-0" /> Preview + Baixar
             </Button>
           </div>
         </motion.div>

@@ -135,7 +135,7 @@ const DashboardWidgetsPage = () => {
                       disabled={index === 0}
                       aria-label={`Mover ${meta.label} para cima`}
                     >
-                      <ArrowUp className="w-4 h-4" />
+                      <ArrowUp className="w-4 h-4 shrink-0" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -145,7 +145,7 @@ const DashboardWidgetsPage = () => {
                       disabled={index === widgetOrder.length - 1}
                       aria-label={`Mover ${meta.label} para baixo`}
                     >
-                      <ArrowDown className="w-4 h-4" />
+                      <ArrowDown className="w-4 h-4 shrink-0" />
                     </Button>
                   </div>
                   <Switch
@@ -174,9 +174,9 @@ const DashboardWidgetsPage = () => {
             )}
             <p className="text-xs text-muted-foreground ml-auto flex items-center gap-1.5">
               {hiddenWidgets.length > 0 ? (
-                <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                <EyeOff className="w-4.5 h-4.5" aria-hidden="true" />
               ) : (
-                <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                <Eye className="w-4.5 h-4.5" aria-hidden="true" />
               )}
               As mudanças são salvas automaticamente
             </p>

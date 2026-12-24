@@ -55,7 +55,7 @@ class RouteErrorBoundary extends Component<Props, State> {
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full max-w-xs">
             <Button onClick={this.handleRetry} className="flex-1 gap-2 shadow-card">
-              <RefreshCw className="w-4 h-4" /> Tentar novamente
+              <RefreshCw className="w-4 h-4 shrink-0" /> Tentar novamente
             </Button>
             <Button
               onClick={this.handleHardReset}

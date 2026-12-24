@@ -142,7 +142,7 @@ export function TagChipsInput({
               className="hover:text-destructive"
               aria-label={`Remover ${tag}`}
             >
-              <X className="w-3 h-3" />
+              <X className="w-4 h-4 shrink-0" />
             </button>
           </Badge>
         ))}
@@ -193,7 +193,7 @@ export function TagChipsInput({
               title={used ? "Tag já adicionada" : `Adicionar tag ${tag}`}
             >
               <span className="truncate">{tag}</span>
-              {used && <Check className="w-3.5 h-3.5 shrink-0" />}
+              {used && <Check className="w-4.5 h-4.5 shrink-0" />}
             </button>
           ))}
         </div>

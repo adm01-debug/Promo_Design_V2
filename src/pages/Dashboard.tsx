@@ -315,9 +315,9 @@ const Dashboard = () => {
                       disabled={acceptInvite.isPending}
                     >
                       {acceptInvite.isPending ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
                       ) : (
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="h-4.5 w-4.5" />
                       )}
                       Aceitar Convite
                     </Button>
@@ -365,7 +365,7 @@ const Dashboard = () => {
                   className="text-muted-foreground hover:text-foreground"
                   aria-label="Restaurar layout padrão"
                 >
-                  <RotateCcw className="w-4 h-4" />
+                  <RotateCcw className="w-4 h-4 shrink-0" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Restaurar layout padrão</TooltipContent>

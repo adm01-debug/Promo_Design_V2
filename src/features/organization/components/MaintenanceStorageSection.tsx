@@ -139,9 +139,9 @@ export function MaintenanceStorageSection() {
               title="Captura um snapshot manual do tamanho atual"
             >
               {snapshotMutation.isPending ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Camera className="h-3 w-3" />
+                <Camera className="h-4 w-4 shrink-0" />
               )}
               Capturar snapshot
             </Button>
@@ -184,7 +184,7 @@ export function MaintenanceStorageSection() {
                   <span className="font-mono text-muted-foreground truncate">{g.table}</span>
                   <div className="flex items-center gap-2 font-mono">
                     <span className="text-muted-foreground">{formatBytes(g.current_bytes)}</span>
-                    <Icon className={`h-3 w-3 ${color}`} />
+                    <Icon className={`h-4 w-4 ${color}`} />
                     <span className={`${color} min-w-[70px] text-right`}>
                       {!hasBaseline
                         ? "—"

@@ -76,7 +76,7 @@ const RecipeCard = ({
                 className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-primary/15 text-primary font-medium"
                 title={`Afinidade com o cliente: ${affinity.reasons.join("; ")}`}
               >
-                <Target className="w-3 h-3" aria-hidden="true" />
+                <Target className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {Math.round(affinity.score * 100)}%
               </span>
             )}
@@ -85,7 +85,7 @@ const RecipeCard = ({
                 className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded bg-accent/15 text-foreground font-medium"
                 title={`${popularity.remixes} remix(es) por ${popularity.uniqueUsers} usuário(s) — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
               >
-                <Flame className="w-3 h-3" aria-hidden="true" />
+                <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {popularity.remixes}
               </span>
             )}
@@ -103,7 +103,7 @@ const RecipeCard = ({
                 key={preset.id}
                 className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
               >
-                <preset.icon className="w-3 h-3" aria-hidden="true" />
+                <preset.icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {preset.label}
               </span>
             ) : null,
@@ -111,11 +111,11 @@ const RecipeCard = ({
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 text-caption text-muted-foreground uppercase">
           <span className="inline-flex items-center gap-1">
-            <Film className="w-3 h-3" aria-hidden="true" />
+            <Film className="w-4 h-4 shrink-0" aria-hidden="true" />
             {styleLabel(recipe.videoStyle)}
           </span>
           <span className="inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" aria-hidden="true" />
+            <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
             {recipe.durationSeconds}s
           </span>
           <span>{INSPIRATION_CATEGORY_LABELS[recipe.category]}</span>
@@ -128,7 +128,7 @@ const RecipeCard = ({
           onClick={() => onRemix(recipe)}
           aria-label={`Remixar receita ${recipe.title}`}
         >
-          <Wand2 className="w-3.5 h-3.5" aria-hidden="true" /> Remixar no Studio
+          <Wand2 className="w-4.5 h-4.5" aria-hidden="true" /> Remixar no Studio
         </Button>
         <Button
           size="sm"
@@ -138,7 +138,7 @@ const RecipeCard = ({
           aria-label={`Copiar link da receita ${recipe.title}`}
           title="Copiar link compartilhável"
         >
-          <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+          <Link2 className="w-4.5 h-4.5" aria-hidden="true" />
         </Button>
       </div>
     </article>

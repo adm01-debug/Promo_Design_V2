@@ -141,9 +141,9 @@ const VideoPhotodump = () => {
             disabled={isGenerating || selectedScenarios.length === 0}
           >
             {isGenerating ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4.5 h-4.5 animate-spin" />
             ) : (
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-4.5 h-4.5" />
             )}
             {isGenerating ? "Gerando..." : `Gerar ${selectedScenarios.length} Cenas`}
           </Button>
@@ -236,7 +236,7 @@ const VideoPhotodump = () => {
                           onClick={() => setPage((p) => p - 1)}
                           className="text-xs"
                         >
-                          <ChevronLeft className="w-3 h-3" /> Anterior
+                          <ChevronLeft className="w-4 h-4 shrink-0" /> Anterior
                         </Button>
                         <span className="text-xs text-muted-foreground ">
                           {page + 1} / {totalPages}
@@ -248,7 +248,7 @@ const VideoPhotodump = () => {
                           onClick={() => setPage((p) => p + 1)}
                           className="text-xs"
                         >
-                          Próximo <ChevronRight className="w-3 h-3" />
+                          Próximo <ChevronRight className="w-4 h-4 shrink-0" />
                         </Button>
                       </div>
                     )}
@@ -349,7 +349,7 @@ const VideoPhotodump = () => {
                   {isGenerating ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <Sparkles className="w-4 h-4" />
+                    <Sparkles className="w-4 h-4 shrink-0" />
                   )}
                   {isGenerating ? "Gerando..." : `Gerar ${selectedScenarios.length} Variações`}
                 </Button>
@@ -384,7 +384,7 @@ const VideoPhotodump = () => {
                                   downloadUrl(img.url, `photodump-${img.scenario}.png`)
                                 }
                               >
-                                <Download className="w-3 h-3" /> Baixar
+                                <Download className="w-4 h-4 shrink-0" /> Baixar
                               </Button>
                             </div>
                           </div>

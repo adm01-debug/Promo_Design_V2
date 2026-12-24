@@ -64,7 +64,7 @@ const ProjectCard = ({
           className="absolute top-2 right-2 p-1.5 rounded-md glass opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
         >
           <Star
-            className={`w-3.5 h-3.5 transition-colors ${fav ? "fill-yellow-400 text-yellow-400" : "text-foreground"}`}
+            className={`w-4.5 h-4.5 transition-colors ${fav ? "fill-yellow-400 text-yellow-400" : "text-foreground"}`}
           />
         </button>
 
@@ -80,7 +80,7 @@ const ProjectCard = ({
                 aria-label="Mais opções"
                 className="p-1.5 rounded-md glass text-foreground hover:bg-surface-3"
               >
-                <MoreHorizontal className="w-4 h-4" />
+                <MoreHorizontal className="w-4 h-4 shrink-0" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40">
@@ -91,7 +91,7 @@ const ProjectCard = ({
                   toast.success("Nome copiado!");
                 }}
               >
-                <Copy className="w-3.5 h-3.5 mr-2" /> Copiar nome
+                <Copy className="w-4.5 h-4.5 mr-2" /> Copiar nome
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -111,11 +111,11 @@ const ProjectCard = ({
         <span className="text-xs text-primary uppercase tracking-wider">{category}</span>
         <div className="flex items-center gap-3 mt-3 text-muted-foreground">
           <span className="flex items-center gap-1 text-xs">
-            <Clock className="w-3 h-3" /> {lastEdited}
+            <Clock className="w-4 h-4 shrink-0" /> {lastEdited}
           </span>
           {views > 0 && (
             <span className="flex items-center gap-1 text-xs">
-              <Eye className="w-3 h-3" /> {views}
+              <Eye className="w-4 h-4 shrink-0" /> {views}
             </span>
           )}
         </div>

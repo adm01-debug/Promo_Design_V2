@@ -103,7 +103,7 @@ export function DamLibraryHeader({
             aria-label="Redefinir preferências da biblioteca"
             data-testid="dam-reset-preferences"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-4 h-4 shrink-0" />
           </Button>
         </div>
       </div>
@@ -156,7 +156,7 @@ export function DamLibraryHeader({
           }}
         >
           <SelectTrigger className="h-9 w-[160px]" aria-label="Filtrar por tamanho do arquivo">
-            <HardDrive className="w-3.5 h-3.5 mr-1.5 text-muted-foreground" />
+            <HardDrive className="w-4.5 h-4.5 mr-1.5 text-muted-foreground" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

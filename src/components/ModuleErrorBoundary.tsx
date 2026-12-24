@@ -66,7 +66,7 @@ class ModuleErrorBoundary extends Component<Props, State> {
             className="gap-2"
             aria-label="Tentar carregar módulo novamente"
           >
-            <RefreshCw className="w-4 h-4" aria-hidden="true" /> Tentar novamente
+            <RefreshCw className="w-4 h-4 shrink-0" aria-hidden="true" /> Tentar novamente
           </Button>
           <p className="text-caption text-muted-foreground font-mono">
             {this.state.error?.name || "UnknownError"}

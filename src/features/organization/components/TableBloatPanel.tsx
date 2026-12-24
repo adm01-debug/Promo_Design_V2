@@ -97,7 +97,7 @@ export function TableBloatPanel() {
       <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <Recycle className="h-4 w-4" />
+            <Recycle className="h-4 w-4 shrink-0" />
             Saúde do vacuum & tuplas mortas
           </CardTitle>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -115,9 +115,9 @@ export function TableBloatPanel() {
           disabled={query.isFetching}
         >
           {query.isFetching ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Loader2 className="h-4.5 w-4.5 animate-spin" />
           ) : (
-            <RefreshCcw className="h-3.5 w-3.5" />
+            <RefreshCcw className="h-4.5 w-4.5" />
           )}
         </Button>
       </CardHeader>
@@ -128,7 +128,7 @@ export function TableBloatPanel() {
           </div>
         ) : query.isError ? (
           <div className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
-            <AlertTriangle className="h-4 w-4" />
+            <AlertTriangle className="h-4 w-4 shrink-0" />
             {(query.error as Error)?.message ?? "Erro ao carregar"}
           </div>
         ) : items.length === 0 ? (
@@ -194,9 +194,9 @@ export function TableBloatPanel() {
                           title="Executa ANALYZE nesta tabela (atualiza estatísticas do planner)"
                         >
                           {analyzing === row.table_name ? (
-                            <Loader2 className="h-3 w-3 animate-spin" />
+                            <Loader2 className="h-4 w-4 animate-spin" />
                           ) : (
-                            <Sparkles className="h-3 w-3" />
+                            <Sparkles className="h-4 w-4 shrink-0" />
                           )}
                           Analisar
                         </Button>

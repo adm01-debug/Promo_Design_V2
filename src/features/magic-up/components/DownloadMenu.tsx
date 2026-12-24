@@ -96,7 +96,7 @@ const DownloadMenu = ({ imageUrl, fileName = "mockup", fullWidth = false, label 
           className={fullWidth ? "w-full gap-2 text-xs h-8" : "h-8 w-8 p-0"}
           aria-label={label ?? "Baixar ou compartilhar mockup"}
         >
-          <Download className="w-4 h-4" aria-hidden="true" />
+          <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
           {label && <span>{label}</span>}
         </Button>
       </DropdownMenuTrigger>
@@ -105,17 +105,17 @@ const DownloadMenu = ({ imageUrl, fileName = "mockup", fullWidth = false, label 
           onClick={() => downloadAs(imageUrl, fileName, "png")}
           className="gap-2 text-xs"
         >
-          <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" /> Baixar PNG
+          <ImageIcon className="w-4.5 h-4.5" aria-hidden="true" /> Baixar PNG
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => downloadAs(imageUrl, fileName, "jpg")}
           className="gap-2 text-xs"
         >
-          <FileImage className="w-3.5 h-3.5" aria-hidden="true" /> Baixar JPG
+          <FileImage className="w-4.5 h-4.5" aria-hidden="true" /> Baixar JPG
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => shareWhatsApp(imageUrl)} className="gap-2 text-xs">
-          <Share2 className="w-3.5 h-3.5" aria-hidden="true" /> Enviar WhatsApp
+          <Share2 className="w-4.5 h-4.5" aria-hidden="true" /> Enviar WhatsApp
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

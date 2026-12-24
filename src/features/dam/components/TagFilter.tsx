@@ -44,7 +44,7 @@ export function TagFilter({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button variant="outline" size="sm" className="h-9 gap-2">
-            <TagIcon className="w-3.5 h-3.5" />
+            <TagIcon className="w-4.5 h-4.5" />
             Tags{" "}
             {selected.length > 0 && (
               <Badge variant="secondary" className="ml-1 px-1.5">
@@ -100,7 +100,7 @@ export function TagFilter({
             className="rounded hover:bg-background/50 p-0.5"
             aria-label={`Remover ${tag}`}
           >
-            <X className="w-3 h-3" />
+            <X className="w-4 h-4 shrink-0" />
           </button>
         </Badge>
       ))}

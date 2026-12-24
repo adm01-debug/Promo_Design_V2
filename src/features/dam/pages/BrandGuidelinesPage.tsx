@@ -135,7 +135,7 @@ function ColorList({
               onClick={() => setList([...list, { name: "", hex: "#000000" }])}
               aria-label={`Adicionar cor em ${title}`}
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 shrink-0" />
             </Button>
           )}
         </div>
@@ -198,7 +198,7 @@ function ColorList({
                     title={`Copiar ${c.hex.toUpperCase()}`}
                     aria-label={`Copiar HEX ${c.hex.toUpperCase()}${c.name ? ` (${c.name})` : ""}`}
                   >
-                    <Copy className="w-4 h-4" />
+                    <Copy className="w-4 h-4 shrink-0" />
                   </Button>
                   {editable && (
                     <Button
@@ -209,7 +209,7 @@ function ColorList({
                       aria-label={`Remover cor ${c.name || c.hex.toUpperCase()}`}
                       title="Remover cor"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-4 h-4 shrink-0" />
                     </Button>
                   )}
                 </div>
@@ -594,7 +594,7 @@ export default function BrandGuidelinesPage() {
                   Trocar
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => setLogoId(null)}>
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4 shrink-0" />
                 </Button>
               </>
             )}
@@ -625,7 +625,7 @@ export default function BrandGuidelinesPage() {
               variant="ghost"
               onClick={() => setFonts([...fonts, { name: "", usage: "", source: "" }])}
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 shrink-0" />
             </Button>
           )}
         </div>
@@ -674,7 +674,7 @@ export default function BrandGuidelinesPage() {
                     aria-label={`Remover fonte ${f.name}`}
                     onClick={() => setFonts(fonts.filter((_, idx) => idx !== i))}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4 shrink-0" />
                   </Button>
                 )}
               </div>
@@ -708,7 +708,7 @@ export default function BrandGuidelinesPage() {
                   size="sm"
                   className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
                 >
-                  <ChevronDown className="w-3 h-3 mr-1" />
+                  <ChevronDown className="w-4 h-4 mr-1" />
                   Editar em massa (texto)
                 </Button>
               </CollapsibleTrigger>
@@ -746,7 +746,7 @@ export default function BrandGuidelinesPage() {
                   size="sm"
                   className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
                 >
-                  <ChevronDown className="w-3 h-3 mr-1" />
+                  <ChevronDown className="w-4 h-4 mr-1" />
                   Editar em massa (texto)
                 </Button>
               </CollapsibleTrigger>
@@ -832,7 +832,7 @@ export default function BrandGuidelinesPage() {
                 disabled={!shareLink}
                 aria-label="Copiar link"
               >
-                <Copy className="h-4 w-4" />
+                <Copy className="h-4 w-4 shrink-0" />
               </Button>
             </div>
           </div>

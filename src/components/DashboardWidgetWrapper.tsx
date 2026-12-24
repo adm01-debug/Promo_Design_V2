@@ -31,7 +31,7 @@ const DashboardWidgetWrapper = ({ id, children, isEditing }: DashboardWidgetWrap
           aria-label="Arrastar para reordenar"
           className="absolute -left-1 top-1/2 -translate-y-1/2 z-base p-1.5 rounded-lg bg-card border border-border shadow-card text-muted-foreground hover:text-foreground hover:border-primary/40 cursor-grab active:cursor-grabbing transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <GripVertical className="w-4 h-4" />
+          <GripVertical className="w-4 h-4 shrink-0" />
         </button>
       )}
       <div

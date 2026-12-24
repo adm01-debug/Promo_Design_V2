@@ -99,7 +99,7 @@ export function MaintenancePanel() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <CardTitle className="flex items-center gap-2">
-          <Database className="h-4 w-4" /> Manutenção do banco de dados
+          <Database className="h-4 w-4 shrink-0" /> Manutenção do banco de dados
         </CardTitle>
         <Button
           variant="ghost"
@@ -171,9 +171,9 @@ export function MaintenancePanel() {
                 className="gap-1.5"
               >
                 {cleanupMutation.isPending ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-4.5 w-4.5 animate-spin" />
                 ) : (
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <Trash2 className="h-4.5 w-4.5" />
                 )}
                 Executar limpeza agora
               </Button>
@@ -223,7 +223,7 @@ export function MaintenancePanel() {
                     className="flex items-center justify-between p-2.5 rounded-md border text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <Icon className={`h-3.5 w-3.5 shrink-0 ${meta.className}`} />
+                      <Icon className={`h-4.5 w-4.5 shrink-0 ${meta.className}`} />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <Badge variant="outline" className="text-caption uppercase h-4 px-1">

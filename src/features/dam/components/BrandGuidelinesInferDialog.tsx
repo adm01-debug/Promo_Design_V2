@@ -430,7 +430,7 @@ function DiffSection({
         </div>
         <div className="rounded-md border border-primary/40 bg-primary/5 p-3">
           <div className="text-caption uppercase tracking-wide text-primary mb-2 flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> Proposta ({proposalCount})
+            <Sparkles className="w-4 h-4 shrink-0" /> Proposta ({proposalCount})
           </div>
           {proposalRender}
         </div>

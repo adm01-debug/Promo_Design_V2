@@ -83,7 +83,7 @@ const NotFound = () => {
             to="/"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4.5 h-4.5" />
             Voltar ao início
           </Link>
         </motion.div>

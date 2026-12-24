@@ -128,7 +128,7 @@ export function SloBaselinePanel() {
             className="h-7 w-7"
             aria-label="Atualizar linha de base do SLO"
           >
-            <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+            <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </div>

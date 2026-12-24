@@ -78,7 +78,7 @@ export function PreviewThumbStrip({
                 )}
                 aria-hidden="true"
               >
-                {isSelected && <Check className="w-3 h-3" />}
+                {isSelected && <Check className="w-4 h-4 shrink-0" />}
               </span>
             )}
           </button>

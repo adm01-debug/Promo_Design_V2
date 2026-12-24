@@ -133,7 +133,7 @@ export function ActiveFiltersSummaryPanel({
   return (
     <div className="border-b border-border bg-muted/20" data-testid="active-filters-summary">
       <div className="px-4 py-2 flex items-center gap-2">
-        <Filter className="w-3.5 h-3.5 text-muted-foreground" />
+        <Filter className="w-4.5 h-4.5 text-muted-foreground" />
         <span className="text-xs font-medium text-muted-foreground">Filtros ativos</span>
         <Badge variant="secondary" className="h-5 px-1.5 text-caption font-mono tabular-nums">
           {chips.length}
@@ -144,7 +144,7 @@ export function ActiveFiltersSummaryPanel({
             className="h-5 px-1.5 text-caption gap-1 border-warning/40 text-warning"
             title={`${suspectCount} filtro(s) provavelmente excluem o asset atual`}
           >
-            <AlertTriangle className="w-2.5 h-2.5" />
+            <AlertTriangle className="w-4 h-4 shrink-0" />
             {suspectCount} suspeito{suspectCount === 1 ? "" : "s"}
           </Badge>
         )}
@@ -165,7 +165,7 @@ export function ActiveFiltersSummaryPanel({
           aria-expanded={open}
           aria-label={open ? "Recolher painel de filtros" : "Expandir painel de filtros"}
         >
-          {open ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          {open ? <ChevronUp className="w-4.5 h-4.5" /> : <ChevronDown className="w-4.5 h-4.5" />}
         </Button>
       </div>
 
@@ -193,7 +193,7 @@ export function ActiveFiltersSummaryPanel({
                     : undefined
               }
             >
-              {chip.suspect && <AlertTriangle className="w-2.5 h-2.5" />}
+              {chip.suspect && <AlertTriangle className="w-4 h-4 shrink-0" />}
               <span className="truncate max-w-[220px]">{chip.label}</span>
               {chip.onClear && (
                 <span aria-hidden className="text-muted-foreground">

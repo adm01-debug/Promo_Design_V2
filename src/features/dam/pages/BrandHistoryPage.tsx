@@ -233,9 +233,9 @@ export default function BrandHistoryPage() {
                     disabled={restore.isPending}
                   >
                     {restore.isPending ? (
-                      <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="mr-1 h-4.5 w-4.5 animate-spin" />
                     ) : (
-                      <RotateCcw className="mr-1 h-3.5 w-3.5" />
+                      <RotateCcw className="mr-1 h-4.5 w-4.5" />
                     )}
                     Restaurar
                   </Button>
@@ -253,7 +253,7 @@ export default function BrandHistoryPage() {
               {compareRow && diff && (
                 <Card className="p-4">
                   <div className="font-semibold mb-2 flex items-center gap-2">
-                    <FileDiff className="h-4 w-4" />
+                    <FileDiff className="h-4 w-4 shrink-0" />
                     Comparação v{compareRow.version} → v{selectedRow.version}
                   </div>
                   {diffRows.length === 0 && (

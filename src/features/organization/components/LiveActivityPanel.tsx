@@ -110,8 +110,8 @@ export function LiveActivityPanel() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="font-semibold flex items-center gap-2">
-          <Activity className="h-4 w-4" /> Atividade em tempo real
-          {isFetching && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
+          <Activity className="h-4 w-4 shrink-0" /> Atividade em tempo real
+          {isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
         </CardTitle>
         <div className="flex items-center gap-2">
           <span className="text-caption text-muted-foreground">atualiza a cada 5s</span>
@@ -140,7 +140,7 @@ export function LiveActivityPanel() {
               }
             }}
           >
-            <Lock className="h-3 w-3 mr-1" /> Verificar locks &gt; 30s
+            <Lock className="h-4 w-4 mr-1" /> Verificar locks &gt; 30s
           </Button>
         </div>
       </CardHeader>
@@ -167,7 +167,7 @@ export function LiveActivityPanel() {
             {locks.length > 0 && (
               <div className="mb-4 rounded-md border border-destructive/40 bg-destructive/5 p-3">
                 <p className="flex items-center gap-2 text-xs font-semibold text-destructive mb-2">
-                  <Lock className="h-3.5 w-3.5" /> {locks.length} sessão(ões) bloqueada(s)
+                  <Lock className="h-4.5 w-4.5" /> {locks.length} sessão(ões) bloqueada(s)
                 </p>
                 <div className="space-y-2">
                   {locks.map((l) => (
@@ -219,7 +219,7 @@ export function LiveActivityPanel() {
                           </td>
                           <td className="py-2 pr-3 font-mono">
                             {long && (
-                              <AlertTriangle className="inline h-3 w-3 text-amber-500 mr-1" />
+                              <AlertTriangle className="inline h-4 w-4 text-amber-500 mr-1" />
                             )}
                             {formatDuration(a.duration_ms)}
                           </td>
@@ -239,9 +239,9 @@ export function LiveActivityPanel() {
                                 title="Cancelar query (pg_cancel_backend)"
                               >
                                 {isKilling ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
+                                  <Loader2 className="h-4 w-4 animate-spin" />
                                 ) : (
-                                  <Ban className="h-3 w-3" />
+                                  <Ban className="h-4 w-4 shrink-0" />
                                 )}
                               </Button>
                               <AlertDialog>
@@ -252,7 +252,7 @@ export function LiveActivityPanel() {
                                     disabled={isKilling}
                                     title="Terminar sessão (pg_terminate_backend)"
                                   >
-                                    <Skull className="h-3 w-3" />
+                                    <Skull className="h-4 w-4 shrink-0" />
                                   </Button>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>

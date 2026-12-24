@@ -154,7 +154,7 @@ const VideoMoodboard = () => {
           </span>
         </div>
         <Button size="sm" className="text-xs gap-1.5" disabled={!isComplete} onClick={handleApply}>
-          Aplicar ao Vídeo <ArrowRight className="w-3.5 h-3.5" />
+          Aplicar ao Vídeo <ArrowRight className="w-4.5 h-4.5" />
         </Button>
       </div>
 
@@ -250,12 +250,12 @@ const VideoMoodboard = () => {
                     className="w-6 h-6 rounded-full border-2 border-border hover:border-destructive transition-colors relative group"
                     style={{ backgroundColor: c }}
                   >
-                    <X className="w-3 h-3 text-white absolute inset-0 m-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" />
+                    <X className="w-4 h-4 text-white absolute inset-0 m-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" />
                   </button>
                 ))}
                 {customColors.length < 5 && (
                   <label className="w-6 h-6 rounded-full border-2 border-dashed border-border hover:border-primary flex items-center justify-center cursor-pointer transition-colors">
-                    <Plus className="w-3 h-3 text-muted-foreground" />
+                    <Plus className="w-4 h-4 text-muted-foreground" />
                     <input
                       type="color"
                       className="sr-only"
@@ -328,7 +328,7 @@ const VideoMoodboard = () => {
                 onClick={addKeyword}
                 disabled={!newKeyword.trim()}
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-4.5 h-4.5" />
               </Button>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -339,7 +339,7 @@ const VideoMoodboard = () => {
                 >
                   {kw}
                   <button onClick={() => setKeywords((prev) => prev.filter((_, j) => j !== i))}>
-                    <X className="w-3 h-3 text-muted-foreground hover:text-destructive" />
+                    <X className="w-4 h-4 text-muted-foreground hover:text-destructive" />
                   </button>
                 </span>
               ))}
@@ -366,7 +366,7 @@ const VideoMoodboard = () => {
                     onClick={() => setReferenceImages((prev) => prev.filter((_, idx) => idx !== i))}
                     className="absolute top-1 right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-4 h-4 shrink-0" />
                   </button>
                 </div>
               ))}
@@ -499,7 +499,7 @@ const VideoMoodboard = () => {
           {/* Action */}
           <div className="flex items-center justify-center pb-8">
             <Button size="lg" className="gap-2 px-8" disabled={!isComplete} onClick={handleApply}>
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 shrink-0" />
               Aplicar Moodboard e Criar Vídeo
             </Button>
           </div>
