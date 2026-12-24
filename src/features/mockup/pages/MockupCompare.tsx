@@ -163,7 +163,7 @@ const MockupCompare = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-2xl"
+          className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-lg"
         >
           <GitCompareArrows className="w-10 h-10 text-muted-foreground mb-3" />
           <p className="text-sm text-muted-foreground">

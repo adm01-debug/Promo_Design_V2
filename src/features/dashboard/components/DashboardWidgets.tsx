@@ -189,11 +189,11 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
           </div>
           <div className="flex items-center gap-1.5 text-caption text-muted-foreground">
             <span>Menos</span>
-            <div className="w-2.5 h-2.5 rounded-[3px] bg-muted/50" />
-            <div className="w-2.5 h-2.5 rounded-[3px] bg-primary/20" />
-            <div className="w-2.5 h-2.5 rounded-[3px] bg-primary/40" />
-            <div className="w-2.5 h-2.5 rounded-[3px] bg-primary/70" />
-            <div className="w-2.5 h-2.5 rounded-[3px] bg-primary" />
+            <div className="w-2.5 h-2.5 rounded-sm bg-muted/50" />
+            <div className="w-2.5 h-2.5 rounded-sm bg-primary/20" />
+            <div className="w-2.5 h-2.5 rounded-sm bg-primary/40" />
+            <div className="w-2.5 h-2.5 rounded-sm bg-primary/70" />
+            <div className="w-2.5 h-2.5 rounded-sm bg-primary" />
             <span>Mais</span>
           </div>
         </div>
@@ -213,7 +213,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               {Array.from({ length: 7 }).map((_, dayIdx) => {
                 const dayNum = weekIdx * 7 + dayIdx - firstDayOfWeek + 1;
                 const dayData = days.find((d) => d.day === dayNum);
-                if (!dayData) return <div key={dayIdx} className="h-6 rounded-[3px]" />;
+                if (!dayData) return <div key={dayIdx} className="h-6 rounded-sm" />;
                 return (
                   <UITooltip key={dayIdx}>
                     <TooltipTrigger asChild>
@@ -221,7 +221,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: dayData.day * 0.01 }}
-                        className={`h-6 rounded-[3px] cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
+                        className={`h-6 rounded-sm cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
                       />
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">

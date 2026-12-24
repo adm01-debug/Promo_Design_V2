@@ -42,7 +42,7 @@ class RouteErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="flex flex-col items-center justify-center min-h-[80vh] gap-6 p-6">
-          <div className="w-20 h-20 rounded-3xl bg-destructive/10 flex items-center justify-center animate-pulse">
+          <div className="w-20 h-20 rounded-lg bg-destructive/10 flex items-center justify-center animate-pulse">
             <AlertTriangle className="w-10 h-10 text-destructive" />
           </div>
           <div className="text-center space-y-2">

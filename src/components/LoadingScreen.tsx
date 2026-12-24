@@ -17,7 +17,7 @@ const LoadingScreen = () => (
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        className="absolute -inset-3 rounded-2xl border-2 border-transparent"
+        className="absolute -inset-3 rounded-lg border-2 border-transparent"
         style={{
           borderImage:
             "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent))) 1",

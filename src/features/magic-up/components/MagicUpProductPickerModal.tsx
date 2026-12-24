@@ -43,7 +43,7 @@ const MagicUpProductPickerModal = ({
           initial={{ scale: 0.95 }}
           animate={{ scale: 1 }}
           exit={{ scale: 0.95 }}
-          className="w-full max-w-3xl max-h-[70vh] bg-card rounded-2xl border border-border shadow-elevated flex flex-col overflow-hidden"
+          className="w-full max-w-3xl max-h-[70vh] bg-card rounded-lg border border-border shadow-elevated flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="p-4 border-b border-border flex items-center justify-between shrink-0">
