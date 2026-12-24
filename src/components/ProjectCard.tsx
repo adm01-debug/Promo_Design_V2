@@ -70,12 +70,14 @@ const ProjectCard = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 aria-label="Mais opções"
                 className="pointer-events-auto p-2 rounded-md glass text-foreground hover:bg-surface-3"
               >
                 <MoreHorizontal className="w-4 h-4 shrink-0" />
-              </button>
+              </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40">
               <DropdownMenuItem
