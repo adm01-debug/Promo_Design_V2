@@ -121,7 +121,7 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
 
       <Button
         size="sm"
-        className="w-full gap-2 text-xs bg-gradient-primary text-primary-foreground"
+        className="w-full gap-2 text-xs"
         onClick={() => onGenerate(generatedPrompt)}
       >
         <Wand2 className="w-4.5 h-4.5" /> Usar este Prompt

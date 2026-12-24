@@ -385,7 +385,7 @@ export function AssetUploadDialog({
               loading={isUploading}
               onClick={handleSubmit}
               disabled={isUploading || entries.length === 0 || !!tagError}
-              className="min-w-32 bg-gradient-primary"
+              className="min-w-32"
             >
               {`Enviar ${entries.length} arquivo(s)`}
             </Button>
