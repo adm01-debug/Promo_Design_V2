@@ -13,13 +13,13 @@ const requeueOsWebhookSchema = z.object({
 export type RequeueOsWebhookResult = z.infer<typeof requeueOsWebhookSchema>;
 
 const ERROR_MESSAGES: Record<string, string> = {
-  ERR_EVENT_NOT_FOUND: "Este evento nao existe mais na fila.",
-  ERR_NOT_MEMBER: "Voce nao tem acesso a esta ordem de servico.",
-  ERR_ALREADY_DELIVERED: "Este evento ja foi entregue ao ERP.",
+  ERR_EVENT_NOT_FOUND: "Este evento não existe mais na fila.",
+  ERR_NOT_MEMBER: "Você não tem acesso a esta ordem de serviço.",
+  ERR_ALREADY_DELIVERED: "Este evento já foi entregue ao ERP.",
 };
 
 /**
- * Devolve um evento preso da fila para o proximo ciclo do dispatcher
+ * Devolve um evento preso da fila para o próximo ciclo do dispatcher
  * (status pending, tentativas zeradas). A RPC requeue_os_webhook valida
  * a permissao no banco.
  */
@@ -40,14 +40,14 @@ export function useRequeueOsWebhook() {
       queryClient.invalidateQueries({ queryKey: ["os-webhook-queue"] });
       toast({
         title: "Evento reprocessado",
-        description: "O evento voltou para a fila e sera enviado no proximo ciclo.",
+        description: "O evento voltou para a fila e será enviado no próximo ciclo.",
       });
     },
     onError: (error: Error) => {
       const known = Object.entries(ERROR_MESSAGES).find(([code]) => error.message.includes(code));
       toast({
         title: "Falha ao reprocessar",
-        description: known?.[1] ?? "Nao foi possivel reprocessar o evento.",
+        description: known?.[1] ?? "Não foi possível reprocessar o evento.",
         variant: "destructive",
       });
     },

@@ -18,17 +18,17 @@ interface TechniqueMapFormDialogProps {
   onOpenChange: (open: boolean) => void;
   /** Mapeamento em edicao; null = novo mapeamento. */
   originalTechnique: string | null;
-  /** Valores iniciais: editar uma linha ou mapear uma tecnica presa na fila. */
+  /** Valores iniciais: editar uma linha ou mapear uma técnica presa na fila. */
   initialValues: TechniqueMapInput;
-  /** Ids de tecnica ja usados no Fast Gravacoes, sugeridos no campo de destino. */
+  /** Ids de tecnica ja usados no Fast Gravações, sugeridos no campo de destino. */
   destinations: string[];
   isSaving: boolean;
   onSubmit: (values: TechniqueMapInput) => void;
 }
 
 /**
- * Cadastro do mapa tecnica-da-OS -> tecnica do Fast Gravacoes. Serve para criar
- * e para editar: sem linha no mapa a OS vai para o Fast Gravacoes sem tecnica e
+ * Cadastro do mapa tecnica-da-OS -> tecnica do Fast Gravações. Serve para criar
+ * e para editar: sem linha no mapa a OS vai para o Fast Gravações sem tecnica e
  * nenhum job nasce la.
  */
 export function TechniqueMapFormDialog({
@@ -70,13 +70,13 @@ export function TechniqueMapFormDialog({
           <DialogHeader>
             <DialogTitle>{editing ? "Editar mapeamento" : "Novo mapeamento"}</DialogTitle>
             <DialogDescription>
-              A tecnica da ordem de servico e a tecnica correspondente no Fast Gravacoes. O que nao
-              estiver aqui nao gera job no Fast Gravacoes.
+              A técnica da ordem de serviço e a técnica correspondente no Fast Gravações. O que não
+              estiver aqui não gera job no Fast Gravações.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-2">
-            <Label htmlFor="mapa-tecnica-os">Tecnica na ordem de servico</Label>
+            <Label htmlFor="mapa-tecnica-os">Técnica na ordem de serviço</Label>
             <Input
               id="mapa-tecnica-os"
               value={promoTechnique}
@@ -93,7 +93,7 @@ export function TechniqueMapFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="mapa-tecnica-fg">Tecnica no Fast Gravacoes</Label>
+            <Label htmlFor="mapa-tecnica-fg">Técnica no Fast Gravações</Label>
             <Input
               id="mapa-tecnica-fg"
               list={destinationsId}
@@ -110,7 +110,7 @@ export function TechniqueMapFormDialog({
               ))}
             </datalist>
             <p className="text-xs text-muted-foreground">
-              Id da tecnica no cadastro do Fast Gravacoes (as opcoes ja usadas aparecem ao digitar).
+              Id da técnica no cadastro do Fast Gravações (as opções ja usadas aparecem ao digitar).
               Id inexistente faz a entrega falhar la.
             </p>
           </div>

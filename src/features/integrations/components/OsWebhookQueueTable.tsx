@@ -29,7 +29,7 @@ const EVENT_LABEL: Record<string, string> = {
   "os.created": "OS criada",
   "os.updated": "OS alterada",
   "os.status_changed": "Status alterado",
-  "os.deleted": "OS excluida",
+  "os.deleted": "OS excluída",
 };
 
 function formatDateTime(value: string | null): string {
@@ -62,13 +62,13 @@ export function OsWebhookQueueTable({ events, requeueingId, onRequeue }: OsWebho
         <TableRow>
           <TableHead scope="col">Evento</TableHead>
           <TableHead scope="col">Ordem de servico</TableHead>
-          <TableHead scope="col">Situacao</TableHead>
+          <TableHead scope="col">Situação</TableHead>
           <TableHead scope="col">Tentativas</TableHead>
           <TableHead scope="col">Criado em</TableHead>
-          <TableHead scope="col">Proxima tentativa</TableHead>
-          <TableHead scope="col">Ultimo erro</TableHead>
+          <TableHead scope="col">Próxima tentativa</TableHead>
+          <TableHead scope="col">Último erro</TableHead>
           <TableHead scope="col" className="text-right">
-            Acoes
+            Ações
           </TableHead>
         </TableRow>
       </TableHeader>

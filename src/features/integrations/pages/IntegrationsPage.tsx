@@ -7,7 +7,7 @@ import { OsWebhookQueueTab } from "../components/OsWebhookQueueTab";
  * Painel das filas de integracao. As duas filas nasceram trancadas no banco
  * (RLS sem policy e sem grant para authenticated), o que deixava evento preso
  * invisivel: os_webhook_queue respondia por ERP e integration_queue responde
- * por Promo Champions, Fast Gravacoes e Promo Supply.
+ * por Promo Champions, Fast Gravações e Promo Supply.
  */
 const IntegrationsPage = () => {
   return (
@@ -15,7 +15,7 @@ const IntegrationsPage = () => {
       <header>
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
           <PlugZap className="h-6 w-6" aria-hidden="true" />
-          Integracoes
+          Integrações
         </h1>
         <p className="text-sm text-muted-foreground">
           Filas de eventos que saem do Promo Design. Atualizam automaticamente a cada 30 segundos.
@@ -25,7 +25,7 @@ const IntegrationsPage = () => {
       <Tabs defaultValue="erp" className="space-y-6">
         <TabsList>
           <TabsTrigger value="erp">ERP (ordens de servico)</TabsTrigger>
-          <TabsTrigger value="sistemas">Champions, Supply e Fast Gravacoes</TabsTrigger>
+          <TabsTrigger value="sistemas">Champions, Supply e Fast Gravações</TabsTrigger>
         </TabsList>
         <TabsContent value="erp">
           <OsWebhookQueueTab />
