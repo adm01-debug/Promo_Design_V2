@@ -314,7 +314,6 @@ export function AuditSavedViewsMenu({
               Cancelar
             </Button>
             <Button onClick={handleSave} disabled={isSaving} data-testid="audit-views-save-submit">
-              
               {saveTarget ? "Atualizar" : "Salvar"}
             </Button>
           </DialogFooter>

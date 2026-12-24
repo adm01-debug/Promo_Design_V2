@@ -205,8 +205,7 @@ const MagicUpGenerate = () => {
                     onClick={handleGenerateBatch}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >
-                    <Layers className="w-4.5 h-4.5" />{" "}
-                    Gerar lote
+                    <Layers className="w-4.5 h-4.5" /> Gerar lote
                   </Button>
                   <Button
                     size="sm"
@@ -214,8 +213,7 @@ const MagicUpGenerate = () => {
                     onClick={handleGenerate}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
                   >
-                    <Send className="w-4.5 h-4.5" />{" "}
-                    Gerar
+                    <Send className="w-4.5 h-4.5" /> Gerar
                   </Button>
                 </div>
               </div>

@@ -588,8 +588,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           onClick={handleExportPng}
           disabled={isExporting}
         >
-          <Download className="w-4.5 h-4.5" />{" "}
-          {exportFormat.toUpperCase()} Alta Resolução
+          <Download className="w-4.5 h-4.5" /> {exportFormat.toUpperCase()} Alta Resolução
         </Button>
       </div>
 

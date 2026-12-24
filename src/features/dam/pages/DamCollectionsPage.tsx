@@ -210,7 +210,6 @@ export default function DamCollectionsPage() {
                   <Images className="w-5 h-5 text-muted-foreground" />
                   Biblioteca para adicionar
                 </h2>
-                
               </div>
               {allLoading ? (
                 <Card className="p-8 text-center text-muted-foreground flex items-center justify-center gap-2">
@@ -366,7 +365,6 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleCreate} disabled={!createName.trim() || create.isPending}>
-              
               Criar
             </Button>
           </DialogFooter>
@@ -394,7 +392,6 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleRename} disabled={!renameName.trim() || rename.isPending}>
-              
               Salvar
             </Button>
           </DialogFooter>

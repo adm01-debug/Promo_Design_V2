@@ -304,7 +304,6 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
                 verify.mutate({ factorId, code }, { onSuccess: () => setCode("") });
               }}
             >
-              
               Verificar
             </Button>
             {enrollment && (

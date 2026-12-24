@@ -104,8 +104,7 @@ const MockupTopBar = ({
                 onClick={onSaveAsTemplate}
                 disabled={isSaving}
               >
-                <LayoutTemplate className="w-4.5 h-4.5" />{" "}
-                Salvar como Template
+                <LayoutTemplate className="w-4.5 h-4.5" /> Salvar como Template
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -115,15 +114,13 @@ const MockupTopBar = ({
         </TooltipProvider>
       )}
       <Button variant="ghost" size="xs" className="gap-2" onClick={onSave} disabled={isSaving}>
-        <Save className="w-4.5 h-4.5" />{" "}
-        {draftId ? "Atualizar" : "Salvar"}
+        <Save className="w-4.5 h-4.5" /> {draftId ? "Atualizar" : "Salvar"}
       </Button>
       <Button variant="outline" size="xs" className="gap-2" onClick={onExportPdf}>
         <FileText className="w-4.5 h-4.5" /> PDF
       </Button>
       <Button size="xs" className="gap-2" onClick={onExportPng} disabled={isExporting}>
-        <Download className="w-4.5 h-4.5" />{" "}
-        PNG HD
+        <Download className="w-4.5 h-4.5" /> PNG HD
       </Button>
     </div>
   </div>

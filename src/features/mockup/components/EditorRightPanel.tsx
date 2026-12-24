@@ -364,8 +364,7 @@ const EditorRightPanel = () => {
                 onClick={handleSuggestPlacement}
                 disabled={isSuggestingPlacement || isRemovingBg}
               >
-                <Sparkles className="w-4 h-4 text-primary" />{" "}
-                Sugerir
+                <Sparkles className="w-4 h-4 text-primary" /> Sugerir
               </Button>
               <Button
                 variant="secondary"
@@ -374,8 +373,7 @@ const EditorRightPanel = () => {
                 onClick={handleRemoveBg}
                 disabled={isRemovingBg || isSuggestingPlacement}
               >
-                <Sparkles className="w-4 h-4 text-primary" />{" "}
-                Limpar Fundo
+                <Sparkles className="w-4 h-4 text-primary" /> Limpar Fundo
               </Button>
             </div>
             {(isSuggestingPlacement || isRemovingBg) && (
@@ -858,8 +856,7 @@ const EditorRightPanel = () => {
             onClick={handleExportPng}
             disabled={isExporting}
           >
-            <Download className="w-4.5 h-4.5" />{" "}
-            Exportar {exportFormat.toUpperCase()}
+            <Download className="w-4.5 h-4.5" /> Exportar {exportFormat.toUpperCase()}
           </Button>
         </div>
       </section>

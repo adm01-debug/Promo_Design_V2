@@ -248,14 +248,14 @@ const MagicUpPrompts = () => {
               onChange={(e) => setForm({ ...form, tags: e.target.value })}
             />
           </div>
-          <Button type="submit" size="sm" className="gap-2" disabled={!formReady || saving}>
-            {saving ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" />
-            ) : editing ? (
-              <Check className="w-4.5 h-4.5" />
-            ) : (
-              <Plus className="w-4.5 h-4.5" />
-            )}
+          <Button
+            loading={saving}
+            type="submit"
+            size="sm"
+            className="gap-2"
+            disabled={!formReady || saving}
+          >
+            {editing ? <Check className="w-4.5 h-4.5" /> : <Plus className="w-4.5 h-4.5" />}
             {editing ? "Salvar alterações" : "Criar prompt"}
           </Button>
         </form>
@@ -436,7 +436,6 @@ const MagicUpPrompts = () => {
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >
-                
                 Excluir
               </Button>
             </div>

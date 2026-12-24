@@ -380,7 +380,6 @@ const MagicUpStyles = () => {
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >
-                
                 Excluir
               </Button>
             </div>

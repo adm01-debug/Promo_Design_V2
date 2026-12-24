@@ -413,7 +413,6 @@ export function AuditAlertRuleForm({
             disabled={create.isPending}
             data-testid="audit-alert-rule-submit"
           >
-            
             Criar regra
           </Button>
         </DialogFooter>

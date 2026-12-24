@@ -113,8 +113,7 @@ const EditorTopBar = ({
                 onClick={onOpenApproval}
                 disabled={isCreatingApproval}
               >
-                <Share2 className="w-4.5 h-4.5" />{" "}
-                Enviar para aprovação
+                <Share2 className="w-4.5 h-4.5" /> Enviar para aprovação
               </Button>
             </TooltipTrigger>
             <TooltipContent>Gerar link público para o cliente aprovar o mockup</TooltipContent>
@@ -132,8 +131,7 @@ const EditorTopBar = ({
           <Tooltip>
             <TooltipTrigger asChild>
               <Button size="xs" className="gap-2" onClick={onExportPng} disabled={isExporting}>
-                <Download className="w-4.5 h-4.5" />{" "}
-                PNG HD
+                <Download className="w-4.5 h-4.5" /> PNG HD
               </Button>
             </TooltipTrigger>
             <TooltipContent>Baixar imagem em alta resolução</TooltipContent>
