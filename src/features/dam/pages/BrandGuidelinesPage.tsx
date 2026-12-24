@@ -16,10 +16,11 @@ import {
   Loader2,
   History as HistoryIcon,
   Share2,
+  Check,
+  X,
 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronDown } from "lucide-react";
 import {
@@ -65,7 +66,6 @@ import {
   useMarkInferHistoryApplied,
   type InferHistoryRow,
 } from "../hooks/use-brand-guidelines-infer";
-import { formatNumberBr } from "@/lib/format";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -144,90 +144,92 @@ function ColorList({
             const valid = isValidHex(c.hex);
             const safeHex = valid ? c.hex : "#000000";
             const w = wcagBoth(safeHex);
-            const variant =
-              w.vsWhite === "FAIL" ? "destructive" : w.vsWhite === "AAA" ? "default" : "secondary";
             return (
-              <div key={i} className="flex items-center gap-2">
-                <input
-                  type="color"
-                  value={safeHex}
-                  disabled={!editable}
-                  aria-label={`Selecionar cor ${c.name || c.hex.toUpperCase()}`}
-                  onChange={(e) => {
-                    const next = [...list];
-                    next[i] = { ...c, hex: e.target.value.toUpperCase() };
-                    setList(next);
-                  }}
-                  className="w-10 h-10 rounded border border-border cursor-pointer"
-                />
-                <Input
-                  value={c.name}
-                  disabled={!editable}
-                  aria-label={`Nome da cor ${i + 1} em ${title}`}
-                  placeholder="Nome (ex: Marca primária)"
-                  onChange={(e) => {
-                    const next = [...list];
-                    next[i] = { ...c, name: e.target.value };
-                    setList(next);
-                  }}
-                />
-                <Input
-                  value={c.hex}
-                  disabled={!editable}
-                  aria-invalid={!valid}
-                  aria-label={`HEX da cor ${c.name || `#${i + 1}`} em ${title}`}
-                  className={cn(
-                    "w-28 font-mono uppercase",
-                    !valid && "border-destructive focus-visible:ring-destructive",
-                  )}
-                  placeholder="#RRGGBB"
-                  maxLength={7}
-                  onChange={(e) => updateHex(i, e.target.value)}
-                  onBlur={() => commitHex(i)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      commitHex(i);
-                    }
-                  }}
-                />
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Badge
-                      variant={variant}
-                      className="font-mono text-[9px] px-1.5 py-0 cursor-help shrink-0"
-                    >
-                      {valid ? w.vsWhite : "—"}
-                    </Badge>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    {valid
-                      ? `Contraste vs branco ${formatNumberBr(w.ratioWhite, 2)}:1 · vs preto ${formatNumberBr(w.ratioBlack, 2)}:1`
-                      : "HEX inválido — corrija para ver o contraste"}
-                  </TooltipContent>
-                </Tooltip>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  type="button"
-                  onClick={() => copyHex(c.hex)}
-                  title={`Copiar ${c.hex.toUpperCase()}`}
-                  aria-label={`Copiar HEX ${c.hex.toUpperCase()}${c.name ? ` (${c.name})` : ""}`}
-                >
-                  <Copy className="w-4 h-4" />
-                </Button>
-                {editable && (
+              <div key={i} className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={safeHex}
+                    disabled={!editable}
+                    aria-label={`Selecionar cor ${c.name || c.hex.toUpperCase()}`}
+                    onChange={(e) => {
+                      const next = [...list];
+                      next[i] = { ...c, hex: e.target.value.toUpperCase() };
+                      setList(next);
+                    }}
+                    className="w-10 h-10 rounded border border-border cursor-pointer"
+                  />
+                  <Input
+                    value={c.name}
+                    disabled={!editable}
+                    aria-label={`Nome da cor ${i + 1} em ${title}`}
+                    placeholder="Nome (ex: Marca primária)"
+                    onChange={(e) => {
+                      const next = [...list];
+                      next[i] = { ...c, name: e.target.value };
+                      setList(next);
+                    }}
+                  />
+                  <Input
+                    value={c.hex}
+                    disabled={!editable}
+                    aria-invalid={!valid}
+                    aria-label={`HEX da cor ${c.name || `#${i + 1}`} em ${title}`}
+                    className={cn(
+                      "w-28 font-mono uppercase",
+                      !valid && "border-destructive focus-visible:ring-destructive",
+                    )}
+                    placeholder="#RRGGBB"
+                    maxLength={7}
+                    onChange={(e) => updateHex(i, e.target.value)}
+                    onBlur={() => commitHex(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        commitHex(i);
+                      }
+                    }}
+                  />
                   <Button
                     size="icon"
                     variant="ghost"
                     type="button"
-                    onClick={() => setList(list.filter((_, idx) => idx !== i))}
-                    aria-label={`Remover cor ${c.name || c.hex.toUpperCase()}`}
-                    title="Remover cor"
+                    onClick={() => copyHex(c.hex)}
+                    title={`Copiar ${c.hex.toUpperCase()}`}
+                    aria-label={`Copiar HEX ${c.hex.toUpperCase()}${c.name ? ` (${c.name})` : ""}`}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Copy className="w-4 h-4" />
                   </Button>
-                )}
+                  {editable && (
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      type="button"
+                      onClick={() => setList(list.filter((_, idx) => idx !== i))}
+                      aria-label={`Remover cor ${c.name || c.hex.toUpperCase()}`}
+                      title="Remover cor"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  )}
+                </div>
+                <p className="flex items-center gap-1 pl-12 text-xs text-muted-foreground">
+                  {valid ? (
+                    w.ratioWhite >= 4.5 ? (
+                      <>
+                        <Check className="w-4 h-4 text-success-text" aria-hidden="true" />
+                        Texto branco: lê bem
+                      </>
+                    ) : (
+                      <>
+                        <X className="w-4 h-4 text-destructive" aria-hidden="true" />
+                        Texto branco: não lê
+                      </>
+                    )
+                  ) : (
+                    <>Cor inválida</>
+                  )}
+                </p>
               </div>
             );
           })}

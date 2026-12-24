@@ -149,8 +149,8 @@ const BrandSharePublicPage = () => {
       <header className="border-b bg-card">
         <div className="max-w-3xl mx-auto px-6 py-6 flex items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <h1 className="text-2xl font-bold">Manual de Marca</h1>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2 mb-1">
+              <h1 className="text-2xl font-bold whitespace-nowrap">Manual de Marca</h1>
               <Badge variant="secondary" className="gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 {clientName}

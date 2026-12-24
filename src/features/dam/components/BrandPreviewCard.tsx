@@ -1,11 +1,10 @@
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
 import { AssetThumbnail } from "./AssetThumbnail";
 import type { Asset } from "../hooks/use-assets";
 import type { ColorEntry, FontEntry } from "../hooks/use-brand-guidelines";
 import { useGoogleFonts } from "../lib/google-fonts-loader";
-import { wcagBoth, bestTextColor, type WcagLevel } from "../lib/color-contrast";
+import { wcagBoth, bestTextColor } from "../lib/color-contrast";
 import { copyHexToClipboard } from "../lib/copy-hex";
 import { formatNumberBr } from "@/lib/format";
 
@@ -35,16 +34,13 @@ export function BrandPreviewCard({
 
   const copyHex = (hex: string) => copyHexToClipboard(hex);
 
-  const levelVariant = (l: WcagLevel): "default" | "secondary" | "destructive" | "outline" =>
-    l === "AAA" ? "default" : l === "AA" ? "secondary" : "destructive";
-
   const allColors = [...primary, ...secondary];
 
   return (
     <TooltipProvider delayDuration={150}>
       <Card className="overflow-hidden border-border">
         <div
-          className="p-8 flex items-center gap-6"
+          className="p-4 sm:p-8 flex items-center gap-4 sm:gap-6"
           style={{ backgroundColor: heroColor, color: heroText }}
         >
           {logo ? (
@@ -52,13 +48,13 @@ export function BrandPreviewCard({
               <AssetThumbnail asset={logo} className="w-full h-full" />
             </div>
           ) : (
-            <div className="w-20 h-20 rounded-lg bg-white/10 flex items-center justify-center text-3xl font-bold flex-shrink-0">
+            <div className="w-20 h-20 rounded-lg bg-white/10 flex items-center justify-center text-2xl font-bold flex-shrink-0">
               {clientName.charAt(0).toUpperCase()}
             </div>
           )}
           <div className="flex-1 min-w-0">
             <div
-              className="text-3xl font-bold truncate"
+              className="text-2xl font-bold break-words"
               style={{
                 fontFamily: `"${headingFont}", sans-serif`,
                 visibility: allReady ? "visible" : "hidden",
@@ -83,24 +79,8 @@ export function BrandPreviewCard({
                         onClick={() => copyHex(c.hex)}
                         className="relative w-7 h-7 rounded-full border-2 border-white/30 hover:scale-110 transition-transform cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                         style={{ backgroundColor: c.hex }}
-                        aria-label={`Copiar cor ${c.name || c.hex.toUpperCase()} · contraste ${w.vsWhite} vs branco`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="absolute -bottom-1 -right-1 text-[7px] font-bold px-1 rounded-full border border-white/40 leading-[1.1]"
-                          style={{
-                            backgroundColor:
-                              w.vsWhite === "FAIL"
-                                ? "#dc2626"
-                                : w.vsWhite === "AAA"
-                                  ? "#16a34a"
-                                  : "#2563eb",
-                            color: "#fff",
-                          }}
-                        >
-                          {w.vsWhite}
-                        </span>
-                      </button>
+                        aria-label={`Copiar cor ${c.name || c.hex.toUpperCase()}`}
+                      />
                     </TooltipTrigger>
                     <TooltipContent>
                       {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}
@@ -131,9 +111,8 @@ export function BrandPreviewCard({
           <div>
             <div className="text-xs uppercase text-muted-foreground mb-2">Botão de marca</div>
             <div className="flex gap-2 flex-wrap">
-              <button
-                type="button"
-                className="px-4 py-2 rounded-md text-sm font-medium"
+              <span
+                className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium"
                 style={{
                   backgroundColor: heroColor,
                   color: heroText,
@@ -141,10 +120,9 @@ export function BrandPreviewCard({
                 }}
               >
                 Primária
-              </button>
-              <button
-                type="button"
-                className="px-4 py-2 rounded-md text-sm font-medium"
+              </span>
+              <span
+                className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium"
                 style={{
                   backgroundColor: accentColor,
                   color: accentText,
@@ -152,15 +130,13 @@ export function BrandPreviewCard({
                 }}
               >
                 Secundária
-              </button>
+              </span>
             </div>
           </div>
         </div>
         {allColors.length > 0 && (
           <div className="p-6 pt-0 bg-card">
-            <div className="text-xs uppercase text-muted-foreground mb-3">
-              Paleta completa · contraste WCAG
-            </div>
+            <div className="text-xs uppercase text-muted-foreground mb-3">Paleta completa</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {allColors.map((c, i) => {
                 const w = wcagBoth(c.hex);
@@ -195,34 +171,9 @@ export function BrandPreviewCard({
                         {c.hex.toUpperCase()}
                       </button>
                     </div>
-                    <div className="flex flex-col gap-1 shrink-0">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Badge
-                            variant={levelVariant(w.vsWhite)}
-                            className="font-mono text-[9px] px-1.5 py-0 cursor-help"
-                          >
-                            {w.vsWhite}·W
-                          </Badge>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          Contraste {formatNumberBr(w.ratioWhite, 2)}:1 vs branco
-                        </TooltipContent>
-                      </Tooltip>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Badge
-                            variant={levelVariant(w.vsBlack)}
-                            className="font-mono text-[9px] px-1.5 py-0 cursor-help"
-                          >
-                            {w.vsBlack}·B
-                          </Badge>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          Contraste {formatNumberBr(w.ratioBlack, 2)}:1 vs preto
-                        </TooltipContent>
-                      </Tooltip>
-                    </div>
+                    <span className="text-xs text-muted-foreground shrink-0">
+                      Texto {w.ratioWhite >= w.ratioBlack ? "branco" : "preto"}
+                    </span>
                   </div>
                 );
               })}
