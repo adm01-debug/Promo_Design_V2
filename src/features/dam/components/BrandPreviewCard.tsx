@@ -66,7 +66,7 @@ export function BrandPreviewCard({
               className="text-sm opacity-80 mt-1"
               style={{ fontFamily: `"${bodyFont}", sans-serif` }}
             >
-              Brand preview · aplicação visual da identidade
+              Aplicação visual da identidade
             </div>
             <div className="mt-3 flex gap-4 pb-5">
               {primary.slice(0, 5).map((c, i) => {
@@ -108,7 +108,7 @@ export function BrandPreviewCard({
               className="text-sm text-muted-foreground mt-1"
               style={{ fontFamily: `"${bodyFont}", sans-serif` }}
             >
-              The quick brown fox jumps over the lazy dog · 0123456789
+              Um pequeno jabuti xereta viu dez cegonhas felizes — 0123456789
             </div>
           </div>
           <div>

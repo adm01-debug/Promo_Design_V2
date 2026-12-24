@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -127,7 +128,7 @@ function PanelBody({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="secondary" className="capitalize">
-              {asset.asset_type}
+              {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
             </Badge>
             {asset.version > 1 && <Badge variant="outline">v{asset.version}</Badge>}
             {sortLabel && (

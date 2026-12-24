@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -158,7 +159,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
           </div>
           <div className="flex flex-wrap items-center gap-2 mt-1">
             <Badge variant="secondary" className="capitalize text-caption">
-              {asset.asset_type}
+              {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
             </Badge>
             {asset.version > 1 && (
               <Badge variant="outline" className="text-caption">

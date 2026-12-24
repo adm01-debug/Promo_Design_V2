@@ -59,7 +59,7 @@ const ArtUploadField = ({
         <p className="text-xs text-muted-foreground">Arquivo da Arte</p>
         {onPickFromDam && !artFileDataUrl && !artFile && (
           <Button variant="outline" size="xs" className="gap-2" onClick={onPickFromDam}>
-            <Library className="w-4 h-4 shrink-0" /> Escolher do DAM
+            <Library className="w-4 h-4 shrink-0" /> Escolher da biblioteca
           </Button>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -350,7 +351,7 @@ export function AssetPicker(props: AssetPickerProps) {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium truncate">{a.name}</p>
                       <p className="text-xs text-muted-foreground truncate">
-                        {a.asset_type} · v{a.version}
+                        {ASSET_TYPE_LABEL[a.asset_type] ?? a.asset_type} · v{a.version}
                         {a.tags?.length ? ` · ${a.tags.join(", ")}` : ""}
                       </p>
                     </div>

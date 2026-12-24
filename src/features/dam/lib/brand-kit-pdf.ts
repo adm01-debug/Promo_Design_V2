@@ -53,7 +53,7 @@ export function generateBrandKitPdf(data: BrandKitData): jsPDF {
   // Header
   doc.setFontSize(20);
   doc.setFont("helvetica", "bold");
-  doc.text("Brand Guidelines", 15, y);
+  doc.text("Guia da marca", 15, y);
   y += 7;
   doc.setFontSize(13);
   doc.setFont("helvetica", "normal");

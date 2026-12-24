@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { plural } from "@/lib/plural";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -147,7 +148,7 @@ export default function DamCollectionsPage() {
           </h1>
           <p className="text-sm text-muted-foreground">
             {selected
-              ? `${assetIds.length} asset(s) na coleção`
+              ? `${plural(assetIds.length, "arquivo", "arquivos")} na coleção`
               : "Organize seus assets em coleções"}
           </p>
         </div>
@@ -176,7 +177,7 @@ export default function DamCollectionsPage() {
             <>
               <h2 className="text-section font-semibold flex items-center gap-2">
                 <FolderOpen className="w-5 h-5 text-muted-foreground" />
-                {assetIds.length} asset(s) na coleção
+                {plural(assetIds.length, "arquivo", "arquivos")} na coleção
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {collectionAssets.data.map((a) => (
@@ -318,7 +319,7 @@ export default function DamCollectionsPage() {
                 )}
               </div>
               <Badge variant="secondary" className="self-start">
-                {c.assetCount} asset(s)
+                {plural(c.assetCount, "arquivo", "arquivos")}
               </Badge>
             </Card>
           ))}

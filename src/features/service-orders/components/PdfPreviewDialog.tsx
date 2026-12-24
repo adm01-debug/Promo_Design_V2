@@ -62,7 +62,7 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
         <DialogHeader className="px-6 py-4 border-b border-border shrink-0">
           <div className="flex items-center justify-between gap-2 pr-8">
             <DialogTitle className="text-sm font-display truncate">
-              Preview do PDF — {fileName}
+              Pré-visualização do PDF: {fileName}
             </DialogTitle>
             <div className="flex items-center gap-1">
               {ZOOM_LEVELS.map((level) => (
