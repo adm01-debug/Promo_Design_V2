@@ -341,13 +341,13 @@ const MagicUpHistory = () => {
       <div className="p-4 border-b border-border space-y-3 shrink-0">
         <div className="flex gap-3">
           <SearchField
-              value={search}
-              onValueChange={ setSearch(v); }
-              label="Buscar"
-              placeholder="Buscar por prompt, produto ou SKU..."
-              size="sm"
-              className="flex-1"
-            />
+            value={search}
+            onValueChange={(v) => setSearch(v)}
+            label="Buscar"
+            placeholder="Buscar por prompt, produto ou SKU..."
+            size="sm"
+            className="flex-1"
+          />
           <div className="flex items-center gap-1">
             <Button
               variant={filterFavorites ? "default" : "outline"}

@@ -194,13 +194,13 @@ const CatalogPage = () => {
 
       <div className="flex flex-col sm:flex-row gap-3">
         <SearchField
-            value={search}
-            onValueChange={ setSearch(v); }
-            label="Buscar"
-            placeholder="Buscar por nome ou SKU..."
-            size="sm"
-            className="flex-1"
-          />
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar por nome ou SKU..."
+          size="sm"
+          className="flex-1"
+        />
         <Select value={catFilter} onValueChange={setCatFilter}>
           <SelectTrigger className="w-48">
             <SelectValue placeholder="Categoria" />

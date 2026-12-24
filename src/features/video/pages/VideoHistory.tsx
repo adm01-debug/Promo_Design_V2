@@ -123,12 +123,12 @@ const VideoHistory = () => {
 
         <div className="flex gap-3 mb-6">
           <SearchField
-              value={search}
-              onValueChange={ setSearch(v); }
-              label="Buscar"
-              placeholder="Buscar vídeos..."
-              className="flex-1"
-            />
+            value={search}
+            onValueChange={(v) => setSearch(v)}
+            label="Buscar"
+            placeholder="Buscar vídeos..."
+            className="flex-1"
+          />
         </div>
 
         {isLoading ? (

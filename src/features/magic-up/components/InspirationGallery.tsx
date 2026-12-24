@@ -37,7 +37,13 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
       </div>
 
       {/* Search */}
-      <SearchField value={search} onValueChange={ setSearch(v); } label="Buscar" placeholder="Buscar inspiração..." size="sm" />
+      <SearchField
+        value={search}
+        onValueChange={(v) => setSearch(v)}
+        label="Buscar"
+        placeholder="Buscar inspiração..."
+        size="sm"
+      />
 
       {/* Category pills */}
       <div className="flex gap-1 flex-wrap">

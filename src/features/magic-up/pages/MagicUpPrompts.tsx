@@ -264,12 +264,12 @@ const MagicUpPrompts = () => {
       {/* Search */}
       <div className="flex gap-3 mb-4">
         <SearchField
-            value={search}
-            onValueChange={ setSearch(v); }
-            label="Buscar"
-            placeholder="Buscar prompts..."
-            className="flex-1"
-          />
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar prompts..."
+          className="flex-1"
+        />
       </div>
 
       {/* Categories */}

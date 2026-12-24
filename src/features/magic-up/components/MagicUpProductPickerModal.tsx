@@ -62,15 +62,15 @@ const MagicUpProductPickerModal = ({
 
           <div className="p-4 border-b border-border shrink-0">
             <SearchField
-                value={productSearch}
-                onValueChange={
-                  setProductSearch(v);
-                  setProductPage(() => 0);
-                }
-                label="Buscar"
-                placeholder="Buscar por nome ou SKU..."
-                autoFocus
-              />
+              value={productSearch}
+              onValueChange={(v) => {
+                setProductSearch(v);
+                setProductPage(() => 0);
+              }}
+              label="Buscar"
+              placeholder="Buscar por nome ou SKU..."
+              autoFocus
+            />
           </div>
 
           <div className="flex-1 overflow-auto p-4">

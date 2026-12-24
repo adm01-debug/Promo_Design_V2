@@ -226,7 +226,13 @@ const ClientsPage = () => {
         )}
       </div>
 
-      <SearchField value={search} onValueChange={ setSearch(v); } label="Buscar" placeholder="Buscar por nome, empresa ou e-mail…" className="max-w-md" />
+      <SearchField
+        value={search}
+        onValueChange={(v) => setSearch(v)}
+        label="Buscar"
+        placeholder="Buscar por nome, empresa ou e-mail…"
+        className="max-w-md"
+      />
 
       <Card>
         <CardHeader>

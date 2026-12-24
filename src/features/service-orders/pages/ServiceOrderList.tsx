@@ -365,13 +365,13 @@ const ServiceOrderList = () => {
 
         <div className="flex flex-col lg:flex-row gap-3">
           <SearchField
-              value={search}
-              onValueChange={ handleSearch(v); }
-              label="Buscar"
-              placeholder="Buscar por nº, cliente ou produto..."
-              size="sm"
-              className="flex-1"
-            />
+            value={search}
+            onValueChange={(v) => handleSearch(v)}
+            label="Buscar"
+            placeholder="Buscar por nº, cliente ou produto..."
+            size="sm"
+            className="flex-1"
+          />
           <div className="flex items-center gap-2">
             <div className="flex w-0 flex-1 gap-2 overflow-x-auto lg:w-auto lg:flex-none lg:overflow-visible">
               {STATUS_FILTERS.map((f) => (

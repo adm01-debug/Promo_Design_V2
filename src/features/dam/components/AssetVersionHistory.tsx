@@ -95,11 +95,11 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
     <div className="space-y-3">
       <div className="flex flex-col gap-2">
         <SearchField
-            value={filters.query}
-            onValueChange={ setFilters((f) => ({ ...f, query: v; }
-            label="Buscar"
-            placeholder="Buscar por versão (v3) ou nome…"
-          />
+          value={filters.query}
+          onValueChange={(v) => setFilters((f) => ({ ...f, query: v }))}
+          label="Buscar"
+          placeholder="Buscar por versão (v3) ou nome…"
+        />
         <div className="flex gap-2">
           <Select
             value={filters.author}

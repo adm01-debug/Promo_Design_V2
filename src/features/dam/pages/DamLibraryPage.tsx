@@ -1,7 +1,13 @@
 import { SavedSearchesMenu } from "../components/SavedSearchesMenu";
 import { SizeRangeFilter } from "../components/SizeRangeFilter";
 import { SearchField } from "@/components/SearchField";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { HardDrive } from "lucide-react";
 import type { SizeRangeKey, SortValue, UpdatedRangeKey } from "../lib/dam-constants";
 import { useMemo, useState } from "react";
@@ -216,10 +222,7 @@ export default function DamLibraryPage() {
               setSort((snap.sort as SortValue) ?? "created_desc");
             }}
           />
-          <Select
-            value={updatedRange}
-            onValueChange={(v) => setUpdatedRange(v as UpdatedRangeKey)}
-          >
+          <Select value={updatedRange} onValueChange={(v) => setUpdatedRange(v as UpdatedRangeKey)}>
             <SelectTrigger className="h-9 w-[150px]" aria-label="Filtrar por data de modificação">
               <SelectValue />
             </SelectTrigger>
@@ -251,11 +254,7 @@ export default function DamLibraryPage() {
               ))}
             </SelectContent>
           </Select>
-          <SizeRangeFilter
-            value={customSize}
-            onChange={filters.setCustomSize}
-            className="h-9"
-          />
+          <SizeRangeFilter value={customSize} onChange={filters.setCustomSize} className="h-9" />
           <div className="flex items-center gap-2">
             <Toggle
               pressed={includeArchived}

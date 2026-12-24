@@ -164,14 +164,14 @@ const VideoPhotodump = () => {
             >
               <div className="p-4 border-b border-border shrink-0">
                 <SearchField
-                    value={search}
-                    onValueChange={
-                      setSearch(v);
-                      setPage(0);
-                    }
-                    label="Buscar"
-                    placeholder="Buscar produto..."
-                  />
+                  value={search}
+                  onValueChange={(v) => {
+                    setSearch(v);
+                    setPage(0);
+                  }}
+                  label="Buscar"
+                  placeholder="Buscar produto..."
+                />
               </div>
               <div className="flex-1 overflow-auto p-4">
                 {isLoading ? (

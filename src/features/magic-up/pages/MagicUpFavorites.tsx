@@ -61,12 +61,12 @@ const MagicUpFavorites = () => {
 
       <div className="p-4 border-b border-border shrink-0">
         <SearchField
-            value={search}
-            onValueChange={ setSearch(v); }
-            label="Buscar"
-            placeholder="Buscar nos favoritos..."
-            className="max-w-md"
-          />
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar nos favoritos..."
+          className="max-w-md"
+        />
       </div>
 
       <div className="flex-1 overflow-auto p-4">

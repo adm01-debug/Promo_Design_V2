@@ -221,11 +221,11 @@ const CharacterStudio = () => {
         <div className="w-[320px] bg-card border-r border-border flex flex-col">
           <div className="p-3 border-b border-border">
             <SearchField
-                value={searchTerm}
-                onValueChange={ setSearchTerm(v); }
-                label="Buscar"
-                placeholder="Buscar personagens..."
-              />
+              value={searchTerm}
+              onValueChange={(v) => setSearchTerm(v)}
+              label="Buscar"
+              placeholder="Buscar personagens..."
+            />
           </div>
           <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
             {filteredChars.map((char) => (
