@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 type Tone = "energetico" | "sofisticado" | "minimalista" | "divertido" | "luxuoso" | "natural";
 type Mood = "quente" | "frio" | "neutro" | "vibrante" | "pastel" | "escuro";
@@ -307,13 +308,13 @@ const VideoMoodboard = () => {
               Palavras-Chave (opcional)
             </h3>
             <div className="flex gap-2 mb-3">
-              <input
+              <Input
                 type="text"
                 value={newKeyword}
                 onChange={(e) => setNewKeyword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addKeyword()}
                 placeholder="Ex: promoção, verão, premium..."
-                className="flex-1 px-3 py-2 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+                className="flex-1"
               />
               <Button
                 size="sm"

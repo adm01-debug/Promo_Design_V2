@@ -16,6 +16,7 @@ import {
   Palette,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
@@ -357,7 +358,7 @@ const VideoNew = () => {
                 <div className="p-4 border-b border-border shrink-0">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                    <input
+                    <Input
                       type="text"
                       placeholder="Buscar produto por nome ou SKU..."
                       value={search}
@@ -365,7 +366,7 @@ const VideoNew = () => {
                         setSearch(e.target.value);
                         setPage(0);
                       }}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+                      className="pl-10"
                     />
                   </div>
                 </div>

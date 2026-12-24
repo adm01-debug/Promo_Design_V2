@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Sparkles, Search, Wand2, Clock, Film, Flame, Link2, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import {
   INSPIRATION_RECIPES,
@@ -245,13 +246,13 @@ const VideoInspiration = () => {
             className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"
             aria-hidden="true"
           />
-          <input
+          <Input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por estilo, técnica ou tag..."
             aria-label="Buscar receitas de inspiração"
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:border-primary"
+            className="pl-10"
           />
         </div>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoria">

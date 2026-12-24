@@ -17,6 +17,7 @@ import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
@@ -349,12 +350,12 @@ const MagicUpHistory = () => {
         <div className="flex gap-3">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
+            <Input
               type="text"
               placeholder="Buscar por prompt, produto ou SKU..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+              className="pl-10"
             />
           </div>
           <div className="flex items-center gap-1">

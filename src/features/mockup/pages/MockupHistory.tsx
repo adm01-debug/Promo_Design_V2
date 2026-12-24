@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { History, Search, Eye, Loader2, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { useState, useMemo } from "react";
 import { useMockupDrafts } from "../hooks/use-mockup-drafts";
@@ -37,12 +38,12 @@ const MockupHistory = () => {
       <div className="flex gap-3 mb-6">
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input
+          <Input
             type="text"
             placeholder="Buscar por produto, SKU ou nome..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-all"
+            className="pl-10"
           />
         </div>
       </div>
