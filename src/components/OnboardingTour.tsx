@@ -209,7 +209,7 @@ const OnboardingTour = () => {
                   <MapPin className="w-3.5 h-3.5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-display font-bold text-foreground leading-tight">
+                  <h3 className="text-sm font-bold text-foreground leading-tight">
                     {step.title}
                   </h3>
                   <p className="text-caption leading-[18px] text-muted-foreground">

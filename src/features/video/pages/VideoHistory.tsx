@@ -193,7 +193,7 @@ const VideoHistory = () => {
                 </div>
                 <div className="p-3">
                   <h3
-                    className="text-sm font-display font-semibold text-foreground line-clamp-2"
+                    className="text-sm font-semibold text-foreground line-clamp-2"
                     title={video.name}
                   >
                     {video.name}
