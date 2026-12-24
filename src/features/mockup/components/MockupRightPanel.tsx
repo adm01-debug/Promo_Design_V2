@@ -335,13 +335,19 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <FormField id="mockup-blend-mode" label="Blend Mode">
             <div id="mockup-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
-                <button
+                <Button
+                  key={bm.id}
+                  variant="outline"
+                  size="xs"
+                  onClick={() => setBlendMode(bm.id)}
+                  aria-pressed={blendMode === bm.id}
+                  className={`px-2 ${blendMode === bm.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
                   className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {bm.label}
-                </button>
+                </Button>
               ))}
             </div>
           </FormField>
@@ -407,14 +413,21 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <FormField id="mockup-superf-cie" label="Superfície">
           <div id="mockup-superf-cie" className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
-              <button
+              <Button
+                key={preset.id}
+                variant="outline"
+                size="xs"
+                onClick={() => setSurfaceType(preset.id)}
+                aria-pressed={surfaceType === preset.id}
+                title={preset.description}
+                className={`px-2 ${surfaceType === preset.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
                 title={preset.description}
                 className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {preset.label}
-              </button>
+              </Button>
             ))}
           </div>
           {surfaceType !== "flat" && (

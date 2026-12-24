@@ -271,7 +271,7 @@ export function AuditSavedViewsMenu({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon-xs"
+                    size="icon-sm"
                     onClick={(e) => handleDelete(v, e)}
                     className="text-muted-foreground hover:text-destructive"
                     aria-label={`Remover vista ${v.name}`}
