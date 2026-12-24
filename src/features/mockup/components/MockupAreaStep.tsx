@@ -106,6 +106,48 @@ const MockupAreaStep = ({
     )}
 
     <div className="mb-6">
+    <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+      Áreas de Personalização do Produto
+    </h3>
+    {!printAreas || printAreas.length === 0 ? (
+      <div className="p-4 rounded-xl bg-card border border-border text-center">
+        <p className="text-sm text-muted-foreground mb-2">
+          Nenhuma área cadastrada. Use um modelo abaixo ou crie área manual.
+        </p>
+        <Button onClick={onManualArea}>Usar Área Manual →</Button>
+      </div>
+    ) : (
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        {printAreas.map((area) => (
+          <button
+            key={area.id}
+            onClick={() => onSelectArea(area)}
+            className={`p-4 rounded-xl border-2 text-left transition-all ${
+              selectedArea?.id === area.id
+                ? "border-primary bg-primary/10"
+                : "border-border hover:border-primary/40 bg-card"
+            }`}
+          >
+            <Palette
+              className={`w-5 h-5 mb-2 ${selectedArea?.id === area.id ? "text-primary" : "text-muted-foreground"}`}
+            />
+            <h4 className="text-sm font-semibold text-foreground">{area.location_name}</h4>
+            <p className="text-xs text-muted-foreground mt-1">
+              {area.max_width}×{area.max_height}cm · {area.shape}
+              {area.is_curved && " · Curvo"}
+            </p>
+            {area.tecnica_nome && (
+              <p className="text-[11px] text-primary mt-1 truncate" title={area.tecnica_nome}>
+                {area.tecnica_nome}
+              </p>
+            )}
+          </button>
+        ))}
+      </div>
+    )}
+    </div>
+
+    <div className="mb-6">
       <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
         Templates Rápidos
       </h3>
@@ -149,46 +191,6 @@ const MockupAreaStep = ({
         ))}
       </div>
     </div>
-
-    <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
-      Áreas de Personalização do Produto
-    </h3>
-    {!printAreas || printAreas.length === 0 ? (
-      <div className="p-4 rounded-xl bg-card border border-border text-center">
-        <p className="text-sm text-muted-foreground mb-2">
-          Nenhuma área cadastrada. Use um template acima ou crie área manual.
-        </p>
-        <Button onClick={onManualArea}>Usar Área Manual →</Button>
-      </div>
-    ) : (
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        {printAreas.map((area) => (
-          <button
-            key={area.id}
-            onClick={() => onSelectArea(area)}
-            className={`p-4 rounded-xl border-2 text-left transition-all ${
-              selectedArea?.id === area.id
-                ? "border-primary bg-primary/10"
-                : "border-border hover:border-primary/40 bg-card"
-            }`}
-          >
-            <Palette
-              className={`w-5 h-5 mb-2 ${selectedArea?.id === area.id ? "text-primary" : "text-muted-foreground"}`}
-            />
-            <h4 className="text-sm font-semibold text-foreground">{area.location_name}</h4>
-            <p className="text-xs text-muted-foreground mt-1">
-              {area.max_width}×{area.max_height}cm · {area.shape}
-              {area.is_curved && " · Curvo"}
-            </p>
-            {area.tecnica_nome && (
-              <p className="text-[11px] text-primary mt-1 truncate" title={area.tecnica_nome}>
-                {area.tecnica_nome}
-              </p>
-            )}
-          </button>
-        ))}
-      </div>
-    )}
   </motion.div>
 );
 
