@@ -199,7 +199,7 @@ const VideoHistory = () => {
                     {video.name}
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">
-                    <span className="text-caption font-mono bg-surface-2 px-1.5 py-0.5 rounded border border-border">
+ <span className="text-caption bg-surface-2 px-1.5 py-0.5 rounded border border-border">
                       {video.aspect_ratio}
                     </span>
                     <span className="text-caption">·</span>

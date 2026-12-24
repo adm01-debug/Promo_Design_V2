@@ -249,7 +249,7 @@ const VideoNew = () => {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-caption font-mono text-muted-foreground uppercase px-1 sm:px-2 py-0.5 rounded bg-surface-2 border border-border">
+ <span className="text-caption text-muted-foreground uppercase px-1 sm:px-2 py-0.5 rounded bg-surface-2 border border-border">
             {aspectRatio}
           </span>
         </div>
@@ -261,7 +261,7 @@ const VideoNew = () => {
           <div className="shrink-0 mx-4 mt-3 mb-1 flex items-center gap-3 p-3 rounded-xl border border-accent/30 bg-accent/5">
             <Sparkles className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
-              <span className="text-caption font-mono text-muted-foreground uppercase">Remix:</span>
+ <span className="text-caption text-muted-foreground uppercase">Remix:</span>
               <span className="text-caption px-2 py-0.5 rounded-full bg-accent/10 text-foreground font-medium">
                 {remixRecipe.title}
               </span>
@@ -279,7 +279,7 @@ const VideoNew = () => {
           <div className="shrink-0 mx-4 mt-3 mb-1 flex items-center gap-3 p-3 rounded-xl border border-primary/30 bg-primary/5">
             <Palette className="w-4 h-4 text-primary shrink-0" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
-              <span className="text-caption font-mono text-muted-foreground uppercase">
+ <span className="text-caption text-muted-foreground uppercase">
                 Moodboard:
               </span>
               {moodboard.tone && (
@@ -316,7 +316,7 @@ const VideoNew = () => {
           <div className="shrink-0 mx-4 mt-2 mb-1 flex items-center gap-3 p-3 rounded-xl border border-secondary/30 bg-secondary/5">
             <Film className="w-4 h-4 text-secondary shrink-0" />
             <div className="flex-1 flex items-center gap-2 flex-wrap">
-              <span className="text-caption font-mono text-muted-foreground uppercase">
+ <span className="text-caption text-muted-foreground uppercase">
                 Cinema:
               </span>
               <span className="text-caption px-2 py-0.5 rounded-full bg-secondary/10 text-foreground font-medium">
@@ -443,7 +443,7 @@ const VideoNew = () => {
                           >
                             <ChevronLeft className="w-3 h-3" /> Anterior
                           </Button>
-                          <span className="text-xs text-muted-foreground font-mono">
+ <span className="text-xs text-muted-foreground ">
                             {page + 1} / {totalPages}
                           </span>
                           <Button
@@ -499,7 +499,7 @@ const VideoNew = () => {
                     </Button>
                   </div>
                   <div>
-                    <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
+ <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
                       Modo de Criação
                     </p>
                     <div className="flex gap-2">
@@ -520,7 +520,7 @@ const VideoNew = () => {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
+ <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
                       Formato
                     </p>
                     <div className="grid grid-cols-4 gap-2">
@@ -541,7 +541,7 @@ const VideoNew = () => {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
+ <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
                       Duração
                     </p>
                     <div className="flex gap-2">
@@ -560,7 +560,7 @@ const VideoNew = () => {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
+ <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
                       Estilo Visual
                     </p>
                     <div className="grid grid-cols-3 gap-2">
@@ -580,7 +580,7 @@ const VideoNew = () => {
                   </div>
                   {creationMode === "template" ? (
                     <div>
-                      <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
+ <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
                         Template
                       </p>
                       <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1">
@@ -601,7 +601,7 @@ const VideoNew = () => {
                                 {t.desc}
                               </p>
                             </div>
-                            <span className="text-caption font-mono text-muted-foreground shrink-0">
+ <span className="text-caption text-muted-foreground shrink-0">
                               {t.duration}
                             </span>
                           </button>
@@ -610,7 +610,7 @@ const VideoNew = () => {
                     </div>
                   ) : (
                     <div>
-                      <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
+ <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
                         Prompt IA
                       </p>
                       <Textarea
@@ -627,7 +627,7 @@ const VideoNew = () => {
                   )}
                   {selectedTemplate === "ambassador" && creationMode === "template" && (
                     <div className="animate-in fade-in slide-in-from-top-2">
-                      <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
+ <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
                         Embaixador da Marca
                       </p>
                       <div className="grid grid-cols-4 gap-2">
@@ -682,16 +682,16 @@ const VideoNew = () => {
                         {selectedProduct.name}
                       </p>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-caption font-mono text-primary">{aspectRatio}</span>
+ <span className="text-caption text-primary">{aspectRatio}</span>
                         <span className="text-caption text-muted-foreground">·</span>
                         <span className="text-caption text-muted-foreground">{duration}s</span>
                       </div>
                     </div>
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-floating">
-                      <span className="text-caption font-mono text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
+ <span className="text-caption text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
                         {creationMode === "template" ? selectedTemplateMeta?.name : "IA Gen"}
                       </span>
-                      <span className="text-caption font-mono text-primary bg-surface-1/80 px-1.5 py-0.5 rounded">
+ <span className="text-caption text-primary bg-surface-1/80 px-1.5 py-0.5 rounded">
                         PREVIEW
                       </span>
                     </div>
@@ -735,10 +735,10 @@ const VideoNew = () => {
                       : `A IA irá gerar um vídeo com estilo ${videoStyle}.`}
                   </p>
                   <div className="rounded-lg border border-border bg-surface-2 p-3 text-left">
-                    <p className="mb-1 text-caption font-mono uppercase tracking-wider text-muted-foreground">
+ <p className="mb-1 text-caption uppercase tracking-wider text-muted-foreground">
                       Prompt final
                     </p>
-                    <p className="max-h-28 overflow-y-auto font-mono text-caption leading-relaxed text-foreground">
+ <p className="max-h-28 overflow-y-auto text-caption leading-relaxed text-foreground">
                       {finalPrompt}
                     </p>
                   </div>
@@ -748,7 +748,7 @@ const VideoNew = () => {
                       role="status"
                       aria-live="polite"
                     >
-                      <p className="text-caption font-mono uppercase tracking-wider text-muted-foreground">
+ <p className="text-caption uppercase tracking-wider text-muted-foreground">
                         Status do job
                       </p>
                       <p className="text-xs font-semibold text-foreground">

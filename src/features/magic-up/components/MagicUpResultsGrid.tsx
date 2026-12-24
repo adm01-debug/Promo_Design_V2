@@ -113,10 +113,10 @@ const MagicUpResultsGrid = ({
             )}
           </div>
           <div className="p-2 bg-card">
-            <p className="text-caption font-mono text-center text-muted-foreground">{job.style}</p>
+ <p className="text-caption text-center text-muted-foreground">{job.style}</p>
             {job.product_name && (
               <p
-                className="text-caption text-primary font-mono text-center line-clamp-2 mt-0.5"
+ className="text-caption text-primary text-center line-clamp-2 mt-0.5"
                 title={job.product_name}
               >
                 {job.product_name}
@@ -127,7 +127,7 @@ const MagicUpResultsGrid = ({
       ))}
 
       <div className="col-span-2 lg:col-span-4 flex items-center justify-between gap-3 rounded-lg border border-border bg-surface-2 px-3 py-2">
-        <p className="text-caption text-muted-foreground font-mono line-clamp-1">
+ <p className="text-caption text-muted-foreground line-clamp-1">
           {jobs[0]?.prompt}
         </p>
         <Button asChild variant="outline" size="sm" className="gap-1.5 text-xs shrink-0">

@@ -100,7 +100,7 @@ const MagicUpJobs = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Fila de Jobs — Magic Up
           </h1>
-          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+ <span className="text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {filtered.length} de {jobs.length}
           </span>
         </div>
