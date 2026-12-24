@@ -10,7 +10,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { useCatalog, type CatalogProduct } from "@/features/catalog";
+import {
+  useCatalog,
+  CATALOG_PAGE_SIZE,
+  type CatalogProduct,
+} from "@/features/catalog";
 import CatalogAnalytics from "@/features/catalog/components/CatalogAnalytics";
 import CatalogProductGrid from "@/features/catalog/components/CatalogProductGrid";
 import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components/CatalogDialogs";
@@ -233,29 +237,15 @@ const CatalogPage = () => {
         onToggleActive={handleToggleActive}
       />
 
-      {pageCount > 1 && (
-        <div className="flex items-center justify-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-          >
-            Anterior
-          </Button>
-          <span className="text-sm text-muted-foreground">
-            {page} / {pageCount}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page >= pageCount}
-            onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
-          >
-            Próxima
-          </Button>
-        </div>
-      )}
+      <ResultsPagination
+        className="justify-center"
+        page={page}
+        pageSize={CATALOG_PAGE_SIZE}
+        total={total}
+        totalPages={pageCount}
+        onPageChange={setPage}
+        itemNoun="produto"
+      />
 
       <ProductFormDialog
         open={dialogOpen}
