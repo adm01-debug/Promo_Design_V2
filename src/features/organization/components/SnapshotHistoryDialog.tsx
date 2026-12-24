@@ -167,7 +167,12 @@ export function SnapshotHistoryDialog() {
         {/* Filters */}
         <div className="flex flex-wrap items-end gap-3 pb-3 border-b">
           <div className="space-y-1">
-            <Label htmlFor="historico-tabela" className="text-caption uppercase text-muted-foreground font-mono">Tabela</Label>
+            <Label
+              htmlFor="historico-tabela"
+              className="text-caption uppercase text-muted-foreground font-mono"
+            >
+              Tabela
+            </Label>
             <Select
               value={tableFilter}
               onValueChange={(v) => {
@@ -190,7 +195,12 @@ export function SnapshotHistoryDialog() {
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="historico-de" className="text-caption uppercase text-muted-foreground font-mono">De</Label>
+            <Label
+              htmlFor="historico-de"
+              className="text-caption uppercase text-muted-foreground font-mono"
+            >
+              De
+            </Label>
             <Input
               type="date"
               value={fromDate}
@@ -203,7 +213,12 @@ export function SnapshotHistoryDialog() {
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="historico-at" className="text-caption uppercase text-muted-foreground font-mono">Até</Label>
+            <Label
+              htmlFor="historico-at"
+              className="text-caption uppercase text-muted-foreground font-mono"
+            >
+              Até
+            </Label>
             <Input
               type="date"
               value={toDate}
