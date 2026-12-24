@@ -44,7 +44,17 @@ const MockupTopBar = ({
         {(["product", "area", "canvas"] as const).map((s, i) => (
           <span key={s} className="flex items-center gap-1">
             {i > 0 && <ChevronDown className="w-4 h-4 rotate-[-90deg]" />}
-            <button
+            <Button
+              variant="ghost"
+              size="xs"
+              aria-current={step === s ? "step" : undefined}
+              aria-pressed={step === s}
+              onClick={() => {
+                if (s === "product") setStep(s);
+                else if (s === "area" && hasProduct) setStep(s);
+                else if (s === "canvas" && hasArea) setStep(s);
+              }}
+              className={step === s ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground"}
               onClick={() => {
                 if (s === "product") setStep(s);
                 else if (s === "area" && hasProduct) setStep(s);
@@ -55,7 +65,7 @@ const MockupTopBar = ({
               }`}
             >
               {i + 1}. {s === "product" ? "Produto" : s === "area" ? "Área" : "Canvas"}
-            </button>
+            </Button>
           </span>
         ))}
       </div>
