@@ -175,7 +175,7 @@ export function SnapshotHistoryDialog() {
                 setPage(1);
               }}
             >
-              <SelectTrigger className="w-[220px] h-8 text-xs">
+              <SelectTrigger className="w-[220px] h-9 ">
                 <SelectValue placeholder="Todas as tabelas" />
               </SelectTrigger>
               <SelectContent>

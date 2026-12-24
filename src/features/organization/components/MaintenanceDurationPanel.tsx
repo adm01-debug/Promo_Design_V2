@@ -124,7 +124,7 @@ export function MaintenanceDurationPanel() {
         </h3>
         <div className="flex items-center gap-2">
           <Select value={String(daysBack)} onValueChange={(v) => setDaysBack(Number(v))}>
-            <SelectTrigger className="w-[130px] h-7 text-xs">
+            <SelectTrigger className="w-[130px] h-9 ">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

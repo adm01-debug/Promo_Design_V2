@@ -280,7 +280,7 @@ export function AuditAlertRuleForm({
                       )
                     }
                   >
-                    <SelectTrigger className="h-8">
+                    <SelectTrigger className="h-9">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

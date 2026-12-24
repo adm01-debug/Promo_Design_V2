@@ -110,7 +110,7 @@ export function ResultsPagination({
             Por página
           </label>
           <Select value={String(pageSize)} onValueChange={(v) => onPageSizeChange(Number(v))}>
-            <SelectTrigger id="page-size" className="h-8 w-20" aria-label="Resultados por página">
+            <SelectTrigger id="page-size" className="h-9 w-20" aria-label="Resultados por página">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
