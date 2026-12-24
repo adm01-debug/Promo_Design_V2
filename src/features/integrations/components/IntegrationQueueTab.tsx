@@ -195,7 +195,13 @@ export function IntegrationQueueTab() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {summary.map((item, i) => (
-          <StatCard key={item.label} index={i} icon={item.icon} value={item.value} label={item.label} />
+          <StatCard
+            key={item.label}
+            index={i}
+            icon={item.icon}
+            value={item.value}
+            label={item.label}
+          />
         ))}
       </div>
 

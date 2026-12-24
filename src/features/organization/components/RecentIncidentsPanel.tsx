@@ -176,11 +176,7 @@ export function RecentIncidentsPanel() {
               value={data?.alert_count ?? 0}
               tone={(data?.alert_count ?? 0) > 0 ? "warning" : "success"}
             />
-            <StatCard
-              icon={Clock}
-              label="Janela"
-              value={`${data?.window_minutes ?? minutes}min`}
-            />
+            <StatCard icon={Clock} label="Janela" value={`${data?.window_minutes ?? minutes}min`} />
           </div>
 
           {Object.keys(data?.counts_by_type ?? {}).length > 0 && (

@@ -54,7 +54,12 @@ const VideoHistory = () => {
 
         {/* Analytics Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <StatCard index={0} value={stats.total} label="Total de Vídeos" className="flex flex-col justify-center" />
+          <StatCard
+            index={0}
+            value={stats.total}
+            label="Total de Vídeos"
+            className="flex flex-col justify-center"
+          />
           <div className="rounded-xl border border-border bg-card p-4">
             <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
               <TrendingUp className="w-4.5 h-4.5 text-primary" /> Atividade
