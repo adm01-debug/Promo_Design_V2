@@ -105,7 +105,7 @@ const MagicUpStyles = () => {
   const formReady = Boolean(form.slug && form.name && form.prompt.trim().length >= 3 && !slugError);
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-2">
           <Palette className="w-4 h-4 text-primary" />
@@ -116,7 +116,7 @@ const MagicUpStyles = () => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+      <div className="relative flex-1 overflow-y-auto p-4 space-y-6">
         {/* Form de criação / edição */}
         <form
           onSubmit={editing ? handleUpdate : handleCreate}

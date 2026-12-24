@@ -163,7 +163,20 @@
     --status-entregue: 152 55% 27%;
     --status-concluida: 152 55% 27%;
     --status-cancelada: 0 72% 41%;
+
+    --app-topbar: 8.5rem;
+    --app-sidebar: 15rem;
   }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --app-topbar: 4rem;
+  }
+}
+
+[data-sidebar="collapsed"] {
+  --app-sidebar: 4rem;
 }
 
 @layer base {
