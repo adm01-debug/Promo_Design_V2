@@ -16,6 +16,7 @@ import {
   Check,
 } from "lucide-react";
 import { toast } from "sonner";
+import { formatBytes } from "@/lib/format";
 import { getAssetSignedUrl, type Asset } from "../hooks/use-assets";
 
 interface Props {
@@ -27,17 +28,6 @@ interface Props {
   onOpenDetails: () => void;
 }
 
-function formatBytes(bytes: number | null): string {
-  if (!bytes) return "—";
-  const units = ["B", "KB", "MB", "GB"];
-  let i = 0;
-  let v = bytes;
-  while (v >= 1024 && i < units.length - 1) {
-    v /= 1024;
-    i++;
-  }
-  return `${v.toFixed(v >= 10 ? 0 : 1)} ${units[i]}`;
-}
 
 export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetails }: Props) {
   const [url, setUrl] = useState<string | null>(null);
