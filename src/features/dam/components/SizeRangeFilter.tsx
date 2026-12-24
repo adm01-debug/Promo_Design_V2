@@ -12,7 +12,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Badge } from "@/components/ui/badge";
 
 import { type CustomSizeRange, type SizeUnit } from "../lib/dam-constants";
 import { formatBytes } from "@/lib/format";
@@ -124,12 +123,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
         >
           <HardDrive className="w-4.5 h-4.5 mr-1.5" />
           {value ? (
-            <span className="flex items-center gap-1.5">
-              <span className="text-xs">{activeLabel}</span>
-              <Badge variant="secondary" className="h-5 px-2 text-caption">
-                custom
-              </Badge>
-            </span>
+            <span className="text-xs">{activeLabel}</span>
           ) : (
             <span className="text-xs">Personalizado…</span>
           )}

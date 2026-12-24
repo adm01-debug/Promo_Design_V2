@@ -303,8 +303,8 @@ const AuditEventDetailPage = () => {
                       <Link
                         to={`/audit/event/${h.id}`}
                         className={cn(
-                          "flex items-center gap-3 py-2 px-2 -mx-2 rounded hover:bg-accent transition-colors",
-                          isCurrent && "bg-accent/50 pointer-events-none",
+                          "flex items-center gap-3 py-2 px-2 -mx-2 rounded hover:bg-muted transition-colors",
+                          isCurrent && "bg-primary/10 pointer-events-none",
                         )}
                         aria-current={isCurrent ? "page" : undefined}
                       >

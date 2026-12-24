@@ -338,8 +338,8 @@ export function AssetPicker(props: AssetPickerProps) {
                     key={a.id}
                     onClick={() => handlePick(a)}
                     className={cn(
-                      "flex items-center gap-3 p-2 rounded-md hover:bg-accent text-left transition-colors",
-                      isSelected && "bg-accent",
+                      "flex items-center gap-3 p-2 rounded-md hover:bg-muted text-left transition-colors",
+                      isSelected && "bg-primary/10",
                     )}
                   >
                     <AssetThumbnail asset={a} className="w-12 h-12 rounded-md shrink-0" />

@@ -172,7 +172,7 @@ export function useDamFilters() {
     let customSize: CustomSizeRange | null = null;
     const minUrl = Number(params.get("sizeMin"));
     const maxUrl = Number(params.get("sizeMax"));
-    if (minUrl >= 0 || maxUrl >= 0) {
+    if (params.get("sizeMin") || params.get("sizeMax")) {
       const unit = params.get("sizeUnit") === "KB" ? "KB" : "MB";
       const factor = unit === "KB" ? 1024 : 1024 * 1024;
       customSize = {
@@ -186,7 +186,10 @@ export function useDamFilters() {
       const customLs = readLS(CUSTOM_SIZE_KEY);
       if (customLs) {
         try {
-          customSize = JSON.parse(customLs);
+          const parsed = JSON.parse(customLs) as CustomSizeRange | null;
+          if (parsed && (parsed.minBytes != null || parsed.maxBytes != null)) {
+            customSize = parsed;
+          }
         } catch {
           // ignore parse errors — corrupt LS value falls back to null
         }
