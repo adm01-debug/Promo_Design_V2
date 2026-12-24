@@ -188,7 +188,7 @@ const ServiceOrderDashboard = () => {
                 Nenhuma OS registrada
               </p>
             ) : (
-              <ResponsiveContainer width="100%" height={200}>
+              <ResponsiveContainer width="100%" height={240}>
                 <PieChart>
                   <Pie
                     data={metrics.statusPieData}
@@ -210,7 +210,7 @@ const ServiceOrderDashboard = () => {
                   <Tooltip content={<CustomTooltip />} />
                   <Legend
                     verticalAlign="bottom"
-                    height={36}
+                    wrapperStyle={{ paddingTop: 8 }}
                     formatter={(value: string) => (
                       <span className="text-xs text-muted-foreground">{value}</span>
                     )}

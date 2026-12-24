@@ -122,7 +122,7 @@ const DashboardWidgetsPage = () => {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{meta.label}</p>
-                    <p className="text-xs text-muted-foreground truncate">{meta.description}</p>
+                    <p className="text-xs text-muted-foreground sm:truncate">{meta.description}</p>
                   </div>
                   <div className="flex items-center gap-1">
                     <Button

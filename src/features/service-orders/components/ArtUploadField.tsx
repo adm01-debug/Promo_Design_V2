@@ -55,7 +55,7 @@ const ArtUploadField = ({
   };
 
   return (
-    <div className="col-span-2">
+    <div className="md:col-span-2">
       <div className="flex items-center justify-between mb-2">
         <Label className="text-xs text-muted-foreground">Arquivo da Arte</Label>
         {onPickFromDam && !artFileDataUrl && !artFile && (
