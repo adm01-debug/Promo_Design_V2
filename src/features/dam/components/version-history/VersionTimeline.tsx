@@ -190,7 +190,7 @@ className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-defau
                             </div>
                             <VersionDescription description={v.description} />
                           </div>
-                        </Button>
+                        </button>
                         <CopyVersionLinkButton asset={v} />
                       </div>
                     </div>
@@ -203,7 +203,7 @@ className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-defau
       </ol>
     </div>
   );
-}</button> useMemo } from "react";
+} from "react";
 import { History } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
