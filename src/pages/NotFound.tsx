@@ -28,7 +28,7 @@ const NotFound = () => {
           animate={{ scale: 1, opacity: 1 }}
           className="mb-6"
         >
-          <span className="text-4xl font-display font-bold text-gradient-primary leading-10 select-none">
+          <span className="text-4xl font-display font-semibold text-gradient-primary leading-10 select-none">
             404
           </span>
         </motion.div>
@@ -37,7 +37,7 @@ const NotFound = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="text-2xl font-display font-bold text-foreground mb-2"
+          className="text-2xl font-display font-semibold text-foreground mb-2"
         >
           Página não encontrada
         </motion.h1>

@@ -112,7 +112,7 @@ const MagicUpStyles = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Estilos — Magic Up
           </h1>
- <span className="text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {styles.length}
           </span>
         </div>
@@ -267,7 +267,7 @@ const MagicUpStyles = () => {
                       >
                         {style.name}
                       </h3>
- <p className="text-caption text-muted-foreground">/{style.slug}</p>
+                      <p className="text-caption text-muted-foreground">/{style.slug}</p>
                     </div>
                   </div>
                   <div className="flex gap-1 shrink-0">
@@ -297,7 +297,7 @@ const MagicUpStyles = () => {
                     </Button>
                   </div>
                 </div>
- <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
                   {style.prompt}
                 </p>
                 <Button
@@ -332,9 +332,7 @@ const MagicUpStyles = () => {
                 >
                   <span className="block text-xl">{s.emoji}</span>
                   <span className="block text-xs text-muted-foreground mt-1">{s.label}</span>
- <span className="block text-caption text-muted-foreground/60">
-                    /{s.id}
-                  </span>
+                  <span className="block text-caption text-muted-foreground/60">/{s.id}</span>
                 </div>
               ))}
             </div>

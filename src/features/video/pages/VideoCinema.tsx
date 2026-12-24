@@ -140,7 +140,7 @@ const VideoCinema = () => {
         <div className="flex items-center gap-2 sm:gap-3">
           <Film className="w-4 h-4 text-primary" />
           <h1 className="text-title-sm font-display font-semibold text-foreground">Cinema Mode</h1>
- <span className="text-caption text-muted-foreground bg-muted px-1 lg:px-2 lg:py-0.5 leading-[14px] lg:leading-4 rounded border border-border">
+          <span className="text-caption text-muted-foreground bg-muted px-1 lg:px-2 lg:py-0.5 leading-[14px] lg:leading-4 rounded border border-border">
             Color Grading & Iluminação
           </span>
         </div>
@@ -214,10 +214,10 @@ const VideoCinema = () => {
                         transition={{ duration: 0.5 }}
                       >
                         <Film className="w-16 h-16 text-white/40 mx-auto mb-4" />
-                        <h2 className="text-2xl font-bold text-white/90 mb-1">
+                        <h2 className="text-2xl font-semibold text-white/90 mb-1">
                           {selectedPreset.label}
                         </h2>
- <p className="text-sm text-white/50 ">Preview cinematográfico</p>
+                        <p className="text-sm text-white/50 ">Preview cinematográfico</p>
                       </motion.div>
                     </div>
                   </div>
@@ -276,7 +276,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <Sparkles className="w-3.5 h-3.5 text-primary" />
- <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Color Grading
                 </h3>
               </div>
@@ -310,7 +310,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
- <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Ajustes Manuais
                 </h3>
               </div>
@@ -361,9 +361,9 @@ const VideoCinema = () => {
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-1.5">
                         <ctrl.icon className="w-3 h-3 text-muted-foreground" />
- <span className="text-caption text-foreground">{ctrl.label}</span>
+                        <span className="text-caption text-foreground">{ctrl.label}</span>
                       </div>
- <span className="text-caption text-primary">{ctrl.value}</span>
+                      <span className="text-caption text-primary">{ctrl.value}</span>
                     </div>
                     <Slider
                       value={[ctrl.value]}
@@ -385,7 +385,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <Sun className="w-3.5 h-3.5 text-primary" />
- <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Iluminação
                 </h3>
               </div>
@@ -416,7 +416,7 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-1.5 mb-3">
                 <Eye className="w-3.5 h-3.5 text-primary" />
- <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Efeitos
                 </h3>
               </div>

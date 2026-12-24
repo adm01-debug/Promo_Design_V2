@@ -57,10 +57,8 @@ export function MotionPresetPicker({
   return (
     <div className={cn("space-y-3", className)}>
       <div className="flex items-center justify-between gap-2">
- <p className="text-xs uppercase tracking-wider text-muted-foreground">
-          Movimentos
-        </p>
- <span className="text-caption tabular-nums text-muted-foreground">
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">Movimentos</p>
+        <span className="text-caption tabular-nums text-muted-foreground">
           {selected.size}/{maxSelected}
         </span>
       </div>
@@ -92,7 +90,7 @@ export function MotionPresetPicker({
         )}
         {groups.map(({ group, presets }) => (
           <div key={group}>
- <p className="mb-1.5 text-caption uppercase tracking-wider text-muted-foreground">
+            <p className="mb-1.5 text-caption uppercase tracking-wider text-muted-foreground">
               {MOTION_PRESET_GROUP_LABELS[group]}
             </p>
             <div className="grid grid-cols-2 gap-2">

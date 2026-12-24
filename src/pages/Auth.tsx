@@ -109,11 +109,11 @@ const Auth = () => {
             <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
               <Layers className="w-6 h-6 text-primary-foreground" aria-hidden="true" />
             </div>
-            <span className="text-xl font-display font-bold text-foreground">Promo Design</span>
+            <span className="text-xl font-display font-semibold text-foreground">Promo Design</span>
           </div>
 
           <div>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            <h1 className="text-2xl sm:text-3xl font-display font-semibold text-foreground">
               {headingText[mode]}
             </h1>
             <p className="text-sm text-foreground/60 mt-1" id="auth-description">

@@ -100,7 +100,7 @@ const MagicUpJobs = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Fila de Jobs — Magic Up
           </h1>
- <span className="text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {filtered.length} de {jobs.length}
           </span>
         </div>
@@ -119,7 +119,7 @@ const MagicUpJobs = () => {
                   : "border-border bg-card hover:border-primary/30"
               }`}
             >
-              <p className="text-base font-bold text-foreground">{counts[s]}</p>
+              <p className="text-base font-semibold text-foreground">{counts[s]}</p>
               <p className="text-caption text-muted-foreground">
                 {STATUS_FILTERS.find((f) => f.value === s)?.label}
               </p>

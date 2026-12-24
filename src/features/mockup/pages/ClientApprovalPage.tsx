@@ -194,7 +194,7 @@ const ClientApprovalPage = () => {
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             Aprovação segura de mockup
           </div>
-          <h1 className="text-2xl font-display font-bold text-foreground">
+          <h1 className="text-2xl font-display font-semibold text-foreground">
             {data?.mockup?.name ?? "Aprovação de mockup"}
           </h1>
           {data?.mockup?.product_name && (
@@ -269,7 +269,7 @@ const ClientApprovalPage = () => {
           <>
             <div className="bg-card border border-border rounded-xl overflow-hidden shadow-card">
               <div className="flex items-center justify-between px-4 py-2 border-b border-border">
- <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+                <span className="text-xs text-muted-foreground flex items-center gap-1.5">
                   <Package className="w-3.5 h-3.5" aria-hidden="true" />
                   Arte{data.mockup.product_name ? ` ${data.mockup.product_name}` : " do mockup"}
                 </span>
@@ -284,7 +284,7 @@ const ClientApprovalPage = () => {
                     <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
                   </Button>
                   <span
- className="text-xs text-muted-foreground w-10 text-center"
+                    className="text-xs text-muted-foreground w-10 text-center"
                     aria-live="polite"
                   >
                     {zoom}%
@@ -392,7 +392,7 @@ const ClientApprovalPage = () => {
                 </div>
                 {/* Fora do quadro escalado: o texto da validade não encolhe no celular. */}
                 {data.expires_at && (
- <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-caption text-muted-foreground flex items-center gap-1">
+                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-caption text-muted-foreground flex items-center gap-1">
                     <Clock className="w-3 h-3" aria-hidden="true" />
                     Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
                   </span>

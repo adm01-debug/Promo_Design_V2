@@ -57,13 +57,13 @@ const CharacterCreator = ({
     className="p-6 max-w-3xl mx-auto w-full space-y-6"
   >
     <div>
-      <h2 className="text-lg font-bold text-foreground mb-1">Criar Novo Personagem</h2>
+      <h2 className="text-lg font-semibold text-foreground mb-1">Criar Novo Personagem</h2>
       <p className="text-xs text-muted-foreground">
         Defina a identidade visual do personagem que aparecerá com seus produtos
       </p>
     </div>
     <div>
- <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Nome do Personagem
       </label>
       <Input
@@ -74,7 +74,7 @@ const CharacterCreator = ({
       />
     </div>
     <div>
- <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Estilo Visual
       </label>
       <div className="grid grid-cols-3 gap-2">
@@ -92,7 +92,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
- <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Traços de Personalidade
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -108,7 +108,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
- <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Figurinos
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -124,7 +124,7 @@ const CharacterCreator = ({
       </div>
     </div>
     <div>
- <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+      <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
         Poses com Produto
       </label>
       <div className="flex gap-1.5 flex-wrap">
@@ -141,10 +141,10 @@ const CharacterCreator = ({
     </div>
     <div>
       <div className="flex items-center justify-between mb-2">
- <label className="text-caption text-muted-foreground uppercase tracking-wider">
+        <label className="text-caption text-muted-foreground uppercase tracking-wider">
           Consistência do Personagem
         </label>
- <span className="text-caption text-primary">{consistency}%</span>
+        <span className="text-caption text-primary">{consistency}%</span>
       </div>
       <Slider
         value={[consistency]}

@@ -116,9 +116,7 @@ const FrameAnchorsPicker = ({
   className,
 }: FrameAnchorsPickerProps) => (
   <div className={className}>
- <p className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">
-      Âncoras de Frame
-    </p>
+    <p className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">Âncoras de Frame</p>
     <div className="space-y-3 rounded-xl border border-border bg-surface-2/40 p-3">
       <FrameField
         label="Primeiro frame"

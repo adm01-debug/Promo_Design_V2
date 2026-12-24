@@ -254,7 +254,7 @@ export function HealthDashboardPanel() {
               <div className="flex items-center gap-3">
                 <OverallIcon className={`h-8 w-8 ${LEVEL_META[overall].color}`} />
                 <div>
-                  <div className="text-2xl font-bold font-mono">
+                  <div className="text-2xl font-semibold font-mono">
                     {score}
                     <span className="text-sm text-muted-foreground">/100</span>
                   </div>

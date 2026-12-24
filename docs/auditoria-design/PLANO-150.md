@@ -871,7 +871,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 10. Na tela, em 1366 px: em /mockup/editor e /magicup/generate só SKU, atalho, código e link usam JetBrains Mono; em /mockup/service-orders só o número da OS; nenhum rótulo de campo com essa letra. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' '\bfont-mono\b' src/features/magic-up src/features/video src/features/mockup src/features/dashboard | wc -l` devolve hoje `227` e deve devolver `10`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e052"></a>
 

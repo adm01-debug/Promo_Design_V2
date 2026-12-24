@@ -138,7 +138,7 @@ const MockupCompare = () => {
     <div className="p-6 max-w-6xl mx-auto">
       <div className="flex items-center gap-2 mb-6">
         <GitCompareArrows className="w-5 h-5 text-primary" />
-        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">
+        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
           Comparador de Mockups
         </h1>
       </div>

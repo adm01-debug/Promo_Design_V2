@@ -226,10 +226,7 @@ export function MaintenancePanel() {
                       <Icon className={`h-3.5 w-3.5 shrink-0 ${meta.className}`} />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <Badge
-                            variant="outline"
-                            className="text-caption uppercase font-mono h-4 px-1"
-                          >
+                          <Badge variant="outline" className="text-caption uppercase h-4 px-1">
                             {run.source}
                           </Badge>
                           <span className="text-muted-foreground">
@@ -248,7 +245,7 @@ export function MaintenancePanel() {
                         )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0 font-mono text-caption">
+                    <div className="flex items-center gap-2 shrink-0 text-caption">
                       <span className="text-muted-foreground">
                         {total.toLocaleString("pt-BR")} rem.
                       </span>

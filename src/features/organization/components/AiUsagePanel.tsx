@@ -93,7 +93,7 @@ export function AiUsagePanel({ organizationId }: Props) {
             <div className="flex items-center gap-1.5 text-caption uppercase tracking-wider text-muted-foreground font-mono">
               <Coins className="w-3 h-3" aria-hidden="true" /> Gasto
             </div>
-            <div className="mt-1 text-lg font-bold font-display text-foreground tabular-nums">
+            <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
               {currency(data.totalCost)}
             </div>
           </div>
@@ -101,7 +101,7 @@ export function AiUsagePanel({ organizationId }: Props) {
             <div className="flex items-center gap-1.5 text-caption uppercase tracking-wider text-muted-foreground font-mono">
               <Zap className="w-3 h-3" aria-hidden="true" /> Chamadas
             </div>
-            <div className="mt-1 text-lg font-bold font-display text-foreground tabular-nums">
+            <div className="mt-1 text-lg font-semibold font-display text-foreground tabular-nums">
               {compact(data.totalCalls)}
             </div>
           </div>

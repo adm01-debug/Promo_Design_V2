@@ -57,7 +57,7 @@ const DashboardAnalyticsPage = () => {
 
   const header = (
     <header>
-      <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground tracking-tight flex items-center gap-2">
+      <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground tracking-tight flex items-center gap-2">
         <BarChart3 className="w-5 h-5 text-primary" aria-hidden="true" />
         Analytics de uso
       </h1>
@@ -129,11 +129,11 @@ const DashboardAnalyticsPage = () => {
         {cards.map((c) => (
           <Card key={c.label}>
             <CardContent className="pt-6">
- <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground ">
+              <div className="flex items-center gap-2 text-caption uppercase tracking-wider text-muted-foreground ">
                 {c.icon}
                 {c.label}
               </div>
-              <div className="mt-1 text-2xl font-bold font-display text-foreground tabular-nums">
+              <div className="mt-1 text-2xl font-semibold font-display text-foreground tabular-nums">
                 {c.value}
                 {c.suffix}
               </div>
@@ -190,7 +190,7 @@ const DashboardAnalyticsPage = () => {
               data.byFeature.slice(0, 6).map((f) => (
                 <div key={f.feature} className="flex items-center justify-between text-sm">
                   <span className="truncate">{f.feature}</span>
- <span className="text-muted-foreground tabular-nums">
+                  <span className="text-muted-foreground tabular-nums">
                     {currency(f.cost)}
                     <span className="text-xs"> · {f.calls}</span>
                   </span>
@@ -212,7 +212,7 @@ const DashboardAnalyticsPage = () => {
               data.byModel.slice(0, 6).map((m) => (
                 <div key={m.model} className="flex items-center justify-between text-sm">
                   <span className="truncate">{m.model}</span>
- <span className="text-muted-foreground tabular-nums">
+                  <span className="text-muted-foreground tabular-nums">
                     {currency(m.cost)}
                     <span className="text-xs"> · {m.calls}</span>
                   </span>

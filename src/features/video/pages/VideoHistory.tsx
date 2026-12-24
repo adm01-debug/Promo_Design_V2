@@ -49,7 +49,7 @@ const VideoHistory = () => {
   return (
     <div className="p-6 max-w-6xl">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-bold mb-1">
+        <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-semibold mb-1">
           Histórico de Vídeos
         </h1>
         <p className="text-sm text-muted-foreground mb-6">
@@ -59,7 +59,7 @@ const VideoHistory = () => {
         {/* Analytics Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div className="rounded-xl border border-border bg-card p-4 flex flex-col justify-center">
-            <p className="text-2xl font-bold text-foreground">{stats.total}</p>
+            <p className="text-2xl font-semibold text-foreground">{stats.total}</p>
             <p className="text-xs text-muted-foreground">Total de Vídeos</p>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
@@ -199,7 +199,7 @@ const VideoHistory = () => {
                     {video.name}
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">
- <span className="text-caption bg-surface-2 px-1.5 py-0.5 rounded border border-border">
+                    <span className="text-caption bg-surface-2 px-1.5 py-0.5 rounded border border-border">
                       {video.aspect_ratio}
                     </span>
                     <span className="text-caption">·</span>

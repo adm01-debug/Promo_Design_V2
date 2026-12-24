@@ -69,9 +69,9 @@
     --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.4);
     --shadow-elevated: 0 8px 40px -8px hsl(0 0% 0% / 0.6);
 
-    --font-display: "Space Grotesk", sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
-    --font-body: "Inter", sans-serif;
+    --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
     --sidebar-background: 240 8% 7%;
     --sidebar-foreground: 240 5% 65%;

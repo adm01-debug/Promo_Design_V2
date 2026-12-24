@@ -243,7 +243,7 @@ export function RetentionSettingsPanel() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, [f.key]: Number.parseInt(e.target.value, 10) }))
                   }
-                  className={`h-9 font-mono ${outOfRange ? "border-destructive" : ""}`}
+                  className={`h-9 ${outOfRange ? "border-destructive" : ""}`}
                 />
                 <p className="text-caption leading-[18px] text-muted-foreground">{f.hint}</p>
               </div>

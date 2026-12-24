@@ -53,7 +53,7 @@ class ModuleErrorBoundary extends Component<Props, State> {
             <AlertTriangle className="w-8 h-8 text-destructive" aria-hidden="true" />
           </div>
           <div className="text-center space-y-1.5 max-w-md">
-            <h2 className="text-lg font-display font-bold text-foreground">
+            <h2 className="text-lg font-display font-semibold text-foreground">
               O módulo <span className="text-primary">{this.props.moduleName}</span> falhou
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">

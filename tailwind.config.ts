@@ -42,9 +42,9 @@ export default {
         glow: "var(--shadow-glow)",
       },
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
-        body: ["Inter", "sans-serif"],
+        sans: ["var(--font-body)"],
+        display: ["var(--font-display)"],
+        mono: ["var(--font-mono)"],
       },
       fontSize: {
         caption: ["0.75rem", { lineHeight: "1rem" }],

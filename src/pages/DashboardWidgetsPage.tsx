@@ -91,7 +91,7 @@ const DashboardWidgetsPage = () => {
   return (
     <div className="container mx-auto max-w-3xl py-6 sm:py-10 px-4 sm:px-6">
       <header className="mb-8">
-        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground tracking-tight">
+        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground tracking-tight">
           Widgets do Dashboard
         </h1>
         <p className="text-muted-foreground mt-2">

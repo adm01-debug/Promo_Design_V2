@@ -34,7 +34,7 @@ export function GeneratedPromptPanel({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
- <p className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
+        <p className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
           <Wand2 className="h-3.5 w-3.5 text-primary" aria-hidden />
           Prompt gerado
         </p>
@@ -71,7 +71,7 @@ export function GeneratedPromptPanel({
         value={value}
         onChange={(e) => onOverrideChange(e.target.value)}
         aria-label="Prompt final de geração de vídeo"
- className="h-32 resize-none "
+        className="h-32 resize-none "
       />
 
       <p className="text-caption leading-[18px] text-muted-foreground">

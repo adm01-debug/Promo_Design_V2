@@ -87,7 +87,7 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
         <div key={axis.label}>
           <div className="flex items-center gap-1.5 mb-2">
             <axis.icon className="w-3.5 h-3.5 text-primary" />
- <h4 className="text-caption text-muted-foreground uppercase tracking-wider">
+            <h4 className="text-caption text-muted-foreground uppercase tracking-wider">
               {axis.label}
             </h4>
           </div>
@@ -111,10 +111,10 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
 
       {/* Preview */}
       <div className="mt-3">
- <h4 className="text-caption text-muted-foreground uppercase tracking-wider mb-1.5">
+        <h4 className="text-caption text-muted-foreground uppercase tracking-wider mb-1.5">
           Prompt Gerado
         </h4>
- <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2.5 border border-border">
+        <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2.5 border border-border">
           {generatedPrompt}
         </p>
       </div>

@@ -84,7 +84,7 @@ export function FailureHeatmapPanel() {
           </div>
           {grid.map((row, dow) => (
             <div key={dow} className="flex items-center gap-1">
-              <span className="w-7 text-caption font-mono text-muted-foreground">{DAYS[dow]}</span>
+              <span className="w-7 text-caption text-muted-foreground">{DAYS[dow]}</span>
               {row.map((n, h) => (
                 <div
                   key={h}

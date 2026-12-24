@@ -90,7 +90,7 @@ const RecipeCard = ({
               </span>
             )}
 
- <span className="text-caption uppercase px-2 py-0.5 rounded bg-surface-2 border border-border text-muted-foreground">
+            <span className="text-caption uppercase px-2 py-0.5 rounded bg-surface-2 border border-border text-muted-foreground">
               {recipe.aspectRatio}
             </span>
           </div>
@@ -109,7 +109,7 @@ const RecipeCard = ({
             ) : null,
           )}
         </div>
- <div className="mt-auto flex flex-wrap items-center gap-x-3 text-caption text-muted-foreground uppercase">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 text-caption text-muted-foreground uppercase">
           <span className="inline-flex items-center gap-1">
             <Film className="w-3 h-3" aria-hidden="true" />
             {styleLabel(recipe.videoStyle)}
@@ -240,7 +240,7 @@ const VideoInspiration = () => {
         </span>
         {popularity && (
           <span
- className="ml-auto text-caption uppercase text-muted-foreground"
+            className="ml-auto text-caption uppercase text-muted-foreground"
             title={`Remixes nos últimos ${popularity.windowDays} dias, por origem`}
           >
             feed {popularity.byOrigin.feed} · sugestão {popularity.byOrigin.clientSuggestion} · link{" "}
