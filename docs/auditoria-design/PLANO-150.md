@@ -1677,7 +1677,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam sem filtro: o seletor mostra Qualquer tamanho, o botão mostra Personalizado… em contorno e o endereço continua /dam. Com 1 a 5 MB aplicado, o seletor lê Personalizado e o botão lê a faixa. Em /audit/event/:id a palavra atual e o identificador têm contraste de 4,5:1 ou mais nos 2 temas. Comando: `rg -o 'bg-accent/50|isSelected && "bg-accent"' src/features | wc -l` devolve hoje `4` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E030, E032
-- Status: [ ]
+- Status: [x]
 
 <a id="e102"></a>
 
