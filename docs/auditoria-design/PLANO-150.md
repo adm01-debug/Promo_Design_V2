@@ -131,7 +131,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812, em /mockup/editor e nas etapas Produto, Área e Canvas de /mockup/new, a barra tem `scrollWidth === clientWidth` e todo botão dela termina antes de 375 px. Em 1366 e 1920 px, sem o selo Todas as vistas aprovadas, as duas barras continuam com uma linha e cerca de 48 px de altura; no editor isso vale também com um produto de 36 letras, cujo nome termina em reticências quando falta espaço. Comando: `grep -hE 'className="h-12 bg-card border-b' src/features/mockup/components/EditorTopBar.tsx src/features/mockup/components/MockupTopBar.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001, E002
-- Status: [ ]
+- Status: [x]
 
 <a id="e006"></a>
 
@@ -179,7 +179,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /clients/:id/brand a 1366 e 1920 px o título ocupa uma linha (cerca de 32 px de altura); a 375 px os cinco botões terminam antes da borda da janela. Em /clients/:id/brand/history a 375 px o ícone do título mede 20x20 px. Comando: `grep -cE 'flex flex-wrap items-(end justify-between gap-4|center gap-2)"' src/features/dam/pages/BrandGuidelinesPage.tsx` devolve hoje `0` e deve devolver `2`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 <a id="e009"></a>
 
@@ -291,7 +291,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/new, passo 3, formato 9:16, a 1366x600: rolando para cima aparece a borda superior da prévia e rolando para baixo aparece Gerar Vídeo inteiro. A 1920x1080 o conjunto continua centralizado na vertical. Comando: `grep -c 'flex-1 flex flex-col items-center justify-center p-8' src/features/video/pages/VideoNew.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E003
-- Status: [ ]
+- Status: [x]
 
 <a id="e016"></a>
 
@@ -307,7 +307,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/new a 1366x768 e 1920x1080, ao entrar no passo 2 o botão Pré-visualizar está inteiro na tela sem rolar e a barra dele termina junto com o painel, sem opções aparecendo por baixo; rolando o painel até o fim, o campo do prompt gerado aparece todo acima dele. Comando: `grep -c 'sticky bottom-0' src/features/video/pages/VideoNew.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E003
-- Status: [ ]
+- Status: [x]
 
 <a id="e017"></a>
 
@@ -355,7 +355,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order e em /mockup/service-order?edit=ID a 375 px, a barra tem `scrollWidth === clientWidth` e o seletor de situação e os quatro botões terminam antes de 375 px. Em 1366 e 1920 px a barra continua numa linha só. Comando: `grep -c 'flex flex-wrap' src/features/service-orders/components/ServiceOrderTopBar.tsx` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E002
-- Status: [ ]
+- Status: [x]
 
 <a id="e020"></a>
 
@@ -549,7 +549,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Nos botões com degradê principal de / e /auth, nos dois temas, o texto tem 4,5:1 ou mais do começo ao fim (calculado: mínimo de 4,68:1 no escuro e 4,55:1 no claro). Comando: `grep -cE -- '--(gradient-(primary|accent)|shadow-glow|glow-[a-z]+): .*[0-9]+ [0-9]+% [0-9]+%' src/index.css` devolve hoje `12` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e032"></a>
 

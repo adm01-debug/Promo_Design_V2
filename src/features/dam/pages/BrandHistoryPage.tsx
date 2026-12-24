@@ -137,7 +137,8 @@ export default function BrandHistoryPage() {
           </BreadcrumbList>
         </Breadcrumb>
         <h1 className="text-xl font-semibold mt-2 flex items-center gap-2">
-          <HistoryIcon className="h-5 w-5" /> Histórico de versões — {client?.name ?? "cliente"}
+          <HistoryIcon className="h-5 w-5 shrink-0" /> Histórico de versões —{" "}
+          {client?.name ?? "cliente"}
         </h1>
         <p className="text-sm text-muted-foreground">
           Cada salvamento cria uma nova revisão. Selecione duas para comparar ou restaure uma
