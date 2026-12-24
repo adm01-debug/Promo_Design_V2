@@ -37,7 +37,7 @@ const MagicUpProductPickerModal = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-8"
+        className="fixed inset-0 bg-black/60 z-overlay flex items-center justify-center p-8"
         onClick={onClose}
       >
         <motion.div
@@ -98,7 +98,7 @@ const MagicUpProductPickerModal = ({
                   <button
                     key={product.id}
                     onClick={() => onSelect(product)}
-                    className="flex flex-col rounded-lg border border-border hover:border-primary/40 overflow-hidden text-left transition-all hover:shadow-glow"
+                    className="flex flex-col rounded-lg border border-border hover:border-primary/40 overflow-hidden text-left transition-all hover:shadow-elevated"
                   >
                     <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
                       <img

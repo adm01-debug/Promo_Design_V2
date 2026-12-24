@@ -16,7 +16,9 @@ const ArchitectureDocs = () => {
         </Button>
         <div className="flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-primary" />
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">Arquitetura do Sistema</h1>
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">
+            Arquitetura do Sistema
+          </h1>
         </div>
       </header>
 

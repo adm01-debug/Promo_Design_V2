@@ -691,7 +691,7 @@ const MockupEditor = () => {
             onMouseLeave={handleMouseUp}
           >
             <div
-              className="relative bg-white rounded-xl border border-border shadow-2xl select-none"
+              className="relative bg-white rounded-xl border border-border shadow-elevated select-none"
               style={{
                 width: VIRTUAL_CANVAS_SIZE,
                 height: VIRTUAL_CANVAS_SIZE,
@@ -718,7 +718,7 @@ const MockupEditor = () => {
               />
               {showGrid && (
                 <div
-                  className="absolute inset-0 pointer-events-none z-[5]"
+                  className="absolute inset-0 pointer-events-none "
                   style={{
                     backgroundImage:
                       "linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px)",
@@ -953,7 +953,7 @@ const MockupEditor = () => {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: 300, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-12 right-0 z-40 lg:relative lg:inset-y-0"
+              className="fixed inset-y-12 right-0 z-floating lg:relative lg:inset-y-0"
             >
               <MockupEditorProvider
                 value={{

@@ -79,7 +79,7 @@ const MockupHistory = () => {
               key={m.id}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-all cursor-pointer shadow-sm hover:shadow-md"
+              className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-all cursor-pointer shadow-card hover:shadow-elevated"
               onClick={() => navigate(`/mockup/new?draft=${m.id}`)}
             >
               <div className="aspect-video bg-muted/30 relative flex items-center justify-center overflow-hidden">

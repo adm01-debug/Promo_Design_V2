@@ -662,7 +662,7 @@ const VideoNew = () => {
                     onOverrideChange={setPromptOverride}
                   />
                 </div>
-                <div className="sticky bottom-0 z-10 -mx-4 border-t border-border bg-background p-4">
+                <div className="sticky bottom-0 z-base -mx-4 border-t border-border bg-background p-4">
                   <Button className="w-full" onClick={() => setStep("preview")}>
                     <Play className="w-4 h-4" />
                     Pré-visualizar
@@ -671,7 +671,7 @@ const VideoNew = () => {
                 <div className="hidden"></div>
                 <div className="flex-1 flex items-center justify-center bg-surface-1 p-8">
                   <div
-                    className={`${ASPECT_PREVIEW[aspectRatio]} max-w-full shrink-0 rounded-lg bg-card border-2 border-border overflow-hidden relative flex flex-col items-center justify-center`}
+                    className={`${ASPECT_PREVIEW[aspectRatio]} max-w-full shrink-0 rounded-lg bg-card border-2 border-border overflow-hidden relative isolate flex flex-col items-center justify-center`}
                   >
                     <VideoPreviewAnimation
                       templateId={creationMode === "template" ? selectedTemplate : "minimal"}
@@ -679,7 +679,7 @@ const VideoNew = () => {
                       productName={selectedProduct.name}
                       characterAvatar={selectedCharacter}
                     />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card via-card/80 to-transparent z-30">
+                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card via-card/80 to-transparent z-floating">
                       <p
                         className="text-xs font-display font-bold text-foreground line-clamp-2"
                         title={selectedProduct.name}
@@ -692,7 +692,7 @@ const VideoNew = () => {
                         <span className="text-caption text-muted-foreground">{duration}s</span>
                       </div>
                     </div>
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-30">
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-floating">
                       <span className="text-[8px] font-mono text-muted-foreground bg-surface-1/80 px-1.5 py-0.5 rounded">
                         {creationMode === "template" ? selectedTemplateMeta?.name : "IA Gen"}
                       </span>
@@ -722,7 +722,7 @@ const VideoNew = () => {
                     productName={selectedProduct.name}
                     characterAvatar={selectedCharacter}
                   />
-                  <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card to-transparent z-30">
+                  <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card to-transparent z-floating">
                     <p className="text-sm font-display font-bold text-foreground">
                       {selectedProduct.name}
                     </p>

@@ -71,7 +71,7 @@ const VideoPreviewAnimation = ({
         <img
           src={productImage}
           alt={productName}
-          className="max-w-[55%] max-h-[50%] object-contain drop-shadow-2xl"
+          className="max-w-[55%] max-h-[50%] object-contain drop-shadow-elevated"
         />
       </div>
     );

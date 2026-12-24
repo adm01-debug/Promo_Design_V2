@@ -63,7 +63,7 @@ export function AssetGridSkeleton({
       data-testid="asset-grid-skeleton"
       className={cn(
         overlay
-          ? "absolute inset-0 z-10 bg-background/60 backdrop-blur-sm pointer-events-none animate-in fade-in duration-150"
+          ? "absolute inset-0 z-base bg-background/60 backdrop-blur-sm pointer-events-none animate-in fade-in duration-150"
           : "w-full",
         className,
       )}

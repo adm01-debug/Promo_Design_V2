@@ -168,14 +168,24 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   const [collapsed, setCollapsedState] = useState(() => (naGaveta ? false : lerRecolhido()));
 
   const [expandedModule, setExpandedModule] = useState<string | null>(() => {
-    const mod = modules.find((m) => itemAtivo(location.pathname, m.children.map((c) => c.path)));
+    const mod = modules.find((m) =>
+      itemAtivo(
+        location.pathname,
+        m.children.map((c) => c.path),
+      ),
+    );
     return mod ? mod.id : null;
   });
   const ativoRef = useRef<HTMLAnchorElement | null>(null);
 
   // Abre o módulo da tela aberta quando a navegação muda de módulo, sem fechar o que a pessoa abriu
   useEffect(() => {
-    const mod = modules.find((m) => itemAtivo(location.pathname, m.children.map((c) => c.path)));
+    const mod = modules.find((m) =>
+      itemAtivo(
+        location.pathname,
+        m.children.map((c) => c.path),
+      ),
+    );
     if (mod) setExpandedModule(mod.id);
   }, [location.pathname]);
 
@@ -284,7 +294,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
       className={`bg-sidebar border-r border-sidebar-border flex flex-col ${
         naGaveta
           ? "relative h-full w-60"
-          : "fixed left-0 top-0 z-40 h-screen touch-none w-[var(--app-sidebar)] transition-[width] duration-200"
+          : "fixed left-0 top-0 z-sidebar h-screen touch-none w-[var(--app-sidebar)] transition-[width] duration-200"
       }`}
       role="navigation"
       aria-label="Barra lateral principal"

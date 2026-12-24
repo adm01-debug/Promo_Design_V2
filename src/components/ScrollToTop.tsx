@@ -35,7 +35,7 @@ const ScrollToTop = () => {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed top-2 right-3 md:top-auto md:bottom-6 md:right-6 z-40 w-10 h-10 rounded-full border border-border bg-card text-foreground shadow-lg flex items-center justify-center hover:bg-accent transition-colors"
+          className="fixed top-2 right-3 md:top-auto md:bottom-6 md:right-6 z-floating w-10 h-10 rounded-full border border-border bg-card text-foreground shadow-elevated flex items-center justify-center hover:bg-accent transition-colors"
           aria-label="Voltar ao topo"
         >
           <ArrowUp className="w-4 h-4" />

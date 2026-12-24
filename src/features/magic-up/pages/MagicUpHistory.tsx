@@ -503,7 +503,7 @@ const MagicUpHistory = () => {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: i * 0.03 }}
-                  className={`rounded-xl border overflow-hidden group cursor-pointer transition-all ${selectedItem?.id === item.id ? "border-primary shadow-glow bg-card" : "border-border bg-card hover:border-primary/40"}`}
+                  className={`rounded-xl border overflow-hidden group cursor-pointer transition-all ${selectedItem?.id === item.id ? "border-primary shadow-elevated bg-card" : "border-border bg-card hover:border-primary/40"}`}
                   onClick={() => setSelectedItem(item)}
                 >
                   <div className="aspect-square bg-surface-2 relative flex items-center justify-center">

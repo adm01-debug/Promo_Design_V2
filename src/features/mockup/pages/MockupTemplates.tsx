@@ -130,7 +130,7 @@ const MockupTemplates = () => {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-all cursor-pointer shadow-sm hover:shadow-md"
+                className="rounded-xl border border-border bg-card overflow-hidden group hover:border-primary/40 transition-all cursor-pointer shadow-card hover:shadow-elevated"
                 onClick={() => handleUse(t.id)}
                 role="button"
                 tabIndex={0}

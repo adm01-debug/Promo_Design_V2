@@ -185,7 +185,7 @@ export default function DamCollectionsPage() {
                       <Button
                         variant="secondary"
                         size="icon"
-                        className="absolute top-2 right-2 z-10 h-7 w-7 bg-background/80 shadow-sm"
+                        className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
                         aria-label={`Remover ${a.name} da coleção`}
                         onClick={() => handleToggleAsset(a)}
                       >
@@ -230,7 +230,7 @@ export default function DamCollectionsPage() {
                         <Button
                           variant="secondary"
                           size="icon"
-                          className="absolute top-2 right-2 z-10 h-7 w-7 bg-background/80 shadow-sm"
+                          className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
                           aria-label={`Adicionar ${a.name} à coleção`}
                           onClick={() => handleToggleAsset(a)}
                           disabled={addAsset.isPending || removeAsset.isPending}
@@ -281,7 +281,7 @@ export default function DamCollectionsPage() {
                   setSelectedId(c.id);
                 }
               }}
-              className="p-5 cursor-pointer hover:shadow-elegant transition-all flex flex-col gap-3"
+              className="p-5 cursor-pointer hover:shadow-elevated transition-all flex flex-col gap-3"
             >
               <div className="flex items-start justify-between">
                 <FolderOpen className="w-8 h-8 text-muted-foreground" />

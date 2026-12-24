@@ -39,7 +39,7 @@ const MockupListItem = ({
       className={cn(
         "group relative flex gap-4 p-4 rounded-xl bg-card border border-border/50",
         "transition-all duration-300 ease-out cursor-pointer",
-        "hover:border-primary/30 hover:shadow-lg",
+        "hover:border-primary/30 hover:shadow-elevated",
       )}
       onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}

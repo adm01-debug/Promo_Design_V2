@@ -306,7 +306,7 @@ export default function DamLibraryPage() {
         <div className={quickPreview.enabled ? "flex gap-4 items-start" : undefined}>
           <div className="flex-1 min-w-0 relative">
             {isFetching && !isLoading && !isPaginating && (
-              <div className="absolute inset-0 bg-background/50 z-10 flex items-center justify-center rounded-lg">
+              <div className="absolute inset-0 bg-background/50 z-base flex items-center justify-center rounded-lg">
                 <Loader2 className="w-8 h-8 animate-spin text-primary" />
               </div>
             )}

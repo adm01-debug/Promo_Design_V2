@@ -140,7 +140,12 @@ export function generateServiceOrderPdf(form: PdfFormData, logoDataUrl?: string)
 
   doc.setFont("helvetica", "bold");
   doc.setTextColor(...GREEN);
-  doc.text(`ENTREGA: ${val(form.deliveryDate) === "—" ? "—" : formatDateBr(form.deliveryDate)}`, pw - m - 4, y + 14, { align: "right" });
+  doc.text(
+    `ENTREGA: ${val(form.deliveryDate) === "—" ? "—" : formatDateBr(form.deliveryDate)}`,
+    pw - m - 4,
+    y + 14,
+    { align: "right" },
+  );
 
   doc.setTextColor(0);
   doc.setFont("helvetica", "normal");

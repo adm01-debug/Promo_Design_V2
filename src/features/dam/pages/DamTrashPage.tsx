@@ -183,7 +183,7 @@ export default function DamTrashPage() {
                     checked={selectedIds.has(a.id)}
                     onCheckedChange={() => toggleOne(a.id)}
                     aria-label={`Selecionar ${a.name}`}
-                    className="absolute top-2 left-2 z-10 bg-background/80"
+                    className="absolute top-2 left-2 z-base bg-background/80"
                   />
                 )}
                 <AssetCard asset={a} onClick={() => setDetail(a)} />
