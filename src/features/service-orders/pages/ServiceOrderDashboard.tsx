@@ -342,7 +342,10 @@ const ServiceOrderDashboard = () => {
                         onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
                       >
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-semibold text-foreground truncate">
+                          <p
+                            className="text-xs font-semibold text-foreground truncate"
+                            title={o.productName}
+                          >
                             {o.productName}
                           </p>
                           <p className="text-caption leading-[18px] text-muted-foreground">

@@ -53,7 +53,7 @@ export function ClientSelector({
         </SelectTrigger>
         <SelectContent>
           <SelectItem value={NONE_VALUE} className="text-xs">
-            Sem cliente (usar padrão da organização)
+            Padrão da organização
           </SelectItem>
           {clients.map((c) => (
             <SelectItem key={c.id} value={c.id} className="text-xs">

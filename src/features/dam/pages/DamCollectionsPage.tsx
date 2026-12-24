@@ -312,7 +312,9 @@ export default function DamCollectionsPage() {
                 )}
               </div>
               <div>
-                <div className="font-medium truncate">{c.name}</div>
+                <div className="font-medium line-clamp-2" title={c.name}>
+                  {c.name}
+                </div>
                 {c.description && (
                   <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{c.description}</p>
                 )}
