@@ -186,7 +186,7 @@ const VideoMoodboard = () => {
                   onClick={() => setSelectedTone(tone.value)}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
                     selectedTone === tone.value
-                      ? "border-primary bg-primary/10 shadow-lg shadow-primary/10"
+                      ? "border-primary bg-primary/10 "
                       : "border-border hover:border-primary/40"
                   }`}
                 >
@@ -216,7 +216,7 @@ const VideoMoodboard = () => {
                   onClick={() => setSelectedMood(mood.value)}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
                     selectedMood === mood.value
-                      ? "border-primary bg-primary/10 shadow-lg shadow-primary/10"
+                      ? "border-primary bg-primary/10 "
                       : "border-border hover:border-primary/40"
                   }`}
                 >

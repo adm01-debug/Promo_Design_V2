@@ -284,7 +284,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
       className={`bg-sidebar border-r border-sidebar-border flex flex-col ${
         naGaveta
           ? "relative h-full w-60"
-          : "fixed left-0 top-0 z-40 h-screen touch-none w-[var(--app-sidebar)] transition-[width] duration-200"
+          : "fixed left-0 top-0 z-sidebar h-screen touch-none w-[var(--app-sidebar)] transition-[width] duration-200"
       }`}
       role="navigation"
       aria-label="Barra lateral principal"

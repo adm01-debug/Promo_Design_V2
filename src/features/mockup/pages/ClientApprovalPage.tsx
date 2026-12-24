@@ -267,7 +267,7 @@ const ClientApprovalPage = () => {
 
         {data?.mockup && !loading && !error && (
           <>
-            <div className="bg-card border border-border rounded-xl overflow-hidden shadow-sm">
+            <div className="bg-card border border-border rounded-xl overflow-hidden shadow-card">
               <div className="flex items-center justify-between px-4 py-2 border-b border-border">
                 <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
                   <Package className="w-3.5 h-3.5" aria-hidden="true" />
@@ -400,7 +400,7 @@ const ClientApprovalPage = () => {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-5 mt-4 shadow-sm">
+            <div className="bg-card border border-border rounded-xl p-5 mt-4 shadow-card">
               <h2 className="text-sm font-semibold text-foreground mb-3">Sua decisão</h2>
               <Textarea
                 value={note}

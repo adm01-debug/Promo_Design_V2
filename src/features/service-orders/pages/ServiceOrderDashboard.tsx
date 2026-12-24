@@ -66,7 +66,7 @@ const CustomTooltip = ({
 }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-popover border border-border rounded-lg px-3 py-2 shadow-lg text-xs">
+    <div className="bg-popover border border-border rounded-lg px-3 py-2 shadow-elevated text-xs">
       <p className="font-semibold text-foreground mb-1">{payload[0]?.payload?.fullName || label}</p>
       {payload.map((p, i: number) => (
         <p key={i} className="text-muted-foreground">

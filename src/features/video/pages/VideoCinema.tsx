@@ -195,7 +195,7 @@ const VideoCinema = () => {
                       key={`${selectedProduct.id}-${selectedPreset.id}`}
                       src={getProductImageUrl(selectedProduct)}
                       alt={selectedProduct.name}
-                      className="max-w-[60%] max-h-[70%] object-contain drop-shadow-2xl"
+                      className="max-w-[60%] max-h-[70%] object-contain drop-shadow-elevated"
                       initial={{ opacity: 0, scale: 0.85 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.6 }}
@@ -285,7 +285,7 @@ const VideoCinema = () => {
                   <button
                     key={preset.id}
                     onClick={() => applyPreset(preset)}
-                    className={`p-3 rounded-xl border-2 text-left transition-all ${selectedPreset.id === preset.id ? "border-primary bg-primary/10 shadow-lg shadow-primary/10" : "border-border hover:border-primary/40"}`}
+                    className={`p-3 rounded-xl border-2 text-left transition-all ${selectedPreset.id === preset.id ? "border-primary bg-primary/10 " : "border-border hover:border-primary/40"}`}
                   >
                     <div className="flex gap-1 mb-2">
                       {preset.colors.map((c, i) => (

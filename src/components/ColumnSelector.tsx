@@ -131,7 +131,7 @@ export function ColumnSelector({ value, onChange, className }: ColumnSelectorPro
                 {value === opt.value && (
                   <motion.div
                     layoutId="column-selector-bg"
-                    className="absolute inset-1 rounded-md bg-primary shadow-sm"
+                    className="absolute inset-1 rounded-md bg-primary shadow-card"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}

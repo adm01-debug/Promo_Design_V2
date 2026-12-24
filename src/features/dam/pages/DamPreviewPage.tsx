@@ -348,7 +348,7 @@ export default function DamPreviewPage() {
 
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] bg-background flex flex-col">
-      <header className="sticky top-14 md:top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+      <header className="sticky top-14 md:top-0 z-sticky bg-background/80 backdrop-blur-md border-b border-border px-4 md:px-6 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" asChild title="Voltar para a biblioteca (Esc)">
             <Link to={`/dam${queryString}`} aria-label="Voltar para a biblioteca">

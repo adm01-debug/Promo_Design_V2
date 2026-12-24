@@ -41,7 +41,7 @@ const ProjectCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="group relative rounded-xl overflow-hidden bg-card border border-border hover:border-glow shadow-card hover:shadow-glow transition-all duration-300 cursor-pointer"
+      className="group relative rounded-xl overflow-hidden bg-card border border-border hover:border-glow shadow-card hover:shadow-elevated transition-all duration-300 cursor-pointer"
       onClick={handleClick}
     >
       {/* Thumbnail */}

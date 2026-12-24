@@ -261,7 +261,7 @@ const MockupCanvas = ({
         )}
 
         <div
-          className="relative bg-white rounded-xl border border-border shadow-lg select-none"
+          className="relative bg-white rounded-xl border border-border shadow-elevated select-none"
           style={{
             width: CANVAS_SIZE,
             height: CANVAS_SIZE,

@@ -165,7 +165,7 @@ const VideoHistory = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="group rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-all cursor-pointer shadow-sm hover:shadow-md"
+                className="group rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-all cursor-pointer shadow-card hover:shadow-elevated"
               >
                 <div className="aspect-video bg-surface-2 relative flex items-center justify-center overflow-hidden">
                   {video.thumbnail_url ? (

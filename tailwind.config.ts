@@ -20,6 +20,20 @@ export default {
       },
     },
     extend: {
+      zIndex: {
+        base: "10",
+        sticky: "20",
+        sidebar: "30",
+        floating: "40",
+        overlay: "50",
+        toast: "60",
+        tour: "70",
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        elevated: "var(--shadow-elevated)",
+        glow: "var(--shadow-glow)",
+      },
       fontFamily: {
         display: ["Space Grotesk", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],

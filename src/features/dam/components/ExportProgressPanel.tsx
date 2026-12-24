@@ -121,7 +121,7 @@ export function ExportProgressPanel() {
 
   return (
     <Card
-      className="fixed bottom-4 right-4 w-96 max-w-[calc(100vw-2rem)] shadow-xl z-50 border-border bg-background/95 backdrop-blur"
+      className="fixed bottom-4 right-4 w-96 max-w-[calc(100vw-2rem)] shadow-elevated z-floating border-border bg-background/95 backdrop-blur"
       role="region"
       aria-label="Painel de exportações"
     >
