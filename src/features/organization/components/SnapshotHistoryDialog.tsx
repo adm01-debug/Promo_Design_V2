@@ -339,16 +339,13 @@ export function SnapshotHistoryDialog() {
               <PaginationContent>
                 <PaginationItem>
                   <PaginationPrevious
-                    onClick={(e) => {
-                      e.preventDefault();
-                      goToPage(page - 1);
-                    }}
-                    className={page <= 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                    disabled={page <= 1}
+                    onClick={() => goToPage(page - 1)}
                   />
                 </PaginationItem>
                 {paginationWindow[0] > 1 && (
                   <PaginationItem>
-                    <PaginationLink onClick={() => goToPage(1)} className="cursor-pointer">
+                    <PaginationLink onClick={() => goToPage(1)}>
                       1
                     </PaginationLink>
                   </PaginationItem>
@@ -358,7 +355,6 @@ export function SnapshotHistoryDialog() {
                     <PaginationLink
                       isActive={p === page}
                       onClick={() => goToPage(p)}
-                      className="cursor-pointer"
                     >
                       {p}
                     </PaginationLink>
@@ -366,20 +362,15 @@ export function SnapshotHistoryDialog() {
                 ))}
                 {paginationWindow[paginationWindow.length - 1] < totalPages && (
                   <PaginationItem>
-                    <PaginationLink onClick={() => goToPage(totalPages)} className="cursor-pointer">
+                    <PaginationLink onClick={() => goToPage(totalPages)}>
                       {totalPages}
                     </PaginationLink>
                   </PaginationItem>
                 )}
                 <PaginationItem>
                   <PaginationNext
-                    onClick={(e) => {
-                      e.preventDefault();
-                      goToPage(page + 1);
-                    }}
-                    className={
-                      page >= totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"
-                    }
+                    disabled={page >= totalPages}
+                    onClick={() => goToPage(page + 1)}
                   />
                 </PaginationItem>
               </PaginationContent>
