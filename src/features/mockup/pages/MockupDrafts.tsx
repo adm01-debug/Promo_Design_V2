@@ -46,6 +46,7 @@ const MockupDrafts = () => {
     }
   };
 
+
   const dailyDraftData = useMemo(() => {
     const map: Record<string, number> = {};
     const now = new Date();
