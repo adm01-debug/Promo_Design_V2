@@ -45,7 +45,9 @@ const EditorTopBar = ({
         role="banner"
       >
         <div className="flex items-center gap-3">
-          <h1 className="text-sm font-semibold text-foreground">Editor Multivistas</h1>
+          <h1 className="text-title-sm font-display font-semibold text-foreground">
+            Editor Multivistas
+          </h1>
           <span
             className="text-xs text-muted-foreground font-mono"
             aria-label={`Produto: ${productName}`}
