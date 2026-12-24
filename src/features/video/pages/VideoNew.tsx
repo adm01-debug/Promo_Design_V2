@@ -244,7 +244,9 @@ const VideoNew = () => {
                   onClick={() => {
                     if (s === "product" || selectedProduct) setStep(s);
                   }}
-                  className={step === s ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground"}
+                  className={
+                    step === s ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground"
+                  }
                   onClick={() => {
                     if (s === "product" || selectedProduct) setStep(s);
                   }}

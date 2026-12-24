@@ -91,7 +91,12 @@ const CharacterCreator = ({
         aria-labelledby="personagem-estilo-visual"
       >
         {styles.map((style) => (
-          <button
+          <Button
+            key={style.id}
+            variant="outline"
+            onClick={() => setNewStyle(style.id)}
+            aria-pressed={newStyle === style.id}
+            className={`h-auto p-3 rounded-xl border-2 justify-start text-left flex-col items-start ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border"}`}
             key={style.id}
             onClick={() => setNewStyle(style.id)}
             className={`rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
@@ -99,7 +104,7 @@ const CharacterCreator = ({
             <div className="text-2xl mb-1">{style.emoji}</div>
             <div className="text-xs font-semibold text-foreground">{style.label}</div>
             <div className="text-caption text-muted-foreground">{style.desc}</div>
-          </button>
+          </Button>
         ))}
       </div>
     </div>
