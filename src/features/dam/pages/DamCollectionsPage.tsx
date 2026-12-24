@@ -185,7 +185,7 @@ export default function DamCollectionsPage() {
                       <Button
                         variant="secondary"
                         size="icon-sm"
-                     className="absolute top-2 right-2 z-base bg-background/80 shadow-card"rd"
+                     className="absolute top-2 right-2 z-base bg-background/80 shadow-card"
                         aria-label={`Remover ${a.name} da coleção`}
                         onClick={() => handleToggleAsset(a)}
                       >
@@ -230,7 +230,7 @@ export default function DamCollectionsPage() {
                         <Button
                           variant="secondary"
                           size="icon-sm"
-                       className="absolute top-2 right-2 z-base bg-background/80 shadow-card"rd"
+                       className="absolute top-2 right-2 z-base bg-background/80 shadow-card"
                           aria-label={`Adicionar ${a.name} à coleção`}
                           onClick={() => handleToggleAsset(a)}
                           disabled={addAsset.isPending || removeAsset.isPending}
@@ -302,7 +302,7 @@ export default function DamCollectionsPage() {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                   className="text-destructive"ve"
+                   className="text-destructive"
                       aria-label={`Excluir ${c.name}`}
                       onClick={() => handleRemove(c.id, c.name)}
                     >

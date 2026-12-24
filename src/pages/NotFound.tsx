@@ -45,7 +45,7 @@ const NotFound = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="text-muted-foreground mb-8"
+          className="text-muted-foreground mb"
         >
           A rota{" "}
           <code className="font-mono text-primary text-sm bg-muted px-2 py-0.5 rounded">

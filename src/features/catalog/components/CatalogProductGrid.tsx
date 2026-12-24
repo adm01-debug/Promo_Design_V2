@@ -157,7 +157,7 @@ const CatalogProductGrid = ({
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                     className="text-destructive"ve"
+                     className="text-destructive"
                         aria-label={`Excluir ${p.name}`}
                       >
                         <Trash2 className="w-4.5 h-4.5" />

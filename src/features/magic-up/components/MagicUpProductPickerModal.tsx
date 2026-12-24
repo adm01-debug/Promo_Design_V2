@@ -37,7 +37,7 @@ const MagicUpProductPickerModal = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/60 z-overlay flex items-center justify-center p-8"
+        className="fixed inset-0 bg-black/60 z-overlay flex items-center justify-center p"
         onClick={onClose}
       >
         <motion.div

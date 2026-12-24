@@ -170,7 +170,7 @@ const MockupDrafts = () => {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                     className="text-destructive"ve"
+                     className="text-destructive"
                         aria-label={`Excluir rascunho ${draft.name}`}
                         title="Excluir rascunho"
                         onClick={() => setDeleteId(draft.id)}

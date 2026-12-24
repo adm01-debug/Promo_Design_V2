@@ -12,7 +12,7 @@ export const BackButton = () => {
         <Button
           variant="ghost"
           size="icon-sm"
-       className="rounded-full hover:bg-accent hover:text-accent-foreground"nd"
+          className="rounded-full hover:bg-accent hover:text-accent-foreground"
           onClick={() => navigate(-1)}
           aria-label="Voltar para a tela anterior"
         >

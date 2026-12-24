@@ -43,7 +43,7 @@ export function AssetUploadList({
             type="button"
             variant="outline"
             size="xs"
-            
+
             onClick={onResetAllPdfs}
             disabled={needsReset === 0}
             title={
@@ -163,7 +163,7 @@ export function AssetUploadList({
               <Button
                 variant="ghost"
                 size="icon-sm"
-             className="text-muted-foreground hover:text-destructive"ve"
+                className="text-muted-foreground hover:text-destructive"
                 aria-label="Remover arquivo"
                 onClick={() => onRemove(e.id)}
                 disabled={isUploading}

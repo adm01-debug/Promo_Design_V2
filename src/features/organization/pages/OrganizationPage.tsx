@@ -349,7 +349,7 @@ const OrganizationPage = () => {
                           <Button
                             variant="ghost"
                             size="icon-sm"
-                         className="text-muted-foreground hover:text-destructive"ve"
+                            className="text-muted-foreground hover:text-destructive"
                             onClick={() => deleteInvite.mutate(inv.id)}
                             title="Cancelar convite"
                             aria-label="Cancelar convite"

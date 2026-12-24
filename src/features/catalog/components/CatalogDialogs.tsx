@@ -195,7 +195,7 @@ export const CategoryDialog = ({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                 className="text-destructive"ve"
+                    className="text-destructive"
                     aria-label={`Excluir categoria ${c.name}`}
                   >
                     <Trash2 className="w-4.5 h-4.5" />

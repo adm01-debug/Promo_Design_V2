@@ -232,7 +232,7 @@ export function SnapshotHistoryDialog() {
               disabled={query.isFetching}
               title="Recarregar"
               aria-label="Recarregar histórico de snapshots"
-              className="h-8 w-8"
+              className="h-8 w"
             >
               <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
             </Button>

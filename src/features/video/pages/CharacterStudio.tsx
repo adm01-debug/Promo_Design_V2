@@ -436,7 +436,7 @@ const CharacterStudio = () => {
                 key="empty"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex-1 flex flex-col items-center justify-center text-center p-8"
+                className="flex-1 flex flex-col items-center justify-center text-center p"
               >
                 <User className="w-16 h-16 text-muted-foreground mb-4" />
                 <h3 className="text-section font-semibold text-foreground mb-2">
