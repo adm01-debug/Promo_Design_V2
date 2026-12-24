@@ -207,7 +207,7 @@ export function LongRunningTxnsPanel() {
                       </Badge>
                     )}
                     <span className="text-xs font-semibold">{formatDuration(t.duration_ms)}</span>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-caption text-muted-foreground">
                       iniciado{" "}
                       {formatDistanceToNow(parseISO(t.xact_start ?? t.query_start), {
                         addSuffix: true,
@@ -215,7 +215,7 @@ export function LongRunningTxnsPanel() {
                       })}
                     </span>
                   </div>
-                  <pre className="text-[11px] font-mono text-foreground/80 mt-2 line-clamp-3 whitespace-pre-wrap break-all">
+                  <pre className="text-caption font-mono text-foreground/80 mt-2 line-clamp-3 whitespace-pre-wrap break-all">
                     {t.query}
                   </pre>
                 </div>

@@ -414,7 +414,7 @@ function DiffSection({
           <Button
             variant="ghost"
             size="sm"
-            className="h-6 text-[11px]"
+            className="h-6 text-caption"
             onClick={() => onSelectAll(sectionKey, !allSelected)}
           >
             {allSelected ? "Desmarcar todos" : "Marcar todos"}
@@ -453,5 +453,5 @@ function RuleList({ rules, tone }: { rules: string[]; tone: "success" | "destruc
 }
 
 function Empty() {
-  return <div className="text-[11px] text-muted-foreground italic">Nada cadastrado.</div>;
+  return <div className="text-caption text-muted-foreground italic">Nada cadastrado.</div>;
 }

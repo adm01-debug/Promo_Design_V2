@@ -125,7 +125,7 @@ const NotificationItem = ({
           </>
         )}
       </p>
-      <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
+      <p className="text-caption text-muted-foreground mt-0.5 flex items-center gap-1">
         <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
         {getEventLabel(notification)}
       </p>
@@ -326,7 +326,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                     type="button"
                     onClick={() => void fetchNextPage()}
                     disabled={isFetchingNextPage}
-                    className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
                     aria-label="Carregar mais notificações"
                   >
                     {isFetchingNextPage ? (

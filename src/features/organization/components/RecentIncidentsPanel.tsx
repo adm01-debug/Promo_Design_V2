@@ -223,7 +223,7 @@ export function RecentIncidentsPanel() {
                       )}
                     </div>
                     {row.duration_ms != null && (
-                      <span className="text-[11px] text-muted-foreground whitespace-nowrap">
+                      <span className="text-caption text-muted-foreground whitespace-nowrap">
                         {row.duration_ms}ms
                       </span>
                     )}
@@ -266,7 +266,7 @@ export function RecentIncidentsPanel() {
                         </p>
                       )}
                       {row.new_status && (
-                        <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
+                        <p className="text-caption text-muted-foreground mt-0.5 line-clamp-1">
                           {row.new_status}
                         </p>
                       )}
@@ -310,7 +310,7 @@ function StatTile({
 
   return (
     <div className={`p-3 rounded-lg border ${toneClass}`}>
-      <div className="flex items-center gap-2 text-[11px] uppercase tracking-wide opacity-80">
+      <div className="flex items-center gap-2 text-caption uppercase tracking-wide opacity-80">
         <Icon className="h-3.5 w-3.5" />
         {label}
       </div>

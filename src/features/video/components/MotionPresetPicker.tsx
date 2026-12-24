@@ -130,7 +130,7 @@ export function MotionPresetPicker({
                       aria-hidden
                     />
                     <span className="min-w-0">
-                      <span className="block truncate text-[11px] font-semibold text-foreground">
+                      <span className="block truncate text-caption font-semibold text-foreground">
                         {preset.label}
                       </span>
                       <span className="text-caption text-muted-foreground line-clamp-2">

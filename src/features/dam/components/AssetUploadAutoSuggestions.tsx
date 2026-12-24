@@ -23,7 +23,7 @@ export function AssetUploadAutoSuggestions({
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+          <Label className="text-caption font-medium text-muted-foreground uppercase tracking-wider">
             Sugestões automáticas
           </Label>
           <TagCounter count={suggestions.length} max={12} className="h-3.5 px-1 text-[9px]" />

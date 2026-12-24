@@ -461,7 +461,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                     align="start"
                                     className="max-w-md p-0 overflow-hidden"
                                   >
-                                    <div className="px-3 py-2 border-b bg-muted/40 text-[11px] font-medium capitalize">
+                                    <div className="px-3 py-2 border-b bg-muted/40 text-caption font-medium capitalize">
                                       {FIELD_LABELS[f]}
                                     </div>
                                     <div className="grid grid-cols-1 gap-2 p-3 text-xs">
@@ -469,7 +469,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                         <div className="text-caption uppercase tracking-wide text-muted-foreground mb-1">
                                           Antes
                                         </div>
-                                        <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-snug max-h-32 overflow-auto rounded bg-destructive/10 text-destructive p-2">
+                                        <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-snug max-h-32 overflow-auto rounded bg-destructive/10 text-destructive p-2">
                                           {oldStr}
                                         </pre>
                                       </div>
@@ -477,7 +477,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                         <div className="text-caption uppercase tracking-wide text-muted-foreground mb-1">
                                           Depois
                                         </div>
-                                        <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-snug max-h-32 overflow-auto rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 p-2">
+                                        <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-snug max-h-32 overflow-auto rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 p-2">
                                           {newStr}
                                         </pre>
                                       </div>
@@ -490,7 +490,7 @@ export function AssetAuditTrail({ asset }: Props) {
                         </div>
                       )}
                       {e.action === "UPDATE" && e.changed_fields.length === 0 && (
-                        <div className="text-[11px] text-muted-foreground italic">
+                        <div className="text-caption text-muted-foreground italic">
                           Sem mudanças nos campos rastreados
                         </div>
                       )}
@@ -502,7 +502,7 @@ export function AssetAuditTrail({ asset }: Props) {
             {hasMore && (
               <div
                 ref={sentinelRef}
-                className="pt-2 flex flex-col items-center gap-1 text-[11px] text-muted-foreground"
+                className="pt-2 flex flex-col items-center gap-1 text-caption text-muted-foreground"
               >
                 <Button
                   variant="ghost"
@@ -515,7 +515,7 @@ export function AssetAuditTrail({ asset }: Props) {
               </div>
             )}
             {!hasMore && filteredEntries.length > PAGE_SIZE && (
-              <div className="pt-1 text-center text-[11px] text-muted-foreground">
+              <div className="pt-1 text-center text-caption text-muted-foreground">
                 Mostrando todos os {filteredEntries.length} registros
               </div>
             )}

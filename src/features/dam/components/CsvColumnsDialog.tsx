@@ -90,7 +90,7 @@ export function CsvColumnsDialog({ open, onOpenChange, value, assetCount, onConf
           <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={selectDefault}>
             Padrão
           </Button>
-          <span className="ml-auto text-[11px] text-muted-foreground tabular-nums">
+          <span className="ml-auto text-caption text-muted-foreground tabular-nums">
             {selected.size}/{allIds.length}
           </span>
         </div>

@@ -77,7 +77,7 @@ export function BrandAdherenceGauge({
             <BreakdownBar label="Regras" value={result.breakdown.rules} weight={20} />
           </div>
           {result.notes.length > 0 && (
-            <ul className="mt-2 space-y-0.5 text-[11px] text-muted-foreground">
+            <ul className="mt-2 space-y-0.5 text-caption text-muted-foreground">
               {result.notes.slice(0, 3).map((n, i) => (
                 <li key={i} className="leading-snug">
                   • {n}
@@ -94,7 +94,7 @@ export function BrandAdherenceGauge({
 function BreakdownBar({ label, value, weight }: { label: string; value: number; weight: number }) {
   const tone = toneFor(value);
   return (
-    <div className="flex items-center gap-2 text-[11px]">
+    <div className="flex items-center gap-2 text-caption">
       <span className="w-16 text-muted-foreground">{label}</span>
       <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-muted/50">
         <div

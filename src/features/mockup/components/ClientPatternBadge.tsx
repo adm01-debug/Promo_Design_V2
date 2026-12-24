@@ -38,14 +38,14 @@ export function ClientPatternBadge({
     >
       <div className="flex items-center gap-2">
         <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-        <span className="text-[11px] font-medium text-foreground">Padrão do {sourceLabel}</span>
+        <span className="text-caption font-medium text-foreground">Padrão do {sourceLabel}</span>
         <Badge variant="secondary" className="ml-auto gap-1 text-caption">
           <TrendingUp className="h-3 w-3" aria-hidden="true" />
           {pct}%
         </Badge>
       </div>
 
-      <ul className="space-y-0.5 text-[11px] text-muted-foreground">
+      <ul className="space-y-0.5 text-caption text-muted-foreground">
         {recommendation.placement && (
           <li>
             Placement: {formatNumberBr(recommendation.placement.x * 100)}% ×{" "}
@@ -71,13 +71,13 @@ export function ClientPatternBadge({
         <Button
           size="sm"
           variant="default"
-          className="h-7 flex-1 text-[11px]"
+          className="h-7 flex-1 text-caption"
           onClick={() => onApply(recommendation)}
         >
           Usar padrão
         </Button>
         {onDismiss && (
-          <Button size="sm" variant="ghost" className="h-7 text-[11px]" onClick={onDismiss}>
+          <Button size="sm" variant="ghost" className="h-7 text-caption" onClick={onDismiss}>
             Ignorar
           </Button>
         )}

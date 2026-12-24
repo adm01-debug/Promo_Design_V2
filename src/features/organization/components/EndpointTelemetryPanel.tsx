@@ -70,7 +70,7 @@ function DeltaBadge({ delta, invert = false, className }: DeltaBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-medium",
+        "inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-caption font-medium",
         good && "bg-primary/10 text-primary",
         bad && "bg-destructive/10 text-destructive",
         !good && !bad && "bg-muted text-muted-foreground",

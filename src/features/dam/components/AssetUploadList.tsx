@@ -36,7 +36,7 @@ export function AssetUploadList({
     <div className="space-y-4">
       {eligiblePdfs.length >= 2 && (
         <div className="flex items-center justify-between gap-2 px-1">
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             {eligiblePdfs.length} PDFs no lote
           </span>
           <Button
@@ -95,7 +95,7 @@ export function AssetUploadList({
               <div className="text-xs text-muted-foreground">
                 {formatBytes(e.file.size)}
                 {e.status === "uploading" && e.phase && (
-                  <span className="ml-1.5 text-[11px]">{UPLOAD_PHASE_LABELS[e.phase]}</span>
+                  <span className="ml-1.5 text-caption">{UPLOAD_PHASE_LABELS[e.phase]}</span>
                 )}
               </div>
 
@@ -121,8 +121,8 @@ export function AssetUploadList({
 
               {e.kind === "pdf" && e.status !== "done" && e.status !== "uploading" && (
                 <div className="mt-1 space-y-0.5">
-                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-                    <Label htmlFor={`pdf-page-${e.id}`} className="m-0 text-[11px]">
+                  <div className="flex items-center gap-2 text-caption text-muted-foreground">
+                    <Label htmlFor={`pdf-page-${e.id}`} className="m-0 text-caption">
                       Thumb:
                     </Label>
                     <Input

@@ -1049,7 +1049,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/history, /magicup/history e /video/new a 1366 px, todo campo de texto e lista mede 40 px; em /mockup/editor, Textura, Sombra e Marca-d'água são chaves com role="switch" e nome; o comando devolve 10 (arquivo, cor e caixa de etiquetas) Comando: `rg -o '<(input|select|textarea)\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l` devolve hoje `35` e deve devolver `10`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E035
-- Status: [ ]
+- Status: [x]
 
 <a id="e063"></a>
 

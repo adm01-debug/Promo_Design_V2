@@ -292,7 +292,7 @@ export function HealthDashboardPanel() {
                         </Badge>
                       </div>
                       <p
-                        className="text-[11px] text-muted-foreground mt-0.5 truncate"
+                        className="text-caption text-muted-foreground mt-0.5 truncate"
                         title={s.detail}
                       >
                         {s.detail}

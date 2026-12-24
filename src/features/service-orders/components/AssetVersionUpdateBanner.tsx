@@ -49,7 +49,7 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
         <p className="text-sm font-medium text-foreground">
           Nova versão disponível: <span className="font-mono text-primary">v{latest.version}</span>
         </p>
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           Subida {relative} por {shortId(latest.created_by)}
         </p>
       </div>

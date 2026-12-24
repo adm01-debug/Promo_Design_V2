@@ -48,7 +48,7 @@ function VersionPane({ asset, label }: { asset: Asset | null; label: string }) {
           {label}
         </Badge>
         {asset && (
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             v{asset.version} ·{" "}
             {formatDistanceToNow(new Date(asset.created_at), { addSuffix: true, locale: ptBR })}
           </span>
@@ -72,7 +72,7 @@ function VersionPane({ asset, label }: { asset: Asset | null; label: string }) {
         )}
       </div>
       {asset && (
-        <p className="text-[11px] text-muted-foreground truncate" title={asset.name}>
+        <p className="text-caption text-muted-foreground truncate" title={asset.name}>
           {asset.name}
         </p>
       )}

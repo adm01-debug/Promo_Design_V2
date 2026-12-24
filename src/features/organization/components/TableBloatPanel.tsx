@@ -188,7 +188,7 @@ export function TableBloatPanel() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-7 gap-1 px-2 text-[11px]"
+                          className="h-7 gap-1 px-2 text-caption"
                           disabled={analyzing === row.table_name}
                           onClick={() => runAnalyze(row.table_name)}
                           title="Executa ANALYZE nesta tabela (atualiza estatísticas do planner)"
