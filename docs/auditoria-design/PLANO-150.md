@@ -1017,7 +1017,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/prompts e /video/inspiration a 1366 px há no máximo 1 botão de cor cheia visível; em /mockup/approve/:token, Aprovar usa a cor --success com contraste de texto de 4,5:1 ou mais nos dois temas; o comando devolve 5 (só vitrine e boas-vindas) Comando: `rg -U --multiline-dotall -o '<Button\b(?:=\x3e|[^\x3e])*?\b(bg-gradient-|from-primary)' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | grep -c '<Button'` devolve hoje `17` e deve devolver `5`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E034, E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e061"></a>
 
