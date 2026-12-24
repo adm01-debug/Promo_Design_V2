@@ -101,7 +101,10 @@ const ProjectCard = ({
       {/* Info */}
       <div className="p-4">
         <div className="flex items-start justify-between mb-1">
-          <h3 className="font-display font-semibold text-foreground text-sm truncate pr-2" title={title}>
+          <h3
+            className="font-display font-semibold text-foreground text-sm truncate pr-2"
+            title={title}
+          >
             {title}
           </h3>
         </div>

@@ -106,11 +106,17 @@ const MockupHistory = () => {
                 </div>
               </div>
               <div className="p-3">
-                <h3 className="text-sm font-semibold text-foreground line-clamp-2 min-h-10" title={m.name}>
+                <h3
+                  className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
+                  title={m.name}
+                >
                   {m.name}
                 </h3>
                 {m.productName && (
-                  <p className="text-caption leading-[18px] text-primary font-mono mt-1">
+                  <p
+                    className="text-xs text-muted-foreground mt-1 truncate"
+                    title={m.productName ?? undefined}
+                  >
                     {m.productName}
                   </p>
                 )}

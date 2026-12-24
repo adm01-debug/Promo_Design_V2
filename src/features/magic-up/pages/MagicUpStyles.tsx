@@ -259,7 +259,10 @@ const MagicUpStyles = () => {
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-2xl">{style.emoji}</span>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-semibold text-foreground line-clamp-2" title={style.name}>
+                      <h3
+                        className="text-sm font-semibold text-foreground line-clamp-2"
+                        title={style.name}
+                      >
                         {style.name}
                       </h3>
                       <p className="text-caption font-mono text-muted-foreground">/{style.slug}</p>

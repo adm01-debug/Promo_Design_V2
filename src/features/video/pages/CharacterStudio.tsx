@@ -242,7 +242,10 @@ const CharacterStudio = () => {
                   <div className="text-3xl">{char.avatar}</div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-foreground line-clamp-2" title={char.name}>
+                      <span
+                        className="text-xs font-semibold text-foreground line-clamp-2"
+                        title={char.name}
+                      >
                         {char.name}
                       </span>
                       <span

@@ -117,7 +117,10 @@ const MagicUpResultsGrid = ({
           <div className="p-2 bg-card">
             <p className="text-caption font-mono text-center text-muted-foreground">{job.style}</p>
             {job.product_name && (
-              <p className="text-caption text-primary font-mono text-center line-clamp-2 mt-0.5">
+              <p
+                className="text-caption text-primary font-mono text-center line-clamp-2 mt-0.5"
+                title={job.product_name}
+              >
                 {job.product_name}
               </p>
             )}

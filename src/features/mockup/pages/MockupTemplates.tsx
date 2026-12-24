@@ -156,11 +156,17 @@ const MockupTemplates = () => {
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity" />
                 </div>
                 <div className="p-3">
-                  <h3 className="text-sm font-semibold text-foreground line-clamp-2 min-h-10" title={t.name}>
+                  <h3
+                    className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
+                    title={t.name}
+                  >
                     {t.name}
                   </h3>
                   {t.productName && (
-                    <p className="text-caption text-primary font-mono mt-1 truncate">
+                    <p
+                      className="text-xs text-muted-foreground mt-1 truncate"
+                      title={t.productName ?? undefined}
+                    >
                       {t.productName}
                     </p>
                   )}

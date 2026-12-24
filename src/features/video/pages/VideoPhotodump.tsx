@@ -278,7 +278,10 @@ const VideoPhotodump = () => {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-sm font-display font-semibold text-foreground line-clamp-2" title={selectedProduct.name}>
+                    <h3
+                      className="text-sm font-display font-semibold text-foreground line-clamp-2"
+                      title={selectedProduct.name}
+                    >
                       {selectedProduct.name}
                     </h3>
                     <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
@@ -327,7 +330,10 @@ const VideoPhotodump = () => {
                             <span className="text-caption font-semibold text-foreground line-clamp-2">
                               {scenario.label}
                             </span>
-                            <span className="text-[8px] text-muted-foreground block truncate">
+                            <span
+                              className="text-[8px] text-muted-foreground block truncate"
+                              title={scenario.desc}
+                            >
                               {scenario.desc}
                             </span>
                           </div>
