@@ -63,7 +63,7 @@ export function LiveActivityPanel() {
   const qc = useQueryClient();
   const [killing, setKilling] = useState<number | null>(null);
 
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "live_activity"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<LiveActivityResponse>(
@@ -111,7 +111,6 @@ export function LiveActivityPanel() {
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="font-semibold flex items-center gap-2">
           <Activity className="h-4 w-4 shrink-0" /> Atividade em tempo real
-          {isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
         </CardTitle>
         <div className="flex items-center gap-2">
           <span className="text-caption text-muted-foreground">atualiza a cada 5s</span>
@@ -236,11 +235,7 @@ export function LiveActivityPanel() {
                                 onClick={() => killBackend(a.pid, "cancel")}
                                 title="Cancelar query (pg_cancel_backend)"
                               >
-                                {isKilling ? (
-                                  <Loader2 className="h-4 w-4 animate-spin" />
-                                ) : (
-                                  <Ban className="h-4 w-4 shrink-0" />
-                                )}
+                                <Ban className="h-4 w-4 shrink-0" />
                               </Button>
                               <AlertDialog>
                                 <AlertDialogTrigger asChild>

@@ -40,7 +40,7 @@ function relative(ts: string | null): string {
 }
 
 export function TopWritersPanel() {
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "top_writers"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<TopWritersResponse>(
@@ -60,7 +60,6 @@ export function TopWritersPanel() {
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="font-semibold flex items-center gap-2">
           <TrendingUp className="h-4 w-4 shrink-0" /> Top escritores (autovacuum tuning)
-          {isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
         </CardTitle>
       </CardHeader>
       <CardContent>

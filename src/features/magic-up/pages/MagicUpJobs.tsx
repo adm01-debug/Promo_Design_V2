@@ -201,8 +201,8 @@ const MagicUpJobs = () => {
                     {!isFinal(job) && (
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7 text-xs text-muted-foreground shrink-0"
+                        size="xs"
+                        className="text-muted-foreground shrink-0"
                         disabled={cancelJob.isPending}
                         onClick={() => cancelJob.mutate(job.id)}
                       >

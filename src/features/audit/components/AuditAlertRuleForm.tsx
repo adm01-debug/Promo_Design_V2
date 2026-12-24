@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, Plus, Trash2, ChevronDown } from "lucide-react";
+import { Plus, Trash2, ChevronDown } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -236,8 +236,8 @@ export function AuditAlertRuleForm({
             <CollapsibleTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-7 px-2 text-xs gap-2"
+                size="xs"
+                className="gap-2"
                 data-testid="audit-alert-rule-advanced-toggle"
               >
                 <ChevronDown
@@ -305,8 +305,7 @@ export function AuditAlertRuleForm({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
                     onClick={() =>
                       setAdvancedConditions((prev) => prev.filter((_, i) => i !== idx))
                     }
@@ -319,8 +318,8 @@ export function AuditAlertRuleForm({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                className="h-8 gap-2"
+                size="xs"
+                className="gap-2"
                 onClick={() =>
                   setAdvancedConditions((prev) => [...prev, { key: "", op: "contains", value: "" }])
                 }
@@ -414,7 +413,6 @@ export function AuditAlertRuleForm({
             disabled={create.isPending}
             data-testid="audit-alert-rule-submit"
           >
-            {create.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
             Criar regra
           </Button>
         </DialogFooter>

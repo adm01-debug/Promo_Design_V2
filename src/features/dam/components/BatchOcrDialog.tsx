@@ -346,17 +346,8 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
               Fechar
             </Button>
           )}
-          <Button onClick={startBatch} disabled={running || totalToRun === 0}>
-            {running ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" /> Processando…
-              </>
-            ) : (
-              <>
-                <ScanText className="w-4 h-4 " /> Processar{" "}
-                {totalToRun > 0 ? `(${totalToRun})` : ""}
-              </>
-            )}
+          <Button loading={running} onClick={startBatch} disabled={running || totalToRun === 0}>
+            <ScanText className="w-4 h-4" /> Processar {totalToRun > 0 ? `(${totalToRun})` : ""}
           </Button>
         </DialogFooter>
       </DialogContent>

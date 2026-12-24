@@ -25,7 +25,7 @@ const MagicUpResultsGrid = ({
   if (jobsLoading) {
     return (
       <div className="flex flex-col items-center justify-center h-full">
-        <Loader2 className="w-7 h-7 text-primary animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
         <p className="text-xs text-muted-foreground">Carregando gerações…</p>
       </div>
     );
@@ -99,8 +99,8 @@ const MagicUpResultsGrid = ({
                 <DownloadMenu imageUrl={job.result_image_url} fileName={`magicup-${job.id}`} />
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="text-white h-8 w-8 p-0"
+                  size="xs"
+                  className="text-white p-0"
                   aria-label="Copiar link da imagem"
                   onClick={() => {
                     void navigator.clipboard.writeText(job.result_image_url as string);

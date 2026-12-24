@@ -189,9 +189,9 @@ export default function BrandHistoryPage() {
                         )}
                         <Button
                           type="button"
-                          size="sm"
+                          size="xs"
                           variant="ghost"
-                          className="h-6 px-2 text-xs"
+
                           onClick={(e) => {
                             e.stopPropagation();
                             setCompareTo(isCmp ? null : r.id);
@@ -232,11 +232,7 @@ export default function BrandHistoryPage() {
                     onClick={() => onRestore(selectedRow.version)}
                     disabled={restore.isPending}
                   >
-                    {restore.isPending ? (
-                      <Loader2 className=" h-4.5 w-4.5 animate-spin" />
-                    ) : (
-                      <RotateCcw className=" h-4.5 w-4.5" />
-                    )}
+                    <RotateCcw className=" h-4.5 w-4.5" />
                     Restaurar
                   </Button>
                 </div>

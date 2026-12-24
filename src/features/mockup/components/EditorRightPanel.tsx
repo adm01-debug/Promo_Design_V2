@@ -311,11 +311,7 @@ const EditorRightPanel = () => {
             disabled={isLoadingFromDam}
             aria-label="Escolher da biblioteca DAM"
           >
-            {isLoadingFromDam ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" aria-hidden="true" />
-            ) : (
-              <Library className="w-4.5 h-4.5 " aria-hidden="true" />
-            )}
+            <Library className="w-4.5 h-4.5 " aria-hidden="true" />
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
@@ -328,8 +324,8 @@ const EditorRightPanel = () => {
           <div className="flex items-center gap-1 mt-2">
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs flex-1 gap-1"
+              size="xs"
+              className="flex-1 gap-1"
               onClick={() => setShowLogo(!showLogo)}
             >
               {showLogo ? (
@@ -341,8 +337,8 @@ const EditorRightPanel = () => {
             </Button>
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs text-destructive gap-1 flex-1"
+              size="xs"
+              className="text-destructive gap-1 flex-1"
               onClick={() => {
                 setLogoPreview(null);
                 setLogoFile(null);
@@ -363,38 +359,28 @@ const EditorRightPanel = () => {
             <div className="grid grid-cols-[2fr_3fr] gap-2">
               <Button
                 variant="outline"
-                size="sm"
-                className="h-8 px-2 text-xs gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
+                size="xs"
+                className="gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
                 onClick={handleSuggestPlacement}
                 disabled={isSuggestingPlacement || isRemovingBg}
               >
-                {isSuggestingPlacement ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Sparkles className="w-4 h-4 text-primary" />
-                )}{" "}
-                Sugerir
+                <Sparkles className="w-4 h-4 text-primary" /> Sugerir
               </Button>
               <Button
                 variant="secondary"
-                size="sm"
-                className="h-8 px-2 text-xs gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
+                size="xs"
+                className="gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
                 onClick={handleRemoveBg}
                 disabled={isRemovingBg || isSuggestingPlacement}
               >
-                {isRemovingBg ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Sparkles className="w-4 h-4 text-primary" />
-                )}{" "}
-                Limpar Fundo
+                <Sparkles className="w-4 h-4 text-primary" /> Limpar Fundo
               </Button>
             </div>
             {(isSuggestingPlacement || isRemovingBg) && (
               <Button
                 variant="ghost"
-                size="sm"
-                className="w-full h-8 text-caption px-3 gap-2 text-destructive hover:bg-destructive/10"
+                size="xs"
+                className="w-full gap-2 text-destructive hover:bg-destructive/10"
                 onClick={cancelAIRequest}
               >
                 <XCircle className="w-4 h-4 shrink-0" /> Cancelar IA
@@ -414,8 +400,7 @@ const EditorRightPanel = () => {
               </div>
               <Button
                 variant="ghost"
-                size="icon"
-                className="h-5 w-5"
+                size="icon-sm"
                 onClick={() => {
                   setSuggestedPlacement(null);
                   setIsPreviewingAI(false);
@@ -465,8 +450,8 @@ const EditorRightPanel = () => {
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Button
                 variant={isPreviewingAI ? "secondary" : "outline"}
-                size="sm"
-                className="flex-1 h-8 text-caption px-3 gap-2"
+                size="xs"
+                className="flex-1 gap-2"
                 onClick={() => setIsPreviewingAI(!isPreviewingAI)}
               >
                 {isPreviewingAI ? (
@@ -477,8 +462,8 @@ const EditorRightPanel = () => {
                 {isPreviewingAI ? "Ver Atual" : "Ver Sugestão"}
               </Button>
               <Button
-                size="sm"
-                className="flex-1 h-8 text-caption px-3 gap-2 bg-primary hover:bg-primary/90"
+                size="xs"
+                className="flex-1 gap-2 bg-primary hover:bg-primary/90"
                 onClick={applySuggestedPlacement}
               >
                 <Check className="w-4 h-4 shrink-0" /> Aplicar
@@ -507,8 +492,8 @@ const EditorRightPanel = () => {
               <label className="text-caption text-muted-foreground uppercase">Histórico IA</label>
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-8 text-caption px-3"
+                size="xs"
+
                 onClick={clearAISuggestions}
               >
                 Limpar
@@ -636,8 +621,8 @@ const EditorRightPanel = () => {
           </h3>
           <Button
             variant="outline"
-            size="sm"
-            className="h-8 text-caption px-3 gap-2"
+            size="xs"
+            className="gap-2"
             disabled={!logoPreview}
             onClick={() => logoPreview && autoFitLogo(logoPreview)}
           >
@@ -871,12 +856,7 @@ const EditorRightPanel = () => {
             onClick={handleExportPng}
             disabled={isExporting}
           >
-            {isExporting ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" />
-            ) : (
-              <Download className="w-4.5 h-4.5" />
-            )}{" "}
-            Exportar {exportFormat.toUpperCase()}
+            <Download className="w-4.5 h-4.5" /> Exportar {exportFormat.toUpperCase()}
           </Button>
         </div>
       </section>

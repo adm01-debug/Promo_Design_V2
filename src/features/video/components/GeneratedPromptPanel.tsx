@@ -41,9 +41,9 @@ export function GeneratedPromptPanel({
         <div className="flex items-center gap-1">
           {isEdited && (
             <Button
-              size="sm"
+              size="xs"
               variant="ghost"
-              className="h-8 gap-2 text-caption px-3"
+              className="gap-2"
               onClick={() => onOverrideChange(null)}
             >
               <RotateCcw className="h-4 w-4 shrink-0" aria-hidden />
@@ -51,9 +51,9 @@ export function GeneratedPromptPanel({
             </Button>
           )}
           <Button
-            size="sm"
+            size="xs"
             variant="ghost"
-            className="h-8 gap-2 text-caption px-3"
+            className="gap-2"
             onClick={handleCopy}
             aria-label="Copiar prompt"
           >

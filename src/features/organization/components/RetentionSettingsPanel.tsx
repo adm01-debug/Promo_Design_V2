@@ -155,8 +155,8 @@ export function RetentionSettingsPanel() {
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs gap-2"
+              size="xs"
+              className="gap-2"
               disabled={!query.data || mutation.isPending}
               onClick={() => setForm(DEFAULTS)}
               title="Restaurar padrões (180 / 90 / 365)"
@@ -164,32 +164,24 @@ export function RetentionSettingsPanel() {
               <RotateCcw className="h-4 w-4 shrink-0" /> Padrões
             </Button>
             <Button
-              size="sm"
-              className="h-7 text-xs gap-2"
+              size="xs"
+              className="gap-2"
               disabled={!dirty || invalid || mutation.isPending}
               onClick={() => mutation.mutate(form)}
             >
-              {mutation.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Save className="h-4 w-4 shrink-0" />
-              )}
+              <Save className="h-4 w-4 shrink-0" />
               Salvar
             </Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
                   variant="destructive"
-                  size="sm"
-                  className="h-7 text-xs gap-2"
+                  size="xs"
+                  className="gap-2"
                   disabled={cleanupMutation.isPending || !currentOrgId}
                   title="Aplicar retenção desta organização agora"
                 >
-                  {cleanupMutation.isPending ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Trash2 className="h-4 w-4 shrink-0" />
-                  )}
+                  <Trash2 className="h-4 w-4 shrink-0" />
                   Limpar org
                 </Button>
               </AlertDialogTrigger>

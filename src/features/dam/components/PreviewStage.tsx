@@ -203,11 +203,11 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
+                size="xs"
                 onClick={handleCopy}
                 disabled={!url}
                 aria-label="Copiar URL"
-                className="h-8 px-2 text-xs gap-1"
+                className="gap-1"
               >
                 {copied ? <Check className="w-4.5 h-4.5" /> : <LinkIcon className="w-4.5 h-4.5" />}
                 {copied ? "Copiado" : "Copiar"}
@@ -224,11 +224,11 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
+                size="xs"
                 onClick={handleDownload}
                 disabled={!url}
                 aria-label="Baixar arquivo"
-                className="h-8 px-2 text-xs gap-1"
+                className="gap-1"
               >
                 <Download className="w-4.5 h-4.5" />
                 Baixar
@@ -243,10 +243,10 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
+                size="xs"
                 onClick={onOpenDetails}
                 aria-label="Abrir detalhes do asset"
-                className="h-8 px-2 text-xs gap-1"
+                className="gap-1"
               >
                 <Info className="w-4.5 h-4.5" />
                 Detalhes

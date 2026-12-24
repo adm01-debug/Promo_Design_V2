@@ -62,9 +62,9 @@ function MetaRow({
         )}
         {copyable && value && (
           <Button
-            size="icon"
+            size="icon-sm"
             variant="ghost"
-            className="h-6 w-6 shrink-0"
+            className="shrink-0"
             aria-label={`Copiar ${label}`}
             onClick={copy}
           >
@@ -91,15 +91,15 @@ function JsonBlock({ title, value }: { title: string; value: unknown }) {
     <Collapsible open={open} onOpenChange={setOpen}>
       <div className="flex items-center gap-2">
         <CollapsibleTrigger asChild>
-          <Button size="sm" variant="ghost" className="h-7 px-2">
+          <Button size="xs" variant="ghost">
             <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
             <span className="text-xs font-medium">{title}</span>
           </Button>
         </CollapsibleTrigger>
         <Button
-          size="sm"
+          size="xs"
           variant="ghost"
-          className="h-7 px-2 ml-auto"
+          className="ml-auto"
           onClick={copy}
           aria-label={`Copiar JSON ${title}`}
         >
@@ -215,9 +215,9 @@ const AuditEventDetailPage = () => {
               {event.record_id && (
                 <>
                   <Button
-                    size="icon"
+                    size="icon-sm"
                     variant="ghost"
-                    className="h-6 w-6 shrink-0"
+                    className="shrink-0"
                     aria-label="Copiar record id"
                     onClick={() =>
                       event.record_id && navigator.clipboard.writeText(event.record_id)
@@ -225,7 +225,7 @@ const AuditEventDetailPage = () => {
                   >
                     <Copy className="h-4 w-4 shrink-0" />
                   </Button>
-                  <Button asChild size="sm" variant="outline" className="h-7 px-2">
+                  <Button asChild size="xs" variant="outline">
                     <Link to={`/audit?q=${event.record_id}`}>
                       <ExternalLink className="h-4 w-4 shrink-0" />
                       Ver outros eventos

@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { Loader2, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -125,11 +125,7 @@ export function TechniqueMapFormDialog({
               Cancelar
             </Button>
             <Button type="submit" disabled={!canSubmit}>
-              {isSaving ? (
-                <Loader2 className=" h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Save className=" h-4 w-4" aria-hidden="true" />
-              )}
+              <Save className=" h-4 w-4" aria-hidden="true" />
               {editing ? "Salvar mapeamento" : "Criar mapeamento"}
             </Button>
           </DialogFooter>

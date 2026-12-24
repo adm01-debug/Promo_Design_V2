@@ -96,7 +96,7 @@ export function TagFilter({
         </FilterChip>
       ))}
       {selected.length > 0 && (
-        <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => onChange([])}>
+        <Button variant="ghost" size="xs" onClick={() => onChange([])}>
           Limpar
         </Button>
       )}

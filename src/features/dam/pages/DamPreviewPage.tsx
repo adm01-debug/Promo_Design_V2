@@ -411,9 +411,9 @@ export default function DamPreviewPage() {
           </Button>
           <Button
             variant="outline"
-            size="sm"
+            size="xs"
             onClick={handleCopyShareLink}
-            className="h-8 gap-2"
+            className="gap-2"
             disabled={!activeAsset}
           >
             {copied ? (

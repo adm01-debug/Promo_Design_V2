@@ -273,8 +273,7 @@ const MagicUpStyles = () => {
                   <div className="flex gap-1 shrink-0">
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
+                      size="icon-sm"
                       title="Editar"
                       onClick={() => startEdit(style)}
                     >
@@ -283,8 +282,8 @@ const MagicUpStyles = () => {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10"
+                      size="icon-sm"
+                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(style.id, node);
@@ -381,7 +380,6 @@ const MagicUpStyles = () => {
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >
-                {remove.isPending && <Loader2 className="w-4.5 h-4.5 animate-spin" />}
                 Excluir
               </Button>
             </div>

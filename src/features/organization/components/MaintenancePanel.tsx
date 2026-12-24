@@ -170,11 +170,7 @@ export function MaintenancePanel() {
                 disabled={cleanupMutation.isPending || totalPending === 0}
                 className="gap-2"
               >
-                {cleanupMutation.isPending ? (
-                  <Loader2 className="h-4.5 w-4.5 animate-spin" />
-                ) : (
-                  <Trash2 className="h-4.5 w-4.5" />
-                )}
+                <Trash2 className="h-4.5 w-4.5" />
                 Executar limpeza agora
               </Button>
             </AlertDialogTrigger>

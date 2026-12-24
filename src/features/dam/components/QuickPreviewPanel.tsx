@@ -80,7 +80,7 @@ function PanelBody({
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 text-muted-foreground gap-2">
         <div className="w-14 h-14 rounded-lg bg-muted flex items-center justify-center">
-          <ImageIcon className="w-7 h-7" />
+          <ImageIcon className="w-8 h-8" />
         </div>
         <p className="text-sm font-medium">Prévia rápida</p>
         <p className="text-xs max-w-[220px]">
@@ -161,11 +161,11 @@ function PanelBody({
         </div>
         <Button
           variant={pinned ? "default" : "outline"}
-          size="icon"
+          size="icon-sm"
           onClick={onTogglePin}
           aria-label={pinned ? "Desafixar" : "Fixar"}
           title={pinned ? "Desafixar" : "Fixar"}
-          className="h-8 w-8 shrink-0"
+          className="shrink-0"
         >
           {pinned ? <PinOff className="w-4.5 h-4.5" /> : <Pin className="w-4.5 h-4.5" />}
         </Button>

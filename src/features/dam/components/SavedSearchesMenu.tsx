@@ -322,9 +322,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         maxLength={80}
                       />
                       <Button
-                        size="icon"
+                        size="icon-sm"
                         variant="ghost"
-                        className="h-7 w-7"
                         onClick={() => handleRename(s.id)}
                         aria-label="Confirmar"
                       >
@@ -364,9 +363,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                       </button>
                       <div className="flex opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
                         <Button
-                          size="icon"
+                          size="icon-sm"
                           variant="ghost"
-                          className="h-7 w-7"
                           onClick={() => handleTogglePin(s)}
                           aria-label={s.is_pinned ? "Desafixar" : "Fixar"}
                           title={s.is_pinned ? "Desafixar" : "Fixar"}
@@ -378,9 +376,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           )}
                         </Button>
                         <Button
-                          size="icon"
+                          size="icon-sm"
                           variant="ghost"
-                          className="h-7 w-7"
                           onClick={() => {
                             setRenameId(s.id);
                             setRenameValue(s.name);
@@ -391,9 +388,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           <Pencil className="w-4.5 h-4.5" />
                         </Button>
                         <Button
-                          size="icon"
+                          size="icon-sm"
                           variant="ghost"
-                          className="h-7 w-7 text-destructive"
+                          className="text-destructive"
                           onClick={() => setConfirmDeleteId(s.id)}
                           aria-label="Excluir"
                           title="Excluir"

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Clock3, Loader2, RefreshCw, Send } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock3, RefreshCw, Send } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -117,11 +117,7 @@ export function OsWebhookQueueTab() {
         </div>
 
         <Button type="button" variant="outline" onClick={() => refetch()} disabled={isFetching}>
-          {isFetching ? (
-            <Loader2 className=" h-4 w-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <RefreshCw className=" h-4 w-4" aria-hidden="true" />
-          )}
+          <RefreshCw className=" h-4 w-4" aria-hidden="true" />
           Atualizar
         </Button>
       </div>

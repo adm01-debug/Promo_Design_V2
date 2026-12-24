@@ -364,11 +364,7 @@ export default function DamLibraryPage() {
       {hasMore && (
         <div className="flex justify-center pt-6">
           <Button variant="outline" onClick={() => setPage((p) => p + 1)} disabled={isFetching}>
-            {isFetching ? (
-              <Loader2 className="w-4 h-4 animate-spin " />
-            ) : (
-              <ChevronDown className="w-4 h-4 " />
-            )}
+            <ChevronDown className="w-4 h-4 " />
             Carregar mais
           </Button>
         </div>

@@ -40,7 +40,7 @@ export function AuditDiffDialog({ entry, userLabel, onClose }: Props) {
           <div className="text-xs text-muted-foreground flex gap-3 pt-1 items-center flex-wrap">
             <span>{format(new Date(entry.created_at), "dd/MM/yyyy HH:mm:ss")}</span>
             <span className="font-mono">{userLabel || entry.user_id}</span>
-            <Button asChild size="sm" variant="ghost" className="h-7 px-2 ml-auto">
+            <Button asChild size="xs" variant="ghost" className="ml-auto">
               <Link to={`/audit/event/${entry.id}`} onClick={onClose}>
                 <ExternalLink className="h-4.5 w-4.5" />
                 Abrir página completa

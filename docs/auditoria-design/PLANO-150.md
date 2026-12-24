@@ -1001,7 +1001,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/drafts, /clients e /organization a 1366 px, nenhum botão feito com <Button> tem menos de 32 px de altura; em /clients, ao salvar, o botão mantém o texto, mostra o giro e tem aria-busy="true"; com o mouse sobre o botão principal o texto mantém 4,5:1 ou mais nos dois temas (na paleta da E030); em /auth o botão Entrar mantém o degradê com o mouse em cima; em /video/new, durante a geração, "Cancelar geração" continua clicável; o comando devolve 0 Comando: `rg -U --multiline-dotall -o '<Button\b(?:=\x3e|[^\x3e])*?\bh-[4-8]\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | grep -c '<Button'` devolve hoje `199` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e060"></a>
 

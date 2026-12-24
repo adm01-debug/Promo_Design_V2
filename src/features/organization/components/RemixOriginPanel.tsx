@@ -90,9 +90,9 @@ export function RemixOriginPanel() {
             </SelectContent>
           </Select>
           <Button
-            size="sm"
+            size="xs"
             variant="outline"
-            className="h-8 text-xs"
+
             onClick={handleExportCsv}
             disabled={!popularity || popularity.items.length === 0}
           >

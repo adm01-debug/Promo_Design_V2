@@ -210,7 +210,7 @@ const CharacterStudio = () => {
           <span className="text-caption text-muted-foreground">
             {characters.length} {characters.length === 1 ? "personagem" : "personagens"}
           </span>
-          <Button size="sm" className="text-xs gap-2 h-8" onClick={() => setIsCreating(true)}>
+          <Button size="xs" className="gap-2" onClick={() => setIsCreating(true)}>
             <Plus className="w-4.5 h-4.5" /> Novo Personagem
           </Button>
         </div>
@@ -356,8 +356,8 @@ const CharacterStudio = () => {
                   <div className="flex gap-1">
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-8 text-xs gap-1"
+                      size="xs"
+                      className="gap-1"
                       onClick={() => {
                         navigator.clipboard.writeText(generatePrompt(atual));
                         toast.success("Prompt do personagem copiado!");
@@ -367,8 +367,8 @@ const CharacterStudio = () => {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-8 text-xs text-destructive gap-1"
+                      size="xs"
+                      className="text-destructive gap-1"
                       onClick={() => deleteChar(atual.id)}
                     >
                       <Trash2 className="w-4.5 h-4.5" />
@@ -436,7 +436,7 @@ const CharacterStudio = () => {
                 key="empty"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex-1 flex flex-col items-center justify-center text-center p-8"
+                className="flex-1 flex flex-col items-center justify-center text-center p"
               >
                 <User className="w-16 h-16 text-muted-foreground mb-4" />
                 <h3 className="text-section font-semibold text-foreground mb-2">

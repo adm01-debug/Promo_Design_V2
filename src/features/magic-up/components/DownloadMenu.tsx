@@ -92,8 +92,8 @@ const DownloadMenu = ({ imageUrl, fileName = "mockup", fullWidth = false, label 
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          size="sm"
-          className={fullWidth ? "w-full gap-2 text-xs h-8" : "h-8 w-8 p-0"}
+          size={fullWidth ? "xs" : "icon-sm"}
+          className={fullWidth ? "w-full gap-2" : "p-0"}
           aria-label={label ?? "Baixar ou compartilhar mockup"}
         >
           <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
