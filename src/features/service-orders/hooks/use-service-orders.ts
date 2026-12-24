@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from "react";
+import { CheckCircle2, type LucideIcon } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -454,40 +455,24 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
 }
 
 // ─── Status State Machine ──────────────────────────────────
-export const STATUS_CONFIG: Record<OsStatus, { label: string; color: string; bg: string }> = {
-  aberta: {
-    label: "Aberta",
-    color: "text-[hsl(var(--status-aberta))]",
-    bg: "bg-[hsl(var(--status-aberta-bg)/0.15)]",
-  },
-  aprovada: {
-    label: "Aprovada",
-    color: "text-[hsl(var(--status-aprovada))]",
-    bg: "bg-[hsl(var(--status-aprovada-bg)/0.15)]",
-  },
+export const STATUS_CONFIG: Record<
+  OsStatus,
+  { label: string; color: string; bg: string; icon?: LucideIcon }
+> = {
+  aberta: { label: "Aberta", color: "text-status-aberta", bg: "bg-status-aberta/15" },
+  aprovada: { label: "Aprovada", color: "text-status-aprovada", bg: "bg-status-aprovada/15" },
   em_producao: {
     label: "Em Produção",
-    color: "text-[hsl(var(--status-producao))]",
-    bg: "bg-[hsl(var(--status-producao-bg)/0.15)]",
+    color: "text-status-producao",
+    bg: "bg-status-producao/15",
   },
-  pronta: {
-    label: "Pronta",
-    color: "text-[hsl(var(--status-pronta))]",
-    bg: "bg-[hsl(var(--status-pronta-bg)/0.15)]",
-  },
-  entregue: {
-    label: "Entregue",
-    color: "text-[hsl(var(--status-entregue))]",
-    bg: "bg-[hsl(var(--status-entregue-bg)/0.15)]",
-  },
+  pronta: { label: "Pronta", color: "text-status-pronta", bg: "bg-status-pronta/15" },
+  entregue: { label: "Entregue", color: "text-status-entregue", bg: "bg-status-entregue/15" },
   concluida: {
     label: "Concluída",
-    color: "text-[hsl(var(--status-concluida))]",
-    bg: "bg-[hsl(var(--status-concluida-bg)/0.15)]",
+    color: "text-status-concluida",
+    bg: "bg-status-concluida/15",
+    icon: CheckCircle2,
   },
-  cancelada: {
-    label: "Cancelada",
-    color: "text-[hsl(var(--status-cancelada))]",
-    bg: "bg-[hsl(var(--status-cancelada-bg)/0.15)]",
-  },
+  cancelada: { label: "Cancelada", color: "text-status-cancelada", bg: "bg-status-cancelada/15" },
 };

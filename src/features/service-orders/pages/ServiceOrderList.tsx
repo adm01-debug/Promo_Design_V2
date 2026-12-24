@@ -539,8 +539,11 @@ const ServiceOrderList = () => {
                             </span>
                             <Badge
                               variant="outline"
-                              className={`${cfg.bg} ${cfg.color} border-0 text-caption whitespace-nowrap`}
+                              className={`${cfg.bg} ${cfg.color} border-0 text-caption whitespace-nowrap inline-flex items-center`}
                             >
+                              {cfg.icon && (
+                                <cfg.icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                              )}
                               {cfg.label}
                             </Badge>
                           </div>
@@ -565,8 +568,12 @@ const ServiceOrderList = () => {
                               <Calendar className="w-3 h-3" />
                               Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}
                             </span>
-                            {order.deliveryDate && <span>Entrega: {formatDateBr(order.deliveryDate)}</span>}
-                            {order.quantity && <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>}
+                            {order.deliveryDate && (
+                              <span>Entrega: {formatDateBr(order.deliveryDate)}</span>
+                            )}
+                            {order.quantity && (
+                              <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>
+                            )}
                           </div>
                         </div>
 
