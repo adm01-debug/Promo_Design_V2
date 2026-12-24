@@ -277,12 +277,21 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             ref={imgRef}
             src={url}
             alt={asset.name}
+            role="button"
+            tabIndex={0}
+            aria-label={zoom === "fit" ? `Ampliar ${asset.name}` : `Reduzir ${asset.name}`}
             onClick={handleImageClick}
-            className={
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setZoom(zoom === "fit" ? "actual" : "fit");
+              }
+            }}
+            className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               zoom === "fit"
                 ? "max-w-full max-h-full object-contain cursor-zoom-in"
                 : "max-w-none cursor-zoom-out active:cursor-grabbing"
-            }
+            }`}
             style={zoom === "actual" ? { width: "auto", height: "auto" } : undefined}
           />
         ) : (

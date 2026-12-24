@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Clock, Eye, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 interface MockupListItemProps {
   title: string;
@@ -25,12 +25,6 @@ const MockupListItem = ({
 }: MockupListItemProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const navigate = useNavigate();
-
-  const handleClick = () => {
-    if (path) navigate(path);
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, x: -12 }}
@@ -38,10 +32,9 @@ const MockupListItem = ({
       transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.4) }}
       className={cn(
         "group relative flex gap-4 p-4 rounded-xl bg-card border border-border/50",
-        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out cursor-pointer",
+        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out",
         "hover:border-primary/30 hover:shadow-elevated",
       )}
-      onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -64,9 +57,18 @@ const MockupListItem = ({
       <div className="flex-1 min-w-0 flex flex-col justify-between py-1">
         <div className="space-y-1.5">
           <span className="text-xs text-primary uppercase tracking-wider">{category}</span>
-          <h3 className="font-display font-semibold text-foreground line-clamp-1 group-hover:text-primary transition-colors">
-            {title}
-          </h3>
+          {path ? (
+            <Link
+              to={path}
+              className="block font-display font-semibold text-foreground line-clamp-1 group-hover:text-primary transition-colors after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+            >
+              {title}
+            </Link>
+          ) : (
+            <h3 className="font-display font-semibold text-foreground line-clamp-1 group-hover:text-primary transition-colors">
+              {title}
+            </h3>
+          )}
         </div>
         <div className="flex items-center gap-4 text-muted-foreground">
           <span className="flex items-center gap-1.5 text-xs">

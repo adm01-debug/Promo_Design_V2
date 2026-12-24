@@ -139,10 +139,19 @@ const ArtUploadField = ({
         </div>
       ) : (
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Escolher arte"
           onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
-          className="rounded-lg border-2 border-dashed border-border hover:border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center cursor-pointer transition-colors group"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              inputRef.current?.click();
+            }
+          }}
+          className="rounded-lg border-2 border-dashed border-border hover:border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center cursor-pointer transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Upload className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors mb-2" />
           <p className="text-sm text-muted-foreground">Arraste a arte ou clique para selecionar</p>

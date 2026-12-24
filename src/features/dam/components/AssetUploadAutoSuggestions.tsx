@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { TagCounter } from "@/components/ui/tag-counter";
 import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
@@ -42,14 +41,15 @@ export function AssetUploadAutoSuggestions({
       </div>
       <div className="flex flex-wrap gap-1.5">
         {suggestions.map((t) => (
-          <Badge
+          <button
             key={t}
-            variant="outline"
-            className="cursor-pointer hover:bg-primary/5 hover:border-primary/30 transition-colors py-0.5 text-caption font-normal"
+            type="button"
             onClick={() => onAddTag(t)}
+            aria-label={`Adicionar tag ${t}`}
+            className="rounded-md border border-border px-2 py-0.5 text-caption font-normal text-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t}
-          </Badge>
+          </button>
         ))}
       </div>
     </div>

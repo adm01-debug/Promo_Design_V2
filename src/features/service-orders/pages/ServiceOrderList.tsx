@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useEffect, useMemo } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
@@ -521,15 +521,17 @@ const ServiceOrderList = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="bg-card border border-border rounded-xl p-4 hover:border-primary/30 transition-colors group cursor-pointer"
-                      onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
+                      className="group relative bg-card border border-border rounded-xl p-4 hover:border-primary/30 transition-colors"
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-3 mb-1">
-                            <span className="font-mono text-sm font-semibold text-foreground">
+                            <Link
+                              to={`/mockup/service-order?edit=${order.id}`}
+                              className="font-mono text-sm font-semibold text-foreground after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                            >
                               {order.osNumber}
-                            </span>
+                            </Link>
                             <Badge
                               variant="outline"
                               className={`${cfg.bg} ${cfg.color} border-0 text-caption whitespace-nowrap inline-flex items-center`}
