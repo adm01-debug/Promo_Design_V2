@@ -56,7 +56,7 @@ const ServiceOrderTopBar = ({
   };
 
   return (
-    <div className="sticky top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-3 flex items-center justify-between">
+    <div className="sticky top-14 md:top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-3 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <Button
           variant="ghost"
