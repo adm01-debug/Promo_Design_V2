@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +10,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ResultsPagination } from "@/components/ResultsPagination";
-import { LayoutGrid, List, Search, Image as ImageIcon, Check } from "lucide-react";
+import { LayoutGrid, List, Image as ImageIcon, Check } from "lucide-react";
 import { useAssets, MIN_SEARCH_LENGTH, type Asset, type AssetType } from "../hooks/use-assets";
 import { AssetCard } from "./AssetCard";
 import { AssetThumbnail } from "./AssetThumbnail";
@@ -20,6 +19,7 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { useClients } from "@/features/clients/hooks/use-clients";
 import { useDebounce } from "@/hooks/use-debounce";
 import { cn } from "@/lib/utils";
+import { SearchField } from "@/components/SearchField";
 
 /**
  * AssetPicker — modal reutilizável para escolher um (ou vários) asset(s) do DAM.
@@ -227,13 +227,12 @@ export function AssetPicker(props: AssetPickerProps) {
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 items-center">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder="Buscar por nome ou descrição..."
+          <div className="flex-1 min-w-[220px]">
+            <SearchField
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9"
+              onValueChange={setSearch}
+              label="Buscar"
+              placeholder="Buscar por nome ou descrição..."
               autoFocus
             />
             {search.trim().length > 0 && search.trim().length < MIN_SEARCH_LENGTH && (

@@ -1,8 +1,7 @@
 import { useState, useEffect, useDeferredValue } from "react";
 import { motion } from "framer-motion";
-import { Package, Plus, Search, Tag } from "lucide-react";
+import { Package, Plus, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -15,6 +14,7 @@ import { useCatalog, type CatalogProduct } from "@/features/catalog";
 import CatalogAnalytics from "@/features/catalog/components/CatalogAnalytics";
 import CatalogProductGrid from "@/features/catalog/components/CatalogProductGrid";
 import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components/CatalogDialogs";
+import { SearchField } from "@/components/SearchField";
 
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 
@@ -192,15 +192,14 @@ const CatalogPage = () => {
       </motion.div>
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por nome ou SKU..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
-          />
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar por nome ou SKU..."
+          size="sm"
+          className="flex-1"
+        />
         <Select value={catFilter} onValueChange={setCatFilter}>
           <SelectTrigger className="w-48">
             <SelectValue placeholder="Categoria" />

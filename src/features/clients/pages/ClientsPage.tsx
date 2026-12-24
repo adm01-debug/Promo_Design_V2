@@ -26,7 +26,6 @@ import {
 import {
   Users,
   Plus,
-  Search,
   Pencil,
   Trash2,
   Palette,
@@ -48,6 +47,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOverlay";
 import ClientContactsDialog from "../components/ClientContactsDialog";
 import { maskPhoneInput } from "@/lib/format";
+import { SearchField } from "@/components/SearchField";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
@@ -225,15 +225,13 @@ const ClientsPage = () => {
         )}
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          className="pl-9"
-          placeholder="Buscar por nome, empresa ou e-mail…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      <SearchField
+        value={search}
+        onValueChange={(v) => setSearch(v)}
+        label="Buscar"
+        placeholder="Buscar por nome, empresa ou e-mail…"
+        className="max-w-md"
+      />
 
       <Card>
         <CardHeader>

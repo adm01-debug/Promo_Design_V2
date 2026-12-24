@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   History,
-  Search,
   Heart,
   Eye,
   Trash2,
@@ -17,7 +16,6 @@ import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -42,6 +40,7 @@ import {
 } from "recharts";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
+import { SearchField } from "@/components/SearchField";
 
 const CHART_COLORS = [
   "hsl(190, 95%, 55%)",
@@ -339,16 +338,14 @@ const MagicUpHistory = () => {
       {/* Filters */}
       <div className="p-4 border-b border-border space-y-3 shrink-0">
         <div className="flex gap-3">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="Buscar por prompt, produto ou SKU..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-10"
-            />
-          </div>
+          <SearchField
+            value={search}
+            onValueChange={(v) => setSearch(v)}
+            label="Buscar"
+            placeholder="Buscar por prompt, produto ou SKU..."
+            size="sm"
+            className="flex-1"
+          />
           <div className="flex items-center gap-1">
             <Button
               variant={filterFavorites ? "default" : "outline"}

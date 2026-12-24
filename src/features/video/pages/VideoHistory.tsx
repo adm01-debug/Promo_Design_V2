@@ -1,18 +1,6 @@
 import { motion } from "framer-motion";
-import {
-  Video,
-  Search,
-  Clock,
-  Download,
-  Eye,
-  Play,
-  TrendingUp,
-  Film,
-  Trash2,
-  Loader2,
-} from "lucide-react";
+import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { useState } from "react";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
@@ -21,6 +9,7 @@ import { downloadUrl } from "@/lib/utils";
 import { resolveVideoUrl } from "../lib/video-url";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { SearchField } from "@/components/SearchField";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -121,16 +110,13 @@ const VideoHistory = () => {
         </div>
 
         <div className="flex gap-3 mb-6">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="Buscar vídeos..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-10"
-            />
-          </div>
+          <SearchField
+            value={search}
+            onValueChange={(v) => setSearch(v)}
+            label="Buscar"
+            placeholder="Buscar vídeos..."
+            className="flex-1"
+          />
         </div>
 
         {isLoading ? (

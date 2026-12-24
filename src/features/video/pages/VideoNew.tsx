@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import {
   Video,
-  Search,
   Loader2,
   Package,
   Sparkles,
@@ -16,7 +15,6 @@ import {
   Palette,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import EmptyState from "@/components/EmptyState";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
@@ -57,6 +55,7 @@ import {
   getInspirationRecipe,
 } from "@/features/video/lib/inspiration-recipes";
 import { logRemixApplied } from "@/features/video/lib/remix-telemetry";
+import { SearchField } from "@/components/SearchField";
 
 const CHARACTER_DESCRIPTIONS: Record<string, string> = {
   "👩‍💼": "a professional female brand ambassador presenting the product",
@@ -357,19 +356,15 @@ const VideoNew = () => {
                 className="flex-1 flex flex-col overflow-hidden"
               >
                 <div className="p-4 border-b border-border shrink-0">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                    <Input
-                      type="text"
-                      placeholder="Buscar produto por nome ou SKU..."
-                      value={search}
-                      onChange={(e) => {
-                        setSearch(e.target.value);
-                        setPage(0);
-                      }}
-                      className="pl-10"
-                    />
-                  </div>
+                  <SearchField
+                    value={search}
+                    onValueChange={(v) => {
+                      setSearch(v);
+                      setPage(0);
+                    }}
+                    label="Buscar"
+                    placeholder="Buscar produto por nome ou SKU..."
+                  />
                 </div>
                 <div className="flex-1 overflow-auto p-4">
                   {productsLoading ? (

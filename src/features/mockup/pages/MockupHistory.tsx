@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
-import { History, Search, Eye, Loader2, Package, Clock } from "lucide-react";
+import { History, Eye, Loader2, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { useState, useMemo } from "react";
 import { useMockupDrafts } from "../hooks/use-mockup-drafts";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
+import { SearchField } from "@/components/SearchField";
 
 const MockupHistory = () => {
   const navigate = useNavigate();
@@ -36,16 +36,13 @@ const MockupHistory = () => {
 
       {/* Search & filters */}
       <div className="flex gap-3 mb-6">
-        <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Buscar por produto, SKU ou nome..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
-          />
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar por produto, SKU ou nome..."
+          className="flex-1"
+        />
       </div>
 
       {isLoading ? (
