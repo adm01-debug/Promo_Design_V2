@@ -15,6 +15,7 @@ import { STATUS_CONFIG, type OsStatus } from "@/features/service-orders";
 import { supabase } from "@/integrations/supabase/client";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 function formatTime(dateStr: string): string {
   const date = new Date(dateStr);
@@ -71,7 +72,7 @@ const NotificationItem = ({
     exit={{ opacity: 0, x: -20 }}
     className="list-none"
   >
-    <Button variant="ghost" size="icon-sm"
+    <button
       type="button"
       data-testid={`notification-item-${notification.id}`}
       data-event-type={notification.eventType}
@@ -144,7 +145,7 @@ const NotificationItem = ({
           />
         )}
       </div>
-    </Button>
+    </button>
   </motion.li>
 );
 
@@ -237,10 +238,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
   return (
     <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon-sm"
-          aria-label={rotuloSino}
-          title={rotuloSino}
-        >
+        <Button variant="ghost" size="icon-sm" aria-label={rotuloSino} title={rotuloSino}>
           <span className="relative">
             <Bell className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
             {unreadCount > 0 && (
@@ -271,7 +269,9 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
           </h3>
           <div className="flex items-center gap-1">
             {unreadCount > 0 && (
-              <Button variant="ghost" size="icon-sm"
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={markAllRead}
                 aria-label="Marcar todas como lidas"
               >
@@ -279,7 +279,9 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
               </Button>
             )}
             {notifications.length > 0 && (
-              <Button variant="ghost" size="icon-sm"
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={clearAll}
                 aria-label="Limpar todas as notificações"
               >
@@ -319,8 +321,10 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                   className="flex items-center justify-center py-2"
                   data-testid="notification-load-more-sentinel"
                 >
-                  <Button variant="ghost" size="icon-sm"
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="xs"
                     onClick={() => void fetchNextPage()}
                     disabled={isFetchingNextPage}
                     className="inline-flex items-center gap-2 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
