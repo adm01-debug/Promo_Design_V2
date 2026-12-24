@@ -115,7 +115,7 @@ export function MfaPolicyPanel() {
                     aria-label={`Exigir MFA para ${role.label}`}
                   />
                   <span className="space-y-0.5">
-                    <Label className="text-sm font-medium pointer-events-none">{role.label}</Label>
+                    <span className="text-sm font-medium pointer-events-none">{role.label}</span>
                     <span className="block text-xs text-muted-foreground">{role.hint}</span>
                   </span>
                 </label>

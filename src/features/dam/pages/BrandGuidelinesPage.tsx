@@ -677,7 +677,7 @@ export default function BrandGuidelinesPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card className="p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <Label className="text-success font-semibold">✓ Do</Label>
+            <p className="text-success font-semibold">✓ Do</p>
             <span className="text-xs text-muted-foreground">({doList.length})</span>
           </div>
           <RuleChips
@@ -711,7 +711,7 @@ export default function BrandGuidelinesPage() {
         </Card>
         <Card className="p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <Label className="text-destructive font-semibold">✗ Don't</Label>
+            <p className="text-destructive font-semibold">✗ Don't</p>
             <span className="text-xs text-muted-foreground">({dontList.length})</span>
           </div>
           <RuleChips
@@ -746,8 +746,9 @@ export default function BrandGuidelinesPage() {
       </div>
 
       <Card className="p-4">
-        <Label>Notas adicionais</Label>
+        <Label htmlFor="diretrizes-notas">Notas adicionais</Label>
         <Textarea
+          id="diretrizes-notas"
           value={notes}
           disabled={!editable}
           onChange={(e) => setNotes(e.target.value)}

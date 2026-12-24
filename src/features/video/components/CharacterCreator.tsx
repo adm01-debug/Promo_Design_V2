@@ -68,6 +68,7 @@ const CharacterCreator = ({
         Nome do Personagem
       </Label>
       <Input
+        id="personagem-nome-do-personagem"
         type="text"
         placeholder="Ex: Ana — Embaixadora Premium"
         value={newName}
@@ -76,7 +77,7 @@ const CharacterCreator = ({
     </div>
     <div>
       <p id="personagem-estilo-visual" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Estilo Visual</p>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2" role="group" aria-labelledby="personagem-estilo-visual">
         {styles.map((style) => (
           <button
             key={style.id}
@@ -92,7 +93,7 @@ const CharacterCreator = ({
     </div>
     <div>
       <p id="personagem-tra-os-de-personalidade" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Traços de Personalidade</p>
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex gap-2 flex-wrap" role="group" aria-labelledby="personagem-tra-os-de-personalidade">
         {traitOptions.map((trait) => (
           <FilterChip
             key={trait}
@@ -106,7 +107,7 @@ const CharacterCreator = ({
     </div>
     <div>
       <p id="personagem-figurinos" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Figurinos</p>
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex gap-2 flex-wrap" role="group" aria-labelledby="personagem-figurinos">
         {outfitOptions.map((outfit) => (
           <FilterChip
             key={outfit}
@@ -120,7 +121,7 @@ const CharacterCreator = ({
     </div>
     <div>
       <p id="personagem-poses-com-produto" className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Poses com Produto</p>
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex gap-2 flex-wrap" role="group" aria-labelledby="personagem-poses-com-produto">
         {poseOptions.map((pose) => (
           <FilterChip
             key={pose}
