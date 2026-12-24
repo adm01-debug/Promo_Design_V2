@@ -62,9 +62,7 @@ export function ClientPatternBadge({
         {recommendation.opacity !== undefined && (
           <li>Opacidade: {Math.round(recommendation.opacity * 100)}%</li>
         )}
-        <li className="text-muted-foreground/60">
-          Baseado em {recommendation.sampleSize} rascunhos
-        </li>
+        <li className="text-muted-foreground">Baseado em {recommendation.sampleSize} rascunhos</li>
       </ul>
 
       <div className="flex gap-2">

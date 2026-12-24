@@ -157,7 +157,7 @@ const MagicUpFavorites = () => {
                       </p>
                     )}
                     <p className="text-xs text-muted-foreground line-clamp-2">{item.prompt}</p>
-                    <p className="text-caption text-muted-foreground/60 mt-1.5 ">
+                    <p className="text-caption text-muted-foreground mt-1.5 ">
                       {format(new Date(item.createdAt), "dd/MM/yyyy HH:mm")}
                     </p>
                   </div>

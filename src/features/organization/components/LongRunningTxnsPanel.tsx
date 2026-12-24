@@ -215,7 +215,7 @@ export function LongRunningTxnsPanel() {
                       })}
                     </span>
                   </div>
-                  <pre className="text-caption font-mono text-foreground/80 mt-2 line-clamp-3 whitespace-pre-wrap break-all">
+                  <pre className="text-caption font-mono text-foreground mt-2 line-clamp-3 whitespace-pre-wrap break-all">
                     {t.query}
                   </pre>
                 </div>

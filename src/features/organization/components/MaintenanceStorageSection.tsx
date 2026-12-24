@@ -225,7 +225,7 @@ export function MaintenanceStorageSection() {
                         <MiniSparkline data={series} width={72} height={18} />
                       ) : (
                         <span
-                          className="text-caption text-muted-foreground/60"
+                          className="text-caption text-muted-foreground"
                           title="Aguardando snapshots (mínimo 2 pontos)"
                         >
                           —

@@ -332,7 +332,7 @@ const MagicUpStyles = () => {
                 >
                   <span className="block text-xl">{s.emoji}</span>
                   <span className="block text-xs text-muted-foreground mt-1">{s.label}</span>
-                  <span className="block text-caption text-muted-foreground/60">/{s.id}</span>
+                  <span className="block text-caption text-muted-foreground">/{s.id}</span>
                 </div>
               ))}
             </div>

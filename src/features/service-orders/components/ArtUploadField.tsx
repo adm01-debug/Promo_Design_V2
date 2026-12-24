@@ -144,9 +144,9 @@ const ArtUploadField = ({
           onClick={() => inputRef.current?.click()}
           className="rounded-lg border-2 border-dashed border-border hover:border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center cursor-pointer transition-colors group"
         >
-          <Upload className="w-8 h-8 text-muted-foreground/40 group-hover:text-primary/60 transition-colors mb-2" />
+          <Upload className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors mb-2" />
           <p className="text-sm text-muted-foreground">Arraste a arte ou clique para selecionar</p>
-          <p className="text-caption leading-[18px] text-muted-foreground/60 mt-1">
+          <p className="text-caption leading-[18px] text-muted-foreground mt-1">
             PNG, JPG, SVG, AI, PDF, EPS — upload na nuvem ☁️
           </p>
         </div>

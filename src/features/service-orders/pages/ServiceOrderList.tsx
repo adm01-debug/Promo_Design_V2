@@ -558,7 +558,7 @@ const ServiceOrderList = () => {
                               <span className="hidden md:inline">{order.technique}</span>
                             )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-x-4 text-caption text-muted-foreground/60 mt-1">
+                          <div className="flex flex-wrap items-center gap-x-4 text-caption text-muted-foreground mt-1">
                             <span className="flex items-center gap-1">
                               <Calendar className="w-4 h-4 shrink-0" />
                               Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}

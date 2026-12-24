@@ -168,7 +168,7 @@ export function OcrSnippet({ text, query }: { text: string; query: string }) {
     (start > 0 ? "… " : "") + text.slice(start, end) + (end < text.length ? " …" : "");
   return (
     <div className="rounded bg-primary/5 border border-primary/20 p-2 text-xs leading-relaxed">
-      <div className="text-caption uppercase tracking-wide text-primary/80 mb-1">
+      <div className="text-caption uppercase tracking-wide text-primary mb-1">
         Trecho com correspondência
       </div>
       <div className="whitespace-pre-wrap break-words">{highlightTokens(snippet, query)}</div>

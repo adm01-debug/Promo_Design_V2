@@ -405,7 +405,7 @@ const VideoPhotodump = () => {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center">
-                    <Grid3X3 className="w-12 h-12 text-muted-foreground/30 mb-3" />
+                    <Grid3X3 className="w-12 h-12 text-muted-foreground mb-3" />
                     <h3 className="text-sm font-semibold text-foreground mb-1">
                       Selecione cenários e gere
                     </h3>

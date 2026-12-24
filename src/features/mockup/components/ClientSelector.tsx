@@ -63,7 +63,7 @@ export function ClientSelector({
           ))}
         </SelectContent>
       </Select>
-      <p className="text-caption leading-[18px] text-muted-foreground/70 mt-1">
+      <p className="text-caption leading-[18px] text-muted-foreground mt-1">
         Determina qual padrão histórico é recomendado.
       </p>
     </div>

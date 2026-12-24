@@ -217,7 +217,7 @@ export function RecentIncidentsPanel() {
                         </span>
                       </div>
                       {row.error_message && (
-                        <p className="text-xs text-foreground/90 mt-1 line-clamp-2 font-mono">
+                        <p className="text-xs text-foreground mt-1 line-clamp-2 font-mono">
                           {row.error_message}
                         </p>
                       )}
@@ -267,7 +267,7 @@ export function RecentIncidentsPanel() {
                       </div>
                       {row.product_name && (
                         <p
-                          className={`mt-1 line-clamp-1 text-xs text-foreground/90 ${row.read ? "" : "font-semibold"}`}
+                          className={`mt-1 line-clamp-1 text-xs text-foreground ${row.read ? "" : "font-semibold"}`}
                         >
                           {row.product_name}
                         </p>

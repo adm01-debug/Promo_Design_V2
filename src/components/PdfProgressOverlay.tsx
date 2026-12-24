@@ -69,7 +69,7 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
             <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
               <span aria-live="polite">
                 {stage}
-                {counter && <span className="ml-1 text-foreground/80">({counter})</span>}
+                {counter && <span className="ml-1 text-foreground">({counter})</span>}
               </span>
               <span>{percent}%</span>
             </div>
@@ -80,7 +80,7 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
             Não feche esta aba. O download começa automaticamente.
           </DialogPrimitive.Description>
 
-          <div className="text-caption text-muted-foreground/60 font-mono text-right">
+          <div className="text-caption text-muted-foreground font-mono text-right">
             Tempo decorrido: {elapsed}s
           </div>
         </DialogPrimitive.Content>
