@@ -6,6 +6,7 @@ import { FileImage, FileType, Loader2, X, Layers } from "lucide-react";
 import type { FileEntry } from "../hooks/use-asset-upload-entries";
 import { UPLOAD_PHASE_LABELS } from "../hooks/use-asset-upload";
 import { formatPagesString } from "../lib/pdf-pages";
+import { formatBytes } from "@/lib/format";
 
 interface Props {
   entries: FileEntry[];
@@ -92,7 +93,7 @@ export function AssetUploadList({
                 )}
               </div>
               <div className="text-xs text-muted-foreground">
-                {(e.file.size / 1024).toFixed(1)} KB
+                {formatBytes(e.file.size)}
                 {e.status === "uploading" && e.phase && (
                   <span className="ml-1.5 text-[11px]">{UPLOAD_PHASE_LABELS[e.phase]}</span>
                 )}
