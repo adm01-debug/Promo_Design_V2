@@ -85,8 +85,19 @@ export function BrandPreviewCard({
                     <TooltipContent>
                       {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}
                       :1 · vs preto {formatNumberBr(w.ratioBlack, 2)}:1
-                      <span className="mt-1 block leading-none text-muted-foreground">
-                        contraste {formatNumberBr(w.ratioWhite, 2)}:1
+                      <span className="inline-flex items-center gap-1 rounded-sm bg-background/90 px-2 py-0.5 text-xs font-medium text-foreground mt-1 gap-1 text-xs">
+                        <span
+                          className={`inline-block h-2 w-2 rounded-full ${w.ratioWhite >= 4.5 ? "bg-success" : "bg-destructive"}`}
+                          aria-hidden="true"
+                        />
+                        Contraste {formatNumberBr(w.ratioWhite, 2)}:1 com branco
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-sm bg-background/90 px-2 py-0.5 text-xs font-medium text-foreground mt-1 gap-1 text-xs">
+                        <span
+                          className={`inline-block h-2 w-2 rounded-full ${w.ratioBlack >= 4.5 ? "bg-success" : "bg-destructive"}`}
+                          aria-hidden="true"
+                        />
+                        Contraste {formatNumberBr(w.ratioBlack, 2)}:1 com preto
                       </span>
                     </TooltipContent>
                   </Tooltip>
