@@ -219,7 +219,7 @@ const EditorRightPanel = () => {
               onError={(e) => {
                 (e.target as HTMLImageElement).src = "/placeholder.svg";
               }}
-            / />
+            />
           </div>
           <div className="min-w-0">
             <p className="text-xs font-semibold text-foreground truncate">{productName}</p>
@@ -253,12 +253,12 @@ const EditorRightPanel = () => {
           organizationId={currentOrgId}
           value={selectedClientId}
           onChange={setSelectedClientId}
-        / />
+        />
         {designRecommendation && designRecommendation.source !== "none" && (
           <ClientPatternBadge
             recommendation={designRecommendation}
             onApply={applyPatternRecommendation}
-          / />
+          />
         )}
       </section>
 
@@ -271,7 +271,7 @@ const EditorRightPanel = () => {
           >
             Aderência à marca
           </h3>
-          <BrandAdherenceGauge result={adherence} / />
+          <BrandAdherenceGauge result={adherence} />
         </section>
       )}
 
@@ -291,7 +291,7 @@ const EditorRightPanel = () => {
           className="hidden"
           aria-label="Upload de logo"
           onChange={(e) => e.target.files?.[0] && handleLogoUpload(e.target.files[0])}
-        / />
+        />
         <div className="grid grid-cols-2 gap-2">
           <Button
             variant="outline"
@@ -300,7 +300,7 @@ const EditorRightPanel = () => {
             onClick={() => fileInputRef.current?.click()}
             aria-label="Fazer upload de imagem"
           >
-            <Upload className="w-4.5 h-4.5 " aria-hidden="true" / />{" "}
+            <Upload className="w-4.5 h-4.5 " aria-hidden="true" />{" "}
             {logoFile ? logoFile.name.slice(0, 10) : "Upload"}
           </Button>
           <Button
@@ -311,13 +311,13 @@ const EditorRightPanel = () => {
             disabled={isLoadingFromDam}
             aria-label="Escolher da biblioteca DAM"
           >
-            <Library className="w-4.5 h-4.5 " aria-hidden="true" / />
+            <Library className="w-4.5 h-4.5 " aria-hidden="true" />
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam && (
           <p className="text-caption text-primary mt-2 flex items-center gap-1">
-            <Loader2 className="w-4 h-4 animate-spin" / /> Baixando logo do DAM…
+            <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
           </p>
         )}
         {logoPreview && (
@@ -329,9 +329,9 @@ const EditorRightPanel = () => {
               onClick={() => setShowLogo(!showLogo)}
             >
               {showLogo ? (
-                <Eye className="w-4 h-4 shrink-0" / />
+                <Eye className="w-4 h-4 shrink-0" />
               ) : (
-                <EyeOff className="w-4 h-4 shrink-0" / />
+                <EyeOff className="w-4 h-4 shrink-0" />
               )}{" "}
               {showLogo ? "Ocultar" : "Mostrar"}
             </Button>
@@ -350,7 +350,7 @@ const EditorRightPanel = () => {
               aria-label="Remover logo"
               title="Remover logo e voltar ao estado vazio"
             >
-              <Trash2 className="w-4 h-4 shrink-0" / /> Remover
+              <Trash2 className="w-4 h-4 shrink-0" /> Remover
             </Button>
           </div>
         )}
@@ -364,7 +364,7 @@ const EditorRightPanel = () => {
                 onClick={handleSuggestPlacement}
                 disabled={isSuggestingPlacement || isRemovingBg}
               >
-                <Sparkles className="w-4 h-4 text-primary" / /> Sugerir
+                <Sparkles className="w-4 h-4 text-primary" /> Sugerir
               </Button>
               <Button
                 variant="secondary"
@@ -373,7 +373,7 @@ const EditorRightPanel = () => {
                 onClick={handleRemoveBg}
                 disabled={isRemovingBg || isSuggestingPlacement}
               >
-                <Sparkles className="w-4 h-4 text-primary" / /> Limpar Fundo
+                <Sparkles className="w-4 h-4 text-primary" /> Limpar Fundo
               </Button>
             </div>
             {(isSuggestingPlacement || isRemovingBg) && (
@@ -383,7 +383,7 @@ const EditorRightPanel = () => {
                 className="w-full gap-2 text-destructive hover:bg-destructive/10"
                 onClick={cancelAIRequest}
               >
-                <XCircle className="w-4 h-4 shrink-0" / /> Cancelar IA
+                <XCircle className="w-4 h-4 shrink-0" /> Cancelar IA
               </Button>
             )}
           </div>
@@ -393,7 +393,7 @@ const EditorRightPanel = () => {
           <div className="mt-3 p-3 bg-primary/5 border border-primary/20 rounded-lg space-y-2 animate-in fade-in slide-in-from-top-2">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2 text-primary">
-                <Sparkles className="w-4.5 h-4.5" / />
+                <Sparkles className="w-4.5 h-4.5" />
                 <span className="text-caption font-semibold uppercase tracking-wider">
                   Sugestão de IA
                 </span>
@@ -407,12 +407,12 @@ const EditorRightPanel = () => {
                 }}
                 aria-label="Descartar sugestão de posicionamento da IA"
               >
-                <XCircle className="w-4.5 h-4.5" aria-hidden="true" / />
+                <XCircle className="w-4.5 h-4.5" aria-hidden="true" />
               </Button>
             </div>
 
             <p className="text-caption leading-[18px] text-muted-foreground flex gap-2">
-              <Info className="w-4 h-4 shrink-0 mt-0.5" / />
+              <Info className="w-4 h-4 shrink-0 mt-0.5" />
               {suggestedPlacement.reasoning}
             </p>
 
@@ -455,9 +455,9 @@ const EditorRightPanel = () => {
                 onClick={() => setIsPreviewingAI(!isPreviewingAI)}
               >
                 {isPreviewingAI ? (
-                  <EyeOff className="w-4 h-4 shrink-0" / />
+                  <EyeOff className="w-4 h-4 shrink-0" />
                 ) : (
-                  <Eye className="w-4 h-4 shrink-0" / />
+                  <Eye className="w-4 h-4 shrink-0" />
                 )}
                 {isPreviewingAI ? "Ver Atual" : "Ver Sugestão"}
               </Button>
@@ -466,7 +466,7 @@ const EditorRightPanel = () => {
                 className="flex-1 gap-2 bg-primary hover:bg-primary/90"
                 onClick={applySuggestedPlacement}
               >
-                <Check className="w-4 h-4 shrink-0" / /> Aplicar
+                <Check className="w-4 h-4 shrink-0" /> Aplicar
               </Button>
             </div>
           </div>
@@ -480,7 +480,7 @@ const EditorRightPanel = () => {
                   className="w-5 h-5 rounded border border-border"
                   style={{ backgroundColor: color }}
                   title={color}
-                / />
+                />
               ))}
             </div>
           </FormField>
@@ -519,7 +519,7 @@ const EditorRightPanel = () => {
                   >
                     <div className="mb-1 flex flex-wrap items-center justify-between gap-1">
                       <span className="text-caption font-semibold text-primary flex items-center gap-1">
-                        <Sparkles className="w-4 h-4 shrink-0" / />
+                        <Sparkles className="w-4 h-4 shrink-0" />
                         {s.type === "placement" ? "Posição" : "Fundo"}
                       </span>
                       <span className="text-caption text-muted-foreground ">
@@ -563,40 +563,40 @@ const EditorRightPanel = () => {
             </div>
           </FormField>
           <div>
-            <FormField id="editor-opacidade" label="Opacidade">
-              <span id="editor-opacidade" className="text-caption text-primary">{logoOpacity}%</span>
-            </FormField>
+            <span id="editor-opacidade" className="text-caption text-primary">{logoOpacity}%</span>
             <Slider
+
+              aria-labelledby="editor-opacidade"
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
               min={10}
               max={100}
               step={5}
-            / />
+            />
           </div>
           <FormField id="editor-textura" label="Textura">
-            <Switch id="editor-textura" checked={showTexture} onCheckedChange={setShowTexture} aria-label="Textura" /aria-labelledby="editor-textura" />
+            <Switch aria-labelledby="editor-textura" checked={showTexture} onCheckedChange={setShowTexture} aria-label="Textura" />
           </FormField>
           <div>
             <FormField id="editor-sombra" label="Sombra">
-              <Switch id="editor-sombra"
+              <Switch aria-labelledby="editor-sombra"
                 checked={shadowEnabled}
                 onCheckedChange={setShadowEnabled}
                 aria-label="Sombra"
-              /aria-labelledby="editor-sombra" />
+              />
             </FormField>
             {shadowEnabled && (
               <div className="mt-2">
-                <FormField id="editor-intensidade" label="Intensidade">
-                  <span id="editor-intensidade" className="text-caption text-primary">{shadowIntensity}%</span>
-                </FormField>
+                <span id="editor-intensidade" className="text-caption text-primary">{shadowIntensity}%</span>
                 <Slider
+
+                  aria-labelledby="editor-intensidade"
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
                   min={10}
                   max={80}
                   step={5}
-                / />
+                />
               </div>
             )}
           </div>
@@ -619,7 +619,7 @@ const EditorRightPanel = () => {
             disabled={!logoPreview}
             onClick={() => logoPreview && autoFitLogo(logoPreview)}
           >
-            <Maximize className="w-4 h-4 shrink-0" / /> Encaixar
+            <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
         <FormField id="editor-superf-cie" label="Superfície">
@@ -648,30 +648,30 @@ const EditorRightPanel = () => {
         </h3>
         <div className="space-y-3">
           <div>
-            <FormField id="editor-escala" label="Escala">
-              <span id="editor-escala" className="text-caption text-primary">
+            <span id="editor-escala" className="text-caption text-primary">
                 {Math.round(currentPlacement.scale * 100)}%
               </span>
-            </FormField>
             <Slider
+
+              aria-labelledby="editor-escala"
               value={[currentPlacement.scale * 100]}
               onValueChange={([v]) => updatePlacement({ scale: v / 100 })}
               min={10}
               max={200}
               step={5}
-            / />
+            />
           </div>
           <div>
-            <FormField id="editor-rota-o" label="Rotação">
-              <span id="editor-rota-o" className="text-caption text-primary">{currentPlacement.rotation}°</span>
-            </FormField>
+            <span id="editor-rota-o" className="text-caption text-primary">{currentPlacement.rotation}°</span>
             <Slider
+
+              aria-labelledby="editor-rota-o"
               value={[currentPlacement.rotation]}
               onValueChange={([v]) => updatePlacement({ rotation: v })}
               min={-180}
               max={180}
               step={5}
-            / />
+            />
           </div>
         </div>
       </section>
@@ -696,9 +696,9 @@ const EditorRightPanel = () => {
                 <span className="font-medium">{view.label}</span>
               </span>
               {approvedViews.has(view.id) ? (
-                <Check className="w-4 h-4 text-green-400" / />
+                <Check className="w-4 h-4 text-green-400" />
               ) : (
-                <div className="w-4 h-4 rounded-full border border-muted-foreground/40" / />
+                <div className="w-4 h-4 rounded-full border border-muted-foreground/40" />
               )}
             </button>
           ))}
@@ -729,8 +729,7 @@ const EditorRightPanel = () => {
           </FormField>
 
           <div>
-            <FormField id="editor-qualidade-tamanho" label="Qualidade / Tamanho">
-              <span id="editor-qualidade-tamanho" className="text-caption text-primary">
+            <span id="editor-qualidade-tamanho" className="text-caption text-primary">
                 {exportScale}x ({1200 * exportScale}px)
               </span>
             </FormField>
@@ -749,11 +748,11 @@ const EditorRightPanel = () => {
 
           <div className="space-y-2">
             <FormField id="editor-marca-d-gua" label="Marca d'água">
-              <Switch id="editor-marca-d-gua"
+              <Switch aria-labelledby="editor-marca-d-gua"
                 checked={watermarkConfig.include}
                 onCheckedChange={(v) => setWatermarkConfig({ ...watermarkConfig, include: v })}
                 aria-label="Incluir marca-d'água"
-              /aria-labelledby="editor-marca-d-gua" />
+              />
             </FormField>
 
             {watermarkConfig.include && (
@@ -763,8 +762,9 @@ const EditorRightPanel = () => {
                     <span id="editor-opacidade" className="text-caption text-primary">
                       {Math.round(watermarkConfig.opacity * 100)}%
                     </span>
-                  </FormField>
                   <Slider
+
+                    aria-labelledby="editor-qualidade-tamanho"
                     value={[watermarkConfig.opacity * 100]}
                     onValueChange={([v]) =>
                       setWatermarkConfig({ ...watermarkConfig, opacity: v / 100 })
@@ -772,15 +772,15 @@ const EditorRightPanel = () => {
                     min={5}
                     max={40}
                     step={5}
-                  / />
+                  />
                 </div>
                 <div>
-                  <FormField id="editor-escala" label="Escala">
-                    <span id="editor-escala" className="text-caption text-primary">
+                  <span id="editor-escala" className="text-caption text-primary">
                       {Math.round(watermarkConfig.scale * 100)}%
                     </span>
-                  </FormField>
                   <Slider
+
+                    aria-labelledby="editor-escala"
                     value={[watermarkConfig.scale * 100]}
                     onValueChange={([v]) =>
                       setWatermarkConfig({ ...watermarkConfig, scale: v / 100 })
@@ -788,7 +788,7 @@ const EditorRightPanel = () => {
                     min={20}
                     max={150}
                     step={10}
-                  / />
+                  />
                 </div>
                 <FormField id="editor-posi-o" label="Posição">
                   <div id="editor-posi-o" className="grid grid-cols-3 gap-1">
@@ -811,25 +811,25 @@ const EditorRightPanel = () => {
 
           {exportFormat !== "png" && (
             <div>
-              <FormField id="editor-compress-o" label="Compressão">
-                <span id="editor-compress-o" className="text-caption text-primary">
+              <span id="editor-compress-o" className="text-caption text-primary">
                   {Math.round(exportQuality * 100)}%
                 </span>
-              </FormField>
               <Slider
+
+                aria-labelledby="editor-compress-o"
                 value={[exportQuality * 100]}
                 onValueChange={([v]) => setExportQuality(v / 100)}
                 min={10}
                 max={100}
                 step={5}
-              / />
+              />
             </div>
           )}
         </div>
 
         <div className="space-y-2 pt-2">
           <Button variant="outline" className="w-full gap-2 text-xs" onClick={handleExportPdf}>
-            <Printer className="w-4.5 h-4.5" / /> PDF de aprovação
+            <Printer className="w-4.5 h-4.5" /> PDF de aprovação
           </Button>
           <Button
             variant="outline"
@@ -837,7 +837,7 @@ const EditorRightPanel = () => {
             onClick={handleExportPng}
             disabled={isExporting}
           >
-            <Download className="w-4.5 h-4.5" / /> Exportar {exportFormat.toUpperCase()}
+            <Download className="w-4.5 h-4.5" /> Exportar {exportFormat.toUpperCase()}
           </Button>
         </div>
       </section>
@@ -858,7 +858,7 @@ const EditorRightPanel = () => {
             setIsLoadingFromDam(false);
           }
         }}
-      / />
+      />
     </aside>
   );
 };
