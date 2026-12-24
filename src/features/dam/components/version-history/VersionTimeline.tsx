@@ -201,6 +201,9 @@ className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-defau
           </li>
         ))}
       </ol>
+    </div>
+  );
+}
 
 interface VersionTimelineProps {
   entries: Asset[];
