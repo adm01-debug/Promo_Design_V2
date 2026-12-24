@@ -13,6 +13,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import type { CatalogProduct } from "@/features/catalog";
+import { chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const CHART_COLORS = [
   "hsl(190, 95%, 55%)",
@@ -100,14 +101,7 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
                     <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
-                />
+                <Tooltip {...chartTooltip} />
               </PieChart>
             </ResponsiveContainer>
             <div className="flex flex-wrap gap-2 mt-2 justify-center">
@@ -133,25 +127,9 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
             </h3>
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={materialChartData} layout="vertical" margin={{ left: 10, right: 20 }}>
-                <XAxis
-                  type="number"
-                  allowDecimals={false}
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
-                />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={100}
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
-                />
+                <XAxis type="number" allowDecimals={false} tick={chartTick} />
+                <YAxis type="category" dataKey="name" width={100} tick={chartTick} />
+                <Tooltip {...chartTooltip} />
                 <Bar
                   dataKey="count"
                   name="Produtos"

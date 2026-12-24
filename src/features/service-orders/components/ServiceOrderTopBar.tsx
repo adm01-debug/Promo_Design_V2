@@ -67,8 +67,10 @@ const ServiceOrderTopBar = ({
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
         </Button>
         <div>
-          <h1 className="text-base font-display font-bold text-foreground">Ordem de Serviço</h1>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground">
+            Ordem de Serviço
+          </h1>
+          <div className="flex items-center gap-2 text-caption text-muted-foreground">
             <span className="font-mono">{osNumber}</span>
             <button
               onClick={handleCopyOs}

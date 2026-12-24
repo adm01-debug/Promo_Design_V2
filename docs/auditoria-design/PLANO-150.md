@@ -807,7 +807,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: H1 com font-size 24 px e peso 700 nas telas listadas; em 375 px: 20 px, peso 600 e em até duas linhas. Comando: `rg -o --no-filename -U --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/magic-up/**' --glob '!**/ResetPassword.tsx' --glob '!**/Dashboard.tsx' '<h1[^{}"]*"[^"]*\btext-(base|lg|xl)\b' src | wc -l` devolve hoje `12` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e048"></a>
 
@@ -823,7 +823,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, em /clients, /audit, /organization e /dashboard/analytics: H1 com 24 px e peso 700, ícone do título com 20 px. Comando: `rg -o --no-filename -U --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/Auth.tsx' '<h1[^{}"]*"[^"]*\btext-3xl\b' src | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e049"></a>
 
@@ -903,7 +903,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, nos dois temas: textos dos eixos com 12 px e cor igual a --muted-foreground; em /dashboard/analytics a caixa de detalhe tem fundo do cartão e a data com contraste de pelo menos 4,5 para 1; o eixo de chamadas só mostra números inteiros. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' 'fontSize: ?(9|10|11)\b' src | wc -l` devolve hoje `19` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e054"></a>
 
@@ -1773,7 +1773,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /auth a 1366x768 `document.documentElement.scrollHeight` é 768 ou menos, e a 375x812 é 812 ou menos; o canto calculado da caixa é 4 px; o selo de segurança aparece 1 vez e o título do painel esquerdo continua no meio da altura; passar o mouse não muda os 3 cartões; Entrar não tem ícone. Comando: `rg -o 'Dados criptografados' src/pages/Auth.tsx src/components/AuthLeftPanel.tsx | wc -l` devolve hoje `2` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E038
-- Status: [ ]
+- Status: [x]
 
 ## Onda 7 — Estados e retorno
 
@@ -2113,7 +2113,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px, clicar ou teclar Enter em um aviso de OS abre /mockup/service-order?edit=<id> com o número daquela OS. O sino mede 16x16 px e o contador encosta nele (distância horizontal ≤ 0) com o menu aberto e recolhido. O leitor de tela anuncia cada aviso como botão e diz “não lida”. Comando: ``grep -c 'navigate(`/service-orders/' src/components/NotificationPanel.tsx`` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e129"></a>
 

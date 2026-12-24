@@ -182,8 +182,8 @@ const AuditEventDetailPage = () => {
             Voltar
           </Button>
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2 flex-wrap">
-              <ScrollText className="h-6 w-6" />
+            <h1 className="text-title font-bold flex items-center gap-2 flex-wrap">
+              <ScrollText className="w-5 h-5" />
               <span>Evento de auditoria</span>
               <Badge variant={ACTION_VARIANT[event.action]} role="status">
                 {event.action}

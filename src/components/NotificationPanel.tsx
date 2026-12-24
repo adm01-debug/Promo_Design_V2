@@ -65,86 +65,87 @@ const NotificationItem = ({
   onMarkRead: (id: string) => void;
   onNavigate: (n: Notification) => void;
 }) => (
-  <motion.div
+  <motion.li
     initial={{ opacity: 0, y: -4 }}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, x: -20 }}
-    role="listitem"
-    tabIndex={0}
-    data-testid={`notification-item-${notification.id}`}
-    data-event-type={notification.eventType}
-    aria-label={`OS ${notification.osNumber}${notification.productName ? ` — ${notification.productName}` : ""}: ${getEventLabel(notification)}${notification.read ? "" : " (não lida)"}`}
-    onKeyDown={(e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
+    className="list-none"
+  >
+    <button
+      type="button"
+      data-testid={`notification-item-${notification.id}`}
+      data-event-type={notification.eventType}
+      aria-label={`OS ${notification.osNumber}${notification.productName ? ` — ${notification.productName}` : ""}: ${getEventLabel(notification)}${notification.read ? "" : " (não lida)"}`}
+      className={cn(
+        "w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        notification.read
+          ? "opacity-60 hover:opacity-80"
+          : notification.eventType === "audit_alert"
+            ? "bg-warning/5 hover:bg-warning/10"
+            : "bg-primary/5 hover:bg-primary/10",
+      )}
+      onClick={() => {
         if (!notification.read) onMarkRead(notification.id);
         onNavigate(notification);
-      }
-    }}
-    className={cn(
-      "flex items-start gap-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-      notification.read
-        ? "opacity-60 hover:opacity-80"
-        : notification.eventType === "audit_alert"
-          ? "bg-warning/5 hover:bg-warning/10"
-          : "bg-primary/5 hover:bg-primary/10",
-    )}
-    onClick={() => {
-      if (!notification.read) onMarkRead(notification.id);
-      onNavigate(notification);
-    }}
-  >
-    <div className="mt-0.5 shrink-0" aria-hidden="true">
-      {notification.eventType === "audit_alert" ? (
-        <ShieldAlert className="w-4 h-4 text-warning" />
-      ) : (
-        <ClipboardList className={cn("w-4 h-4", getStatusDot(notification.newStatus))} />
-      )}
-    </div>
-    <div className="flex-1 min-w-0">
-      <p className="text-xs font-medium text-foreground truncate">
+      }}
+    >
+      <div className="mt-0.5 shrink-0" aria-hidden="true">
         {notification.eventType === "audit_alert" ? (
-          <>
-            <span className="text-warning">Alerta</span>
-            {notification.productName && (
-              <span className="text-muted-foreground font-normal">
-                {" "}
-                — {notification.productName}
-              </span>
-            )}
-          </>
+          <ShieldAlert className="w-4 h-4 text-warning" />
         ) : (
-          <>
-            OS {notification.osNumber}
-            {notification.productName && (
-              <span className="text-muted-foreground font-normal">
-                {" "}
-                — {notification.productName}
-              </span>
-            )}
-          </>
+          <ClipboardList className={cn("w-4 h-4", getStatusDot(notification.newStatus))} />
         )}
-      </p>
-      <p className="text-caption text-muted-foreground mt-0.5 flex items-center gap-1">
-        <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
-        {getEventLabel(notification)}
-      </p>
-    </div>
-    <div className="flex flex-col items-end gap-1 shrink-0">
-      <span className="text-caption text-muted-foreground">
-        {formatTime(notification.createdAt)}
-      </span>
-      {!notification.read && (
-        <span
+      </div>
+      <div className="flex-1 min-w-0">
+        <p
           className={cn(
-            "w-2 h-2 rounded-full",
-            notification.eventType === "audit_alert" ? "bg-warning" : "bg-primary",
+            "text-xs text-foreground truncate",
+            notification.read ? "font-normal" : "font-semibold",
           )}
-          aria-hidden="true"
-        />
-      )}
-    </div>
-  </motion.div>
+        >
+          {notification.eventType === "audit_alert" ? (
+            <>
+              <span className="text-warning">Alerta</span>
+              {notification.productName && (
+                <span className="text-muted-foreground font-normal">
+                  {" "}
+                  — {notification.productName}
+                </span>
+              )}
+            </>
+          ) : (
+            <>
+              OS {notification.osNumber}
+              {notification.productName && (
+                <span className="text-muted-foreground font-normal">
+                  {" "}
+                  — {notification.productName}
+                </span>
+              )}
+            </>
+          )}
+        </p>
+        <p className="text-caption text-muted-foreground mt-0.5 flex items-center gap-1">
+          <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+          {getEventLabel(notification)}
+        </p>
+      </div>
+      <div className="flex flex-col items-end gap-1 shrink-0">
+        <span className="text-caption text-muted-foreground">
+          {formatTime(notification.createdAt)}
+        </span>
+        {!notification.read && (
+          <span
+            className={cn(
+              "w-2 h-2 rounded-full",
+              notification.eventType === "audit_alert" ? "bg-warning" : "bg-primary",
+            )}
+            aria-hidden="true"
+          />
+        )}
+      </div>
+    </button>
+  </motion.li>
 );
 
 const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
@@ -227,11 +228,11 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
       const q = params.toString();
       navigate(q ? `/audit?${q}` : "/audit");
     } else if (n.osId) {
-      navigate(`/service-orders/${n.osId}`);
+      navigate(`/mockup/service-order?edit=${n.osId}`);
     }
   };
 
-  const rotuloSino = `Notificações${unreadCount > 0 ? ` (${unreadCount} não lidas)` : ""}`;
+  const rotuloSino = `Notificações${unreadCount > 0 ? ` (${unreadCount} ${unreadCount === 1 ? "não lida" : "não lidas"})` : ""}`;
 
   return (
     <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
@@ -239,19 +240,21 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
         <button
           aria-label={rotuloSino}
           title={rotuloSino}
-          className="relative inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center p-2 h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <Bell className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
-          {unreadCount > 0 && (
-            <motion.span
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground text-caption font-bold flex items-center justify-center px-1"
-              aria-hidden="true"
-            >
-              {unreadCount > 99 ? "99+" : unreadCount}
-            </motion.span>
-          )}
+          <span className="relative">
+            <Bell className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            {unreadCount > 0 && (
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground text-caption font-bold flex items-center justify-center px-1"
+                aria-hidden="true"
+              >
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </motion.span>
+            )}
+          </span>
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -290,12 +293,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
         </div>
 
         {/* List */}
-        <div
-          className="max-h-80 overflow-y-auto p-1.5 space-y-0.5"
-          role="list"
-          aria-labelledby="notif-heading"
-          data-notif-scroll="true"
-        >
+        <div className="max-h-80 overflow-y-auto p-1.5 space-y-0.5" data-notif-scroll="true">
           {notifications.length === 0 ? (
             <div
               className="flex flex-col items-center justify-center py-10 text-muted-foreground"
@@ -306,16 +304,18 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
             </div>
           ) : (
             <>
-              <AnimatePresence initial={false}>
-                {notifications.map((n) => (
-                  <NotificationItem
-                    key={n.id}
-                    notification={n}
-                    onMarkRead={markRead}
-                    onNavigate={handleNavigate}
-                  />
-                ))}
-              </AnimatePresence>
+              <ul className="space-y-0.5" aria-labelledby="notif-heading">
+                <AnimatePresence initial={false}>
+                  {notifications.map((n) => (
+                    <NotificationItem
+                      key={n.id}
+                      notification={n}
+                      onMarkRead={markRead}
+                      onNavigate={handleNavigate}
+                    />
+                  ))}
+                </AnimatePresence>
+              </ul>
               {hasNextPage && (
                 <div
                   ref={sentinelRef}
