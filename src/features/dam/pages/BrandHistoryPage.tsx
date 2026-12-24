@@ -232,11 +232,7 @@ export default function BrandHistoryPage() {
                     onClick={() => onRestore(selectedRow.version)}
                     disabled={restore.isPending}
                   >
-                    {restore.isPending ? (
-                      <Loader2 className=" h-4.5 w-4.5 animate-spin" />
-                    ) : (
-                      <RotateCcw className=" h-4.5 w-4.5" />
-                    )}
+                    <RotateCcw className=" h-4.5 w-4.5" />
                     Restaurar
                   </Button>
                 </div>

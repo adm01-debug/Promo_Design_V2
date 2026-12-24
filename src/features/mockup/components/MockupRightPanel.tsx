@@ -191,11 +191,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             onClick={() => setDamPickerOpen(true)}
             disabled={isLoadingFromDam}
           >
-            {isLoadingFromDam ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" />
-            ) : (
-              <Library className="w-4.5 h-4.5 " />
-            )}
+            <Library className="w-4.5 h-4.5 " />
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
@@ -268,11 +264,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               disabled={isRemovingBg}
               onClick={handleRemoveBg}
             >
-              {isRemovingBg ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <ImageOff className="w-4 h-4 shrink-0" />
-              )}{" "}
+              <ImageOff className="w-4 h-4 shrink-0" />{" "}
               {isRemovingBg ? "Removendo fundo..." : "Remover Fundo"}
             </Button>
           </div>
@@ -293,11 +285,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               disabled={isSuggestingPlacement}
               onClick={handleSuggestPlacement}
             >
-              {isSuggestingPlacement ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Sparkles className="w-4 h-4 shrink-0" />
-              )}{" "}
+              <Sparkles className="w-4 h-4 shrink-0" />{" "}
               {isSuggestingPlacement ? "Analisando..." : "Sugerir"}
             </Button>
           ) : (
@@ -600,11 +588,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           onClick={handleExportPng}
           disabled={isExporting}
         >
-          {isExporting ? (
-            <Loader2 className="w-4.5 h-4.5 animate-spin" />
-          ) : (
-            <Download className="w-4.5 h-4.5" />
-          )}{" "}
+          <Download className="w-4.5 h-4.5" />{" "}
           {exportFormat.toUpperCase()} Alta Resolução
         </Button>
       </div>

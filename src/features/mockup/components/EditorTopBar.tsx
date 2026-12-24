@@ -113,11 +113,7 @@ const EditorTopBar = ({
                 onClick={onOpenApproval}
                 disabled={isCreatingApproval}
               >
-                {isCreatingApproval ? (
-                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                ) : (
-                  <Share2 className="w-4.5 h-4.5" />
-                )}{" "}
+                <Share2 className="w-4.5 h-4.5" />{" "}
                 Enviar para aprovação
               </Button>
             </TooltipTrigger>
@@ -136,11 +132,7 @@ const EditorTopBar = ({
           <Tooltip>
             <TooltipTrigger asChild>
               <Button size="xs" className="gap-2" onClick={onExportPng} disabled={isExporting}>
-                {isExporting ? (
-                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                ) : (
-                  <Download className="w-4.5 h-4.5" />
-                )}{" "}
+                <Download className="w-4.5 h-4.5" />{" "}
                 PNG HD
               </Button>
             </TooltipTrigger>

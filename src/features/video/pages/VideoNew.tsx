@@ -797,11 +797,7 @@ const VideoNew = () => {
                           })
                         }
                       >
-                        {isEnqueuing ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                          <Sparkles className="w-4 h-4 shrink-0" />
-                        )}
+                        <Sparkles className="w-4 h-4 shrink-0" />
                         Gerar Vídeo
                       </Button>
                     )}

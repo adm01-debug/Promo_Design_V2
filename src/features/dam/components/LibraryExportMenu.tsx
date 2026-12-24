@@ -399,11 +399,7 @@ export function LibraryExportMenu({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="sm" className="gap-2" disabled={busy}>
-            {busy ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <Download className="w-4 h-4 shrink-0" />
-            )}
+            <Download className="w-4 h-4 shrink-0" />
             {busy && progress
               ? `Exportando ${progress.loaded.toLocaleString("pt-BR")}/${progress.total.toLocaleString("pt-BR")}`
               : "Exportar"}

@@ -169,11 +169,7 @@ export function RetentionSettingsPanel() {
               disabled={!dirty || invalid || mutation.isPending}
               onClick={() => mutation.mutate(form)}
             >
-              {mutation.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Save className="h-4 w-4 shrink-0" />
-              )}
+              <Save className="h-4 w-4 shrink-0" />
               Salvar
             </Button>
             <AlertDialog>
@@ -185,11 +181,7 @@ export function RetentionSettingsPanel() {
                   disabled={cleanupMutation.isPending || !currentOrgId}
                   title="Aplicar retenção desta organização agora"
                 >
-                  {cleanupMutation.isPending ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Trash2 className="h-4 w-4 shrink-0" />
-                  )}
+                  <Trash2 className="h-4 w-4 shrink-0" />
                   Limpar org
                 </Button>
               </AlertDialogTrigger>

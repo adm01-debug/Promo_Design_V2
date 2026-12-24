@@ -246,11 +246,7 @@ const OrganizationPage = () => {
                       disabled={createInvite.isPending || !inviteEmail.trim()}
                       className="gap-2"
                     >
-                      {createInvite.isPending ? (
-                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
-                      ) : (
-                        <Send className="h-4.5 w-4.5" />
-                      )}
+                      <Send className="h-4.5 w-4.5" />
                       Enviar Convite
                     </Button>
                   </DialogFooter>

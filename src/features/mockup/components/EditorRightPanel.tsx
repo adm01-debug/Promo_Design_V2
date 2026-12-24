@@ -311,11 +311,7 @@ const EditorRightPanel = () => {
             disabled={isLoadingFromDam}
             aria-label="Escolher da biblioteca DAM"
           >
-            {isLoadingFromDam ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" aria-hidden="true" />
-            ) : (
-              <Library className="w-4.5 h-4.5 " aria-hidden="true" />
-            )}
+            <Library className="w-4.5 h-4.5 " aria-hidden="true" />
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
@@ -368,11 +364,7 @@ const EditorRightPanel = () => {
                 onClick={handleSuggestPlacement}
                 disabled={isSuggestingPlacement || isRemovingBg}
               >
-                {isSuggestingPlacement ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Sparkles className="w-4 h-4 text-primary" />
-                )}{" "}
+                <Sparkles className="w-4 h-4 text-primary" />{" "}
                 Sugerir
               </Button>
               <Button
@@ -382,11 +374,7 @@ const EditorRightPanel = () => {
                 onClick={handleRemoveBg}
                 disabled={isRemovingBg || isSuggestingPlacement}
               >
-                {isRemovingBg ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Sparkles className="w-4 h-4 text-primary" />
-                )}{" "}
+                <Sparkles className="w-4 h-4 text-primary" />{" "}
                 Limpar Fundo
               </Button>
             </div>
@@ -870,11 +858,7 @@ const EditorRightPanel = () => {
             onClick={handleExportPng}
             disabled={isExporting}
           >
-            {isExporting ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" />
-            ) : (
-              <Download className="w-4.5 h-4.5" />
-            )}{" "}
+            <Download className="w-4.5 h-4.5" />{" "}
             Exportar {exportFormat.toUpperCase()}
           </Button>
         </div>

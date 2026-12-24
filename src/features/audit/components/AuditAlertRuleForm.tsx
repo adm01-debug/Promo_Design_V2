@@ -413,7 +413,7 @@ export function AuditAlertRuleForm({
             disabled={create.isPending}
             data-testid="audit-alert-rule-submit"
           >
-            {create.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+            
             Criar regra
           </Button>
         </DialogFooter>

@@ -162,11 +162,7 @@ export function MfaPolicyPanel() {
               disabled={!dirty || mutation.isPending}
               onClick={() => mutation.mutate(selected)}
             >
-              {mutation.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Save className="h-4 w-4 shrink-0" />
-              )}
+              <Save className="h-4 w-4 shrink-0" />
               Salvar
             </Button>
           </div>

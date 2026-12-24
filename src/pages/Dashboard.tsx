@@ -314,11 +314,7 @@ const Dashboard = () => {
                       onClick={() => acceptInvite.mutate(inv.token)}
                       disabled={acceptInvite.isPending}
                     >
-                      {acceptInvite.isPending ? (
-                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
-                      ) : (
-                        <Check className="h-4.5 w-4.5" />
-                      )}
+                      <Check className="h-4.5 w-4.5" />
                       Aceitar Convite
                     </Button>
                   </div>

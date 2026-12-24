@@ -530,20 +530,12 @@ export default function BrandGuidelinesPage() {
         <div className="flex flex-wrap items-center gap-2">
           {editable && (
             <Button variant="outline" onClick={runInfer} disabled={infer.isPending}>
-              {infer.isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Sparkles className="w-4 h-4 " />
-              )}
+              <Sparkles className="w-4 h-4 " />
               Sugerir com IA
             </Button>
           )}
           <Button variant="outline" onClick={handleExportPdf} disabled={isExporting}>
-            {isExporting ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <Download className="w-4 h-4 " />
-            )}
+            <Download className="w-4 h-4 " />
             Exportar PDF
           </Button>
           <Button variant="ghost" size="sm" asChild>
@@ -553,11 +545,7 @@ export default function BrandGuidelinesPage() {
           </Button>
           {editable && (
             <Button variant="outline" onClick={handleShare} disabled={!guidelines || isSharing}>
-              {isSharing ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Share2 className="w-4 h-4 " />
-              )}
+              <Share2 className="w-4 h-4 " />
               Compartilhar
             </Button>
           )}

@@ -138,11 +138,7 @@ export function MaintenanceStorageSection() {
               className="gap-2 h-7 text-xs"
               title="Captura um snapshot manual do tamanho atual"
             >
-              {snapshotMutation.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Camera className="h-4 w-4 shrink-0" />
-              )}
+              <Camera className="h-4 w-4 shrink-0" />
               Capturar snapshot
             </Button>
           </div>

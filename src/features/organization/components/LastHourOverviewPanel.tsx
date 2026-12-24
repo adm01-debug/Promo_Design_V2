@@ -108,11 +108,7 @@ export function LastHourOverviewPanel() {
             disabled={isFetching}
             className="h-8 gap-2"
           >
-            {isFetching ? (
-              <Loader2 className="h-4.5 w-4.5 animate-spin" />
-            ) : (
-              <RefreshCcw className="h-4.5 w-4.5" />
-            )}
+            <RefreshCcw className="h-4.5 w-4.5" />
             Atualizar
           </Button>
         </div>

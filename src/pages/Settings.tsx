@@ -304,7 +304,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
                 verify.mutate({ factorId, code }, { onSuccess: () => setCode("") });
               }}
             >
-              {verify.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
+              
               Verificar
             </Button>
             {enrollment && (
@@ -331,11 +331,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
           disabled={enroll.isPending}
           onClick={() => enroll.mutate()}
         >
-          {enroll.isPending ? (
-            <Loader2 className="w-4.5 h-4.5 animate-spin" />
-          ) : (
-            <QrCode className="w-4.5 h-4.5" />
-          )}
+          <QrCode className="w-4.5 h-4.5" />
           Configurar 2FA
         </Button>
       )}
@@ -349,11 +345,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
               className="gap-2 text-destructive"
               disabled={unenroll.isPending}
             >
-              {unenroll.isPending ? (
-                <Loader2 className="w-4.5 h-4.5 animate-spin" />
-              ) : (
-                <Shield className="w-4.5 h-4.5" />
-              )}
+              <Shield className="w-4.5 h-4.5" />
               Desativar 2FA
             </Button>
           </AlertDialogTrigger>

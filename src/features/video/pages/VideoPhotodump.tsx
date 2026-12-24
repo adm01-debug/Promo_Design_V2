@@ -140,11 +140,7 @@ const VideoPhotodump = () => {
             onClick={handleGenerate}
             disabled={isGenerating || selectedScenarios.length === 0}
           >
-            {isGenerating ? (
-              <Loader2 className="w-4.5 h-4.5 animate-spin" />
-            ) : (
-              <Sparkles className="w-4.5 h-4.5" />
-            )}
+            <Sparkles className="w-4.5 h-4.5" />
             {isGenerating ? "Gerando..." : `Gerar ${selectedScenarios.length} Cenas`}
           </Button>
         )}
@@ -346,11 +342,7 @@ const VideoPhotodump = () => {
                   onClick={handleGenerate}
                   disabled={isGenerating || selectedScenarios.length === 0}
                 >
-                  {isGenerating ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Sparkles className="w-4 h-4 shrink-0" />
-                  )}
+                  <Sparkles className="w-4 h-4 shrink-0" />
                   {isGenerating ? "Gerando..." : `Gerar ${selectedScenarios.length} Variações`}
                 </Button>
 

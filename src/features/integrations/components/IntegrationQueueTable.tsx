@@ -194,11 +194,7 @@ export function IntegrationQueueTable({
                     DESTINATION_LABEL[event.destination] ?? event.destination
                   }`}
                 >
-                  {requeueing ? (
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  )}
+                  <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="ml-2">Reprocessar</span>
                 </Button>
               </TableCell>

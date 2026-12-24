@@ -247,11 +247,7 @@ export function IntegrationQueueTab() {
         </div>
 
         <Button type="button" variant="outline" onClick={() => refetch()} disabled={isFetching}>
-          {isFetching ? (
-            <Loader2 className=" h-4 w-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <RefreshCw className=" h-4 w-4" aria-hidden="true" />
-          )}
+          <RefreshCw className=" h-4 w-4" aria-hidden="true" />
           Atualizar
         </Button>
       </div>

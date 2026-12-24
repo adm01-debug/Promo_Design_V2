@@ -1077,11 +1077,7 @@ const MockupEditor = () => {
                     disabled={isCreatingApproval}
                     className="w-full"
                   >
-                    {isCreatingApproval ? (
-                      <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
-                    ) : (
-                      <Share2 className="w-4 h-4 " aria-hidden="true" />
-                    )}
+                    <Share2 className="w-4 h-4 " aria-hidden="true" />
                     Gerar link de aprovação
                   </Button>
                 </DialogFooter>

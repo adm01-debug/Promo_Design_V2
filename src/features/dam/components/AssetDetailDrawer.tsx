@@ -204,11 +204,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         disabled={savingTags || !!tagError}
                         onClick={handleSaveTags}
                       >
-                        {savingTags ? (
-                          <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                        ) : (
-                          <Check className="w-4.5 h-4.5 " />
-                        )}
+                        <Check className="w-4.5 h-4.5 " />
                         Salvar
                       </Button>
                     </div>

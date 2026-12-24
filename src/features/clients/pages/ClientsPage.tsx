@@ -447,11 +447,7 @@ const ClientsPage = () => {
               Cancelar
             </Button>
             <Button onClick={handleGenerateSummary} disabled={generatingSummary}>
-              {generatingSummary ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <FileDown className="h-4 w-4 " />
-              )}
+              <FileDown className="h-4 w-4 " />
               Gerar PDF
             </Button>
           </DialogFooter>

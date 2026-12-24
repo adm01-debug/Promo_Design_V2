@@ -392,11 +392,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           title={`Repetir última exportação: ${quickLabel}`}
           aria-label={`Repetir última exportação: ${quickLabel}`}
         >
-          {isExporting ? (
-            <Loader2 className="w-4.5 h-4.5 animate-spin" />
-          ) : (
-            <Star className="w-4.5 h-4.5 fill-current" />
-          )}
+          <Star className="w-4.5 h-4.5 fill-current" />
           {quickLabel}
         </Button>
       )}

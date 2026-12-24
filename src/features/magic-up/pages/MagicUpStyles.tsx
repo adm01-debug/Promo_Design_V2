@@ -380,7 +380,7 @@ const MagicUpStyles = () => {
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >
-                {remove.isPending && <Loader2 className="w-4.5 h-4.5 animate-spin" />}
+                
                 Excluir
               </Button>
             </div>

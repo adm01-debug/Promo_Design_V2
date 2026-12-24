@@ -154,11 +154,7 @@ export default function DamTrashPage() {
                   disabled={!canDelete || restoreMany.isPending}
                   onClick={handleRestoreSelected}
                 >
-                  {restoreMany.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin " />
-                  ) : (
-                    <ArchiveRestore className="w-4 h-4 " />
-                  )}
+                  <ArchiveRestore className="w-4 h-4 " />
                   Restaurar selecionados
                 </Button>
                 <Button
@@ -167,11 +163,7 @@ export default function DamTrashPage() {
                   disabled={!canDelete || purgeMany.isPending}
                   onClick={handlePurgeSelected}
                 >
-                  {purgeMany.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin " />
-                  ) : (
-                    <Trash2 className="w-4 h-4 " />
-                  )}
+                  <Trash2 className="w-4 h-4 " />
                   Excluir definitivamente
                 </Button>
               </div>

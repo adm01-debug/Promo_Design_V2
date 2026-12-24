@@ -67,11 +67,7 @@ export function AssetDetailOcrSection({
                 title="Limpar OCR (texto e status)"
                 aria-label="Limpar OCR"
               >
-                {ocrClearing ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Eraser className="w-4 h-4 shrink-0" />
-                )}
+                <Eraser className="w-4 h-4 shrink-0" />
               </Button>
             )}
             <Button

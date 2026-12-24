@@ -243,11 +243,7 @@ const AuditLogPage = () => {
             aria-busy={exporting}
             data-testid="audit-export-button"
           >
-            {exporting ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Download className="h-4 w-4 shrink-0" />
-            )}
+            <Download className="h-4 w-4 shrink-0" />
             {exporting ? "Exportando…" : "Exportar CSV"}
           </Button>
         </div>

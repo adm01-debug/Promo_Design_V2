@@ -358,11 +358,7 @@ export function BrandGuidelinesInferDialog({
             </Button>
             {onRegenerate && (
               <Button variant="outline" onClick={onRegenerate} disabled={loading}>
-                {loading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Wand2 className="w-4 h-4 " />
-                )}
+                <Wand2 className="w-4 h-4 " />
                 Gerar novamente
               </Button>
             )}

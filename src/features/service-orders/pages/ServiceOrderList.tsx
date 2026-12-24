@@ -348,11 +348,7 @@ const ServiceOrderList = () => {
               onClick={handleExportPdf}
               disabled={exporting || total === 0 || loadingAllFiltered}
             >
-              {exporting ? (
-                <Loader2 className="w-4.5 h-4.5 animate-spin" />
-              ) : (
-                <Download className="w-4.5 h-4.5" />
-              )}
+              <Download className="w-4.5 h-4.5" />
               Exportar PDF
             </Button>
             <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-order")}>
