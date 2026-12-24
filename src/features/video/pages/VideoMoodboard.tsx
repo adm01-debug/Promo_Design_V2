@@ -149,7 +149,7 @@ const VideoMoodboard = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Moodboard Creator
           </h1>
-          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-1 sm:px-2 sm:py-0.5 leading-[14px] sm:leading-4 rounded border border-border">
+          <span className="text-caption text-muted-foreground bg-surface-2 px-1 sm:px-2 sm:py-0.5 leading-[14px] sm:leading-4 rounded border border-border">
             Inspirado no Higgsfield
           </span>
         </div>
@@ -176,7 +176,7 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
               Tom Visual
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -208,7 +208,7 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
               Paleta de Cores
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -273,7 +273,7 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-1">
+            <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
               Cenários de Referência
             </h3>
             <p className="text-caption text-muted-foreground mb-3">Selecione até 4 cenários</p>
@@ -310,7 +310,7 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
               Palavras-Chave (opcional)
             </h3>
             <div className="flex gap-2 mb-3">
@@ -352,7 +352,7 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.28 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
               Imagens de Referência (até 6)
             </h3>
             <div className="grid grid-cols-6 gap-2">
@@ -395,16 +395,14 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
               Preview do Moodboard
             </h3>
             <div className="rounded-lg border-2 border-border bg-card p-6">
               <div className="grid grid-cols-3 gap-4">
                 {/* Tone */}
                 <div className="space-y-2">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Tom
-                  </span>
+                  <span className="text-caption text-muted-foreground uppercase">Tom</span>
                   {selectedTone ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
                       <span className="text-sm font-semibold text-foreground capitalize">
@@ -420,9 +418,7 @@ const VideoMoodboard = () => {
 
                 {/* Colors */}
                 <div className="space-y-2">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Cores
-                  </span>
+                  <span className="text-caption text-muted-foreground uppercase">Cores</span>
                   {selectedMood ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
                       <div className="flex gap-1.5 mb-1">
@@ -456,9 +452,7 @@ const VideoMoodboard = () => {
 
                 {/* Scenes */}
                 <div className="space-y-2">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Cenários
-                  </span>
+                  <span className="text-caption text-muted-foreground uppercase">Cenários</span>
                   {selectedScenes.length > 0 ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
                       <div className="flex gap-1">
@@ -486,9 +480,7 @@ const VideoMoodboard = () => {
               {/* Keywords */}
               {keywords.length > 0 && (
                 <div className="mt-4 pt-4 border-t border-border">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Keywords
-                  </span>
+                  <span className="text-caption text-muted-foreground uppercase">Keywords</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {keywords.map((kw, i) => (
                       <span

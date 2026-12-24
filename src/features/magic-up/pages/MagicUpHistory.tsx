@@ -220,7 +220,7 @@ const MagicUpHistory = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Histórico Magic Up
           </h1>
-          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
+          <span className="text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {filtered.length} de {items.length}
           </span>
         </div>
@@ -388,7 +388,7 @@ const MagicUpHistory = () => {
             >
               <div className="flex gap-3 flex-wrap pt-1">
                 <div>
-                  <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
+                  <label className="text-caption text-muted-foreground uppercase block mb-1">
                     Produto
                   </label>
                   <Select
@@ -409,7 +409,7 @@ const MagicUpHistory = () => {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
+                  <label className="text-caption text-muted-foreground uppercase block mb-1">
                     Data início
                   </label>
                   <Popover>
@@ -438,7 +438,7 @@ const MagicUpHistory = () => {
                   </Popover>
                 </div>
                 <div>
-                  <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
+                  <label className="text-caption text-muted-foreground uppercase block mb-1">
                     Data fim
                   </label>
                   <Popover>
@@ -546,12 +546,12 @@ const MagicUpHistory = () => {
                     </div>
                     <div className="absolute top-2 left-2 flex gap-1">
                       {item.favorite && (
-                        <span className="bg-accent/90 text-accent-foreground text-caption px-1.5 py-0.5 rounded font-mono">
+                        <span className="bg-accent/90 text-accent-foreground text-caption px-1.5 py-0.5 rounded ">
                           ★ FAV
                         </span>
                       )}
                       {item.style && (
-                        <span className="bg-primary text-primary-foreground text-caption px-1.5 py-0.5 rounded font-mono">
+                        <span className="bg-primary text-primary-foreground text-caption px-1.5 py-0.5 rounded ">
                           {item.style}
                         </span>
                       )}
@@ -560,14 +560,14 @@ const MagicUpHistory = () => {
                   <div className="p-3">
                     {item.productName && (
                       <p
-                        className="text-caption text-primary font-mono mb-1 line-clamp-2"
+                        className="text-caption text-primary mb-1 line-clamp-2"
                         title={item.productName}
                       >
                         {item.productName}
                       </p>
                     )}
                     <p className="text-xs text-muted-foreground line-clamp-2">{item.prompt}</p>
-                    <p className="text-caption text-muted-foreground/60 mt-1.5 font-mono">
+                    <p className="text-caption text-muted-foreground/60 mt-1.5 ">
                       {format(new Date(item.createdAt), "dd/MM/yyyy HH:mm")}
                     </p>
                   </div>

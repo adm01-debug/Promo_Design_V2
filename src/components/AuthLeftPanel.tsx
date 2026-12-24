@@ -50,7 +50,7 @@ const AuthLeftPanel = () => (
       </div>
       <div>
         <span className="text-lg font-display font-bold text-foreground">Promo Design</span>
-        <span className="block text-caption font-mono tracking-[0.3em] uppercase text-primary">
+        <span className="block text-caption tracking-[0.3em] uppercase text-primary">
           Design Suite
         </span>
       </div>

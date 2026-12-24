@@ -202,12 +202,12 @@ const CharacterStudio = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Character Studio
           </h1>
-          <span className="text-caption font-mono text-muted-foreground bg-primary/10 px-1 sm:px-2 py-0.5 rounded">
+          <span className="text-caption text-muted-foreground bg-primary/10 px-1 sm:px-2 py-0.5 rounded">
             Soul ID
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-caption font-mono text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             {characters.length} {characters.length === 1 ? "personagem" : "personagens"}
           </span>
           <Button size="sm" className="text-xs gap-1.5 h-8" onClick={() => setIsCreating(true)}>
@@ -271,7 +271,7 @@ const CharacterStudio = () => {
                         />
                       </span>
                     </div>
-                    <span className="text-caption text-primary font-mono">
+                    <span className="text-caption text-primary ">
                       {CHARACTER_STYLES.find((s) => s.id === char.style)?.label}
                     </span>
                     <div className="flex gap-1 mt-1.5 flex-wrap">
@@ -330,7 +330,7 @@ const CharacterStudio = () => {
                     </div>
                     <div>
                       <h2 className="text-lg font-bold text-foreground">{atual.name}</h2>
-                      <span className="text-xs text-primary font-mono">
+                      <span className="text-xs text-primary ">
                         {CHARACTER_STYLES.find((s) => s.id === atual.style)?.label}
                       </span>
                       <div className="flex gap-1.5 mt-2 flex-wrap">
@@ -368,16 +368,16 @@ const CharacterStudio = () => {
                   </div>
                 </div>
                 <div className="rounded-xl border border-border bg-muted p-4">
-                  <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+                  <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
                     Prompt Gerado Automaticamente
                   </label>
-                  <p className="text-xs text-foreground leading-relaxed font-mono">
+                  <p className="text-xs text-foreground leading-relaxed ">
                     {generatePrompt(atual)}
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+                    <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
                       Figurinos
                     </label>
                     <div className="space-y-1">
@@ -392,7 +392,7 @@ const CharacterStudio = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+                    <label className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
                       Poses com Produto
                     </label>
                     <div className="space-y-1">

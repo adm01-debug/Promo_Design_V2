@@ -108,7 +108,7 @@ const ProjectCard = ({
             {title}
           </h3>
         </div>
-        <span className="text-xs font-mono text-primary uppercase tracking-wider">{category}</span>
+        <span className="text-xs text-primary uppercase tracking-wider">{category}</span>
         <div className="flex items-center gap-3 mt-3 text-muted-foreground">
           <span className="flex items-center gap-1 text-xs">
             <Clock className="w-3 h-3" /> {lastEdited}

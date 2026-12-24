@@ -64,9 +64,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
 
   "quick-actions": () => (
     <div className="mb-6 sm:mb-8" data-tour="quick-actions">
-      <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
-        Ações Rápidas
-      </h2>
+      <h2 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">Ações Rápidas</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {quickActions.map((action, i) => (
           <motion.div
@@ -110,7 +108,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         className="mb-6 sm:mb-8 rounded-xl bg-card border border-border p-4"
         data-tour="activity-chart"
       >
-        <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">
+        <h2 className="text-xs text-muted-foreground uppercase tracking-wider mb-4">
           Atividade Semanal
         </h2>
         {hasActivity ? (
@@ -171,7 +169,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <CalendarDays className="w-4 h-4 text-primary" />
-            <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
+            <h2 className="text-xs text-muted-foreground uppercase tracking-wider">
               Atividade — {monthName} {year}
             </h2>
           </div>
@@ -190,7 +188,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
             {WEEKDAY_LABELS.map((label, i) => (
               <div
                 key={i}
-                className="w-6 h-6 flex items-center justify-center text-caption text-muted-foreground font-mono"
+                className="w-6 h-6 flex items-center justify-center text-caption text-muted-foreground "
               >
                 {i % 2 === 1 ? label : ""}
               </div>
@@ -242,7 +240,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
   }) => (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
+        <h2 className="text-xs text-muted-foreground uppercase tracking-wider">
           Projetos Recentes
         </h2>
         <LayoutPopover

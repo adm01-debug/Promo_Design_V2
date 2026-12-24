@@ -133,7 +133,7 @@ const MagicUpProductPickerModal = ({
               >
                 <ChevronLeft className="w-3 h-3" />
               </Button>
-              <span className="text-xs text-muted-foreground font-mono">
+              <span className="text-xs text-muted-foreground ">
                 {productPage + 1} / {Math.ceil(totalProducts / 12)}
               </span>
               <Button

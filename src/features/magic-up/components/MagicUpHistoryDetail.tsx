@@ -26,9 +26,7 @@ const MagicUpHistoryDetail = ({
     className="bg-surface-1 border-l border-border flex flex-col overflow-hidden shrink-0"
   >
     <div className="p-4 border-b border-border flex items-center justify-between">
-      <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
-        Detalhes
-      </h3>
+      <h3 className="text-caption text-muted-foreground uppercase tracking-wider">Detalhes</h3>
       <button onClick={onClose} className="p-1 rounded text-muted-foreground hover:text-foreground">
         <X className="w-3.5 h-3.5" />
       </button>
@@ -40,7 +38,7 @@ const MagicUpHistoryDetail = ({
       <div className="p-4 space-y-4">
         {item.productName && (
           <div>
-            <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
+            <label className="text-caption text-muted-foreground uppercase block mb-1">
               Produto
             </label>
             <p className="text-xs font-semibold text-foreground">{item.productName}</p>
@@ -51,7 +49,7 @@ const MagicUpHistoryDetail = ({
         )}
         {item.style && (
           <div>
-            <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
+            <label className="text-caption text-muted-foreground uppercase block mb-1">
               Estilo
             </label>
             <span className="text-xs px-2 py-1 rounded bg-primary/10 text-primary border border-primary/30">
@@ -60,18 +58,14 @@ const MagicUpHistoryDetail = ({
           </div>
         )}
         <div>
-          <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
-            Prompt
-          </label>
-          <p className="text-xs text-foreground leading-relaxed bg-surface-2 rounded-lg p-2 border border-border font-mono">
+          <label className="text-caption text-muted-foreground uppercase block mb-1">Prompt</label>
+          <p className="text-xs text-foreground leading-relaxed bg-surface-2 rounded-lg p-2 border border-border ">
             {item.prompt}
           </p>
         </div>
         <div>
-          <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
-            Data
-          </label>
-          <p className="text-xs text-foreground font-mono">
+          <label className="text-caption text-muted-foreground uppercase block mb-1">Data</label>
+          <p className="text-xs text-foreground ">
             {format(new Date(item.createdAt), "dd 'de' MMMM 'de' yyyy, HH:mm", { locale: ptBR })}
           </p>
         </div>

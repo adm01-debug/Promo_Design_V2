@@ -118,7 +118,7 @@ const MockupProductStep = ({
               >
                 <ChevronLeft className="w-3 h-3" /> Anterior
               </Button>
-              <span className="text-xs text-muted-foreground font-mono">
+              <span className="text-xs text-muted-foreground ">
                 {page + 1} / {totalPages}
               </span>
               <Button

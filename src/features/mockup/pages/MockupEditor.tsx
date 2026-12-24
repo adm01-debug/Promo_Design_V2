@@ -648,8 +648,8 @@ const MockupEditor = () => {
               </button>
 
               <div className="w-px h-5 bg-border xl:mx-1" />
-              <span className="text-caption font-mono text-primary">{currentView.label}</span>
-              <span className="text-caption font-mono text-muted-foreground ml-1">
+              <span className="text-caption text-primary">{currentView.label}</span>
+              <span className="text-caption text-muted-foreground ml-1">
                 ({areaW}×{areaH}cm)
               </span>
             </div>
@@ -661,10 +661,7 @@ const MockupEditor = () => {
               >
                 <ZoomOut className="w-4 h-4" aria-hidden="true" />
               </button>
-              <span
-                className="text-xs font-mono text-muted-foreground w-12 text-center"
-                aria-live="polite"
-              >
+              <span className="text-xs text-muted-foreground w-12 text-center" aria-live="polite">
                 {zoom}%
               </span>
               <button
@@ -736,13 +733,13 @@ const MockupEditor = () => {
                   height: `${currentView.areaPercent.h}%`,
                 }}
               >
-                <span className="absolute -top-5 left-0 whitespace-nowrap text-caption font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-1.5 py-0.5 rounded">
                   {currentView.label}
                 </span>
-                <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground">
+                <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">
                   {areaW}cm
                 </span>
-                <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption font-mono text-muted-foreground rotate-90">
+                <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption text-muted-foreground rotate-90">
                   {areaH}cm
                 </span>
                 {logoPreview && showLogo && (
@@ -864,7 +861,7 @@ const MockupEditor = () => {
                     onClick={() => fileInputRef.current?.click()}
                   >
                     <Upload className="w-5 h-5 text-primary/60 mb-1" />
-                    <span className="text-caption text-primary/60 font-mono">Soltar logo aqui</span>
+                    <span className="text-caption text-primary/60 ">Soltar logo aqui</span>
                   </div>
                 )}
               </div>
@@ -932,9 +929,7 @@ const MockupEditor = () => {
               role="status"
               aria-label="Progresso de aprovação"
             >
-              <div className="text-caption font-mono text-muted-foreground uppercase mb-2">
-                Aprovação
-              </div>
+              <div className="text-caption text-muted-foreground uppercase mb-2">Aprovação</div>
               <div className="text-2xl font-bold text-foreground" aria-live="polite">
                 {approvedViews.size}
                 <span className="text-muted-foreground text-lg">/{VIEWS.length}</span>

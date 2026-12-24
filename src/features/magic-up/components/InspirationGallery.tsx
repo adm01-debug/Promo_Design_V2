@@ -30,7 +30,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
     <div className="space-y-3">
       <div className="flex items-center gap-1.5 mb-1">
         <Lightbulb className="w-3.5 h-3.5 text-primary" />
-        <h3 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
+        <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
           Galeria de Inspiração
         </h3>
       </div>
