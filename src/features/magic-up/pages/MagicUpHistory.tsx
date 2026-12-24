@@ -373,9 +373,9 @@ const MagicUpHistory = () => {
             >
               <div className="flex gap-3 flex-wrap pt-1">
                 <div>
-                  <label className="text-caption text-muted-foreground uppercase block mb-1">
+                  <Label htmlFor="historico-produto" className="text-caption text-muted-foreground uppercase block mb-1">
                     Produto
-                  </label>
+                  </Label>
                   <Select
                     value={filterProduct || "todos"}
                     onValueChange={(v) => setFilterProduct(v === "todos" ? null : v)}
@@ -394,9 +394,9 @@ const MagicUpHistory = () => {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-caption text-muted-foreground uppercase block mb-1">
+                  <Label htmlFor="historico-data-in-cio" className="text-caption text-muted-foreground uppercase block mb-1">
                     Data início
-                  </label>
+                  </Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
@@ -423,9 +423,9 @@ const MagicUpHistory = () => {
                   </Popover>
                 </div>
                 <div>
-                  <label className="text-caption text-muted-foreground uppercase block mb-1">
+                  <Label htmlFor="historico-data-fim" className="text-caption text-muted-foreground uppercase block mb-1">
                     Data fim
-                  </label>
+                  </Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button

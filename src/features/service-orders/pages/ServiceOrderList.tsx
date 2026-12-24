@@ -393,7 +393,7 @@ const ServiceOrderList = () => {
         {/* Advanced filters: product + creation date range — all URL-synced */}
         <div className="grid grid-cols-2 items-end gap-2 mt-3 lg:flex lg:flex-wrap">
           <div className="col-span-2 flex flex-col lg:col-auto">
-            <label className="text-caption text-muted-foreground uppercase mb-1">Produto</label>
+            <Label htmlFor="lista-produto" className="text-caption text-muted-foreground uppercase mb-1">Produto</Label>
             <div className="relative">
               <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
               <Input
@@ -405,7 +405,7 @@ const ServiceOrderList = () => {
             </div>
           </div>
           <div className="flex flex-col">
-            <label className="text-caption text-muted-foreground uppercase mb-1">Criada de</label>
+            <Label htmlFor="lista-criada-de" className="text-caption text-muted-foreground uppercase mb-1">Criada de</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -432,7 +432,7 @@ const ServiceOrderList = () => {
             </Popover>
           </div>
           <div className="flex flex-col">
-            <label className="text-caption text-muted-foreground uppercase mb-1">Criada até</label>
+            <Label htmlFor="lista-criada-at" className="text-caption text-muted-foreground uppercase mb-1">Criada até</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button

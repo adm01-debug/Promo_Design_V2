@@ -55,7 +55,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
     <aside className="w-72 shrink-0 border-r border-border bg-card/40 flex flex-col">
       <div className="p-4 space-y-4 overflow-y-auto flex-1">
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Buscar</Label>
+          <Label htmlFor="filtro-buscar" className="text-xs text-muted-foreground">Buscar</Label>
           <Input
             placeholder="Nome, descrição, tag..."
             value={state.search}
@@ -70,7 +70,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Tipo</Label>
+          <Label htmlFor="filtro-tipo" className="text-xs text-muted-foreground">Tipo</Label>
           <div className="flex flex-wrap gap-2">
             {TYPES.map((t) => {
               const active = state.assetTypes.includes(t.value);
@@ -97,7 +97,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Cliente</Label>
+          <Label htmlFor="filtro-cliente" className="text-xs text-muted-foreground">Cliente</Label>
           <Select
             value={state.clientId}
             onValueChange={(v) => setClientId(v as typeof state.clientId)}
@@ -118,7 +118,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Ordenação</Label>
+          <Label htmlFor="filtro-ordena-o" className="text-xs text-muted-foreground">Ordenação</Label>
           <Select value={state.sort} onValueChange={(v) => setSort(v as typeof state.sort)}>
             <SelectTrigger className="h-9">
               <SelectValue />
@@ -137,7 +137,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
 
         {availableTags.length > 0 && (
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Tags</Label>
+            <Label htmlFor="filtro-tags" className="text-xs text-muted-foreground">Tags</Label>
             <TagFilter
               availableTags={availableTags}
               selected={state.tags}

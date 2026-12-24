@@ -362,14 +362,14 @@ const ClientsPage = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Nome *</Label>
+              <Label htmlFor="cliente-nome">Nome *</Label>
               <Input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label>Empresa</Label>
+              <Label htmlFor="cliente-empresa">Empresa</Label>
               <Input
                 value={form.company ?? ""}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
@@ -377,7 +377,7 @@ const ClientsPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-2">
-                <Label>E-mail</Label>
+                <Label htmlFor="cliente-e-mail">E-mail</Label>
                 <Input
                   type="email"
                   value={form.email ?? ""}
@@ -385,7 +385,7 @@ const ClientsPage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Telefone</Label>
+                <Label htmlFor="cliente-telefone">Telefone</Label>
                 <Input
                   inputMode="tel"
                   value={form.phone ?? ""}
@@ -394,7 +394,7 @@ const ClientsPage = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Observações</Label>
+              <Label htmlFor="cliente-observa-es">Observações</Label>
               <Textarea
                 rows={3}
                 value={form.notes ?? ""}
@@ -419,7 +419,7 @@ const ClientsPage = () => {
             <DialogTitle>Resumo do Projeto — {summaryClient?.name}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
-            <Label>Período</Label>
+            <Label htmlFor="cliente-per-odo">Período</Label>
             <div className="flex gap-2">
               {([30, 90, 365] as const).map((d) => (
                 <Button

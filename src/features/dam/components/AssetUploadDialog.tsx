@@ -313,7 +313,7 @@ export function AssetUploadDialog({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t pt-4">
               <div className="space-y-2">
-                <Label>Tipo de asset</Label>
+                <Label htmlFor="asset-tipo-de-asset">Tipo de asset</Label>
                 <Select
                   value={assetType}
                   onValueChange={(v) => setAssetType(v as AssetType)}
@@ -331,7 +331,7 @@ export function AssetUploadDialog({
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Cliente / Projeto (opcional)</Label>
+                <Label htmlFor="asset-cliente-projeto-opcional">Cliente / Projeto (opcional)</Label>
                 <Select
                   value={clientId || "none"}
                   onValueChange={(v) => setClientId(v === "none" ? null : v)}
@@ -354,7 +354,7 @@ export function AssetUploadDialog({
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="flex items-center gap-2">
+                <Label htmlFor="asset-tags" className="flex items-center gap-2">
                   Tags <TagCounter count={tags.length} max={MAX_TAGS} />
                 </Label>
               </div>

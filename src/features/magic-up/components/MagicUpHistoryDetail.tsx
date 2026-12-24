@@ -42,9 +42,9 @@ const MagicUpHistoryDetail = ({
       <div className="p-4 space-y-4">
         {item.productName && (
           <div>
-            <label className="text-caption text-muted-foreground uppercase block mb-1">
+            <Label htmlFor="detalhe-produto" className="text-caption text-muted-foreground uppercase block mb-1">
               Produto
-            </label>
+            </Label>
             <p className="text-xs font-semibold text-foreground">{item.productName}</p>
             {item.productSku && (
               <p className="text-caption text-muted-foreground font-mono">{item.productSku}</p>
@@ -53,22 +53,22 @@ const MagicUpHistoryDetail = ({
         )}
         {item.style && (
           <div>
-            <label className="text-caption text-muted-foreground uppercase block mb-1">
+            <Label htmlFor="detalhe-estilo" className="text-caption text-muted-foreground uppercase block mb-1">
               Estilo
-            </label>
+            </Label>
             <span className="text-xs px-2 py-1 rounded bg-primary/10 text-primary border border-primary/30">
               {item.style}
             </span>
           </div>
         )}
         <div>
-          <label className="text-caption text-muted-foreground uppercase block mb-1">Prompt</label>
+          <Label htmlFor="detalhe-prompt" className="text-caption text-muted-foreground uppercase block mb-1">Prompt</Label>
           <p className="text-xs text-foreground leading-relaxed bg-surface-2 rounded-lg p-2 border border-border ">
             {item.prompt}
           </p>
         </div>
         <div>
-          <label className="text-caption text-muted-foreground uppercase block mb-1">Data</label>
+          <Label htmlFor="detalhe-data" className="text-caption text-muted-foreground uppercase block mb-1">Data</Label>
           <p className="text-xs text-foreground ">
             {format(new Date(item.createdAt), "dd 'de' MMMM 'de' yyyy, HH:mm", { locale: ptBR })}
           </p>
