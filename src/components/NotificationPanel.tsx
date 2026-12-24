@@ -267,7 +267,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-          <h3 className="text-sm font-semibold text-foreground" id="notif-heading">
+          <h3 className="text-section font-semibold text-foreground" id="notif-heading">
             Notificações
           </h3>
           <div className="flex items-center gap-1">

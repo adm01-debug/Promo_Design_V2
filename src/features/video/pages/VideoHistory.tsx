@@ -63,7 +63,7 @@ const VideoHistory = () => {
             <p className="text-xs text-muted-foreground">Total de Vídeos</p>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
+            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
               <TrendingUp className="w-4.5 h-4.5 text-primary" /> Atividade
             </h3>
             <div className="h-[80px] flex items-end gap-1">
@@ -78,7 +78,7 @@ const VideoHistory = () => {
             </div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
+            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
               <Film className="w-4.5 h-4.5 text-primary" /> Por Formato
             </h3>
             <div className="h-[80px]">

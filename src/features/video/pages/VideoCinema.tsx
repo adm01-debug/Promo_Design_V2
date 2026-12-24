@@ -214,7 +214,7 @@ const VideoCinema = () => {
                         transition={{ duration: 0.5 }}
                       >
                         <Film className="w-16 h-16 text-white/40 mx-auto mb-4" />
-                        <h2 className="text-2xl font-semibold text-white/90 mb-1">
+                        <h2 className="text-section font-semibold text-white/90 mb-1">
                           {selectedPreset.label}
                         </h2>
                         <p className="text-sm text-white/50 ">Preview cinematográfico</p>

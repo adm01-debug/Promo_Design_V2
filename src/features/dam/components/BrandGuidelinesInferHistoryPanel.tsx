@@ -68,7 +68,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <History className="w-4 h-4 text-primary" />
-          <h3 className="text-sm font-semibold">Histórico de sugestões de IA</h3>
+          <h3 className="text-section font-semibold">Histórico de sugestões de IA</h3>
           <Badge variant="secondary" className="text-caption">
             {rows.length}
           </Badge>

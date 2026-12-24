@@ -722,7 +722,7 @@ const VideoNew = () => {
                   </div>
                 </div>
                 <div className="text-center space-y-3 max-w-md mb-auto shrink-0">
-                  <h2 className="text-lg font-display font-semibold text-foreground">
+                  <h2 className="text-section font-display font-semibold text-foreground">
                     Pronto para gerar
                   </h2>
                   <p className="text-sm text-muted-foreground">

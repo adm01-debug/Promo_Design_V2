@@ -190,7 +190,7 @@ const MagicUpPrompts = () => {
           onSubmit={handleSubmit}
           className="rounded-xl border border-border bg-card p-4 space-y-3 max-w-2xl mb-6"
         >
-          <h2 className="text-xs font-semibold text-foreground">
+          <h2 className="text-section font-semibold text-foreground">
             {editing ? `Editando "${editing.title}"` : "Novo prompt da organização"}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

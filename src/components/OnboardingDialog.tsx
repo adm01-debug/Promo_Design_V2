@@ -65,7 +65,7 @@ const OnboardingDialog = () => {
           >
             <Layers className="w-7 h-7 text-primary-foreground" />
           </motion.div>
-          <h2 className="text-xl font-display font-semibold text-foreground">
+          <h2 className="text-section font-display font-semibold text-foreground">
             Bem-vindo ao <span className="text-gradient-primary">Promo Design</span>
           </h2>
           <p className="text-sm text-muted-foreground mt-1 mb-6">
@@ -92,7 +92,7 @@ const OnboardingDialog = () => {
                   <mod.icon className={`w-5 h-5 ${mod.color}`} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-semibold text-foreground">{mod.title}</h3>
+                  <h3 className="text-section font-semibold text-foreground">{mod.title}</h3>
                   <p className="text-xs text-muted-foreground line-clamp-1">{mod.description}</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />

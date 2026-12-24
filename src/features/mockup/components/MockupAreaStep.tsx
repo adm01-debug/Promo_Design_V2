@@ -46,7 +46,7 @@ const MockupAreaStep = ({
         </div>
       )}
       <div>
-        <h2 className="text-lg font-semibold text-foreground">{selectedProduct.name}</h2>
+        <h2 className="text-section font-semibold text-foreground">{selectedProduct.name}</h2>
         <p className="text-sm text-muted-foreground">
           {selectedProduct.sku} · {selectedProduct.brand || "Sem marca"}
         </p>
@@ -60,7 +60,7 @@ const MockupAreaStep = ({
 
     {colorVariants.length > 0 && (
       <div className="mb-6">
-        <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
+        <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
           Cores Disponíveis
         </h3>
         <div className="flex flex-wrap gap-2">
@@ -89,7 +89,7 @@ const MockupAreaStep = ({
 
     {colorVariants.length === 0 && selectedProduct.colors && selectedProduct.colors.length > 0 && (
       <div className="mb-6">
-        <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">Cores</h3>
+        <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">Cores</h3>
         <div className="flex flex-wrap gap-2">
           {selectedProduct.colors.map((color, i) => (
             <span
@@ -104,7 +104,7 @@ const MockupAreaStep = ({
     )}
 
     <div className="mb-6">
-      <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
+      <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
         Áreas de Personalização do Produto
       </h3>
       {!printAreas || printAreas.length === 0 ? (
@@ -146,7 +146,7 @@ const MockupAreaStep = ({
     </div>
 
     <div className="mb-6">
-      <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
+      <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
         Áreas de Personalização do Produto
       </h3>
       {!printAreas || printAreas.length === 0 ? (
@@ -188,7 +188,7 @@ const MockupAreaStep = ({
     </div>
 
     <div className="mb-6">
-      <h3 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
+      <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
         Templates Rápidos
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

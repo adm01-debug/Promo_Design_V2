@@ -112,7 +112,7 @@ export function LongRunningTxnsPanel() {
             <Timer className={`h-5 w-5 ${critical > 0 ? "text-destructive" : "text-primary"}`} />
           </div>
           <div>
-            <h3 className="text-base font-semibold">Transações longas</h3>
+            <h3 className="text-section font-semibold">Transações longas</h3>
             <p className="text-xs text-muted-foreground">
               Backends ativos há mais de {minSeconds}s. Encerramento manual disponível para
               transações não-sistêmicas.

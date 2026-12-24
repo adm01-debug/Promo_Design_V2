@@ -125,7 +125,7 @@ export function MaintenanceStorageSection() {
 
       <div className="space-y-3 pt-4 border-t">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold flex items-center gap-2">
+          <h3 className="text-section font-semibold flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-muted-foreground" /> Crescimento (últimos 7 dias)
           </h3>
           <div className="flex items-center gap-2">
@@ -200,7 +200,7 @@ export function MaintenanceStorageSection() {
 
       <div className="space-y-3 pt-4 border-t">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold flex items-center gap-2">
+          <h3 className="text-section font-semibold flex items-center gap-2">
             <HardDrive className="h-4 w-4 text-muted-foreground" /> Uso em disco por tabela
           </h3>
           <span className="text-caption text-muted-foreground">Sparkline: evolução em 90 dias</span>
