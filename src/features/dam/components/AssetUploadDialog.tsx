@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type DragEvent } from "react";
+import { plural } from "@/lib/plural";
 import type { FileEntry } from "../hooks/use-asset-upload-entries";
 import type { UploadPhase } from "../hooks/use-asset-upload";
 import {
@@ -214,7 +215,7 @@ export function AssetUploadDialog({
 
     setIsUploading(false);
     if (okCount > 0 && errCount === 0) {
-      toast.success(`${okCount} asset(s) enviado(s)`);
+      toast.success(`${plural(okCount, "arquivo enviado", "arquivos enviados")}`);
       clearDraft(persistKey);
       onOpenChange(false);
     }
@@ -245,7 +246,7 @@ export function AssetUploadDialog({
                   <History className="w-5 h-5" /> Nova versão
                 </>
               ) : (
-                "Novo asset"
+                "Enviar arquivo"
               )}
             </DialogTitle>
             {isVersionMode && parentAsset && (
@@ -313,7 +314,7 @@ export function AssetUploadDialog({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t pt-4">
               <div className="space-y-2">
-                <Label htmlFor="asset-tipo-de-asset">Tipo de asset</Label>
+                <Label htmlFor="asset-tipo-de-asset">Tipo de arquivo</Label>
                 <Select
                   value={assetType}
                   onValueChange={(v) => setAssetType(v as AssetType)}

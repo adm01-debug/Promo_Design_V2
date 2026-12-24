@@ -139,7 +139,7 @@ const MagicUpJobs = () => {
       <div className="flex-1 overflow-auto p-4">
         {isLoading && jobs.length === 0 ? (
           <div className="h-full flex items-center justify-center text-muted-foreground text-sm">
-            <Loader2 className="w-4 h-4 animate-spin " /> Carregando jobs...
+            <Loader2 className="w-4 h-4 animate-spin " /> Carregando gerações...
           </div>
         ) : isError ? (
           <div className="h-full flex items-center justify-center">
@@ -157,7 +157,7 @@ const MagicUpJobs = () => {
           jobs.length === 0 ? (
             <EmptyState
               icon={Layers}
-              title="Nenhum job ainda"
+              title="Nenhuma geração na fila"
               description={'Use "Gerar" ou "Gerar lote" no gerador para criar jobs em lote.'}
               actionLabel="Gerar imagem"
               actionPath="/magicup/generate"
@@ -165,7 +165,7 @@ const MagicUpJobs = () => {
           ) : (
             <EmptyState
               icon={Layers}
-              title="Nenhum job neste filtro"
+              title="Nenhuma geração neste filtro"
               actionLabel="Limpar filtros"
               onAction={() => setStatusFilter("all")}
             />

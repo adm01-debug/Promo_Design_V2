@@ -176,7 +176,7 @@ export function buildAssetsPdf(
     doc.setFont("helvetica", "bold");
     doc.setFontSize(14);
     doc.setTextColor(20);
-    doc.text("Biblioteca de Assets — Exportação", MARGIN_X, HEADER_TITLE_Y);
+    doc.text("Biblioteca de arquivos: Exportacao", MARGIN_X, HEADER_TITLE_Y);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
@@ -297,7 +297,7 @@ export function buildAssetsPdf(
       doc.line(MARGIN_X, FOOTER_Y - 8, pageW - MARGIN_X, FOOTER_Y - 8);
       doc.setFontSize(8);
       doc.setTextColor(140);
-      doc.text(`Biblioteca de Assets · ${filters.shown} de ${filters.total}`, MARGIN_X, FOOTER_Y);
+      doc.text(`Biblioteca de arquivos: ${filters.shown} de ${filters.total}`, MARGIN_X, FOOTER_Y);
       // Page number is filled in below once the total is known.
       void data;
     },

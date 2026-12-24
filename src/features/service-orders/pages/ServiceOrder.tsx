@@ -888,7 +888,7 @@ const ServiceOrder = () => {
               className="flex-1 gap-2"
               onClick={handlePreviewPdf}
             >
-              <Eye className="w-4 h-4 shrink-0" /> Preview do PDF
+              <Eye className="w-4 h-4 shrink-0" /> Pré-visualizar PDF
             </Button>
             <Button
               size="lg"
@@ -896,7 +896,7 @@ const ServiceOrder = () => {
               className="flex-1 gap-2"
               onClick={handleDownloadPdf}
             >
-              <Download className="w-4 h-4 shrink-0" /> Preview + Baixar
+              <Download className="w-4 h-4 shrink-0" /> Pré-visualizar e baixar
             </Button>
           </div>
         </motion.div>

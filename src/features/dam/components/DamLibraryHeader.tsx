@@ -91,7 +91,7 @@ export function DamLibraryHeader({
         <div className="min-w-0">
           <h1 className="text-title font-semibold flex items-center gap-2">
             <FolderArchive className="w-6 h-6 shrink-0" />
-            Biblioteca de Assets
+            Biblioteca de arquivos
           </h1>
           <p className="text-sm text-muted-foreground">
             Logos, artes, fotos e mockups da organização
@@ -100,7 +100,7 @@ export function DamLibraryHeader({
         <div className="flex items-center gap-2">
           {canUpload && (
             <Button size="sm" onClick={onOpenUpload}>
-              <Plus className="w-4 h-4 " /> Novo asset
+              <Plus className="w-4 h-4 " /> Enviar arquivo
             </Button>
           )}
           <Button

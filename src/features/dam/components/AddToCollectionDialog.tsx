@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { plural } from "@/lib/plural";
 import { useQuery } from "@tanstack/react-query";
 import {
   Dialog,
@@ -63,7 +64,7 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                 <div className="min-w-0">
                   <div className="text-sm font-medium truncate">{c.name}</div>
                   <Badge variant="secondary" className="mt-0.5">
-                    {c.assetCount} asset(s)
+                    {plural(c.assetCount, "arquivo", "arquivos")}
                   </Badge>
                 </div>
                 <Button

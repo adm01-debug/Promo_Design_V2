@@ -189,7 +189,7 @@ const MockupAreaStep = ({
 
     <div className="mb-6">
       <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
-        Templates Rápidos
+        Modelos rápidos
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {MOCKUP_TEMPLATES.map((t) => (

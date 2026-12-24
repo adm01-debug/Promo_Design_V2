@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { AssetThumbnail } from "./AssetThumbnail";
@@ -56,7 +57,7 @@ export function AssetCard({
           variant="secondary"
           className={cn("absolute top-2 left-2 capitalize", badgeClassName)}
         >
-          {asset.asset_type}
+          {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
         </Badge>
         {asset.version > 1 && (
           <Badge variant="outline" className="absolute top-2 right-2 bg-background/80">

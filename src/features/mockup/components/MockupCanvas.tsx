@@ -403,7 +403,7 @@ const MockupCanvas = ({
               <button
                 className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/10 transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset focus-visible:outline-none"
                 onClick={() => fileInputRef.current?.click()}
-                aria-label="Upload de logo"
+                aria-label="Enviar logo"
               >
                 <Upload className="w-6 h-6 text-primary mb-1" aria-hidden="true" />
                 <span className="text-caption text-primary ">Soltar logo aqui</span>

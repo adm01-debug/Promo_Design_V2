@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { plural } from "@/lib/plural";
 import {
   Dialog,
   DialogContent,
@@ -90,7 +91,8 @@ export function ColumnsDialog<Id extends string>({
         <DialogHeader>
           <DialogTitle className="text-base">{title}</DialogTitle>
           <DialogDescription className="text-xs">
-            {description ?? "Selecione quais colunas incluir no arquivo."} {assetCount} asset(s)
+            {description ?? "Selecione quais colunas incluir no arquivo."}{" "}
+            {plural(assetCount, "arquivo", "arquivos")}
             serão exportados.
           </DialogDescription>
         </DialogHeader>

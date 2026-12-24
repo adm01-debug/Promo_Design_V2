@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { plural } from "@/lib/plural";
 import { Card } from "@/components/ui/card";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
@@ -63,7 +64,7 @@ export default function DamTrashPage() {
   const handleRestoreSelected = async () => {
     try {
       await restoreMany.mutateAsync(Array.from(selectedIds));
-      toast.success(`${selectedIds.size} asset(s) restaurado(s)`);
+      toast.success(plural(selectedIds.size, "arquivo restaurado", "arquivos restaurados"));
       setSelectedIds(new Set());
     } catch {
       toast.error("Falha ao restaurar. Tente novamente.");
@@ -73,13 +74,13 @@ export default function DamTrashPage() {
   const handlePurgeSelected = async () => {
     const count = selectedIds.size;
     const confirmed = window.confirm(
-      `Excluir definitivamente ${count} asset(s)? Os arquivos serão removidos do storage. Isso não pode ser desfeito.`,
+      `Excluir definitivamente ${plural(count, "arquivo", "arquivos")}? Os arquivos serão removidos do storage. Isso não pode ser desfeito.`,
     );
     if (!confirmed) return;
 
     try {
       const purged = await purgeMany.mutateAsync(Array.from(selectedIds));
-      toast.success(`${purged} asset(s) excluído(s) definitivamente`);
+      toast.success(`${plural(purged, "arquivo excluídos")} definitivamente`);
       setSelectedIds(new Set());
     } catch {
       toast.error("Falha ao excluir definitivamente. Tente novamente.");
@@ -95,7 +96,7 @@ export default function DamTrashPage() {
         <div>
           <h1 className="text-title font-semibold flex items-center gap-2">
             <Trash2 className="w-6 h-6" />
-            Lixeira de Assets
+            Lixeira de arquivos
           </h1>
           <p className="text-sm text-muted-foreground">
             Assets arquivados aguardando restauração ou exclusão definitiva
