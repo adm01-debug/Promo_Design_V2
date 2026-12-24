@@ -160,12 +160,7 @@ export function BrandPreviewCard({
                     key={`${c.hex}-${i}`}
                     className="flex items-center gap-3 p-2 rounded-md border border-border hover:bg-muted/40 transition-colors"
                   >
-                      <button
-                        type="button"
-                        onClick={() => copyHex(c.hex)}
-                        className="block w-full truncate rounded text-left text-xs font-medium transition-colors hover:text-primary"
-                        title="Clique para copiar"
-                        aria-label={`Copiar nome - ${c.name || "Sem nome"} (${c.hex.toUpperCase()})`}
+                    <button
                       type="button"
                       onClick={() => copyHex(c.hex)}
                       className="w-10 h-10 rounded-md border border-border shrink-0 hover:scale-105 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -178,10 +173,18 @@ export function BrandPreviewCard({
                         onClick={() => copyHex(c.hex)}
                         className="block text-left w-full truncate text-xs font-medium hover:text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         title="Clique para copiar"
-                        aria-label={`Copiar nome — ${c.name || "Sem nome"} (${c.hex.toUpperCase()})`}
+                        aria-label={`Copiar nome de ${c.name || "Sem nome"} (${c.hex.toUpperCase()})`}
                       >
                         {c.name || "Sem nome"}
-                      </Button>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => copyHex(c.hex)}
+                        className="block text-left w-full font-mono text-caption text-muted-foreground hover:text-foreground rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        aria-label={`Copiar HEX ${c.hex.toUpperCase()}`}
+                      >
+                        {c.hex.toUpperCase()}
+                      </button>
                       <button
                         type="button"
                         onClick={() => copyHex(c.hex)}
