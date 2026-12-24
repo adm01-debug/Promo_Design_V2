@@ -1210,7 +1210,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/jobs, /organization, /catalog e /settings, nos dois temas, nenhuma etiqueta com letra abaixo de 12 px e todo par texto e fundo com contraste de 4,5:1 ou mais; passar o mouse numa etiqueta sem clique não muda a cor; o comando devolve 0 Comando: `rg -o '\b(emerald|green|amber|yellow|orange|red|rose|sky|blue|purple|cyan|violet|pink|indigo|teal)-[0-9]{2,3}' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '*.{ts,tsx}' --no-filename | wc -l` devolve hoje `271` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E029, E033, E034, E037
-- Status: [ ]
+- Status: [x]
 
 <a id="e073"></a>
 
