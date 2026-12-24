@@ -5,7 +5,7 @@ import {
   Upload,
   GripVertical,
   Grid3X3,
-  Maximize,
+  Crosshair,
   FlipHorizontal,
   FlipVertical,
   RotateCw,
@@ -617,7 +617,7 @@ const MockupEditor = () => {
                 title="Centralizar"
                 aria-label="Centralizar logo"
               >
-                <Maximize className="w-4 h-4" aria-hidden="true" />
+                <Crosshair className="w-4 h-4" aria-hidden="true" />
               </button>
               <button
                 onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
@@ -825,7 +825,7 @@ const MockupEditor = () => {
 
                       <ContextMenuSeparator />
                       <ContextMenuItem onClick={centerLogo}>
-                        <Maximize className="mr-2 h-4 w-4" /> <span>Centralizar</span>
+                        <Crosshair className="mr-2 h-4 w-4" /> <span>Centralizar</span>
                       </ContextMenuItem>
                       <ContextMenuItem
                         onClick={() => updatePlacement({ rotation: 0, flipH: false, flipV: false })}
