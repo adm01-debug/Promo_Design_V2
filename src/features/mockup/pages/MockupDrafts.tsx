@@ -6,7 +6,7 @@ import EmptyState from "@/components/EmptyState";
 import { Link, useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
 import { toast } from "sonner";
-import { formatDistanceToNow } from "date-fns";
+import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { formatDateTimeBr } from "@/lib/format";
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer } from "recharts";

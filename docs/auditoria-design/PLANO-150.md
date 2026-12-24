@@ -2371,7 +2371,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, no fuso America/Sao_Paulo: a OS com entrega em 2026-12-29 mostra 29/12/2026 na lista, no painel e no PDF; a quantidade 3000 mostra 3.000; /audit mostra o ano com 4 dígitos; um arquivo de 1,5 MB aparece com vírgula na Biblioteca; digitar 11987654321 em Novo cliente mostra (11) 98765-4321, e +55 11 98765-4321 fica como foi digitado. Comando: `rg -on '"dd/MM/yy[" ]' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `10` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e145"></a>
 
