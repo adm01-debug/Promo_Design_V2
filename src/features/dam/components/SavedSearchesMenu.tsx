@@ -332,7 +332,12 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                     </div>
                   ) : (
                     <div className="flex items-center gap-1 group">
-                      <button
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => onApply(s.filters)}
+                        className="min-w-0 flex-1 justify-start gap-2 px-2 text-sm"
                         type="button"
                         onClick={() => onApply(s.filters)}
                         className="flex-1 flex items-center gap-2 px-2 py-1 text-sm rounded-sm hover:bg-accent text-left min-w-0"
@@ -360,7 +365,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                             </TooltipContent>
                           </Tooltip>
                         )}
-                      </button>
+                      </Button>
                       <div className="flex opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
                         <Button
                           size="icon-sm"

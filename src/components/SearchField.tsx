@@ -3,6 +3,7 @@ import { Search, X } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export interface SearchFieldProps {
   value: string;
@@ -41,14 +42,20 @@ const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
         )}
       />
       {value ? (
-        <button
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => onValueChange("")}
+          aria-label="Limpar busca"
+          className="absolute right-2 top-1/2 h-6 w-6 -translate-y-1/2 text-muted-foreground"
           type="button"
           onClick={() => onValueChange("")}
           aria-label="Limpar busca"
           className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <X className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </button>
+        </Button>
       ) : null}
     </div>
   ),

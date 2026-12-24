@@ -188,13 +188,18 @@ const VideoHistory = () => {
                       <Download className="w-4 h-4 shrink-0" /> Baixar
                     </Button>
                   </div>
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={() => deleteVideo.mutate(video.id)}
+                    aria-label={`Apagar ${video.name}`}
+                    className="absolute top-2 right-2 z-10 rounded-lg bg-background/60 text-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-destructive [@media(hover:none)]:opacity-100"
                     onClick={() => deleteVideo.mutate(video.id)}
                     aria-label={`Apagar ${video.name}`}
                     className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-2 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
                   >
                     <Trash2 className="w-4.5 h-4.5" />
-                  </button>
+                  </Button>
                 </div>
                 <div className="p-4">
                   <h3 className="text-sm font-semibold text-foreground line-clamp-2">

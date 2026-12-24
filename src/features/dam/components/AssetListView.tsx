@@ -54,7 +54,13 @@ export function AssetListView({
             {showSize && (
               <TableHead className="w-28">
                 {onToggleSizeSort ? (
-                  <button
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="xs"
+                    onClick={onToggleSizeSort}
+                    aria-label="Ordenar por tamanho"
+                    title="Ordenar por tamanho"
                     type="button"
                     onClick={onToggleSizeSort}
                     className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
@@ -69,7 +75,7 @@ export function AssetListView({
                     ) : (
                       <ArrowUpDown className="w-4 h-4 opacity-50" />
                     )}
-                  </button>
+                  </Button>
                 ) : (
                   "Tamanho"
                 )}

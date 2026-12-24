@@ -79,23 +79,27 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
               {item.prompt}
             </p>
             <div className="flex gap-1">
-              <button
+              <Button
+                variant="outline"
+                size="xs"
                 onClick={() => onUsePrompt(item.prompt)}
-                className="flex-1 flex items-center justify-center gap-1 h-8 px-2 rounded bg-primary/10 text-primary text-caption hover:bg-primary/20 transition-colors"
+                className="flex-1 border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
               >
-                <Send className="w-4 h-4 shrink-0" /> Usar
-              </button>
-              <button
+                <Send className="w-4 h-4 shrink-0" aria-hidden="true" /> Usar
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-sm"
                 onClick={() => {
                   navigator.clipboard.writeText(item.prompt);
                   toast.success("Prompt copiado!");
                 }}
-                className="flex h-8 items-center rounded bg-surface-2 border border-border px-2 text-muted-foreground text-caption hover:text-foreground transition-colors"
+                className="bg-surface-2 text-muted-foreground"
                 aria-label="Copiar prompt"
                 title="Copiar prompt"
               >
-                <Copy className="w-4 h-4 shrink-0" />
-              </button>
+                <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
             </div>
             <div className="flex gap-1 mt-2 flex-wrap">
               {item.tags.map((tag) => (

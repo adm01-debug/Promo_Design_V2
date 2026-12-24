@@ -120,66 +120,76 @@ const MockupCanvas = ({
         aria-label="Ferramentas de edição de mockup"
       >
         <div className="flex items-center gap-1">
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setShowGrid(!showGrid)}
-            className={`p-2 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
             title="Grid (G)"
             aria-label={showGrid ? "Esconder grade" : "Mostrar grade"}
             aria-pressed={showGrid}
           >
             <Grid3X3 className="w-4 h-4 shrink-0" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setShowRulers(!showRulers)}
-            className={`p-2 rounded transition-colors ${showRulers ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showRulers ? "bg-primary/10 text-primary" : ""}`}
             title="Réguas (R)"
             aria-label={showRulers ? "Esconder réguas" : "Mostrar réguas"}
             aria-pressed={showRulers}
           >
             <Ruler className="w-4 h-4 shrink-0" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setShowGuides(!showGuides)}
-            className={`p-2 rounded transition-colors ${showGuides ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showGuides ? "bg-primary/10 text-primary" : ""}`}
             title="Guias"
             aria-label={showGuides ? "Esconder guias" : "Mostrar guias"}
             aria-pressed={showGuides}
           >
             <AlignCenter className="w-4 h-4 shrink-0" />
-          </button>
+          </Button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={centerLogo}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Centralizar logo"
             aria-label="Centralizar logo"
           >
             <Crosshair className="w-4 h-4 shrink-0" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipH: !p.flipH }))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Espelhar Horizontal"
             aria-label="Espelhar Horizontal"
           >
             <FlipHorizontal className="w-4 h-4 shrink-0" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipV: !p.flipV }))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Espelhar Vertical"
             aria-label="Espelhar Vertical"
           >
             <FlipVertical className="w-4 h-4 shrink-0" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, rotation: p.rotation + 15 }))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Rotacionar"
             aria-label="Rotacionar 15 graus"
           >
             <RotateCw className="w-4 h-4 shrink-0" />
-          </button>
+          </Button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
           <span
             className="text-caption text-muted-foreground"
@@ -189,13 +199,14 @@ const MockupCanvas = ({
           </span>
         </div>
         <div className="flex items-center gap-2" role="group" aria-label="Controle de Zoom">
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setZoom(Math.max(25, zoom - 25))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Diminuir zoom"
           >
             <ZoomOut className="w-4 h-4 shrink-0" />
-          </button>
+          </Button>
           <span
             className="text-xs text-muted-foreground w-12 text-center"
             aria-live="polite"
@@ -203,13 +214,14 @@ const MockupCanvas = ({
           >
             {zoom}%
           </span>
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setZoom(Math.min(400, zoom + 25))}
-            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Aumentar zoom"
           >
             <ZoomIn className="w-4 h-4 shrink-0" />
-          </button>
+          </Button>
         </div>
       </div>
 

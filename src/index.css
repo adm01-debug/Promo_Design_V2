@@ -237,6 +237,11 @@
   .font-mono {
     font-family: var(--font-mono);
   }
+
+  :where(a, button, summary, [role="button"]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {

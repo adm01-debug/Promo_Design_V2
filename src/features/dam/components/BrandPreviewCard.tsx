@@ -172,7 +172,7 @@ export function BrandPreviewCard({
                         onClick={() => copyHex(c.hex)}
                         className="block text-left w-full truncate text-xs font-medium hover:text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         title="Clique para copiar"
-                        aria-label={`Copiar nome — ${c.name || "Sem nome"} (${c.hex.toUpperCase()})`}
+                        aria-label={`Copiar nome de ${c.name || "Sem nome"} (${c.hex.toUpperCase()})`}
                       >
                         {c.name || "Sem nome"}
                       </button>

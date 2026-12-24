@@ -299,18 +299,28 @@ const VideoPhotodump = () => {
                     <p className="text-xs text-muted-foreground uppercase tracking-wider">
                       Cenários ({selectedScenarios.length}/8)
                     </p>
-                    <button
+                    <Button
+                      variant="link"
+                      size="xs"
+                      onClick={() => setSelectedScenarios(SCENARIOS.slice(0, 6).map((s) => s.id))}
                       onClick={() => setSelectedScenarios(SCENARIOS.slice(0, 6).map((s) => s.id))}
                       className="text-caption text-primary hover:underline"
                     >
                       Resetar
-                    </button>
+                    </Button>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {SCENARIOS.map((scenario) => {
                       const isSelected = selectedScenarios.includes(scenario.id);
                       return (
-                        <button
+                        <Button
+                          key={scenario.id}
+                          variant="outline"
+                          onClick={() => toggleScenario(scenario.id)}
+                          aria-pressed={isSelected}
+                          className={`h-auto gap-2 p-2 border-2 justify-start text-left ${
+                            isSelected ? "border-primary bg-primary/10" : "border-border"
+                          }`}
                           key={scenario.id}
                           onClick={() => toggleScenario(scenario.id)}
                           className={`flex items-center gap-2 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
@@ -331,7 +341,7 @@ const VideoPhotodump = () => {
                               {scenario.desc}
                             </span>
                           </div>
-                        </button>
+                        </Button>
                       );
                     })}
                   </div>

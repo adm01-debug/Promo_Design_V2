@@ -581,70 +581,78 @@ const MockupEditor = () => {
             aria-label="Ferramentas de Edição"
           >
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={undo}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
                 title="Desfazer (Ctrl+Z)"
                 aria-label="Desfazer"
                 disabled={historyIndex[activeView] <= 0}
               >
                 <Undo2 className="w-4 h-4 shrink-0" />
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={redo}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
                 title="Refazer (Ctrl+Y)"
                 aria-label="Refazer"
                 disabled={historyIndex[activeView] >= (history[activeView]?.length || 0) - 1}
               >
                 <Redo2 className="w-4 h-4 shrink-0" />
-              </button>
+              </Button>
               <div className="w-px h-5 bg-border xl:mx-1" />
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setShowGrid(!showGrid)}
-                className={`p-2 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+                className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
                 title="Grade"
                 aria-pressed={showGrid}
                 aria-label="Alternar grade"
               >
                 <Grid3X3 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </Button>
               <div className="w-px h-5 bg-border xl:mx-1" />
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={centerLogo}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Centralizar"
                 aria-label="Centralizar logo"
               >
                 <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar horizontal"
                 aria-label="Espelhar horizontal"
                 tabIndex={-1}
               >
                 <FlipHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar vertical"
                 aria-label="Espelhar vertical"
                 tabIndex={-1}
               >
                 <FlipVertical className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => updatePlacement({ rotation: currentPlacement.rotation + 15 })}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Rotacionar"
                 aria-label="Rotacionar logo"
                 tabIndex={-1}
               >
                 <RotateCw className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </Button>
 
               <div className="w-px h-5 bg-border xl:mx-1" />
               <span className="text-caption text-primary">{currentView.label}</span>
@@ -653,23 +661,25 @@ const MockupEditor = () => {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setZoom(Math.max(50, zoom - 25))}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Diminuir zoom"
               >
                 <ZoomOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </Button>
               <span className="text-xs text-muted-foreground w-12 text-center" aria-live="polite">
                 {zoom}%
               </span>
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setZoom(Math.min(300, zoom + 25))}
-                className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Aumentar zoom"
               >
                 <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
           </div>
 

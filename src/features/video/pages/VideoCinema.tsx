@@ -277,7 +277,12 @@ const VideoCinema = () => {
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {GRADING_PRESETS.map((preset) => (
-                  <button
+                  <Button
+                    key={preset.id}
+                    variant="outline"
+                    onClick={() => applyPreset(preset)}
+                    aria-pressed={selectedPreset.id === preset.id}
+                    className={`h-auto p-3 rounded-xl border-2 justify-start text-left ${selectedPreset.id === preset.id ? "border-primary bg-primary/10" : "border-border"}`}
                     key={preset.id}
                     onClick={() => applyPreset(preset)}
                     className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedPreset.id === preset.id ? "border-primary bg-primary/10 " : "border-border hover:border-primary/40"}`}
@@ -297,7 +302,7 @@ const VideoCinema = () => {
                     <span className="text-caption text-muted-foreground leading-tight block mt-0.5">
                       {preset.desc}
                     </span>
-                  </button>
+                  </Button>
                 ))}
               </div>
             </section>
