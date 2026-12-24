@@ -613,7 +613,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order e /settings a 1366 px, nos dois temas, a borda dos campos e o fundo da chave desligada têm 3:1 ou mais (calculado: escuro 3,47 no fundo da página, 3,27 no cartão e 3,04 em surface-2; claro 3,34, 3,49 e 3,04). As divisórias entre cartões continuam suaves. Comando: `grep -cE -- '--input: 240 6% (43|56)%;' src/index.css` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e036"></a>
 
@@ -725,7 +725,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 1. Na tela, em 1366 px, com mockstudio-theme = light e a rede lenta simulada: a primeira pintura já tem fundo claro (sem quadro em rgb(14,14,17)). Em 375 px: ao trocar o tema, o meta theme-color muda para #fafafa no claro e #0e0e11 no escuro. Comando: `grep -c 'getItem("mockstudio-theme")' index.html` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 3 — Fontes e proporções globais
 
@@ -1371,7 +1371,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-dashboard a 1366x768 o título Entregas Atrasadas e pelo menos 3 itens aparecem sem rolar; nenhuma lista rola por dentro; com 71 atrasadas, 1 clique mostra as 71; a borda de baixo do cartão Evolução Mensal fica a até 24 px da legenda em 1366 e 1920. Comando: `grep -c 'max-h-40' src/features/service-orders/pages/ServiceOrderDashboard.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e083"></a>
 
