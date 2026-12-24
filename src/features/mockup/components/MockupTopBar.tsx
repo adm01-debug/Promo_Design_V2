@@ -48,7 +48,7 @@ const MockupTopBar = ({
 }: MockupTopBarProps) => (
   <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 shrink-0">
     <div className="flex items-center gap-3">
-      <h1 className="text-sm font-semibold text-foreground">Mockup Studio</h1>
+      <h1 className="text-title-sm font-display font-semibold text-foreground">Mockup Studio</h1>
       <div className="flex items-center gap-1 text-xs text-muted-foreground">
         {(["product", "area", "canvas"] as const).map((s, i) => (
           <span key={s} className="flex items-center gap-1">

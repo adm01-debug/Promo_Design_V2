@@ -146,7 +146,9 @@ const VideoMoodboard = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-3">
           <Palette className="w-4 h-4 text-secondary" />
-          <h1 className="text-sm font-display font-semibold text-foreground">Moodboard Creator</h1>
+          <h1 className="text-title-sm font-display font-semibold text-foreground">
+            Moodboard Creator
+          </h1>
           <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-1 sm:px-2 sm:py-0.5 leading-[14px] sm:leading-4 rounded border border-border">
             Inspirado no Higgsfield
           </span>
@@ -160,7 +162,7 @@ const VideoMoodboard = () => {
         <div className="max-w-5xl mx-auto p-6 space-y-8">
           {/* Header */}
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-            <h2 className="text-xl font-display font-bold text-foreground">
+            <h2 className="text-section font-semibold text-foreground">
               Defina sua <span className="text-gradient-primary">Direção Criativa</span>
             </h2>
             <p className="text-sm text-muted-foreground mt-1">

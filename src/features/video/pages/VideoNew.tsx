@@ -232,7 +232,7 @@ const VideoNew = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-3">
           <Video className="w-4 h-4 text-primary" />
-          <h1 className="text-sm font-display font-semibold text-foreground">Video Studio</h1>
+          <h1 className="text-title-sm font-display font-semibold text-foreground">Video Studio</h1>
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
             {(["product", "config", "preview"] as const).map((s, i) => (
               <span key={s} className="flex items-center gap-1">

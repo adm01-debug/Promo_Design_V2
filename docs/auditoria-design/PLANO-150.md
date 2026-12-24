@@ -791,7 +791,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: o H1 mede 20 px nas 14 telas e 24 px em /magicup/prompts e /video/history; a barra dos estúdios continua com 48 px; em 375 px o título não empurra botão para fora da tela. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '<h1 [^\n]*text-sm' src | wc -l` devolve hoje `14` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e047"></a>
 
