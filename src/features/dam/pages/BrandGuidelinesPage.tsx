@@ -847,7 +847,7 @@ export default function BrandGuidelinesPage() {
       </div>
 
       <div className="pt-4">
-        <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
+        <h2 className="text-section font-semibold mb-3 flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-primary" /> Brand Preview
         </h2>
         <Tabs defaultValue="card">

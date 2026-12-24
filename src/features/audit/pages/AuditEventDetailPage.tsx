@@ -155,7 +155,7 @@ const AuditEventDetailPage = () => {
           <CardContent className="p-8 flex flex-col items-center text-center gap-4">
             <AlertCircle className="h-12 w-12 text-destructive" />
             <div>
-              <h2 className="text-xl font-semibold">Evento não encontrado</h2>
+              <h2 className="text-section font-semibold">Evento não encontrado</h2>
               <p className="text-sm text-muted-foreground mt-1">
                 {(error as Error | undefined)?.message ??
                   "O evento não existe ou você não tem permissão para visualizá-lo."}

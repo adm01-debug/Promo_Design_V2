@@ -82,7 +82,7 @@ export function DbHealthPanel() {
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
+        <h3 className="text-section font-semibold flex items-center gap-2">
           <HeartPulse className="h-4 w-4 text-muted-foreground" /> Saúde do Postgres
         </h3>
         <Button

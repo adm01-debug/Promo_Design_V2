@@ -201,7 +201,7 @@ export function MaintenancePanel() {
 
         {/* Histórico de execuções */}
         <div className="space-y-3 pt-4 border-t">
-          <h3 className="text-sm font-semibold flex items-center gap-2">
+          <h3 className="text-section font-semibold flex items-center gap-2">
             <Clock className="h-4 w-4 text-muted-foreground" /> Últimas execuções
           </h3>
           {isHistoryLoading ? (

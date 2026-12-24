@@ -266,7 +266,7 @@ const Dashboard = () => {
           className="mb-8 p-8 rounded-lg border-2 border-dashed border-primary/20 bg-primary/5 flex flex-col items-center text-center"
         >
           <Building2 className="h-12 w-12 text-primary mb-4 opacity-50" />
-          <h2 className="text-xl font-semibold mb-2">
+          <h2 className="text-section font-semibold mb-2">
             Você ainda não faz parte de uma Organização
           </h2>
           <p className="text-muted-foreground max-w-md mb-6">

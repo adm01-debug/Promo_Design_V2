@@ -221,7 +221,7 @@ const ClientApprovalPage = () => {
         {error && (
           <div className="text-center py-20">
             <div className="text-3xl mb-3">🔗</div>
-            <h2 className="text-lg font-semibold text-foreground mb-1">{error}</h2>
+            <h2 className="text-section font-semibold text-foreground mb-1">{error}</h2>
             <p className="text-sm text-muted-foreground">Peça ao remetente um link novo.</p>
           </div>
         )}
@@ -229,7 +229,7 @@ const ClientApprovalPage = () => {
         {!loading && !error && !data && (
           <div className="text-center py-20">
             <div className="text-3xl mb-3">🔍</div>
-            <h2 className="text-lg font-semibold text-foreground mb-1">Nada por aqui</h2>
+            <h2 className="text-section font-semibold text-foreground mb-1">Nada por aqui</h2>
             <p className="text-sm text-muted-foreground">Link não encontrado.</p>
           </div>
         )}
@@ -248,7 +248,7 @@ const ClientApprovalPage = () => {
                 aria-hidden="true"
               />
             </div>
-            <h2 className="text-xl font-semibold text-foreground">{decisionContent.title}</h2>
+            <h2 className="text-section font-semibold text-foreground">{decisionContent.title}</h2>
             {decisionContent.note && (
               <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto italic">
                 “{decisionContent.note}”
@@ -401,7 +401,7 @@ const ClientApprovalPage = () => {
             </div>
 
             <div className="bg-card border border-border rounded-xl p-4 mt-4 shadow-card">
-              <h2 className="text-sm font-semibold text-foreground mb-3">Sua decisão</h2>
+              <h2 className="text-section font-semibold text-foreground mb-3">Sua decisão</h2>
               <Textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}

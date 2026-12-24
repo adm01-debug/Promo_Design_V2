@@ -316,7 +316,7 @@ const OrganizationPage = () => {
             {invites.length > 0 && (
               <div className="mt-8 space-y-4 pt-6 border-t border-border">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold flex items-center gap-2">
+                  <h3 className="text-section font-semibold flex items-center gap-2">
                     <Clock className="h-4 w-4 text-muted-foreground" /> Convites Pendentes
                   </h3>
                   <Badge variant="outline" className="font-mono text-caption">

@@ -217,7 +217,7 @@ const VideoPhotodump = () => {
                             />
                           </div>
                           <div className="flex-1 p-2 bg-card">
-                            <h3 className="text-xs font-semibold text-foreground line-clamp-2">
+                            <h3 className="text-section font-semibold text-foreground line-clamp-2">
                               {product.name}
                             </h3>
                             <p className="text-caption text-muted-foreground line-clamp-2">
@@ -406,7 +406,7 @@ const VideoPhotodump = () => {
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center">
                     <Grid3X3 className="w-12 h-12 text-muted-foreground mb-3" />
-                    <h3 className="text-sm font-semibold text-foreground mb-1">
+                    <h3 className="text-section font-semibold text-foreground mb-1">
                       Selecione cenários e gere
                     </h3>
                     <p className="text-xs text-muted-foreground max-w-xs">

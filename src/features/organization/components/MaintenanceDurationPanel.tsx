@@ -119,7 +119,7 @@ export function MaintenanceDurationPanel() {
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
+        <h3 className="text-section font-semibold flex items-center gap-2">
           <Activity className="h-4 w-4 text-muted-foreground" /> Latência de manutenção (percentis)
         </h3>
         <div className="flex items-center gap-2">

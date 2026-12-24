@@ -196,7 +196,7 @@ const ServiceOrderDashboard = () => {
                 : "bg-card border-border"
             }`}
           >
-            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-2">
+            <h2 className="text-section font-semibold text-foreground flex items-center gap-2 mb-2">
               <Clock className="w-4 h-4 text-destructive" />
               Entregas Atrasadas
             </h2>
@@ -248,7 +248,7 @@ const ServiceOrderDashboard = () => {
             transition={{ delay: 0.4 }}
             className="bg-card rounded-xl border border-border p-4"
           >
-            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
+            <h2 className="text-section font-semibold text-foreground flex items-center gap-2 mb-3">
               <Calendar className="w-4 h-4 text-primary" />
               Entregas do Mês
             </h2>
@@ -319,7 +319,7 @@ const ServiceOrderDashboard = () => {
             transition={{ delay: 0.25 }}
             className="bg-card rounded-xl border border-border p-4"
           >
-            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-4">
+            <h2 className="text-section font-semibold text-foreground flex items-center gap-2 mb-4">
               <ClipboardList className="w-4 h-4 text-primary" />
               Distribuição por Status
             </h2>
@@ -361,7 +361,7 @@ const ServiceOrderDashboard = () => {
             transition={{ delay: 0.3 }}
             className="bg-card rounded-xl border border-border p-4 lg:col-span-2"
           >
-            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-4">
+            <h2 className="text-section font-semibold text-foreground flex items-center gap-2 mb-4">
               <ClipboardList className="w-4 h-4 text-primary" />
               OS por Técnica de Gravação
             </h2>
@@ -399,7 +399,7 @@ const ServiceOrderDashboard = () => {
             transition={{ delay: 0.35 }}
             className="bg-card rounded-xl border border-border p-4"
           >
-            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-4">
+            <h2 className="text-section font-semibold text-foreground flex items-center gap-2 mb-4">
               <TrendingUp className="w-4 h-4 text-primary" />
               Evolução Mensal (6 meses)
             </h2>

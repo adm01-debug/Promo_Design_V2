@@ -174,7 +174,7 @@ export default function DamCollectionsPage() {
             <AssetGridSkeleton viewMode="grid" count={8} />
           ) : collectionAssets.data && collectionAssets.data.length > 0 ? (
             <>
-              <h2 className="text-lg font-semibold flex items-center gap-2">
+              <h2 className="text-section font-semibold flex items-center gap-2">
                 <FolderOpen className="w-5 h-5 text-muted-foreground" />
                 {assetIds.length} asset(s) na coleção
               </h2>
@@ -206,7 +206,7 @@ export default function DamCollectionsPage() {
           {canManage && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold flex items-center gap-2">
+                <h2 className="text-section font-semibold flex items-center gap-2">
                   <Images className="w-5 h-5 text-muted-foreground" />
                   Biblioteca para adicionar
                 </h2>

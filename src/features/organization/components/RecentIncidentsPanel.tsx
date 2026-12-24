@@ -118,7 +118,7 @@ export function RecentIncidentsPanel() {
             />
           </div>
           <div>
-            <h3 className="text-base font-semibold">Incidentes recentes</h3>
+            <h3 className="text-section font-semibold">Incidentes recentes</h3>
             <p className="text-xs text-muted-foreground">
               Consolidação de falhas de manutenção e alertas ativos na janela selecionada.
             </p>

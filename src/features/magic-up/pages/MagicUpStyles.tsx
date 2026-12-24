@@ -125,7 +125,7 @@ const MagicUpStyles = () => {
           className="rounded-xl border border-border bg-card p-4 space-y-3 max-w-2xl"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold text-foreground">
+            <h2 className="text-section font-semibold text-foreground">
               {editing ? `Editando " ${editing.name} "` : "Novo estilo da marca"}
             </h2>
             {editing && (
@@ -353,7 +353,10 @@ const MagicUpStyles = () => {
             <div className="flex items-start gap-3 mb-3">
               <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
               <div>
-                <h3 id="confirm-delete-title" className="text-sm font-semibold text-foreground">
+                <h3
+                  id="confirm-delete-title"
+                  className="text-section font-semibold text-foreground"
+                >
                   Excluir estilo?
                 </h3>
                 <p id="confirm-delete-desc" className="text-xs text-muted-foreground mt-1">

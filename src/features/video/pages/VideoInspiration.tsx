@@ -69,7 +69,7 @@ const RecipeCard = ({
     <article className="flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors">
       <div className="p-4 flex-1 flex flex-col gap-3">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="text-sm font-semibold text-foreground">{recipe.title}</h2>
+          <h2 className="text-section font-semibold text-foreground">{recipe.title}</h2>
           <div className="flex items-center gap-1.5 shrink-0">
             {affinity && affinity.score > 0 && (
               <span

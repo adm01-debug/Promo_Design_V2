@@ -255,7 +255,7 @@ const MagicUpHistory = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="rounded-lg border border-border bg-card p-4">
-              <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
+              <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
                 <TrendingUp className="w-4.5 h-4.5 text-primary" /> Gerações (14 dias)
               </h3>
               <ResponsiveContainer width="100%" height={120}>
@@ -293,7 +293,7 @@ const MagicUpHistory = () => {
             </div>
             {styleChartData.length > 1 && (
               <div className="rounded-lg border border-border bg-card p-4">
-                <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2">
+                <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2">
                   Por Estilo
                 </h3>
                 <ResponsiveContainer width="100%" height={120}>

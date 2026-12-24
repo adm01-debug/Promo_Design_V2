@@ -205,7 +205,9 @@ const MockupCompare = () => {
 
       {left && right && diffRows.length > 0 && (
         <div className="mt-6 rounded-xl border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold text-foreground mb-3">Diferenças de configuração</h2>
+          <h2 className="text-section font-semibold text-foreground mb-3">
+            Diferenças de configuração
+          </h2>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>

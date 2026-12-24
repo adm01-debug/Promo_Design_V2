@@ -61,7 +61,7 @@ const AuthLeftPanel = () => (
       transition={{ delay: 0.2 }}
       className="relative z-base space-y-6"
     >
-      <h2 className="text-4xl xl:text-5xl font-display font-semibold text-foreground leading-tight my-auto">
+      <h2 className="text-section xl:text-5xl font-display font-semibold text-foreground leading-tight my-auto">
         Gerencie seus brindes
         <br />
         com{" "}

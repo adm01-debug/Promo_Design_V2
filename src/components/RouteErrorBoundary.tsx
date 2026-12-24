@@ -46,7 +46,7 @@ class RouteErrorBoundary extends Component<Props, State> {
             <AlertTriangle className="w-10 h-10 text-destructive" />
           </div>
           <div className="text-center space-y-2">
-            <h2 className="text-xl font-display font-semibold text-foreground">
+            <h2 className="text-section font-display font-semibold text-foreground">
               Ops! Algo saiu do roteiro.
             </h2>
             <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">

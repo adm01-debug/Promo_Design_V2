@@ -64,7 +64,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
 
   "quick-actions": () => (
     <div className="mb-6 sm:mb-8" data-tour="quick-actions">
-      <h2 className="text-xs text-muted-foreground uppercase tracking-wider mb-3">Ações Rápidas</h2>
+      <h2 className="text-section font-semibold text-foreground mb-3">Ações Rápidas</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {quickActions.map((action, i) => (
           <motion.div
@@ -83,7 +83,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
                 <action.icon className={`w-5 h-5 ${action.color}`} />
               </div>
               <div>
-                <h3 className="text-xs font-semibold text-foreground">{action.title}</h3>
+                <h3 className="text-section font-semibold text-foreground">{action.title}</h3>
                 <p className="text-caption text-muted-foreground mt-0.5 hidden sm:block">
                   {action.description}
                 </p>
@@ -108,9 +108,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         className="mb-6 sm:mb-8 rounded-xl bg-card border border-border p-4"
         data-tour="activity-chart"
       >
-        <h2 className="text-xs text-muted-foreground uppercase tracking-wider mb-4">
-          Atividade Semanal
-        </h2>
+        <h2 className="text-section font-semibold text-foreground mb-4">Atividade Semanal</h2>
         {hasActivity ? (
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={weeklyData} barGap={2}>
@@ -169,7 +167,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <CalendarDays className="w-4 h-4 text-primary" />
-            <h2 className="text-xs text-muted-foreground uppercase tracking-wider">
+            <h2 className="text-section font-semibold text-foreground">
               Atividade — {monthName} {year}
             </h2>
           </div>
@@ -240,9 +238,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
   }) => (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xs text-muted-foreground uppercase tracking-wider">
-          Projetos Recentes
-        </h2>
+        <h2 className="text-section font-semibold text-foreground">Projetos Recentes</h2>
         <LayoutPopover
           viewMode={viewMode}
           setViewMode={setViewMode}

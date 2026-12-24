@@ -57,7 +57,7 @@ const CharacterCreator = ({
     className="p-6 max-w-3xl mx-auto w-full space-y-6"
   >
     <div>
-      <h2 className="text-lg font-semibold text-foreground mb-1">Criar Novo Personagem</h2>
+      <h2 className="text-section font-semibold text-foreground mb-1">Criar Novo Personagem</h2>
       <p className="text-xs text-muted-foreground">
         Defina a identidade visual do personagem que aparecerá com seus produtos
       </p>
