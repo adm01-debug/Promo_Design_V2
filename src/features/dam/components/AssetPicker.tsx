@@ -20,6 +20,7 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { useClients } from "@/features/clients/hooks/use-clients";
 import { useDebounce } from "@/hooks/use-debounce";
 import { cn } from "@/lib/utils";
+import { SearchField } from "@/components/SearchField";
 
 /**
  * AssetPicker — modal reutilizável para escolher um (ou vários) asset(s) do DAM.
@@ -227,13 +228,12 @@ export function AssetPicker(props: AssetPickerProps) {
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 items-center">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder="Buscar por nome ou descrição..."
+          <div className="flex-1 min-w-[220px]">
+            <SearchField
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9"
+              onValueChange={setSearch}
+              label="Buscar"
+              placeholder="Buscar por nome ou descrição..."
               autoFocus
             />
             {search.trim().length > 0 && search.trim().length < MIN_SEARCH_LENGTH && (

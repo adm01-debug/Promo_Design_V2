@@ -19,6 +19,7 @@ import { useProducts, getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { downloadUrl } from "@/lib/utils";
 import { renderPhotodumpScene } from "@/features/video/lib/photodump-scenes";
+import { SearchField } from "@/components/SearchField";
 
 const SCENARIOS = [
   {

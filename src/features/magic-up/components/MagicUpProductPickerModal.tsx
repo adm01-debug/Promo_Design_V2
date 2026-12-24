@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
+import { SearchField } from "@/components/SearchField";
 
 interface MagicUpProductPickerModalProps {
   open: boolean;

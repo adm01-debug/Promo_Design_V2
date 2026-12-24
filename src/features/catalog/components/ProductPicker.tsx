@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useProducts } from "@/features/mockup/hooks/use-products";
+import { SearchField } from "@/components/SearchField";
 
 interface ProductPickerProps {
   value: { name: string; sku: string; material: string; colors: string };
@@ -79,31 +80,16 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
           </DialogTitle>
         </DialogHeader>
 
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por nome ou SKU..."
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(0);
-            }}
-            className="pl-9"
-            autoFocus
-          />
-          {search && (
-            <button
-              onClick={() => {
-                setSearch("");
-                setPage(0);
-              }}
-              className="absolute right-3 top-1/2 -translate-y-1/2"
-              type="button"
-            >
-              <X className="w-4 h-4 text-muted-foreground" />
-            </button>
-          )}
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => {
+            setSearch(v);
+            setPage(0);
+          }}
+          label="Buscar"
+          placeholder="Buscar por nome ou SKU..."
+          autoFocus
+        />
 
         <div className="flex-1 overflow-y-auto min-h-0 space-y-1 pr-1">
           {isLoading ? (

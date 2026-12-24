@@ -65,6 +65,7 @@ import {
   hasActiveFilters as hasActiveFiltersFn,
   toDateRangeIso,
 } from "@/features/service-orders/lib/list-url-state";
+import { SearchField } from "@/components/SearchField";
 
 const PAGE_SIZE = 20;
 

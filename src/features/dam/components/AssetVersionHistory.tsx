@@ -29,6 +29,7 @@ import {
   CopyVersionLinkButton,
   formatDateTime,
 } from "./version-history/VersionHistoryItems";
+import { SearchField } from "@/components/SearchField";
 
 interface Props {
   asset: Asset;

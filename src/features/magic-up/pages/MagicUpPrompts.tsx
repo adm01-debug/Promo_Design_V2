@@ -26,6 +26,7 @@ import {
   useMagicUpPrompts,
   type MagicUpPrompt,
 } from "@/features/magic-up/hooks/use-magic-up-prompts";
+import { SearchField } from "@/components/SearchField";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
 

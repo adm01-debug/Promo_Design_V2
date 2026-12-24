@@ -13,6 +13,7 @@ import { useAssets, MIN_SEARCH_LENGTH, type Asset } from "../hooks/use-assets";
 import { AssetCard } from "../components/AssetCard";
 import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
+import { SearchField } from "@/components/SearchField";
 
 const PAGE_SIZE = 24;
 
@@ -139,13 +140,15 @@ export default function DamTrashPage() {
       </header>
 
       <div className="flex-1 min-w-[240px] max-w-md">
-        <Input
-          placeholder="Buscar na lixeira..."
+        <SearchField
           value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
+          onValueChange={(v) => {
+            setSearch(v);
             setPage(1);
           }}
+          label="Buscar na lixeira"
+          placeholder="Buscar na lixeira..."
+          size="sm"
         />
       </div>
 

@@ -16,6 +16,7 @@ import {
   STORAGE_KEY_ID,
   buildCharacterDescription,
 } from "@/features/video/lib/selected-character";
+import { SearchField } from "@/components/SearchField";
 
 const TRAIT_OPTIONS = [
   "Sorridente",

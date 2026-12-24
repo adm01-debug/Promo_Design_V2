@@ -57,6 +57,7 @@ import {
   getInspirationRecipe,
 } from "@/features/video/lib/inspiration-recipes";
 import { logRemixApplied } from "@/features/video/lib/remix-telemetry";
+import { SearchField } from "@/components/SearchField";
 
 const CHARACTER_DESCRIPTIONS: Record<string, string> = {
   "👩‍💼": "a professional female brand ambassador presenting the product",

@@ -21,6 +21,7 @@ import { downloadUrl } from "@/lib/utils";
 import { resolveVideoUrl } from "../lib/video-url";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { SearchField } from "@/components/SearchField";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");

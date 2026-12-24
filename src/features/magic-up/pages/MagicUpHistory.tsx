@@ -42,6 +42,7 @@ import {
 } from "recharts";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
+import { SearchField } from "@/components/SearchField";
 
 const CHART_COLORS = [
   "hsl(190, 95%, 55%)",

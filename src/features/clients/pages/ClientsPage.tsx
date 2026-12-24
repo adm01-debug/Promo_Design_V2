@@ -48,6 +48,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOverlay";
 import ClientContactsDialog from "../components/ClientContactsDialog";
 import { maskPhoneInput } from "@/lib/format";
+import { SearchField } from "@/components/SearchField";
 
 type ServiceOrderRow = Tables<"service_orders">;
 

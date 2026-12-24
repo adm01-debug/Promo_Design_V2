@@ -5,6 +5,7 @@ import { INSPIRATION_GALLERY } from "@/features/magic-up";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/SearchField";
 
 interface Props {
   onUsePrompt: (prompt: string) => void;

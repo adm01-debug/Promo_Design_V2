@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
+import { SearchField } from "@/components/SearchField";
 
 const MagicUpFavorites = () => {
   const { items, toggleFavorite, deleteItem } = useMagicUpHistory();

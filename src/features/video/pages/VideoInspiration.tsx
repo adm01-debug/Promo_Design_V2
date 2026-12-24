@@ -39,6 +39,7 @@ import {
   indexAffinityById,
   type RecipeAffinity,
 } from "@/features/video/lib/recipe-affinity";
+import { SearchField } from "@/components/SearchField";
 
 const CATEGORIES: (InspirationCategory | "all")[] = [
   "all",
@@ -250,20 +251,13 @@ const VideoInspiration = () => {
       </div>
 
       <div className="p-4 border-b border-border shrink-0 flex flex-col gap-3 md:flex-row md:items-center">
-        <div className="relative flex-1">
-          <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <Input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por estilo, técnica ou tag..."
-            aria-label="Buscar receitas de inspiração"
-            className="pl-10"
-          />
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={setSearch}
+          label="Buscar receitas de inspiração"
+          placeholder="Buscar por estilo, técnica ou tag..."
+          className="flex-1"
+        />
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoria">
           {CATEGORIES.map((value) => (
             <button
