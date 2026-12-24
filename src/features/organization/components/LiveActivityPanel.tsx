@@ -243,8 +243,8 @@ export function LiveActivityPanel() {
                                     size="sm"
                                     variant="destructive"
                                     disabled={isKilling}
-                                                                        aria-label="Encerrar sessão"
-                                                                        title="Terminar sess
+                                    aria-label="Encerrar sessão"
+                                    title="Encerrar sessão"
                                   >
                                     <Skull className="h-4 w-4 shrink-0" />
                                   </Button>
