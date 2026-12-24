@@ -705,14 +705,14 @@ const EditorRightPanel = () => {
             <button
               key={view.id}
               onClick={() => toggleApproval(view.id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-green-500/40 bg-green-500/10 text-green-400" : "border-border hover:border-primary/40 text-muted-foreground"}`}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-success/40 bg-success/10 text-success" : "border-border hover:border-primary/40 text-muted-foreground"}`}
             >
               <span className="flex items-center gap-2">
                 <span>{view.icon}</span>
                 <span className="font-medium">{view.label}</span>
               </span>
               {approvedViews.has(view.id) ? (
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-success" />
               ) : (
                 <div className="w-4 h-4 rounded-full border border-muted-foreground/40" />
               )}

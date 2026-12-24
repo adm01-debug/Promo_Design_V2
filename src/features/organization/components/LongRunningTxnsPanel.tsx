@@ -158,7 +158,7 @@ export function LongRunningTxnsPanel() {
           </Badge>
         )}
         {warning > 0 && (
-          <Badge variant="outline" className="bg-amber-500/15 text-amber-500 border-amber-500/30">
+          <Badge variant="outline" className="bg-warning/15 text-warning border-warning/30">
             Aviso: {warning}
           </Badge>
         )}
@@ -183,7 +183,7 @@ export function LongRunningTxnsPanel() {
                 t.status === "critical"
                   ? "border-destructive/30 bg-destructive/5"
                   : t.status === "warning"
-                    ? "border-amber-500/30 bg-amber-500/5"
+                    ? "border-warning/30 bg-warning/5"
                     : "border-border bg-card/50"
               }`}
             >

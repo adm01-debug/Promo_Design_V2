@@ -124,8 +124,8 @@ export function MfaPolicyPanel() {
         )}
 
         {selfAffected && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
-            <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/5 p-3">
+            <ShieldAlert className="h-4 w-4 text-warning shrink-0 mt-0.5" />
             <div className="text-xs text-muted-foreground">
               <p className="font-medium text-foreground">
                 Sua sessão está em AAL1 (sem segundo fator verificado).

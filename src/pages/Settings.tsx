@@ -39,7 +39,7 @@ import {
 const levelColor: Record<string, string> = {
   debug: "bg-muted text-muted-foreground",
   info: "bg-primary/10 text-primary",
-  warn: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400",
+  warn: "bg-warning/10 text-warning dark:text-warning",
   error: "bg-destructive/10 text-destructive",
   fatal: "bg-destructive text-destructive-foreground",
 };
@@ -87,7 +87,7 @@ function DiagnosticsPanel() {
               });
               refresh();
             }}
-            className="text-xs text-yellow-600 dark:text-yellow-400"
+            className="text-xs text-warning dark:text-warning"
           >
             🧪 Testar
           </Button>
@@ -171,8 +171,8 @@ function DiagnosticsPanel() {
   );
 }
 const stateLabels: Record<string, { label: string; color: string }> = {
-  active: { label: "Ativo", color: "bg-green-500/10 text-green-600 dark:text-green-400" },
-  blurred: { label: "Lento", color: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400" },
+  active: { label: "Ativo", color: "bg-success/10 text-success dark:text-success" },
+  blurred: { label: "Lento", color: "bg-warning/10 text-warning dark:text-warning" },
   hidden: { label: "Pausado", color: "bg-muted text-muted-foreground" },
   disabled: { label: "Desativado", color: "bg-muted text-muted-foreground" },
 };
@@ -422,13 +422,13 @@ const Settings = () => {
           </div>
           <div className="space-y-4">
             <div
-              className={`flex items-start gap-4 p-3 rounded-lg border ${isMfaStrong ? "bg-green-500/5 border-green-500/20" : "bg-primary/5 border-primary/10"}`}
+              className={`flex items-start gap-4 p-3 rounded-lg border ${isMfaStrong ? "bg-success/5 border-success/20" : "bg-primary/5 border-primary/10"}`}
             >
               <div
-                className={`p-2 rounded-full ${isMfaStrong ? "bg-green-500/10" : "bg-primary/10"}`}
+                className={`p-2 rounded-full ${isMfaStrong ? "bg-success/10" : "bg-primary/10"}`}
               >
                 <Smartphone
-                  className={`w-4 h-4 ${isMfaStrong ? "text-green-600" : "text-primary"}`}
+                  className={`w-4 h-4 ${isMfaStrong ? "text-success" : "text-primary"}`}
                 />
               </div>
               <div className="flex-1">
@@ -438,7 +438,7 @@ const Settings = () => {
                   </h4>
                   <Badge
                     variant={isMfaStrong ? "default" : "outline"}
-                    className={`text-caption ${isMfaStrong ? "bg-green-600" : "text-muted-foreground border-dashed"}`}
+                    className={`text-caption ${isMfaStrong ? "bg-success" : "text-muted-foreground border-dashed"}`}
                   >
                     {isMfaStrong ? "Ativado" : "Recomendado"}
                   </Badge>

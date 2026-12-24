@@ -50,8 +50,8 @@ function totalDiffs(diff: InferHistoryRow["diff"]): {
 
 function confidenceTone(c: number | null): string {
   if (c === null) return "bg-muted text-muted-foreground";
-  if (c >= 0.75) return "bg-emerald-500/15 text-emerald-500 border-emerald-500/30";
-  if (c >= 0.5) return "bg-amber-500/15 text-amber-500 border-amber-500/30";
+  if (c >= 0.75) return "bg-success/15 text-success border-success/30";
+  if (c >= 0.5) return "bg-warning/15 text-warning border-warning/30";
   return "bg-destructive/15 text-destructive border-destructive/30";
 }
 
@@ -135,7 +135,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                         <span className="text-caption text-muted-foreground">
                           amostra: <b>{row.sample_size}</b>
                         </span>
-                        <span className="text-caption text-emerald-500">+{totals.added}</span>
+                        <span className="text-caption text-success">+{totals.added}</span>
                         <span className="text-caption text-destructive">−{totals.removed}</span>
                         <span className="text-caption text-muted-foreground">={totals.kept}</span>
                       </div>
@@ -191,7 +191,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                             {s.added.map((v) => (
                               <span
                                 key={`a-${v}`}
-                                className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
+                                className="px-2 py-0.5 rounded bg-success/10 text-success border border-success/20"
                               >
                                 + {v}
                               </span>

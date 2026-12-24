@@ -494,7 +494,7 @@ export function LibraryExportMenu({
             <div>"Página atual" exporta apenas o que está visível.</div>
             <div>"Todos os filtrados" busca todas as páginas.</div>
             {willTruncate && (
-              <div className="flex items-start gap-1 text-amber-600 dark:text-amber-500">
+              <div className="flex items-start gap-1 text-warning dark:text-warning">
                 <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>
                   Limite de {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} linhas — refine os filtros
@@ -549,7 +549,7 @@ export function LibraryExportMenu({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-500" />
+              <AlertTriangle className="w-4 h-4 text-warning" />
               Exportar {Math.min(total, MAX_EXPORT_ROWS).toLocaleString("pt-BR")} assets em{" "}
               {confirmAll?.kind.toUpperCase()}?
             </AlertDialogTitle>
@@ -564,7 +564,7 @@ export function LibraryExportMenu({
                   arquivo. Mantenha esta aba aberta até concluir.
                 </p>
                 {willTruncate && (
-                  <p className="text-amber-600 dark:text-amber-500">
+                  <p className="text-warning dark:text-warning">
                     Aviso: o resultado tem mais de {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} linhas.
                     Apenas as primeiras {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} serão incluídas
                     (ordenadas: mais recentes primeiro). Refine os filtros para uma exportação

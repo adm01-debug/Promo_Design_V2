@@ -142,7 +142,7 @@ export function StorageProjectionPanel() {
                       </Badge>
                     )}
                   </div>
-                  <span className={`font-mono ${growing ? "text-amber-500" : "text-emerald-500"}`}>
+                  <span className={`font-mono ${growing ? "text-warning" : "text-success"}`}>
                     {growing ? "+" : ""}
                     {formatBytes(p.slopeBytesPerDay)}/dia
                   </span>

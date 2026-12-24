@@ -241,11 +241,11 @@ const MockupCompare = () => {
                     </td>
                     <td className="py-2">
                       {r.changed ? (
-                        <span className="text-caption font-semibold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-md">
+                        <span className="text-caption font-semibold text-warning bg-warning/10 px-2 py-0.5 rounded-md">
                           Diferente
                         </span>
                       ) : (
-                        <span className="text-caption font-semibold text-green-600 bg-green-500/10 px-2 py-0.5 rounded-md">
+                        <span className="text-caption font-semibold text-success bg-success/10 px-2 py-0.5 rounded-md">
                           Igual
                         </span>
                       )}

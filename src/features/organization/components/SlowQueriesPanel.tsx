@@ -42,9 +42,9 @@ function fmtMs(v: number): string {
 
 function meanStatus(ms: number): { color: string; label: string } {
   if (ms >= 500) return { color: "text-destructive", label: "crítico" };
-  if (ms >= 100) return { color: "text-amber-500", label: "lento" };
+  if (ms >= 100) return { color: "text-warning", label: "lento" };
   if (ms >= 20) return { color: "text-info", label: "ok" };
-  return { color: "text-emerald-500", label: "rápido" };
+  return { color: "text-success", label: "rápido" };
 }
 
 export function SlowQueriesPanel() {
@@ -186,7 +186,7 @@ export function SlowQueriesPanel() {
                         cache hit
                       </div>
                       <div
-                        className={`text-caption font-mono ${cacheHit < 90 ? "text-amber-500" : ""}`}
+                        className={`text-caption font-mono ${cacheHit < 90 ? "text-warning" : ""}`}
                       >
                         {cacheHit.toFixed(1)}%
                       </div>

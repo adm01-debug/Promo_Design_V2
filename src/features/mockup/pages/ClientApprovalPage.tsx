@@ -240,7 +240,7 @@ const ClientApprovalPage = () => {
               <decisionContent.Icon
                 className={`w-8 h-8 ${
                   data?.status === "approved"
-                    ? "text-emerald-500"
+                    ? "text-success"
                     : data?.status === "rejected"
                       ? "text-destructive"
                       : "text-muted-foreground"

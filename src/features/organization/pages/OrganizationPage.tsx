@@ -257,7 +257,7 @@ const OrganizationPage = () => {
                       className="flex items-center justify-between p-3 rounded-md border"
                     >
                       <div className="flex items-center gap-2">
-                        {m.role === "owner" && <Crown className="h-4 w-4 text-amber-500" />}
+                        {m.role === "owner" && <Crown className="h-4 w-4 text-warning" />}
                         <span className="font-mono text-xs">{m.user_id.slice(0, 8)}…</span>
                         {isMe && <Badge variant="outline">Você</Badge>}
                       </div>

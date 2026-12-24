@@ -1024,7 +1024,7 @@ const MockupEditor = () => {
             </DialogHeader>
             {approvalLink ? (
               <div className="space-y-3">
-                <div className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-600">
+                <div className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/10 p-3 text-sm text-success">
                   <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                   <span>Link criado! Envie ao cliente para ele aprovar ou rejeitar a arte.</span>
                 </div>
@@ -1051,7 +1051,7 @@ const MockupEditor = () => {
                     }}
                   >
                     {copiedApproval ? (
-                      <Check className="w-4.5 h-4.5 text-green-500" aria-hidden="true" />
+                      <Check className="w-4.5 h-4.5 text-success" aria-hidden="true" />
                     ) : (
                       <Copy className="w-4.5 h-4.5" aria-hidden="true" />
                     )}{" "}

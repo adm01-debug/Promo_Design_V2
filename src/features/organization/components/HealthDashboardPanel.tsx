@@ -55,8 +55,8 @@ const LEVEL_META: Record<
   { color: string; bg: string; icon: typeof ShieldCheck; label: string; score: number }
 > = {
   excellent: {
-    color: "text-emerald-500",
-    bg: "bg-emerald-500/10 border-emerald-500/30",
+    color: "text-success",
+    bg: "bg-success/10 border-success/30",
     icon: ShieldCheck,
     label: "Excelente",
     score: 100,
@@ -69,8 +69,8 @@ const LEVEL_META: Record<
     score: 80,
   },
   warning: {
-    color: "text-amber-500",
-    bg: "bg-amber-500/10 border-amber-500/30",
+    color: "text-warning",
+    bg: "bg-warning/10 border-warning/30",
     icon: ShieldAlert,
     label: "Atenção",
     score: 55,

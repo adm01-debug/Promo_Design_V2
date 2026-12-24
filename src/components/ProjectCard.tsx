@@ -55,7 +55,7 @@ const ProjectCard = ({
           className="absolute top-2 right-2 z-10 p-2 rounded-md glass opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
         >
           <Star
-            className={`w-4.5 h-4.5 transition-colors ${fav ? "fill-yellow-400 text-yellow-400" : "text-foreground"}`}
+            className={`w-4.5 h-4.5 transition-colors ${fav ? "fill-warning text-warning" : "text-foreground"}`}
           />
         </button>
 

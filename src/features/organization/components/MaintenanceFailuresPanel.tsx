@@ -62,10 +62,10 @@ const STATUS_META: Record<
   RunStatus,
   { label: string; icon: typeof CheckCircle2; className: string }
 > = {
-  success: { label: "Sucesso", icon: CheckCircle2, className: "text-emerald-500" },
+  success: { label: "Sucesso", icon: CheckCircle2, className: "text-success" },
   error: { label: "Erro", icon: XCircle, className: "text-destructive" },
   skipped: { label: "Ignorada", icon: AlertTriangle, className: "text-muted-foreground" },
-  partial: { label: "Parcial", icon: AlertTriangle, className: "text-amber-500" },
+  partial: { label: "Parcial", icon: AlertTriangle, className: "text-warning" },
 };
 
 async function fetchFailures(daysBack: number): Promise<FailuresSummary> {
@@ -215,7 +215,7 @@ export function MaintenanceFailuresPanel() {
               const isHealthy = total > 0 && errs === 0 && !!lastOk;
               const isDegraded = errs > 0 || (total === 0 && src.startsWith("snapshot_cron"));
               const dot = isHealthy
-                ? "bg-emerald-500"
+                ? "bg-success"
                 : isDegraded
                   ? "bg-destructive"
                   : "bg-muted-foreground/40";
@@ -325,7 +325,7 @@ export function MaintenanceFailuresPanel() {
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2 p-2 rounded-md border text-xs text-emerald-500">
+            <div className="flex items-center gap-2 p-2 rounded-md border text-xs text-success">
               <CheckCircle2 className="h-4.5 w-4.5" /> Nenhuma falha registrada nos últimos{" "}
               {data.days_back} dias.
             </div>

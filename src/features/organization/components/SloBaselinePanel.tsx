@@ -42,8 +42,8 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 
 const STATUS_META: Record<SloRow["status"], { label: string; className: string }> = {
-  ok: { label: "OK", className: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30" },
-  warning: { label: "Atenção", className: "bg-amber-500/15 text-amber-500 border-amber-500/30" },
+  ok: { label: "OK", className: "bg-success/15 text-success border-success/30" },
+  warning: { label: "Atenção", className: "bg-warning/15 text-warning border-warning/30" },
   critical: {
     label: "Crítico",
     className: "bg-destructive/15 text-destructive border-destructive/30",
@@ -186,7 +186,7 @@ export function SloBaselinePanel() {
                         r.status === "critical"
                           ? "text-destructive"
                           : r.status === "warning"
-                            ? "text-amber-500"
+                            ? "text-warning"
                             : ""
                       }`}
                     >

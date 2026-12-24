@@ -80,8 +80,8 @@ export function UnusedIndexesPanel() {
             {(query.error as Error)?.message ?? "Erro ao carregar"}
           </div>
         ) : items.length === 0 ? (
-          <div className="flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+          <div className="flex items-center gap-2 rounded-md border border-success/30 bg-success/5 p-3 text-sm">
+            <CheckCircle2 className="h-4 w-4 text-success" />
             Nenhum índice ocioso detectado — bom trabalho.
           </div>
         ) : (
