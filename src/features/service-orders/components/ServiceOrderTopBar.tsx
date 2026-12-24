@@ -78,7 +78,7 @@ const ServiceOrderTopBar = ({
               aria-label={copied ? "Número da OS copiado" : "Copiar número da OS"}
             >
               {copied ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-success" aria-hidden="true" />
               ) : (
                 <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}

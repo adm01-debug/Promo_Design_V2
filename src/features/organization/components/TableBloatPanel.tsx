@@ -41,8 +41,8 @@ function relativeTime(iso: string | null): string {
 }
 
 const statusStyles: Record<BloatRow["status"], string> = {
-  ok: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30",
-  warning: "bg-amber-500/10 text-amber-600 border-amber-500/30",
+  ok: "bg-success/10 text-success border-success/30",
+  warning: "bg-warning/10 text-warning border-warning/30",
   critical: "bg-destructive/10 text-destructive border-destructive/30",
 };
 
@@ -130,8 +130,8 @@ export function TableBloatPanel() {
             {(query.error as Error)?.message ?? "Erro ao carregar"}
           </div>
         ) : items.length === 0 ? (
-          <div className="flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+          <div className="flex items-center gap-2 rounded-md border border-success/30 bg-success/5 p-3 text-sm">
+            <CheckCircle2 className="h-4 w-4 text-success" />
             Nenhuma tabela monitorada com dados suficientes.
           </div>
         ) : (

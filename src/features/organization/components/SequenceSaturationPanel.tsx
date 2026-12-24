@@ -16,8 +16,8 @@ interface SequenceRow {
 }
 
 const TONE: Record<SequenceRow["severity"], string> = {
-  ok: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
-  warning: "bg-amber-500/10 text-amber-500 border-amber-500/30",
+  ok: "bg-success/10 text-success border-success/30",
+  warning: "bg-warning/10 text-warning border-warning/30",
   critical: "bg-destructive/10 text-destructive border-destructive/30",
 };
 
@@ -43,7 +43,7 @@ export function SequenceSaturationPanel() {
         <CardTitle className="flex items-center gap-2">
           <Hash className="h-4 w-4 shrink-0" /> Saturação de sequências
           {alerts.length > 0 && (
-            <Badge variant="outline" className="text-caption border-amber-500/40 text-amber-500">
+            <Badge variant="outline" className="text-caption border-warning/40 text-warning">
               {alerts.length} em risco
             </Badge>
           )}

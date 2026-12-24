@@ -42,8 +42,8 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 
 const STATUS_META: Record<SloRow["status"], { label: string; className: string }> = {
-  ok: { label: "OK", className: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30" },
-  warning: { label: "Atenção", className: "bg-amber-500/15 text-amber-500 border-amber-500/30" },
+  ok: { label: "OK", className: "bg-success/15 text-success border-success/30" },
+  warning: { label: "Atenção", className: "bg-warning/15 text-warning border-warning/30" },
   critical: {
     label: "Crítico",
     className: "bg-destructive/15 text-destructive border-destructive/30",
@@ -93,7 +93,7 @@ export function SloBaselinePanel() {
         <h3 className="text-section font-semibold flex items-center gap-2">
           <Gauge className="h-4 w-4 text-muted-foreground" /> SLO — regressão de p95
           {anyCritical && (
-            <Badge variant="destructive" className="text-caption h-5 px-2">
+            <Badge variant="destructive" className="px-2">
               Regressão detectada
             </Badge>
           )}
@@ -154,7 +154,7 @@ export function SloBaselinePanel() {
               <Card key={r.source} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs truncate">{SOURCE_LABELS[r.source] ?? r.source}</span>
-                  <Badge variant="outline" className={`text-caption h-5 px-2 ${meta.className}`}>
+                  <Badge variant="outline" className={`px-2 ${meta.className}`}>
                     {meta.label}
                   </Badge>
                 </div>
@@ -186,7 +186,7 @@ export function SloBaselinePanel() {
                         r.status === "critical"
                           ? "text-destructive"
                           : r.status === "warning"
-                            ? "text-amber-500"
+                            ? "text-warning"
                             : ""
                       }`}
                     >

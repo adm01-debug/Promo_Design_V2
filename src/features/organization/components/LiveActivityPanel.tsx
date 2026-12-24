@@ -217,7 +217,7 @@ export function LiveActivityPanel() {
                             </Badge>
                           </td>
                           <td className="py-2 pr-3 font-mono">
-                            {long && <AlertTriangle className="inline h-4 w-4 text-amber-500 " />}
+                            {long && <AlertTriangle className="inline h-4 w-4 text-warning " />}
                             {formatDuration(a.duration_ms)}
                           </td>
                           <td className="py-2 pr-3 text-muted-foreground">

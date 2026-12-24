@@ -69,14 +69,14 @@ const EVENT_LABELS: Record<string, string> = {
 };
 
 const EVENT_TONE: Record<string, string> = {
-  audit_alert: "bg-amber-500/15 text-amber-500 border-amber-500/30",
-  replication_slot_alert: "bg-orange-500/15 text-orange-500 border-orange-500/30",
+  audit_alert: "bg-warning/15 text-warning border-warning/30",
+  replication_slot_alert: "bg-warning/15 text-warning border-warning/30",
   maintenance_failure: "bg-destructive/15 text-destructive border-destructive/30",
   maintenance_failure_critical: "bg-destructive/25 text-destructive border-destructive/40",
-  slo_regression: "bg-purple-500/15 text-purple-500 border-purple-500/30",
-  lock_alert: "bg-red-500/15 text-red-500 border-red-500/30",
-  connection_saturation_alert: "bg-cyan-500/15 text-cyan-500 border-cyan-500/30",
-  idle_in_txn_alert: "bg-yellow-500/15 text-yellow-500 border-yellow-500/30",
+  slo_regression: "bg-destructive/15 text-destructive border-destructive/30",
+  lock_alert: "bg-destructive/15 text-destructive border-destructive/30",
+  connection_saturation_alert: "bg-warning/15 text-warning border-warning/30",
+  idle_in_txn_alert: "bg-warning/15 text-warning border-warning/30",
 };
 
 const WINDOW_OPTIONS = [

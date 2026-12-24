@@ -81,7 +81,7 @@ function FontLivePreview({ name }: { name: string }) {
         Aa Bb Cc 0123 — {debounced}
       </span>
       {notFound && (
-        <span className="text-caption px-2 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/30">
+        <span className="px-2 .5 rounded bg-destructive/10 text-destructive border border-destructive/30">
           ⚠ Fonte não encontrada no Google Fonts
         </span>
       )}

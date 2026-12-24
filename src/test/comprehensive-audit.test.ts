@@ -150,7 +150,7 @@ describe("cn() utility", () => {
   });
 
   it("merges conflicting tailwind classes correctly", () => {
-    expect(cn("text-red-500", "text-blue-500")).toBe("text-blue-500");
+    expect(cn("text-destructive", "text-info")).toBe("text-info");
   });
 
   it("preserves non-conflicting classes", () => {

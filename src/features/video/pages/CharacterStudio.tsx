@@ -202,9 +202,7 @@ const CharacterStudio = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Character Studio
           </h1>
-          <span className="text-caption text-muted-foreground bg-primary/10 px-1 sm:px-2 py-0.5 rounded">
-            Soul ID
-          </span>
+          <span className="text-muted-foreground bg-primary/10 sm:px-2 .5 rounded">Soul ID</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-caption text-muted-foreground">
@@ -286,7 +284,7 @@ const CharacterStudio = () => {
                       {char.traits.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="text-caption px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
+                          className="px-2 .5 rounded-full bg-muted text-muted-foreground"
                         >
                           {t}
                         </span>
@@ -343,10 +341,7 @@ const CharacterStudio = () => {
                       </span>
                       <div className="flex gap-2 mt-2 flex-wrap">
                         {atual.traits.map((t) => (
-                          <span
-                            key={t}
-                            className="text-caption px-2 py-0.5 rounded-full bg-primary/10 text-primary"
-                          >
+                          <span key={t} className="px-2 .5 rounded-full bg-primary/10 text-primary">
                             {t}
                           </span>
                         ))}

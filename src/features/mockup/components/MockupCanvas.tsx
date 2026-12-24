@@ -316,7 +316,7 @@ const MockupCanvas = ({
               height: areaH,
             }}
           >
-            <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-2 py-0.5 rounded">
+            <span className="absolute -top-5 left-0 whitespace-nowrap text-primary bg-primary/10 px-2 .5 rounded">
               {selectedArea.location_name}
             </span>
             <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">
@@ -393,7 +393,7 @@ const MockupCanvas = ({
                       : {}),
                   }}
                 />
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-caption px-1 rounded flex items-center gap-1">
+                <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground rounded flex items-center gap-1">
                   <Sparkles className="w-4 h-4 shrink-0" /> Sugestão IA
                 </div>
               </div>

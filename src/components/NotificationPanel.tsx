@@ -248,7 +248,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
               <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground text-caption font-semibold flex items-center justify-center px-1"
+                className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground font-semibold flex items-center justify-center "
                 aria-hidden="true"
               >
                 {unreadCount > 99 ? "99+" : unreadCount}

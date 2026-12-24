@@ -240,7 +240,7 @@ const ClientApprovalPage = () => {
               <decisionContent.Icon
                 className={`w-8 h-8 ${
                   data?.status === "approved"
-                    ? "text-emerald-500"
+                    ? "text-success"
                     : data?.status === "rejected"
                       ? "text-destructive"
                       : "text-muted-foreground"
@@ -390,7 +390,7 @@ const ClientApprovalPage = () => {
                 </div>
                 {/* Fora do quadro escalado: o texto da validade não encolhe no celular. */}
                 {data.expires_at && (
-                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-caption text-muted-foreground flex items-center gap-1">
+                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 .5 text-muted-foreground flex items-center gap-1">
                     <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
                     Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
                   </span>

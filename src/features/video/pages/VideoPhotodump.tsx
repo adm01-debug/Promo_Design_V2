@@ -129,7 +129,7 @@ const VideoPhotodump = () => {
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Product Photodump
           </h1>
-          <span className="hidden sm:inline text-caption text-muted-foreground bg-surface-2 px-2 py-0.5 rounded border border-border">
+          <span className="hidden sm:inline text-muted-foreground bg-surface-2 px-2 .5 rounded border border-border">
             Cenas Diferentes, Mesmo Produto
           </span>
         </div>

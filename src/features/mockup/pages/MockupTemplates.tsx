@@ -148,7 +148,7 @@ const MockupTemplates = () => {
                   ) : (
                     <Package className="w-10 h-10 text-muted-foreground" />
                   )}
-                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-caption font-medium px-2 py-0.5 rounded-md">
+                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white font-medium px-2 .5 rounded-md">
                     <LayoutTemplate className="w-4 h-4 shrink-0" /> Template
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity" />

@@ -187,9 +187,7 @@ const ServiceOrderDashboard = () => {
               Entregas Atrasadas
             </h2>
             {metrics.overdue.length === 0 ? (
-              <p className="text-xs text-emerald-400 text-center py-2">
-                ✓ Nenhuma entrega atrasada
-              </p>
+              <p className="text-xs text-success text-center py-2">✓ Nenhuma entrega atrasada</p>
             ) : (
               <div className="space-y-2">
                 {metrics.overdue.slice(0, showAllOverdue ? undefined : 5).map((o) => (
@@ -264,9 +262,7 @@ const ServiceOrderDashboard = () => {
                             {o.clientName} • {formatDateBr(o.deliveryDate)}
                           </p>
                         </div>
-                        <span
-                          className={`text-caption font-medium px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}
-                        >
+                        <span className={`font-medium px-2 .5 rounded-full ${cfg.bg} ${cfg.color}`}>
                           {cfg.label}
                         </span>
                       </Link>

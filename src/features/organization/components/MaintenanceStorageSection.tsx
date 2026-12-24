@@ -112,8 +112,8 @@ export function MaintenanceStorageSection() {
   return (
     <>
       {staleSnapshotSince && (
-        <Alert variant="destructive" className="border-amber-500/40 bg-amber-500/5 text-foreground">
-          <AlertCircle className="h-4 w-4 text-amber-500" />
+        <Alert variant="destructive" className="border-warning/40 bg-warning/5 text-foreground">
+          <AlertCircle className="h-4 w-4 text-warning" />
           <AlertTitle className="text-sm">Snapshot desatualizado</AlertTitle>
           <AlertDescription className="text-xs">
             Último snapshot capturado há{" "}
@@ -168,9 +168,9 @@ export function MaintenanceStorageSection() {
               const color = !hasBaseline
                 ? "text-muted-foreground"
                 : positive
-                  ? "text-amber-500"
+                  ? "text-warning"
                   : negative
-                    ? "text-emerald-500"
+                    ? "text-success"
                     : "text-muted-foreground";
               return (
                 <div

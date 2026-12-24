@@ -444,7 +444,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                   <TooltipTrigger asChild>
                                     <Badge
                                       variant="outline"
-                                      className="text-caption border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10 cursor-help"
+                                      className="text-caption border-warning/40 text-warning bg-warning/10 cursor-help"
                                       tabIndex={0}
                                     >
                                       {FIELD_LABELS[f]}
@@ -471,7 +471,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                         <div className="text-caption uppercase tracking-wide text-muted-foreground mb-1">
                                           Depois
                                         </div>
-                                        <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-snug max-h-32 overflow-auto rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 p-2">
+                                        <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-snug max-h-32 overflow-auto rounded bg-success/10 text-success p-2">
                                           {newStr}
                                         </pre>
                                       </div>

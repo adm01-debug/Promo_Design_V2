@@ -42,9 +42,9 @@ function fmtMs(v: number): string {
 
 function meanStatus(ms: number): { color: string; label: string } {
   if (ms >= 500) return { color: "text-destructive", label: "crítico" };
-  if (ms >= 100) return { color: "text-amber-500", label: "lento" };
+  if (ms >= 100) return { color: "text-warning", label: "lento" };
   if (ms >= 20) return { color: "text-info", label: "ok" };
-  return { color: "text-emerald-500", label: "rápido" };
+  return { color: "text-success", label: "rápido" };
 }
 
 export function SlowQueriesPanel() {
@@ -120,10 +120,7 @@ export function SlowQueriesPanel() {
               <Card key={i} className="p-2 text-xs space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Badge
-                      variant="outline"
-                      className={`${meta.color} text-caption h-4 px-1 shrink-0`}
-                    >
+                    <Badge variant="outline" className={`${meta.color} shrink-0`}>
                       {meta.label}
                     </Badge>
                     <span className="font-mono text-muted-foreground text-caption">#{i + 1}</span>
@@ -186,7 +183,7 @@ export function SlowQueriesPanel() {
                         cache hit
                       </div>
                       <div
-                        className={`text-caption font-mono ${cacheHit < 90 ? "text-amber-500" : ""}`}
+                        className={`text-caption font-mono ${cacheHit < 90 ? "text-warning" : ""}`}
                       >
                         {cacheHit.toFixed(1)}%
                       </div>

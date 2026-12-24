@@ -229,13 +229,13 @@ function PanelBody({
                   {t}
                 </FilterChip>
               ) : (
-                <Badge key={t} variant="outline" className="text-caption px-2 py-0">
+                <Badge key={t} variant="outline" className="px-2 ">
                   {t}
                 </Badge>
               ),
             )}
             {moreTags > 0 && (
-              <Badge variant="outline" className="text-caption px-2 py-0">
+              <Badge variant="outline" className="px-2 ">
                 +{moreTags}
               </Badge>
             )}

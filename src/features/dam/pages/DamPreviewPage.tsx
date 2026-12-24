@@ -404,7 +404,7 @@ export default function DamPreviewPage() {
           >
             <Layers className="h-4 w-4 shrink-0" /> {compareMode ? "Comparando" : "Comparar"}
             {compare.selectedIds.length > 0 && (
-              <Badge variant="secondary" className="h-5 px-2 min-w-[1.25rem] text-caption ml-0.5">
+              <Badge variant="secondary" className="px-2 min-w-[1.25rem] ml-0.5">
                 {compare.selectedIds.length}
               </Badge>
             )}

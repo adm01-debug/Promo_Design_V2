@@ -21,8 +21,8 @@ interface IndexBloatRow {
 }
 
 const TONE: Record<IndexBloatRow["severity"], string> = {
-  ok: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
-  warning: "bg-amber-500/10 text-amber-500 border-amber-500/30",
+  ok: "bg-success/10 text-success border-success/30",
+  warning: "bg-warning/10 text-warning border-warning/30",
   critical: "bg-destructive/10 text-destructive border-destructive/30",
   unknown: "bg-muted text-muted-foreground border-border",
 };
@@ -84,7 +84,7 @@ export function IndexBloatPanel() {
                       r.severity === "critical"
                         ? "text-destructive"
                         : r.severity === "warning"
-                          ? "text-amber-500"
+                          ? "text-warning"
                           : "text-muted-foreground"
                     }
                   >

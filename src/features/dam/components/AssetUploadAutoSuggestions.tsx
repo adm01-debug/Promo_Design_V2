@@ -24,7 +24,7 @@ export function AssetUploadAutoSuggestions({
           <p className="text-caption font-medium text-muted-foreground uppercase tracking-wider">
             Sugestões automáticas
           </p>
-          <TagCounter count={suggestions.length} max={12} className="h-5 px-2 text-caption" />
+          <TagCounter count={suggestions.length} max={12} className="px-2" />
         </div>
         <Button
           type="button"
@@ -45,7 +45,7 @@ export function AssetUploadAutoSuggestions({
             type="button"
             onClick={() => onAddTag(t)}
             aria-label={`Adicionar tag ${t}`}
-            className="rounded-md border border-border px-2 py-0.5 text-caption font-normal text-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-md border border-border px-2 .5 font-normal text-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t}
           </button>

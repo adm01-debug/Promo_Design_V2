@@ -110,7 +110,7 @@ const MagicUpLeftPanel = ({
             {selectedProduct.colors.map((c, i) => (
               <span
                 key={i}
-                className="text-caption px-2 py-0.5 rounded bg-surface-2 border border-border text-foreground"
+                className="px-2 .5 rounded bg-surface-2 border border-border text-foreground"
               >
                 {c}
               </span>

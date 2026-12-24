@@ -82,7 +82,7 @@ export function AiUsagePanel({ organizationId }: Props) {
             </Badge>
           )}
           {isWarning && (
-            <Badge variant="secondary" className="gap-1 border-amber-500/40 text-amber-500">
+            <Badge variant="secondary" className="gap-1 border-warning/40 text-warning">
               Atenção
             </Badge>
           )}
@@ -116,11 +116,7 @@ export function AiUsagePanel({ organizationId }: Props) {
               value={data.quotaUsedPct}
               aria-label={`Cota mensal de IA: ${data.quotaUsedPct.toFixed(1)} por cento utilizada`}
               className={
-                isCritical
-                  ? "[&>div]:bg-destructive"
-                  : isWarning
-                    ? "[&>div]:bg-amber-500"
-                    : undefined
+                isCritical ? "[&>div]:bg-destructive" : isWarning ? "[&>div]:bg-warning" : undefined
               }
             />
           </div>
