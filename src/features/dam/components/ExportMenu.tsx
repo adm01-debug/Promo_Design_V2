@@ -404,8 +404,8 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            size="sm"
-            className={pref ? "h-8 gap-1 px-2 rounded-l-none" : "h-8 gap-2"}
+            size="xs"
+            className={pref ? "gap-1 rounded-l-none" : "gap-2"}
             disabled={isExporting}
             aria-label="Abrir menu de exportação"
           >

@@ -35,10 +35,7 @@ export function LayoutPopover({
               <Button
                 variant="ghost"
                 size="xs"
-                className={cn(
-                  "flex-1 gap-2",
-                  viewMode === "grid" && "bg-card shadow-card",
-                )}
+                className={cn("flex-1 gap-2", viewMode === "grid" && "bg-card shadow-card")}
                 onClick={() => setViewMode("grid")}
               >
                 <LayoutGrid className="h-4.5 w-4.5" />
@@ -47,10 +44,7 @@ export function LayoutPopover({
               <Button
                 variant="ghost"
                 size="xs"
-                className={cn(
-                  "flex-1 gap-2",
-                  viewMode === "list" && "bg-card shadow-card",
-                )}
+                className={cn("flex-1 gap-2", viewMode === "list" && "bg-card shadow-card")}
                 onClick={() => setViewMode("list")}
               >
                 <List className="h-4.5 w-4.5" />

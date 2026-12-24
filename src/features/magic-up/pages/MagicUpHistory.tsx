@@ -514,8 +514,8 @@ const MagicUpHistory = () => {
                       </span>
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className={`h-8 w-8 p-0 ${item.favorite ? "text-accent" : "text-white"}`}
+                        size="icon-sm"
+                        className={`p-0 ${item.favorite ? "text-accent" : "text-white"}`}
                         onClick={() => toggleFavorite(item.id)}
                       >
                         <Heart className={`w-4 h-4 ${item.favorite ? "fill-current" : ""}`} />

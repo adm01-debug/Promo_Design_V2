@@ -415,9 +415,9 @@ const ServiceOrderList = () => {
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="xs"
                   className={cn(
-                    "h-8 w-full justify-start text-left text-xs font-normal lg:w-[160px]",
+                    "w-full justify-start text-left font-normal lg:w-[160px]",
                     !dateFrom && "text-muted-foreground",
                   )}
                 >
@@ -442,9 +442,9 @@ const ServiceOrderList = () => {
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="xs"
                   className={cn(
-                    "h-8 w-full justify-start text-left text-xs font-normal lg:w-[160px]",
+                    "w-full justify-start text-left font-normal lg:w-[160px]",
                     !dateTo && "text-muted-foreground",
                   )}
                 >
