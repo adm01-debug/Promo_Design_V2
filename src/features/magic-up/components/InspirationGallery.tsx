@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Lightbulb, Copy, Send, Search } from "lucide-react";
+import { Lightbulb, Copy, Send } from "lucide-react";
 import { INSPIRATION_GALLERY } from "@/features/magic-up";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/SearchField";
 
 interface Props {
   onUsePrompt: (prompt: string) => void;
@@ -36,16 +36,13 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
       </div>
 
       {/* Search */}
-      <div className="relative">
-        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground" />
-        <Input
-          type="text"
-          placeholder="Buscar inspiração..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="pl-8"
-        />
-      </div>
+      <SearchField
+        value={search}
+        onValueChange={(v) => setSearch(v)}
+        label="Buscar"
+        placeholder="Buscar inspiração..."
+        size="sm"
+      />
 
       {/* Category pills */}
       <div className="flex gap-1 flex-wrap">

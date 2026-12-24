@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { Search, Loader2, Package, ChevronLeft, ChevronDown } from "lucide-react";
+import { Loader2, Package, ChevronLeft, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
+import { SearchField } from "@/components/SearchField";
 
 interface MockupProductStepProps {
   search: string;
@@ -37,19 +37,15 @@ const MockupProductStep = ({
     className="flex-1 flex flex-col overflow-hidden"
   >
     <div className="p-4 border-b border-border shrink-0">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input
-          type="text"
-          placeholder="Buscar produto por nome ou SKU... (6.100+ produtos)"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(() => 0);
-          }}
-          className="pl-10"
-        />
-      </div>
+      <SearchField
+        value={search}
+        onValueChange={(v) => {
+          setSearch(v);
+          setPage(() => 0);
+        }}
+        label="Buscar"
+        placeholder="Buscar produto por nome ou SKU... (6.100+ produtos)"
+      />
     </div>
     <div className="flex-1 overflow-auto p-4">
       {productsLoading ? (

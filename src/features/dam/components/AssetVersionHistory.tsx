@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAssetVersions, type Asset } from "../hooks/use-assets";
-import { History, Search, X, List, GitCommit } from "lucide-react";
+import { History, X, List, GitCommit } from "lucide-react";
 import { AssetAuditTrail } from "./AssetAuditTrail";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Switch } from "@/components/ui/switch";
@@ -29,6 +28,7 @@ import {
   CopyVersionLinkButton,
   formatDateTime,
 } from "./version-history/VersionHistoryItems";
+import { SearchField } from "@/components/SearchField";
 
 interface Props {
   asset: Asset;
@@ -93,15 +93,12 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
   return (
     <div className="space-y-3">
       <div className="flex flex-col gap-2">
-        <div className="relative">
-          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            value={filters.query}
-            onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
-            placeholder="Buscar por versão (v3) ou nome…"
-            className="pl-8 h-9"
-          />
-        </div>
+        <SearchField
+          value={filters.query}
+          onValueChange={(v) => setFilters((f) => ({ ...f, query: v }))}
+          label="Buscar"
+          placeholder="Buscar por versão (v3) ou nome…"
+        />
         <div className="flex gap-2">
           <Select
             value={filters.author}

@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
   Plus,
-  Search,
   Trash2,
   Eye,
   MoreHorizontal,
@@ -65,6 +64,7 @@ import {
   hasActiveFilters as hasActiveFiltersFn,
   toDateRangeIso,
 } from "@/features/service-orders/lib/list-url-state";
+import { SearchField } from "@/components/SearchField";
 
 const PAGE_SIZE = 20;
 
@@ -363,15 +363,14 @@ const ServiceOrderList = () => {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              placeholder="Buscar por nº, cliente ou produto..."
-              value={search}
-              onChange={(e) => handleSearch(e.target.value)}
-              className="pl-9"
-            />
-          </div>
+          <SearchField
+            value={search}
+            onValueChange={(v) => handleSearch(v)}
+            label="Buscar"
+            placeholder="Buscar por nº, cliente ou produto..."
+            size="sm"
+            className="flex-1"
+          />
           <div className="flex items-center gap-2">
             <div className="flex w-0 flex-1 gap-2 overflow-x-auto lg:w-auto lg:flex-none lg:overflow-visible">
               {STATUS_FILTERS.map((f) => (

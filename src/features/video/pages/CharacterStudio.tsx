@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Plus, Trash2, Copy, Camera, Palette, Search, Heart, Video } from "lucide-react";
+import { User, Plus, Trash2, Copy, Camera, Palette, Heart, Video } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import CharacterCreator from "@/features/video/components/CharacterCreator";
 import {
@@ -16,6 +15,7 @@ import {
   STORAGE_KEY_ID,
   buildCharacterDescription,
 } from "@/features/video/lib/selected-character";
+import { SearchField } from "@/components/SearchField";
 
 const TRAIT_OPTIONS = [
   "Sorridente",
@@ -219,16 +219,12 @@ const CharacterStudio = () => {
         {/* Left: Character List */}
         <div className="w-[320px] bg-card border-r border-border flex flex-col">
           <div className="p-3 border-b border-border">
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Buscar personagens..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-8"
-              />
-            </div>
+            <SearchField
+              value={searchTerm}
+              onValueChange={(v) => setSearchTerm(v)}
+              label="Buscar"
+              placeholder="Buscar personagens..."
+            />
           </div>
           <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
             {filteredChars.map((char) => (

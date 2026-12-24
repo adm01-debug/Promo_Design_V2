@@ -1,13 +1,13 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Search, Eye, Trash2, X } from "lucide-react";
+import { Heart, Eye, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
+import { SearchField } from "@/components/SearchField";
 
 const MagicUpFavorites = () => {
   const { items, toggleFavorite, deleteItem } = useMagicUpHistory();
@@ -59,16 +59,13 @@ const MagicUpFavorites = () => {
       </div>
 
       <div className="p-4 border-b border-border shrink-0">
-        <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Buscar nos favoritos..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
-          />
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar nos favoritos..."
+          className="max-w-md"
+        />
       </div>
 
       <div className="flex-1 overflow-auto p-4">

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  Search,
   Plus,
   Copy,
   Wand2,
@@ -26,6 +25,7 @@ import {
   useMagicUpPrompts,
   type MagicUpPrompt,
 } from "@/features/magic-up/hooks/use-magic-up-prompts";
+import { SearchField } from "@/components/SearchField";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
 
@@ -262,16 +262,13 @@ const MagicUpPrompts = () => {
 
       {/* Search */}
       <div className="flex gap-3 mb-4">
-        <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Buscar prompts..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
-          />
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar prompts..."
+          className="flex-1"
+        />
       </div>
 
       {/* Categories */}
