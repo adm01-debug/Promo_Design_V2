@@ -11,7 +11,6 @@ import {
   VersionNodePreview,
   formatDateTime,
 } from "./VersionHistoryItems";
-import { Button } from "@/components/ui/button";
 
 interface VersionTimelineProps {
   entries: Asset[];
@@ -132,19 +131,19 @@ export function VersionTimeline({
                     <TooltipProvider delayDuration={150}>
                       <Tooltip>
                         <TooltipTrigger asChild>
-<button
-type="button"
-tabIndex={0}
-aria-label={`Marcador da versao ${v.version}`}
-aria-current={isSelected ? "true" : undefined}
-className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-  isSelected
-    ? "bg-primary border-primary ring-4 ring-primary/20"
-    : isCurrent
-      ? "bg-background border-primary"
-      : "bg-background border-border"
-}`}
-/>
+                          <button
+                            type="button"
+                            tabIndex={0}
+                            aria-label={`Marcador da versao ${v.version}`}
+                            aria-current={isSelected ? "true" : undefined}
+                            className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                              isSelected
+                                ? "bg-primary border-primary ring-4 ring-primary/20"
+                                : isCurrent
+                                  ? "bg-background border-primary"
+                                  : "bg-background border-border"
+                            }`}
+                          />
                         </TooltipTrigger>
                         <TooltipContent side="right" align="start" className="max-w-xs">
                           <VersionNodePreview asset={v} isCurrent={isCurrent} />
@@ -324,19 +323,19 @@ export function VersionTimeline({
                     <TooltipProvider delayDuration={150}>
                       <Tooltip>
                         <TooltipTrigger asChild>
-<button
-type="button"
-tabIndex={0}
-aria-label={`Marcador da versao ${v.version}`}
-aria-current={isSelected ? "true" : undefined}
-className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-  isSelected
-    ? "bg-primary border-primary ring-4 ring-primary/20"
-    : isCurrent
-      ? "bg-background border-primary"
-      : "bg-background border-border"
-}`}
-/>
+                          <button
+                            type="button"
+                            tabIndex={0}
+                            aria-label={`Marcador da versao ${v.version}`}
+                            aria-current={isSelected ? "true" : undefined}
+                            className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                              isSelected
+                                ? "bg-primary border-primary ring-4 ring-primary/20"
+                                : isCurrent
+                                  ? "bg-background border-primary"
+                                  : "bg-background border-border"
+                            }`}
+                          />
                         </TooltipTrigger>
                         <TooltipContent side="right" align="start" className="max-w-xs">
                           <VersionNodePreview asset={v} isCurrent={isCurrent} />
@@ -382,7 +381,7 @@ className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-defau
                             </div>
                             <VersionDescription description={v.description} />
                           </div>
-                        </Button>
+                        </button>
                         <CopyVersionLinkButton asset={v} />
                       </div>
                     </div>
