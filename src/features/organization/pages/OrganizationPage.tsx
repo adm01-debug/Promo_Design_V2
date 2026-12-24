@@ -104,7 +104,7 @@ const OrganizationPage = () => {
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button>
-              <Plus className="h-4 w-4 mr-2" /> Nova organização
+              <Plus className="h-4 w-4 " /> Nova organização
             </Button>
           </DialogTrigger>
           <DialogContent>

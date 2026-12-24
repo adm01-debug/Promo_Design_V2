@@ -148,12 +148,7 @@ const VideoCinema = () => {
           <Button variant="ghost" size="sm" className="text-xs gap-1" onClick={resetAll}>
             <RotateCcw className="w-4 h-4 shrink-0" /> Reset
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="text-xs gap-2"
-            onClick={handleExportFrame}
-          >
+          <Button variant="outline" size="sm" className="text-xs gap-2" onClick={handleExportFrame}>
             <Download className="w-4.5 h-4.5" /> Exportar
           </Button>
           <Button

@@ -381,7 +381,7 @@ const Dashboard = () => {
                 className={isEditing ? "bg-primary text-primary-foreground" : ""}
                 data-tour="customize"
               >
-                <Settings2 className="w-4 h-4 mr-2" />
+                <Settings2 className="w-4 h-4 " />
                 <span className="text-xs hidden sm:inline">
                   {isEditing ? "Concluir" : "Personalizar"}
                 </span>

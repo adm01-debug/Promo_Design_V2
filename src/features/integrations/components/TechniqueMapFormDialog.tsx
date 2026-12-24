@@ -126,9 +126,9 @@ export function TechniqueMapFormDialog({
             </Button>
             <Button type="submit" disabled={!canSubmit}>
               {isSaving ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                <Loader2 className=" h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
-                <Save className="mr-2 h-4 w-4" aria-hidden="true" />
+                <Save className=" h-4 w-4" aria-hidden="true" />
               )}
               {editing ? "Salvar mapeamento" : "Criar mapeamento"}
             </Button>

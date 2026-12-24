@@ -123,7 +123,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                 {url && (
                   <Button size="sm" asChild>
                     <a href={url} download={asset.name}>
-                      <Download className="w-4 h-4 mr-2" />
+                      <Download className="w-4 h-4 " />
                       Baixar
                     </a>
                   </Button>
@@ -131,7 +131,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                 {!isOnPreviewPage && (
                   <Button variant="outline" size="sm" asChild>
                     <Link to={`/dam/preview?asset=${asset.id}`} onClick={onClose}>
-                      <Eye className="w-4 h-4 mr-2" />
+                      <Eye className="w-4 h-4 " />
                       Abrir na pré-visualização
                     </Link>
                   </Button>
@@ -175,7 +175,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         className="h-6 px-2 text-xs"
                         onClick={() => setEditingTags(true)}
                       >
-                        <Pencil className="w-4 h-4 mr-1" /> Editar
+                        <Pencil className="w-4 h-4 " /> Editar
                       </Button>
                     )}
                   </div>
@@ -196,7 +196,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         disabled={savingTags}
                         onClick={() => setEditingTags(false)}
                       >
-                        <X className="w-4.5 h-4.5 mr-1" /> Cancelar
+                        <X className="w-4.5 h-4.5 " /> Cancelar
                       </Button>
                       <Button
                         size="sm"
@@ -205,9 +205,9 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         onClick={handleSaveTags}
                       >
                         {savingTags ? (
-                          <Loader2 className="w-4.5 h-4.5 mr-1 animate-spin" />
+                          <Loader2 className="w-4.5 h-4.5 animate-spin" />
                         ) : (
-                          <Check className="w-4.5 h-4.5 mr-1" />
+                          <Check className="w-4.5 h-4.5 " />
                         )}
                         Salvar
                       </Button>
@@ -270,16 +270,16 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
 
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" onClick={handleCopyUrl} disabled={!url}>
-                <Copy className="w-4 h-4 mr-2" />
+                <Copy className="w-4 h-4 " />
                 Copiar URL
               </Button>
               <Button variant="outline" size="sm" onClick={() => setCollectionDialogOpen(true)}>
-                <FolderPlus className="w-4 h-4 mr-2" />
+                <FolderPlus className="w-4 h-4 " />
                 Adicionar à coleção
               </Button>
               {canEdit && (
                 <Button variant="outline" size="sm" onClick={() => setVersionDialogOpen(true)}>
-                  <GitBranch className="w-4 h-4 mr-2" />
+                  <GitBranch className="w-4 h-4 " />
                   Nova versão
                 </Button>
               )}
@@ -293,7 +293,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     onClose();
                   }}
                 >
-                  <Archive className="w-4 h-4 mr-2" />
+                  <Archive className="w-4 h-4 " />
                   Arquivar
                 </Button>
               )}
@@ -308,7 +308,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                   }}
                   disabled={restore.isPending}
                 >
-                  <ArchiveRestore className="w-4 h-4 mr-2" />
+                  <ArchiveRestore className="w-4 h-4 " />
                   Restaurar
                 </Button>
               )}
@@ -323,7 +323,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     onClose();
                   }}
                 >
-                  <Trash2 className="w-4 h-4 mr-2" />
+                  <Trash2 className="w-4 h-4 " />
                   Excluir
                 </Button>
               )}

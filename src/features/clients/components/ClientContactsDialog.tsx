@@ -142,14 +142,14 @@ const ClientContactsDialog = ({
         <div className="space-y-4">
           {canEdit && (
             <form
-              className="space-y-3 rounded-md border border-border bg-surface-1 p-3"
+              className="space-y-4 rounded-md border border-border bg-surface-1 p-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 void handleSubmit();
               }}
             >
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
                   <Label htmlFor="contact-name">Nome *</Label>
                   <Input
                     id="contact-name"
@@ -157,7 +157,7 @@ const ClientContactsDialog = ({
                     onChange={(e) => setDraft({ ...draft, name: e.target.value })}
                   />
                 </div>
-                <div>
+                <div className="space-y-2">
                   <Label htmlFor="contact-role">Cargo</Label>
                   <Input
                     id="contact-role"
@@ -165,7 +165,7 @@ const ClientContactsDialog = ({
                     onChange={(e) => setDraft({ ...draft, role: e.target.value })}
                   />
                 </div>
-                <div>
+                <div className="space-y-2">
                   <Label htmlFor="contact-email">E-mail</Label>
                   <Input
                     id="contact-email"
@@ -174,7 +174,7 @@ const ClientContactsDialog = ({
                     onChange={(e) => setDraft({ ...draft, email: e.target.value })}
                   />
                 </div>
-                <div>
+                <div className="space-y-2">
                   <Label htmlFor="contact-phone">Telefone</Label>
                   <Input
                     id="contact-phone"
@@ -202,9 +202,9 @@ const ClientContactsDialog = ({
                 )}
                 <Button type="submit" size="sm" disabled={saving}>
                   {saving ? (
-                    <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                    <Loader2 className=" h-4 w-4 animate-spin" />
                   ) : (
-                    <Plus className="mr-1 h-4 w-4" />
+                    <Plus className=" h-4 w-4" />
                   )}
                   {editingId ? "Salvar contato" : "Adicionar contato"}
                 </Button>

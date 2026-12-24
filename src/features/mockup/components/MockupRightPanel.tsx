@@ -182,7 +182,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             className="text-xs"
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="w-4.5 h-4.5 mr-1" /> Upload
+            <Upload className="w-4.5 h-4.5 " /> Upload
           </Button>
           <Button
             variant="outline"
@@ -192,9 +192,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             disabled={isLoadingFromDam}
           >
             {isLoadingFromDam ? (
-              <Loader2 className="w-4.5 h-4.5 mr-1 animate-spin" />
+              <Loader2 className="w-4.5 h-4.5 animate-spin" />
             ) : (
-              <Library className="w-4.5 h-4.5 mr-1" />
+              <Library className="w-4.5 h-4.5 " />
             )}
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
@@ -578,9 +578,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <Layers className="w-4.5 h-4.5" /> Editor Multivistas
         </Button>
         <div>
-          <label className="text-caption text-muted-foreground uppercase mb-2 block">
-            Formato
-          </label>
+          <label className="text-caption text-muted-foreground uppercase mb-2 block">Formato</label>
           <div className="grid grid-cols-3 gap-1">
             {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
               <button

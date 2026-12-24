@@ -415,7 +415,7 @@ const MagicUpHistory = () => {
                           !dateFrom && "text-muted-foreground",
                         )}
                       >
-                        <Calendar className="w-4.5 h-4.5 mr-2" />
+                        <Calendar className="w-4.5 h-4.5 " />
                         {dateFrom ? format(dateFrom, "dd/MM/yyyy") : "Selecionar"}
                       </Button>
                     </PopoverTrigger>
@@ -444,7 +444,7 @@ const MagicUpHistory = () => {
                           !dateTo && "text-muted-foreground",
                         )}
                       >
-                        <Calendar className="w-4.5 h-4.5 mr-2" />
+                        <Calendar className="w-4.5 h-4.5 " />
                         {dateTo ? format(dateTo, "dd/MM/yyyy") : "Selecionar"}
                       </Button>
                     </PopoverTrigger>

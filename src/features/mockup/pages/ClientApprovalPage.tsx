@@ -417,9 +417,9 @@ const ClientApprovalPage = () => {
                   disabled={!!submitting}
                 >
                   {submitting === "rejected" ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
+                    <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
                   ) : (
-                    <X className="w-4 h-4 mr-2" aria-hidden="true" />
+                    <X className="w-4 h-4 " aria-hidden="true" />
                   )}
                   Rejeitar
                 </Button>
@@ -429,9 +429,9 @@ const ClientApprovalPage = () => {
                   disabled={!!submitting}
                 >
                   {submitting === "approved" ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
+                    <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
                   ) : (
-                    <Check className="w-4 h-4 mr-2" aria-hidden="true" />
+                    <Check className="w-4 h-4 " aria-hidden="true" />
                   )}
                   Aprovar
                 </Button>

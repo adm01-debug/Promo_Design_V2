@@ -388,7 +388,7 @@ export function AssetUploadDialog({
             >
               {isUploading ? (
                 <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Enviando...
+                  <Loader2 className="w-4 h-4 animate-spin" /> Enviando...
                 </>
               ) : (
                 `Enviar ${entries.length} arquivo(s)`

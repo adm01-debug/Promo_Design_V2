@@ -259,7 +259,7 @@ function PanelBody({
 
       <div className="flex flex-col gap-2">
         <Button size="sm" onClick={onOpenDetails} className="w-full">
-          <ExternalLink className="w-4.5 h-4.5 mr-2" /> Abrir detalhes
+          <ExternalLink className="w-4.5 h-4.5 " /> Abrir detalhes
         </Button>
         <Button
           size="sm"
@@ -269,7 +269,7 @@ function PanelBody({
           disabled={!canCompare}
           title={canCompare ? "Comparar com versão anterior" : "Nenhuma versão anterior disponível"}
         >
-          <GitCompare className="w-4.5 h-4.5 mr-2" /> Comparar versões
+          <GitCompare className="w-4.5 h-4.5 " /> Comparar versões
         </Button>
         <div className="flex gap-2">
           <Button
@@ -279,7 +279,7 @@ function PanelBody({
             onClick={handleCopy}
             disabled={!url}
           >
-            <Copy className="w-4.5 h-4.5 mr-2" /> Copiar URL
+            <Copy className="w-4.5 h-4.5 " /> Copiar URL
           </Button>
           <Button
             size="sm"
@@ -288,7 +288,7 @@ function PanelBody({
             onClick={handleDownload}
             disabled={!url}
           >
-            <Download className="w-4.5 h-4.5 mr-2" /> Baixar
+            <Download className="w-4.5 h-4.5 " /> Baixar
           </Button>
         </div>
       </div>

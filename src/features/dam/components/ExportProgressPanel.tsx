@@ -129,9 +129,7 @@ export function ExportProgressPanel() {
         <span className="text-xs font-semibold flex-1">
           Exportações
           {running > 0 && (
-            <span className="ml-2 text-muted-foreground font-normal">
-              · {running} em andamento
-            </span>
+            <span className="ml-2 text-muted-foreground font-normal">· {running} em andamento</span>
           )}
         </span>
         {finishedCount > 0 && (

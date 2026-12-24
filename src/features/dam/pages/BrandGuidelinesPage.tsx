@@ -519,7 +519,7 @@ export default function BrandGuidelinesPage() {
         <div>
           <Button variant="ghost" size="sm" asChild className="mb-2">
             <Link to="/clients">
-              <ArrowLeft className="w-4 h-4 mr-1" /> Clientes
+              <ArrowLeft className="w-4 h-4 " /> Clientes
             </Link>
           </Button>
           <h1 className="text-title font-semibold">Brand Guidelines</h1>
@@ -531,39 +531,39 @@ export default function BrandGuidelinesPage() {
           {editable && (
             <Button variant="outline" onClick={runInfer} disabled={infer.isPending}>
               {infer.isPending ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Sparkles className="w-4 h-4 mr-2" />
+                <Sparkles className="w-4 h-4 " />
               )}
               Sugerir com IA
             </Button>
           )}
           <Button variant="outline" onClick={handleExportPdf} disabled={isExporting}>
             {isExporting ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Download className="w-4 h-4 mr-2" />
+              <Download className="w-4 h-4 " />
             )}
             Exportar PDF
           </Button>
           <Button variant="ghost" size="sm" asChild>
             <Link to={`/clients/${clientId}/brand/history`}>
-              <HistoryIcon className="w-4 h-4 mr-1" /> Histórico
+              <HistoryIcon className="w-4 h-4 " /> Histórico
             </Link>
           </Button>
           {editable && (
             <Button variant="outline" onClick={handleShare} disabled={!guidelines || isSharing}>
               {isSharing ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Share2 className="w-4 h-4 mr-2" />
+                <Share2 className="w-4 h-4 " />
               )}
               Compartilhar
             </Button>
           )}
           {editable && (
             <Button onClick={handleSave} disabled={upsert.isPending || isLoading}>
-              <Save className="w-4 h-4 mr-2" /> Salvar
+              <Save className="w-4 h-4 " /> Salvar
             </Button>
           )}
         </div>
@@ -602,7 +602,7 @@ export default function BrandGuidelinesPage() {
         ) : (
           editable && (
             <Button variant="outline" onClick={() => setPickerOpen(true)}>
-              <Plus className="w-4 h-4 mr-2" /> Selecionar logo da biblioteca
+              <Plus className="w-4 h-4 " /> Selecionar logo da biblioteca
             </Button>
           )
         )}
@@ -708,7 +708,7 @@ export default function BrandGuidelinesPage() {
                   size="sm"
                   className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
                 >
-                  <ChevronDown className="w-4 h-4 mr-1" />
+                  <ChevronDown className="w-4 h-4 " />
                   Editar em massa (texto)
                 </Button>
               </CollapsibleTrigger>
@@ -746,7 +746,7 @@ export default function BrandGuidelinesPage() {
                   size="sm"
                   className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
                 >
-                  <ChevronDown className="w-4 h-4 mr-1" />
+                  <ChevronDown className="w-4 h-4 " />
                   Editar em massa (texto)
                 </Button>
               </CollapsibleTrigger>

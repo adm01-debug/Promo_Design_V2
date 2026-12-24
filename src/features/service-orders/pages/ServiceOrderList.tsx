@@ -421,7 +421,7 @@ const ServiceOrderList = () => {
                     !dateFrom && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-4.5 h-4.5 mr-2" />
+                  <Calendar className="w-4.5 h-4.5 " />
                   {dateFrom ? formatDate(dateFrom, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>
@@ -448,7 +448,7 @@ const ServiceOrderList = () => {
                     !dateTo && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-4.5 h-4.5 mr-2" />
+                  <Calendar className="w-4.5 h-4.5 " />
                   {dateTo ? formatDate(dateTo, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>
@@ -537,7 +537,7 @@ const ServiceOrderList = () => {
                               className={`${cfg.bg} ${cfg.color} border-0 text-caption whitespace-nowrap inline-flex items-center`}
                             >
                               {cfg.icon && (
-                                <cfg.icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                                <cfg.icon className=" h-4 w-4 shrink-0" aria-hidden="true" />
                               )}
                               {cfg.label}
                             </Badge>
@@ -598,10 +598,10 @@ const ServiceOrderList = () => {
                               <DropdownMenuItem
                                 onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
                               >
-                                <Eye className="w-4.5 h-4.5 mr-2" /> Visualizar / Editar
+                                <Eye className="w-4.5 h-4.5 " /> Visualizar / Editar
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => handleDuplicate(order)}>
-                                <Copy className="w-4.5 h-4.5 mr-2" /> Duplicar OS
+                                <Copy className="w-4.5 h-4.5 " /> Duplicar OS
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               {nextStatuses.length > 0 ? (
@@ -612,7 +612,7 @@ const ServiceOrderList = () => {
                                       onClick={() => handleChangeStatus(order.id, s)}
                                     >
                                       <CheckCircle2
-                                        className={`w-4.5 h-4.5 mr-2 ${STATUS_CONFIG[s].color}`}
+                                        className={`w-4.5 h-4.5 ${STATUS_CONFIG[s].color}`}
                                       />
                                       {STATUS_CONFIG[s].label}
                                     </DropdownMenuItem>
@@ -633,7 +633,7 @@ const ServiceOrderList = () => {
                                     onSelect={(e) => e.preventDefault()}
                                     className="text-destructive"
                                   >
-                                    <Trash2 className="w-4.5 h-4.5 mr-2" /> Excluir
+                                    <Trash2 className="w-4.5 h-4.5 " /> Excluir
                                   </DropdownMenuItem>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>

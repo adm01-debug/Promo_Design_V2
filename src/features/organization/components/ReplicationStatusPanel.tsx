@@ -103,9 +103,9 @@ export function ReplicationStatusPanel() {
           </CardTitle>
           <Button size="sm" variant="outline" onClick={checkSlots} disabled={checking}>
             {checking ? (
-              <Loader2 className="h-4 w-4 animate-spin mr-1" />
+              <Loader2 className="h-4 w-4 animate-spin " />
             ) : (
-              <Bell className="h-4 w-4 mr-1" />
+              <Bell className="h-4 w-4 " />
             )}
             Verificar slots agora
           </Button>

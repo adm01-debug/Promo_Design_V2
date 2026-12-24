@@ -17,7 +17,7 @@ function statusBadgeClass(status: string): string {
 function StatusIcon({ status }: { status: string | null }) {
   const Icon = status ? STATUS_CONFIG[status as OsStatus]?.icon : undefined;
   if (!Icon) return null;
-  return <Icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />;
+  return <Icon className=" h-4 w-4 shrink-0" aria-hidden="true" />;
 }
 
 function formatDate(iso: string): string {

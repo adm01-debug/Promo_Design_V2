@@ -804,7 +804,7 @@ const MockupEditor = () => {
                         }}
                         disabled={historyIndex[activeView] <= 0}
                       >
-                        <Undo2 className="mr-2 h-4 w-4" /> <span>Desfazer</span>
+                        <Undo2 className=" h-4 w-4" /> <span>Desfazer</span>
                         <ContextMenuShortcut>Ctrl+Z</ContextMenuShortcut>
                       </ContextMenuItem>
                       <ContextMenuItem
@@ -816,29 +816,29 @@ const MockupEditor = () => {
                           historyIndex[activeView] >= (history[activeView]?.length || 0) - 1
                         }
                       >
-                        <Redo2 className="mr-2 h-4 w-4" /> <span>Refazer</span>
+                        <Redo2 className=" h-4 w-4" /> <span>Refazer</span>
                         <ContextMenuShortcut>Ctrl+Y</ContextMenuShortcut>
                       </ContextMenuItem>
 
                       <ContextMenuSeparator />
                       <ContextMenuItem onClick={centerLogo}>
-                        <Crosshair className="mr-2 h-4 w-4" /> <span>Centralizar</span>
+                        <Crosshair className=" h-4 w-4" /> <span>Centralizar</span>
                       </ContextMenuItem>
                       <ContextMenuItem
                         onClick={() => updatePlacement({ rotation: 0, flipH: false, flipV: false })}
                       >
-                        <Square className="mr-2 h-4 w-4" /> <span>Resetar Transformação</span>
+                        <Square className=" h-4 w-4" /> <span>Resetar Transformação</span>
                       </ContextMenuItem>
                       <ContextMenuSeparator />
                       <ContextMenuItem
                         onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
                       >
-                        <FlipHorizontal className="mr-2 h-4 w-4" /> <span>Espelhar Horizontal</span>
+                        <FlipHorizontal className=" h-4 w-4" /> <span>Espelhar Horizontal</span>
                       </ContextMenuItem>
                       <ContextMenuItem
                         onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
                       >
-                        <FlipVertical className="mr-2 h-4 w-4" /> <span>Espelhar Vertical</span>
+                        <FlipVertical className=" h-4 w-4" /> <span>Espelhar Vertical</span>
                       </ContextMenuItem>
                       <ContextMenuSeparator />
                       <ContextMenuItem
@@ -848,7 +848,7 @@ const MockupEditor = () => {
                         }}
                         className="text-destructive focus:text-destructive"
                       >
-                        <Trash2 className="mr-2 h-4 w-4" /> <span>Remover Logo</span>
+                        <Trash2 className=" h-4 w-4" /> <span>Remover Logo</span>
                         <ContextMenuShortcut>Del</ContextMenuShortcut>
                       </ContextMenuItem>
                     </ContextMenuContent>
@@ -1078,9 +1078,9 @@ const MockupEditor = () => {
                     className="w-full"
                   >
                     {isCreatingApproval ? (
-                      <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
+                      <Loader2 className="w-4 h-4 animate-spin " aria-hidden="true" />
                     ) : (
-                      <Share2 className="w-4 h-4 mr-2" aria-hidden="true" />
+                      <Share2 className="w-4 h-4 " aria-hidden="true" />
                     )}
                     Gerar link de aprovação
                   </Button>

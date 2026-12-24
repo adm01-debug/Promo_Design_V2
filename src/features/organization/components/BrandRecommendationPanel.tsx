@@ -115,7 +115,7 @@ export function BrandRecommendationPanel() {
               disabled={daily.length === 0}
               aria-label="Exportar CSV das aplicações por dia"
             >
-              <Download className="mr-1 h-4.5 w-4.5" />
+              <Download className=" h-4.5 w-4.5" />
               CSV
             </Button>
             <Badge variant="outline" className="text-caption font-mono">

@@ -226,7 +226,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                         className="h-7 text-xs"
                         onClick={() => onReview(row)}
                       >
-                        <Sparkles className="w-4 h-4 mr-1" />
+                        <Sparkles className="w-4 h-4 " />
                         Revisar proposta
                       </Button>
                     </div>

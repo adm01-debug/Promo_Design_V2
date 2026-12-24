@@ -367,7 +367,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         <Button
           variant="outline"
           size="sm"
-          className="h-8 gap-2 mr-2 relative"
+          className="h-8 gap-2 relative"
           onClick={() => setPanelOpen(true)}
           title="Mostrar fila de exportações"
           aria-label="Mostrar fila de exportações"

@@ -59,12 +59,7 @@ const ArtUploadField = ({
       <div className="flex items-center justify-between mb-2">
         <Label className="text-xs text-muted-foreground">Arquivo da Arte</Label>
         {onPickFromDam && !artFileDataUrl && !artFile && (
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-7 text-xs gap-2"
-            onClick={onPickFromDam}
-          >
+          <Button variant="outline" size="sm" className="h-7 text-xs gap-2" onClick={onPickFromDam}>
             <Library className="w-4 h-4 shrink-0" /> Escolher do DAM
           </Button>
         )}

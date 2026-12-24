@@ -243,7 +243,7 @@ const OnboardingTour = () => {
               <div className="flex items-center gap-2">
                 {!isFirst && (
                   <Button variant="ghost" size="sm" onClick={prevStep} className="h-8 px-2 text-xs">
-                    <ArrowLeft className="w-4.5 h-4.5 mr-1" />
+                    <ArrowLeft className="w-4.5 h-4.5 " />
                     Anterior
                   </Button>
                 )}
@@ -254,13 +254,13 @@ const OnboardingTour = () => {
                 >
                   {isLast ? (
                     <>
-                      <Sparkles className="w-4.5 h-4.5 mr-1" />
+                      <Sparkles className="w-4.5 h-4.5 " />
                       Concluir
                     </>
                   ) : (
                     <>
                       Próximo
-                      <ArrowRight className="w-4.5 h-4.5 ml-1" />
+                      <ArrowRight className="w-4.5 h-4.5 " />
                     </>
                   )}
                 </Button>

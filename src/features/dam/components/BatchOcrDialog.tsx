@@ -349,11 +349,11 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
           <Button onClick={startBatch} disabled={running || totalToRun === 0}>
             {running ? (
               <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Processando…
+                <Loader2 className="w-4 h-4 animate-spin" /> Processando…
               </>
             ) : (
               <>
-                <ScanText className="w-4 h-4 mr-2" /> Processar{" "}
+                <ScanText className="w-4 h-4 " /> Processar{" "}
                 {totalToRun > 0 ? `(${totalToRun})` : ""}
               </>
             )}

@@ -96,7 +96,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
             disabled={loading || code.length < 6}
             className="w-full bg-gradient-primary"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : "Verificar Código"}
+            {loading ? <Loader2 className="w-4 h-4 animate-spin " /> : "Verificar Código"}
           </Button>
           {onCancel && (
             <Button
@@ -105,7 +105,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
               disabled={loading}
               className="w-full text-xs"
             >
-              <ArrowLeft className="w-4 h-4 mr-2" /> Voltar ao login
+              <ArrowLeft className="w-4 h-4 " /> Voltar ao login
             </Button>
           )}
         </div>

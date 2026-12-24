@@ -216,12 +216,7 @@ export function SnapshotHistoryDialog() {
           </div>
 
           {hasFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={resetFilters}
-              className="h-8 gap-2 text-xs"
-            >
+            <Button variant="ghost" size="sm" onClick={resetFilters} className="h-8 gap-2 text-xs">
               <X className="h-4 w-4 shrink-0" /> Limpar
             </Button>
           )}

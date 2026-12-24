@@ -135,12 +135,7 @@ const MockupTopBar = ({
       <Button variant="outline" size="sm" className="text-xs gap-2 h-8" onClick={onExportPdf}>
         <FileText className="w-4.5 h-4.5" /> PDF
       </Button>
-      <Button
-        size="sm"
-        className="text-xs gap-2 h-8"
-        onClick={onExportPng}
-        disabled={isExporting}
-      >
+      <Button size="sm" className="text-xs gap-2 h-8" onClick={onExportPng} disabled={isExporting}>
         {isExporting ? (
           <Loader2 className="w-4.5 h-4.5 animate-spin" />
         ) : (

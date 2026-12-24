@@ -300,7 +300,7 @@ const EditorRightPanel = () => {
             onClick={() => fileInputRef.current?.click()}
             aria-label="Fazer upload de imagem"
           >
-            <Upload className="w-4.5 h-4.5 mr-1" aria-hidden="true" />{" "}
+            <Upload className="w-4.5 h-4.5 " aria-hidden="true" />{" "}
             {logoFile ? logoFile.name.slice(0, 10) : "Upload"}
           </Button>
           <Button
@@ -312,9 +312,9 @@ const EditorRightPanel = () => {
             aria-label="Escolher da biblioteca DAM"
           >
             {isLoadingFromDam ? (
-              <Loader2 className="w-4.5 h-4.5 mr-1 animate-spin" aria-hidden="true" />
+              <Loader2 className="w-4.5 h-4.5 animate-spin" aria-hidden="true" />
             ) : (
-              <Library className="w-4.5 h-4.5 mr-1" aria-hidden="true" />
+              <Library className="w-4.5 h-4.5 " aria-hidden="true" />
             )}
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>

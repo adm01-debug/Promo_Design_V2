@@ -80,7 +80,7 @@ const ProjectCard = ({
                   toast.success("Nome copiado!");
                 }}
               >
-                <Copy className="w-4.5 h-4.5 mr-2" /> Copiar nome
+                <Copy className="w-4.5 h-4.5 " /> Copiar nome
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

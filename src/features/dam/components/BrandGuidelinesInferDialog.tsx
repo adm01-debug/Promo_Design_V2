@@ -359,16 +359,16 @@ export function BrandGuidelinesInferDialog({
             {onRegenerate && (
               <Button variant="outline" onClick={onRegenerate} disabled={loading}>
                 {loading ? (
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Wand2 className="w-4 h-4 mr-2" />
+                  <Wand2 className="w-4 h-4 " />
                 )}
                 Gerar novamente
               </Button>
             )}
             <Button onClick={handleApply} disabled={!proposal || totalSelected === 0 || loading}>
               Aplicar seleção
-              <ArrowRight className="w-4 h-4 ml-2" />
+              <ArrowRight className="w-4 h-4 " />
             </Button>
           </div>
         </DialogFooter>

@@ -80,7 +80,7 @@ export function TagFilter({
                   const active = selected.includes(tag);
                   return (
                     <CommandItem key={tag} onSelect={() => toggle(tag)} className="cursor-pointer">
-                      <Check className={cn("w-4 h-4 mr-2", active ? "opacity-100" : "opacity-0")} />
+                      <Check className={cn("w-4 h-4 ", active ? "opacity-100" : "opacity-0")} />
                       <span className="truncate">{tag}</span>
                     </CommandItem>
                   );

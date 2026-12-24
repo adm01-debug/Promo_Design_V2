@@ -163,12 +163,12 @@ const DashboardWidgetsPage = () => {
 
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleReset} disabled={isDefault}>
-              <RotateCcw className="w-4 h-4 mr-2" />
+              <RotateCcw className="w-4 h-4 " />
               Restaurar padrão
             </Button>
             {hiddenWidgets.length > 0 && (
               <Button variant="outline" size="sm" onClick={handleShowAll}>
-                <Eye className="w-4 h-4 mr-2" />
+                <Eye className="w-4 h-4 " />
                 Mostrar todos
               </Button>
             )}

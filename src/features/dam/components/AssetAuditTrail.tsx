@@ -419,7 +419,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                   : "Sem versão anterior para comparar"
                               }
                             >
-                              <GitCompare className="w-4 h-4 mr-1" />
+                              <GitCompare className="w-4 h-4 " />
                               Comparar com anterior
                             </Button>
                             {canCompare && (

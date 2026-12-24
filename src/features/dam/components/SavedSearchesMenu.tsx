@@ -253,7 +253,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" aria-label="Filtros salvos">
-              <Bookmark className="w-4 h-4 mr-2" />
+              <Bookmark className="w-4 h-4 " />
               Filtros salvos
               {activeId && (
                 <Badge variant="secondary" className="ml-2 text-caption px-2 py-0">
@@ -274,11 +274,11 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
           <DropdownMenuContent align="end" className="w-80">
             <DropdownMenuLabel>Filtros salvos</DropdownMenuLabel>
             <DropdownMenuItem onSelect={() => setSaveOpen(true)} className="cursor-pointer">
-              <Plus className="w-4 h-4 mr-2" />
+              <Plus className="w-4 h-4 " />
               Salvar filtros atuais…
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={handleExportFilters} className="cursor-pointer">
-              <Download className="w-4 h-4 mr-2" />
+              <Download className="w-4 h-4 " />
               Exportar filtros (JSON)
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -288,7 +288,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
               }}
               className="cursor-pointer"
             >
-              <Upload className="w-4 h-4 mr-2" />
+              <Upload className="w-4 h-4 " />
               Importar filtros (JSON)…
             </DropdownMenuItem>
             <DropdownMenuSeparator />

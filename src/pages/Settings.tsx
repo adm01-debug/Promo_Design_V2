@@ -102,7 +102,7 @@ function DiagnosticsPanel() {
             disabled={entries.length === 0}
             className="text-xs"
           >
-            <Download className="w-4 h-4 mr-1" /> JSON
+            <Download className="w-4 h-4 " /> JSON
           </Button>
           <Button
             variant="ghost"
@@ -111,7 +111,7 @@ function DiagnosticsPanel() {
             disabled={entries.length === 0}
             className="text-xs text-destructive"
           >
-            <Trash2 className="w-4 h-4 mr-1" /> Limpar
+            <Trash2 className="w-4 h-4 " /> Limpar
           </Button>
         </div>
       </div>
@@ -304,7 +304,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
                 verify.mutate({ factorId, code }, { onSuccess: () => setCode("") });
               }}
             >
-              {verify.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              {verify.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Verificar
             </Button>
             {enrollment && (
