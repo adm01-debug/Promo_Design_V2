@@ -79,7 +79,9 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
       <SheetContent className="w-full sm:max-w-xl overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2 pr-10">
-            <span className="truncate" title={asset.name}>{asset.name}</span>
+            <span className="truncate" title={asset.name}>
+              {asset.name}
+            </span>
             <Badge variant="secondary" className="shrink-0 text-caption">
               v{asset.version}
             </Badge>

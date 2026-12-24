@@ -435,7 +435,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor a 1366x768, com um logo colocado: os três rótulos têm contraste de 4,5:1 ou mais nos temas claro e escuro, parados e com o ponteiro em cima; Sugerir e Limpar Fundo têm 32 px de altura e texto de 12 px sem corte. Comando: `cat src/features/mockup/components/EditorRightPanel.tsx src/features/mockup/components/EditorTopBar.tsx | grep -cE 'h-7 text-\[10px\] gap-1 bg-primary/5|text-green-700'` devolve hoje `3` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e025"></a>
 
@@ -565,7 +565,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Nos dois temas, o texto suave sem transparência tem 4,5:1 ou mais sobre todas as superfícies. Calculado: escuro 5,62 em surface-2, 5,30 em muted e 4,98 em surface-3; claro 5,14, 4,90 e 4,66. Conferir em /magicup/jobs e nas abas de /settings a 1366 px. Comando: `grep -cE -- '--muted-foreground: 240 5% (60|41)%;' src/index.css` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e033"></a>
 
@@ -1403,7 +1403,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/new a 1366x768, na etapa Área com produto que tem áreas cadastradas, a primeira área aparece sem rolar e os modelos vêm depois; na etapa Canvas há 1 só botão de fundo cheio, PNG HD. Comando: `grep -oE 'MOCKUP_TEMPLATES\.map|printAreas\.map' src/features/mockup/components/MockupAreaStep.tsx | head -1` devolve hoje `MOCKUP_TEMPLATES.map` e deve devolver `printAreas.map`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e085"></a>
 

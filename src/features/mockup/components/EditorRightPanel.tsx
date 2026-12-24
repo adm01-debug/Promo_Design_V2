@@ -355,11 +355,11 @@ const EditorRightPanel = () => {
         )}
         {logoPreview && (
           <div className="space-y-2 mt-2">
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-[2fr_3fr] gap-2">
               <Button
-                variant="secondary"
+                variant="outline"
                 size="sm"
-                className="h-8 text-caption px-2 gap-1 bg-primary/5 hover:bg-primary/10 border-primary/20"
+                className="h-8 px-2 text-xs gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
                 onClick={handleSuggestPlacement}
                 disabled={isSuggestingPlacement || isRemovingBg}
               >
@@ -373,7 +373,7 @@ const EditorRightPanel = () => {
               <Button
                 variant="secondary"
                 size="sm"
-                className="h-8 text-caption px-2 gap-1 bg-primary/5 hover:bg-primary/10 border-primary/20"
+                className="h-8 px-2 text-xs gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
                 onClick={handleRemoveBg}
                 disabled={isRemovingBg || isSuggestingPlacement}
               >
