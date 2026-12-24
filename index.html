@@ -6,8 +6,18 @@
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://render-canvas-dreams.lovable.app/" />
-    <meta name="theme-color" content="#0b0b12" />
+    <meta name="theme-color" content="#0e0e11" />
     <meta name="color-scheme" content="dark light" />
+    <script>
+      try {
+        var t = localStorage.getItem("mockstudio-theme") || "dark";
+        var root = document.documentElement;
+        root.classList.remove("light", "dark");
+        root.classList.add(t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#fafafa" : "#0e0e11");
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fygxlswpkjtjpcefjfty.supabase.co" crossorigin />
     <link rel="dns-prefetch" href="https://fygxlswpkjtjpcefjfty.supabase.co" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

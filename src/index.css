@@ -45,7 +45,7 @@
     --warning-text: 38 92% 50%;
 
     --border: 240 6% 18%;
-    --input: 240 6% 18%;
+    --input: 240 6% 43%;
     --ring: 190 95% 55%;
 
     --radius: 0.75rem;
@@ -135,7 +135,7 @@
     --warning-text: 38 92% 26%;
 
     --border: 240 6% 85%;
-    --input: 240 6% 85%;
+    --input: 240 6% 56%;
     --ring: 190 95% 31%;
 
     --surface-1: 0 0% 97%;
@@ -188,9 +188,6 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease;
   }
 
   h1,
