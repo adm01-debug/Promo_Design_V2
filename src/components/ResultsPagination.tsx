@@ -110,7 +110,7 @@ export function ResultsPagination({
             Por página
           </label>
           <Select value={String(pageSize)} onValueChange={(v) => onPageSizeChange(Number(v))}>
-            <SelectTrigger id="page-size" className="h-8 w-20" aria-label="Resultados por página">
+            <SelectTrigger id="page-size" className="h-9 w-20" aria-label="Resultados por página">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -224,7 +224,7 @@ function GoToPage({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onBlur={submit}
-        className="h-8 w-16 text-center"
+        className="h-9 w-16 text-center"
         aria-label={`Ir para página (1 a ${totalPages})`}
       />
       <span className="text-xs text-muted-foreground whitespace-nowrap">de {totalPages}</span>

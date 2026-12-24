@@ -122,6 +122,9 @@ export default {
       },
       textColor: {
         primary: { DEFAULT: "hsl(var(--primary-text))" },
+        secondary: { DEFAULT: "hsl(var(--secondary-text))" },
+        accent: { DEFAULT: "hsl(var(--accent-text))" },
+        destructive: { DEFAULT: "hsl(var(--destructive-text))" },
         success: { DEFAULT: "hsl(var(--success-text))" },
         warning: { DEFAULT: "hsl(var(--warning-text))" },
         info: { DEFAULT: "hsl(var(--info-text))" },

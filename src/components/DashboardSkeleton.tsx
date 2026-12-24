@@ -8,7 +8,7 @@ export const StatCardSkeleton = React.memo(() => (
     aria-label="Carregando estatística"
   >
     <div className="flex items-center gap-3">
-      <Skeleton className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg" />
+      <Skeleton className="w-9 h-9sm:w-10 sm:h-10 rounded-lg" />
       <div className="min-w-0 flex-1">
         <Skeleton className="h-6 w-16 mb-1" />
         <Skeleton className="h-3 w-24" />

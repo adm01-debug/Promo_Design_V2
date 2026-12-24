@@ -302,7 +302,7 @@ export function AssetAuditTrail({ asset }: Props) {
             </ToggleGroup>
             <div className="flex flex-wrap items-center gap-1.5">
               <Select value={userFilter} onValueChange={setUserFilter}>
-                <SelectTrigger className="h-7 px-2 text-xs w-auto min-w-[140px]">
+                <SelectTrigger className="h-9 px-2 w-auto min-w-[140px]">
                   <SelectValue placeholder="Usuário" />
                 </SelectTrigger>
                 <SelectContent>

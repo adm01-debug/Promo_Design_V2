@@ -33,11 +33,11 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
         >
           <div className="flex items-center gap-3">
             {logo ? (
-              <div className="w-9 h-9 rounded bg-white/15 overflow-hidden">
+              <div className="w-9 h-9rounded bg-white/15 overflow-hidden">
                 <AssetThumbnail asset={logo} className="w-full h-full" />
               </div>
             ) : (
-              <div className="w-9 h-9 rounded bg-white/15 flex items-center justify-center font-bold">
+              <div className="w-9 h-9rounded bg-white/15 flex items-center justify-center font-bold">
                 {clientName.charAt(0).toUpperCase()}
               </div>
             )}

@@ -214,7 +214,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
           placeholder="ID do registro (mín. 4)"
           value={state.recordIdQuery}
           onChange={(e) => onChange({ ...state, recordIdQuery: e.target.value })}
-          className="h-9 w-[200px] font-mono text-xs"
+          className="h-9 w-[200px] font-mono"
         />
 
         {/* Value search inside old_values/new_values */}
@@ -222,14 +222,14 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
           placeholder="Chave (ex: status)"
           value={state.valueKey}
           onChange={(e) => onChange({ ...state, valueKey: e.target.value })}
-          className="h-9 w-[160px] font-mono text-xs"
+          className="h-9 w-[160px] font-mono"
           aria-label="Chave dentro de old_values/new_values"
         />
         <Input
           placeholder="Valor contém…"
           value={state.valueQuery}
           onChange={(e) => onChange({ ...state, valueQuery: e.target.value })}
-          className="h-9 w-[200px] font-mono text-xs"
+          className="h-9 w-[200px] font-mono"
           aria-label="Texto a procurar nos valores"
         />
 
@@ -238,7 +238,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
           placeholder="IP contém (ex: 192.168)"
           value={state.ipQuery}
           onChange={(e) => onChange({ ...state, ipQuery: e.target.value })}
-          className="h-9 w-[180px] font-mono text-xs"
+          className="h-9 w-[180px] font-mono"
           aria-label="IP address contém"
         />
 
@@ -247,7 +247,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
           placeholder="User agent (ex: Chrome)"
           value={state.userAgentQuery}
           onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
-          className="h-9 w-[200px] font-mono text-xs"
+          className="h-9 w-[200px] font-mono"
           aria-label="User agent contém"
         />
 

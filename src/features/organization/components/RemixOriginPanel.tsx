@@ -78,7 +78,7 @@ export function RemixOriginPanel() {
         </CardTitle>
         <div className="flex items-center gap-2">
           <Select value={String(days)} onValueChange={(value) => setDays(Number(value))}>
-            <SelectTrigger className="h-8 w-[110px] text-xs" aria-label="Período">
+            <SelectTrigger className="h-9 w-[110px]" aria-label="Período">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
