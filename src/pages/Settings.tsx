@@ -125,7 +125,12 @@ function DiagnosticsPanel() {
             const key = `${e.timestamp}-${i}`;
             const isOpen = expanded === key;
             return (
-              <button
+              <Button
+                key={key}
+                variant="outline"
+                onClick={() => setExpanded(isOpen ? null : key)}
+                aria-expanded={isOpen}
+                className="h-auto w-full justify-start p-3 text-left font-normal"
                 key={key}
                 onClick={() => setExpanded(isOpen ? null : key)}
                 className="w-full text-left rounded-lg border border-border bg-background p-3 hover:bg-accent/50 transition-colors"
@@ -162,7 +167,7 @@ function DiagnosticsPanel() {
                     )}
                   </div>
                 )}
-              </button>
+              </Button>
             );
           })}
         </div>
