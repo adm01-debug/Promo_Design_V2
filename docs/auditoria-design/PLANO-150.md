@@ -1741,7 +1741,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /brand/public/:token a 375, 1366 e 1920: nome do cliente e todas as regras inteiros; Manual de Marca em 1 linha a 375; nenhum texto visível com AAA, FAIL ou WCAG; a tecla Tab não para em Primária nem em Secundária. No guia interno, nenhum texto de contraste menor que 12 px. Comando: `rg -o '·W|·B|FAIL|WCAG|max-w-.260px. truncate|text-3xl font-bold truncate' src/features/dam/components/BrandPreviewCard.tsx src/features/dam/components/RuleChips.tsx | wc -l` devolve hoje `6` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e106"></a>
 
