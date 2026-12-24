@@ -629,7 +629,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders e /mockup/service-dashboard a 1366 px, as 7 etiquetas têm 4,5:1 ou mais sobre o cartão e sobre surface-2 nos dois temas (calculado: mínimo de 4,55:1), e só Concluída traz o ícone de confirmação. Os testes de STATUS_CONFIG continuam passando. Comando: `grep -c 'status-.*-bg' src/index.css` devolve hoje `14` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e037"></a>
 

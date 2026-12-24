@@ -14,6 +14,12 @@ function statusBadgeClass(status: string): string {
   return config ? `${config.color} ${config.bg}` : "text-muted-foreground bg-muted/40";
 }
 
+function StatusIcon({ status }: { status: string | null }) {
+  const Icon = status ? STATUS_CONFIG[status as OsStatus]?.icon : undefined;
+  if (!Icon) return null;
+  return <Icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />;
+}
+
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 }
@@ -60,12 +66,13 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
-                    className={`rounded px-1.5 py-0.5 font-medium ${
+                    className={`inline-flex items-center rounded px-1.5 py-0.5 font-medium ${
                       entry.old_status
                         ? statusBadgeClass(entry.old_status)
                         : "text-muted-foreground bg-muted/40"
                     }`}
                   >
+                    <StatusIcon status={entry.old_status} />
                     {statusLabel(entry.old_status)}
                   </span>
                   <span className="text-muted-foreground" aria-hidden="true">
@@ -73,8 +80,9 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
                   </span>
                   <span className="sr-only">para</span>
                   <span
-                    className={`rounded px-1.5 py-0.5 font-medium ${statusBadgeClass(entry.new_status)}`}
+                    className={`inline-flex items-center rounded px-1.5 py-0.5 font-medium ${statusBadgeClass(entry.new_status)}`}
                   >
+                    <StatusIcon status={entry.new_status} />
                     {statusLabel(entry.new_status)}
                   </span>
                 </div>

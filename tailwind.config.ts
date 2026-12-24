@@ -74,6 +74,15 @@ export default {
           DEFAULT: "hsl(var(--info))",
           foreground: "hsl(var(--info-foreground))",
         },
+        status: {
+          aberta: "hsl(var(--status-aberta))",
+          aprovada: "hsl(var(--status-aprovada))",
+          producao: "hsl(var(--status-producao))",
+          pronta: "hsl(var(--status-pronta))",
+          entregue: "hsl(var(--status-entregue))",
+          concluida: "hsl(var(--status-concluida))",
+          cancelada: "hsl(var(--status-cancelada))",
+        },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
