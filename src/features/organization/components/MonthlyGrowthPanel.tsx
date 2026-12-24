@@ -77,7 +77,7 @@ export function MonthlyGrowthPanel() {
                 <div className="flex items-center gap-2 min-w-0">
                   {idx < 3 && (
                     <Trophy
-                      className={`h-4.5 w-4.5 shrink-0 ${idx === 0 ? "text-warning" : idx === 1 ? "text-muted-foreground" : "text-warning"}`}
+                      className={`h-4.5 w-4.5 shrink-0 ${idx === 0 ? "text-warning" : "text-muted-foreground"}`}
                     />
                   )}
                   <span className="font-mono text-muted-foreground truncate">{g.table}</span>

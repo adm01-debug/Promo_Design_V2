@@ -78,7 +78,7 @@ function Column({
       <div
         className={cn(
           "text-xs font-medium uppercase tracking-wide mb-1",
-          variant === "before" ? "text-destructive" : "text-success dark:text-success",
+          variant === "before" ? "text-destructive" : "text-success",
         )}
       >
         {title}

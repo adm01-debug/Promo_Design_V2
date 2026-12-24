@@ -39,7 +39,7 @@ import {
 const levelColor: Record<string, string> = {
   debug: "bg-muted text-muted-foreground",
   info: "bg-primary/10 text-primary",
-  warn: "bg-warning/10 text-warning dark:text-warning",
+  warn: "bg-warning/10 text-warning",
   error: "bg-destructive/10 text-destructive",
   fatal: "bg-destructive text-destructive-foreground",
 };
@@ -87,7 +87,7 @@ function DiagnosticsPanel() {
               });
               refresh();
             }}
-            className="text-xs text-warning dark:text-warning"
+            className="text-xs text-warning"
           >
             🧪 Testar
           </Button>
@@ -171,8 +171,8 @@ function DiagnosticsPanel() {
   );
 }
 const stateLabels: Record<string, { label: string; color: string }> = {
-  active: { label: "Ativo", color: "bg-success/10 text-success dark:text-success" },
-  blurred: { label: "Lento", color: "bg-warning/10 text-warning dark:text-warning" },
+  active: { label: "Ativo", color: "bg-success/10 text-success" },
+  blurred: { label: "Lento", color: "bg-warning/10 text-warning" },
   hidden: { label: "Pausado", color: "bg-muted text-muted-foreground" },
   disabled: { label: "Desativado", color: "bg-muted text-muted-foreground" },
 };

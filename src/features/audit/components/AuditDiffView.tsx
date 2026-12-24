@@ -79,7 +79,7 @@ export function AuditDiffView({
       )}
       {showNew && (
         <div className="rounded-md border border-success/30 bg-success/5 p-3">
-          <div className="text-xs font-medium uppercase tracking-wide text-success dark:text-success mb-2">
+          <div className="text-xs font-medium uppercase tracking-wide text-success mb-2">
             Depois
           </div>
           {renderJson(newValues, highlight, showOnlyChanged)}

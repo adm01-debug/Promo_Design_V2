@@ -494,7 +494,7 @@ export function LibraryExportMenu({
             <div>"Página atual" exporta apenas o que está visível.</div>
             <div>"Todos os filtrados" busca todas as páginas.</div>
             {willTruncate && (
-              <div className="flex items-start gap-1 text-warning dark:text-warning">
+              <div className="flex items-start gap-1 text-warning">
                 <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>
                   Limite de {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} linhas — refine os filtros
@@ -564,7 +564,7 @@ export function LibraryExportMenu({
                   arquivo. Mantenha esta aba aberta até concluir.
                 </p>
                 {willTruncate && (
-                  <p className="text-warning dark:text-warning">
+                  <p className="text-warning">
                     Aviso: o resultado tem mais de {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} linhas.
                     Apenas as primeiras {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} serão incluídas
                     (ordenadas: mais recentes primeiro). Refine os filtros para uma exportação
