@@ -91,6 +91,8 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
                   toast.success("Prompt copiado!");
                 }}
                 className="flex h-8 items-center rounded bg-surface-2 border border-border px-2 text-muted-foreground text-caption hover:text-foreground transition-colors"
+                aria-label="Copiar prompt"
+                title="Copiar prompt"
               >
                 <Copy className="w-4 h-4 shrink-0" />
               </button>

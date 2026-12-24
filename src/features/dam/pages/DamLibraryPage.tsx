@@ -199,10 +199,10 @@ export default function DamLibraryPage() {
               onValueChange={(v) => v && setViewMode(v as "grid" | "list")}
               size="sm"
             >
-              <ToggleGroupItem value="grid">
+              <ToggleGroupItem value="grid" aria-label="Ver em grade" title="Ver em grade">
                 <LayoutGrid className="w-4 h-4 shrink-0" />
               </ToggleGroupItem>
-              <ToggleGroupItem value="list">
+              <ToggleGroupItem value="list" aria-label="Ver em lista" title="Ver em lista">
                 <List className="w-4 h-4 shrink-0" />
               </ToggleGroupItem>
             </ToggleGroup>

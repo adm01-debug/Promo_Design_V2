@@ -69,6 +69,8 @@ const MockupTopBar = ({
             className="gap-1"
             onClick={undo}
             disabled={historyIdx <= 0}
+            aria-label="Desfazer"
+            title="Desfazer"
           >
             <Undo2 className="w-4 h-4 shrink-0" />
           </Button>
@@ -78,6 +80,8 @@ const MockupTopBar = ({
             className="gap-1"
             onClick={redo}
             disabled={historyIdx >= historyLength - 1}
+            aria-label="Refazer"
+            title="Refazer"
           >
             <Redo2 className="w-4 h-4 shrink-0" />
           </Button>

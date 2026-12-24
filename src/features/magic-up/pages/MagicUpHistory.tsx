@@ -534,12 +534,14 @@ const MagicUpHistory = () => {
                         <Heart className={`w-4 h-4 ${item.favorite ? "fill-current" : ""}`} />
                       </Button>
                       <Button
+                        aria-label="Excluir imagem"
+                        title="Excluir imagem"
                         variant="ghost"
                         size="xs"
                         className="text-white p-0 hover:text-destructive"
                         onClick={() => handleDelete(item.id)}
                       >
-                        <Trash2 className="w-4 h-4 shrink-0" />
+                        <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                       </Button>
                     </div>
                     <div className="pointer-events-none absolute top-2 left-2 z-10 flex gap-1">

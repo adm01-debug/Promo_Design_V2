@@ -2146,7 +2146,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, a 1366 px, em /mockup/service-orders, /mockup/new, /dam, /magicup/history, /video/moodboard, /clients/:id/brand e /organization: todo `button` sem texto visível tem nome acessível não vazio, e não há dois botões da mesma lista com o mesmo nome de excluir ou remover. Comando: `rg -U --pcre2 -c --no-filename '(?s)<(Button|button|ToggleGroupItem)\b(?:(?!aria-label|title=|\x3e\s*<).)*\x3e\s*<[A-Z]\w+\s+className="[^"]*"\s*(aria-hidden="true"\s*)?/\x3e\s*</(Button|button|ToggleGroupItem)\x3e' src --glob '*.tsx' --glob '!**/*.test.*' --glob '!src/components/ui/**' | awk '{s+=$1} END {print s+0}'` devolve hoje `22` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E061, E064, E071, E073, E129
-- Status: [ ]
+- Status: [x]
 
 <a id="e131"></a>
 
