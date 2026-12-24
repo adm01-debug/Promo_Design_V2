@@ -314,14 +314,19 @@ const MagicUpStyles = () => {
 
         {/* Estilos de sistema (fallback) */}
         <div className="rounded-xl border border-border bg-card overflow-hidden">
-          <button
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => setShowSystem(!showSystem)}
+            aria-expanded={showSystem}
+            className="w-full justify-between rounded-none px-4 py-3 text-xs font-semibold text-muted-foreground"
             type="button"
             onClick={() => setShowSystem(!showSystem)}
             className="w-full px-4 py-3 text-left flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
             Estilos padrão do sistema ({DEFAULT_STYLE_OPTIONS.length})
             <span className="text-caption">{showSystem ? "Ocultar" : "Ver"}</span>
-          </button>
+          </Button>
           {showSystem && (
             <div className="px-4 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2">
               {DEFAULT_STYLE_OPTIONS.map((s) => (

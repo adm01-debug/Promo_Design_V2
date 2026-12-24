@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/use-auth";
 import LoadingScreen from "./LoadingScreen";
 import { Navigate, useLocation } from "react-router-dom";
 import { ErrorLogger } from "@/lib/error-logger";
+import { Button } from "@/components/ui/button";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, loading, isMfaStrong } = useAuth();
@@ -32,12 +33,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
         <p className="text-muted-foreground mb-4">
           Não foi possível verificar sua sessão. Por favor, tente novamente.
         </p>
-        <button
-          onClick={() => window.location.reload()}
-          className="px-4 py-2 bg-primary text-primary-foreground rounded-lg"
-        >
-          Recarregar Página
-        </button>
+        <Button onClick={() => window.location.reload()}>Recarregar P?gina</Button>
       </div>
     );
   }

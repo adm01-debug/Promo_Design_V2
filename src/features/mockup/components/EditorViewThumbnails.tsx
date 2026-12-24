@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ViewDef {
   id: string;
@@ -28,7 +29,15 @@ const EditorViewThumbnails = ({
     aria-label="Seletor de vistas do produto"
   >
     {views.map((view) => (
-      <button
+      <Button
+        key={view.id}
+        variant="outline"
+        onClick={() => setActiveView(view.id)}
+        aria-label={`Mudar para vista ${view.label}`}
+        aria-pressed={activeView === view.id}
+        className={`h-auto rounded-lg border-2 p-1 ${
+          activeView === view.id ? "border-primary bg-primary/10" : "border-border"
+        }`}
         key={view.id}
         onClick={() => setActiveView(view.id)}
         aria-label={`Mudar para vista ${view.label}`}
@@ -66,7 +75,7 @@ const EditorViewThumbnails = ({
           )}
         </div>
         <span className="text-caption font-medium text-foreground mt-1 block">{view.label}</span>
-      </button>
+      </Button>
     ))}
   </nav>
 );

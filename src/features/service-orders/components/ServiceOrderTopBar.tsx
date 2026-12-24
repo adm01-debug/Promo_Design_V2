@@ -72,7 +72,11 @@ const ServiceOrderTopBar = ({
           </h1>
           <div className="flex items-center gap-2 text-caption text-muted-foreground">
             <span className="font-mono">{osNumber}</span>
-            <button
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={handleCopyOs}
+              aria-label={copied ? "Numero da OS copiado" : "Copiar numero da OS"}
               onClick={handleCopyOs}
               className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
               aria-label={copied ? "Número da OS copiado" : "Copiar número da OS"}
@@ -82,7 +86,7 @@ const ServiceOrderTopBar = ({
               ) : (
                 <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

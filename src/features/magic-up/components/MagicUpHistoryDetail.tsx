@@ -27,13 +27,15 @@ const MagicUpHistoryDetail = ({
   >
     <div className="p-4 border-b border-border flex items-center justify-between">
       <h3 className="text-caption text-muted-foreground uppercase tracking-wider">Detalhes</h3>
-      <button
+      <Button
+        variant="ghost"
+        size="icon-sm"
         onClick={onClose}
         aria-label="Fechar detalhes"
-        className="inline-flex h-8 w-8 items-center justify-center rounded text-muted-foreground hover:text-foreground max-md:h-11 max-md:w-11"
+        className="text-muted-foreground max-md:h-11 max-md:w-11"
       >
-        <X className="h-4 w-4 shrink-0" />
-      </button>
+        <X className="h-4 w-4 shrink-0" aria-hidden="true" />
+      </Button>
     </div>
     <div className="flex-1 overflow-auto">
       <div className="aspect-square bg-surface-2 flex items-center justify-center">

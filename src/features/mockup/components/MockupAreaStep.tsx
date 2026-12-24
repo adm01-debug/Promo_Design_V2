@@ -117,7 +117,16 @@ const MockupAreaStep = ({
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {printAreas.map((area) => (
-            <button
+            <Button
+              key={area.id}
+              variant="outline"
+              onClick={() => onSelectArea(area)}
+              aria-pressed={selectedArea?.id === area.id}
+              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
+                selectedArea?.id === area.id
+                  ? "border-primary bg-primary/10"
+                  : "border-border bg-card"
+              }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
@@ -139,7 +148,7 @@ const MockupAreaStep = ({
                   {area.tecnica_nome}
                 </p>
               )}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -159,7 +168,16 @@ const MockupAreaStep = ({
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {printAreas.map((area) => (
-            <button
+            <Button
+              key={area.id}
+              variant="outline"
+              onClick={() => onSelectArea(area)}
+              aria-pressed={selectedArea?.id === area.id}
+              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
+                selectedArea?.id === area.id
+                  ? "border-primary bg-primary/10"
+                  : "border-border bg-card"
+              }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
@@ -181,7 +199,7 @@ const MockupAreaStep = ({
                   {area.tecnica_nome}
                 </p>
               )}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -193,7 +211,31 @@ const MockupAreaStep = ({
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {MOCKUP_TEMPLATES.map((t) => (
-          <button
+          <Button
+            key={t.id}
+            variant="outline"
+            onClick={() => {
+              const area: DbPrintAreaTechnique = {
+                id: `tpl-${t.id}`,
+                product_id: selectedProduct.id,
+                tabela_preco_id: "",
+                max_width: t.area.w / 2,
+                max_height: t.area.h / 2,
+                is_curved: false,
+                shape: "rectangle",
+                location_code: t.id.toUpperCase(),
+                location_name: t.name,
+                location_order: 1,
+                gravacao_largura_max: t.area.w / 2,
+                gravacao_altura_max: t.area.h / 2,
+                is_active: true,
+              };
+              onSelectTemplate(t.id, area);
+            }}
+            aria-pressed={selectedTemplate === t.id}
+            className={`h-auto flex-col items-stretch p-3 rounded-xl border-2 text-left ${
+              selectedTemplate === t.id ? "border-primary bg-primary/10" : "border-border"
+            }`}
             key={t.id}
             onClick={() => {
               const area: DbPrintAreaTechnique = {
@@ -227,7 +269,7 @@ const MockupAreaStep = ({
             </div>
             <span className="text-xs font-semibold text-foreground block">{t.name}</span>
             <span className="text-caption text-muted-foreground">{t.category}</span>
-          </button>
+          </Button>
         ))}
       </div>
     </div>

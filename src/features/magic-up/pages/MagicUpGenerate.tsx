@@ -220,16 +220,20 @@ const MagicUpGenerate = () => {
             </div>
             <div className="flex gap-2 mt-3 flex-wrap">
               {selectedProduct && (
-                <button
+                <Button
+                  variant="outline"
+                  size="xs"
                   onClick={applySmartPrompt}
-                  className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs text-primary hover:bg-primary/20 transition-colors flex items-center gap-1"
+                  className="rounded-full border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
                 >
-                  <Sparkles className="w-4 h-4 shrink-0" /> Prompt Inteligente
-                </button>
+                  <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" /> Prompt Inteligente
+                </Button>
               )}
               {allStyles.slice(0, 6).map((style) => (
-                <button
+                <Button
                   key={style.id}
+                  variant="outline"
+                  size="xs"
                   onClick={() => {
                     setSelectedStyle(style.id);
                     if (selectedProduct) {
@@ -239,10 +243,11 @@ const MagicUpGenerate = () => {
                     }
                   }}
                   title={style.prompt ?? `Estilo ${style.label}`}
-                  className="px-3 py-1 rounded-full bg-surface-2 border border-border text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                  aria-pressed={selectedStyle === style.id}
+                  className="rounded-full bg-surface-2 text-muted-foreground"
                 >
                   {style.emoji} {style.label}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -278,6 +283,7 @@ const MagicUpGenerate = () => {
                     {filteredPrompts.map((p) => (
                       <button
                         key={p.id}
+                        type="button"
                         onClick={() => {
                           if (selectedProduct) {
                             setPrompt(

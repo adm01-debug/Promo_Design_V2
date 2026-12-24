@@ -361,13 +361,19 @@ const AuditLogPage = () => {
                       <TableCell className="font-mono text-xs">{e.table_name}</TableCell>
                       <TableCell>
                         {e.record_id ? (
-                          <button
+                          <Button
+                            variant="ghost"
+                            size="xs"
+                            onClick={() => e.record_id && copyId(e.record_id)}
+                            title="Copiar ID"
+                            aria-label="Copiar ID do registro"
+                            className="font-mono text-muted-foreground"
                             onClick={() => e.record_id && copyId(e.record_id)}
                             className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
                             title="Copiar ID"
                           >
                             {e.record_id.slice(0, 8)}… <Copy className="h-4 w-4 shrink-0" />
-                          </button>
+                          </Button>
                         ) : (
                           <span className="text-xs text-muted-foreground">—</span>
                         )}

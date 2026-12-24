@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { ImageOff, Flag, FlagOff, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 /** Uma URL só é aceita como âncora se for http(s) — espelha o trigger do banco. */
 export function isValidFrameUrl(value: string): boolean {
@@ -57,13 +58,17 @@ const FrameField = ({
         </label>
         <div className="flex items-center gap-2">
           {suggestedUrl && (
-            <button
+            <Button
+              type="button"
+              variant="link"
+              size="xs"
+              onClick={() => onChange(suggestedUrl)}
               type="button"
               onClick={() => onChange(suggestedUrl)}
               className="flex items-center gap-1 text-caption text-primary hover:underline"
             >
               <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" /> usar produto
-            </button>
+            </Button>
           )}
           {trimmed && (
             <button

@@ -217,13 +217,9 @@ const OnboardingTour = () => {
                   </p>
                 </div>
               </div>
-              <button
-                onClick={skipTour}
-                className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                aria-label="Fechar tour"
-              >
+              <Button variant="ghost" size="icon-sm" onClick={skipTour} aria-label="Fechar tour">
                 <X className="w-4 h-4 shrink-0" />
-              </button>
+              </Button>
             </div>
 
             {/* Description */}
@@ -233,12 +229,13 @@ const OnboardingTour = () => {
 
             {/* Actions */}
             <div className="flex items-center justify-between pl-9">
-              <button
+              <Button
+                variant="link"
                 onClick={skipTour}
-                className="text-caption text-muted-foreground hover:text-foreground transition-colors"
+                className="h-auto p-0 text-xs text-muted-foreground"
               >
                 Pular tour
-              </button>
+              </Button>
 
               <div className="flex items-center gap-2">
                 {!isFirst && (
