@@ -292,7 +292,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                 placeholder="000000"
-                className="h-8 text-xs font-mono tracking-widest"
+                className="h-9 font-mono tracking-widest"
               />
             </div>
             <Button

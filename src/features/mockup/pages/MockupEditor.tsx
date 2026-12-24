@@ -1065,7 +1065,7 @@ const MockupEditor = () => {
                     readOnly
                     value={approvalLink}
                     aria-label="Link de aprovação"
-                    className="font-mono text-xs"
+                    className="font-mono"
                   />
                   <Button
                     variant="outline"

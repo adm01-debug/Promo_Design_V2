@@ -410,7 +410,7 @@ const ServiceOrderList = () => {
                 value={productQuery}
                 onChange={(e) => handleProductChange(e.target.value)}
                 placeholder="Nome ou SKU…"
-                className="h-8 w-full pl-7 text-xs lg:w-[200px]"
+                className="h-9 w-full pl-7 lg:w-[200px]"
               />
             </div>
           </div>

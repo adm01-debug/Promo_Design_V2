@@ -105,7 +105,7 @@ const AppLayout = () => {
 
       {isMobile ? (
         <>
-          <header className="fixed inset-x-0 top-0 z-40 h-14 flex items-center px-3 bg-card border-b border-border">
+          <header className="fixed inset-x-0 top-0 z-40 h-14 flex items-center gap-3 pl-3 pr-14 bg-card border-b border-border">
             <Button
               ref={menuButtonRef}
               variant="outline"
@@ -118,6 +118,7 @@ const AppLayout = () => {
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </Button>
+            <Breadcrumbs className="h-auto flex-1 px-0" />
           </header>
 
           <ScrollToTop />
@@ -144,10 +145,6 @@ const AppLayout = () => {
           </Sheet>
 
           <main id="main-content" className="flex-1 min-w-0 pt-14">
-            <div className="p-4 flex items-center gap-4">
-              <Breadcrumbs />
-            </div>
-
             <AnimatePresence mode="wait">
               <motion.div
                 key={location.pathname}
@@ -170,9 +167,7 @@ const AppLayout = () => {
             data-sidebar={collapsed ? "collapsed" : "open"}
             className="flex-1 min-w-0 ml-[var(--app-sidebar)] duration-200 transition-[margin]"
           >
-            <div className="p-4 pb-0 flex items-center gap-4">
-              <Breadcrumbs />
-            </div>
+            <Breadcrumbs />
 
             <AnimatePresence mode="wait">
               <motion.div

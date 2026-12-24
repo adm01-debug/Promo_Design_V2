@@ -21,15 +21,18 @@
     --primary-foreground: 240 10% 6%;
 
     --secondary: 260 60% 60%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary-text: 260 60% 74%;
+    --secondary-foreground: 240 10% 6%;
 
     --muted: 240 6% 14%;
     --muted-foreground: 240 5% 60%;
 
     --accent: 330 80% 60%;
-    --accent-foreground: 0 0% 98%;
+    --accent-text: 330 80% 74%;
+    --accent-foreground: 240 10% 6%;
 
     --destructive: 0 72% 55%;
+    --destructive-text: 0 72% 68%;
     --destructive-foreground: 0 0% 98%;
 
     --success: 152 60% 45%;
@@ -103,16 +106,19 @@
     --primary-text: 190 95% 25%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 260 50% 55%;
+    --secondary: 260 50% 50%;
+    --secondary-text: 260 50% 38%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 240 5% 92%;
     --muted-foreground: 240 5% 41%;
 
     --accent: 330 70% 50%;
+    --accent-text: 330 70% 38%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 50%;
+    --destructive-text: 0 72% 38%;
     --destructive-foreground: 0 0% 100%;
 
     --success: 152 55% 31%;
@@ -164,14 +170,14 @@
     --status-concluida: 152 55% 27%;
     --status-cancelada: 0 72% 41%;
 
-    --app-topbar: 8.5rem;
+    --app-topbar: 3.5rem;
     --app-sidebar: 15rem;
   }
 }
 
 @media (min-width: 768px) {
   :root {
-    --app-topbar: 4rem;
+    --app-topbar: 2.5rem;
   }
 }
 

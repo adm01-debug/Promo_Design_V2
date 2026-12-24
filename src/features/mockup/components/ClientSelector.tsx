@@ -46,7 +46,7 @@ export function ClientSelector({
       >
         <SelectTrigger
           id="mockup-editor-client-selector"
-          className="h-8 text-xs"
+          className="h-9"
           aria-label="Selecionar cliente para recomendações"
         >
           <SelectValue placeholder={isLoading ? "Carregando…" : "Sem cliente"} />

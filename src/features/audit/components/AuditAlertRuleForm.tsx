@@ -269,7 +269,7 @@ export function AuditAlertRuleForm({
                       )
                     }
                     placeholder="chave"
-                    className="h-8"
+                    className="h-9"
                     aria-label="Chave"
                   />
                   <Select
@@ -280,7 +280,7 @@ export function AuditAlertRuleForm({
                       )
                     }
                   >
-                    <SelectTrigger className="h-8">
+                    <SelectTrigger className="h-9">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -299,7 +299,7 @@ export function AuditAlertRuleForm({
                       )
                     }
                     placeholder="valor"
-                    className="h-8"
+                    className="h-9"
                     aria-label="Valor"
                   />
                   <Button

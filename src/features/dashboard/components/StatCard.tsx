@@ -27,7 +27,7 @@ export const StatCard = ({
       className="p-3 sm:p-4 rounded-xl bg-card border border-border"
     >
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
+        <div className="w-9 h-9sm:w-10 sm:h-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
           <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
         </div>
         <div className="min-w-0 flex-1">

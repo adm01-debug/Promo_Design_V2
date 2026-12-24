@@ -317,7 +317,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           if (e.key === "Enter") handleRename(s.id);
                           if (e.key === "Escape") setRenameId(null);
                         }}
-                        className="h-7 text-xs"
+                        className="h-9"
                         autoFocus
                         maxLength={80}
                       />

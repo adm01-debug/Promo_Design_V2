@@ -1,6 +1,7 @@
 import { useLocation, Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import { BackButton } from "./BackButton";
+import { cn } from "@/lib/utils";
 
 const LABEL_MAP: Record<string, string> = {
   "": "Dashboard",
@@ -25,7 +26,11 @@ const LABEL_MAP: Record<string, string> = {
   templates: "Templates",
 };
 
-const Breadcrumbs = () => {
+interface BreadcrumbsProps {
+  className?: string;
+}
+
+const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
   const location = useLocation();
   const segments = location.pathname.split("/").filter(Boolean);
 
@@ -33,11 +38,14 @@ const Breadcrumbs = () => {
 
   return (
     <nav
-      className="flex items-center gap-3 text-xs text-muted-foreground mb-4 px-1"
+      className={cn(
+        "flex h-[var(--app-topbar)] min-w-0 items-center gap-2 px-6 text-xs text-muted-foreground",
+        className,
+      )}
       aria-label="Navegação"
     >
       <BackButton />
-      <div className="flex items-center gap-1.5">
+      <div className="flex min-w-0 items-center gap-1.5">
         <Link
           to="/"
           className="hover:text-foreground transition-colors"
@@ -52,10 +60,10 @@ const Breadcrumbs = () => {
           const isLast = i === segments.length - 1;
 
           return (
-            <span key={path} className="flex items-center gap-1.5">
+            <span key={path} className="flex min-w-0 items-center gap-1.5">
               <ChevronRight className="w-3 h-3 text-muted-foreground/50" />
               {isLast ? (
-                <span className="text-foreground font-medium">{label}</span>
+                <span className="truncate text-foreground font-medium">{label}</span>
               ) : (
                 <Link to={path} className="hover:text-foreground transition-colors">
                   {label}

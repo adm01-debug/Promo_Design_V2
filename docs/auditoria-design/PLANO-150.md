@@ -195,7 +195,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam/preview a 1366x768 e 1920x1080, `document.documentElement.scrollHeight === innerHeight`, e imagem, setas, contador e tira de miniaturas aparecem juntos sem rolar. No modo Ajustar, os retângulos da barra, das setas e do contador não se cruzam com o da imagem. Comando: `grep -hE 'min-h-screen|absolute top-3 left-3 right-3' src/features/dam/pages/DamPreviewPage.tsx src/features/dam/components/PreviewStage.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E001, E003
-- Status: [ ]
+- Status: [x]
 
 <a id="e010"></a>
 
@@ -581,7 +581,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: No escuro a 1366 px, Sair no menu tem 4,5:1 ou mais, os botões roxos 4,68:1 e a etiqueta de favorito de /magicup/history 5,41:1; no claro a etiqueta tem 4,97:1. Texto em vermelho, roxo e rosa sobre a própria cor a 15%, em cima do cartão: 4,99:1 ou mais nos dois temas. O texto escuro nos botões de contorno e fantasma com o ponteiro em cima continua legível sobre o rosa. Nos dois temas, com o ponteiro em cima, Entrar com Google e Entrar com Apple em /auth e as sugestões da página 404 mantêm a cor de texto da página (hoje, no claro, o texto fica branco sobre branco). Comando: `grep -cE -- '--(destructive|secondary|accent)-text:' src/index.css` devolve hoje `0` e deve devolver `6`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E024, E025, E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e034"></a>
 
@@ -967,7 +967,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: faixa da trilha com 40 px, começo da trilha, do título e das barras de estúdio em x = 24 px a partir do menu, título do Dashboard em y = 24; em 375 px: título de /mockup/drafts em y de até 80 px e trilha dentro da barra do topo, que continua visível ao rolar; nenhuma tela de altura cheia ganha rolagem dupla. Comando: `grep -cE 'p-4 pb-0|p-4 flex items-center gap-4' src/components/AppLayout.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E003, E027
-- Status: [ ]
+- Status: [x]
 
 <a id="e058"></a>
 
@@ -1065,7 +1065,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 375 px, nas 45 telas, 0 campos com letra calculada abaixo de 16 px; em /mockup/approve/:token o comentário mede 16 px; a 1366 px os campos continuam com 14 px; o comando devolve 0 Comando: `rg -U --multiline-dotall -o '<(Input|SelectTrigger|Textarea)\b(?:=\x3e|[^\x3e])*?\btext-(xs|\[)' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | grep -cE '<(Input|SelectTrigger|Textarea)'` devolve hoje `25` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E062
-- Status: [ ]
+- Status: [x]
 
 <a id="e064"></a>
 

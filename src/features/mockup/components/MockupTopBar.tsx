@@ -46,7 +46,7 @@ const MockupTopBar = ({
   onExportPng,
   isExporting,
 }: MockupTopBarProps) => (
-  <div className="min-h-12 bg-card border-b border-border flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 shrink-0">
+  <div className="min-h-12 bg-card border-b border-border flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 md:px-6 py-2 shrink-0">
     <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
       <h1 className="text-title-sm font-display font-semibold text-foreground">Mockup Studio</h1>
       <div className="flex items-center gap-1 text-xs text-muted-foreground">

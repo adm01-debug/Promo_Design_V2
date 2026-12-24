@@ -132,7 +132,7 @@ export function AssetUploadList({
                       max={e.pdfPageCount || 9999}
                       value={e.pdfPage || ""}
                       onChange={(evt) => onChangePdfPage(e.id, parseInt(evt.target.value))}
-                      className="h-8 w-14 px-2 text-caption"
+                      className="h-9 w-14 px-2 text-caption"
                     />
                     {e.pdfPageCount && <span>de {e.pdfPageCount}</span>}
                     <Button

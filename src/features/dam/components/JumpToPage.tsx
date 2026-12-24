@@ -64,7 +64,7 @@ export function JumpToPage({ currentPage, totalPages, onJump }: JumpToPageProps)
           setValue(e.target.value);
           if (error) setError(null);
         }}
-        className="h-7 w-20 text-xs"
+        className="h-9 w-20"
         aria-invalid={error ? "true" : "false"}
         aria-describedby={error ? "dam-jump-to-page-error" : undefined}
       />
