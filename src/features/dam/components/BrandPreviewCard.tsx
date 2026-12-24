@@ -81,7 +81,6 @@ export function BrandPreviewCard({
                         style={{ backgroundColor: c.hex }}
                         aria-label={`Copiar cor ${c.name || c.hex.toUpperCase()}`}
                       />
-
                     </TooltipTrigger>
                     <TooltipContent>
                       {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}
@@ -112,9 +111,8 @@ export function BrandPreviewCard({
           <div>
             <div className="text-xs uppercase text-muted-foreground mb-2">Botão de marca</div>
             <div className="flex gap-2 flex-wrap">
-              <button
-                type="button"
-                className="px-4 py-2 rounded-md text-sm font-medium"
+              <span
+                className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium"
                 style={{
                   backgroundColor: heroColor,
                   color: heroText,
@@ -122,10 +120,9 @@ export function BrandPreviewCard({
                 }}
               >
                 Primária
-              </button>
-              <button
-                type="button"
-                className="px-4 py-2 rounded-md text-sm font-medium"
+              </span>
+              <span
+                className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium"
                 style={{
                   backgroundColor: accentColor,
                   color: accentText,
@@ -133,15 +130,13 @@ export function BrandPreviewCard({
                 }}
               >
                 Secundária
-              </button>
+              </span>
             </div>
           </div>
         </div>
         {allColors.length > 0 && (
           <div className="p-6 pt-0 bg-card">
-            <div className="text-xs uppercase text-muted-foreground mb-3">
-              Paleta completa
-            </div>
+            <div className="text-xs uppercase text-muted-foreground mb-3">Paleta completa</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {allColors.map((c, i) => {
                 const w = wcagBoth(c.hex);

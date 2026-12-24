@@ -59,10 +59,10 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
         <Badge
           key={i}
           variant="outline"
-          className={`${colorClass} gap-1.5 py-1 pl-2 pr-1 text-xs font-normal`}
+          className={`${colorClass} gap-1.5 py-1 pl-2 pr-1 text-xs font-normal items-start max-w-full`}
         >
           <Icon className="w-3 h-3 flex-shrink-0" />
-          <span className="max-w-[260px] truncate">{item}</span>
+          <span className="min-w-0 break-words whitespace-normal">{item}</span>
           {editable && onRemove && (
             <Button
               type="button"
