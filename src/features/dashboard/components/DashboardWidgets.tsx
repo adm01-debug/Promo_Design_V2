@@ -190,7 +190,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
             {WEEKDAY_LABELS.map((label, i) => (
               <div
                 key={i}
-                className="w-4 h-6 flex items-center justify-center text-caption text-muted-foreground font-mono"
+                className="w-6 h-6 flex items-center justify-center text-caption text-muted-foreground font-mono"
               >
                 {i % 2 === 1 ? label : ""}
               </div>

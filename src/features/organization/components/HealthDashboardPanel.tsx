@@ -239,7 +239,7 @@ export function HealthDashboardPanel() {
   return (
     <Card className={`border ${LEVEL_META[overall].bg} transition-colors`}>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <Heart className={`h-4 w-4 ${LEVEL_META[overall].color}`} /> Saúde do sistema
         </CardTitle>
       </CardHeader>

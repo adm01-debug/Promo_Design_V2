@@ -72,7 +72,7 @@ export function RemixOriginPanel() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <Clapperboard className="h-4 w-4 text-primary" aria-hidden="true" />
           Remixes de vídeo por origem
         </CardTitle>

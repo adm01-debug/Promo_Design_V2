@@ -31,7 +31,7 @@ export function AiUsagePanel({ organizationId }: Props) {
     return (
       <Card aria-busy="true" aria-label="Carregando dados de uso de IA">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
             Uso de IA — mês corrente
           </CardTitle>
@@ -47,7 +47,7 @@ export function AiUsagePanel({ organizationId }: Props) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-destructive" aria-hidden="true" />
             Uso de IA indisponível
           </CardTitle>
@@ -70,7 +70,7 @@ export function AiUsagePanel({ organizationId }: Props) {
     <Card>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
             Uso de IA — mês corrente
           </CardTitle>

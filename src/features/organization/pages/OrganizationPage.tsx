@@ -184,7 +184,7 @@ const OrganizationPage = () => {
       {currentOrgId && (
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2 text-lg">
+            <CardTitle className="flex items-center gap-2">
               Membros
               {currentRole && (
                 <Badge variant="secondary" className="text-caption uppercase font-mono">

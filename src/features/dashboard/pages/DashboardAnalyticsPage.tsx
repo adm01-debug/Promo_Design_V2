@@ -145,7 +145,7 @@ const DashboardAnalyticsPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Chamadas e custo por dia</CardTitle>
+          <CardTitle>Chamadas e custo por dia</CardTitle>
           <CardDescription>Atividade diária de IA no mês corrente.</CardDescription>
         </CardHeader>
         <CardContent className="h-72">
@@ -180,7 +180,7 @@ const DashboardAnalyticsPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Top features</CardTitle>
+            <CardTitle>Top features</CardTitle>
             <CardDescription>Maior custo acumulado no mês.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -202,7 +202,7 @@ const DashboardAnalyticsPage = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Top modelos</CardTitle>
+            <CardTitle>Top modelos</CardTitle>
             <CardDescription>Distribuição de uso por modelo de IA.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">

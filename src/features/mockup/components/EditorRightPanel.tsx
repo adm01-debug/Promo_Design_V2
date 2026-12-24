@@ -506,7 +506,7 @@ const EditorRightPanel = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-5 text-caption px-1.5"
+                className="h-8 text-caption px-3"
                 onClick={clearAISuggestions}
               >
                 Limpar
@@ -532,7 +532,7 @@ const EditorRightPanel = () => {
                     }}
                     className="w-full text-left p-2 rounded bg-muted/50 hover:bg-primary/5 border border-border hover:border-primary/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
                   >
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="mb-1 flex flex-wrap items-center justify-between gap-1">
                       <span className="text-caption font-bold text-primary flex items-center gap-1">
                         <Sparkles className="w-2.5 h-2.5" />
                         {s.type === "placement" ? "Posição" : "Fundo"}
@@ -800,7 +800,9 @@ const EditorRightPanel = () => {
               <div className="space-y-3 p-2 bg-muted/30 rounded-lg border border-border/50 animate-in fade-in slide-in-from-top-1">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-caption font-mono text-muted-foreground">Opacidade</label>
+                    <label className="text-caption font-mono text-muted-foreground">
+                      Opacidade
+                    </label>
                     <span className="text-caption font-mono text-primary">
                       {Math.round(watermarkConfig.opacity * 100)}%
                     </span>
@@ -843,7 +845,7 @@ const EditorRightPanel = () => {
                       <button
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
-                        className={`px-1 py-1 rounded text-caption uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
+                        className={`h-8 px-1 rounded text-caption uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}
                       </button>

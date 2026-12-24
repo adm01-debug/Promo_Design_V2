@@ -44,7 +44,7 @@ export function IndexBloatPanel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2">
           <Database className="h-4 w-4" /> Bloat em índices
         </CardTitle>
       </CardHeader>

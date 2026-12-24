@@ -111,7 +111,10 @@ const MagicUpProductPickerModal = ({
                       <h3 className="text-caption font-semibold text-foreground line-clamp-2">
                         {product.name}
                       </h3>
-                      <p className="text-caption text-muted-foreground truncate" title={product.sku}>
+                      <p
+                        className="text-caption text-muted-foreground line-clamp-2"
+                        title={product.sku}
+                      >
                         {product.sku}
                       </p>
                     </div>

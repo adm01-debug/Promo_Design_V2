@@ -194,7 +194,9 @@ const VideoMoodboard = () => {
                     className={`w-6 h-6 ${selectedTone === tone.value ? "text-primary" : "text-muted-foreground"}`}
                   />
                   <span className="text-xs font-semibold text-foreground">{tone.label}</span>
-                  <span className="text-caption text-muted-foreground text-center">{tone.desc}</span>
+                  <span className="text-caption text-muted-foreground text-center">
+                    {tone.desc}
+                  </span>
                 </button>
               ))}
             </div>
@@ -230,7 +232,9 @@ const VideoMoodboard = () => {
                     ))}
                   </div>
                   <span className="text-xs font-semibold text-foreground">{mood.label}</span>
-                  <span className="text-caption text-muted-foreground text-center">{mood.desc}</span>
+                  <span className="text-caption text-muted-foreground text-center">
+                    {mood.desc}
+                  </span>
                 </button>
               ))}
             </div>

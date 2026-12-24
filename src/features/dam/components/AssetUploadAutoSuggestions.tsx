@@ -26,7 +26,7 @@ export function AssetUploadAutoSuggestions({
           <Label className="text-caption font-medium text-muted-foreground uppercase tracking-wider">
             Sugestões automáticas
           </Label>
-          <TagCounter count={suggestions.length} max={12} className="h-3.5 px-1 text-caption" />
+          <TagCounter count={suggestions.length} max={12} className="h-5 px-2 text-caption" />
         </div>
         <Button
           type="button"
