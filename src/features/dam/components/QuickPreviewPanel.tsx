@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import { AssetThumbnail } from "./AssetThumbnail";
 import { getAssetSignedUrl, useLatestAssetVersion, type Asset } from "../hooks/use-assets";
 import type { Client } from "@/features/clients/hooks/use-clients";
+import { FilterChip } from "@/components/FilterChip";
 import { QuickVersionCompareDialog } from "./QuickVersionCompareDialog";
 
 interface QuickPreviewPanelProps {
@@ -214,21 +215,18 @@ function PanelBody({
           <div className="flex flex-wrap gap-1">
             {visibleTags.map((t) =>
               onApplyTag ? (
-                <button
+                <FilterChip
                   key={t}
-                  type="button"
                   onClick={() => {
                     onApplyTag(t);
                     toast.success("Filtro aplicado", {
                       description: `Tag "${t}" adicionada aos filtros.`,
                     });
                   }}
-                  className="text-caption px-1.5 py-0 inline-flex items-center rounded-md border border-border bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
                   title={`Filtrar por tag "${t}"`}
-                  aria-label={`Filtrar biblioteca pela tag ${t}`}
                 >
                   {t}
-                </button>
+                </FilterChip>
               ) : (
                 <Badge key={t} variant="outline" className="text-caption px-1.5 py-0">
                   {t}

@@ -38,6 +38,7 @@ import {
   indexAffinityById,
   type RecipeAffinity,
 } from "@/features/video/lib/recipe-affinity";
+import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
 
 const CATEGORIES: (InspirationCategory | "all")[] = [
@@ -259,18 +260,9 @@ const VideoInspiration = () => {
         />
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoria">
           {CATEGORIES.map((value) => (
-            <button
-              key={value}
-              onClick={() => setCategory(value)}
-              aria-pressed={category === value}
-              className={`text-caption px-2.5 py-1.5 rounded-md border transition-colors ${
-                category === value
-                  ? "bg-primary/20 border-primary/40 text-primary font-medium"
-                  : "bg-surface-2 border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
+            <FilterChip key={value} active={category === value} onClick={() => setCategory(value)}>
               {value === "all" ? "Todas" : INSPIRATION_CATEGORY_LABELS[value]}
-            </button>
+            </FilterChip>
           ))}
         </div>
         <Select
@@ -294,22 +286,13 @@ const VideoInspiration = () => {
         </Select>
         <div className="flex gap-1.5" role="group" aria-label="Ordenação do feed">
           {(["curated", "popular", "client"] as const).map((value) => (
-            <button
-              key={value}
-              onClick={() => setSort(value)}
-              aria-pressed={sort === value}
-              className={`text-caption px-2.5 py-1.5 rounded-md border transition-colors ${
-                sort === value
-                  ? "bg-accent/20 border-accent/40 text-foreground font-medium"
-                  : "bg-surface-2 border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
+            <FilterChip key={value} active={sort === value} onClick={() => setSort(value)}>
               {value === "curated"
                 ? "Curadoria"
                 : value === "popular"
                   ? "Mais usadas"
                   : "Para o cliente"}
-            </button>
+            </FilterChip>
           ))}
         </div>
       </div>

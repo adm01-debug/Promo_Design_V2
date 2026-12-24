@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, Tag as TagIcon, X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Check, Tag as TagIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -12,7 +11,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { FilterChip } from "@/components/FilterChip";
 
 interface TagFilterProps {
   availableTags: string[];
@@ -92,17 +91,9 @@ export function TagFilter({
         </PopoverContent>
       </Popover>
       {selected.map((tag) => (
-        <Badge key={tag} variant="secondary" className="gap-1 pr-1">
+        <FilterChip key={tag} onRemove={() => toggle(tag)} removeLabel={`Remover ${tag}`}>
           {tag}
-          <button
-            type="button"
-            onClick={() => toggle(tag)}
-            className="rounded hover:bg-background/50 p-0.5"
-            aria-label={`Remover ${tag}`}
-          >
-            <X className="w-4 h-4 shrink-0" />
-          </button>
-        </Badge>
+        </FilterChip>
       ))}
       {selected.length > 0 && (
         <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => onChange([])}>
