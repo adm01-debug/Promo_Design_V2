@@ -1046,7 +1046,7 @@ const MockupEditor = () => {
         </AlertDialog>
 
         <Dialog open={approvalDialogOpen} onOpenChange={setApprovalDialogOpen}>
-          <DialogContent className="sm:max-w-md">
+          <DialogContent size="sm">
             <DialogHeader>
               <DialogTitle>Aprovação do cliente</DialogTitle>
               <DialogDescription>

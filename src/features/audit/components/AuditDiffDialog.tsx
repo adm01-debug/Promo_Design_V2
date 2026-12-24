@@ -25,7 +25,10 @@ export function AuditDiffDialog({ entry, userLabel, onClose }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-5xl max-h-[85vh] overflow-hidden flex flex-col">
+      <DialogContent
+        size={entry.old_values && entry.new_values ? "lg" : "md"}
+        className="overflow-hidden flex flex-col"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 flex-wrap">
             <Badge variant={ACTION_VARIANT[entry.action]}>{entry.action}</Badge>

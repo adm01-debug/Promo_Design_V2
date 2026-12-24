@@ -23,7 +23,7 @@ interface Props {
 
 const KeyboardShortcutsDialog = ({ open, onOpenChange }: Props) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="sm:max-w-md" aria-describedby="shortcuts-desc">
+    <DialogContent size="sm" aria-describedby="shortcuts-desc">
       <DialogHeader>
         <DialogTitle className="font-display">Atalhos de Teclado</DialogTitle>
         <DialogDescription id="shortcuts-desc">

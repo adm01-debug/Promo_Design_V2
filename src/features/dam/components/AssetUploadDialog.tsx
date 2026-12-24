@@ -237,7 +237,7 @@ export function AssetUploadDialog({
           !isUploading && (v ? onOpenChange(v) : (clearDraft(persistKey), onOpenChange(false)))
         }
       >
-        <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               {isVersionMode ? (

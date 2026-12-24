@@ -31,7 +31,6 @@ function unitToBytes(value: string, unit: SizeUnit): number | null {
   return Math.round(n * factor);
 }
 
-
 /** Builds a short label like "1–5 MB" / "≥ 500 KB" / "≤ 2 MB". */
 export function formatCustomSizeLabel(range: CustomSizeRange | null): string {
   if (!range) return "";

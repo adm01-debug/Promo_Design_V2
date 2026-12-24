@@ -208,7 +208,7 @@ export function AssetPicker(props: AssetPickerProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl max-h-[85vh] flex flex-col gap-4">
+      <DialogContent size="lg" className="flex flex-col gap-4">
         <DialogHeader>
           <div className="flex items-center justify-between gap-4">
             <DialogTitle>{title ?? "Selecionar da biblioteca"}</DialogTitle>

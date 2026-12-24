@@ -37,7 +37,6 @@ interface QuickPreviewPanelProps {
   sortLabel?: string;
 }
 
-
 function PanelBody({
   asset,
   pinned,

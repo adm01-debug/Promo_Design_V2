@@ -441,7 +441,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       />
 
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent size="sm">
           <DialogHeader>
             <DialogTitle>Salvar filtros atuais</DialogTitle>
             <DialogDescription>

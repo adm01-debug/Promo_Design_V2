@@ -27,7 +27,6 @@ interface AssetListViewProps {
   onToggleSizeSort?: () => void;
 }
 
-
 export function AssetListView({
   assets,
   clients,
