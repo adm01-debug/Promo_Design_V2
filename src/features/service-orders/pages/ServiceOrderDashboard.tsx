@@ -73,11 +73,11 @@ const ServiceOrderDashboard = () => {
 
   const metrics = useMemo(() => computeDashboardMetrics(orders), [orders]);
 
-  const statusCards: { key: OsStatus; icon: React.ReactNode }[] = [
-    { key: "aberta", icon: <FileText className="w-5 h-5" /> },
-    { key: "em_producao", icon: <Clock className="w-5 h-5" /> },
-    { key: "concluida", icon: <TrendingUp className="w-5 h-5" /> },
-    { key: "cancelada", icon: <Package className="w-5 h-5" /> },
+  const statusCards: { key: OsStatus; icon: LucideIcon }[] = [
+    { key: "aberta", icon: FileText },
+    { key: "em_producao", icon: Clock },
+    { key: "concluida", icon: TrendingUp },
+    { key: "cancelada", icon: Package },
   ];
 
   /** Falha sem nada guardado para mostrar: nunca vira zero nem "nenhuma atrasada". */
@@ -151,28 +151,21 @@ const ServiceOrderDashboard = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {statusCards.map(({ key, icon }, i) => {
             const cfg = STATUS_CONFIG[key] ?? STATUS_CONFIG.aberta;
+            const StatusIcon = cfg.icon;
             return (
-              <motion.div
+              <StatCard
                 key={key}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }}
-              >
-                <Link
-                  to="/mockup/service-orders"
-                  className="group relative block overflow-hidden rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div
-                    className={`absolute top-0 right-0 w-20 h-20 rounded-bl-full ${cfg.bg} opacity-50`}
-                  />
-                  <div className={`${cfg.color} mb-2`}>{icon}</div>
-                  <p className="text-3xl font-semibold text-foreground">{metrics.byStatus[key]}</p>
-                  <p className="mt-1 inline-flex items-center text-xs text-muted-foreground">
-                    {cfg.icon && <cfg.icon className=" h-4 w-4 shrink-0" aria-hidden="true" />}
+                index={i}
+                to="/mockup/service-orders"
+                icon={icon}
+                value={metrics.byStatus[key]}
+                label={
+                  <span className="inline-flex items-center gap-1">
+                    {StatusIcon && <StatusIcon className="h-4 w-4 shrink-0" aria-hidden="true" />}
                     {cfg.label}
-                  </p>
-                </Link>
-              </motion.div>
+                  </span>
+                }
+              />
             );
           })}
         </div>

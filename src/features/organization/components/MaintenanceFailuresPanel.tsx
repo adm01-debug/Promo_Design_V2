@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { StatCard } from "@/components/StatCard";
 import {
   AlertOctagon,
   CheckCircle2,
@@ -180,29 +181,28 @@ export function MaintenanceFailuresPanel() {
         <>
           {/* Summary tiles */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <SummaryTile
+            <StatCard
               label="Execuções"
-              value={totalRuns}
+              value={totalRuns.toLocaleString("pt-BR")}
               hint={`nos últimos ${data.days_back}d`}
-              tone="neutral"
             />
-            <SummaryTile
+            <StatCard
               label="Erros"
-              value={errorCount}
+              value={errorCount.toLocaleString("pt-BR")}
               hint="requerem atenção"
-              tone={errorCount > 0 ? "danger" : "ok"}
+              tone={errorCount > 0 ? "destructive" : "success"}
             />
-            <SummaryTile
+            <StatCard
               label="Parciais"
-              value={partialCount}
+              value={partialCount.toLocaleString("pt-BR")}
               hint="concluídas com falhas"
-              tone={partialCount > 0 ? "warning" : "ok"}
+              tone={partialCount > 0 ? "warning" : "success"}
             />
-            <SummaryTile
+            <StatCard
               label="Ignoradas"
-              value={skippedCount}
+              value={skippedCount.toLocaleString("pt-BR")}
               hint="lock ocupado / concorrência"
-              tone={skippedCount > 0 ? "warning" : "ok"}
+              tone={skippedCount > 0 ? "warning" : "success"}
             />
           </div>
 
@@ -334,33 +334,5 @@ export function MaintenanceFailuresPanel() {
         </>
       )}
     </div>
-  );
-}
-
-function SummaryTile({
-  label,
-  value,
-  hint,
-  tone,
-}: {
-  label: string;
-  value: number;
-  hint: string;
-  tone: "ok" | "warning" | "danger" | "neutral";
-}) {
-  const toneClass =
-    tone === "danger"
-      ? "text-destructive"
-      : tone === "warning"
-        ? "text-amber-500"
-        : tone === "ok"
-          ? "text-emerald-500"
-          : "text-foreground";
-  return (
-    <Card className="p-2">
-      <div className="text-caption uppercase text-muted-foreground font-mono">{label}</div>
-      <div className={`text-xl font-semibold ${toneClass}`}>{value.toLocaleString("pt-BR")}</div>
-      <div className="text-caption text-muted-foreground">{hint}</div>
-    </Card>
   );
 }

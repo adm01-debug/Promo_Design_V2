@@ -14,7 +14,7 @@ import {
 import type { WidgetId } from "@/hooks/use-widget-layout";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { StatCard } from "./StatCard";
+import { StatCard } from "@/components/StatCard";
 import { quickActions, columnClasses } from "../constants";
 import type { buildMonthlyHeatmap } from "../helpers";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";

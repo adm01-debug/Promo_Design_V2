@@ -53,23 +53,11 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 }}
     >
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-semibold text-foreground">{products.length}</p>
-          <p className="text-xs text-muted-foreground">Total de Produtos</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-semibold text-foreground">{activeCount}</p>
-          <p className="text-xs text-muted-foreground">Ativos</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-semibold text-foreground">{inactiveCount}</p>
-          <p className="text-xs text-muted-foreground">Inativos</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-semibold text-foreground">{categories.length}</p>
-          <p className="text-xs text-muted-foreground">Categorias</p>
-        </div>
+      <div className="mb-2 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <StatCard index={0} value={products.length} label="Total de Produtos" />
+        <StatCard index={1} tone="success" value={activeCount} label="Ativos" />
+        <StatCard index={2} value={inactiveCount} label="Inativos" />
+        <StatCard index={3} value={categories.length} label="Categorias" />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {categoryChartData.length > 0 && (

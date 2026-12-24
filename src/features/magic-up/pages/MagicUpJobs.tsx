@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { FilterChip } from "@/components/FilterChip";
+import { StatCard } from "@/components/StatCard";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
 
 type StatusFilter = "all" | MagicUpJob["status"];
@@ -109,22 +110,16 @@ const MagicUpJobs = () => {
 
       {/* Resumo + filtros */}
       <div className="px-4 py-3 border-b border-border">
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3">
+        <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
           {(Object.keys(counts) as MagicUpJob["status"][]).map((s) => (
-            <button
+            <StatCard
               key={s}
+              inline
+              value={counts[s]}
+              label={STATUS_FILTERS.find((f) => f.value === s)?.label}
+              active={statusFilter === s}
               onClick={() => setStatusFilter(statusFilter === s ? "all" : s)}
-              className={`rounded-lg border p-2 text-left transition-colors ${
-                statusFilter === s
-                  ? "border-primary bg-primary/5"
-                  : "border-border bg-card hover:border-primary/30"
-              }`}
-            >
-              <p className="text-base font-semibold text-foreground">{counts[s]}</p>
-              <p className="text-caption text-muted-foreground">
-                {STATUS_FILTERS.find((f) => f.value === s)?.label}
-              </p>
-            </button>
+            />
           ))}
         </div>
         <div className="flex gap-2 flex-wrap">
