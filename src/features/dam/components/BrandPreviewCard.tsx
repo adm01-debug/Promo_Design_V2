@@ -7,6 +7,7 @@ import { useGoogleFonts } from "../lib/google-fonts-loader";
 import { wcagBoth, bestTextColor } from "../lib/color-contrast";
 import { copyHexToClipboard } from "../lib/copy-hex";
 import { formatNumberBr } from "@/lib/format";
+import { Button } from "@/components/ui/button";
 
 interface BrandPreviewCardProps {
   clientName: string;
@@ -159,7 +160,12 @@ export function BrandPreviewCard({
                     key={`${c.hex}-${i}`}
                     className="flex items-center gap-3 p-2 rounded-md border border-border hover:bg-muted/40 transition-colors"
                   >
-                    <button
+                      <button
+                        type="button"
+                        onClick={() => copyHex(c.hex)}
+                        className="block w-full truncate rounded text-left text-xs font-medium transition-colors hover:text-primary"
+                        title="Clique para copiar"
+                        aria-label={`Copiar nome - ${c.name || "Sem nome"} (${c.hex.toUpperCase()})`}
                       type="button"
                       onClick={() => copyHex(c.hex)}
                       className="w-10 h-10 rounded-md border border-border shrink-0 hover:scale-105 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -175,15 +181,19 @@ export function BrandPreviewCard({
                         aria-label={`Copiar nome — ${c.name || "Sem nome"} (${c.hex.toUpperCase()})`}
                       >
                         {c.name || "Sem nome"}
-                      </button>
+                      </Button>
                       <button
+                        type="button"
+                        onClick={() => copyHex(c.hex)}
+                        className="block w-full rounded text-left font-mono text-caption text-muted-foreground transition-colors hover:text-foreground"
+                        aria-label={`Copiar HEX ${c.hex.toUpperCase()}`}
                         type="button"
                         onClick={() => copyHex(c.hex)}
                         className="block text-left w-full font-mono text-caption text-muted-foreground hover:text-foreground rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         aria-label={`Copiar HEX ${c.hex.toUpperCase()}`}
                       >
                         {c.hex.toUpperCase()}
-                      </button>
+                      </Button>
                     </div>
                     <span className="text-xs text-muted-foreground shrink-0">
                       Texto {w.ratioWhite >= w.ratioBlack ? "branco" : "preto"}

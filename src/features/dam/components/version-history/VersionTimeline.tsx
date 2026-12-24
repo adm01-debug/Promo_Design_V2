@@ -11,6 +11,7 @@ import {
   VersionNodePreview,
   formatDateTime,
 } from "./VersionHistoryItems";
+import { Button } from "@/components/ui/button";
 
 interface VersionTimelineProps {
   entries: Asset[];
@@ -134,6 +135,13 @@ export function VersionTimeline({
                           <button
                             type="button"
                             tabIndex={0}
+                            aria-label={`Marcador da versao ${v.version}`}
+                            aria-current={isSelected ? "true" : undefined}
+                            className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-default ${
+                              isSelected
+                                ? "bg-primary border-primary ring-4 ring-primary/20"
+                            type="button"
+                            tabIndex={0}
                             aria-label={`Pré-visualização da versão ${v.version}`}
                             className={`absolute left-[8px] top-3 w-4 h-4 rounded-full border-2 cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                               isSelected
@@ -188,7 +196,7 @@ export function VersionTimeline({
                             </div>
                             <VersionDescription description={v.description} />
                           </div>
-                        </button>
+                        </Button>
                         <CopyVersionLinkButton asset={v} />
                       </div>
                     </div>
