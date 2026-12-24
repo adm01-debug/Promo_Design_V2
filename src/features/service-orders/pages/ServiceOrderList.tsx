@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
   Plus,
-  Search,
   Trash2,
   Eye,
   MoreHorizontal,

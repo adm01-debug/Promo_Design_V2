@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +10,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ResultsPagination } from "@/components/ResultsPagination";
-import { LayoutGrid, List, Search, Image as ImageIcon, Check } from "lucide-react";
+import { LayoutGrid, List, Image as ImageIcon, Check } from "lucide-react";
 import { useAssets, MIN_SEARCH_LENGTH, type Asset, type AssetType } from "../hooks/use-assets";
 import { AssetCard } from "./AssetCard";
 import { AssetThumbnail } from "./AssetThumbnail";

@@ -20,10 +20,7 @@ export interface SearchFieldProps {
  * O tipo é "text" de propósito: "search" desenharia um segundo X no navegador.
  */
 const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
-  (
-    { value, onValueChange, label, placeholder, size = "default", className, autoFocus },
-    ref,
-  ) => (
+  ({ value, onValueChange, label, placeholder, size = "default", className, autoFocus }, ref) => (
     <div className={cn("relative", className)}>
       <Search
         className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"

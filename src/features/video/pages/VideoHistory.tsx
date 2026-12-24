@@ -1,18 +1,6 @@
 import { motion } from "framer-motion";
-import {
-  Video,
-  Search,
-  Clock,
-  Download,
-  Eye,
-  Play,
-  TrendingUp,
-  Film,
-  Trash2,
-  Loader2,
-} from "lucide-react";
+import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { useState } from "react";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";

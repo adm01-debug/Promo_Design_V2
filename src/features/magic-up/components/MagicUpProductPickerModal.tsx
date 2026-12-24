@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, Loader2, ChevronLeft, ChevronDown, X, Package } from "lucide-react";
+import { Loader2, ChevronLeft, ChevronDown, X, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";

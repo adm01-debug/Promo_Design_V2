@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   History,
-  Search,
   Heart,
   Eye,
   Trash2,
@@ -17,7 +16,6 @@ import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,

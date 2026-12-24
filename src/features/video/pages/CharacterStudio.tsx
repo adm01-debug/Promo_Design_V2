@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Plus, Trash2, Copy, Camera, Palette, Search, Heart, Video } from "lucide-react";
+import { User, Plus, Trash2, Copy, Camera, Palette, Heart, Video } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import CharacterCreator from "@/features/video/components/CharacterCreator";
 import {

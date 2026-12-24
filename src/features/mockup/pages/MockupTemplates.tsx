@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LayoutTemplate, Clock, Copy, Trash2, Loader2, Package, Search, Check } from "lucide-react";
+import { LayoutTemplate, Clock, Copy, Trash2, Loader2, Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";

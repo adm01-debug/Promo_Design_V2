@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   MOTION_PRESETS,
@@ -7,7 +7,6 @@ import {
   groupMotionPresets,
   type MotionPreset,
 } from "@/features/video/lib/motion-presets";
-import { Input } from "@/components/ui/input";
 import { SearchField } from "@/components/SearchField";
 
 export interface MotionPresetPickerProps {

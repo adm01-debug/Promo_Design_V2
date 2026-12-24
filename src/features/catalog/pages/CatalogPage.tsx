@@ -1,8 +1,7 @@
 import { useState, useEffect, useDeferredValue } from "react";
 import { motion } from "framer-motion";
-import { Package, Plus, Search, Tag } from "lucide-react";
+import { Package, Plus, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,

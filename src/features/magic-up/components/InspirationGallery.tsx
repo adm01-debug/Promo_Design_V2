@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Lightbulb, Copy, Send, Search } from "lucide-react";
+import { Lightbulb, Copy, Send } from "lucide-react";
 import { INSPIRATION_GALLERY } from "@/features/magic-up";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { SearchField } from "@/components/SearchField";
 
 interface Props {

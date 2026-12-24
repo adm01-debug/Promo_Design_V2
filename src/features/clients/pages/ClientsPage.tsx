@@ -26,7 +26,6 @@ import {
 import {
   Users,
   Plus,
-  Search,
   Pencil,
   Trash2,
   Palette,

@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAssetVersions, type Asset } from "../hooks/use-assets";
-import { History, Search, X, List, GitCommit } from "lucide-react";
+import { History, X, List, GitCommit } from "lucide-react";
 import { AssetAuditTrail } from "./AssetAuditTrail";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Switch } from "@/components/ui/switch";
