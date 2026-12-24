@@ -3,6 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { Sparkles, Search, Wand2, Clock, Film, Flame, Link2, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import EmptyState from "@/components/EmptyState";
 import {
   INSPIRATION_RECIPES,
@@ -271,19 +278,25 @@ const VideoInspiration = () => {
             </button>
           ))}
         </div>
-        <select
-          value={clientId ?? ""}
-          onChange={(e) => setClientId(e.target.value || null)}
-          aria-label="Cliente para sugestões personalizadas"
-          className="text-[11px] px-2.5 py-1.5 rounded-md border border-border bg-surface-2 text-muted-foreground focus:outline-none focus-visible:border-primary max-w-[200px]"
+        <Select
+          value={clientId ?? "todos"}
+          onValueChange={(v) => setClientId(v === "todos" ? null : v)}
         >
-          <option value="">Todos os clientes</option>
-          {clients.map((client) => (
-            <option key={client.id} value={client.id}>
-              {client.name}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger
+            className="max-w-[200px]"
+            aria-label="Cliente para sugestões personalizadas"
+          >
+            <SelectValue placeholder="Todos os clientes" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todos">Todos os clientes</SelectItem>
+            {clients.map((client) => (
+              <SelectItem key={client.id} value={client.id}>
+                {client.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <div className="flex gap-1.5" role="group" aria-label="Ordenação do feed">
           {(["curated", "popular", "client"] as const).map((value) => (
             <button

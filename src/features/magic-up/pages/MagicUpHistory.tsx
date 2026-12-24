@@ -18,6 +18,13 @@ import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
@@ -403,18 +410,22 @@ const MagicUpHistory = () => {
                   <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">
                     Produto
                   </label>
-                  <select
-                    value={filterProduct || ""}
-                    onChange={(e) => setFilterProduct(e.target.value || null)}
-                    className="px-3 py-2 rounded-lg bg-surface-2 border border-border text-xs text-foreground focus:outline-none focus:border-primary min-w-[180px]"
+                  <Select
+                    value={filterProduct || "todos"}
+                    onValueChange={(v) => setFilterProduct(v === "todos" ? null : v)}
                   >
-                    <option value="">Todos os produtos</option>
-                    {productNames.map((name) => (
-                      <option key={name} value={name}>
-                        {name}
-                      </option>
-                    ))}
-                  </select>
+                    <SelectTrigger className="min-w-[180px]" aria-label="Filtrar por produto">
+                      <SelectValue placeholder="Todos os produtos" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="todos">Todos os produtos</SelectItem>
+                      {productNames.map((name) => (
+                        <SelectItem key={name} value={name}>
+                          {name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div>
                   <label className="text-caption font-mono text-muted-foreground uppercase block mb-1">

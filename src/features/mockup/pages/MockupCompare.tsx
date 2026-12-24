@@ -5,6 +5,13 @@ import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import EmptyState from "@/components/EmptyState";
 import { format } from "date-fns";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const CANVAS_SIZE = 500;
 
@@ -101,20 +108,21 @@ const MockupCompare = () => {
   };
 
   const selector = (value: string, onChange: (v: string) => void, exclude: Set<string>) => (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-lg bg-surface-2 border border-border text-sm text-foreground px-3 py-2 focus:outline-none focus:border-primary transition-all"
-    >
-      <option value="">Selecionar versão...</option>
-      {drafts
-        .filter((d) => !exclude.has(d.id) || d.id === value)
-        .map((d) => (
-          <option key={d.id} value={d.id}>
-            {d.name} — {format(new Date(d.updatedAt), "dd/MM HH:mm")}
-          </option>
-        ))}
-    </select>
+    <Select value={value || "nenhuma"} onValueChange={(v) => onChange(v === "nenhuma" ? "" : v)}>
+      <SelectTrigger className="w-full">
+        <SelectValue placeholder="Selecionar versão…" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="nenhuma">Nenhuma versão</SelectItem>
+        {drafts
+          .filter((d) => !exclude.has(d.id) || d.id === value)
+          .map((d) => (
+            <SelectItem key={d.id} value={d.id}>
+              {d.name} — {format(new Date(d.updatedAt), "dd/MM HH:mm")}
+            </SelectItem>
+          ))}
+      </SelectContent>
+    </Select>
   );
 
   if (isLoading) {

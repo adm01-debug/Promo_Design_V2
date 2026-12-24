@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, RotateCcw, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 
 export interface GeneratedPromptPanelProps {
   /** Prompt derivado das seleções atuais. */
@@ -66,11 +67,11 @@ export function GeneratedPromptPanel({
         </div>
       </div>
 
-      <textarea
+      <Textarea
         value={value}
         onChange={(e) => onOverrideChange(e.target.value)}
         aria-label="Prompt final de geração de vídeo"
-        className="h-32 w-full resize-none rounded-lg border border-border bg-surface-2 p-3 font-mono text-[11px] leading-relaxed text-foreground focus:border-primary focus:outline-none"
+        className="h-32 resize-none font-mono"
       />
 
       <p className="text-caption leading-[18px] text-muted-foreground">

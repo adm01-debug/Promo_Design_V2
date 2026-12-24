@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import EmptyState from "@/components/EmptyState";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
@@ -617,11 +618,11 @@ const VideoNew = () => {
                       <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">
                         Prompt IA
                       </p>
-                      <textarea
+                      <Textarea
                         value={aiPrompt}
                         onChange={(e) => setAiPrompt(e.target.value)}
                         placeholder="Descreva o vídeo que deseja criar..."
-                        className="w-full h-28 p-3 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary"
+                        className="h-28 resize-none"
                       />
                       <p className="text-caption leading-[18px] text-muted-foreground mt-1">
                         A IA gerará um vídeo de {duration}s no formato {aspectRatio} com estilo{" "}
