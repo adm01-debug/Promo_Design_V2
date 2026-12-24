@@ -131,7 +131,7 @@ const ClientContactsDialog = ({
 
   return (
     <Dialog open={!!client} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Contatos — {client?.name}</DialogTitle>
           <DialogDescription>

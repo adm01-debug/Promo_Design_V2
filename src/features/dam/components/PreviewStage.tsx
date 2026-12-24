@@ -28,7 +28,6 @@ interface Props {
   onOpenDetails: () => void;
 }
 
-
 export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetails }: Props) {
   const [url, setUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

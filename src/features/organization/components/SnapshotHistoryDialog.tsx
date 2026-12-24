@@ -153,7 +153,7 @@ export function SnapshotHistoryDialog() {
           Ver histórico completo
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col">
+      <DialogContent size="lg" className="flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <LineChart className="h-4 w-4" /> Histórico de snapshots de crescimento

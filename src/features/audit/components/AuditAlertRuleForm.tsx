@@ -127,7 +127,7 @@ export function AuditAlertRuleForm({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg" data-testid="audit-alert-rule-dialog">
+      <DialogContent size="sm" data-testid="audit-alert-rule-dialog">
         <DialogHeader>
           <DialogTitle>Nova regra de alerta</DialogTitle>
           <DialogDescription>

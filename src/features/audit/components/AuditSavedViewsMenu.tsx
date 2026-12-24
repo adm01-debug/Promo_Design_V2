@@ -292,7 +292,7 @@ export function AuditSavedViewsMenu({
       </DropdownMenu>
 
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
-        <DialogContent className="max-w-sm" data-testid="audit-views-save-dialog">
+        <DialogContent size="sm" data-testid="audit-views-save-dialog">
           <DialogHeader>
             <DialogTitle>{saveTarget ? "Atualizar vista" : "Salvar vista"}</DialogTitle>
             <DialogDescription>

@@ -65,7 +65,7 @@ export const ProductFormDialog = ({
   isSaving,
 }: ProductFormProps) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="sm:max-w-md">
+    <DialogContent size="sm">
       <DialogHeader>
         <DialogTitle>{editingId ? "Editar Produto" : "Novo Produto"}</DialogTitle>
       </DialogHeader>
@@ -170,7 +170,7 @@ export const CategoryDialog = ({
   isAdding,
 }: CategoryDialogProps) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="sm:max-w-sm">
+    <DialogContent size="sm">
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2">
           <Tag className="w-5 h-5 text-primary" />
