@@ -580,8 +580,14 @@ export default function BrandGuidelinesPage() {
                 <Button variant="outline" size="sm" onClick={() => setPickerOpen(true)}>
                   Trocar
                 </Button>
-                <Button aria-label="Remover logo" title="Remover logo" variant="ghost" size="sm" onClick={() => setLogoId(null)}>
-<IND>  <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Button
+                  aria-label="Remover logo"
+                  title="Remover logo"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setLogoId(null)}
+                >
+                  <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Button>
               </>
             )}
@@ -607,12 +613,14 @@ export default function BrandGuidelinesPage() {
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-semibold">Fontes</h3>
           {editable && (
-            <Button aria-label="Adicionar fonte" title="Adicionar fonte"
+            <Button
+              aria-label="Adicionar fonte"
+              title="Adicionar fonte"
               size="sm"
               variant="ghost"
               onClick={() => setFonts([...fonts, { name: "", usage: "", source: "" }])}
             >
-<IND>  <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Button>
           )}
         </div>
