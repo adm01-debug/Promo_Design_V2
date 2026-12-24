@@ -7,7 +7,6 @@ import { useGoogleFonts } from "../lib/google-fonts-loader";
 import { wcagBoth, bestTextColor } from "../lib/color-contrast";
 import { copyHexToClipboard } from "../lib/copy-hex";
 import { formatNumberBr } from "@/lib/format";
-import { Button } from "@/components/ui/button";
 
 interface BrandPreviewCardProps {
   clientName: string;
