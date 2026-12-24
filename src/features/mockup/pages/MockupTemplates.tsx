@@ -209,8 +209,8 @@ const MockupTemplates = () => {
           Dica
         </h3>
         <p className="text-sm text-foreground">
-          No Studio, use o botão <span className="font-semibold">Salvar como modelo</span> (na
-          barra superior, etapa Canvas) para transformar um mockup pronto em template reutilizável.
+          No Studio, use o botão <span className="font-semibold">Salvar como modelo</span> (na barra
+          superior, etapa Canvas) para transformar um mockup pronto em template reutilizável.
         </p>
       </div>
 

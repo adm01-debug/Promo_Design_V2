@@ -65,7 +65,8 @@ export function CsvColumnsDialog({ open, onOpenChange, value, assetCount, onConf
         <DialogHeader>
           <DialogTitle className="text-base">Escolher colunas do CSV</DialogTitle>
           <DialogDescription className="text-xs">
-            Selecione quais colunas incluir no arquivo. {plural(assetCount, "arquivo", "arquivos")} serão exportados.
+            Selecione quais colunas incluir no arquivo. {plural(assetCount, "arquivo", "arquivos")}{" "}
+            serão exportados.
           </DialogDescription>
         </DialogHeader>
 

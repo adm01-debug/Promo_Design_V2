@@ -91,7 +91,8 @@ export function ColumnsDialog<Id extends string>({
         <DialogHeader>
           <DialogTitle className="text-base">{title}</DialogTitle>
           <DialogDescription className="text-xs">
-            {description ?? "Selecione quais colunas incluir no arquivo."} {plural(assetCount, "arquivo", "arquivos")}
+            {description ?? "Selecione quais colunas incluir no arquivo."}{" "}
+            {plural(assetCount, "arquivo", "arquivos")}
             serão exportados.
           </DialogDescription>
         </DialogHeader>

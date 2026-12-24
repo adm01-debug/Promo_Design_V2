@@ -129,7 +129,7 @@ export function buildAssetsCsvWithMetadata(
   columns?: CsvColumnId[],
 ): string {
   const generatedAt = format(new Date(), "dd/MM/yyyy HH:mm");
-const meta: string[] = ["# Biblioteca de arquivos: Exportacao", `# Gerado em ${generatedAt}`];
+  const meta: string[] = ["# Biblioteca de arquivos: Exportacao", `# Gerado em ${generatedAt}`];
   for (const [label, value] of buildFilterRows(filters)) {
     // Escape line breaks inside values so each metadata line is exactly one row.
     const safeValue = String(value).replace(/[\r\n]+/g, " ");

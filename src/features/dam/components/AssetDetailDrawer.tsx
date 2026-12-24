@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -142,7 +143,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
               <div>
                 <div className="text-xs text-muted-foreground">Tipo</div>
                 <Badge variant="secondary" className="capitalize">
-                  {asset.asset_type}
+                  {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
                 </Badge>
               </div>
               <div>

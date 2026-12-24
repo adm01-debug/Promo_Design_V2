@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -129,7 +130,7 @@ export function AssetListView({
               </TableCell>
               <TableCell>
                 <Badge variant="secondary" className="capitalize">
-                  {a.asset_type}
+                  {ASSET_TYPE_LABEL[a.asset_type] ?? a.asset_type}
                 </Badge>
                 {a.version > 1 && (
                   <span className="ml-2 text-xs text-muted-foreground">v{a.version}</span>
