@@ -33,17 +33,7 @@ import {
   Legend,
 } from "recharts";
 import { chartLegend, chartTick } from "@/lib/chart-theme";
-
-const CHART_COLORS = [
-  "hsl(160, 60%, 45%)",
-  "hsl(190, 70%, 50%)",
-  "hsl(40, 80%, 55%)",
-  "hsl(350, 65%, 55%)",
-  "hsl(270, 55%, 55%)",
-  "hsl(210, 65%, 55%)",
-  "hsl(25, 75%, 55%)",
-  "hsl(330, 60%, 55%)",
-];
+import { CHART_COLORS } from "@/lib/chart-colors";
 
 const STATUS_CHART_COLORS: Record<OsStatus, string> = {
   aberta: "hsl(210, 70%, 55%)",
