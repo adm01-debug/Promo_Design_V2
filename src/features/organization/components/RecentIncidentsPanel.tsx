@@ -139,7 +139,14 @@ export function RecentIncidentsPanel() {
               ))}
             </SelectContent>
           </Select>
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            disabled={isFetching}
+            aria-label="Atualizar"
+            title="Atualizar"
+          >
             <RefreshCcw className="h-4 w-4 shrink-0" />
           </Button>
         </div>

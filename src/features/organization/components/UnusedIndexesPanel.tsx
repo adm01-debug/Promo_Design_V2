@@ -63,6 +63,8 @@ export function UnusedIndexesPanel() {
             toast.info("Atualizando…");
           }}
           disabled={query.isFetching}
+          aria-label="Atualizar"
+          title="Atualizar"
         >
           <RefreshCcw className="h-4.5 w-4.5" />
         </Button>
