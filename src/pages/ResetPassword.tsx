@@ -94,7 +94,7 @@ const ResetPassword = () => {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-primary hover:bg-gradient-primary text-primary-foreground"
+                className="w-full bg-gradient-primary text-primary-foreground"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Salvar nova senha"}
               </Button>

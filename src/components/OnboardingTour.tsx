@@ -250,7 +250,7 @@ const OnboardingTour = () => {
                 <Button
                   size="xs"
                   onClick={nextStep}
-                  className="bg-gradient-primary hover:bg-gradient-primary text-primary-foreground hover:opacity-90"
+                  className="bg-gradient-primary text-primary-foreground hover:opacity-90"
                 >
                   {isLast ? (
                     <>

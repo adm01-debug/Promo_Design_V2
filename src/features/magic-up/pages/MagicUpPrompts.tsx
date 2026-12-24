@@ -368,7 +368,7 @@ const MagicUpPrompts = () => {
               <div className="flex gap-2 mt-auto">
                 <Button
                   size="xs"
-                  className="gap-1 bg-gradient-primary hover:bg-gradient-primary text-primary-foreground"
+                  className="gap-1 bg-gradient-primary text-primary-foreground"
                   onClick={() => applyPrompt(p.prompt)}
                 >
                   <Wand2 className="w-4 h-4 shrink-0" /> Usar
