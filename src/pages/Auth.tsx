@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { Layers, Mail, Lock, Loader2, Eye, EyeOff, Shield, Sparkles } from "lucide-react";
+import { Layers, Mail, Lock, Loader2, Eye, EyeOff, Shield } from "lucide-react";
 
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
@@ -137,7 +137,7 @@ const Auth = () => {
                 <form
                   id="auth-form"
                   onSubmit={handleSubmit}
-                  className="space-y-5"
+                  className="space-y-4"
                   aria-describedby="auth-description"
                   aria-label={headingText[mode]}
                 >
@@ -155,7 +155,7 @@ const Auth = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, email: true }))}
-                        className={`pl-10 h-12 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${emailError ? "border-destructive" : ""}`}
+                        className={`pl-10 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${emailError ? "border-destructive" : ""}`}
                         required
                         autoComplete="email"
                         aria-required="true"
@@ -202,7 +202,7 @@ const Auth = () => {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             onBlur={() => setTouched((t) => ({ ...t, password: true }))}
-                            className={`pl-10 pr-10 h-12 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${passwordError ? "border-destructive" : ""}`}
+                            className={`pl-10 pr-10 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${passwordError ? "border-destructive" : ""}`}
                             required
                             minLength={10}
                             autoComplete="current-password"
@@ -255,14 +255,13 @@ const Auth = () => {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-12 text-base font-semibold bg-gradient-primary text-primary-foreground shadow-lg hover:shadow-primary/25 transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="w-full h-11 text-base font-semibold bg-gradient-primary text-primary-foreground shadow-lg hover:shadow-primary/25 transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     aria-busy={loading}
                   >
                     {loading ? (
                       <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
                     ) : (
                       <>
-                        <Sparkles className="w-4 h-4 mr-2" aria-hidden="true" />
                         {mode === "login" && "Entrar"}
                         {mode === "forgot" && "Enviar link"}
                       </>
@@ -272,7 +271,7 @@ const Auth = () => {
 
                 {mode !== "forgot" && (
                   <>
-                    <div className="relative mt-6" role="separator">
+                    <div className="relative mt-4" role="separator">
                       <div className="absolute inset-0 flex items-center">
                         <span className="w-full border-t border-border" />
                       </div>
@@ -282,11 +281,11 @@ const Auth = () => {
                         </span>
                       </div>
                     </div>
-                    <div className="space-y-3 mt-6" role="group" aria-label="Login social">
+                    <div className="space-y-3 mt-4" role="group" aria-label="Login social">
                       <Button
                         type="button"
                         variant="outline"
-                        className="w-full h-12 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="w-full h-11 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         aria-label="Entrar com Google"
                         onClick={async () => {
                           const { error } = await lovable.auth.signInWithOAuth("google", {
@@ -319,7 +318,7 @@ const Auth = () => {
                       <Button
                         type="button"
                         variant="outline"
-                        className="w-full h-12 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="w-full h-11 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         aria-label="Entrar com Apple"
                         onClick={async () => {
                           const { error } = await lovable.auth.signInWithOAuth("apple", {

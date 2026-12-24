@@ -92,7 +92,7 @@ export default function DamTrashPage() {
     <div className="p-6 space-y-6">
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
+          <h1 className="text-title font-bold flex items-center gap-2">
             <Trash2 className="w-6 h-6" />
             Lixeira de Assets
           </h1>

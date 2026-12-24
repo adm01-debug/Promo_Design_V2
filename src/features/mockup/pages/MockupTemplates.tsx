@@ -75,7 +75,7 @@ const MockupTemplates = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-bold text-foreground flex items-center gap-2">
             <LayoutTemplate className="w-5 h-5 text-primary" /> Templates de Mockup
           </h1>
           <p className="text-sm text-muted-foreground">
