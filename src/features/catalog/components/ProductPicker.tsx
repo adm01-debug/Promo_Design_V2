@@ -71,7 +71,7 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
           {value.name ? "Trocar produto" : "Buscar no catálogo"}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg max-h-[80vh] flex flex-col">
+      <DialogContent size="sm" className="flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Package className="w-5 h-5 text-primary" />

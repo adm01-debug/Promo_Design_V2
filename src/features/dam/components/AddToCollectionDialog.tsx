@@ -43,7 +43,7 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Adicionar a uma coleção</DialogTitle>
         </DialogHeader>

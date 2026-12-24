@@ -60,7 +60,7 @@ export function CsvColumnsDialog({ open, onOpenChange, value, assetCount, onConf
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle className="text-base">Escolher colunas do CSV</DialogTitle>
           <DialogDescription className="text-xs">

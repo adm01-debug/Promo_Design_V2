@@ -104,7 +104,7 @@ export function QuickVersionCompareDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Comparar versões</DialogTitle>
           <DialogDescription>

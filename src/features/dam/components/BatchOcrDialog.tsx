@@ -213,7 +213,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
 
   return (
     <Dialog open={open} onOpenChange={(v) => (!running ? onOpenChange(v) : undefined)}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ScanText className="w-4 h-4" /> Reprocessar OCR em lote

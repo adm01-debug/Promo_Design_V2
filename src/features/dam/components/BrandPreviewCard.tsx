@@ -103,8 +103,8 @@ export function BrandPreviewCard({
                       </button>
                     </TooltipTrigger>
                     <TooltipContent>
-                      {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}:1 · vs
-                      preto {formatNumberBr(w.ratioBlack, 2)}:1
+                      {c.name || c.hex.toUpperCase()} · vs branco {formatNumberBr(w.ratioWhite, 2)}
+                      :1 · vs preto {formatNumberBr(w.ratioBlack, 2)}:1
                     </TooltipContent>
                   </Tooltip>
                 );

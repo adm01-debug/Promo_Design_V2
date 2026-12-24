@@ -56,7 +56,7 @@ const OnboardingDialog = () => {
         if (!v) handleClose();
       }}
     >
-      <DialogContent className="sm:max-w-lg p-0 overflow-hidden border-border">
+      <DialogContent size="sm" className="p-0 border-border">
         <div className="p-6 pb-0 text-center">
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}

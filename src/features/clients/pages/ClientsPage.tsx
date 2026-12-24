@@ -360,7 +360,7 @@ const ClientsPage = () => {
       </Card>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>{editingId ? "Editar cliente" : "Novo cliente"}</DialogTitle>
           </DialogHeader>
