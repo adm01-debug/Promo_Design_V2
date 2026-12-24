@@ -167,7 +167,7 @@ export function TagChipsInput({
         </p>
       )}
       {focused && visibleSuggestions.length > 0 && (
-        <div className="absolute left-0 right-0 top-full mt-1 z-50 rounded-md border bg-popover p-1 shadow-md">
+        <div className="absolute left-0 right-0 top-full mt-1 z-overlay rounded-md border bg-popover p-1 shadow-elevated">
           <div className="flex items-center justify-between px-2 py-1 text-caption uppercase tracking-wide text-muted-foreground">
             <span>Sugestões</span>
             <span className="tabular-nums font-mono">

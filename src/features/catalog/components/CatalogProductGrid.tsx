@@ -89,7 +89,7 @@ const CatalogProductGrid = ({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className={`group relative rounded-xl border p-4 transition-shadow hover:shadow-md ${!p.active ? "opacity-60" : ""}`}
+            className={`group relative rounded-xl border p-4 transition-shadow hover:shadow-elevated ${!p.active ? "opacity-60" : ""}`}
           >
             <div className="flex items-start gap-3">
               {p.imageUrl ? (

@@ -56,7 +56,9 @@ const Auth = () => {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast.success("E-mail enviado", { description: "Verifique sua caixa de entrada para redefinir a senha." })
+        toast.success("E-mail enviado", {
+          description: "Verifique sua caixa de entrada para redefinir a senha.",
+        });
         setMode("login");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -68,7 +70,9 @@ const Auth = () => {
         }
       }
     } catch (error: unknown) {
-      toast.error("Erro", { description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente." })
+      toast.error("Erro", {
+        description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente.",
+      });
     } finally {
       setLoading(false);
     }
@@ -89,7 +93,7 @@ const Auth = () => {
     <div className="min-h-screen bg-background flex" role="main">
       <a
         href="#auth-form"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-tour focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring"
       >
         Pular para o formulário
       </a>
@@ -255,7 +259,7 @@ const Auth = () => {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 text-base font-semibold bg-gradient-primary text-primary-foreground shadow-lg hover:shadow-primary/25 transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="w-full h-11 text-base font-semibold bg-gradient-primary text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     aria-busy={loading}
                   >
                     {loading ? (
@@ -291,8 +295,7 @@ const Auth = () => {
                           const { error } = await lovable.auth.signInWithOAuth("google", {
                             redirect_uri: window.location.origin,
                           });
-                          if (error)
-                            toast.error("Erro", { description: String(error) })
+                          if (error) toast.error("Erro", { description: String(error) });
                         }}
                       >
                         <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" aria-hidden="true">
@@ -324,8 +327,7 @@ const Auth = () => {
                           const { error } = await lovable.auth.signInWithOAuth("apple", {
                             redirect_uri: window.location.origin,
                           });
-                          if (error)
-                            toast.error("Erro", { description: String(error) })
+                          if (error) toast.error("Erro", { description: String(error) });
                         }}
                       >
                         <svg

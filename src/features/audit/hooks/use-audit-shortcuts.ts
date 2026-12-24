@@ -13,7 +13,6 @@ export function useAuditShortcuts({
   setFilters: (s: AuditFilterState) => void;
   setAlertsOpen: (open: boolean) => void;
 }) {
-
   useEffect(() => {
     let pendingG = false;
     let pendingGTimer: number | undefined;
@@ -46,7 +45,7 @@ export function useAuditShortcuts({
             tableName: undefined,
             userId: undefined,
           });
-          toast("Filtros limpos")
+          toast("Filtros limpos");
         }
         return;
       }

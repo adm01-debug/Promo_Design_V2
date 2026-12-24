@@ -46,7 +46,7 @@ const ResetPassword = () => {
         description =
           "Senha muito fraca. Use pelo menos 10 caracteres, com letras maiúsculas, números e símbolos.";
       }
-      toast.error("Senha não aceita", { description })
+      toast.error("Senha não aceita", { description });
     } finally {
       setLoading(false);
     }

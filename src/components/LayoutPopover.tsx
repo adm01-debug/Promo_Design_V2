@@ -37,7 +37,7 @@ export function LayoutPopover({
                 size="sm"
                 className={cn(
                   "flex-1 h-8 gap-1.5 text-xs",
-                  viewMode === "grid" && "bg-card shadow-sm",
+                  viewMode === "grid" && "bg-card shadow-card",
                 )}
                 onClick={() => setViewMode("grid")}
               >
@@ -49,7 +49,7 @@ export function LayoutPopover({
                 size="sm"
                 className={cn(
                   "flex-1 h-8 gap-1.5 text-xs",
-                  viewMode === "list" && "bg-card shadow-sm",
+                  viewMode === "list" && "bg-card shadow-card",
                 )}
                 onClick={() => setViewMode("list")}
               >

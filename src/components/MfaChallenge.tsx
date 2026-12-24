@@ -41,7 +41,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
 
       if (verify.error) throw verify.error;
 
-      toast.success("Sucesso", { description: "Autenticação MFA concluída." })
+      toast.success("Sucesso", { description: "Autenticação MFA concluída." });
       onSuccess();
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Erro desconhecido";

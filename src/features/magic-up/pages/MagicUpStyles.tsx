@@ -345,13 +345,13 @@ const MagicUpStyles = () => {
       {/* Confirmação de exclusão */}
       {confirmDelete && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-overlay bg-black/50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="confirm-delete-title"
           aria-describedby="confirm-delete-desc"
         >
-          <div className="rounded-xl border border-border bg-card p-5 max-w-sm w-full shadow-lg">
+          <div className="rounded-xl border border-border bg-card p-5 max-w-sm w-full shadow-elevated">
             <div className="flex items-start gap-3 mb-3">
               <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
               <div>

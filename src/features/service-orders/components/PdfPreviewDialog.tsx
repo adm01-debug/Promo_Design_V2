@@ -90,7 +90,7 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
 
         <div className="flex-1 min-h-0 bg-muted/30 relative">
           {iframeLoading && pdfUrl && (
-            <div className="absolute inset-0 flex items-center justify-center z-10 bg-background/60">
+            <div className="absolute inset-0 flex items-center justify-center z-base bg-background/60">
               <div className="flex flex-col items-center gap-2">
                 <Loader2 className="w-6 h-6 animate-spin text-primary" />
                 <span className="text-xs text-muted-foreground">Carregando PDF…</span>

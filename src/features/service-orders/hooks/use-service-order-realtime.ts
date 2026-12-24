@@ -38,7 +38,9 @@ export function useServiceOrderRealtime() {
 
       for (const row of data) {
         const statusLabel = STATUS_CONFIG[row.status as OsStatus]?.label ?? row.status;
-        toast(`OS ${row.os_number} atualizada`, { description: `${row.product_name} → ${statusLabel}` })
+        toast(`OS ${row.os_number} atualizada`, {
+          description: `${row.product_name} → ${statusLabel}`,
+        });
       }
     }
   }, [user, queryClient]);

@@ -41,7 +41,7 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           className={cn(
-            "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm",
+            "fixed inset-0 z-overlay bg-background/80 backdrop-blur-sm",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
           )}
@@ -51,8 +51,8 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
           onEscapeKeyDown={(e) => e.preventDefault()}
           onInteractOutside={(e) => e.preventDefault()}
           className={cn(
-            "fixed left-[50%] top-[50%] z-50 grid w-full max-w-md translate-x-[-50%] translate-y-[-50%]",
-            "gap-4 border border-border bg-card p-6 shadow-xl rounded-lg",
+            "fixed left-[50%] top-[50%] z-overlay grid w-full max-w-md translate-x-[-50%] translate-y-[-50%]",
+            "gap-4 border border-border bg-card p-6 shadow-elevated rounded-lg",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",

@@ -257,18 +257,6 @@
     background-color: hsl(var(--surface-3));
   }
 
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-
-  .shadow-elevated {
-    box-shadow: var(--shadow-elevated);
-  }
-
   .border-glow {
     border-color: hsl(var(--primary) / 0.3);
   }

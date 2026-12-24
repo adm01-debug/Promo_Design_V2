@@ -142,7 +142,7 @@ const OnboardingTour = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[9998]"
+        className="fixed inset-0 z-tour"
         onClick={skipTour}
         style={{
           background: `radial-gradient(
@@ -157,7 +157,7 @@ const OnboardingTour = () => {
       {/* Spotlight ring */}
       <motion.div
         layoutId="tour-spotlight"
-        className="fixed z-[9998] rounded-xl border-2 border-primary/50 pointer-events-none"
+        className="fixed z-tour rounded-xl border-2 border-primary/50 pointer-events-none"
         style={{
           top: targetRect.top - 8,
           left: targetRect.left - 8,
@@ -182,7 +182,7 @@ const OnboardingTour = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ type: "spring", damping: 25, stiffness: 350 }}
-          className="fixed z-[9999] bg-card border border-border rounded-xl shadow-elevated p-0 overflow-hidden"
+          className="fixed z-tour bg-card border border-border rounded-xl shadow-elevated p-0 overflow-hidden"
           style={{
             top: pos.top,
             left: pos.left,

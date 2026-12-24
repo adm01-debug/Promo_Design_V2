@@ -31,7 +31,7 @@ export function AssetCard({
       onMouseEnter={onHover}
       onMouseLeave={onHoverEnd}
       className={cn(
-        "overflow-hidden cursor-pointer hover:shadow-elegant transition-all group",
+        "overflow-hidden cursor-pointer hover:shadow-elevated transition-all group",
         isQuickActive && "ring-2 ring-primary ring-offset-2 ring-offset-background",
         asset.is_archived && "opacity-75",
       )}
@@ -71,7 +71,7 @@ export function AssetCard({
             <Button
               size="sm"
               variant="secondary"
-              className="h-7 gap-1 text-xs shadow-md"
+              className="h-7 gap-1 text-xs shadow-elevated"
               onClick={(e) => {
                 e.stopPropagation();
                 onRestore(asset);

@@ -296,7 +296,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
         size="icon"
         onClick={onPrev}
         disabled={total <= 1}
-        className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-md"
+        className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-elevated"
         aria-label="Anterior"
       >
         <ChevronLeft className="w-5 h-5" />
@@ -306,14 +306,14 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
         size="icon"
         onClick={onNext}
         disabled={total <= 1}
-        className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-md"
+        className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-elevated"
         aria-label="Próximo"
       >
         <ChevronRight className="w-5 h-5" />
       </Button>
 
       {/* Counter */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-background/90 backdrop-blur-sm border border-border rounded-full px-3 py-1 text-xs shadow-md">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-background/90 backdrop-blur-sm border border-border rounded-full px-3 py-1 text-xs shadow-elevated">
         {index + 1} de {total}
       </div>
     </div>

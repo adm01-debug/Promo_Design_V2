@@ -6,6 +6,8 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
+      shadow: [{ shadow: ["card", "elevated", "glow"] }],
+      z: [{ z: ["base", "sticky", "sidebar", "floating", "overlay", "toast", "tour"] }],
       "font-size": [
         {
           text: [
