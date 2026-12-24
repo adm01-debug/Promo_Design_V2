@@ -348,7 +348,7 @@ const AuditLogPage = () => {
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span className="text-sm">
-                              {format(new Date(e.created_at), "dd/MM/yy HH:mm:ss")}
+                              {format(new Date(e.created_at), "dd/MM/yyyy HH:mm:ss")}
                             </span>
                           </TooltipTrigger>
                           <TooltipContent>

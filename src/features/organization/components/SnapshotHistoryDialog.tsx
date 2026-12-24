@@ -301,7 +301,7 @@ export function SnapshotHistoryDialog() {
                   return (
                     <TableRow key={r.id}>
                       <TableCell className="font-mono text-xs whitespace-nowrap">
-                        {format(parseISO(r.captured_at), "dd/MM/yy HH:mm", { locale: ptBR })}
+                        {format(parseISO(r.captured_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
                       </TableCell>
                       <TableCell className="font-mono text-xs">{r.table_name}</TableCell>
                       <TableCell className="text-right font-mono text-xs">

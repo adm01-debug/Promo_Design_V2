@@ -296,14 +296,14 @@ export function MaintenanceFailuresPanel() {
                           </div>
                           <div>
                             <span className="text-foreground">iniciada:</span>{" "}
-                            {format(parseISO(f.started_at), "dd/MM/yy HH:mm:ss.SSS", {
+                            {format(parseISO(f.started_at), "dd/MM/yyyy HH:mm:ss.SSS", {
                               locale: ptBR,
                             })}
                           </div>
                           {f.finished_at && (
                             <div>
                               <span className="text-foreground">finalizada:</span>{" "}
-                              {format(parseISO(f.finished_at), "dd/MM/yy HH:mm:ss.SSS", {
+                              {format(parseISO(f.finished_at), "dd/MM/yyyy HH:mm:ss.SSS", {
                                 locale: ptBR,
                               })}
                             </div>
