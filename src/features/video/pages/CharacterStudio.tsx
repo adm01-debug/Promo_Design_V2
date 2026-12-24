@@ -376,7 +376,10 @@ const CharacterStudio = () => {
                   </div>
                 </div>
                 <div className="rounded-xl border border-border bg-muted p-4">
-                  <p id="estudio-prompt-gerado-automatica" className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+                  <p
+                    id="estudio-prompt-gerado-automatica"
+                    className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                  >
                     Prompt Gerado Automaticamente
                   </p>
                   <p className="text-xs text-foreground leading-relaxed ">
@@ -385,7 +388,10 @@ const CharacterStudio = () => {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p id="estudio-figurinos" className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+                    <p
+                      id="estudio-figurinos"
+                      className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                    >
                       Figurinos
                     </p>
                     <div className="space-y-1">
@@ -400,7 +406,10 @@ const CharacterStudio = () => {
                     </div>
                   </div>
                   <div>
-                    <p id="estudio-poses-com-produto" className="text-caption text-muted-foreground uppercase tracking-wider block mb-2">
+                    <p
+                      id="estudio-poses-com-produto"
+                      className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                    >
                       Poses com Produto
                     </p>
                     <div className="space-y-1">

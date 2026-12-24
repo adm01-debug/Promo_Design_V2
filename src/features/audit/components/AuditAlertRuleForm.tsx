@@ -337,7 +337,10 @@ export function AuditAlertRuleForm({
               value={recipientsMode}
               onValueChange={(v) => setRecipientsMode(v as RecipientsMode)}
             >
-              <SelectTrigger data-testid="audit-alert-rule-recipients-mode" id="regra-quem-recebe-a-notifica-o">
+              <SelectTrigger
+                data-testid="audit-alert-rule-recipients-mode"
+                id="regra-quem-recebe-a-notifica-o"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

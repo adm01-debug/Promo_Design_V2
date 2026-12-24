@@ -74,7 +74,7 @@ export const ProductFormDialog = ({
           <Label htmlFor="produto-nome">Nome *</Label>
           <Input
             value={form.name}
-            onChange={(e) => id="produto-nome"> setForm({ ...form, name: e.target.value })}
+            onChange={(e) => id="produto-nome"> id="produto-nome"> setForm({ ...form, name: e.target.value })}
             placeholder="Ex: Caneca Cerâmica 300ml"
           />
         </div>
@@ -83,7 +83,7 @@ export const ProductFormDialog = ({
             <Label htmlFor="produto-sku">SKU</Label>
             <Input
               value={form.sku}
-              onChange={(e) => id="produto-sku"> setForm({ ...form, sku: e.target.value })}
+              onChange={(e) => id="produto-sku"> id="produto-sku"> setForm({ ...form, sku: e.target.value })}
               placeholder="ABC-001"
             />
           </div>
@@ -111,7 +111,7 @@ export const ProductFormDialog = ({
           <Label htmlFor="produto-material">Material</Label>
           <Input
             value={form.material}
-            onChange={(e) => id="produto-material"> setForm({ ...form, material: e.target.value })}
+            onChange={(e) => id="produto-material"> id="produto-material"> setForm({ ...form, material: e.target.value })}
             placeholder="Ex: Cerâmica, Algodão, Metal"
           />
         </div>
@@ -119,7 +119,7 @@ export const ProductFormDialog = ({
           <Label htmlFor="produto-cores-dispon-veis">Cores disponíveis</Label>
           <Input
             value={form.colors}
-            onChange={(e) => id="produto-cores-dispon-veis"> setForm({ ...form, colors: e.target.value })}
+            onChange={(e) => id="produto-cores-dispon-veis"> id="produto-cores-dispon-veis"> setForm({ ...form, colors: e.target.value })}
             placeholder="Ex: Branco, Preto, Azul"
           />
         </div>
@@ -127,7 +127,7 @@ export const ProductFormDialog = ({
           <Label htmlFor="produto-url-da-imagem">URL da imagem</Label>
           <Input
             value={form.imageUrl}
-            onChange={(e) => id="produto-url-da-imagem"> setForm({ ...form, imageUrl: e.target.value })}
+            onChange={(e) => id="produto-url-da-imagem"> id="produto-url-da-imagem"> setForm({ ...form, imageUrl: e.target.value })}
             placeholder="https://..."
           />
         </div>

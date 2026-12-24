@@ -194,7 +194,7 @@ export function SnapshotHistoryDialog() {
             <Input
               type="date"
               value={fromDate}
-              onChange={(e) => id="historico-de"> {
+              onChange={(e) => id="historico-de"> id="historico-de"> {
                 setFromDate(e.target.value);
                 setPage(1);
               }}
@@ -207,7 +207,7 @@ export function SnapshotHistoryDialog() {
             <Input
               type="date"
               value={toDate}
-              onChange={(e) => id="historico-at"> {
+              onChange={(e) => id="historico-at"> id="historico-at"> {
                 setToDate(e.target.value);
                 setPage(1);
               }}
