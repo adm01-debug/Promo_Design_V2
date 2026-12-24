@@ -65,7 +65,7 @@ const ResetPassword = () => {
           </div>
           <h1 className="text-xl font-display font-bold text-foreground">Redefinir senha</h1>
         </div>
-        <div className="bg-card border border-border rounded-2xl p-6">
+        <div className="bg-card border border-border rounded-lg p-6">
           {success ? (
             <div className="text-center py-4">
               <CheckCircle className="w-12 h-12 text-primary mx-auto mb-3" />

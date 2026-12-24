@@ -326,7 +326,7 @@ const CharacterStudio = () => {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-muted border-2 border-border flex items-center justify-center text-2xl">
+                    <div className="w-16 h-16 rounded-lg bg-muted border-2 border-border flex items-center justify-center text-2xl">
                       {atual.avatar}
                     </div>
                     <div>

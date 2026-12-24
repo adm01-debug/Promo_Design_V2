@@ -49,7 +49,7 @@ class ModuleErrorBoundary extends Component<Props, State> {
           aria-live="assertive"
           className="flex flex-col items-center justify-center min-h-[60vh] gap-5 p-6"
         >
-          <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center">
+          <div className="w-16 h-16 rounded-lg bg-destructive/10 flex items-center justify-center">
             <AlertTriangle className="w-8 h-8 text-destructive" aria-hidden="true" />
           </div>
           <div className="text-center space-y-1.5 max-w-md">
