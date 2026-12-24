@@ -407,7 +407,7 @@ const VideoNew = () => {
                               setSelectedProduct(product);
                               setStep("config");
                             }}
-                            className="group rounded-lg border border-border hover:border-primary/40 transition-all overflow-hidden text-left"
+                            className="group rounded-lg border border-border hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left"
                           >
                             <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
                               <img
@@ -510,14 +510,14 @@ const VideoNew = () => {
                     <div className="flex gap-2">
                       <button
                         onClick={() => setCreationMode("template")}
-                        className={`flex-1 flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-all ${creationMode === "template" ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                        className={`flex-1 flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "template" ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                       >
                         <Film className="w-5 h-5 text-primary" />
                         <span className="text-xs font-medium text-foreground">Template</span>
                       </button>
                       <button
                         onClick={() => setCreationMode("ai")}
-                        className={`flex-1 flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-all ${creationMode === "ai" ? "border-secondary bg-secondary/10" : "border-border hover:border-primary/40"}`}
+                        className={`flex-1 flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "ai" ? "border-secondary bg-secondary/10" : "border-border hover:border-primary/40"}`}
                       >
                         <Sparkles className="w-5 h-5 text-secondary" />
                         <span className="text-xs font-medium text-foreground">IA</span>
@@ -533,7 +533,7 @@ const VideoNew = () => {
                         <button
                           key={ar.value}
                           onClick={() => setAspectRatio(ar.value)}
-                          className={`flex flex-col items-center gap-1 p-2.5 rounded-lg border-2 transition-all ${aspectRatio === ar.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                          className={`flex flex-col items-center gap-1 p-2.5 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${aspectRatio === ar.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                         >
                           <ar.icon
                             className={`w-4 h-4 ${aspectRatio === ar.value ? "text-primary" : "text-muted-foreground"}`}
@@ -554,7 +554,7 @@ const VideoNew = () => {
                         <button
                           key={d}
                           onClick={() => setDuration(d)}
-                          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border-2 transition-all ${duration === d ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${duration === d ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                         >
                           <Clock
                             className={`w-3.5 h-3.5 ${duration === d ? "text-primary" : "text-muted-foreground"}`}
@@ -573,7 +573,7 @@ const VideoNew = () => {
                         <button
                           key={vs.value}
                           onClick={() => setVideoStyle(vs.value)}
-                          className={`flex flex-col items-center gap-1 p-2 rounded-lg border-2 transition-all ${videoStyle === vs.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                          className={`flex flex-col items-center gap-1 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${videoStyle === vs.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                         >
                           <vs.icon className={`w-4 h-4 ${vs.color}`} />
                           <span className="text-caption font-medium text-foreground">
@@ -593,7 +593,7 @@ const VideoNew = () => {
                           <button
                             key={t.id}
                             onClick={() => setSelectedTemplate(t.id)}
-                            className={`w-full flex items-center gap-3 p-3 rounded-lg border-2 transition-all text-left ${selectedTemplate === t.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                            className={`w-full flex items-center gap-3 p-3 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${selectedTemplate === t.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                           >
                             <div className="w-10 h-10 rounded-lg bg-surface-2 flex items-center justify-center shrink-0">
                               <Film
@@ -640,7 +640,7 @@ const VideoNew = () => {
                           <button
                             key={avatar}
                             onClick={() => handleSelectCharacter(avatar)}
-                            className={`h-12 flex items-center justify-center rounded-xl border-2 transition-all text-2xl ${selectedCharacter === avatar ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                            className={`h-12 flex items-center justify-center rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-2xl ${selectedCharacter === avatar ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                           >
                             {avatar}
                           </button>

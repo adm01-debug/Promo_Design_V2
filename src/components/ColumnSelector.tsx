@@ -112,7 +112,7 @@ export function ColumnSelector({ value, onChange, className }: ColumnSelectorPro
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  "h-9 w-9 min-w-0 p-0 relative transition-all duration-200",
+                  "h-9 w-9 min-w-0 p-0 relative transition-[color,background-color,border-color,box-shadow,transform] duration-200",
                   value === opt.value
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -132,7 +132,6 @@ export function ColumnSelector({ value, onChange, className }: ColumnSelectorPro
                   <motion.div
                     layoutId="column-selector-bg"
                     className="absolute inset-1 rounded-md bg-primary shadow-card"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
                 <span className="relative z-base">{opt.icon}</span>

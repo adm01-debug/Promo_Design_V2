@@ -66,7 +66,7 @@ const MagicUpResultsGrid = ({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: index * 0.04 }}
-          className="rounded-xl border border-border overflow-hidden group transition-all hover:border-primary/40"
+          className="rounded-xl border border-border overflow-hidden group transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:border-primary/40"
         >
           <div className="aspect-square bg-surface-2 relative flex items-center justify-center">
             {job.status === "done" && job.result_image_url ? (

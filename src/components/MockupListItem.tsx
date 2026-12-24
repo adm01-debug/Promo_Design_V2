@@ -38,7 +38,7 @@ const MockupListItem = ({
       transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.4) }}
       className={cn(
         "group relative flex gap-4 p-4 rounded-xl bg-card border border-border/50",
-        "transition-all duration-300 ease-out cursor-pointer",
+        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out cursor-pointer",
         "hover:border-primary/30 hover:shadow-elevated",
       )}
       onClick={handleClick}
@@ -52,7 +52,7 @@ const MockupListItem = ({
           src={thumbnail}
           alt={title}
           className={cn(
-            "w-full h-full object-cover transition-all duration-500",
+            "w-full h-full object-cover transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200",
             imageLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105",
             isHovered && "scale-110",
           )}

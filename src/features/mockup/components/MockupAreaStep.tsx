@@ -70,7 +70,7 @@ const MockupAreaStep = ({
               onClick={() =>
                 setSelectedVariant(selectedVariant?.id === variant.id ? null : variant)
               }
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 transition-all text-left ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                 selectedVariant?.id === variant.id
                   ? "border-primary bg-primary/10"
                   : "border-border hover:border-primary/40 bg-card"
@@ -122,7 +122,7 @@ const MockupAreaStep = ({
             <button
               key={area.id}
               onClick={() => onSelectArea(area)}
-              className={`p-4 rounded-xl border-2 text-left transition-all ${
+              className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 selectedArea?.id === area.id
                   ? "border-primary bg-primary/10"
                   : "border-border hover:border-primary/40 bg-card"
@@ -164,7 +164,7 @@ const MockupAreaStep = ({
             <button
               key={area.id}
               onClick={() => onSelectArea(area)}
-              className={`p-4 rounded-xl border-2 text-left transition-all ${
+              className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 selectedArea?.id === area.id
                   ? "border-primary bg-primary/10"
                   : "border-border hover:border-primary/40 bg-card"
@@ -215,7 +215,7 @@ const MockupAreaStep = ({
               };
               onSelectTemplate(t.id, area);
             }}
-            className={`p-3 rounded-xl border-2 text-left transition-all ${
+            className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               selectedTemplate === t.id
                 ? "border-primary bg-primary/10"
                 : "border-border hover:border-primary/40"

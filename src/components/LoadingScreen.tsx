@@ -11,7 +11,6 @@ const LoadingScreen = () => (
     <motion.div
       initial={{ scale: 0.8, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 200, damping: 20 }}
       className="relative"
     >
       <motion.div

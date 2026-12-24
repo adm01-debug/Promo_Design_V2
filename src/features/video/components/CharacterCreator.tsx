@@ -82,7 +82,7 @@ const CharacterCreator = ({
           <button
             key={style.id}
             onClick={() => setNewStyle(style.id)}
-            className={`rounded-xl border-2 p-3 text-left transition-all ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+            className={`rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
           >
             <div className="text-2xl mb-1">{style.emoji}</div>
             <div className="text-xs font-semibold text-foreground">{style.label}</div>
@@ -100,7 +100,7 @@ const CharacterCreator = ({
           <button
             key={trait}
             onClick={() => toggleItem(newTraits, trait, setNewTraits)}
-            className={`px-3 py-1.5 rounded-full text-caption border transition-all ${newTraits.includes(trait) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
+            className={`px-3 py-1.5 rounded-full text-caption border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newTraits.includes(trait) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {trait}
           </button>
@@ -116,7 +116,7 @@ const CharacterCreator = ({
           <button
             key={outfit}
             onClick={() => toggleItem(newOutfits, outfit, setNewOutfits)}
-            className={`px-3 py-1.5 rounded-full text-caption border transition-all ${newOutfits.includes(outfit) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
+            className={`px-3 py-1.5 rounded-full text-caption border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newOutfits.includes(outfit) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {outfit}
           </button>
@@ -132,7 +132,7 @@ const CharacterCreator = ({
           <button
             key={pose}
             onClick={() => toggleItem(newPoses, pose, setNewPoses)}
-            className={`px-3 py-1.5 rounded-full text-caption border transition-all ${newPoses.includes(pose) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
+            className={`px-3 py-1.5 rounded-full text-caption border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newPoses.includes(pose) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {pose}
           </button>

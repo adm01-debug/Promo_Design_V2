@@ -254,7 +254,7 @@ const VideoCinema = () => {
                 <button
                   key={p.id}
                   onClick={() => setSelectedProductIdx(i)}
-                  className={`w-10 h-10 rounded-lg border-2 overflow-hidden transition-all ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
+                  className={`w-10 h-10 rounded-lg border-2 overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
                 >
                   <img
                     src={getProductImageUrl(p)}
@@ -285,7 +285,7 @@ const VideoCinema = () => {
                   <button
                     key={preset.id}
                     onClick={() => applyPreset(preset)}
-                    className={`p-3 rounded-xl border-2 text-left transition-all ${selectedPreset.id === preset.id ? "border-primary bg-primary/10 " : "border-border hover:border-primary/40"}`}
+                    className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedPreset.id === preset.id ? "border-primary bg-primary/10 " : "border-border hover:border-primary/40"}`}
                   >
                     <div className="flex gap-1 mb-2">
                       {preset.colors.map((c, i) => (
@@ -394,7 +394,7 @@ const VideoCinema = () => {
                   <button
                     key={setup.id}
                     onClick={() => setLighting(setup.id)}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg border-2 text-left transition-all ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                    className={`flex items-center gap-2 p-2.5 rounded-lg border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                   >
                     <span className="text-lg">{setup.emoji}</span>
                     <div className="min-w-0">

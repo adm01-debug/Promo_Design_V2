@@ -208,7 +208,7 @@ const VideoPhotodump = () => {
                         <button
                           key={product.id}
                           onClick={() => setSelectedProduct(product)}
-                          className="group flex flex-col rounded-lg border border-border hover:border-primary/40 transition-all overflow-hidden text-left"
+                          className="group flex flex-col rounded-lg border border-border hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left"
                         >
                           <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
                             <img
@@ -322,7 +322,7 @@ const VideoPhotodump = () => {
                         <button
                           key={scenario.id}
                           onClick={() => toggleScenario(scenario.id)}
-                          className={`flex items-center gap-2 p-2.5 rounded-lg border-2 transition-all text-left ${
+                          className={`flex items-center gap-2 p-2.5 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                             isSelected
                               ? "border-primary bg-primary/10"
                               : "border-border hover:border-primary/40"

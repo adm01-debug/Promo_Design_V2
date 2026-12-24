@@ -184,7 +184,7 @@ const VideoMoodboard = () => {
                 <button
                   key={tone.value}
                   onClick={() => setSelectedTone(tone.value)}
-                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
+                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     selectedTone === tone.value
                       ? "border-primary bg-primary/10 "
                       : "border-border hover:border-primary/40"
@@ -214,7 +214,7 @@ const VideoMoodboard = () => {
                 <button
                   key={mood.value}
                   onClick={() => setSelectedMood(mood.value)}
-                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
+                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     selectedMood === mood.value
                       ? "border-primary bg-primary/10 "
                       : "border-border hover:border-primary/40"
@@ -280,7 +280,7 @@ const VideoMoodboard = () => {
                   <button
                     key={scene.id}
                     onClick={() => toggleScene(scene.id)}
-                    className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${
+                    className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                       isSelected
                         ? "border-primary bg-primary/10"
                         : "border-border hover:border-primary/40"

@@ -79,7 +79,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
           >
             <Link
               to={action.path}
-              className="flex flex-col items-center gap-2 p-4 rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-elevated transition-all group text-center"
+              className="flex flex-col items-center gap-2 p-4 rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] group text-center"
             >
               <div className={`w-10 h-10 rounded-xl ${action.bg} flex items-center justify-center`}>
                 <action.icon className={`w-5 h-5 ${action.color}`} />
@@ -281,7 +281,6 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
               className={`grid ${columnClasses[gridColumns] || columnClasses[4]} gap-3 sm:gap-4`}
             >
               {recentProjects.map((project, i) => (
@@ -294,7 +293,6 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
               className="flex flex-col gap-3"
             >
               {recentProjects.map((project, i) => (
