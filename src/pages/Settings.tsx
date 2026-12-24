@@ -1,6 +1,8 @@
 import { useState } from "react";
 import {
   Palette,
+  Sun,
+  Moon,
   Info,
   Bug,
   Trash2,
@@ -16,7 +18,8 @@ import {
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import ThemeToggle from "@/components/ThemeToggle";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useTheme } from "@/components/ThemeProvider";
 import { ErrorLogger, type LogEntry } from "@/lib/error-logger";
 import { usePollingMetrics } from "@/hooks/use-visibility-polling";
 import { useAuth } from "@/hooks/use-auth";
@@ -381,6 +384,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
 
 const Settings = () => {
   const { isMfaStrong, aal } = useAuth();
+  const { theme, setTheme } = useTheme();
 
   return (
     <div className="bg-background">
@@ -400,7 +404,23 @@ const Settings = () => {
               <Label className="text-sm text-foreground">Tema</Label>
               <p className="text-xs text-muted-foreground">Alterne entre tema claro e escuro</p>
             </div>
-            <ThemeToggle />
+            <ToggleGroup
+              type="single"
+              aria-label="Tema"
+              value={theme}
+              onValueChange={(v) => {
+                if (v === "light" || v === "dark") setTheme(v);
+              }}
+            >
+              <ToggleGroupItem value="light" aria-label="Tema claro" className="gap-2 px-3">
+                <Sun className="h-4 w-4" aria-hidden="true" />
+                Claro
+              </ToggleGroupItem>
+              <ToggleGroupItem value="dark" aria-label="Tema escuro" className="gap-2 px-3">
+                <Moon className="h-4 w-4" aria-hidden="true" />
+                Escuro
+              </ToggleGroupItem>
+            </ToggleGroup>
           </div>
         </section>
         <section className="bg-card rounded-xl border border-border p-6">

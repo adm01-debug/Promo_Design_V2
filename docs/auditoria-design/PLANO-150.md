@@ -2065,7 +2065,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366x768, em /, /clients, /dam, /dam/trash, /mockup/service-order, /video/new e /settings: há no máximo 1 módulo aceso, exatamente 1 elemento do menu (aberto em 240 px) com `aria-current="page"`, e ele está inteiro dentro da área visível da navegação. Ir do Dashboard para Novo Vídeo pelo atalho abre Video Studio no menu. Em /settings, o tema em uso aparece marcado pelo nome. Comando: `grep -c 'location.pathname.startsWith(mod.path)' src/components/AppSidebar.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e126"></a>
 
