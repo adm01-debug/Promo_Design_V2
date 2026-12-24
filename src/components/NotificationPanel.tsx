@@ -273,6 +273,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={markAllRead}
+                className="text-muted-foreground"
                 aria-label="Marcar todas como lidas"
               >
                 <CheckCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -283,6 +284,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                 variant="ghost"
                 size="icon-sm"
                 onClick={clearAll}
+                className="text-muted-foreground hover:text-destructive"
                 aria-label="Limpar todas as notificações"
               >
                 <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />

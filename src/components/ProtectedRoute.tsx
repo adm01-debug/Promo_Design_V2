@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/use-auth";
 import LoadingScreen from "./LoadingScreen";
 import { Navigate, useLocation } from "react-router-dom";
 import { ErrorLogger } from "@/lib/error-logger";
+import { Button } from "@/components/ui/button";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, loading, isMfaStrong } = useAuth();
