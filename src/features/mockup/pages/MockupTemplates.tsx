@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LayoutTemplate, Clock, Copy, Trash2, Loader2, Package, Search, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import EmptyState from "@/components/EmptyState";
 import { useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
@@ -86,12 +87,12 @@ const MockupTemplates = () => {
       <div className="flex gap-3 mb-6">
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input
+          <Input
             type="text"
             placeholder="Buscar por produto, SKU ou nome..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-all"
+            className="pl-10"
           />
         </div>
       </div>

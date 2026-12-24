@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { ImageOff, Flag, FlagOff, Sparkles } from "lucide-react";
+import { Input } from "@/components/ui/input";
 
 /** Uma URL só é aceita como âncora se for http(s) — espelha o trigger do banco. */
 export function isValidFrameUrl(value: string): boolean {
@@ -83,7 +84,7 @@ const FrameField = ({
             <ImageOff className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
           )}
         </div>
-        <input
+        <Input
           id={inputId}
           type="url"
           inputMode="url"
@@ -91,9 +92,7 @@ const FrameField = ({
           onChange={(e) => onChange(e.target.value)}
           placeholder="https://..."
           aria-invalid={invalid}
-          className={`w-full rounded-lg border bg-surface-2 px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none ${
-            invalid ? "border-destructive" : "border-border focus:border-primary"
-          }`}
+          className={invalid ? "border-destructive" : undefined}
         />
       </div>
       <p className={`text-caption ${invalid ? "text-destructive" : "text-muted-foreground"}`}>
