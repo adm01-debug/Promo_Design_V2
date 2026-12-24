@@ -60,8 +60,8 @@ const VideoHistory = () => {
   return (
     <div className="p-6 max-w-6xl">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-display font-bold text-foreground mb-1">
-          Histórico de <span className="text-gradient-primary">Vídeos</span>
+        <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-bold mb-1">
+          Histórico de Vídeos
         </h1>
         <p className="text-sm text-muted-foreground mb-6">
           Vídeos publicitários gerados anteriormente

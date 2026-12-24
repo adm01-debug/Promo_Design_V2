@@ -360,7 +360,9 @@ export default function DamPreviewPage() {
               <FolderArchive className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="font-bold text-sm leading-none">Pré-visualização</h1>
+              <h1 className="text-title-sm font-display font-semibold text-foreground">
+                Pré-visualização
+              </h1>
               <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Navegue e compare assets
               </p>

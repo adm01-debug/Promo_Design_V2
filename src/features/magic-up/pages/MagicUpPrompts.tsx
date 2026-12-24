@@ -159,7 +159,9 @@ const MagicUpPrompts = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-display font-bold text-foreground">Banco de Prompts</h1>
+          <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-bold">
+            Banco de Prompts
+          </h1>
           <p className="text-sm text-muted-foreground">
             Templates da organização + {SAMPLE_PROMPTS.length} de fábrica para geração de imagens
             {isLoading ? " • carregando os da organização..." : ""}

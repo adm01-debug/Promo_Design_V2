@@ -39,7 +39,9 @@ const MagicUpFavorites = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-2">
           <Heart className="w-4 h-4 text-primary fill-current" />
-          <h1 className="text-sm font-display font-semibold text-foreground">Favoritos Magic Up</h1>
+          <h1 className="text-title-sm font-display font-semibold text-foreground">
+            Favoritos Magic Up
+          </h1>
           <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
             {filtered.length} de {favCount}
           </span>
