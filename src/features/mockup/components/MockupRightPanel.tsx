@@ -528,19 +528,19 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
           <div className="flex justify-between">
             <span>Grid</span>
- <span className="">G</span>
+ <span className="font-mono">G</span>
           </div>
           <div className="flex justify-between">
             <span>Réguas</span>
- <span className="">R</span>
+ <span className="font-mono">R</span>
           </div>
           <div className="flex justify-between">
             <span>Zoom</span>
- <span className="">+ / -</span>
+ <span className="font-mono">+ / -</span>
           </div>
           <div className="flex justify-between">
             <span>Excluir logo</span>
- <span className="">Del</span>
+ <span className="font-mono">Del</span>
           </div>
         </div>
       </div>

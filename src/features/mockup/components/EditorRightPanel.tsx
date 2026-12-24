@@ -224,7 +224,7 @@ const EditorRightPanel = () => {
           <div className="min-w-0">
             <p className="text-xs font-semibold text-foreground truncate">{productName}</p>
             <p
- className="text-caption text-muted-foreground "
+ className="text-caption text-muted-foreground font-mono"
               aria-label={`SKU: ${productSku}`}
             >
               {productSku}
