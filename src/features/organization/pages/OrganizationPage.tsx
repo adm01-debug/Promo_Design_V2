@@ -195,7 +195,7 @@ const OrganizationPage = () => {
             {canManage && (
               <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
                 <DialogTrigger asChild>
-                  <Button size="sm" className="h-8 gap-2">
+                  <Button size="xs" className="gap-2">
                     <Plus className="h-4.5 w-4.5" /> Convidar
                   </Button>
                 </DialogTrigger>
@@ -348,8 +348,8 @@ const OrganizationPage = () => {
                         {canManage && (
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                            size="icon-sm"
+                         className="text-muted-foreground hover:text-destructive"ve"
                             onClick={() => deleteInvite.mutate(inv.id)}
                             title="Cancelar convite"
                             aria-label="Cancelar convite"

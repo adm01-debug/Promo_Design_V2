@@ -135,9 +135,9 @@ export function MaintenanceDurationPanel() {
           </Select>
           <Button
             variant="outline"
-            size="sm"
+            size="xs"
             onClick={exportCsv}
-            className="h-7 gap-2 text-xs"
+            className="gap-2"
             title="Exporta até 1000 execuções recentes"
           >
             <Download className="h-4 w-4 shrink-0" /> CSV

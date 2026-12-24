@@ -129,8 +129,8 @@ const DashboardWidgetsPage = () => {
                   <div className="flex items-center gap-1">
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
+                      size="icon-sm"
+                   -8"
                       onClick={() => move(index, -1)}
                       disabled={index === 0}
                       aria-label={`Mover ${meta.label} para cima`}
@@ -139,8 +139,8 @@ const DashboardWidgetsPage = () => {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
+                      size="icon-sm"
+                   -8"
                       onClick={() => move(index, 1)}
                       disabled={index === widgetOrder.length - 1}
                       aria-label={`Mover ${meta.label} para baixo`}

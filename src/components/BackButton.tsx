@@ -11,8 +11,8 @@ export const BackButton = () => {
       <TooltipTrigger asChild>
         <Button
           variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-full hover:bg-accent hover:text-accent-foreground"
+          size="icon-sm"
+       className="rounded-full hover:bg-accent hover:text-accent-foreground"nd"
           onClick={() => navigate(-1)}
           aria-label="Voltar para a tela anterior"
         >

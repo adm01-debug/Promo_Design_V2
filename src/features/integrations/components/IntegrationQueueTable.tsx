@@ -129,9 +129,9 @@ export function IntegrationQueueTable({
                     {canManageMap && (
                       <Button
                         type="button"
-                        size="sm"
+                        size="xs"
                         variant="ghost"
-                        className="h-6 px-2 text-xs"
+
                         onClick={() => onMapTechnique?.(event.technique ?? "")}
                         aria-label={`Mapear a técnica ${event.technique ?? "da OS"} no Fast Gravações`}
                       >

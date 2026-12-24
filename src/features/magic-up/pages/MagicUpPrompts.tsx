@@ -337,8 +337,8 @@ const MagicUpPrompts = () => {
                   <div className="flex gap-1 shrink-0">
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
+                      size="icon-sm"
+                   -7"
                       title="Editar"
                       onClick={() => startEdit(p as MagicUpPrompt)}
                     >
@@ -347,8 +347,8 @@ const MagicUpPrompts = () => {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10"
+                      size="icon-sm"
+                   className="text-destructive hover:text-destructive hover:bg-destructive/10"10"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(p.id, node);
@@ -367,16 +367,16 @@ const MagicUpPrompts = () => {
               </p>
               <div className="flex gap-2 mt-auto">
                 <Button
-                  size="sm"
-                  className="h-7 text-xs gap-1 bg-gradient-primary hover:bg-gradient-primary text-primary-foreground"
+                  size="xs"
+                  className="gap-1 bg-gradient-primary hover:bg-gradient-primary text-primary-foreground"
                   onClick={() => applyPrompt(p.prompt)}
                 >
                   <Wand2 className="w-4 h-4 shrink-0" /> Usar
                 </Button>
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="h-7 text-xs gap-1"
+                  size="xs"
+                  className="gap-1"
                   onClick={() => {
                     void navigator.clipboard.writeText(p.prompt);
                     toast.success("Prompt copiado");

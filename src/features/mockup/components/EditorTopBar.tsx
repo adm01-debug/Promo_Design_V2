@@ -85,8 +85,8 @@ const EditorTopBar = ({
             <TooltipTrigger asChild>
               <Button
                 variant="outline"
-                size="sm"
-                className="text-xs gap-2 h-8 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
+                size="xs"
+                className="gap-2 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
                 onClick={onOpenServiceOrder}
               >
                 <PlusCircle className="w-4.5 h-4.5 text-success" /> Criar OS
@@ -97,12 +97,7 @@ const EditorTopBar = ({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-xs gap-2 h-8"
-                onClick={onExportPdf}
-              >
+              <Button variant="outline" size="xs" className="gap-2" onClick={onExportPdf}>
                 <FileText className="w-4.5 h-4.5" /> PDF de aprovação
               </Button>
             </TooltipTrigger>
@@ -113,8 +108,8 @@ const EditorTopBar = ({
             <TooltipTrigger asChild>
               <Button
                 variant="outline"
-                size="sm"
-                className="text-xs gap-2 h-8"
+                size="xs"
+                className="gap-2"
                 onClick={onOpenApproval}
                 disabled={isCreatingApproval}
               >
@@ -131,12 +126,7 @@ const EditorTopBar = ({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-xs gap-2 h-8"
-                onClick={onExportArt}
-              >
+              <Button variant="outline" size="xs" className="gap-2" onClick={onExportArt}>
                 <FileDown className="w-4.5 h-4.5" /> Arte final
               </Button>
             </TooltipTrigger>
@@ -145,12 +135,7 @@ const EditorTopBar = ({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                size="sm"
-                className="text-xs gap-2 h-8"
-                onClick={onExportPng}
-                disabled={isExporting}
-              >
+              <Button size="xs" className="gap-2" onClick={onExportPng} disabled={isExporting}>
                 {isExporting ? (
                   <Loader2 className="w-4.5 h-4.5 animate-spin" />
                 ) : (
@@ -165,8 +150,8 @@ const EditorTopBar = ({
           {onTogglePanel && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 w-8 p-0 lg:hidden"
+              size="xs"
+              className="p-0 lg:hidden"
               onClick={onTogglePanel}
               aria-label="Alternar painel lateral"
             >

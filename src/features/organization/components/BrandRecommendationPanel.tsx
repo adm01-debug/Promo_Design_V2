@@ -96,9 +96,9 @@ export function BrandRecommendationPanel() {
                 <Button
                   key={p}
                   type="button"
-                  size="sm"
+                  size="xs"
                   variant={days === p ? "secondary" : "ghost"}
-                  className="h-8 font-mono text-caption px-3"
+                  className="font-mono"
                   onClick={() => setDays(p)}
                   aria-pressed={days === p}
                 >
@@ -108,9 +108,9 @@ export function BrandRecommendationPanel() {
             </div>
             <Button
               type="button"
-              size="sm"
+              size="xs"
               variant="outline"
-              className="h-7 px-2 text-xs"
+
               onClick={handleExportCsv}
               disabled={daily.length === 0}
               aria-label="Exportar CSV das aplicações por dia"

@@ -52,9 +52,9 @@ export function CopyVersionLinkButton({ asset }: { asset: Asset }) {
         <TooltipTrigger asChild>
           <Button
             type="button"
-            size="icon"
+            size="icon-sm"
             variant="ghost"
-            className="h-8 w-8 shrink-0 opacity-60 hover:opacity-100"
+         className="shrink-0 opacity-60 hover:opacity-100"00"
             onClick={handleCopy}
             aria-label={`Copiar link da versão ${asset.version}`}
           >

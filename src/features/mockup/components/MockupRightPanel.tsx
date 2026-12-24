@@ -212,8 +212,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <div className="flex items-center gap-1 mt-2">
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs flex-1 gap-1"
+              size="xs"
+              className="flex-1 gap-1"
               onClick={() => setShowLogo(!showLogo)}
             >
               {showLogo ? (
@@ -225,8 +225,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             </Button>
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs text-destructive gap-1 flex-1"
+              size="xs"
+              className="text-destructive gap-1 flex-1"
               onClick={() => {
                 clearLogo();
                 if (fileInputRef.current) fileInputRef.current.value = "";
@@ -288,8 +288,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           {!suggestedPlacement ? (
             <Button
               variant="outline"
-              size="sm"
-              className="h-8 text-caption px-3 gap-2 border-primary/30 hover:bg-primary/10"
+              size="xs"
+              className="gap-2 border-primary/30 hover:bg-primary/10"
               disabled={isSuggestingPlacement}
               onClick={handleSuggestPlacement}
             >
@@ -304,16 +304,16 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             <div className="flex gap-1">
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-8 text-caption px-3 text-destructive"
+                size="xs"
+                className="text-destructive"
                 onClick={() => cancelAIRequest()}
               >
                 Cancelar
               </Button>
               <Button
                 variant="default"
-                size="sm"
-                className="h-8 text-caption px-3 bg-primary text-primary-foreground"
+                size="xs"
+                className="bg-primary text-primary-foreground"
                 onClick={applySuggestedPlacement}
               >
                 Aplicar
@@ -409,8 +409,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <h3 className="text-caption text-muted-foreground uppercase tracking-wider">Auto-Fit</h3>
           <Button
             variant="outline"
-            size="sm"
-            className="h-8 text-caption px-3 gap-2"
+            size="xs"
+            className="gap-2"
             disabled={!logoPreview}
             onClick={() => logoPreview && autoFitLogo(logoPreview)}
           >

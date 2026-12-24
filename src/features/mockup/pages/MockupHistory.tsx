@@ -91,8 +91,8 @@ const MockupHistory = () => {
                 <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:hidden">
                   <Button
                     variant="secondary"
-                    size="sm"
-                    className="pointer-events-auto h-8 text-xs gap-1"
+                    size="xs"
+                    className="pointer-events-auto gap-1"
                     onClick={() => navigate(`/mockup/new?draft=${m.id}`)}
                   >
                     <Eye className="w-4.5 h-4.5" /> Editar

@@ -194,8 +194,8 @@ export const CategoryDialog = ({
                 <AlertDialogTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 text-destructive"
+                    size="icon-sm"
+                 className="text-destructive"ve"
                     aria-label={`Excluir categoria ${c.name}`}
                   >
                     <Trash2 className="w-4.5 h-4.5" />

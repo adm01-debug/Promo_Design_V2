@@ -42,8 +42,8 @@ export function AssetUploadList({
           <Button
             type="button"
             variant="outline"
-            size="sm"
-            className="h-7 text-xs"
+            size="xs"
+            
             onClick={onResetAllPdfs}
             disabled={needsReset === 0}
             title={
@@ -137,8 +137,8 @@ export function AssetUploadList({
                     {e.pdfPageCount && <span>de {e.pdfPageCount}</span>}
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-8 text-caption px-3 text-primary"
+                      size="xs"
+                      className="text-primary"
                       onClick={() => onOpenPdfSelector(e.id)}
                     >
                       <Layers className="w-4 h-4 shrink-0" />
@@ -162,8 +162,8 @@ export function AssetUploadList({
             {e.status !== "uploading" && e.status !== "done" && (
               <Button
                 variant="ghost"
-                size="icon"
-                className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                size="icon-sm"
+             className="text-muted-foreground hover:text-destructive"ve"
                 aria-label="Remover arquivo"
                 onClick={() => onRemove(e.id)}
                 disabled={isUploading}

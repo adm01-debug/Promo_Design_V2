@@ -149,16 +149,16 @@ export function MfaPolicyPanel() {
             )}
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 text-xs gap-2"
+              size="xs"
+              className="gap-2"
               disabled={!query.data || mutation.isPending || selected.length === 0}
               onClick={() => setSelected([])}
             >
               <RotateCcw className="h-4 w-4 shrink-0" /> Limpar
             </Button>
             <Button
-              size="sm"
-              className="h-8 text-xs gap-2"
+              size="xs"
+              className="gap-2"
               disabled={!dirty || mutation.isPending}
               onClick={() => mutation.mutate(selected)}
             >

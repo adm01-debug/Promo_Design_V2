@@ -466,8 +466,8 @@ const ServiceOrderList = () => {
           {hasActiveFilters && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 gap-1 text-xs text-muted-foreground ml-auto"
+              size="xs"
+              className="gap-1 text-muted-foreground ml-auto"
               onClick={clearAllFilters}
               title="Remove todos os filtros e limpa a URL"
             >
@@ -575,8 +575,8 @@ const ServiceOrderList = () => {
                         <div className="flex items-center gap-1">
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-8 w-8"
+                            size="icon-sm"
+                         -8"
                             onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
                             aria-label={`Abrir OS ${order.osNumber}`}
                           >
@@ -587,8 +587,8 @@ const ServiceOrderList = () => {
                             <DropdownMenuTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon"
-                                className="h-8 w-8"
+                                size="icon-sm"
+                             -8"
                                 aria-label={`Ações da OS ${order.osNumber}`}
                               >
                                 <MoreHorizontal className="w-4.5 h-4.5" />

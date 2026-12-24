@@ -131,8 +131,8 @@ const CatalogProductGrid = ({
                 <div className="flex shrink-0 gap-1">
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7"
+                    size="icon-sm"
+                 -7"
                     onClick={() => onToggleActive(p)}
                     title={p.active ? "Desativar" : "Ativar"}
                     aria-label={`${p.active ? "Desativar" : "Ativar"} ${p.name}`}
@@ -145,8 +145,8 @@ const CatalogProductGrid = ({
                   </Button>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7"
+                    size="icon-sm"
+                 -7"
                     aria-label={`Editar ${p.name}`}
                     onClick={() => onEdit(p)}
                   >
@@ -156,8 +156,8 @@ const CatalogProductGrid = ({
                     <AlertDialogTrigger asChild>
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-7 w-7 text-destructive"
+                        size="icon-sm"
+                     className="text-destructive"ve"
                         aria-label={`Excluir ${p.name}`}
                       >
                         <Trash2 className="w-4.5 h-4.5" />

@@ -296,8 +296,8 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
               />
             </div>
             <Button
-              size="sm"
-              className="h-8 text-xs"
+              size="xs"
+
               disabled={code.length !== 6 || verify.isPending}
               onClick={() => {
                 if (!factorId) return;
@@ -309,9 +309,9 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
             </Button>
             {enrollment && (
               <Button
-                size="sm"
+                size="xs"
                 variant="ghost"
-                className="h-8 text-xs"
+
                 onClick={() => {
                   setCode("");
                   resetEnrollment();
@@ -326,8 +326,8 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
 
       {!isMfaStrong && !factorId && (
         <Button
-          size="sm"
-          className="h-8 text-xs gap-2"
+          size="xs"
+          className="gap-2"
           disabled={enroll.isPending}
           onClick={() => enroll.mutate()}
         >
@@ -344,9 +344,9 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button
-              size="sm"
+              size="xs"
               variant="outline"
-              className="h-8 text-xs gap-2 text-destructive"
+              className="gap-2 text-destructive"
               disabled={unenroll.isPending}
             >
               {unenroll.isPending ? (

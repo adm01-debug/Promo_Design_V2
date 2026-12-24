@@ -236,8 +236,8 @@ export function AuditAlertRuleForm({
             <CollapsibleTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-7 px-2 text-xs gap-2"
+                size="xs"
+                className="gap-2"
                 data-testid="audit-alert-rule-advanced-toggle"
               >
                 <ChevronDown
@@ -305,8 +305,8 @@ export function AuditAlertRuleForm({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                 -8"
                     onClick={() =>
                       setAdvancedConditions((prev) => prev.filter((_, i) => i !== idx))
                     }
@@ -319,8 +319,8 @@ export function AuditAlertRuleForm({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                className="h-8 gap-2"
+                size="xs"
+                className="gap-2"
                 onClick={() =>
                   setAdvancedConditions((prev) => [...prev, { key: "", op: "contains", value: "" }])
                 }

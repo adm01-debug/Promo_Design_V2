@@ -147,16 +147,16 @@ const MockupDrafts = () => {
                     <div className="flex flex-wrap items-center gap-1 mt-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-8 text-xs gap-1"
+                        size="xs"
+                        className="gap-1"
                         onClick={() => navigate(`/mockup/new?draft=${draft.id}`)}
                       >
                         <Edit3 className="w-4 h-4 shrink-0" /> Editar
                       </Button>
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
+                        size="icon-sm"
+                     -8"
                         aria-label="Usar como modelo"
                         title={draft.isTemplate ? "Deixar de usar como modelo" : "Usar como modelo"}
                         disabled={isSettingTemplate}
@@ -169,8 +169,8 @@ const MockupDrafts = () => {
                       </Button>
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 text-destructive"
+                        size="icon-sm"
+                     className="text-destructive"ve"
                         aria-label={`Excluir rascunho ${draft.name}`}
                         title="Excluir rascunho"
                         onClick={() => setDeleteId(draft.id)}

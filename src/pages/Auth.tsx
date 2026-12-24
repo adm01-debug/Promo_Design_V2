@@ -260,7 +260,8 @@ const Auth = () => {
                     type="submit"
                     disabled={loading}
                     className="w-full h-11 text-base font-semibold bg-gradient-primary hover:bg-gradient-primary text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    aria-busy={loading}>
+                    aria-busy={loading}
+                  >
                     {loading ? (
                       <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
                     ) : (

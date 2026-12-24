@@ -703,11 +703,7 @@ export default function BrandGuidelinesPage() {
           {editable && (
             <Collapsible>
               <CollapsibleTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
-                >
+                <Button variant="ghost" size="xs" className="-ml-2 text-muted-foreground">
                   <ChevronDown className="w-4 h-4 " />
                   Editar em massa (texto)
                 </Button>
@@ -741,11 +737,7 @@ export default function BrandGuidelinesPage() {
           {editable && (
             <Collapsible>
               <CollapsibleTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
-                >
+                <Button variant="ghost" size="xs" className="-ml-2 text-muted-foreground">
                   <ChevronDown className="w-4 h-4 " />
                   Editar em massa (texto)
                 </Button>

@@ -184,8 +184,8 @@ export default function DamCollectionsPage() {
                     {canManage && (
                       <Button
                         variant="secondary"
-                        size="icon"
-                        className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
+                        size="icon-sm"
+                     className="absolute top-2 right-2 z-base bg-background/80 shadow-card"rd"
                         aria-label={`Remover ${a.name} da coleção`}
                         onClick={() => handleToggleAsset(a)}
                       >
@@ -229,8 +229,8 @@ export default function DamCollectionsPage() {
                       <div key={a.id} className="relative group">
                         <Button
                           variant="secondary"
-                          size="icon"
-                          className="absolute top-2 right-2 z-base h-7 w-7 bg-background/80 shadow-card"
+                          size="icon-sm"
+                       className="absolute top-2 right-2 z-base bg-background/80 shadow-card"rd"
                           aria-label={`Adicionar ${a.name} à coleção`}
                           onClick={() => handleToggleAsset(a)}
                           disabled={addAsset.isPending || removeAsset.isPending}
@@ -289,8 +289,8 @@ export default function DamCollectionsPage() {
                   <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
+                      size="icon-sm"
+                   -7"
                       aria-label={`Renomear ${c.name}`}
                       onClick={() => {
                         setRenaming({ id: c.id, name: c.name });
@@ -301,8 +301,8 @@ export default function DamCollectionsPage() {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 text-destructive"
+                      size="icon-sm"
+                   className="text-destructive"ve"
                       aria-label={`Excluir ${c.name}`}
                       onClick={() => handleRemove(c.id, c.name)}
                     >

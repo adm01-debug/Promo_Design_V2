@@ -276,8 +276,8 @@ const ClientApprovalPage = () => {
                 <div className="flex items-center gap-1" role="group" aria-label="Controle de zoom">
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7"
+                    size="icon-sm"
+                 -7"
                     onClick={() => setZoom((z) => Math.max(50, z - 25))}
                     aria-label="Diminuir zoom"
                   >
@@ -291,8 +291,8 @@ const ClientApprovalPage = () => {
                   </span>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7"
+                    size="icon-sm"
+                 -7"
                     onClick={() => setZoom((z) => Math.min(200, z + 25))}
                     aria-label="Aumentar zoom"
                   >
@@ -310,8 +310,8 @@ const ClientApprovalPage = () => {
                     <Button
                       key={view.id}
                       variant={view.id === currentView.id ? "secondary" : "ghost"}
-                      size="sm"
-                      className="h-7 text-xs shrink-0"
+                      size="xs"
+                      className="shrink-0"
                       aria-pressed={view.id === currentView.id}
                       onClick={() => setActiveViewId(view.id)}
                     >

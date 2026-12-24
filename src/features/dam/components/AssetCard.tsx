@@ -86,9 +86,9 @@ export function AssetCard({
         {onRestore && asset.is_archived && (
           <div className="absolute inset-x-2 top-2 flex justify-end opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
             <Button
-              size="sm"
+              size="xs"
               variant="secondary"
-              className="h-7 gap-1 text-xs shadow-elevated"
+              className="gap-1 shadow-elevated"
               onClick={(e) => {
                 e.stopPropagation();
                 onRestore(asset);

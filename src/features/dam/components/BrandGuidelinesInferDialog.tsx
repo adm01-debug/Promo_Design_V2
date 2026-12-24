@@ -411,8 +411,8 @@ function DiffSection({
         {proposalCount > 0 && (
           <Button
             variant="ghost"
-            size="sm"
-            className="h-6 text-caption"
+            size="xs"
+
             onClick={() => onSelectAll(sectionKey, !allSelected)}
           >
             {allSelected ? "Desmarcar todos" : "Marcar todos"}

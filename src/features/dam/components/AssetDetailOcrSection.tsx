@@ -97,7 +97,7 @@ export function AssetDetailOcrSection({
           )}
           <Collapsible open={ocrOpen} onOpenChange={onOpenChange}>
             <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="sm" className="h-7 text-xs px-2">
+              <Button variant="ghost" size="xs">
                 {ocrOpen ? "Ocultar" : "Mostrar"} texto extraído ({ocrText.length} caracteres)
               </Button>
             </CollapsibleTrigger>

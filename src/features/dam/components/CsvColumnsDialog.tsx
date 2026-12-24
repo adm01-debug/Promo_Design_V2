@@ -71,8 +71,8 @@ export function CsvColumnsDialog({ open, onOpenChange, value, assetCount, onConf
         <div className="flex items-center gap-2 -mt-2">
           <Button
             variant="ghost"
-            size="sm"
-            className="h-7 text-xs"
+            size="xs"
+
             onClick={selectAll}
             disabled={allChecked}
           >
@@ -80,14 +80,14 @@ export function CsvColumnsDialog({ open, onOpenChange, value, assetCount, onConf
           </Button>
           <Button
             variant="ghost"
-            size="sm"
-            className="h-7 text-xs"
+            size="xs"
+
             onClick={selectNone}
             disabled={noneChecked}
           >
             Limpar
           </Button>
-          <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={selectDefault}>
+          <Button variant="ghost" size="xs" onClick={selectDefault}>
             Padrão
           </Button>
           <span className="ml-auto text-caption text-muted-foreground tabular-nums">

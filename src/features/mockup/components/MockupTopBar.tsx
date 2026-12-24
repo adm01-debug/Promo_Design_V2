@@ -74,8 +74,8 @@ const MockupTopBar = ({
         <>
           <Button
             variant="ghost"
-            size="sm"
-            className="text-xs gap-1 h-8"
+            size="xs"
+            className="gap-1"
             onClick={undo}
             disabled={historyIdx <= 0}
           >
@@ -83,8 +83,8 @@ const MockupTopBar = ({
           </Button>
           <Button
             variant="ghost"
-            size="sm"
-            className="text-xs gap-1 h-8"
+            size="xs"
+            className="gap-1"
             onClick={redo}
             disabled={historyIdx >= historyLength - 1}
           >
@@ -99,8 +99,8 @@ const MockupTopBar = ({
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
-                className="text-xs gap-2 h-8 border border-dashed border-primary/40 text-primary"
+                size="xs"
+                className="gap-2 border border-dashed border-primary/40 text-primary"
                 onClick={onSaveAsTemplate}
                 disabled={isSaving}
               >
@@ -118,13 +118,7 @@ const MockupTopBar = ({
           </Tooltip>
         </TooltipProvider>
       )}
-      <Button
-        variant="ghost"
-        size="sm"
-        className="text-xs gap-2 h-8"
-        onClick={onSave}
-        disabled={isSaving}
-      >
+      <Button variant="ghost" size="xs" className="gap-2" onClick={onSave} disabled={isSaving}>
         {isSaving ? (
           <Loader2 className="w-4.5 h-4.5 animate-spin" />
         ) : (
@@ -132,10 +126,10 @@ const MockupTopBar = ({
         )}{" "}
         {draftId ? "Atualizar" : "Salvar"}
       </Button>
-      <Button variant="outline" size="sm" className="text-xs gap-2 h-8" onClick={onExportPdf}>
+      <Button variant="outline" size="xs" className="gap-2" onClick={onExportPdf}>
         <FileText className="w-4.5 h-4.5" /> PDF
       </Button>
-      <Button size="sm" className="text-xs gap-2 h-8" onClick={onExportPng} disabled={isExporting}>
+      <Button size="xs" className="gap-2" onClick={onExportPng} disabled={isExporting}>
         {isExporting ? (
           <Loader2 className="w-4.5 h-4.5 animate-spin" />
         ) : (

@@ -221,9 +221,9 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                   {onReview && (
                     <div className="flex justify-end">
                       <Button
-                        size="sm"
+                        size="xs"
                         variant="outline"
-                        className="h-7 text-xs"
+
                         onClick={() => onReview(row)}
                       >
                         <Sparkles className="w-4 h-4 " />

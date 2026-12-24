@@ -21,7 +21,7 @@ export function LayoutPopover({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 h-8">
+        <Button variant="outline" size="xs" className="gap-2">
           <Settings2 className="h-4.5 w-4.5" />
           <span className="hidden sm:inline text-xs">Layout</span>
         </Button>
