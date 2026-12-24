@@ -12,6 +12,7 @@ import MagicUpProductPickerModal from "@/features/magic-up/components/MagicUpPro
 import MagicUpResultsGrid from "@/features/magic-up/components/MagicUpResultsGrid";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Textarea } from "@/components/ui/textarea";
+import { FilterChip } from "@/components/FilterChip";
 import { buildSmartPrompt } from "@/features/magic-up/lib/prompt-builder";
 
 const MagicUpGenerate = () => {
@@ -267,20 +268,20 @@ const MagicUpGenerate = () => {
               >
                 <div className="p-4 h-full overflow-auto">
                   <div className="flex gap-2 mb-3 overflow-x-auto pb-2">
-                    <button
+                    <FilterChip
+                      active={selectedCategory === "Todos"}
                       onClick={() => setSelectedCategory("Todos")}
-                      className={`px-3 py-1 rounded-full text-xs whitespace-nowrap transition-colors ${selectedCategory === "Todos" ? "bg-primary/20 text-primary" : "bg-surface-2 text-muted-foreground hover:text-foreground"}`}
                     >
                       Todos
-                    </button>
+                    </FilterChip>
                     {PROMPT_CATEGORIES.map((cat) => (
-                      <button
+                      <FilterChip
                         key={cat}
+                        active={selectedCategory === cat}
                         onClick={() => setSelectedCategory(cat)}
-                        className={`px-3 py-1 rounded-full text-xs whitespace-nowrap transition-colors ${selectedCategory === cat ? "bg-primary/20 text-primary" : "bg-surface-2 text-muted-foreground hover:text-foreground"}`}
                       >
                         {cat}
-                      </button>
+                      </FilterChip>
                     ))}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

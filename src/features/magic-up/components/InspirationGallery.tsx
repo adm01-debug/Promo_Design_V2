@@ -4,6 +4,7 @@ import { Lightbulb, Copy, Send } from "lucide-react";
 import { INSPIRATION_GALLERY } from "@/features/magic-up";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
 
 interface Props {
@@ -47,17 +48,9 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
       {/* Category pills */}
       <div className="flex gap-2 flex-wrap">
         {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`h-8 px-3 rounded-full text-caption transition-colors ${
-              category === cat
-                ? "bg-primary/20 text-primary"
-                : "bg-surface-2 text-muted-foreground hover:text-foreground"
-            }`}
-          >
+          <FilterChip key={cat} active={category === cat} onClick={() => setCategory(cat)}>
             {cat}
-          </button>
+          </FilterChip>
         ))}
       </div>
 

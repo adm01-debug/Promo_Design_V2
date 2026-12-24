@@ -52,7 +52,16 @@ export function DamLibraryHeader({
   debouncedSearch,
   organizationId,
 }: Props) {
-  const { state, setSort, setOcrOnly, setSizeRange, setUpdatedRange, setCustomSize } = filters;
+  const {
+    state,
+    setSort,
+    setOcrOnly,
+    setSizeRange,
+    setUpdatedRange,
+    setCustomSize,
+    setTags,
+    setTagsMode,
+  } = filters;
   const [copiedLink, setCopiedLink] = useState(false);
 
   const handleCopyLink = async () => {
@@ -115,6 +124,20 @@ export function DamLibraryHeader({
             removeLabel="Remover ordenação aplicada"
           >
             Ordenação: {SORT_OPTIONS.find((o) => o.value === state.sort)?.label ?? state.sort}
+          </FilterChip>
+        )}
+        {state.tags.length > 0 && (
+          <FilterChip active onRemove={() => setTags([])} removeLabel="Remover filtro de tags">
+            Tags: {state.tags.join(", ")}
+          </FilterChip>
+        )}
+        {state.tags.length > 1 && (
+          <FilterChip
+            active
+            onClick={() => setTagsMode(state.tagsMode === "all" ? "any" : "all")}
+            title="Alternar entre exigir todas as tags ou qualquer uma"
+          >
+            {state.tagsMode === "all" ? "Com todas as tags" : "Com qualquer tag"}
           </FilterChip>
         )}
         <SavedSearchesMenu

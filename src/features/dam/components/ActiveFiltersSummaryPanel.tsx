@@ -174,6 +174,7 @@ export function ActiveFiltersSummaryPanel({
         <div className="px-4 pb-2 flex flex-wrap gap-1.5">
           {chips.map((chip) => (
             <FilterChip
+              className="h-6 text-caption"
               key={`${chip.kind}-${chip.label}`}
               active={chip.suspect}
               onClick={chip.onClear}
