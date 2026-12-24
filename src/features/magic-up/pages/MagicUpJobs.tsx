@@ -190,7 +190,7 @@ const MagicUpJobs = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <ImageIcon className="w-6 h-6 text-muted-foreground/50" />
+                    <ImageIcon className="w-6 h-6 text-muted-foreground" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -220,7 +220,7 @@ const MagicUpJobs = () => {
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{job.prompt}</p>
                   {(job.product_name || job.product_sku) && (
-                    <p className="text-caption leading-[18px] text-muted-foreground/70 mt-0.5">
+                    <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                       {[job.product_name, job.product_sku].filter(Boolean).join(" · ")}
                     </p>
                   )}

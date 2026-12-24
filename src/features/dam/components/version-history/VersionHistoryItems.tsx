@@ -84,7 +84,7 @@ export function VersionDescription({ description }: { description: string | null
         <TooltipTrigger asChild>
           <div
             className={`mt-1 flex items-start gap-1.5 text-xs ${
-              hasText ? "text-foreground/80" : "text-muted-foreground italic"
+              hasText ? "text-foreground" : "text-muted-foreground italic"
             }`}
             onClick={(e) => e.stopPropagation()}
           >

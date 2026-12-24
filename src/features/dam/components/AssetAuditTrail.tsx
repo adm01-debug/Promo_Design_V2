@@ -236,7 +236,7 @@ export function AssetAuditTrail({ asset }: Props) {
       <CollapsibleTrigger asChild>
         <button
           type="button"
-          className="w-full flex items-center justify-between text-sm font-medium hover:text-foreground/80 transition-colors"
+          className="w-full flex items-center justify-between text-sm font-medium hover:hover:text-muted-foreground transition-colors"
         >
           <span className="flex items-center gap-2">
             <History className="w-4 h-4 shrink-0" />

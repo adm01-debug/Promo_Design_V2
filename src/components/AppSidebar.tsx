@@ -411,7 +411,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
               <p className="text-xs font-semibold text-sidebar-accent-foreground truncate">
                 {user?.email ?? "Usuário"}
               </p>
-              <p className="text-caption text-sidebar-foreground/60" aria-live="polite">
+              <p className="text-caption text-sidebar-foreground" aria-live="polite">
                 Online
               </p>
             </div>

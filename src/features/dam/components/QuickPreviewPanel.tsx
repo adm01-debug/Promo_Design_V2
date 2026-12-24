@@ -86,7 +86,7 @@ function PanelBody({
           Passe o mouse sobre um asset ou clique para fixar e ver os detalhes aqui.
         </p>
         {sortLabel && (
-          <p className="text-caption uppercase tracking-wide text-muted-foreground/70 mt-1">
+          <p className="text-caption uppercase tracking-wide text-muted-foreground mt-1">
             Ordenação: {sortLabel}
           </p>
         )}

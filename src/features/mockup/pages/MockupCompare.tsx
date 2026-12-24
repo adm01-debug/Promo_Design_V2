@@ -86,7 +86,7 @@ const MockupCompare = () => {
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <Package className="w-12 h-12 text-muted-foreground/40" />
+              <Package className="w-12 h-12 text-muted-foreground" />
             </div>
           )}
           {s.logoPreview ? (

@@ -405,8 +405,8 @@ const MockupCanvas = ({
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Upload de logo"
               >
-                <Upload className="w-6 h-6 text-primary/60 mb-1" aria-hidden="true" />
-                <span className="text-caption text-primary/60 ">Soltar logo aqui</span>
+                <Upload className="w-6 h-6 text-primary mb-1" aria-hidden="true" />
+                <span className="text-caption text-primary ">Soltar logo aqui</span>
                 <span className="text-caption text-muted-foreground mt-1">
                   ou clique para upload
                 </span>

@@ -61,7 +61,7 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
 
           return (
             <span key={path} className="flex min-w-0 items-center gap-1.5">
-              <ChevronRight className="w-4 h-4 text-muted-foreground/50" />
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
               {isLast ? (
                 <span className="truncate text-foreground font-medium">{label}</span>
               ) : (
