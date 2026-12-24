@@ -261,7 +261,10 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
       </div>
 
       {/* Preview area */}
-      <div ref={scrollRef} className="flex-1 min-h-0 overflow-auto flex items-center justify-center px-16 pt-4 pb-12">
+      <div
+        ref={scrollRef}
+        className="flex-1 min-h-0 overflow-auto flex items-center justify-center px-16 pt-4 pb-12"
+      >
         {loading ? (
           <Loader2 className="w-8 h-8 text-muted-foreground animate-spin" />
         ) : !isImage ? (

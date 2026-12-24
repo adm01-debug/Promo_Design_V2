@@ -130,7 +130,7 @@ export function LastHourOverviewPanel() {
         </div>
         <div className="flex items-center gap-2">
           <Select value={String(minutes)} onValueChange={(v) => setMinutes(Number(v))}>
-            <SelectTrigger className="h-9 w-40 ">
+            <SelectTrigger className="h-9 w-40">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -175,7 +175,7 @@ export function SnapshotHistoryDialog() {
                 setPage(1);
               }}
             >
-              <SelectTrigger className="w-[220px] h-9 ">
+              <SelectTrigger className="w-[220px] h-9">
                 <SelectValue placeholder="Todas as tabelas" />
               </SelectTrigger>
               <SelectContent>
@@ -198,7 +198,7 @@ export function SnapshotHistoryDialog() {
                 setFromDate(e.target.value);
                 setPage(1);
               }}
-              className="w-[150px] h-8 text-xs"
+              className="w-[150px] h-9"
             />
           </div>
 
@@ -211,7 +211,7 @@ export function SnapshotHistoryDialog() {
                 setToDate(e.target.value);
                 setPage(1);
               }}
-              className="w-[150px] h-8 text-xs"
+              className="w-[150px] h-9"
             />
           </div>
 

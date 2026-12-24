@@ -224,7 +224,7 @@ function GoToPage({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onBlur={submit}
-        className="h-8 w-16 text-center"
+        className="h-9 w-16 text-center"
         aria-label={`Ir para página (1 a ${totalPages})`}
       />
       <span className="text-xs text-muted-foreground whitespace-nowrap">de {totalPages}</span>

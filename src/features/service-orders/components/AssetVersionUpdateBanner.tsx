@@ -42,7 +42,7 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
 
   return (
     <div className="md:col-span-2 flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10">
+      <div className="flex h-9w-9 shrink-0 items-center justify-center rounded-full bg-primary/10">
         <Sparkles className="h-4 w-4 text-primary" />
       </div>
       <div className="min-w-0 flex-1">

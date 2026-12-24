@@ -100,7 +100,7 @@ export function SloBaselinePanel() {
         </h3>
         <div className="flex items-center gap-2">
           <Select value={String(baselineDays)} onValueChange={(v) => setBaselineDays(Number(v))}>
-            <SelectTrigger className="w-[140px] h-9 ">
+            <SelectTrigger className="w-[140px] h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -110,7 +110,7 @@ export function SloBaselinePanel() {
             </SelectContent>
           </Select>
           <Select value={String(threshold)} onValueChange={(v) => setThreshold(Number(v))}>
-            <SelectTrigger className="w-[110px] h-9 ">
+            <SelectTrigger className="w-[110px] h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

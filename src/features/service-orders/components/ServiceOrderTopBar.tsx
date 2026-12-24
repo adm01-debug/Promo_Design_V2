@@ -95,7 +95,7 @@ const ServiceOrderTopBar = ({
               setSaved(false);
             }}
           >
-            <SelectTrigger className="w-[140px] h-9 ">
+            <SelectTrigger className="w-[140px] h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

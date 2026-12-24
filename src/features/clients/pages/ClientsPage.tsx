@@ -313,7 +313,7 @@ const ClientsPage = () => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="ml-auto h-9 w-9"
+                          className="ml-auto h-9w-9"
                           aria-label={`Ações de ${c.name}`}
                         >
                           <MoreHorizontal />
