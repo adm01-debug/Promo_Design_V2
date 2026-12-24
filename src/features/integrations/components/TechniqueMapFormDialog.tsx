@@ -110,7 +110,7 @@ export function TechniqueMapFormDialog({
               ))}
             </datalist>
             <p className="text-xs text-muted-foreground">
-              Id da técnica no cadastro do Fast Gravações (as opções ja usadas aparecem ao digitar).
+              Id da técnica no cadastro do Fast Gravações (as opções já usadas aparecem ao digitar).
               Id inexistente faz a entrega falhar la.
             </p>
           </div>

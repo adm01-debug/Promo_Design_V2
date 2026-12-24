@@ -61,7 +61,7 @@ export function OsWebhookQueueTable({ events, requeueingId, onRequeue }: OsWebho
       <TableHeader>
         <TableRow>
           <TableHead scope="col">Evento</TableHead>
-          <TableHead scope="col">Ordem de servico</TableHead>
+          <TableHead scope="col">Ordem de serviço</TableHead>
           <TableHead scope="col">Situação</TableHead>
           <TableHead scope="col">Tentativas</TableHead>
           <TableHead scope="col">Criado em</TableHead>

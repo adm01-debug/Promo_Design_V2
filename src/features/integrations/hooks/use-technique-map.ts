@@ -29,7 +29,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   ERR_TECNICA_VAZIA: "Informe a técnica como ela aparece na ordem de serviço.",
   ERR_DESTINO_VAZIO: "Informe a técnica correspondente no Fast Gravações.",
   ERR_SEM_PERMISSAO:
-    "Você precisa ser owner ou admin da organização para manter o mapa, ou o mapeamento ja foi removido.",
+    "Você precisa ser owner ou admin da organização para manter o mapa, ou o mapeamento já foi removido.",
   "23505": "Esta técnica já está mapeada. Edite a linha existente em vez de criar outra.",
   "42501": "Você precisa ser owner ou admin da organização para manter o mapa de técnicas.",
 };

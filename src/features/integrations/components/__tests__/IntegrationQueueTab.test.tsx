@@ -129,7 +129,7 @@ describe("IntegrationQueueTab", () => {
     mockQueue([buildEvent({ last_error: "destino supply sem configuracao", attempts: 2 })]);
     renderTab();
 
-    expect(screen.getByText("A fila nao esta sendo enviada")).toBeTruthy();
+    expect(screen.getByText("A fila não está sendo enviada")).toBeTruthy();
     expect(screen.getByText("destino supply sem configuracao")).toBeTruthy();
     expect(screen.getByText("Promo Supply")).toBeTruthy();
   });
@@ -138,8 +138,8 @@ describe("IntegrationQueueTab", () => {
     mockQueue([buildEvent({ destination: "fast_gravacoes", fg_technique_id: null })]);
     renderTab();
 
-    expect(screen.getByText("Tecnica sem mapeamento para o Fast Gravacoes")).toBeTruthy();
-    expect(screen.getByText("Tecnica nao mapeada")).toBeTruthy();
+    expect(screen.getByText("Técnica sem mapeamento para o Fast Gravações")).toBeTruthy();
+    expect(screen.getByText("Técnica não mapeada")).toBeTruthy();
   });
 
   it("reprocessa o evento pelo event_id ao clicar", () => {
@@ -187,7 +187,7 @@ describe("IntegrationQueueTab", () => {
     renderTab();
 
     expect(screen.getByText("Nenhum evento na fila")).toBeTruthy();
-    expect(screen.getByText("Nenhuma tecnica mapeada")).toBeTruthy();
+    expect(screen.getByText("Nenhuma técnica mapeada")).toBeTruthy();
   });
 
   it("mapeia a tecnica que falta direto da fila, ja com a tecnica da OS", () => {
@@ -201,10 +201,10 @@ describe("IntegrationQueueTab", () => {
     renderTab();
 
     expect(screen.getByText('"Tecnica Nova"')).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Mapear a tecnica Tecnica Nova/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Mapear a técnica Tecnica Nova/i }));
 
-    expect(fieldValue("Tecnica na ordem de servico")).toBe("Tecnica Nova");
-    fireEvent.change(screen.getByLabelText("Tecnica no Fast Gravacoes"), {
+    expect(fieldValue("Técnica na ordem de serviço")).toBe("Tecnica Nova");
+    fireEvent.change(screen.getByLabelText("Técnica no Fast Gravações"), {
       target: { value: "laser" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Criar mapeamento" }));
@@ -231,8 +231,8 @@ describe("IntegrationQueueTab", () => {
     expect(screen.getByRole("button", { name: "Novo mapeamento" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Editar mapeamento da tecnica laser co2" }));
 
-    expect(fieldValue("Tecnica no Fast Gravacoes")).toBe("laser");
-    fireEvent.change(screen.getByLabelText("Tecnica no Fast Gravacoes"), {
+    expect(fieldValue("Técnica no Fast Gravações")).toBe("laser");
+    fireEvent.change(screen.getByLabelText("Técnica no Fast Gravações"), {
       target: { value: "uv" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Salvar mapeamento" }));
@@ -288,7 +288,7 @@ describe("IntegrationQueueTab", () => {
 
     expect(screen.queryByRole("button", { name: "Novo mapeamento" })).toBeNull();
     expect(screen.queryByRole("button", { name: /Editar mapeamento/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: /Mapear a tecnica/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Mapear a técnica/ })).toBeNull();
     expect(screen.getByText("laser co2")).toBeTruthy();
   });
 });
