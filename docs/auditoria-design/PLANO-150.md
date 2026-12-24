@@ -855,7 +855,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 2 (AuthLeftPanel e o texto de exemplo do palco de cinema). Na tela, em 1366 px: Ações Rápidas e Projetos Recentes no Dashboard com 16 px e peso 600; os títulos dos gráficos do painel de OS com 16 px; os rótulos dos painéis do editor com 12 px, em Inter, todos com o mesmo espaçamento. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '<h[23]\b[^\n]*\btext-(xs|sm|base|lg|xl|2xl|3xl|4xl)\b' src | wc -l` devolve hoje `101` e deve devolver `2`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029, E049
-- Status: [ ]
+- Status: [x]
 
 <a id="e051"></a>
 
