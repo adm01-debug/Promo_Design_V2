@@ -71,7 +71,7 @@ const NotificationItem = ({
     exit={{ opacity: 0, x: -20 }}
     className="list-none"
   >
-    <button
+    <Button variant="ghost" size="icon-sm"
       type="button"
       data-testid={`notification-item-${notification.id}`}
       data-event-type={notification.eventType}
@@ -144,7 +144,7 @@ const NotificationItem = ({
           />
         )}
       </div>
-    </button>
+    </Button>
   </motion.li>
 );
 
@@ -237,10 +237,9 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
   return (
     <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
       <PopoverTrigger asChild>
-        <button
+        <Button variant="ghost" size="icon-sm"
           aria-label={rotuloSino}
           title={rotuloSino}
-          className="inline-flex items-center justify-center p-2 h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <span className="relative">
             <Bell className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
@@ -255,7 +254,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
               </motion.span>
             )}
           </span>
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         align="end"
@@ -272,22 +271,20 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
           </h3>
           <div className="flex items-center gap-1">
             {unreadCount > 0 && (
-              <button
+              <Button variant="ghost" size="icon-sm"
                 onClick={markAllRead}
-                className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Marcar todas como lidas"
               >
                 <CheckCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </Button>
             )}
             {notifications.length > 0 && (
-              <button
+              <Button variant="ghost" size="icon-sm"
                 onClick={clearAll}
-                className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Limpar todas as notificações"
               >
                 <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -322,7 +319,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                   className="flex items-center justify-center py-2"
                   data-testid="notification-load-more-sentinel"
                 >
-                  <button
+                  <Button variant="ghost" size="icon-sm"
                     type="button"
                     onClick={() => void fetchNextPage()}
                     disabled={isFetchingNextPage}
@@ -337,7 +334,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                     ) : (
                       "Carregar mais"
                     )}
-                  </button>
+                  </Button>
                 </div>
               )}
             </>
