@@ -122,21 +122,21 @@ const MagicUpFavorites = () => {
                       <span>
                         <DownloadMenu imageUrl={item.imageUrl} fileName={`magicup-${item.id}`} />
                       </span>
-                      <Button
+                      <Button aria-label="Remover dos favoritos" title="Remover dos favoritos"
                         variant="ghost"
                         size="xs"
                         className="p-0 text-accent"
                         onClick={() => toggleFavorite(item.id)}
                       >
-                        <Heart className="w-4 h-4 fill-current" />
+<IND>  <Heart className="w-4 h-4 fill-current" aria-hidden="true" />
                       </Button>
-                      <Button
+                      <Button aria-label="Excluir imagem" title="Excluir imagem"
                         variant="ghost"
                         size="xs"
                         className="text-white p-0 hover:text-destructive"
                         onClick={() => handleDelete(item.id)}
                       >
-                        <Trash2 className="w-4 h-4 shrink-0" />
+<IND>  <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                       </Button>
                     </div>
                     <div className="pointer-events-none absolute top-2 left-2 z-10 flex gap-1">

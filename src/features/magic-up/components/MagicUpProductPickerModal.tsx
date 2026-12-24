@@ -130,6 +130,8 @@ const MagicUpProductPickerModal = ({
                 disabled={productPage === 0}
                 onClick={() => setProductPage((p) => p - 1)}
                 className="text-xs"
+                aria-label="Ir para página anterior"
+                title="Ir para página anterior"
               >
                 <ChevronLeft className="w-4 h-4 shrink-0" />
               </Button>
@@ -142,6 +144,8 @@ const MagicUpProductPickerModal = ({
                 disabled={productPage >= Math.ceil(totalProducts / 12) - 1}
                 onClick={() => setProductPage((p) => p + 1)}
                 className="text-xs"
+                aria-label="Ir para próxima página"
+                title="Ir para próxima página"
               >
                 <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
               </Button>

@@ -203,6 +203,8 @@ function RuleSection({
                   variant="ghost"
                   onClick={() => onDelete(r.id)}
                   data-testid={`audit-alert-rule-delete-${r.id}`}
+                  aria-label="Excluir regra"
+                  title="Excluir regra"
                 >
                   <Trash2 className="h-4.5 w-4.5" />
                 </Button>

@@ -370,6 +370,8 @@ const CharacterStudio = () => {
                       size="xs"
                       className="text-destructive gap-1"
                       onClick={() => deleteChar(atual.id)}
+                      aria-label="Excluir personagem"
+                      title="Excluir personagem"
                     >
                       <Trash2 className="w-4.5 h-4.5" />
                     </Button>

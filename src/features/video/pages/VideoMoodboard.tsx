@@ -328,6 +328,8 @@ const VideoMoodboard = () => {
                 variant="outline"
                 onClick={addKeyword}
                 disabled={!newKeyword.trim()}
+                aria-label="Adicionar palavra-chave"
+                title="Adicionar palavra-chave"
               >
                 <Plus className="w-4.5 h-4.5" />
               </Button>

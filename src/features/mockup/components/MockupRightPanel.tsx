@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import { FormField } from "@/components/FormField";
 import { PERSPECTIVE_PRESETS } from "@/features/mockup";
 import type {
   DbProduct,

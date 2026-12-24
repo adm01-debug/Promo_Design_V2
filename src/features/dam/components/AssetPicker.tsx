@@ -274,6 +274,8 @@ export function AssetPicker(props: AssetPickerProps) {
               size="sm"
               className="rounded-none h-9"
               onClick={() => setView("grid")}
+              aria-label="Ver em grade"
+              title="Ver em grade"
             >
               <LayoutGrid className="w-4 h-4 shrink-0" />
             </Button>
@@ -282,6 +284,8 @@ export function AssetPicker(props: AssetPickerProps) {
               size="sm"
               className="rounded-none h-9"
               onClick={() => setView("list")}
+              aria-label="Ver em lista"
+              title="Ver em lista"
             >
               <List className="w-4 h-4 shrink-0" />
             </Button>

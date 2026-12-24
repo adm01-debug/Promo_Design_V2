@@ -134,8 +134,8 @@ export function LongRunningTxnsPanel() {
               className="w-20 h-9"
             />
           </div>
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
-            <RefreshCcw className="h-4 w-4 shrink-0" />
+          <Button aria-label="Atualizar" title="Atualizar" variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
+<IND>  <RefreshCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Button>
         </div>
       </div>
