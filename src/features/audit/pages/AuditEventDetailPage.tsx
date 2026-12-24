@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useOrganizations, useOrgMembers } from "@/hooks/use-organization";
 import { type AuditAction, useAuditEvent, useAuditRecordHistory } from "../hooks/use-audit-log";
 import { AuditDiffView } from "../components/AuditDiffView";
@@ -36,13 +36,12 @@ function MetaRow({
   mono?: boolean;
   truncate?: boolean;
 }) {
-  const { toast } = useToast();
   const display = value ?? "—";
   const copy = async () => {
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      toast({ title: "Copiado", description: value });
+      toast("Copiado", { description: value })
     } catch {
       /* noop */
     }
@@ -78,13 +77,12 @@ function MetaRow({
 }
 
 function JsonBlock({ title, value }: { title: string; value: unknown }) {
-  const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const json = JSON.stringify(value ?? null, null, 2);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(json);
-      toast({ title: "JSON copiado", description: title });
+      toast("JSON copiado", { description: title })
     } catch {
       /* noop */
     }

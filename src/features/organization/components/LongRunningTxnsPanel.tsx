@@ -17,7 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Loader2, RefreshCcw, Skull, Timer, AlertTriangle } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -86,18 +86,11 @@ export function LongRunningTxnsPanel() {
       });
       if (err) throw err;
       const okRes = res;
-      toast({
-        title: okRes?.ok ? "Backend encerrado" : "Falha ao encerrar",
-        description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s`,
-      });
+      toast(okRes?.ok ? "Backend encerrado" : "Falha ao encerrar", { description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s` })
       setReason("");
       await refetch();
     } catch (e) {
-      toast({
-        title: "Erro ao encerrar",
-        description: e instanceof Error ? e.message : String(e),
-        variant: "destructive",
-      });
+      toast.error("Erro ao encerrar", { description: e instanceof Error ? e.message : String(e) })
     } finally {
       setTerminatingPid(null);
     }

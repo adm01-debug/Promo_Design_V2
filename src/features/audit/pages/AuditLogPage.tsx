@@ -29,7 +29,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   type AuditAction,
   type AuditEntry,
@@ -58,7 +58,6 @@ const AuditLogPage = () => {
   const { user } = useAuth();
   const { members } = useOrgMembers(currentOrgId);
   const { data: tables = [] } = useAuditDistinctTables(currentOrgId);
-  const { toast } = useToast();
 
   const {
     filterState,
@@ -169,7 +168,7 @@ const AuditLogPage = () => {
   const copyId = async (id: string) => {
     try {
       await navigator.clipboard.writeText(id);
-      toast({ title: "ID copiado", description: id });
+      toast("ID copiado", { description: id })
     } catch {
       /* noop */
     }

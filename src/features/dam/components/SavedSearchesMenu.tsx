@@ -32,7 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useAuth } from "@/hooks/use-auth";
 import {
@@ -81,7 +81,6 @@ function diffFilters(a: SavedFiltersPayload, b: SavedFiltersPayload): string[] {
 export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const { currentOrgId } = useOrganizations();
   const { user } = useAuth();
-  const { toast } = useToast();
   const { items, isLoading, create, update, remove } = useSavedSearches(
     currentOrgId,
     user?.id ?? null,
@@ -113,13 +112,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast({ title: "Filtros exportados", description: "JSON baixado com sucesso." });
+      toast("Filtros exportados", { description: "JSON baixado com sucesso." })
     } catch (e) {
-      toast({
-        title: "Erro ao exportar",
-        description: (e as Error).message,
-        variant: "destructive",
-      });
+      toast.error("Erro ao exportar", { description: (e as Error).message })
     }
   };
 
@@ -130,13 +125,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       const raw = json?.filters ?? json;
       const parsed = migrateSavedFilters(raw);
       onApply(parsed);
-      toast({ title: "Filtros importados", description: "Snapshot aplicado." });
+      toast("Filtros importados", { description: "Snapshot aplicado." })
     } catch (e) {
-      toast({
-        title: "Arquivo inválido",
-        description: (e as Error).message ?? "JSON não corresponde ao formato esperado.",
-        variant: "destructive",
-      });
+      toast.error("Arquivo inválido", { description: (e as Error).message ?? "JSON não corresponde ao formato esperado." })
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
@@ -166,36 +157,24 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const handleSave = async () => {
     const trimmed = name.trim();
     if (trimmed.length < 2) {
-      toast({
-        title: "Nome muito curto",
-        description: "Use pelo menos 2 caracteres.",
-        variant: "destructive",
-      });
+      toast.error("Nome muito curto", { description: "Use pelo menos 2 caracteres." })
       return;
     }
     if (items.length >= SAVED_SEARCH_LIMIT) {
-      toast({
-        title: "Limite atingido",
-        description: `Máximo de ${SAVED_SEARCH_LIMIT} filtros salvos.`,
-        variant: "destructive",
-      });
+      toast.error("Limite atingido", { description: `Máximo de ${SAVED_SEARCH_LIMIT} filtros salvos.` })
       return;
     }
     if (items.some((s) => s.name.toLowerCase() === trimmed.toLowerCase())) {
-      toast({
-        title: "Nome duplicado",
-        description: "Já existe um filtro com esse nome.",
-        variant: "destructive",
-      });
+      toast.error("Nome duplicado", { description: "Já existe um filtro com esse nome." })
       return;
     }
     try {
       await create.mutateAsync({ name: trimmed, filters: currentFilters });
-      toast({ title: "Filtros salvos", description: `"${trimmed}" foi adicionado.` });
+      toast("Filtros salvos", { description: `"${trimmed}" foi adicionado.` })
       setName("");
       setSaveOpen(false);
     } catch (e) {
-      toast({ title: "Erro ao salvar", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro ao salvar", { description: (e as Error).message })
     }
   };
 
@@ -203,31 +182,27 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     const trimmed = renameValue.trim();
     if (trimmed.length < 2) return;
     if (items.some((s) => s.id !== id && s.name.toLowerCase() === trimmed.toLowerCase())) {
-      toast({ title: "Nome duplicado", variant: "destructive" });
+      toast.error("Nome duplicado")
       return;
     }
     try {
       await update.mutateAsync({ id, patch: { name: trimmed } });
-      toast({ title: "Renomeado" });
+      toast("Renomeado")
       setRenameId(null);
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message })
     }
   };
 
   const handleTogglePin = async (s: SavedSearch) => {
     if (!s.is_pinned && pinnedCount >= PINNED_LIMIT) {
-      toast({
-        title: "Limite de fixados",
-        description: `Máximo de ${PINNED_LIMIT} filtros fixados.`,
-        variant: "destructive",
-      });
+      toast.error("Limite de fixados", { description: `Máximo de ${PINNED_LIMIT} filtros fixados.` })
       return;
     }
     try {
       await update.mutateAsync({ id: s.id, patch: { is_pinned: !s.is_pinned } });
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message })
     }
   };
 
@@ -256,7 +231,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
         },
       });
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message })
     }
   };
 

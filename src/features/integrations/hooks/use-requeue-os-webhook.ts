@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { parseResponse } from "@/lib/parse-response";
 
 const requeueOsWebhookSchema = z.object({
@@ -25,7 +25,6 @@ const ERROR_MESSAGES: Record<string, string> = {
  */
 export function useRequeueOsWebhook() {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async (eventId: string): Promise<RequeueOsWebhookResult> => {
@@ -38,18 +37,11 @@ export function useRequeueOsWebhook() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["os-webhook-queue"] });
-      toast({
-        title: "Evento reprocessado",
-        description: "O evento voltou para a fila e será enviado no próximo ciclo.",
-      });
+      toast("Evento reprocessado", { description: "O evento voltou para a fila e será enviado no próximo ciclo." })
     },
     onError: (error: Error) => {
       const known = Object.entries(ERROR_MESSAGES).find(([code]) => error.message.includes(code));
-      toast({
-        title: "Falha ao reprocessar",
-        description: known?.[1] ?? "Não foi possível reprocessar o evento.",
-        variant: "destructive",
-      });
+      toast.error("Falha ao reprocessar", { description: known?.[1] ?? "Não foi possível reprocessar o evento." })
     },
   });
 }

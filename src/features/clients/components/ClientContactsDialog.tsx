@@ -22,7 +22,7 @@ import {
   Trash2,
   UserRound,
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   useClientContacts,
   type ClientContact,
@@ -67,7 +67,6 @@ const ClientContactsDialog = ({
     setPrimary,
     deleteContact,
   } = useClientContacts(client?.id ?? null, organizationId);
-  const { toast } = useToast();
   const [draft, setDraft] = useState<ClientContactInput>(emptyDraft);
   const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -96,16 +95,16 @@ const ClientContactsDialog = ({
 
   const handleSubmit = async () => {
     if (!draft.name.trim()) {
-      toast({ title: "Nome obrigatório", variant: "destructive" });
+      toast.error("Nome obrigatório")
       return;
     }
     try {
       if (editingId) await updateContact.mutateAsync({ id: editingId, patch: draft });
       else await addContact.mutateAsync(draft);
-      toast({ title: editingId ? "Contato atualizado" : "Contato adicionado" });
+      toast(editingId ? "Contato atualizado" : "Contato adicionado")
       resetDraft();
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message })
     }
   };
 
@@ -114,18 +113,18 @@ const ClientContactsDialog = ({
     try {
       await deleteContact.mutateAsync(id);
       if (editingId === id) resetDraft();
-      toast({ title: "Contato excluído" });
+      toast("Contato excluído")
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message })
     }
   };
 
   const handleSetPrimary = async (id: string) => {
     try {
       await setPrimary.mutateAsync(id);
-      toast({ title: "Contato principal atualizado" });
+      toast("Contato principal atualizado")
     } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro", { description: (e as Error).message })
     }
   };
 

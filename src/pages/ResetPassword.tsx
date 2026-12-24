@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { motion } from "framer-motion";
 import { Lock, Loader2, CheckCircle, Layers } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import PasswordStrength from "@/components/PasswordStrength";
 
@@ -13,7 +13,6 @@ const ResetPassword = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const { toast } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -47,11 +46,7 @@ const ResetPassword = () => {
         description =
           "Senha muito fraca. Use pelo menos 10 caracteres, com letras maiúsculas, números e símbolos.";
       }
-      toast({
-        title: "Senha não aceita",
-        description,
-        variant: "destructive",
-      });
+      toast.error("Senha não aceita")
     } finally {
       setLoading(false);
     }

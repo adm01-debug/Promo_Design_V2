@@ -33,7 +33,7 @@ import {
   Clock,
   Loader2,
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useOrganizationInvites } from "../hooks/use-invites";
 import { AiUsagePanel } from "../components/AiUsagePanel";
 import { MaintenancePanel } from "../components/MaintenancePanel";
@@ -61,7 +61,6 @@ const OrganizationPage = () => {
     useOrganizations();
   const { members, updateRole, removeMember } = useOrgMembers(currentOrgId);
   const { invites, createInvite, deleteInvite } = useOrganizationInvites(currentOrgId);
-  const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [newName, setNewName] = useState("");
@@ -72,11 +71,11 @@ const OrganizationPage = () => {
     if (!newName.trim()) return;
     try {
       await createOrg.mutateAsync(newName.trim());
-      toast({ title: "Organização criada", description: newName });
+      toast("Organização criada", { description: newName })
       setOpen(false);
       setNewName("");
     } catch (e) {
-      toast({ title: "Erro ao criar", description: (e as Error).message, variant: "destructive" });
+      toast.error("Erro ao criar", { description: (e as Error).message })
     }
   };
 

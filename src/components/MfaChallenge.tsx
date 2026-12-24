@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { Shield, Loader2, ArrowLeft } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
@@ -14,7 +14,6 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { toast } = useToast();
 
   const handleVerify = async () => {
     if (code.length < 6) return;
@@ -42,10 +41,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
 
       if (verify.error) throw verify.error;
 
-      toast({
-        title: "Sucesso",
-        description: "Autenticação MFA concluída.",
-      });
+      toast("Sucesso", { description: "Autenticação MFA concluída." })
       onSuccess();
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Erro desconhecido";

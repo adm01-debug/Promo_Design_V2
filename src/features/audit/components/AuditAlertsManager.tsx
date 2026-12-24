@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   useAuditAlertRules,
   useDeleteAuditAlertRule,
@@ -39,7 +39,6 @@ export function AuditAlertsManager({
   members,
   prefill,
 }: Props) {
-  const { toast } = useToast();
   const { data: rules = [], isLoading } = useAuditAlertRules(organizationId);
   const update = useUpdateAuditAlertRule();
   const remove = useDeleteAuditAlertRule();
@@ -52,24 +51,16 @@ export function AuditAlertsManager({
     try {
       await update.mutateAsync({ id: rule.id, patch: { is_active: value } });
     } catch (err) {
-      toast({
-        title: "Erro ao alterar regra",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error("Erro ao alterar regra", { description: (err as Error).message })
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       await remove.mutateAsync(id);
-      toast({ title: "Regra removida" });
+      toast("Regra removida")
     } catch (err) {
-      toast({
-        title: "Erro ao remover",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error("Erro ao remover", { description: (err as Error).message })
     }
   };
 

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layers, Mail, Lock, Loader2, Eye, EyeOff, Shield, Sparkles } from "lucide-react";
 
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
 import { Navigate, useNavigate } from "react-router-dom";
 import AuthLeftPanel from "@/components/AuthLeftPanel";
@@ -34,7 +34,6 @@ const Auth = () => {
   };
   const [loading, setLoading] = useState(false);
   const [touched, setTouched] = useState<{ email?: boolean; password?: boolean }>({});
-  const { toast } = useToast();
 
   const emailError = useMemo(() => {
     if (!touched.email || !email) return "";
@@ -57,10 +56,7 @@ const Auth = () => {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast({
-          title: "E-mail enviado",
-          description: "Verifique sua caixa de entrada para redefinir a senha.",
-        });
+        toast("E-mail enviado", { description: "Verifique sua caixa de entrada para redefinir a senha." })
         setMode("login");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -72,11 +68,7 @@ const Auth = () => {
         }
       }
     } catch (error: unknown) {
-      toast({
-        title: "Erro",
-        description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente.",
-        variant: "destructive",
-      });
+      toast.error("Erro", { description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente." })
     } finally {
       setLoading(false);
     }
@@ -301,11 +293,7 @@ const Auth = () => {
                             redirect_uri: window.location.origin,
                           });
                           if (error)
-                            toast({
-                              title: "Erro",
-                              description: String(error),
-                              variant: "destructive",
-                            });
+                            toast.error("Erro", { description: String(error) })
                         }}
                       >
                         <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" aria-hidden="true">
@@ -338,11 +326,7 @@ const Auth = () => {
                             redirect_uri: window.location.origin,
                           });
                           if (error)
-                            toast({
-                              title: "Erro",
-                              description: String(error),
-                              variant: "destructive",
-                            });
+                            toast.error("Erro", { description: String(error) })
                         }}
                       >
                         <svg

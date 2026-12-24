@@ -1113,7 +1113,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 1366×768, toda janela mede 448, 672 ou 1024 px de largura e no máximo 653 px de altura, com rolagem interna; a 375 px sobra 16 px de cada lado; o botão de fechar mede 32×32 px e é lido "Fechar"; o comando devolve 0 Comando: `rg -U --multiline-dotall -o '<DialogContent\b(?:=\x3e|[^\x3e])*?\bmax-w-' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | grep -c '<DialogContent'` devolve hoje `24` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e067"></a>
 
