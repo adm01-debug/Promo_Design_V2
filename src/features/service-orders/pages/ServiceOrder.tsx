@@ -566,7 +566,12 @@ const ServiceOrder = () => {
             <SectionTitle icon={FileText} title="Informações da OS" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <FormField id="os-n-da-os" label="Nº da OS">
-                <Input id="os-n-da-os" value={form.osNumber} readOnly className="font-mono bg-muted/50" />
+                <Input
+                  id="os-n-da-os"
+                  value={form.osNumber}
+                  readOnly
+                  className="font-mono bg-muted/50"
+                />
               </FormField>
               <FormField id="os-data-de-solicita-o" label="Data de Solicitação">
                 <Input
@@ -577,14 +582,16 @@ const ServiceOrder = () => {
                 />
               </FormField>
               <FormField id="os-data-de-entrega" label="Data de Entrega">
-                <Input id="os-data-de-entrega"
+                <Input
+                  id="os-data-de-entrega"
                   type="date"
                   value={form.deliveryDate}
                   onChange={(e) => update("deliveryDate", e.target.value)}
                 />
               </FormField>
               <FormField id="os-identifica-o-caixa" label="Identificação Caixa">
-                <Input id="os-identifica-o-caixa"
+                <Input
+                  id="os-identifica-o-caixa"
                   placeholder="___/___"
                   value={form.identificacaoCaixa}
                   onChange={(e) => update("identificacaoCaixa", e.target.value)}
@@ -608,21 +615,24 @@ const ServiceOrder = () => {
                 />
               </FormField>
               <FormField id="os-empresa" label="Empresa">
-                <Input id="os-empresa"
+                <Input
+                  id="os-empresa"
                   placeholder="Empresa LTDA"
                   value={form.clientCompany}
                   onChange={(e) => update("clientCompany", e.target.value)}
                 />
               </FormField>
               <FormField id="os-telefone" label="Telefone">
-                <Input id="os-telefone"
+                <Input
+                  id="os-telefone"
                   placeholder="(11) 99999-9999"
                   value={form.clientPhone}
                   onChange={(e) => update("clientPhone", e.target.value)}
                 />
               </FormField>
               <FormField id="os-e-mail" label="E-mail">
-                <Input id="os-e-mail"
+                <Input
+                  id="os-e-mail"
                   type="email"
                   placeholder="contato@empresa.com"
                   value={form.clientEmail}
@@ -670,14 +680,16 @@ const ServiceOrder = () => {
                 />
               </FormField>
               <FormField id="os-material" label="Material">
-                <Input id="os-material"
+                <Input
+                  id="os-material"
                   placeholder="Plástico, Metal, Tecido..."
                   value={form.productMaterial}
                   onChange={(e) => update("productMaterial", e.target.value)}
                 />
               </FormField>
               <FormField id="os-cor-do-produto" label="Cor do Produto">
-                <Input id="os-cor-do-produto"
+                <Input
+                  id="os-cor-do-produto"
                   placeholder="Branco, Preto, Azul..."
                   value={form.productColors}
                   onChange={(e) => update("productColors", e.target.value)}
@@ -691,10 +703,12 @@ const ServiceOrder = () => {
             <SectionTitle icon={Palette} title="Especificações de Gravação" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField id="os-t-cnica-de-grava-o" label="Técnica de Gravação" required>
-                <Select id="os-t-cnica-de-grava-o" value={form.technique
-                aria-invalid={true}
-              > onValueChange={(v) => update("technique", v)}>
-                  <SelectTrigger className={errors.technique ? "border-destructive" : ""}>
+                <Select value={form.technique} onValueChange={(v) => update("technique", v)}>
+                  <SelectTrigger
+                    id="os-t-cnica-de-grava-o"
+                    aria-invalid={!!errors.technique || undefined}
+                    className={errors.technique ? "border-destructive" : ""}
+                  >
                     <SelectValue placeholder="Selecione..." />
                   </SelectTrigger>
                   <SelectContent>
@@ -707,28 +721,32 @@ const ServiceOrder = () => {
                 </Select>
               </FormField>
               <FormField id="os-detalhe-da-grava-o" label="Detalhe da Gravação">
-                <Input id="os-detalhe-da-grava-o"
+                <Input
+                  id="os-detalhe-da-grava-o"
                   placeholder="Gravação Laser Escuro, Serigrafia 2 cores..."
                   value={form.gravacaoDetalhe}
                   onChange={(e) => update("gravacaoDetalhe", e.target.value)}
                 />
               </FormField>
               <FormField id="os-rea-de-grava-o" label="Área de Gravação">
-                <Input id="os-rea-de-grava-o"
+                <Input
+                  id="os-rea-de-grava-o"
                   placeholder="Lado A, Frente, Tampa..."
                   value={form.areaName}
                   onChange={(e) => update("areaName", e.target.value)}
                 />
               </FormField>
               <FormField id="os-formato-da-rea" label="Formato da Área">
-                <Input id="os-formato-da-rea"
+                <Input
+                  id="os-formato-da-rea"
                   placeholder="Retangular, Circular..."
                   value={form.areaShape}
                   onChange={(e) => update("areaShape", e.target.value)}
                 />
               </FormField>
               <FormField id="os-largura-cm" label="Largura (cm)">
-                <Input id="os-largura-cm"
+                <Input
+                  id="os-largura-cm"
                   type="number"
                   step="0.1"
                   value={form.areaWidth}
@@ -737,7 +755,8 @@ const ServiceOrder = () => {
                 />
               </FormField>
               <FormField id="os-altura-cm" label="Altura (cm)">
-                <Input id="os-altura-cm"
+                <Input
+                  id="os-altura-cm"
                   type="number"
                   step="0.1"
                   value={form.areaHeight}
@@ -746,14 +765,16 @@ const ServiceOrder = () => {
                 />
               </FormField>
               <FormField id="os-cores-da-arte-pantone" label="Cores da Arte (Pantone)">
-                <Input id="os-cores-da-arte-pantone"
+                <Input
+                  id="os-cores-da-arte-pantone"
                   placeholder="Pantone 186C, Pantone 300C..."
                   value={form.artColors}
                   onChange={(e) => update("artColors", e.target.value)}
                 />
               </FormField>
               <FormField id="os-resolu-o-dpi" label="Resolução (DPI)">
-                <Input id="os-resolu-o-dpi"
+                <Input
+                  id="os-resolu-o-dpi"
                   type="number"
                   value={form.artDpi}
                   onChange={(e) => update("artDpi", e.target.value)}
@@ -781,18 +802,20 @@ const ServiceOrder = () => {
             <SectionTitle icon={Hash} title="Produção" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField id="os-quantidade-pe-as" label="Quantidade (peças)" required>
-                <Input id="os-quantidade-pe-as"
+                <Input
+                  id="os-quantidade-pe-as"
                   type="number"
                   min="1"
                   placeholder="500"
-                  value={form.quantity
-                  value={form.                  }
-                  onChange={(e) => update("                  ", e.target.value)}
-                  className={}
+                  value={form.quantity}
+                  onChange={(e) => update("quantity", e.target.value)}
+                  aria-invalid={!!errors.quantity || undefined}
+                  className={`font-mono ${errors.quantity ? "border-destructive" : ""}`}
                 />
               </FormField>
               <FormField id="os-qtd-compra" label="Qtd. Compra">
-                <Input id="os-qtd-compra"
+                <Input
+                  id="os-qtd-compra"
                   type="number"
                   min="1"
                   placeholder="Igual à quantidade"
@@ -801,8 +824,12 @@ const ServiceOrder = () => {
                   className="font-mono"
                 />
               </FormField>
-              <FormField id="os-qtd-liberada-para-personaliza-o" label="Qtd. Liberada para Personalização">
-                <Input id="os-qtd-liberada-para-personaliza-o"
+              <FormField
+                id="os-qtd-liberada-para-personaliza-o"
+                label="Qtd. Liberada para Personalização"
+              >
+                <Input
+                  id="os-qtd-liberada-para-personaliza-o"
                   type="number"
                   min="1"
                   placeholder="Igual à quantidade"
@@ -814,19 +841,22 @@ const ServiceOrder = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-border">
               <FormField id="os-material-de-evento" label="Material de Evento?">
-                <Switch id="os-material-de-evento"
+                <Switch
+                  id="os-material-de-evento"
                   checked={form.materialEvento}
                   onCheckedChange={(v) => update("materialEvento", v)}
                 />
               </FormField>
               <FormField id="os-aprovar-1-pe-a" label="Aprovar 1ª Peça?">
-                <Switch id="os-aprovar-1-pe-a"
+                <Switch
+                  id="os-aprovar-1-pe-a"
                   checked={form.aprovarPrimeiraPeca}
                   onCheckedChange={(v) => update("aprovarPrimeiraPeca", v)}
                 />
               </FormField>
               <FormField id="os-faz-parte-de-kit" label="Faz Parte de Kit?">
-                <Switch id="os-faz-parte-de-kit"
+                <Switch
+                  id="os-faz-parte-de-kit"
                   checked={form.fazParteKit}
                   onCheckedChange={(v) => update("fazParteKit", v)}
                 />
