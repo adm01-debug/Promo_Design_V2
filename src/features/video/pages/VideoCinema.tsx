@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import {
   GRADING_PRESETS,
@@ -429,11 +430,10 @@ const VideoCinema = () => {
                       Barras cinematográficas
                     </span>
                   </div>
-                  <input
-                    type="checkbox"
+                  <Switch
                     checked={letterbox}
-                    onChange={(e) => setLetterbox(e.target.checked)}
-                    className="w-4 h-4 rounded border-border accent-primary"
+                    onCheckedChange={setLetterbox}
+                    aria-label="Letterbox 2.39:1"
                   />
                 </label>
                 <label className="flex items-center justify-between p-2.5 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
@@ -443,12 +443,7 @@ const VideoCinema = () => {
                       Textura analógica sutil
                     </span>
                   </div>
-                  <input
-                    type="checkbox"
-                    checked={grain}
-                    onChange={(e) => setGrain(e.target.checked)}
-                    className="w-4 h-4 rounded border-border accent-primary"
-                  />
+                  <Switch checked={grain} onCheckedChange={setGrain} aria-label="Film Grain" />
                 </label>
               </div>
             </section>

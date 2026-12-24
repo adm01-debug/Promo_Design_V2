@@ -7,6 +7,7 @@ import {
   groupMotionPresets,
   type MotionPreset,
 } from "@/features/video/lib/motion-presets";
+import { Input } from "@/components/ui/input";
 
 export interface MotionPresetPickerProps {
   /** Ids selecionados. */
@@ -69,13 +70,13 @@ export function MotionPresetPicker({
           className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
           aria-hidden
         />
-        <input
+        <Input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar movimento, lente ou ambiente..."
           aria-label="Buscar movimento cinematográfico"
-          className="w-full rounded-lg border border-border bg-surface-2 py-2 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+          className="pl-8"
         />
       </div>
 

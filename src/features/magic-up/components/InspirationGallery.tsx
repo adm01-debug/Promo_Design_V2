@@ -4,6 +4,7 @@ import { Lightbulb, Copy, Send, Search } from "lucide-react";
 import { INSPIRATION_GALLERY } from "@/features/magic-up";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface Props {
   onUsePrompt: (prompt: string) => void;
@@ -37,12 +38,12 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
       {/* Search */}
       <div className="relative">
         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground" />
-        <input
+        <Input
           type="text"
           placeholder="Buscar inspiração..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-8 pr-3 py-1.5 rounded-md bg-surface-2 border border-border text-caption text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+          className="pl-8"
         />
       </div>
 

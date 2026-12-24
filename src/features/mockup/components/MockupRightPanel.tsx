@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 import { PERSPECTIVE_PRESETS } from "@/features/mockup";
 import type {
   DbProduct,
@@ -379,12 +380,11 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-caption font-mono text-muted-foreground">Sombra</label>
-              <button
-                onClick={() => setShadowEnabled(!shadowEnabled)}
-                className={`px-2 py-1 rounded text-caption border transition-all ${shadowEnabled ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border"}`}
-              >
-                {shadowEnabled ? "On" : "Off"}
-              </button>
+              <Switch
+                checked={shadowEnabled}
+                onCheckedChange={setShadowEnabled}
+                aria-label="Sombra"
+              />
             </div>
             {shadowEnabled && (
               <div className="mt-1.5">

@@ -11,6 +11,7 @@ import MagicUpLeftPanel from "@/features/magic-up/components/MagicUpLeftPanel";
 import MagicUpProductPickerModal from "@/features/magic-up/components/MagicUpProductPickerModal";
 import MagicUpResultsGrid from "@/features/magic-up/components/MagicUpResultsGrid";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Textarea } from "@/components/ui/textarea";
 import { buildSmartPrompt } from "@/features/magic-up/lib/prompt-builder";
 
 const MagicUpGenerate = () => {
@@ -179,7 +180,7 @@ const MagicUpGenerate = () => {
           <div className="p-4 border-b border-border">
             <div className="flex gap-3">
               <div className="flex-1 min-w-0">
-                <textarea
+                <Textarea
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder={
@@ -187,7 +188,7 @@ const MagicUpGenerate = () => {
                       ? `Descreva detalhes extras para "${selectedProduct.name}" ou use o prompt inteligente...`
                       : "Descreva a imagem publicitária que você deseja gerar..."
                   }
-                  className="w-full h-28 px-4 py-3 rounded-xl bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary"
+                  className="h-28 resize-none"
                 />
                 <div className="mt-2 flex flex-wrap justify-end gap-2">
                   <Button

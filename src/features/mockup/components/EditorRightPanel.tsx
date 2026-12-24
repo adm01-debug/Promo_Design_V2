@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 import { PERSPECTIVE_PRESETS, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
@@ -594,22 +595,16 @@ const EditorRightPanel = () => {
           </div>
           <div className="flex items-center justify-between">
             <label className="text-caption font-mono text-muted-foreground">Textura</label>
-            <button
-              onClick={() => setShowTexture(!showTexture)}
-              className={`px-2 py-1 rounded text-caption border transition-all ${showTexture ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border"}`}
-            >
-              {showTexture ? "On" : "Off"}
-            </button>
+            <Switch checked={showTexture} onCheckedChange={setShowTexture} aria-label="Textura" />
           </div>
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-caption font-mono text-muted-foreground">Sombra</label>
-              <button
-                onClick={() => setShadowEnabled(!shadowEnabled)}
-                className={`px-2 py-1 rounded text-caption border transition-all ${shadowEnabled ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border"}`}
-              >
-                {shadowEnabled ? "On" : "Off"}
-              </button>
+              <Switch
+                checked={shadowEnabled}
+                onCheckedChange={setShadowEnabled}
+                aria-label="Sombra"
+              />
             </div>
             {shadowEnabled && (
               <div className="mt-1.5">
@@ -794,14 +789,11 @@ const EditorRightPanel = () => {
               <label className="text-caption font-mono text-muted-foreground uppercase">
                 Marca d'água
               </label>
-              <button
-                onClick={() =>
-                  setWatermarkConfig({ ...watermarkConfig, include: !watermarkConfig.include })
-                }
-                className={`px-2 py-1 rounded text-caption border transition-all ${watermarkConfig.include ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border"}`}
-              >
-                {watermarkConfig.include ? "Ativo" : "Off"}
-              </button>
+              <Switch
+                checked={watermarkConfig.include}
+                onCheckedChange={(v) => setWatermarkConfig({ ...watermarkConfig, include: v })}
+                aria-label="Incluir marca-d'água"
+              />
             </div>
 
             {watermarkConfig.include && (

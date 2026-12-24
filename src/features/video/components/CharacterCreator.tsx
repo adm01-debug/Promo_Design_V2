@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { Input } from "@/components/ui/input";
 
 interface CharacterCreatorProps {
   newName: string;
@@ -65,12 +66,11 @@ const CharacterCreator = ({
       <label className="text-caption font-mono text-muted-foreground uppercase tracking-wider block mb-2">
         Nome do Personagem
       </label>
-      <input
+      <Input
         type="text"
         placeholder="Ex: Ana — Embaixadora Premium"
         value={newName}
         onChange={(e) => setNewName(e.target.value)}
-        className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
       />
     </div>
     <div>
