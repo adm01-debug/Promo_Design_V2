@@ -14,15 +14,7 @@ import {
 } from "recharts";
 import type { CatalogProduct } from "@/features/catalog";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
-
-const CHART_COLORS = [
-  "hsl(190, 95%, 55%)",
-  "hsl(260, 60%, 60%)",
-  "hsl(330, 80%, 60%)",
-  "hsl(38, 92%, 50%)",
-  "hsl(152, 60%, 45%)",
-  "hsl(210, 65%, 55%)",
-];
+import { CHART_COLORS } from "@/lib/chart-colors";
 
 interface CatalogAnalyticsProps {
   products: CatalogProduct[];

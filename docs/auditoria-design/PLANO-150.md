@@ -2177,7 +2177,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0 (a linha da lista de arquivos fica fora dele, porque mantém o clique do mouse e abre pelo nome). A 1366 px, só com o teclado: Tab para em cada OS de /mockup/service-orders e de /mockup/service-dashboard, em cada cartão de /, /mockup/history, /magicup/history, /magicup/favorites, /dam (grade e lista), /video/characters e /video/history, com anel visível, e Enter abre o item. Dentro do cartão, os botões de favoritar, excluir e “…” continuam com a própria ação. O clique do mouse abre como hoje. Comando: `rg -U --pcre2 -c --no-filename '(?s)<(motion\.div|div|TableRow|Badge|Card)\b(?:(?!tabIndex|\x3e\s*\n).)*\bonClick(?:(?!tabIndex|\x3e\s*\n).)*\x3e\s*\n' src/components/ProjectCard.tsx src/components/MockupListItem.tsx src/features/service-orders/pages/ServiceOrderList.tsx src/features/service-orders/pages/ServiceOrderDashboard.tsx src/features/service-orders/components/ArtUploadField.tsx src/features/mockup/pages/MockupHistory.tsx src/features/mockup/pages/MockupEditor.tsx src/features/magic-up/pages/MagicUpHistory.tsx src/features/magic-up/pages/MagicUpFavorites.tsx src/features/magic-up/components/InspirationGallery.tsx src/features/dam/components/AssetCard.tsx src/features/dam/components/AssetUploadAutoSuggestions.tsx | awk '{s+=$1} END {print s+0}'` devolve hoje `14` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E040
-- Status: [ ]
+- Status: [x]
 
 <a id="e133"></a>
 

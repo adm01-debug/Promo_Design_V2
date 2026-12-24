@@ -45,6 +45,13 @@
 
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 8%;
+
+    --chart-1: var(--primary);
+    --chart-2: var(--secondary);
+    --chart-3: var(--accent);
+    --chart-4: var(--warning);
+    --chart-5: var(--success);
+    --chart-6: var(--info);
     --warning-text: 38 92% 50%;
 
     --border: 240 6% 18%;
@@ -131,6 +138,13 @@
 
     --warning: 38 92% 45%;
     --warning-foreground: 0 0% 8%;
+
+    --chart-1: var(--primary);
+    --chart-2: var(--secondary);
+    --chart-3: var(--accent);
+    --chart-4: 38 92% 40%;
+    --chart-5: var(--success);
+    --chart-6: var(--info);
     --warning-text: 38 92% 26%;
 
     --border: 240 6% 85%;
