@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useAssets, type Asset } from "../hooks/use-assets";
 import { toast } from "sonner";
+import { formatBytes } from "@/lib/format";
 import { useOrganizations } from "@/hooks/use-organization";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { AssetVersionHistory } from "./AssetVersionHistory";
@@ -71,7 +72,6 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
   if (!asset) return null;
 
   const isImage = (asset.mime_type ?? "").startsWith("image/");
-  const sizeKb = asset.file_size ? (asset.file_size / 1024).toFixed(1) : "—";
   const canEdit = can(["owner", "admin", "designer"]);
 
   return (
@@ -135,7 +135,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
               </div>
               <div>
                 <div className="text-xs text-muted-foreground">Tamanho</div>
-                <div>{sizeKb} KB</div>
+                <div>{formatBytes(asset.file_size)}</div>
               </div>
             </div>
 

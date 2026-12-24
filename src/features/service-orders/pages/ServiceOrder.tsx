@@ -57,6 +57,7 @@ import type { Asset } from "@/features/dam";
 import AssetVersionUpdateBanner from "@/features/service-orders/components/AssetVersionUpdateBanner";
 import StatusHistoryPanel from "@/features/service-orders/components/StatusHistoryPanel";
 import { ErrorLogger } from "@/lib/error-logger";
+import { maskPhone } from "@/lib/format";
 
 const ServiceOrder = () => {
   const [searchParams] = useSearchParams();
@@ -270,12 +271,6 @@ const ServiceOrder = () => {
     setArtPreviewUrl("");
     resolveArtSignedUrl(value).then((signed) => setArtPreviewUrl(signed ?? ""));
   }, [form.artFileDataUrl]);
-
-  const maskPhone = (v: string) => {
-    const numbers = v.replace(/\D/g, "");
-    if (numbers.length <= 10) return numbers.replace(/(\d{2})(\d{4})(\d{4})/, "($1) $2-$3");
-    return numbers.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
-  };
 
   const update = (field: keyof ServiceOrderData, value: string | boolean) => {
     let finalValue = value;

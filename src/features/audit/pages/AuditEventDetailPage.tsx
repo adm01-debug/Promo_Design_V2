@@ -314,7 +314,7 @@ const AuditEventDetailPage = () => {
                           {h.action}
                         </Badge>
                         <span className="text-sm tabular-nums">
-                          {format(new Date(h.created_at), "dd/MM/yy HH:mm:ss")}
+                          {format(new Date(h.created_at), "dd/MM/yyyy HH:mm:ss")}
                         </span>
                         <span className="text-xs text-muted-foreground font-mono truncate">
                           {(h.user_id ?? "").slice(0, 8)}…

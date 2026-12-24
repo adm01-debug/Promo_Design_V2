@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, Loader2, Trophy } from "lucide-react";
+import { formatBytes } from "@/lib/format";
 
 interface GrowthRow {
   table: string;
@@ -12,13 +13,6 @@ interface GrowthRow {
   current_rows: number;
   previous_rows: number | null;
   delta_rows: number | null;
-}
-
-function formatBytes(bytes: number): string {
-  if (!bytes) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(Math.abs(bytes)) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
 async function fetchGrowth(): Promise<GrowthRow[]> {

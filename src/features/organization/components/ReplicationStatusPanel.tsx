@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2, GitBranch, AlertCircle, Bell } from "lucide-react";
 import { toast } from "sonner";
+import { formatBytes } from "@/lib/format";
 
 interface Replica {
   pid: number;
@@ -42,15 +43,6 @@ interface ReplicationResult {
   slots: Slot[];
   wal: { current_wal_lsn: string; wal_insert_lsn: string };
   captured_at: string;
-}
-
-function fmtBytes(bytes: number | null): string {
-  if (bytes == null) return "—";
-  const abs = Math.abs(bytes);
-  if (abs < 1024) return `${bytes} B`;
-  if (abs < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (abs < 1073741824) return `${(bytes / 1048576).toFixed(1)} MB`;
-  return `${(bytes / 1073741824).toFixed(2)} GB`;
 }
 
 function statusVariant(s: string): "default" | "secondary" | "destructive" {
@@ -169,13 +161,13 @@ export function ReplicationStatusPanel() {
                           <td className="py-2 pr-3">{r.state ?? "—"}</td>
                           <td className="py-2 pr-3">{r.sync_state ?? "—"}</td>
                           <td className="py-2 pr-3">
-                            {fmtBytes(r.replay_lag_bytes)}{" "}
+                            {formatBytes(r.replay_lag_bytes)}{" "}
                             {r.replay_lag_ms != null && (
                               <span className="text-muted-foreground">({r.replay_lag_ms}ms)</span>
                             )}
                           </td>
-                          <td className="py-2 pr-3">{fmtBytes(r.flush_lag_bytes)}</td>
-                          <td className="py-2 pr-3">{fmtBytes(r.write_lag_bytes)}</td>
+                          <td className="py-2 pr-3">{formatBytes(r.flush_lag_bytes)}</td>
+                          <td className="py-2 pr-3">{formatBytes(r.write_lag_bytes)}</td>
                           <td className="py-2 pr-3">
                             <Badge variant={statusVariant(r.status)}>{r.status}</Badge>
                           </td>
@@ -211,7 +203,7 @@ export function ReplicationStatusPanel() {
                           <td className="py-2 pr-3 font-mono">{s.slot_name}</td>
                           <td className="py-2 pr-3">{s.slot_type}</td>
                           <td className="py-2 pr-3">{s.active ? "sim" : "não"}</td>
-                          <td className="py-2 pr-3">{fmtBytes(s.retained_bytes)}</td>
+                          <td className="py-2 pr-3">{formatBytes(s.retained_bytes)}</td>
                           <td className="py-2 pr-3">
                             <Badge variant={statusVariant(s.status)}>{s.status}</Badge>
                           </td>

@@ -537,7 +537,7 @@ const EditorRightPanel = () => {
                         {s.type === "placement" ? "Posição" : "Fundo"}
                       </span>
                       <span className="text-[8px] text-muted-foreground font-mono">
-                        {new Date(s.timestamp).toLocaleTimeString([], {
+                        {new Date(s.timestamp).toLocaleTimeString("pt-BR", {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}

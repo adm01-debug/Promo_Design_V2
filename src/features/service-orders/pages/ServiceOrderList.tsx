@@ -58,6 +58,7 @@ import {
 } from "@/features/service-orders";
 import { toast } from "sonner";
 import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOverlay";
+import { formatDateBr, formatNumberBr } from "@/lib/format";
 import {
   buildServiceOrderListParams,
   parseServiceOrderListParams,
@@ -561,8 +562,8 @@ const ServiceOrderList = () => {
                               <Calendar className="w-3 h-3" />
                               Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}
                             </span>
-                            {order.deliveryDate && <span>Entrega: {order.deliveryDate}</span>}
-                            {order.quantity && <span>Qtd: {order.quantity}</span>}
+                            {order.deliveryDate && <span>Entrega: {formatDateBr(order.deliveryDate)}</span>}
+                            {order.quantity && <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>}
                           </div>
                         </div>
 

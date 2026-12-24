@@ -8,6 +8,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AssetThumbnail } from "./AssetThumbnail";
+import { formatBytes } from "@/lib/format";
 import type { Asset } from "../hooks/use-assets";
 import type { Client } from "@/features/clients/hooks/use-clients";
 import { ScanText, ArchiveRestore, ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
@@ -26,12 +27,6 @@ interface AssetListViewProps {
   onToggleSizeSort?: () => void;
 }
 
-function formatBytes(bytes: number | null | undefined): string {
-  if (!bytes || bytes <= 0) return "—";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
 
 export function AssetListView({
   assets,
