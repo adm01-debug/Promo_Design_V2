@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useServiceOrders, STATUS_CONFIG, type OsStatus } from "@/features/service-orders";
 import { computeDashboardMetrics } from "@/features/service-orders/lib/dashboard-metrics";
@@ -167,18 +167,21 @@ const ServiceOrderDashboard = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className="relative overflow-hidden rounded-xl border border-border bg-card p-4 cursor-pointer hover:border-primary/40 transition-colors"
-                onClick={() => navigate("/mockup/service-orders")}
               >
-                <div
-                  className={`absolute top-0 right-0 w-20 h-20 rounded-bl-full ${cfg.bg} opacity-50`}
-                />
-                <div className={`${cfg.color} mb-2`}>{icon}</div>
-                <p className="text-3xl font-semibold text-foreground">{metrics.byStatus[key]}</p>
-                <p className="text-xs text-muted-foreground mt-1 inline-flex items-center">
-                  {cfg.icon && <cfg.icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />}
-                  {cfg.label}
-                </p>
+                <Link
+                  to="/mockup/service-orders"
+                  className="group relative block overflow-hidden rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div
+                    className={`absolute top-0 right-0 w-20 h-20 rounded-bl-full ${cfg.bg} opacity-50`}
+                  />
+                  <div className={`${cfg.color} mb-2`}>{icon}</div>
+                  <p className="text-3xl font-semibold text-foreground">{metrics.byStatus[key]}</p>
+                  <p className="mt-1 inline-flex items-center text-xs text-muted-foreground">
+                    {cfg.icon && <cfg.icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />}
+                    {cfg.label}
+                  </p>
+                </Link>
               </motion.div>
             );
           })}
@@ -207,10 +210,10 @@ const ServiceOrderDashboard = () => {
             ) : (
               <div className="space-y-2">
                 {metrics.overdue.slice(0, showAllOverdue ? undefined : 5).map((o) => (
-                  <div
+                  <Link
                     key={o.id}
-                    className="flex items-center justify-between bg-destructive/10 rounded-lg px-3 py-2 cursor-pointer hover:bg-destructive/15 transition-colors"
-                    onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
+                    to={`/mockup/service-order?edit=${o.id}`}
+                    className="flex items-center justify-between rounded-lg bg-destructive/10 px-3 py-2 transition-colors hover:bg-destructive/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div>
                       <p className="text-xs font-semibold text-foreground">{o.productName}</p>
@@ -218,7 +221,7 @@ const ServiceOrderDashboard = () => {
                         {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
                       </p>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
@@ -262,10 +265,10 @@ const ServiceOrderDashboard = () => {
                   (o) => {
                     const cfg = STATUS_CONFIG[o.status] ?? STATUS_CONFIG.aberta;
                     return (
-                      <div
+                      <Link
                         key={o.id}
-                        className="flex items-center justify-between bg-muted/30 rounded-lg px-3 py-2 cursor-pointer hover:bg-muted/50 transition-colors"
-                        onClick={() => navigate(`/mockup/service-order?edit=${o.id}`)}
+                        to={`/mockup/service-order?edit=${o.id}`}
+                        className="flex items-center justify-between rounded-lg bg-muted/30 px-3 py-2 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <div className="flex-1 min-w-0">
                           <p
@@ -283,7 +286,7 @@ const ServiceOrderDashboard = () => {
                         >
                           {cfg.label}
                         </span>
-                      </div>
+                      </Link>
                     );
                   },
                 )}

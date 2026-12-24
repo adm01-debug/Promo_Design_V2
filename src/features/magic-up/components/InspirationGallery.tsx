@@ -62,8 +62,17 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.03 }}
-            className="rounded-lg border border-border bg-surface-2 p-2 hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] group cursor-pointer"
+            className="group relative cursor-pointer rounded-lg border border-border bg-surface-2 p-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:border-primary/40"
+            role="button"
+            tabIndex={0}
+            aria-label={`Usar prompt: ${item.prompt.slice(0, 60)}`}
             onClick={() => onUsePrompt(item.prompt)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onUsePrompt(item.prompt);
+              }
+            }}
           >
             <div className="text-2xl text-center mb-1.5">{item.thumbnail}</div>
             <p className="text-caption text-muted-foreground line-clamp-3 leading-relaxed mb-2">
@@ -71,17 +80,13 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
             </p>
             <div className="flex gap-1">
               <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onUsePrompt(item.prompt);
-                }}
+                onClick={() => onUsePrompt(item.prompt)}
                 className="flex-1 flex items-center justify-center gap-1 h-8 px-1.5 rounded bg-primary/10 text-primary text-caption hover:bg-primary/20 transition-colors"
               >
                 <Send className="w-4 h-4 shrink-0" /> Usar
               </button>
               <button
-                onClick={(e) => {
-                  e.stopPropagation();
+                onClick={() => {
                   navigator.clipboard.writeText(item.prompt);
                   toast.success("Prompt copiado!");
                 }}
