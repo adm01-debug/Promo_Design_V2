@@ -21,7 +21,7 @@ import {
 import { useAssetUpload } from "../hooks/use-asset-upload";
 import { useAssets, type Asset, type AssetType } from "../hooks/use-assets";
 import { useClients } from "@/features/clients/hooks/use-clients";
-import { Upload, History, Loader2 } from "lucide-react";
+import { Upload, History } from "lucide-react";
 import { toast } from "sonner";
 import { TagChipsInput } from "./TagChipsInput";
 import { TagCounter } from "@/components/ui/tag-counter";
