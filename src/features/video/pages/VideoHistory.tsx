@@ -58,7 +58,7 @@ const VideoHistory = () => {
             <p className="text-xs text-muted-foreground">Total de Vídeos</p>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
+            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
               <TrendingUp className="w-4.5 h-4.5 text-primary" /> Atividade
             </h3>
             <div className="h-[80px] flex items-end gap-1">
@@ -73,7 +73,7 @@ const VideoHistory = () => {
             </div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
+            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
               <Film className="w-4.5 h-4.5 text-primary" /> Por Formato
             </h3>
             <div className="h-[80px]">
@@ -188,7 +188,7 @@ const VideoHistory = () => {
                   <button
                     onClick={() => deleteVideo.mutate(video.id)}
                     aria-label={`Apagar ${video.name}`}
-                    className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-1.5 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
+                    className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-2 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
                   >
                     <Trash2 className="w-4.5 h-4.5" />
                   </button>
@@ -205,7 +205,7 @@ const VideoHistory = () => {
                     </button>
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">
-                    <span className="text-caption bg-surface-2 px-1.5 py-0.5 rounded border border-border">
+                    <span className="text-caption bg-surface-2 px-2 py-0.5 rounded border border-border">
                       {video.aspect_ratio}
                     </span>
                     <span className="text-caption">·</span>

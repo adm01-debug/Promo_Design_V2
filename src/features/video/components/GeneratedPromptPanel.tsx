@@ -34,7 +34,7 @@ export function GeneratedPromptPanel({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
+        <p className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
           <Wand2 className="h-4.5 w-4.5 text-primary" aria-hidden />
           Prompt gerado
         </p>

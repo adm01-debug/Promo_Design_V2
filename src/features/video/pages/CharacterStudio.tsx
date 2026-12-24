@@ -197,7 +197,7 @@ const CharacterStudio = () => {
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
-        <div className="flex items-center gap-1.5 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <User className="w-5 h-5 text-primary" />
           <h1 className="text-title-sm font-display font-semibold text-foreground">
             Character Studio
@@ -210,7 +210,7 @@ const CharacterStudio = () => {
           <span className="text-caption text-muted-foreground">
             {characters.length} {characters.length === 1 ? "personagem" : "personagens"}
           </span>
-          <Button size="sm" className="text-xs gap-1.5 h-8" onClick={() => setIsCreating(true)}>
+          <Button size="sm" className="text-xs gap-2 h-8" onClick={() => setIsCreating(true)}>
             <Plus className="w-4.5 h-4.5" /> Novo Personagem
           </Button>
         </div>
@@ -226,7 +226,7 @@ const CharacterStudio = () => {
               placeholder="Buscar personagens..."
             />
           </div>
-          <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
+          <div className="flex-1 overflow-y-auto p-2 space-y-2">
             {filteredChars.map((char) => (
               <motion.div
                 key={char.id}
@@ -282,11 +282,11 @@ const CharacterStudio = () => {
                     <span className="text-caption text-primary ">
                       {CHARACTER_STYLES.find((s) => s.id === char.style)?.label}
                     </span>
-                    <div className="flex gap-1 mt-1.5 flex-wrap">
+                    <div className="flex gap-1 mt-2 flex-wrap">
                       {char.traits.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="text-caption px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground"
+                          className="text-caption px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
                         >
                           {t}
                         </span>
@@ -341,7 +341,7 @@ const CharacterStudio = () => {
                       <span className="text-xs text-primary ">
                         {CHARACTER_STYLES.find((s) => s.id === atual.style)?.label}
                       </span>
-                      <div className="flex gap-1.5 mt-2 flex-wrap">
+                      <div className="flex gap-2 mt-2 flex-wrap">
                         {atual.traits.map((t) => (
                           <span
                             key={t}

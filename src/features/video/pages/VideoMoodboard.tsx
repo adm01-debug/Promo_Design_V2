@@ -154,7 +154,7 @@ const VideoMoodboard = () => {
             Inspirado no Higgsfield
           </span>
         </div>
-        <Button size="sm" className="text-xs gap-1.5" disabled={!isComplete} onClick={handleApply}>
+        <Button size="sm" className="text-xs gap-2" disabled={!isComplete} onClick={handleApply}>
           Aplicar ao Vídeo <ArrowRight className="w-4.5 h-4.5" />
         </Button>
       </div>
@@ -243,7 +243,7 @@ const VideoMoodboard = () => {
             {/* Custom Colors */}
             <div className="mt-3 flex items-center gap-2">
               <span className="text-caption text-muted-foreground">Cores customizadas:</span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {customColors.map((c, i) => (
                   <button
                     key={i}
@@ -383,7 +383,7 @@ const VideoMoodboard = () => {
                 </label>
               )}
             </div>
-            <p className="text-caption text-muted-foreground mt-1.5">
+            <p className="text-caption text-muted-foreground mt-2">
               Suba imagens que representem a estética desejada — elas guiarão o estilo de geração
             </p>
           </motion.section>
@@ -420,7 +420,7 @@ const VideoMoodboard = () => {
                   <span className="text-caption text-muted-foreground uppercase">Cores</span>
                   {selectedMood ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <div className="flex gap-1.5 mb-1">
+                      <div className="flex gap-2 mb-1">
                         {MOODS.find((m) => m.value === selectedMood)?.colors.map((c, i) => (
                           <div
                             key={i}
@@ -480,7 +480,7 @@ const VideoMoodboard = () => {
               {keywords.length > 0 && (
                 <div className="mt-4 pt-4 border-t border-border">
                   <span className="text-caption text-muted-foreground uppercase">Keywords</span>
-                  <div className="flex flex-wrap gap-1.5 mt-1">
+                  <div className="flex flex-wrap gap-2 mt-1">
                     {keywords.map((kw, i) => (
                       <span
                         key={i}

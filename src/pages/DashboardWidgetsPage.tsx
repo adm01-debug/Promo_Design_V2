@@ -114,7 +114,7 @@ const DashboardWidgetsPage = () => {
               return (
                 <li
                   key={id}
-                  className="flex items-center gap-3 py-2.5 rounded-lg px-2 hover:bg-muted/50 transition-colors"
+                  className="flex items-center gap-3 py-2 rounded-lg px-2 hover:bg-muted/50 transition-colors"
                 >
                   <div
                     className="shrink-0 w-10 h-10 grid place-items-center rounded-lg bg-muted text-muted-foreground"
@@ -163,16 +163,16 @@ const DashboardWidgetsPage = () => {
 
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleReset} disabled={isDefault}>
-              <RotateCcw className="w-4 h-4 mr-2" />
+              <RotateCcw className="w-4 h-4 " />
               Restaurar padrão
             </Button>
             {hiddenWidgets.length > 0 && (
               <Button variant="outline" size="sm" onClick={handleShowAll}>
-                <Eye className="w-4 h-4 mr-2" />
+                <Eye className="w-4 h-4 " />
                 Mostrar todos
               </Button>
             )}
-            <p className="text-xs text-muted-foreground ml-auto flex items-center gap-1.5">
+            <p className="text-xs text-muted-foreground ml-auto flex items-center gap-2">
               {hiddenWidgets.length > 0 ? (
                 <EyeOff className="w-4.5 h-4.5" aria-hidden="true" />
               ) : (

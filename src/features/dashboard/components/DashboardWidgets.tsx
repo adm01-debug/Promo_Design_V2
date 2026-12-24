@@ -171,7 +171,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               Atividade — {monthName} {year}
             </h2>
           </div>
-          <div className="flex items-center gap-1.5 text-caption text-muted-foreground">
+          <div className="flex items-center gap-2 text-caption text-muted-foreground">
             <span>Menos</span>
             <div className="w-4 h-4 rounded-sm bg-muted/50" />
             <div className="w-4 h-4 rounded-sm bg-primary/20" />

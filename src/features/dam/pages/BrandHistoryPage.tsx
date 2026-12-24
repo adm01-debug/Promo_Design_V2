@@ -100,7 +100,7 @@ export default function BrandHistoryPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center p-16 text-muted-foreground">
-        <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Carregando histórico…
+        <Loader2 className=" h-5 w-5 animate-spin" /> Carregando histórico…
       </div>
     );
   }
@@ -191,7 +191,7 @@ export default function BrandHistoryPage() {
                           type="button"
                           size="sm"
                           variant="ghost"
-                          className="h-6 px-1.5 text-xs"
+                          className="h-6 px-2 text-xs"
                           onClick={(e) => {
                             e.stopPropagation();
                             setCompareTo(isCmp ? null : r.id);
@@ -233,9 +233,9 @@ export default function BrandHistoryPage() {
                     disabled={restore.isPending}
                   >
                     {restore.isPending ? (
-                      <Loader2 className="mr-1 h-4.5 w-4.5 animate-spin" />
+                      <Loader2 className=" h-4.5 w-4.5 animate-spin" />
                     ) : (
-                      <RotateCcw className="mr-1 h-4.5 w-4.5" />
+                      <RotateCcw className=" h-4.5 w-4.5" />
                     )}
                     Restaurar
                   </Button>

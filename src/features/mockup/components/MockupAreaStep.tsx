@@ -94,7 +94,7 @@ const MockupAreaStep = ({
           {selectedProduct.colors.map((color, i) => (
             <span
               key={i}
-              className="px-3 py-1.5 rounded-lg bg-card border border-border text-xs text-foreground"
+              className="px-3 py-1 rounded-lg bg-card border border-border text-xs text-foreground"
             >
               {color}
             </span>

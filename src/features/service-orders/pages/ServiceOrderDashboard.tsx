@@ -168,7 +168,7 @@ const ServiceOrderDashboard = () => {
                   <div className={`${cfg.color} mb-2`}>{icon}</div>
                   <p className="text-3xl font-semibold text-foreground">{metrics.byStatus[key]}</p>
                   <p className="mt-1 inline-flex items-center text-xs text-muted-foreground">
-                    {cfg.icon && <cfg.icon className="mr-1 h-4 w-4 shrink-0" aria-hidden="true" />}
+                    {cfg.icon && <cfg.icon className=" h-4 w-4 shrink-0" aria-hidden="true" />}
                     {cfg.label}
                   </p>
                 </Link>

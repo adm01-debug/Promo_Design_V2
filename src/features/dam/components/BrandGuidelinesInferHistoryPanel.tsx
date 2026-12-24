@@ -86,7 +86,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
 
       {!isLoading && rows.length === 0 && (
         <div className="text-xs text-muted-foreground text-center py-8 border border-dashed rounded-md">
-          <Sparkles className="w-5 h-5 mx-auto mb-1.5 opacity-60" />
+          <Sparkles className="w-5 h-5 mx-auto mb-2 opacity-60" />
           Nenhuma sugestão gerada ainda para este cliente.
         </div>
       )}
@@ -141,10 +141,10 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                       </div>
                     </div>
                     {confPct !== null && (
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
                         <span
                           className={cn(
-                            "text-caption px-1.5 py-0.5 rounded border font-mono",
+                            "text-caption px-2 py-0.5 rounded border font-mono",
                             confidenceTone(row.confidence),
                           )}
                           title="Confiança calculada a partir da cobertura da proposta e do tamanho da amostra"
@@ -178,7 +178,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                   </div>
 
                   {/* Diff por seção */}
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {(Object.keys(row.diff) as Array<keyof InferHistoryRow["diff"]>).map((key) => {
                       const s = row.diff[key];
                       const total =
@@ -191,7 +191,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                             {s.added.map((v) => (
                               <span
                                 key={`a-${v}`}
-                                className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
+                                className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
                               >
                                 + {v}
                               </span>
@@ -199,7 +199,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                             {s.removed.map((v) => (
                               <span
                                 key={`r-${v}`}
-                                className="px-1.5 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/20 line-through"
+                                className="px-2 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/20 line-through"
                               >
                                 − {v}
                               </span>
@@ -207,7 +207,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                             {s.kept.map((v) => (
                               <span
                                 key={`k-${v}`}
-                                className="px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border"
+                                className="px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border"
                               >
                                 = {v}
                               </span>
@@ -226,7 +226,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
                         className="h-7 text-xs"
                         onClick={() => onReview(row)}
                       >
-                        <Sparkles className="w-4 h-4 mr-1" />
+                        <Sparkles className="w-4 h-4 " />
                         Revisar proposta
                       </Button>
                     </div>

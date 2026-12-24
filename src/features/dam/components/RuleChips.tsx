@@ -59,7 +59,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
         <Badge
           key={i}
           variant="outline"
-          className={`${colorClass} gap-1.5 py-1 pl-2 pr-1 text-xs font-normal items-start max-w-full`}
+          className={`${colorClass} gap-2 py-1 pl-2 pr-1 text-xs font-normal items-start max-w-full`}
         >
           <Icon className="w-4 h-4 flex-shrink-0" />
           <span className="min-w-0 break-words whitespace-normal">{item}</span>
@@ -79,7 +79,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
       ))}
       {showInput && (
         <div
-          className={`inline-flex items-center gap-1.5 py-1 pl-2 pr-2 text-xs rounded-md border border-dashed bg-transparent transition-colors ${
+          className={`inline-flex items-center gap-2 py-1 pl-2 pr-2 text-xs rounded-md border border-dashed bg-transparent transition-colors ${
             invalid ? "border-destructive text-destructive" : inputColorClass
           }`}
         >

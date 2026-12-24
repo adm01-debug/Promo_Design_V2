@@ -122,7 +122,7 @@ const MockupCanvas = ({
         <div className="flex items-center gap-1">
           <button
             onClick={() => setShowGrid(!showGrid)}
-            className={`p-1.5 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`p-2 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
             title="Grid (G)"
             aria-label={showGrid ? "Esconder grade" : "Mostrar grade"}
             aria-pressed={showGrid}
@@ -131,7 +131,7 @@ const MockupCanvas = ({
           </button>
           <button
             onClick={() => setShowRulers(!showRulers)}
-            className={`p-1.5 rounded transition-colors ${showRulers ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`p-2 rounded transition-colors ${showRulers ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
             title="Réguas (R)"
             aria-label={showRulers ? "Esconder réguas" : "Mostrar réguas"}
             aria-pressed={showRulers}
@@ -140,7 +140,7 @@ const MockupCanvas = ({
           </button>
           <button
             onClick={() => setShowGuides(!showGuides)}
-            className={`p-1.5 rounded transition-colors ${showGuides ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`p-2 rounded transition-colors ${showGuides ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
             title="Guias"
             aria-label={showGuides ? "Esconder guias" : "Mostrar guias"}
             aria-pressed={showGuides}
@@ -150,7 +150,7 @@ const MockupCanvas = ({
           <div className="w-px h-5 bg-border mx-1" role="separator" />
           <button
             onClick={centerLogo}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Centralizar logo"
             aria-label="Centralizar logo"
           >
@@ -158,7 +158,7 @@ const MockupCanvas = ({
           </button>
           <button
             onClick={() => setPlacement((p) => ({ ...p, flipH: !p.flipH }))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Espelhar Horizontal"
             aria-label="Espelhar Horizontal"
           >
@@ -166,7 +166,7 @@ const MockupCanvas = ({
           </button>
           <button
             onClick={() => setPlacement((p) => ({ ...p, flipV: !p.flipV }))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Espelhar Vertical"
             aria-label="Espelhar Vertical"
           >
@@ -174,7 +174,7 @@ const MockupCanvas = ({
           </button>
           <button
             onClick={() => setPlacement((p) => ({ ...p, rotation: p.rotation + 15 }))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Rotacionar"
             aria-label="Rotacionar 15 graus"
           >
@@ -191,7 +191,7 @@ const MockupCanvas = ({
         <div className="flex items-center gap-2" role="group" aria-label="Controle de Zoom">
           <button
             onClick={() => setZoom(Math.max(25, zoom - 25))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Diminuir zoom"
           >
             <ZoomOut className="w-4 h-4 shrink-0" />
@@ -205,7 +205,7 @@ const MockupCanvas = ({
           </span>
           <button
             onClick={() => setZoom(Math.min(400, zoom + 25))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Aumentar zoom"
           >
             <ZoomIn className="w-4 h-4 shrink-0" />
@@ -316,7 +316,7 @@ const MockupCanvas = ({
               height: areaH,
             }}
           >
-            <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+            <span className="absolute -top-5 left-0 whitespace-nowrap text-caption text-primary bg-primary/10 px-2 py-0.5 rounded">
               {selectedArea.location_name}
             </span>
             <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">

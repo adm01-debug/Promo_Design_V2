@@ -983,7 +983,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: na janela Novo cliente, 8 px entre rótulo e campo e 16 px entre campos; em /dam, 8 px entre ícone e texto nos botões do topo; em /integrations a aba ativa não passa da barra de abas; em 375 px, os botões de /catalog não passam a ocupar mais linhas do que hoje. Comando: `rg -o --no-filename --pcre2 --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '(?<![\w-])(gap|gap-x|gap-y|space-x|space-y|m[trblxy]?|p[trblxy]?)-(1\.5|2\.5)(?!\d)' src | wc -l` devolve hoje `456` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 4 — Componentes base
 

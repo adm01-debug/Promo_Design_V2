@@ -21,7 +21,7 @@ export function CompareTopBar({ count, max, onClear, onExit, onExitAndClear }: P
       <span className="text-xs text-muted-foreground hidden md:inline">
         Use o strip abaixo para selecionar · Espaço alterna o asset ativo
       </span>
-      <div className="ml-auto flex items-center gap-1.5">
+      <div className="ml-auto flex items-center gap-2">
         <Button
           variant="ghost"
           size="sm"

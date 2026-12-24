@@ -232,7 +232,7 @@ export const CategoryDialog = ({
           />
           <Button
             size="sm"
-            className="w-full gap-1.5"
+            className="w-full gap-2"
             onClick={onAddCategory}
             disabled={!newCatName.trim() || isAdding}
           >

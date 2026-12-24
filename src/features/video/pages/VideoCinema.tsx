@@ -148,17 +148,12 @@ const VideoCinema = () => {
           <Button variant="ghost" size="sm" className="text-xs gap-1" onClick={resetAll}>
             <RotateCcw className="w-4 h-4 shrink-0" /> Reset
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="text-xs gap-1.5"
-            onClick={handleExportFrame}
-          >
+          <Button variant="outline" size="sm" className="text-xs gap-2" onClick={handleExportFrame}>
             <Download className="w-4.5 h-4.5" /> Exportar
           </Button>
           <Button
             size="sm"
-            className="text-xs gap-1.5"
+            className="text-xs gap-2"
             onClick={() => {
               const ls = LIGHTING_SETUPS.find((l) => l.id === lighting);
               setCinemaPrefs({
@@ -274,7 +269,7 @@ const VideoCinema = () => {
         <div className="w-[340px] border-l border-border overflow-y-auto shrink-0 bg-card">
           <div className="p-4 space-y-6">
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
+              <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Color Grading
@@ -308,7 +303,7 @@ const VideoCinema = () => {
             </section>
 
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
+              <div className="flex items-center gap-2 mb-3">
                 <SlidersHorizontal className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Ajustes Manuais
@@ -358,8 +353,8 @@ const VideoCinema = () => {
                   },
                 ].map((ctrl) => (
                   <div key={ctrl.label}>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="flex items-center gap-1.5">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
                         <ctrl.icon className="w-4 h-4 text-muted-foreground" />
                         <span className="text-caption text-foreground">{ctrl.label}</span>
                       </div>
@@ -383,7 +378,7 @@ const VideoCinema = () => {
             </section>
 
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
+              <div className="flex items-center gap-2 mb-3">
                 <Sun className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Iluminação
@@ -394,7 +389,7 @@ const VideoCinema = () => {
                   <button
                     key={setup.id}
                     onClick={() => setLighting(setup.id)}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                    className={`flex items-center gap-2 p-2 rounded-lg border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                   >
                     <span className="text-lg">{setup.emoji}</span>
                     <div className="min-w-0">
@@ -414,14 +409,14 @@ const VideoCinema = () => {
             </section>
 
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
+              <div className="flex items-center gap-2 mb-3">
                 <Eye className="w-4.5 h-4.5 text-primary" />
                 <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Efeitos
                 </h3>
               </div>
               <div className="space-y-2">
-                <label className="flex items-center justify-between p-2.5 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
+                <label className="flex items-center justify-between p-2 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
                   <div>
                     <span className="text-xs font-semibold text-foreground">
                       Letterbox (2.39:1)
@@ -436,7 +431,7 @@ const VideoCinema = () => {
                     aria-label="Letterbox 2.39:1"
                   />
                 </label>
-                <label className="flex items-center justify-between p-2.5 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
+                <label className="flex items-center justify-between p-2 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
                   <div>
                     <span className="text-xs font-semibold text-foreground">Film Grain</span>
                     <span className="text-caption text-muted-foreground block">

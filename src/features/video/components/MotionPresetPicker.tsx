@@ -90,7 +90,7 @@ export function MotionPresetPicker({
         )}
         {groups.map(({ group, presets }) => (
           <div key={group}>
-            <p className="mb-1.5 text-caption uppercase tracking-wider text-muted-foreground">
+            <p className="mb-2 text-caption uppercase tracking-wider text-muted-foreground">
               {MOTION_PRESET_GROUP_LABELS[group]}
             </p>
             <div className="grid grid-cols-2 gap-2">

@@ -100,7 +100,7 @@ export function DamLibraryHeader({
         <div className="flex items-center gap-2">
           {canUpload && (
             <Button size="sm" onClick={onOpenUpload}>
-              <Plus className="w-4 h-4 mr-2" /> Novo asset
+              <Plus className="w-4 h-4 " /> Novo asset
             </Button>
           )}
           <Button
@@ -175,7 +175,7 @@ export function DamLibraryHeader({
           }}
         >
           <SelectTrigger className="h-9 w-[160px]" aria-label="Filtrar por tamanho do arquivo">
-            <HardDrive className="w-4.5 h-4.5 mr-1.5 text-muted-foreground" />
+            <HardDrive className="w-4.5 h-4.5 text-muted-foreground" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -189,11 +189,11 @@ export function DamLibraryHeader({
         </Select>
         <SizeRangeFilter value={state.customSize} onChange={setCustomSize} className="h-9" />
         <Button variant="outline" size="sm" onClick={handleCopyLink} data-testid="dam-copy-link">
-          <Link2 className="w-4 h-4 mr-2" />
+          <Link2 className="w-4 h-4 " />
           {copiedLink ? "Copiado!" : "Compartilhar"}
         </Button>
         <Button variant="outline" size="sm" onClick={onOpenActivity}>
-          <History className="w-4 h-4 mr-2" />
+          <History className="w-4 h-4 " />
           Atividade
         </Button>
         <LibraryExportMenu
@@ -210,7 +210,7 @@ export function DamLibraryHeader({
           size="sm"
           variant="outline"
         >
-          <PanelRight className="w-4 h-4 mr-2" />
+          <PanelRight className="w-4 h-4 " />
           Prévia
         </Toggle>
         <Tooltip>
@@ -222,7 +222,7 @@ export function DamLibraryHeader({
               variant="outline"
               disabled={debouncedSearch.trim().length < MIN_SEARCH_LENGTH}
             >
-              <ScanText className="w-4 h-4 mr-2" />
+              <ScanText className="w-4 h-4 " />
               Só OCR
             </Toggle>
           </TooltipTrigger>

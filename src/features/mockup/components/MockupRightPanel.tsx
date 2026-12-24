@@ -143,14 +143,14 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
         </div>
         {selectedProduct.engraving_type && (
-          <span className="inline-block text-caption text-primary mt-2 bg-primary/10 px-1.5 py-0.5 rounded">
+          <span className="inline-block text-caption text-primary mt-2 bg-primary/10 px-2 py-0.5 rounded">
             {selectedProduct.engraving_type}
           </span>
         )}
         {colorVariants.length > 0 && (
           <div className="mt-3">
             <label className="text-caption text-muted-foreground uppercase">Cor</label>
-            <div className="flex gap-1.5 mt-1.5 flex-wrap">
+            <div className="flex gap-2 mt-2 flex-wrap">
               {colorVariants.map((v) => (
                 <button
                   key={v.id}
@@ -175,14 +175,14 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           className="hidden"
           onChange={(e) => e.target.files?.[0] && handleLogoUpload(e.target.files[0])}
         />
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-2">
           <Button
             variant="outline"
             size="sm"
             className="text-xs"
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="w-4.5 h-4.5 mr-1" /> Upload
+            <Upload className="w-4.5 h-4.5 " /> Upload
           </Button>
           <Button
             variant="outline"
@@ -192,20 +192,20 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             disabled={isLoadingFromDam}
           >
             {isLoadingFromDam ? (
-              <Loader2 className="w-4.5 h-4.5 mr-1 animate-spin" />
+              <Loader2 className="w-4.5 h-4.5 animate-spin" />
             ) : (
-              <Library className="w-4.5 h-4.5 mr-1" />
+              <Library className="w-4.5 h-4.5 " />
             )}
             {isLoadingFromDam ? "Carregando..." : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam ? (
-          <p className="text-caption text-primary mt-1.5 flex items-center gap-1">
+          <p className="text-caption text-primary mt-2 flex items-center gap-1">
             <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
           </p>
         ) : (
           logoFile && (
-            <p className="text-caption text-muted-foreground break-words mt-1.5">{logoFile.name}</p>
+            <p className="text-caption text-muted-foreground break-words mt-2">{logoFile.name}</p>
           )
         )}
         {logoPreview && (
@@ -241,7 +241,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         {logoColors.length > 0 && (
           <div className="mt-3">
             <label className="text-caption text-muted-foreground uppercase">Cores Detectadas</label>
-            <div className="flex gap-1 mt-1.5 flex-wrap">
+            <div className="flex gap-1 mt-2 flex-wrap">
               {logoColors.slice(0, 6).map((color, i) => (
                 <div
                   key={i}
@@ -257,14 +257,14 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
         )}
         {logoPreview && (
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-3 space-y-2">
             <label className="text-caption text-muted-foreground uppercase flex items-center gap-1">
               <Sparkles className="w-4 h-4 text-primary" /> IA
             </label>
             <Button
               variant="outline"
               size="sm"
-              className="w-full text-xs gap-1.5 border-primary/30 hover:bg-primary/10"
+              className="w-full text-xs gap-2 border-primary/30 hover:bg-primary/10"
               disabled={isRemovingBg}
               onClick={handleRemoveBg}
             >
@@ -328,7 +328,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
         )}
         {aiReasoning && (
-          <p className="text-caption text-muted-foreground bg-primary/5 border border-primary/10 rounded p-2 mt-1.5 leading-relaxed">
+          <p className="text-caption text-muted-foreground bg-primary/5 border border-primary/10 rounded p-2 mt-2 leading-relaxed">
             💡 {aiReasoning}
           </p>
         )}
@@ -349,13 +349,13 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         </h3>
         <div className="space-y-3">
           <div>
-            <label className="text-caption text-muted-foreground mb-1.5 block">Blend Mode</label>
+            <label className="text-caption text-muted-foreground mb-2 block">Blend Mode</label>
             <div className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <button
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
-                  className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
                   {bm.label}
                 </button>
@@ -385,7 +385,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               />
             </div>
             {shadowEnabled && (
-              <div className="mt-1.5">
+              <div className="mt-2">
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-caption text-muted-foreground">Intensidade</label>
                   <span className="text-caption text-primary">{shadowIntensity}%</span>
@@ -418,21 +418,21 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </Button>
         </div>
         <div>
-          <label className="text-caption text-muted-foreground mb-1.5 block">Superfície</label>
+          <label className="text-caption text-muted-foreground mb-2 block">Superfície</label>
           <div className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
                 title={preset.description}
-                className={`px-2 py-1.5 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {preset.label}
               </button>
             ))}
           </div>
           {surfaceType !== "flat" && (
-            <div className="mt-2 flex items-center gap-1.5">
+            <div className="mt-2 flex items-center gap-2">
               <div
                 className={`w-1.5 h-1.5 rounded-full ${isWarping ? "bg-yellow-500 animate-pulse" : warpedLogoUrl ? "bg-green-500" : "bg-muted-foreground"}`}
               />
@@ -578,15 +578,13 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <Layers className="w-4.5 h-4.5" /> Editor Multivistas
         </Button>
         <div>
-          <label className="text-caption text-muted-foreground uppercase mb-1.5 block">
-            Formato
-          </label>
+          <label className="text-caption text-muted-foreground uppercase mb-2 block">Formato</label>
           <div className="grid grid-cols-3 gap-1">
             {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
               <button
                 key={fmt}
                 onClick={() => setExportFormat(fmt)}
-                className={`px-2 py-1.5 rounded text-caption uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={`px-2 py-1 rounded text-caption uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
                 {fmt}
               </button>

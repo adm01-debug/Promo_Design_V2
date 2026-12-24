@@ -56,7 +56,7 @@ const EditorTopBar = ({
             {productName}
           </span>
           {isSaving !== undefined && (
-            <div className="flex items-center gap-1.5 xl:ml-2 shrink-0">
+            <div className="flex items-center gap-2 xl:ml-2 shrink-0">
               {isSaving ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
@@ -86,7 +86,7 @@ const EditorTopBar = ({
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs gap-1.5 h-8 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
+                className="text-xs gap-2 h-8 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
                 onClick={onOpenServiceOrder}
               >
                 <PlusCircle className="w-4.5 h-4.5 text-success" /> Criar OS
@@ -100,7 +100,7 @@ const EditorTopBar = ({
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs gap-1.5 h-8"
+                className="text-xs gap-2 h-8"
                 onClick={onExportPdf}
               >
                 <FileText className="w-4.5 h-4.5" /> PDF de aprovação
@@ -114,7 +114,7 @@ const EditorTopBar = ({
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs gap-1.5 h-8"
+                className="text-xs gap-2 h-8"
                 onClick={onOpenApproval}
                 disabled={isCreatingApproval}
               >
@@ -134,7 +134,7 @@ const EditorTopBar = ({
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs gap-1.5 h-8"
+                className="text-xs gap-2 h-8"
                 onClick={onExportArt}
               >
                 <FileDown className="w-4.5 h-4.5" /> Arte final
@@ -147,7 +147,7 @@ const EditorTopBar = ({
             <TooltipTrigger asChild>
               <Button
                 size="sm"
-                className="text-xs gap-1.5 h-8"
+                className="text-xs gap-2 h-8"
                 onClick={onExportPng}
                 disabled={isExporting}
               >

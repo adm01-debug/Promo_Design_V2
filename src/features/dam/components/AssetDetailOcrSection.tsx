@@ -81,9 +81,9 @@ export function AssetDetailOcrSection({
               disabled={ocrLoading || ocrStatus === "pending" || ocrClearing}
             >
               {ocrLoading || ocrStatus === "pending" ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <ScanText className="w-4 h-4 mr-2" />
+                <ScanText className="w-4 h-4 " />
               )}
               {ocrButtonLabel}
             </Button>

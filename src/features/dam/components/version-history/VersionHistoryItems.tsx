@@ -83,7 +83,7 @@ export function VersionDescription({ description }: { description: string | null
       <Tooltip>
         <TooltipTrigger asChild>
           <div
-            className={`mt-1 flex items-start gap-1.5 text-xs ${
+            className={`mt-1 flex items-start gap-2 text-xs ${
               hasText ? "text-foreground" : "text-muted-foreground italic"
             }`}
             onClick={(e) => e.stopPropagation()}
@@ -116,7 +116,7 @@ export function VersionNodePreview({ asset, isCurrent }: { asset: Asset; isCurre
   const hasText = text.length > 0;
   return (
     <div className="space-y-1 text-xs">
-      <div className="flex items-center gap-1.5 font-medium">
+      <div className="flex items-center gap-2 font-medium">
         <span>v{asset.version}</span>
         {isCurrent && (
           <span className="text-caption uppercase tracking-wide opacity-80">atual</span>

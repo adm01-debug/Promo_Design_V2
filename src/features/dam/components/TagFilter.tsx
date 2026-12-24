@@ -46,7 +46,7 @@ export function TagFilter({
             <TagIcon className="w-4.5 h-4.5" />
             Tags{" "}
             {selected.length > 0 && (
-              <Badge variant="secondary" className="ml-1 px-1.5">
+              <Badge variant="secondary" className="ml-1 px-2">
                 {selected.length} · {mode === "all" ? "Todas" : "Qualquer"}
               </Badge>
             )}
@@ -80,7 +80,7 @@ export function TagFilter({
                   const active = selected.includes(tag);
                   return (
                     <CommandItem key={tag} onSelect={() => toggle(tag)} className="cursor-pointer">
-                      <Check className={cn("w-4 h-4 mr-2", active ? "opacity-100" : "opacity-0")} />
+                      <Check className={cn("w-4 h-4 ", active ? "opacity-100" : "opacity-0")} />
                       <span className="truncate">{tag}</span>
                     </CommandItem>
                   );

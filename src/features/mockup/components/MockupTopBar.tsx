@@ -59,7 +59,7 @@ const MockupTopBar = ({
                 else if (s === "area" && hasProduct) setStep(s);
                 else if (s === "canvas" && hasArea) setStep(s);
               }}
-              className={`px-2.5 py-1 rounded-md transition-colors ${
+              className={`px-2 py-1 rounded-md transition-colors ${
                 step === s ? "bg-primary/20 text-primary font-medium" : "hover:text-foreground"
               }`}
             >
@@ -100,7 +100,7 @@ const MockupTopBar = ({
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-xs gap-1.5 h-8 border border-dashed border-primary/40 text-primary"
+                className="text-xs gap-2 h-8 border border-dashed border-primary/40 text-primary"
                 onClick={onSaveAsTemplate}
                 disabled={isSaving}
               >
@@ -121,7 +121,7 @@ const MockupTopBar = ({
       <Button
         variant="ghost"
         size="sm"
-        className="text-xs gap-1.5 h-8"
+        className="text-xs gap-2 h-8"
         onClick={onSave}
         disabled={isSaving}
       >
@@ -132,15 +132,10 @@ const MockupTopBar = ({
         )}{" "}
         {draftId ? "Atualizar" : "Salvar"}
       </Button>
-      <Button variant="outline" size="sm" className="text-xs gap-1.5 h-8" onClick={onExportPdf}>
+      <Button variant="outline" size="sm" className="text-xs gap-2 h-8" onClick={onExportPdf}>
         <FileText className="w-4.5 h-4.5" /> PDF
       </Button>
-      <Button
-        size="sm"
-        className="text-xs gap-1.5 h-8"
-        onClick={onExportPng}
-        disabled={isExporting}
-      >
+      <Button size="sm" className="text-xs gap-2 h-8" onClick={onExportPng} disabled={isExporting}>
         {isExporting ? (
           <Loader2 className="w-4.5 h-4.5 animate-spin" />
         ) : (

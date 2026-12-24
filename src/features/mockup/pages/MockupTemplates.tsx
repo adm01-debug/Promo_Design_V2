@@ -205,7 +205,7 @@ const MockupTemplates = () => {
 
       <div className="mt-8 rounded-xl border border-border bg-card p-4">
         <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2">
-          <Check className="w-4.5 h-4.5 inline-block mr-1 text-primary" />
+          <Check className="w-4.5 h-4.5 inline-block text-primary" />
           Dica
         </h3>
         <p className="text-sm text-foreground">

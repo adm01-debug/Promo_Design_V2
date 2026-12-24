@@ -154,13 +154,13 @@ export default function DamCollectionsPage() {
         <div className="flex items-center gap-2">
           {selected ? (
             <Button variant="outline" size="sm" onClick={() => setSelectedId(null)}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
+              <ArrowLeft className="w-4 h-4 " />
               Voltar
             </Button>
           ) : (
             canManage && (
               <Button size="sm" onClick={() => setCreateOpen(true)}>
-                <FolderPlus className="w-4 h-4 mr-2" />
+                <FolderPlus className="w-4 h-4 " />
                 Nova coleção
               </Button>
             )
@@ -367,7 +367,7 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleCreate} disabled={!createName.trim() || create.isPending}>
-              {create.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              {create.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Criar
             </Button>
           </DialogFooter>
@@ -395,7 +395,7 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleRename} disabled={!renameName.trim() || rename.isPending}>
-              {rename.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              {rename.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>

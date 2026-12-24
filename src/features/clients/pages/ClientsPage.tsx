@@ -220,7 +220,7 @@ const ClientsPage = () => {
         </div>
         {canEdit && (
           <Button onClick={openNew}>
-            <Plus className="h-4 w-4 mr-2" /> Novo cliente
+            <Plus className="h-4 w-4 " /> Novo cliente
           </Button>
         )}
       </div>
@@ -304,11 +304,11 @@ const ClientsPage = () => {
                   <div className="mt-auto flex flex-wrap items-center gap-1 pt-2">
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/clients/${c.id}/brand`}>
-                        <Palette className="h-4 w-4 mr-1" /> Brand
+                        <Palette className="h-4 w-4 " /> Brand
                       </Link>
                     </Button>
                     <Button variant="ghost" size="sm" onClick={() => setContactsClient(c)}>
-                      <ContactRound className="h-4 w-4 mr-1" /> Contatos
+                      <ContactRound className="h-4 w-4 " /> Contatos
                     </Button>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -328,11 +328,11 @@ const ClientsPage = () => {
                             setSummaryPeriod(90);
                           }}
                         >
-                          <FileDown className="h-4 w-4 mr-2" /> Resumo PDF
+                          <FileDown className="h-4 w-4 " /> Resumo PDF
                         </DropdownMenuItem>
                         {canEdit && (
                           <DropdownMenuItem onClick={() => openEdit(c)}>
-                            <Pencil className="h-4 w-4 mr-2" /> Editar
+                            <Pencil className="h-4 w-4 " /> Editar
                           </DropdownMenuItem>
                         )}
                         {canDelete && (
@@ -342,7 +342,7 @@ const ClientsPage = () => {
                               className="text-destructive"
                               onClick={() => handleDelete(c.id)}
                             >
-                              <Trash2 className="h-4 w-4 mr-2" /> Excluir
+                              <Trash2 className="h-4 w-4 " /> Excluir
                             </DropdownMenuItem>
                           </>
                         )}
@@ -361,15 +361,15 @@ const ClientsPage = () => {
           <DialogHeader>
             <DialogTitle>{editingId ? "Editar cliente" : "Novo cliente"}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div>
+          <div className="space-y-4">
+            <div className="space-y-2">
               <Label>Nome *</Label>
               <Input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label>Empresa</Label>
               <Input
                 value={form.company ?? ""}
@@ -377,7 +377,7 @@ const ClientsPage = () => {
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <div>
+              <div className="space-y-2">
                 <Label>E-mail</Label>
                 <Input
                   type="email"
@@ -385,7 +385,7 @@ const ClientsPage = () => {
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                 />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label>Telefone</Label>
                 <Input
                   inputMode="tel"
@@ -394,7 +394,7 @@ const ClientsPage = () => {
                 />
               </div>
             </div>
-            <div>
+            <div className="space-y-2">
               <Label>Observações</Label>
               <Textarea
                 rows={3}
@@ -448,9 +448,9 @@ const ClientsPage = () => {
             </Button>
             <Button onClick={handleGenerateSummary} disabled={generatingSummary}>
               {generatingSummary ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <FileDown className="h-4 w-4 mr-2" />
+                <FileDown className="h-4 w-4 " />
               )}
               Gerar PDF
             </Button>

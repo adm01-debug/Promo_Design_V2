@@ -62,7 +62,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
           </nav>
           <button
             type="button"
-            className="px-3 py-1.5 rounded text-xs font-medium"
+            className="px-3 py-1 rounded text-xs font-medium"
             style={{
               backgroundColor: c2,
               color: bestTextColor(c2),
@@ -158,7 +158,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
           >
             Borda na cor primária, conteúdo neutro
           </div>
-          <div className="flex gap-1.5 mt-3">
+          <div className="flex gap-2 mt-3">
             {[c1, c2, c3].map((c, i) => (
               <div key={i} className="w-6 h-6 rounded-full" style={{ backgroundColor: c }} />
             ))}

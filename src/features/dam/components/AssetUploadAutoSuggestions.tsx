@@ -39,7 +39,7 @@ export function AssetUploadAutoSuggestions({
           Adicionar todas
         </Button>
       </div>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {suggestions.map((t) => (
           <button
             key={t}

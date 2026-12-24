@@ -155,9 +155,9 @@ export default function DamTrashPage() {
                   onClick={handleRestoreSelected}
                 >
                   {restoreMany.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    <Loader2 className="w-4 h-4 animate-spin " />
                   ) : (
-                    <ArchiveRestore className="w-4 h-4 mr-2" />
+                    <ArchiveRestore className="w-4 h-4 " />
                   )}
                   Restaurar selecionados
                 </Button>
@@ -168,9 +168,9 @@ export default function DamTrashPage() {
                   onClick={handlePurgeSelected}
                 >
                   {purgeMany.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    <Loader2 className="w-4 h-4 animate-spin " />
                   ) : (
-                    <Trash2 className="w-4 h-4 mr-2" />
+                    <Trash2 className="w-4 h-4 " />
                   )}
                   Excluir definitivamente
                 </Button>

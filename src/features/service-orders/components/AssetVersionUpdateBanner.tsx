@@ -56,7 +56,7 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
       <Button
         size="sm"
         variant="default"
-        className="gap-1.5"
+        className="gap-2"
         onClick={handleClick}
         disabled={loading}
       >

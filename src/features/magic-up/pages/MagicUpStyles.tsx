@@ -143,7 +143,7 @@ const MagicUpStyles = () => {
             )}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="style-slug">Slug</Label>
               <Input
                 id="style-slug"
@@ -161,7 +161,7 @@ const MagicUpStyles = () => {
                 </p>
               )}
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="style-name">Nome</Label>
               <Input
                 id="style-name"
@@ -170,7 +170,7 @@ const MagicUpStyles = () => {
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="style-emoji">Emoji</Label>
               <Input
                 id="style-emoji"
@@ -181,7 +181,7 @@ const MagicUpStyles = () => {
               />
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="style-prompt">
               Prompt (em inglês — instrução para o gerador de imagem)
             </Label>
@@ -206,7 +206,7 @@ const MagicUpStyles = () => {
             <Button
               type="submit"
               size="sm"
-              className="gap-1.5"
+              className="gap-2"
               disabled={!formReady || create.isPending || update.isPending}
             >
               {create.isPending || update.isPending ? (
@@ -303,7 +303,7 @@ const MagicUpStyles = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="mt-auto w-full gap-1.5 text-xs"
+                  className="mt-auto w-full gap-2 text-xs"
                   onClick={() => navigate("/magicup/generate", { state: { prompt: style.prompt } })}
                 >
                   Usar no gerador
@@ -377,7 +377,7 @@ const MagicUpStyles = () => {
               <Button
                 variant="destructive"
                 size="sm"
-                className="gap-1.5"
+                className="gap-2"
                 onClick={handleDelete}
                 disabled={remove.isPending}
               >

@@ -85,18 +85,18 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
     <div className="space-y-4">
       {axes.map((axis) => (
         <div key={axis.label}>
-          <div className="flex items-center gap-1.5 mb-2">
+          <div className="flex items-center gap-2 mb-2">
             <axis.icon className="w-4.5 h-4.5 text-primary" />
             <h4 className="text-caption text-muted-foreground uppercase tracking-wider">
               {axis.label}
             </h4>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {axis.options.map((opt) => (
               <button
                 key={opt.id}
                 onClick={() => axis.onChange(opt.id)}
-                className={`px-2.5 py-1.5 rounded-md text-xs transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+                className={`px-2 py-1 rounded-md text-xs transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                   axis.value === opt.id
                     ? "bg-primary/20 text-primary border border-primary/40"
                     : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
@@ -111,17 +111,17 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
 
       {/* Preview */}
       <div className="mt-3">
-        <h4 className="text-caption text-muted-foreground uppercase tracking-wider mb-1.5">
+        <h4 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
           Prompt Gerado
         </h4>
-        <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2.5 border border-border">
+        <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2 border border-border">
           {generatedPrompt}
         </p>
       </div>
 
       <Button
         size="sm"
-        className="w-full gap-1.5 text-xs bg-gradient-primary text-primary-foreground"
+        className="w-full gap-2 text-xs bg-gradient-primary text-primary-foreground"
         onClick={() => onGenerate(generatedPrompt)}
       >
         <Wand2 className="w-4.5 h-4.5" /> Usar este Prompt

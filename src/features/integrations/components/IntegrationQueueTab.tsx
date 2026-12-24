@@ -251,9 +251,9 @@ export function IntegrationQueueTab() {
 
         <Button type="button" variant="outline" onClick={() => refetch()} disabled={isFetching}>
           {isFetching ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+            <Loader2 className=" h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
+            <RefreshCw className=" h-4 w-4" aria-hidden="true" />
           )}
           Atualizar
         </Button>
@@ -290,7 +290,7 @@ export function IntegrationQueueTab() {
 
       <Card>
         <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <CardTitle>Mapeamento de técnicas do Fast Gravações</CardTitle>
             <CardDescription>
               Técnica escrita na ordem de serviço e a técnica correspondente no Fast Gravações. O
@@ -300,7 +300,7 @@ export function IntegrationQueueTab() {
           </div>
           {canManageMap && (
             <Button type="button" size="sm" onClick={() => openNewMapDialog()}>
-              <ListPlus className="mr-2 h-4 w-4" aria-hidden="true" />
+              <ListPlus className=" h-4 w-4" aria-hidden="true" />
               Novo mapeamento
             </Button>
           )}

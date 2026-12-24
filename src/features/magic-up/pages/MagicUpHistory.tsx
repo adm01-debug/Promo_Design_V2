@@ -248,7 +248,7 @@ const MagicUpHistory = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="rounded-lg border border-border bg-card p-4">
-              <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
+              <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
                 <TrendingUp className="w-4.5 h-4.5 text-primary" /> Gerações (14 dias)
               </h3>
               <ResponsiveContainer width="100%" height={120}>
@@ -343,7 +343,7 @@ const MagicUpHistory = () => {
             <Button
               variant={filterFavorites ? "default" : "outline"}
               size="sm"
-              className="gap-1.5 text-xs"
+              className="gap-2 text-xs"
               aria-pressed={filterFavorites}
               onClick={() => setFilterFavorites((v) => !v)}
             >
@@ -365,7 +365,7 @@ const MagicUpHistory = () => {
           <Button
             variant={showFilters ? "default" : "outline"}
             size="sm"
-            className="gap-1.5 text-xs"
+            className="gap-2 text-xs"
             onClick={() => setShowFilters(!showFilters)}
           >
             <SlidersHorizontal className="w-4.5 h-4.5" /> Filtros
@@ -415,7 +415,7 @@ const MagicUpHistory = () => {
                           !dateFrom && "text-muted-foreground",
                         )}
                       >
-                        <Calendar className="w-4.5 h-4.5 mr-1.5" />
+                        <Calendar className="w-4.5 h-4.5 " />
                         {dateFrom ? format(dateFrom, "dd/MM/yyyy") : "Selecionar"}
                       </Button>
                     </PopoverTrigger>
@@ -444,7 +444,7 @@ const MagicUpHistory = () => {
                           !dateTo && "text-muted-foreground",
                         )}
                       >
-                        <Calendar className="w-4.5 h-4.5 mr-1.5" />
+                        <Calendar className="w-4.5 h-4.5 " />
                         {dateTo ? format(dateTo, "dd/MM/yyyy") : "Selecionar"}
                       </Button>
                     </PopoverTrigger>
@@ -539,12 +539,12 @@ const MagicUpHistory = () => {
                     </div>
                     <div className="pointer-events-none absolute top-2 left-2 z-10 flex gap-1">
                       {item.favorite && (
-                        <span className="bg-accent/90 text-accent-foreground text-caption px-1.5 py-0.5 rounded ">
+                        <span className="bg-accent/90 text-accent-foreground text-caption px-2 py-0.5 rounded ">
                           ★ FAV
                         </span>
                       )}
                       {item.style && (
-                        <span className="bg-primary text-primary-foreground text-caption px-1.5 py-0.5 rounded ">
+                        <span className="bg-primary text-primary-foreground text-caption px-2 py-0.5 rounded ">
                           {item.style}
                         </span>
                       )}
@@ -560,7 +560,7 @@ const MagicUpHistory = () => {
                       </p>
                     )}
                     <p className="text-xs text-muted-foreground line-clamp-2">{item.prompt}</p>
-                    <p className="text-caption text-muted-foreground mt-1.5 ">
+                    <p className="text-caption text-muted-foreground mt-2 ">
                       {format(new Date(item.createdAt), "dd/MM/yyyy HH:mm")}
                     </p>
                   </div>

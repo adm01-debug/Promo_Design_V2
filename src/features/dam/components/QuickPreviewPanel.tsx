@@ -125,7 +125,7 @@ function PanelBody({
     <div className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="secondary" className="capitalize">
               {asset.asset_type}
             </Badge>
@@ -155,7 +155,7 @@ function PanelBody({
               </Badge>
             )}
           </div>
-          <h3 className="font-semibold text-section mt-1.5 truncate" title={asset.name}>
+          <h3 className="font-semibold text-section mt-2 truncate" title={asset.name}>
             {asset.name}
           </h3>
         </div>
@@ -178,7 +178,7 @@ function PanelBody({
 
       <Separator />
 
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-xs">
         <dt className="text-muted-foreground">Cliente</dt>
         <dd className="text-right truncate">{clientName ?? "—"}</dd>
         <dt className="text-muted-foreground">Tamanho</dt>
@@ -228,13 +228,13 @@ function PanelBody({
                   {t}
                 </FilterChip>
               ) : (
-                <Badge key={t} variant="outline" className="text-caption px-1.5 py-0">
+                <Badge key={t} variant="outline" className="text-caption px-2 py-0">
                   {t}
                 </Badge>
               ),
             )}
             {moreTags > 0 && (
-              <Badge variant="outline" className="text-caption px-1.5 py-0">
+              <Badge variant="outline" className="text-caption px-2 py-0">
                 +{moreTags}
               </Badge>
             )}
@@ -243,7 +243,7 @@ function PanelBody({
       )}
 
       {asset.dominant_colors.length > 0 && (
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           {asset.dominant_colors.slice(0, 4).map((c, i) => (
             <div
               key={i}
@@ -257,9 +257,9 @@ function PanelBody({
 
       <Separator />
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <Button size="sm" onClick={onOpenDetails} className="w-full">
-          <ExternalLink className="w-4.5 h-4.5 mr-2" /> Abrir detalhes
+          <ExternalLink className="w-4.5 h-4.5 " /> Abrir detalhes
         </Button>
         <Button
           size="sm"
@@ -269,9 +269,9 @@ function PanelBody({
           disabled={!canCompare}
           title={canCompare ? "Comparar com versão anterior" : "Nenhuma versão anterior disponível"}
         >
-          <GitCompare className="w-4.5 h-4.5 mr-2" /> Comparar versões
+          <GitCompare className="w-4.5 h-4.5 " /> Comparar versões
         </Button>
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           <Button
             size="sm"
             variant="outline"
@@ -279,7 +279,7 @@ function PanelBody({
             onClick={handleCopy}
             disabled={!url}
           >
-            <Copy className="w-4.5 h-4.5 mr-1.5" /> Copiar URL
+            <Copy className="w-4.5 h-4.5 " /> Copiar URL
           </Button>
           <Button
             size="sm"
@@ -288,7 +288,7 @@ function PanelBody({
             onClick={handleDownload}
             disabled={!url}
           >
-            <Download className="w-4.5 h-4.5 mr-1.5" /> Baixar
+            <Download className="w-4.5 h-4.5 " /> Baixar
           </Button>
         </div>
       </div>

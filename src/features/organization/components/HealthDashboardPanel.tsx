@@ -281,7 +281,7 @@ export function HealthDashboardPanel() {
                 return (
                   <div
                     key={s.key}
-                    className={`flex items-start gap-2 p-2.5 rounded-md border ${meta.bg}`}
+                    className={`flex items-start gap-2 p-2 rounded-md border ${meta.bg}`}
                   >
                     <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${meta.color}`} />
                     <div className="min-w-0 flex-1">

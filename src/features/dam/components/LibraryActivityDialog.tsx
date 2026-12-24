@@ -137,7 +137,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                 return (
                   <li
                     key={e.id}
-                    className="rounded-md border border-border bg-card/50 p-2.5 flex items-start justify-between gap-3"
+                    className="rounded-md border border-border bg-card/50 p-2 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -167,7 +167,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                       title="Abrir evento de auditoria"
                     >
                       <Link to={`/audit/event/${e.id}`}>
-                        <ExternalLink className="w-4 h-4 mr-1" />
+                        <ExternalLink className="w-4 h-4 " />
                         Detalhes
                       </Link>
                     </Button>
@@ -185,7 +185,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
           <Button asChild variant="outline" size="sm">
             <Link to="/audit?table=assets">
               Ver auditoria completa
-              <ExternalLink className="w-4 h-4 ml-1" />
+              <ExternalLink className="w-4 h-4 " />
             </Link>
           </Button>
         </div>
