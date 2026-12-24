@@ -185,7 +185,7 @@ const ChartTooltipContent = React.forwardRef<
             const hasValue = item?.value !== undefined && item?.value !== null;
             const valueLabel = hasValue
               ? typeof item.value === "number"
-                ? item.value.toLocaleString()
+                ? item.value.toLocaleString("pt-BR")
                 : String(item.value)
               : "—";
 

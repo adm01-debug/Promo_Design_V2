@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { StoredServiceOrder, OsStatus } from "../hooks/use-service-orders";
+import { formatDateBr } from "@/lib/format";
 
 const GREEN: [number, number, number] = [34, 139, 34];
 const DARK: [number, number, number] = [15, 15, 20];
@@ -113,7 +114,7 @@ function drawCover(
       o.technique,
       o.quantity,
       STATUS_LABEL[o.status],
-      o.deliveryDate || "—",
+      formatDateBr(o.deliveryDate),
     ]),
     theme: "striped",
     headStyles: { fillColor: GREEN, textColor: 255, fontSize: 9 },
@@ -168,7 +169,7 @@ async function drawOrderPage(doc: jsPDF, order: StoredServiceOrder, onMockupFetc
         order.areaName || "—",
         order.areaWidth && order.areaHeight ? `${order.areaWidth} × ${order.areaHeight} cm` : "—",
         order.quantity,
-        order.deliveryDate || "—",
+        formatDateBr(order.deliveryDate),
       ],
     ],
     theme: "grid",

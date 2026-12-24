@@ -112,7 +112,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               className={cn(!state.from && "text-muted-foreground")}
             >
               <CalendarIcon className="h-4 w-4" />
-              {state.from ? format(state.from, "dd/MM/yy") : "De"}
+              {state.from ? format(state.from, "dd/MM/yyyy") : "De"}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
@@ -135,7 +135,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               className={cn(!state.to && "text-muted-foreground")}
             >
               <CalendarIcon className="h-4 w-4" />
-              {state.to ? format(state.to, "dd/MM/yy") : "Até"}
+              {state.to ? format(state.to, "dd/MM/yyyy") : "Até"}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
@@ -289,13 +289,13 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
         <div className="flex flex-wrap gap-1.5">
           {state.from && (
             <Chip
-              label={`De: ${format(state.from, "dd/MM/yy")}`}
+              label={`De: ${format(state.from, "dd/MM/yyyy")}`}
               onRemove={() => onChange({ ...state, from: undefined })}
             />
           )}
           {state.to && (
             <Chip
-              label={`Até: ${format(state.to, "dd/MM/yy")}`}
+              label={`Até: ${format(state.to, "dd/MM/yyyy")}`}
               onRemove={() => onChange({ ...state, to: undefined })}
             />
           )}

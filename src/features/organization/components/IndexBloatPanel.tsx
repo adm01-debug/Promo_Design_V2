@@ -3,6 +3,7 @@ import { typedRpc } from "../lib/typed-rpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Database } from "lucide-react";
+import { formatBytes } from "@/lib/format";
 
 interface IndexBloatRow {
   schema_name: string;
@@ -25,12 +26,6 @@ const TONE: Record<IndexBloatRow["severity"], string> = {
   critical: "bg-destructive/10 text-destructive border-destructive/30",
   unknown: "bg-muted text-muted-foreground border-border",
 };
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} kB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
 
 export function IndexBloatPanel() {
   const query = useQuery({

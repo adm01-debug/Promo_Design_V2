@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { HeartPulse, Loader2, RefreshCcw, AlertTriangle } from "lucide-react";
+import { formatBytes } from "@/lib/format";
 
 interface DbHealth {
   db_size_bytes: number;
@@ -21,13 +22,6 @@ interface DbHealth {
   xact_commit: number;
   temp_bytes: number;
   captured_at: string;
-}
-
-function formatBytes(bytes: number): string {
-  if (!bytes) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(Math.abs(bytes)) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
 function formatDuration(ms: number): string {

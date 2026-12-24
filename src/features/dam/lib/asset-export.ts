@@ -5,6 +5,7 @@ import type { Asset } from "../hooks/use-assets";
 import type { Client } from "@/features/clients/hooks/use-clients";
 import { getAssetSignedUrl } from "./asset-urls";
 import { buildFilterRows, type AssetsPdfFiltersSummary } from "./asset-pdf";
+import { formatBytes } from "@/lib/format";
 
 function escape(value: string): string {
   if (/[",\n;]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
@@ -157,18 +158,6 @@ function safeName(name: string): string {
       .replace(/\s+/g, "_")
       .slice(0, 120) || "asset"
   );
-}
-
-function formatBytes(bytes?: number | null): string {
-  if (!bytes || bytes <= 0) return "—";
-  const units = ["B", "KB", "MB", "GB"];
-  let i = 0;
-  let n = bytes;
-  while (n >= 1024 && i < units.length - 1) {
-    n /= 1024;
-    i++;
-  }
-  return `${n.toFixed(n >= 10 || i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
 interface ManifestPdfOptions {

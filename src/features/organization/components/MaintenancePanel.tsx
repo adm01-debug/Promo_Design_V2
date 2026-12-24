@@ -233,7 +233,7 @@ export function MaintenancePanel() {
                             {run.source}
                           </Badge>
                           <span className="text-muted-foreground">
-                            {format(new Date(run.created_at), "dd/MM/yy HH:mm:ss", {
+                            {format(new Date(run.created_at), "dd/MM/yyyy HH:mm:ss", {
                               locale: ptBR,
                             })}
                           </span>

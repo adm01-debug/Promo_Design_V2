@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, RefreshCcw, Database, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { formatBytes } from "@/lib/format";
 
 type UnusedIndex = {
   schema: string;
@@ -23,12 +24,6 @@ type Response = {
   ok: boolean;
   result: { items: UnusedIndex[]; captured_at: string; min_size_kb: number };
 };
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
 
 export function UnusedIndexesPanel() {
   const query = useQuery({

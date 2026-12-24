@@ -47,6 +47,7 @@ import {
 import type { Tables } from "@/integrations/supabase/types";
 import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOverlay";
 import ClientContactsDialog from "../components/ClientContactsDialog";
+import { maskPhoneInput } from "@/lib/format";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
@@ -390,8 +391,9 @@ const ClientsPage = () => {
               <div>
                 <Label>Telefone</Label>
                 <Input
+                  inputMode="tel"
                   value={form.phone ?? ""}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onChange={(e) => setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
                 />
               </div>
             </div>

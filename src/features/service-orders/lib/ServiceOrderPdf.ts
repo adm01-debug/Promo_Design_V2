@@ -1,5 +1,6 @@
 import jsPDF from "jspdf";
 import "jspdf-autotable";
+import { formatDateBr } from "@/lib/format";
 
 export interface PdfFormData {
   osNumber: string;
@@ -139,7 +140,7 @@ export function generateServiceOrderPdf(form: PdfFormData, logoDataUrl?: string)
 
   doc.setFont("helvetica", "bold");
   doc.setTextColor(...GREEN);
-  doc.text(`ENTREGA: ${val(form.deliveryDate)}`, pw - m - 4, y + 14, { align: "right" });
+  doc.text(`ENTREGA: ${val(form.deliveryDate) === "—" ? "—" : formatDateBr(form.deliveryDate)}`, pw - m - 4, y + 14, { align: "right" });
 
   doc.setTextColor(0);
   doc.setFont("helvetica", "normal");

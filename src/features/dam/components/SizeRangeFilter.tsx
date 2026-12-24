@@ -15,6 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Badge } from "@/components/ui/badge";
 
 import { type CustomSizeRange, type SizeUnit } from "../lib/dam-constants";
+import { formatBytes } from "@/lib/format";
 export { type CustomSizeRange };
 
 const numberSchema = z
@@ -30,12 +31,6 @@ function unitToBytes(value: string, unit: SizeUnit): number | null {
   return Math.round(n * factor);
 }
 
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes % 1024 === 0 ? 0 : 1)} KB`;
-  const mb = bytes / (1024 * 1024);
-  return `${mb.toFixed(mb % 1 === 0 ? 0 : 1)} MB`;
-}
 
 /** Builds a short label like "1–5 MB" / "≥ 500 KB" / "≤ 2 MB". */
 export function formatCustomSizeLabel(range: CustomSizeRange | null): string {

@@ -17,6 +17,7 @@ import {
   GitCompare,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { formatBytes } from "@/lib/format";
 import { ptBR } from "date-fns/locale";
 import { toast } from "@/hooks/use-toast";
 import { AssetThumbnail } from "./AssetThumbnail";
@@ -36,12 +37,6 @@ interface QuickPreviewPanelProps {
   sortLabel?: string;
 }
 
-function formatBytes(bytes: number | null | undefined): string {
-  if (!bytes || bytes <= 0) return "—";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
 
 function PanelBody({
   asset,

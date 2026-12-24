@@ -38,6 +38,7 @@ import { Badge } from "@/components/ui/badge";
 import { Loader2, LineChart, TrendingUp, TrendingDown, Minus, RefreshCcw, X } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { formatBytes } from "@/lib/format";
 
 interface SnapshotRow {
   id: string;
@@ -59,13 +60,6 @@ interface SnapshotsResponse {
 }
 
 const ALL_TABLES = "__all__";
-
-function formatBytes(bytes: number): string {
-  if (!bytes) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
-}
 
 function toIsoOrUndef(v: string): string | undefined {
   if (!v) return undefined;

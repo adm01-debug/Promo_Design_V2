@@ -3,18 +3,12 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Rocket, Loader2, AlertTriangle } from "lucide-react";
+import { formatBytes } from "@/lib/format";
 
 interface SizeHistoryRow {
   table_name: string;
   captured_at: string;
   total_bytes: number;
-}
-
-function formatBytes(bytes: number): string {
-  if (!bytes || !isFinite(bytes)) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(Math.abs(bytes)) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
 async function fetchHistory(): Promise<SizeHistoryRow[]> {

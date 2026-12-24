@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { DesignRecommendation } from "@/features/mockup/hooks/use-client-design-recommendation";
+import { formatNumberBr } from "@/lib/format";
 
 export interface ClientPatternBadgeProps {
   recommendation: DesignRecommendation | undefined;
@@ -47,9 +48,9 @@ export function ClientPatternBadge({
       <ul className="space-y-0.5 text-[11px] text-muted-foreground">
         {recommendation.placement && (
           <li>
-            Placement: {(recommendation.placement.x * 100).toFixed(0)}% ×{" "}
-            {(recommendation.placement.y * 100).toFixed(0)}% · escala{" "}
-            {recommendation.placement.scale.toFixed(2)}
+            Placement: {formatNumberBr(recommendation.placement.x * 100)}% ×{" "}
+            {formatNumberBr(recommendation.placement.y * 100)}% · escala{" "}
+            {formatNumberBr(recommendation.placement.scale, 2)}
           </li>
         )}
         {recommendation.suggestedBlendMode && (

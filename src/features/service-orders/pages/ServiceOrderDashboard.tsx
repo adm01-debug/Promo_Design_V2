@@ -14,6 +14,7 @@ import {
   Clock,
 } from "lucide-react";
 import ErrorState from "@/components/ErrorState";
+import { formatDateBr } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -345,7 +346,7 @@ const ServiceOrderDashboard = () => {
                             {o.productName}
                           </p>
                           <p className="text-caption leading-[18px] text-muted-foreground">
-                            {o.clientName} • {o.deliveryDate}
+                            {o.clientName} • {formatDateBr(o.deliveryDate)}
                           </p>
                         </div>
                         <span
@@ -392,7 +393,7 @@ const ServiceOrderDashboard = () => {
                       <div>
                         <p className="text-xs font-semibold text-foreground">{o.productName}</p>
                         <p className="text-caption leading-[18px] text-destructive">
-                          {o.clientName} • Entrega: {o.deliveryDate}
+                          {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
                         </p>
                       </div>
                     </div>
