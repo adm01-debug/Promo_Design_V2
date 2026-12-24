@@ -1,13 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock3,
-  ListPlus,
-  Loader2,
-  RefreshCw,
-  Send,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock3, ListPlus, RefreshCw, Send } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,

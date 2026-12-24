@@ -30,7 +30,6 @@ import {
   Trash2,
   Palette,
   FileDown,
-  Loader2,
   ContactRound,
   MoreHorizontal,
 } from "lucide-react";

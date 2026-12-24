@@ -36,7 +36,7 @@ function ratioBadge(value: number | null, goodThreshold = 99, warnThreshold = 95
 }
 
 export function CacheHitPanel() {
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "cache_hit"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<CacheHitResponse>(

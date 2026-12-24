@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Inbox, Loader2, RotateCcw, TriangleAlert } from "lucide-react";
+import { Inbox, RotateCcw, TriangleAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {

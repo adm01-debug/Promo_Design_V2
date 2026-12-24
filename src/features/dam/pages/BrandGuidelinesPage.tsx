@@ -13,7 +13,6 @@ import {
   Sparkles,
   Download,
   Copy,
-  Loader2,
   History as HistoryIcon,
   Share2,
   Check,

@@ -40,7 +40,7 @@ function relative(ts: string | null): string {
 }
 
 export function TopWritersPanel() {
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "top_writers"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<TopWritersResponse>(

@@ -17,7 +17,6 @@ import {
   Trash2,
   Square,
   Share2,
-  Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/use-mobile";

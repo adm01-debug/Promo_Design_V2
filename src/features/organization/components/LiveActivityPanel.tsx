@@ -63,7 +63,7 @@ export function LiveActivityPanel() {
   const qc = useQueryClient();
   const [killing, setKilling] = useState<number | null>(null);
 
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "live_activity"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<LiveActivityResponse>(

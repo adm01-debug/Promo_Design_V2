@@ -1,13 +1,4 @@
-import {
-  Undo2,
-  Redo2,
-  Save,
-  FileText,
-  Download,
-  Loader2,
-  ChevronDown,
-  LayoutTemplate,
-} from "lucide-react";
+import { Undo2, Redo2, Save, FileText, Download, ChevronDown, LayoutTemplate } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 

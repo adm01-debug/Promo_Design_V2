@@ -22,17 +22,7 @@ import {
   DialogTrigger,
   DialogFooter,
 } from "@/components/ui/dialog";
-import {
-  Building2,
-  Plus,
-  Trash2,
-  Crown,
-  Mail,
-  Send,
-  X as XIcon,
-  Clock,
-  Loader2,
-} from "lucide-react";
+import { Building2, Plus, Trash2, Crown, Mail, Send, X as XIcon, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizationInvites } from "../hooks/use-invites";
 import { AiUsagePanel } from "../components/AiUsagePanel";

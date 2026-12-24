@@ -1,18 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  Plus,
-  Copy,
-  Wand2,
-  Pencil,
-  Trash2,
-  Loader2,
-  AlertCircle,
-  Check,
-  X,
-  BookOpen,
-} from "lucide-react";
+import { Plus, Copy, Wand2, Pencil, Trash2, AlertCircle, Check, X, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";

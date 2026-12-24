@@ -11,7 +11,6 @@ import {
   ArchiveRestore,
   Trash2,
   GitBranch,
-  Loader2,
   Star,
   Pencil,
   Check,

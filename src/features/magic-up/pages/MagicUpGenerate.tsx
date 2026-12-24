@@ -1,7 +1,7 @@
 ﻿import { useState, useMemo, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Wand2, Sparkles, Send, Loader2, AlertCircle, Layers } from "lucide-react";
+import { Wand2, Sparkles, Send, AlertCircle, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SAMPLE_PROMPTS, PROMPT_CATEGORIES } from "@/features/magic-up";
 import { useProducts, useCategories, useProductVariants } from "@/features/mockup";

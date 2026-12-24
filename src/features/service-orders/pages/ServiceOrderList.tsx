@@ -13,7 +13,6 @@ import {
   ArrowUpDown,
   CheckCircle2,
   Download,
-  Loader2,
   X,
   Copy,
 } from "lucide-react";
