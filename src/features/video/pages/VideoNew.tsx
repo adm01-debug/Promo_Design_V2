@@ -718,9 +718,7 @@ const VideoNew = () => {
                     characterAvatar={selectedCharacter}
                   />
                   <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-card to-transparent z-floating">
-                    <p className="text-sm font-bold text-foreground">
-                      {selectedProduct.name}
-                    </p>
+                    <p className="text-sm font-bold text-foreground">{selectedProduct.name}</p>
                     <p className="text-caption text-muted-foreground mt-1">
                       {aspectRatio} · {duration}s · {videoStyle} ·{" "}
                       {creationMode === "template" ? selectedTemplateMeta?.name : "IA"}

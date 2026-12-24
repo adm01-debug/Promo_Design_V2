@@ -84,7 +84,7 @@ export function AssetCard({
           </div>
         )}
       </div>
-      <div className="p-3 space-y-2">
+      <div className="p-4 space-y-2">
         <div className="font-medium text-sm truncate" title={asset.name}>
           {asset.name}
         </div>

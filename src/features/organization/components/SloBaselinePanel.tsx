@@ -151,7 +151,7 @@ export function SloBaselinePanel() {
           {rows.map((r) => {
             const meta = STATUS_META[r.status];
             return (
-              <Card key={r.source} className="p-3 space-y-2">
+              <Card key={r.source} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-mono truncate">
                     {SOURCE_LABELS[r.source] ?? r.source}

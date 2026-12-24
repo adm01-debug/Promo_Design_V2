@@ -3,7 +3,7 @@ import React from "react";
 
 export const StatCardSkeleton = React.memo(() => (
   <div
-    className="p-3 sm:p-4 rounded-xl bg-card border border-border"
+    className="p-4 rounded-xl bg-card border border-border"
     role="status"
     aria-label="Carregando estatística"
   >

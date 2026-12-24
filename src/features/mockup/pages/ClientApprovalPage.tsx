@@ -400,7 +400,7 @@ const ClientApprovalPage = () => {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-5 mt-4 shadow-card">
+            <div className="bg-card border border-border rounded-xl p-4 mt-4 shadow-card">
               <h2 className="text-sm font-semibold text-foreground mb-3">Sua decisão</h2>
               <Textarea
                 value={note}

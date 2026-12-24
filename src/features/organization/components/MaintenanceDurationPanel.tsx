@@ -167,7 +167,7 @@ export function MaintenanceDurationPanel() {
           {sources.map((src) => {
             const s = data.stats[src];
             return (
-              <Card key={src} className="p-3 space-y-2">
+              <Card key={src} className="p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono">{SOURCE_LABELS[src]}</span>
                   <span className="text-caption text-muted-foreground font-mono">

@@ -191,7 +191,7 @@ const VideoHistory = () => {
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <div className="p-3">
+                <div className="p-4">
                   <h3
                     className="text-sm font-semibold text-foreground line-clamp-2"
                     title={video.name}

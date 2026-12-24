@@ -181,7 +181,7 @@ const MagicUpJobs = () => {
         ) : (
           <div className="space-y-3">
             {filtered.map((job) => (
-              <div key={job.id} className="rounded-xl border border-border bg-card p-3 flex gap-3">
+              <div key={job.id} className="rounded-xl border border-border bg-card p-4 flex gap-3">
                 <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-2 border border-border flex items-center justify-center">
                   {job.result_image_url && job.result_image_url !== "/placeholder.svg" ? (
                     <img
