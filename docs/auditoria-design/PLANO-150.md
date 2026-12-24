@@ -597,7 +597,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Texto de sucesso, alerta e informação sobre a própria cor a 15%, em cima do cartão, com 4,5:1 ou mais nos dois temas (calculado: mínimo de 4,99:1 no escuro e 5,29:1 no claro). Em /magicup/jobs, Processando aparece em azul legível no claro e no escuro. Comando: `grep -rhoE '(sky|blue)-[0-9]{2,3}' src --include=*.tsx --include=*.ts --exclude=*.test.* --exclude=*.stories.* | wc -l` devolve hoje `11` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e035"></a>
 
@@ -1273,7 +1273,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders a 1366 px, o calendário do filtro mostra o mês e os dias da semana em português; hoje aparece só com contorno e o dia escolhido com fundo --primary; os botões de mês têm nome em português; o comando devolve 1 Comando: `grep -c 'locale={ptBR}' src/components/ui/calendar.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 5 — Telas das tarefas frequentes
 
@@ -1451,7 +1451,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/drafts a 1366x768 o primeiro cartão de rascunho começa a 170 px do topo ou menos; o total continua visível no subtítulo. Comando: `grep -c 'recharts\|Total de Rascunhos\|dailyDraftData' src/features/mockup/pages/MockupDrafts.tsx` devolve hoje `4` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e088"></a>
 
@@ -1661,7 +1661,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/characters a 1366x768 com 6 personagens, o primeiro já aparece no painel e marcado na lista; com 0, aparece Criar Primeiro Personagem; com 1, o contador diz 1 personagem; nenhum texto passa de 24 px. Comando: `rg -o 'text-(3xl|4xl|5xl)' src/features/video/pages/CharacterStudio.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e101"></a>
 
@@ -2323,7 +2323,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, nas duas abas de /integrations e na janela de mapeamento, nenhum texto visível traz as palavras da lista sem acento; os filtros e o botão Reprocessar continuam funcionando; os testes do módulo passam. Comando: `rg -nP '(?<![-\w])(Integracoes|Situacao|Proxim[ao]|proximo|Ultimo|Acoes|[Tt]ecnicas?|[Nn]ao|[Vv]oce|excluida|concluida|[Ss]ervico|organizacao|Gravacoes|possivel|estao|ha|ja|sera|serao|configuracao|minusculas|opcoes)(?![-\w])' src/features/integrations src/features/video/hooks/use-character-profiles.ts --glob '!**/*.test.*' --glob '!**/__tests__/**' | grep -Ev ':[0-9]+:[[:space:]]*([/][/]|[*]|[/][*]|[{][/][*])' | wc -l` devolve hoje `81` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e142"></a>
 

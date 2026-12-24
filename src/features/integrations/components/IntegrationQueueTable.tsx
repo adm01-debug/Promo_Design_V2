@@ -32,13 +32,13 @@ const STATUS_META: Record<
 
 const DESTINATION_LABEL: Record<IntegrationDestination, string> = {
   champions: "Promo Champions",
-  fast_gravacoes: "Fast Gravacoes",
+  fast_gravacoes: "Fast Gravações",
   supply: "Promo Supply",
 };
 
 const EVENT_LABEL: Record<string, string> = {
   "os.closed": "OS pronta",
-  "os.completed": "OS concluida",
+  "os.completed": "OS concluída",
   "design.created": "Design criado",
   "design.updated": "Design alterado",
 };
@@ -62,7 +62,7 @@ interface IntegrationQueueTableProps {
   events: IntegrationQueueEvent[];
   requeueingId: string | null;
   onRequeue: (eventId: string) => void;
-  /** Owner/admin: mostra o atalho para cadastrar a tecnica que falta no mapa. */
+  /** Owner/admin: mostra o atalho para cadastrar a técnica que falta no mapa. */
   canManageMap?: boolean;
   onMapTechnique?: (technique: string) => void;
 }
@@ -80,7 +80,7 @@ export function IntegrationQueueTable({
         <Inbox className="h-8 w-8 text-muted-foreground" aria-hidden="true" />
         <p className="text-sm font-medium">Nenhum evento na fila</p>
         <p className="text-sm text-muted-foreground">
-          Nenhum evento foi enfileirado para Champions, Fast Gravacoes ou Supply com os filtros
+          Nenhum evento foi enfileirado para Champions, Fast Gravações ou Supply com os filtros
           atuais.
         </p>
       </div>
@@ -94,13 +94,13 @@ export function IntegrationQueueTable({
           <TableHead scope="col">Evento</TableHead>
           <TableHead scope="col">Destino</TableHead>
           <TableHead scope="col">Origem</TableHead>
-          <TableHead scope="col">Situacao</TableHead>
+          <TableHead scope="col">Situação</TableHead>
           <TableHead scope="col">Tentativas</TableHead>
           <TableHead scope="col">Criado em</TableHead>
-          <TableHead scope="col">Proxima tentativa</TableHead>
-          <TableHead scope="col">Ultimo erro</TableHead>
+          <TableHead scope="col">Próxima tentativa</TableHead>
+          <TableHead scope="col">Último erro</TableHead>
           <TableHead scope="col" className="text-right">
-            Acoes
+            Ações
           </TableHead>
         </TableRow>
       </TableHeader>
@@ -121,7 +121,7 @@ export function IntegrationQueueTable({
                 {unmapped && (
                   <div className="mt-1 flex flex-wrap items-center gap-2">
                     <Badge variant="outline" className="w-fit">
-                      Tecnica nao mapeada
+                      Técnica não mapeada
                     </Badge>
                     {event.technique && (
                       <span className="text-xs text-muted-foreground">"{event.technique}"</span>
@@ -133,7 +133,7 @@ export function IntegrationQueueTable({
                         variant="ghost"
                         className="h-6 px-2 text-xs"
                         onClick={() => onMapTechnique?.(event.technique ?? "")}
-                        aria-label={`Mapear a tecnica ${event.technique ?? "da OS"} no Fast Gravacoes`}
+                        aria-label={`Mapear a técnica ${event.technique ?? "da OS"} no Fast Gravações`}
                       >
                         <ListPlus className="h-3 w-3" aria-hidden="true" />
                         <span className="ml-1">Mapear</span>

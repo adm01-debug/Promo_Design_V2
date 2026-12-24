@@ -25,7 +25,7 @@ type EventFilter = OsWebhookEventName | "all";
 /**
  * Fila de webhooks das ordens de servico para o ERP (os_webhook_queue). O
  * os-webhook-dispatcher roda em self-disable enquanto ERP_WEBHOOK_URL e
- * ERP_WEBHOOK_SECRET nao existirem, por isso o alerta de fila parada.
+ * ERP_WEBHOOK_SECRET não existirem, por isso o alerta de fila parada.
  */
 export function OsWebhookQueueTab() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -51,12 +51,12 @@ export function OsWebhookQueueTab() {
       {stuck > 0 && (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-          <AlertTitle>A fila nao esta sendo enviada</AlertTitle>
+          <AlertTitle>A fila não está sendo enviada</AlertTitle>
           <AlertDescription>
             {stuck === 1
-              ? "1 evento esta pendente ha mais de 15 minutos e o envio ja deveria ter acontecido."
-              : `${stuck} eventos estao pendentes ha mais de 15 minutos e o envio ja deveria ter acontecido.`}{" "}
-            Verifique a configuracao de ERP_WEBHOOK_URL e ERP_WEBHOOK_SECRET na edge function
+              ? "1 evento está pendente há mais de 15 minutos e o envio já deveria ter acontecido."
+              : `${stuck} eventos estão pendentes há mais de 15 minutos e o envio já deveria ter acontecido.`}{" "}
+            Verifique a configuração de ERP_WEBHOOK_URL e ERP_WEBHOOK_SECRET na edge function
             os-webhook-dispatcher.
           </AlertDescription>
         </Alert>
@@ -79,7 +79,7 @@ export function OsWebhookQueueTab() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-sm font-medium" htmlFor="filtro-situacao">
-            Situacao
+            Situação
           </label>
           <Select
             value={statusFilter}
@@ -112,7 +112,7 @@ export function OsWebhookQueueTab() {
               <SelectItem value="os.created">OS criada</SelectItem>
               <SelectItem value="os.updated">OS alterada</SelectItem>
               <SelectItem value="os.status_changed">Status alterado</SelectItem>
-              <SelectItem value="os.deleted">OS excluida</SelectItem>
+              <SelectItem value="os.deleted">OS excluída</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -139,7 +139,7 @@ export function OsWebhookQueueTab() {
           ) : isError ? (
             <Alert variant="destructive">
               <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-              <AlertTitle>Nao foi possivel carregar a fila</AlertTitle>
+              <AlertTitle>Não foi possível carregar a fila</AlertTitle>
               <AlertDescription>
                 {error instanceof Error ? error.message : "Erro desconhecido ao consultar a fila."}
               </AlertDescription>
