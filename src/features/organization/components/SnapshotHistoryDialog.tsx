@@ -338,24 +338,16 @@ export function SnapshotHistoryDialog() {
             <Pagination>
               <PaginationContent>
                 <PaginationItem>
-                  <PaginationPrevious
-                    disabled={page <= 1}
-                    onClick={() => goToPage(page - 1)}
-                  />
+                  <PaginationPrevious disabled={page <= 1} onClick={() => goToPage(page - 1)} />
                 </PaginationItem>
                 {paginationWindow[0] > 1 && (
                   <PaginationItem>
-                    <PaginationLink onClick={() => goToPage(1)}>
-                      1
-                    </PaginationLink>
+                    <PaginationLink onClick={() => goToPage(1)}>1</PaginationLink>
                   </PaginationItem>
                 )}
                 {paginationWindow.map((p) => (
                   <PaginationItem key={p}>
-                    <PaginationLink
-                      isActive={p === page}
-                      onClick={() => goToPage(p)}
-                    >
+                    <PaginationLink isActive={p === page} onClick={() => goToPage(p)}>
                       {p}
                     </PaginationLink>
                   </PaginationItem>

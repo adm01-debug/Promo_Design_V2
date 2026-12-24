@@ -119,6 +119,8 @@ const MockupNew = () => {
               setPage={setPage}
               products={products}
               totalPages={totalPages}
+              total={productsData?.total ?? 0}
+              pageSize={24}
               productsLoading={productsLoading}
               selectedProductId={selectedProduct?.id || null}
               onSelect={(product) => {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Package, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import {
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { useProducts } from "@/features/mockup/hooks/use-products";
 import { SearchField } from "@/components/SearchField";
+import { ResultsPagination } from "@/components/ResultsPagination";
 
 interface ProductPickerProps {
   value: { name: string; sku: string; material: string; colors: string };

@@ -10,11 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import {
-  useCatalog,
-  CATALOG_PAGE_SIZE,
-  type CatalogProduct,
-} from "@/features/catalog";
+import { useCatalog, CATALOG_PAGE_SIZE, type CatalogProduct } from "@/features/catalog";
 import CatalogAnalytics from "@/features/catalog/components/CatalogAnalytics";
 import CatalogProductGrid from "@/features/catalog/components/CatalogProductGrid";
 import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components/CatalogDialogs";

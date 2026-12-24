@@ -12,8 +12,6 @@ import {
   Calendar,
   ArrowUpDown,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Download,
   Loader2,
   X,
