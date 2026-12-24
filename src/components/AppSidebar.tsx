@@ -145,6 +145,16 @@ function itemAtivo(pathname: string, candidatos: string[]): string | null {
   return melhor;
 }
 
+const CHAVE_RECOLHIDO = "promo.sidebar-collapsed";
+
+const lerRecolhido = () => {
+  try {
+    return localStorage.getItem(CHAVE_RECOLHIDO) === "1";
+  } catch {
+    return false;
+  }
+};
+
 interface AppSidebarProps {
   onCollapseChange?: (collapsed: boolean) => void;
   /** Dentro da gaveta do celular: sempre aberta e sem o botão de recolher */
@@ -155,7 +165,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   const { user, signOut } = useAuth();
   const location = useLocation();
 
-  const [collapsed, setCollapsedState] = useState(false);
+  const [collapsed, setCollapsedState] = useState(() => (naGaveta ? false : lerRecolhido()));
 
   const [expandedModule, setExpandedModule] = useState<string | null>(() => {
     const mod = modules.find((m) => itemAtivo(location.pathname, m.children.map((c) => c.path)));
@@ -193,6 +203,16 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
     return email.slice(0, 2).toUpperCase() || "U";
   }, [user?.email]);
 
+  const mudarRecolhido = (valor: boolean) => {
+    setCollapsedState(valor);
+    if (!naGaveta) onCollapseChange?.(valor);
+    try {
+      localStorage.setItem(CHAVE_RECOLHIDO, valor ? "1" : "0");
+    } catch {
+      /* sem localStorage: o estado vale só nesta sessão */
+    }
+  };
+
   const toggleModule = (id: string) => {
     setExpandedModule(expandedModule === id ? null : id);
   };
@@ -202,7 +222,14 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
     const isExpanded = expandedModule === mod.id && !collapsed;
     const btn = (
       <button
-        onClick={() => (collapsed ? undefined : toggleModule(mod.id))}
+        onClick={() => {
+          if (collapsed) {
+            mudarRecolhido(false);
+            setExpandedModule(mod.id);
+          } else {
+            toggleModule(mod.id);
+          }
+        }}
         aria-expanded={isExpanded}
         aria-controls={`submenu-${mod.id}`}
         aria-label={collapsed ? mod.label : undefined}
@@ -528,11 +555,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
 
         {!naGaveta && (
           <button
-            onClick={() => {
-              const next = !collapsed;
-              setCollapsedState(next);
-              onCollapseChange?.(next);
-            }}
+            onClick={() => mudarRecolhido(!collapsed)}
             aria-label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
             className="w-full flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
