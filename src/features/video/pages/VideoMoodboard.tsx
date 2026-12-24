@@ -140,7 +140,7 @@ const VideoMoodboard = () => {
   const isComplete = selectedTone && selectedMood && selectedScenes.length > 0;
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       {/* Top Bar */}
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-3">

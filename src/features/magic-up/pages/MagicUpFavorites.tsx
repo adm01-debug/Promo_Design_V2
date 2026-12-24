@@ -34,7 +34,7 @@ const MagicUpFavorites = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-2">
           <Heart className="w-4 h-4 text-primary fill-current" />
