@@ -1824,7 +1824,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com 500 no servidor e no catálogo externo: as 4 telas de rascunhos, o passo de produto e a escolha de produto da OS mostram Tentar novamente e nenhum texto que comece por Nenhum; /mockup/approve/:token e /brand/public/:token a 375 px mostram Tentar novamente com 44 px de altura, que refaz a chamada. Com 404 aparece o pedido de link novo, sem botão. Nenhum estado das 2 páginas tem link para o sistema interno. Comando: `rg -l '<ErrorState' src/features/mockup src/features/dam/pages/BrandSharePublicPage.tsx --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `7`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E070, E108, E109
-- Status: [ ]
+- Status: [x]
 
 <a id="e111"></a>
 

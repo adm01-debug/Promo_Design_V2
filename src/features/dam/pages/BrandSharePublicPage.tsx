@@ -6,9 +6,10 @@
  * (SECURITY DEFINER RPC), nunca pelo client do app autenticado.
  */
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { CalendarClock, Clock, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { useParams } from "react-router-dom";
+import { CalendarClock, Clock, Loader2, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { format } from "date-fns";
@@ -44,7 +45,7 @@ const TOKEN_RE = /^[0-9a-f]{48}$/;
 function useShareLookup(token: string | undefined) {
   const [state, setState] = useState<{
     loading: boolean;
-    error: string | null;
+    error: "ínvalido" | "falha" | null;
     data: BrandShareSnapshot | null;
   }>({ loading: true, error: null, data: null });
 
@@ -85,7 +86,7 @@ function useShareLookup(token: string | undefined) {
 
 const BrandSharePublicPage = () => {
   const { token = "" } = useParams<{ token: string }>();
-  const { loading, error, data } = useShareLookup(token);
+  const { loading, error, data, reload } = useShareLookup(token);
 
   if (loading) {
     return (
@@ -99,18 +100,16 @@ const BrandSharePublicPage = () => {
   }
 
   if (error) {
+    const invalid = error === "inválido";
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-6">
-        <Card className="w-full max-w-md text-center p-8">
-          <Lock className="w-10 h-10 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
-            Link indisponível
-          </h1>
-          <p className="text-sm text-muted-foreground mt-2">{error}</p>
-          <Button variant="outline" className="mt-6" asChild>
-            <Link to="https://promo-design-v2.vercel.app">Ir para o site</Link>
-          </Button>
-        </Card>
+        <ErrorState
+          size="page"
+          retrySize="lg"
+          title={invalid ? "Link inválido ou expirado" : "Não foi possível abrir o manual"}
+          description={invalid ? "Peça um link novo a quem enviou este guia." : undefined}
+          onRetry={invalid ? undefined : () => void reload()}
+        />
       </div>
     );
   }

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Loader2, Package } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { SearchField } from "@/components/SearchField";
@@ -16,6 +17,8 @@ interface MockupProductStepProps {
   total: number;
   pageSize: number;
   productsLoading: boolean;
+  productsError?: boolean;
+  onRetry?: () => void;
   selectedProductId: string | null;
   onSelect: (product: DbProduct) => void;
 }
@@ -30,6 +33,8 @@ const MockupProductStep = ({
   total,
   pageSize,
   productsLoading,
+  productsError,
+  onRetry,
   selectedProductId,
   onSelect,
 }: MockupProductStepProps) => (
@@ -57,16 +62,16 @@ const MockupProductStep = ({
           <Loader2 className="w-6 h-6 text-primary animate-spin" />
           <span className="ml-2 text-sm text-muted-foreground">Carregando produtos...</span>
         </div>
+      ) : productsError ? (
+        <ErrorState title="Não foi possível carregar os produtos" onRetry={onRetry} />
       ) : products.length === 0 ? (
         <EmptyState
           size="compact"
           icon={Package}
-          title="Nenhum produto encontrado"
-          description={
-            search
-              ? "Tente outro nome ou SKU."
-              : "O catálogo de produtos está indisponível agora. Tente novamente em instantes."
-          }
+          title={search ? "Nenhum produto encontrado" : "Nenhum produto no catálogo"}
+          description={search ? "Tente outro nome ou SKU." : undefined}
+          actionLabel={search ? "Limpar filtros" : undefined}
+          onAction={search ? () => setSearch("") : undefined}
         />
       ) : (
         <>

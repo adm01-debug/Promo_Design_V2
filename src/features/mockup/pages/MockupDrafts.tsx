@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FolderOpen, Clock, Trash2, Edit3, Loader2, Package, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Link, useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
 import { toast } from "sonner";
@@ -22,7 +23,8 @@ import {
 } from "@/components/ui/alert-dialog";
 
 const MockupDrafts = () => {
-  const { drafts, isLoading, deleteDraft, setTemplate, isSettingTemplate } = useMockupDrafts();
+  const { drafts, isLoading, isError, refetch, deleteDraft, setTemplate, isSettingTemplate } =
+    useMockupDrafts();
   const navigate = useNavigate();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const templates = drafts.filter((d) => d.isTemplate).length;
@@ -63,7 +65,10 @@ const MockupDrafts = () => {
             Rascunhos
           </h1>
           <p className="text-sm text-muted-foreground">
-            {drafts.length} {drafts.length === 1 ? "rascunho salvo" : "rascunhos salvos"} na nuvem
+            {isError && drafts.length === 0
+              ? "—"
+              : `${drafts.length} ${drafts.length === 1 ? "rascunho salvo" : "rascunhos salvos"}`}{" "}
+            {isError && drafts.length === 0 ? "" : "na nuvem"}
           </p>
         </div>
         <Link to="/mockup/new">
@@ -75,6 +80,12 @@ const MockupDrafts = () => {
         <div className="flex items-center justify-center py-20">
           <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
         </div>
+      ) : isError && drafts.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar seus mockups"
+          onRetry={() => void refetch()}
+        />
       ) : drafts.length === 0 ? (
         <div className="rounded-lg border-2 border-dashed border-border">
           <EmptyState

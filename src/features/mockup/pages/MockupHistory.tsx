@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { History, Eye, Loader2, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useState, useMemo } from "react";
 import { useMockupDrafts } from "../hooks/use-mockup-drafts";
 import { formatDistanceToNow } from "date-fns";
@@ -12,7 +13,7 @@ import { SearchField } from "@/components/SearchField";
 const MockupHistory = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  const { drafts, isLoading } = useMockupDrafts();
+  const { drafts, isLoading, isError, refetch } = useMockupDrafts();
 
   const filteredDrafts = useMemo(() => {
     return drafts.filter(
@@ -50,6 +51,12 @@ const MockupHistory = () => {
           <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
           <p className="text-sm text-muted-foreground">Carregando seu histórico...</p>
         </div>
+      ) : isError && drafts.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar seus mockups"
+          onRetry={() => void refetch()}
+        />
       ) : filteredDrafts.length === 0 ? (
         <div className="rounded-lg border-2 border-dashed border-border">
           {search ? (
