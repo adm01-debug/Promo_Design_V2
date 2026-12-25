@@ -185,7 +185,11 @@ export function MaintenancePanel() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={() => cleanupMutation.mutate()}>
+                <AlertDialogAction
+              variant="destructive"
+              disabled={cleanupMutation.isPending}
+              onClick={() => cleanupMutation.mutate()}
+            >
                   variant="destructive"
                   Executar
                 </AlertDialogAction>

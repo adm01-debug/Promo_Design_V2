@@ -197,7 +197,10 @@ export function RetentionSettingsPanel() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => cleanupMutation.mutate()}>
+                  <AlertDialogAction
+                    variant="destructive"
+                    onClick={() => cleanupMutation.mutate()}
+                  >
                     variant="destructive"
                     Executar
                   </AlertDialogAction>
