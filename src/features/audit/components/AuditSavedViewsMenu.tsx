@@ -31,6 +31,7 @@ import {
 import type { AuditFilterState } from "./AuditFilters";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const MAX_VIEWS = 50;
 

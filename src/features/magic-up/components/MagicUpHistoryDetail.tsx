@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { MagicUpHistoryItem } from "@/features/magic-up";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
+import { Label } from "@/components/ui/label";
 
 interface MagicUpHistoryDetailProps {
   item: MagicUpHistoryItem;

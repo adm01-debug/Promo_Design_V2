@@ -27,6 +27,7 @@ import { AssetCard } from "../components/AssetCard";
 import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export default function DamCollectionsPage() {
   const askConfirm = useConfirm();

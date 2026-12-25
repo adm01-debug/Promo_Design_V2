@@ -56,6 +56,8 @@ import StatusHistoryPanel from "@/features/service-orders/components/StatusHisto
 import { ErrorLogger } from "@/lib/error-logger";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { maskPhone } from "@/lib/format";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { FormField } from "@/components/FormField";
 
 const ORDEM_CAMPOS = [
   ["clientName", "os-nome-do-contato"],

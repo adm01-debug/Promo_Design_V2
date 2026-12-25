@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Save, ShieldCheck, ShieldAlert, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const ROLES: Array<{ value: AppRole; label: string; hint: string }> = [
   { value: "owner", label: "Owner", hint: "Controle total da organização" },

@@ -44,6 +44,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { FilterChip } from "@/components/FilterChip";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function DamLibraryPage() {
   const { currentOrgId, can } = useOrganizations();

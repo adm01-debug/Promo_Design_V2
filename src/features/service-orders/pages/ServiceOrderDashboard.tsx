@@ -34,6 +34,7 @@ import {
 } from "recharts";
 import { chartLegend, chartTick } from "@/lib/chart-theme";
 import { CHART_COLORS } from "@/lib/chart-colors";
+import StatCard from "@/components/StatCard";
 
 const STATUS_CHART_COLORS: Record<OsStatus, string> = {
   aberta: "hsl(210, 70%, 55%)",

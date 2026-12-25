@@ -27,6 +27,7 @@ import {
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface DiffRowProps {
   label: string;

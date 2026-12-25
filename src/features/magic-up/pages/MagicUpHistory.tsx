@@ -46,6 +46,7 @@ import { chartTick, chartTooltip } from "@/lib/chart-theme";
 import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
+import { Label } from "@/components/ui/label";
 
 const MagicUpHistory = () => {
   const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();

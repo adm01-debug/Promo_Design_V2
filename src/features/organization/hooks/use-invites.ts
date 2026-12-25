@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import type { AppRole } from "@/hooks/use-organization";
 import { toast } from "sonner";
 import { ErrorLogger } from "@/lib/error-logger";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface OrganizationInvite {
   id: string;

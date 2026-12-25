@@ -18,6 +18,7 @@ import {
   setRememberDevice,
 } from "@/integrations/supabase/session-storage";
 import LoadingScreen from "@/components/LoadingScreen";
+import { Spinner } from "@/components/ui/spinner";
 
 type AuthMode = "login" | "forgot";
 

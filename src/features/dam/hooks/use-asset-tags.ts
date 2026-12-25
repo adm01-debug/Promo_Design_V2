@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { toast } from "sonner";
 import type { Asset } from "../hooks/use-assets";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export function useAssetTags(
   asset: Asset | null,

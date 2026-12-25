@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface CharacterProfile {
   id: string;

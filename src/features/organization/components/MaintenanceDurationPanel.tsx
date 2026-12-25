@@ -13,6 +13,7 @@ import {
 import { Activity, RefreshCcw, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 type SourceKey = "cron" | "manual" | "snapshot_cron" | "snapshot_manual";
 

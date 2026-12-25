@@ -66,6 +66,9 @@ import {
 import { isOverdue } from "@/features/service-orders/lib/dashboard-metrics";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { FilterChip } from "@/components/FilterChip";
+import { Label } from "@/components/ui/label";
 
 const PAGE_SIZE = 20;
 

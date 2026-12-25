@@ -44,6 +44,7 @@ import {
   SAVED_FILTERS_VERSION,
   migrateSavedFilters,
 } from "../hooks/use-saved-searches";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Props {
   currentFilters: SavedFiltersPayload;

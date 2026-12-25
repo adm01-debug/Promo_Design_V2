@@ -22,6 +22,7 @@ import type { Client } from "../hooks/use-clients";
 import { maskPhoneInput } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const emptyDraft: ClientContactInput = {
   name: "",

@@ -13,6 +13,7 @@ import {
   type InferHistoryRow,
   type InferDiffSection,
 } from "../hooks/use-brand-guidelines-infer";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   clientId: string | null;

@@ -48,6 +48,7 @@ import ClientContactsDialog from "../components/ClientContactsDialog";
 import { maskPhoneInput } from "@/lib/format";
 import { SearchField } from "@/components/SearchField";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 type ServiceOrderRow = Tables<"service_orders">;
 

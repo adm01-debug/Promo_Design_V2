@@ -1,6 +1,7 @@
 import {} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AssetType } from "../hooks/use-assets";
+import { FilterChip } from "@/components/FilterChip";
 
 const TYPE_LABELS: Record<AssetType, string> = {
   logo: "Logo",

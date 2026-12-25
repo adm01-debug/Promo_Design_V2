@@ -17,6 +17,7 @@ import { GitBranch, AlertCircle, Bell } from "lucide-react";
 import { toast } from "sonner";
 import { formatBytes } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Replica {
   pid: number;

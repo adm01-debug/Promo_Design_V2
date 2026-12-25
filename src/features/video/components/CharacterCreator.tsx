@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { FilterChip } from "@/components/FilterChip";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface CharacterCreatorProps {
   newName: string;

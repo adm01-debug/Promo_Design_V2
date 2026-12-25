@@ -7,6 +7,7 @@ import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
 import type { MagicUpJob } from "@/features/magic-up/hooks/use-magic-up-jobs";
 import type { DbProduct } from "@/features/mockup";
 import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface MagicUpResultsGridProps {
   jobs: MagicUpJob[];

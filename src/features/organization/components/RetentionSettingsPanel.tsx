@@ -19,6 +19,7 @@ import {
 import { Save, Settings2, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface RetentionRow {
   audit_retention_days: number;

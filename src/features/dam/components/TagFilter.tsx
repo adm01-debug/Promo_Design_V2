@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/command";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FilterChip } from "@/components/FilterChip";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 interface TagFilterProps {
   availableTags: string[];

@@ -37,6 +37,8 @@ import {
   type BlendMode,
   type ExportFormat,
 } from "../context/mockup-editor-context";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { Spinner } from "@/components/ui/spinner";
 
 // Re-export shared types so consumers importing them from this module keep working.
 export type {

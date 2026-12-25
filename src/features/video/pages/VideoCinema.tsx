@@ -26,6 +26,7 @@ import {
   LIGHTING_SETUPS,
   type GradingPreset,
 } from "@/features/video/components/CinemaConstants";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const VideoCinema = () => {
   const navigate = useNavigate();

@@ -17,6 +17,9 @@ import {
 } from "@/features/video/lib/selected-character";
 import { SearchField } from "@/components/SearchField";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { Skeleton } from "@/components/ui/skeleton";
+import ErrorState from "@/components/ErrorState";
 
 const TRAIT_OPTIONS = [
   "Sorridente",

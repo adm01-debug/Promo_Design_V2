@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { DbProduct, DbPrintAreaTechnique } from "@/features/mockup";
 import type { Placement } from "@/features/mockup/hooks/use-mockup-editor";
+import { Button } from "@/components/ui/button";
 
 interface MockupCanvasProps {
   selectedProduct: DbProduct;

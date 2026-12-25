@@ -30,6 +30,7 @@ import { BLEND_MODES } from "@/features/mockup/hooks/use-mockup-editor";
 import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface MockupRightPanelProps {
   selectedProduct: DbProduct;
