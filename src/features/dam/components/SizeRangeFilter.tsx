@@ -76,11 +76,11 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
     const minParsed = numberSchema.safeParse(minRaw);
     const maxParsed = numberSchema.safeParse(maxRaw);
     if (!minParsed.success) {
-      setError(minParsed.error.issues[0]?.message ?? "Valor mínimo inválido");
+      setError("Valor mínimo inválido. Use apenas números.");
       return;
     }
     if (!maxParsed.success) {
-      setError(maxParsed.error.issues[0]?.message ?? "Valor máximo inválido");
+      setError("Valor máximo inválido. Use apenas números.");
       return;
     }
     const minBytes = unitToBytes(minRaw, unit);
