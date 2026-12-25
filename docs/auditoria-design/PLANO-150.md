@@ -1905,7 +1905,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 2. Em /mockup/service-order e /clients/:id/brand, a 1366 px: digitar em um campo e clicar em Clientes no menu, no voltar da tela e no voltar do navegador abre a janela nas 3 saídas; Continuar editando mantém o texto e o endereço; Descartar sai. Sem alterar nada, ou logo depois de salvar, as 3 saídas não abrem janela. Comando: `rg -l 'use-unsaved-guard' src/features --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029, E034, E067
-- Status: [ ]
+- Status: [x]
 
 <a id="e116"></a>
 
