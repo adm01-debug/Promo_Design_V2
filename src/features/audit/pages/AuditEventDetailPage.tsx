@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ArrowLeft, Copy, ExternalLink, ScrollText, AlertCircle, ChevronDown } from "lucide-react";
@@ -120,7 +120,6 @@ function JsonBlock({ title, value }: { title: string; value: unknown }) {
 
 const AuditEventDetailPage = () => {
   const { eventId } = useParams<{ eventId: string }>();
-  const navigate = useNavigate();
   const [onlyChanged, setOnlyChanged] = useState(false);
 
   const { data: event, isLoading, isError, error, refetch } = useAuditEvent(eventId);
@@ -193,7 +192,7 @@ const AuditEventDetailPage = () => {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-start gap-3">
           <div>
-<PageTitle>
+            <PageTitle>
               <ScrollText className="w-5 h-5" />
               <span>Evento de auditoria</span>
               <Badge variant={ACTION_VARIANT[event.action]} role="status">
