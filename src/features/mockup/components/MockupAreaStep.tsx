@@ -119,8 +119,8 @@ const MockupAreaStep = ({
           {printAreas.map((area) => (
             <Button
               key={area.id}
-              key={area.id}
               onClick={() => onSelectArea(area)}
+              aria-pressed={selectedArea?.id === area.id}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 selectedArea?.id === area.id
                   ? "border-primary bg-primary/10"
@@ -162,8 +162,8 @@ const MockupAreaStep = ({
           {printAreas.map((area) => (
             <Button
               key={area.id}
-              key={area.id}
               onClick={() => onSelectArea(area)}
+              aria-pressed={selectedArea?.id === area.id}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 selectedArea?.id === area.id
                   ? "border-primary bg-primary/10"
