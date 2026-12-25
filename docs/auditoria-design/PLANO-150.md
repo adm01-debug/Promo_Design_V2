@@ -1583,7 +1583,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /audit a 1366x768, sem filtro: a primeira linha da tabela começa a 340 px ou menos e pelo menos 8 linhas aparecem; abrindo Mais filtros, os 5 textos de exemplo aparecem inteiros; a tecla / abre o grupo e põe o foco no campo de ID. Comando: `rg -o 'w-\[220px\]' src/features/audit/components/AuditFilters.tsx | wc -l` devolve hoje `0` e deve devolver `5`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E048, E075
-- Status: [ ]
+- Status: [x]
 
 <a id="e096"></a>
 
