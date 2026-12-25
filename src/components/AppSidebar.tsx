@@ -11,6 +11,7 @@ import {
   ChevronRight,
   BookOpen,
   Keyboard,
+  Search,
   LogOut,
   GraduationCap,
   Building2,
@@ -18,6 +19,7 @@ import {
   Webhook,
 } from "lucide-react";
 import { modules } from "./nav-items";
+import { tecla } from "@/lib/tecla-atalho";
 import ThemeToggle from "./ThemeToggle";
 import NotificationPanel from "./NotificationPanel";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -198,6 +200,10 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
     window.dispatchEvent(new Event("promo-open-shortcuts"));
   };
 
+  const openPalette = () => {
+    window.dispatchEvent(new Event("promo-open-palette"));
+  };
+
   return (
     <aside
       data-sidebar={collapsed ? "collapsed" : "open"}
@@ -329,6 +335,22 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
         </div>
 
         <div className={cn("flex items-center", collapsed ? "flex-col gap-1" : "justify-between")}>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                onClick={openPalette}
+                aria-label="Abrir busca rápida"
+                className="inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side={collapsed ? "right" : "top"}>
+              Busca rápida · {tecla} K
+            </TooltipContent>
+          </Tooltip>
+
           <ThemeToggle />
 
           <NotificationPanel naGaveta={naGaveta} />
@@ -345,9 +367,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                 <Keyboard className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent side={collapsed ? "right" : "top"}>
-              Atalhos de teclado (busca rápida: ⌘K)
-            </TooltipContent>
+            <TooltipContent side={collapsed ? "right" : "top"}>Atalhos de teclado</TooltipContent>
           </Tooltip>
 
           <Tooltip>

@@ -5,14 +5,15 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { tecla, teclaShift } from "@/lib/tecla-atalho";
 
 const shortcuts = [
-  { keys: ["⌘", "K"], description: "Abrir busca rápida (Command Palette)" },
+  { keys: [tecla, "K"], description: "Abrir busca rápida" },
   { keys: ["?"], description: "Mostrar atalhos de teclado" },
-  { keys: ["⌘", "Z"], description: "Desfazer" },
-  { keys: ["⌘", "⇧", "Z"], description: "Refazer" },
-  { keys: ["⌘", "S"], description: "Salvar" },
-  { keys: ["⌘", "E"], description: "Exportar" },
+  { keys: [tecla, "Z"], description: "Desfazer" },
+  { keys: [tecla, teclaShift, "Z"], description: "Refazer" },
+  { keys: [tecla, "S"], description: "Salvar" },
+  { keys: [tecla, "E"], description: "Exportar" },
   { keys: ["Esc"], description: "Fechar modal / Cancelar" },
 ];
 
