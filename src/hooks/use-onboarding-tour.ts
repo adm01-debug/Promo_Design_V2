@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
+import { tecla } from "@/lib/tecla-atalho";
 
 const STORAGE_KEY = "promo-tour-completed";
 const TOUR_VERSION = 1;
@@ -56,7 +57,7 @@ export const DASHBOARD_TOUR_STEPS: TourStep[] = [
     targetSelector: "[data-tour='sidebar-nav']",
     title: "Navegação por módulos",
     description:
-      "Explore Mockup Studio, Magic Up e Video Studio. Use ⌘K para busca rápida ou ? para atalhos.",
+      `Explore Mockup Studio, Magic Up e Video Studio. Use ${tecla}+K para busca rápida ou ? para atalhos.`,
     position: "right",
   },
 ];

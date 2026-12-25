@@ -1,3 +1,4 @@
+import { tecla } from "@/lib/tecla-atalho";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -511,7 +512,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <div className="space-y-1 text-caption text-muted-foreground">
           <div className="flex justify-between">
             <span>Undo / Redo</span>
-            <span className="font-mono">⌘Z / ⌘Y</span>
+            <span className="font-mono">
+              {tecla}+Z / {tecla}+Y
+            </span>
           </div>
           <div className="flex justify-between">
             <span>Grid</span>

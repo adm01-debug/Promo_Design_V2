@@ -39,59 +39,8 @@ interface Pagina {
   path: string;
   icon: Icone;
   group: string;
+  value?: string;
 }
-
-const fixas: Pagina[] = [
-  { label: "Dashboard", path: "/", icon: Home, group: "Navegação" },
-  ...rodape.filter((r) => r.path !== "/audit").map((r) => ({ ...r, group: "Navegação" })),
-  { label: "Novo Mockup", path: "/mockup/new", icon: Image, group: "Mockup Studio" },
-  { label: "Rascunhos", path: "/mockup/drafts", icon: FolderOpen, group: "Mockup Studio" },
-  {
-    label: "Templates",
-    path: "/mockup/templates",
-    icon: LayoutTemplate,
-    group: "Mockup Studio",
-  },
-  {
-    label: "Ordens de Serviço",
-    path: "/mockup/service-orders",
-    icon: ClipboardList,
-    group: "Mockup Studio",
-  },
-  {
-    label: "Dashboard OS",
-    path: "/mockup/service-dashboard",
-    icon: BarChart3,
-    group: "Mockup Studio",
-  },
-  { label: "Histórico", path: "/mockup/history", icon: History, group: "Mockup Studio" },
-  { label: "Catálogo", path: "/catalog", icon: Image, group: "Mockup Studio" },
-  { label: "Gerar Imagem", path: "/magicup/generate", icon: Wand2, group: "Magic Up" },
-  { label: "Banco de Prompts", path: "/magicup/prompts", icon: BookOpen, group: "Magic Up" },
-  { label: "Histórico", path: "/magicup/history", icon: History, group: "Magic Up" },
-  { label: "Fila de Jobs", path: "/magicup/jobs", icon: ListTodo, group: "Magic Up" },
-  { label: "Estilos", path: "/magicup/styles", icon: Palette, group: "Magic Up" },
-  { label: "Novo Vídeo", path: "/video/new", icon: Film, group: "Video Studio" },
-  { label: "Cinema Mode", path: "/video/cinema", icon: Eye, group: "Video Studio" },
-  {
-    label: "Inspiração",
-    path: "/video/inspiration",
-    icon: Sparkles,
-    group: "Video Studio",
-  },
-  { label: "Moodboard", path: "/video/moodboard", icon: Palette, group: "Video Studio" },
-  { label: "Photodump", path: "/video/photodump", icon: Camera, group: "Video Studio" },
-  { label: "Character Studio", path: "/video/characters", icon: User, group: "Video Studio" },
-  { label: "Histórico", path: "/video/history", icon: History, group: "Video Studio" },
-];
-
-/** Todo item do menu precisa aparecer na busca: o que faltar entra aqui. */
-const pages: Pagina[] = [
-  ...fixas,
-  ...modules
-    .flatMap((modulo) => modulo.children.map((item) => ({ ...item, group: modulo.label })))
-    .filter((item) => !fixas.some((p) => p.path === item.path)),
-];
 
 interface CommandPaletteProps {
   open?: boolean;
