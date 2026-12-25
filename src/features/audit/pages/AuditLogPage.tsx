@@ -190,7 +190,7 @@ const AuditLogPage = () => {
 <PageTitle>
             <ScrollText className="w-5 h-5" /> Trilha de auditoria
           </PageTitle>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Consulte todas as ações da sua organização com filtros avançados.
           </p>
         </div>
@@ -240,6 +240,7 @@ const AuditLogPage = () => {
             onClick={() => setAlertsOpen(true)}
             disabled={!currentOrgId}
             variant="outline"
+            size="sm"
             data-testid="audit-alerts-button"
           >
             <Bell className="h-4 w-4 shrink-0" />
@@ -250,6 +251,7 @@ const AuditLogPage = () => {
             disabled={exporting || !currentOrgId || total === 0}
             loading={exporting}
             variant="outline"
+            size="sm"
             data-testid="audit-export-button"
           >
             <Download className="h-4 w-4 shrink-0" />
@@ -259,7 +261,7 @@ const AuditLogPage = () => {
       </div>
 
       <Card>
-        <CardContent className="p-4 space-y-4">
+        <CardContent className="p-4 space-y-3">
           <AuditFilters
             state={filterState}
             onChange={setFilters}

@@ -15,7 +15,7 @@ const IntegrationsPage = () => {
   return (
     <PageContainer variant="largo">
       <header>
-<PageTitle>
+        <PageTitle>
           <PlugZap className="w-5 h-5" aria-hidden="true" />
           Integrações
         </PageTitle>

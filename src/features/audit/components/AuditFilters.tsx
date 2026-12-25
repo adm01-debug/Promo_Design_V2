@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -51,6 +52,17 @@ const ALL_ACTIONS: AuditAction[] = ["INSERT", "UPDATE", "DELETE"];
 const SENTINEL_ALL = "__all__";
 
 export function AuditFilters({ state, onChange, tables, members }: Props) {
+  const tecnicosPreenchidos =
+    state.recordIdQuery.length > 0 ||
+    state.valueKey.length > 0 ||
+    state.valueQuery.length > 0 ||
+    state.ipQuery.length > 0 ||
+    state.userAgentQuery.length > 0;
+  const [aberto, setAberto] = useState(tecnicosPreenchidos);
+  useEffect(() => {
+    if (tecnicosPreenchidos) setAberto(true);
+  }, [tecnicosPreenchidos]);
+
   const setPreset = (days: number | "today") => {
     const to = new Date();
     const from = new Date();
@@ -86,6 +98,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
 
   return (
     <div className="space-y-3">
+      <Collapsible open={aberto} onOpenChange={setAberto}>
       <div className="flex flex-wrap items-center gap-2">
         {/* Period presets */}
         <div className="flex gap-1">
@@ -207,49 +220,11 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
           </SelectContent>
         </Select>
 
-        {/* Record ID search */}
-        <Input
-          id="audit-record-id-input"
-          data-testid="audit-record-id-input"
-          placeholder="ID do registro (mín. 4)"
-          value={state.recordIdQuery}
-          onChange={(e) => onChange({ ...state, recordIdQuery: e.target.value })}
-          className="h-9 w-[200px] font-mono"
-        />
-
-        {/* Value search inside old_values/new_values */}
-        <Input
-          placeholder="Chave (ex: status)"
-          value={state.valueKey}
-          onChange={(e) => onChange({ ...state, valueKey: e.target.value })}
-          className="h-9 w-[160px] font-mono"
-          aria-label="Chave dentro de old_values/new_values"
-        />
-        <Input
-          placeholder="Valor contém…"
-          value={state.valueQuery}
-          onChange={(e) => onChange({ ...state, valueQuery: e.target.value })}
-          className="h-9 w-[200px] font-mono"
-          aria-label="Texto a procurar nos valores"
-        />
-
-        {/* IP address */}
-        <Input
-          placeholder="IP contém (ex: 192.168)"
-          value={state.ipQuery}
-          onChange={(e) => onChange({ ...state, ipQuery: e.target.value })}
-          className="h-9 w-[180px] font-mono"
-          aria-label="IP address contém"
-        />
-
-        {/* User agent */}
-        <Input
-          placeholder="User agent (ex: Chrome)"
-          value={state.userAgentQuery}
-          onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
-          className="h-9 w-[200px] font-mono"
-          aria-label="User agent contém"
-        />
+        <CollapsibleTrigger asChild>
+          <Button id="audit-more-filters" type="button" variant="ghost" size="sm">
+            Mais filtros <ChevronDown className="h-4 w-4" />
+          </Button>
+        </CollapsibleTrigger>
 
         {hasAny && (
           <Button
@@ -274,6 +249,54 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
           </Button>
         )}
       </div>
+
+      <CollapsibleContent className="flex flex-wrap gap-2 pt-2">
+        {/* Record ID search */}
+        <Input
+          id="audit-record-id-input"
+          data-testid="audit-record-id-input"
+          placeholder="ID do registro (mín. 4)"
+          value={state.recordIdQuery}
+          onChange={(e) => onChange({ ...state, recordIdQuery: e.target.value })}
+          className="h-9 w-[220px]"
+        />
+
+        {/* Value search inside old_values/new_values */}
+        <Input
+          placeholder="Chave (ex: status)"
+          value={state.valueKey}
+          onChange={(e) => onChange({ ...state, valueKey: e.target.value })}
+          className="h-9 w-[220px]"
+          aria-label="Chave dentro de old_values/new_values"
+        />
+        <Input
+          placeholder="Valor contém…"
+          value={state.valueQuery}
+          onChange={(e) => onChange({ ...state, valueQuery: e.target.value })}
+          className="h-9 w-[220px]"
+          aria-label="Texto a procurar nos valores"
+        />
+
+        {/* IP address */}
+        <Input
+          placeholder="IP contém (ex: 192.168)"
+          value={state.ipQuery}
+          onChange={(e) => onChange({ ...state, ipQuery: e.target.value })}
+          className="h-9 w-[220px]"
+          aria-label="IP address contém"
+        />
+
+        {/* User agent */}
+        <Input
+          placeholder="User agent (ex: Chrome)"
+          value={state.userAgentQuery}
+          onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
+          className="h-9 w-[220px]"
+          aria-label="User agent contém"
+        />
+
+      </CollapsibleContent>
+      </Collapsible>
 
       {/* Hint when only value text is provided without key */}
       {state.valueQuery.length > 0 && state.valueKey.trim().length === 0 && (

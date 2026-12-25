@@ -60,15 +60,27 @@ export function OsWebhookQueueTable({ events, requeueingId, onRequeue }: OsWebho
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead scope="col" className="whitespace-nowrap">Evento</TableHead>
-          <TableHead scope="col" className="whitespace-nowrap">Ordem de serviço</TableHead>
-          <TableHead scope="col" className="whitespace-nowrap">Situação</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">
+            Evento
+          </TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">
+            Ordem de serviço
+          </TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">
+            Situação
+          </TableHead>
           <TableHead scope="col" className="whitespace-nowrap text-right">
             Tentativas
           </TableHead>
-          <TableHead scope="col" className="whitespace-nowrap">Criado em</TableHead>
-          <TableHead scope="col" className="whitespace-nowrap">Próxima tentativa</TableHead>
-          <TableHead scope="col" className="whitespace-nowrap">Último erro</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">
+            Criado em
+          </TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">
+            Próxima tentativa
+          </TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">
+            Último erro
+          </TableHead>
           <TableHead scope="col" className="sticky right-0 bg-card text-right">
             Ações
           </TableHead>
@@ -114,7 +126,9 @@ export function OsWebhookQueueTable({ events, requeueingId, onRequeue }: OsWebho
                   })}
                 </span>
               </TableCell>
-              <TableCell className="whitespace-nowrap">{formatDateTime(event.next_attempt_at)}</TableCell>
+              <TableCell className="whitespace-nowrap">
+                {formatDateTime(event.next_attempt_at)}
+              </TableCell>
               <TableCell className="max-w-[12rem]">
                 {event.last_error ? (
                   <Tooltip>
