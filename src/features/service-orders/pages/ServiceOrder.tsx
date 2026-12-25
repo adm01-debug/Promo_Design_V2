@@ -8,7 +8,7 @@ import {
   isInlineArt,
 } from "@/hooks/use-file-upload";
 import { motion } from "framer-motion";
-import { useServiceOrders, type OsStatus } from "@/features/service-orders";
+import { useServiceOrders, type OsStatus, type ValidationErrors } from "@/features/service-orders";
 import { ProductPicker } from "@/features/catalog";
 import {
   FileText,
@@ -58,6 +58,13 @@ import StatusHistoryPanel from "@/features/service-orders/components/StatusHisto
 import { ErrorLogger } from "@/lib/error-logger";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { maskPhone } from "@/lib/format";
+
+const ORDEM_CAMPOS = [
+  ["clientName", "os-nome-do-contato"],
+  ["productName", "os-nome-do-produto"],
+  ["technique", "os-t-cnica-de-grava-o"],
+  ["quantity", "os-quantidade-pe-as"],
+] as const;
 
 const ServiceOrder = () => {
   const [searchParams] = useSearchParams();
