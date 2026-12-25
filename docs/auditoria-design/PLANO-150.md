@@ -1549,7 +1549,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/approve/:token a 375 Aprovar vem acima, mede 44 px e é o único botão cheio; nada cobre a arte; "Promo Brindes" aparece no topo com link normal, inválido, expirado e já respondido; frases medem 14 px; o campo tem rótulo ligado e letra de 16 px em 375; nenhum desenho colorido digitado nas abas de vista da página nem do editor, e a verificação de tipos passa. Comando: `grep -hE '🔗|🔍|🟦|🟧|◀|▶' src/features/mockup/pages/ClientApprovalPage.tsx src/features/mockup/lib/mockup-views.ts | wc -l` devolve hoje `6` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E060
-- Status: [ ]
+- Status: [x]
 
 ## Onda 6 — Demais telas
 

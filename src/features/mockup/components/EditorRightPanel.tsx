@@ -640,7 +640,7 @@ const EditorRightPanel = () => {
             <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
-          <FormField id="editor-superficie" label="Superfície">
+        <FormField id="editor-superficie" label="Superfície">
           <div className="mt-2 grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <Button
@@ -656,7 +656,7 @@ const EditorRightPanel = () => {
               </Button>
             ))}
           </div>
-          </FormField>
+        </FormField>
       </section>
 
       {/* Position */}
@@ -719,7 +719,6 @@ const EditorRightPanel = () => {
               className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-success/40 bg-success/10 text-success" : "border-border hover:border-primary/40 text-muted-foreground"}`}
             >
               <span className="flex items-center gap-2">
-                <span>{view.icon}</span>
                 <span className="font-medium">{view.label}</span>
               </span>
               {approvedViews.has(view.id) ? (
