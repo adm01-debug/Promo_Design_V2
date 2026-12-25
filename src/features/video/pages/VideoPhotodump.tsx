@@ -13,6 +13,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { downloadUrl } from "@/lib/utils";
@@ -83,7 +84,12 @@ const VideoPhotodump = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedImages, setGeneratedImages] = useState<{ scenario: string; url: string }[]>([]);
 
-  const { data: productsData, isLoading } = useProducts({
+  const {
+    data: productsData,
+    isLoading,
+    isError: productsError,
+    refetch: refetchProducts,
+  } = useProducts({
     search,
     page,
     pageSize: 20,
@@ -172,6 +178,11 @@ const VideoPhotodump = () => {
                   <div className="flex items-center justify-center py-20">
                     <Loader2 className="w-6 h-6 text-primary animate-spin" />
                   </div>
+                ) : productsError ? (
+                  <ErrorState
+                    title="Não foi possível carregar os produtos"
+                    onRetry={() => void refetchProducts()}
+                  />
                 ) : products.length === 0 ? (
                   search ? (
                     <EmptyState

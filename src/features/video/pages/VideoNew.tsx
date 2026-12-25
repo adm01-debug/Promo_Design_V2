@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import VideoPreviewAnimation from "@/features/video/components/VideoPreviewAnimation";
@@ -161,7 +162,12 @@ const VideoNew = () => {
     void logRemixApplied(remixRecipe, currentOrgId, { origin: "deep_link" });
   }, [isDeepLink, remixRecipe, currentOrgId]);
 
-  const { data: productsData, isLoading: productsLoading } = useProducts({
+  const {
+    data: productsData,
+    isLoading: productsLoading,
+    isError: productsError,
+    refetch: refetchProducts,
+  } = useProducts({
     search,
     page,
     pageSize: 20,
@@ -388,6 +394,11 @@ const VideoNew = () => {
                       <Loader2 className="w-6 h-6 text-primary animate-spin" />
                       <span className="ml-2 text-sm text-muted-foreground">Carregando...</span>
                     </div>
+                  ) : productsError ? (
+                    <ErrorState
+                      title="Não foi possível carregar os produtos"
+                      onRetry={() => void refetchProducts()}
+                    />
                   ) : products.length === 0 ? (
                     search ? (
                       <EmptyState
