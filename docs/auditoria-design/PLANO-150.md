@@ -1341,7 +1341,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order?edit= a 1366, com a página rolada até o fim, número, cliente, produto e situação continuam visíveis e a situação tem a cor do selo da lista; no menu da lista todo item de situação começa com verbo; "Cancelar OS" só muda a situação depois de confirmar em janela que cita o número. Comando: `grep -c 'Mudar para' src/features/service-orders/pages/ServiceOrderList.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E036, E047, E067
-- Status: [ ]
+- Status: [x]
 
 <a id="e081"></a>
 
