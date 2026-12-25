@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { plural } from "@/lib/plural";
 import { useQuery } from "@tanstack/react-query";
+import ErrorState from "@/components/ErrorState";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -42,6 +43,7 @@ export default function DamCollectionsPage() {
     items,
     isLoading,
     isError,
+    refetch,
     create,
     rename,
     remove,
@@ -248,15 +250,11 @@ export default function DamCollectionsPage() {
       ) : isLoading ? (
         <AssetGridSkeleton viewMode="grid" count={8} />
       ) : isError ? (
-        <Card className="p-12 text-center" role="alert">
-          <AlertCircle className="w-8 h-8 mx-auto mb-2 text-destructive" />
-          <p className="text-sm font-medium text-foreground">
-            Não foi possível carregar as coleções
-          </p>
-          <p className="text-xs text-muted-foreground mt-1">
-            Verifique sua conexão e tente novamente em instantes.
-          </p>
-        </Card>
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar as coleções"
+          onRetry={() => void refetch()}
+        />
       ) : items.length === 0 ? (
         <EmptyState
           icon={Folder}
