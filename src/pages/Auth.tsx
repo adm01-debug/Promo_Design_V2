@@ -157,7 +157,10 @@ const Auth = () => {
                         type="email"
                         placeholder="seu@email.com"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          setFormError("");
+                        }}
                         onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                         className={`pl-10 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${emailError ? "border-destructive" : ""}`}
                         required
@@ -205,7 +208,10 @@ const Auth = () => {
                             type={showPassword ? "text" : "password"}
                             placeholder="••••••••"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e) => {
+                              setPassword(e.target.value);
+                              setFormError("");
+                            }}
                             onBlur={() => setTouched((t) => ({ ...t, password: true }))}
                             className={`pl-10 pr-10 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${passwordError ? "border-destructive" : ""}`}
                             required
@@ -258,6 +264,11 @@ const Auth = () => {
                         </p>
                       </div>
                     </div>
+                  )}
+                  {formError && (
+                    <p role="alert" className="text-body text-destructive">
+                      {formError}
+                    </p>
                   )}
                   <Button
                     type="submit"
