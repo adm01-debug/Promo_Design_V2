@@ -1,4 +1,4 @@
-﻿import { useState, useMemo, useEffect } from "react";
+﻿import { useState, useMemo, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Wand2, Sparkles, Send, Layers } from "lucide-react";
@@ -18,6 +18,8 @@ import { PageTitle } from "../../../components/PageHeader";
 
 const MagicUpGenerate = () => {
   const [prompt, setPrompt] = useState("");
+  // Último texto que a tela escreveu sozinha: só ele pode ser substituído ao trocar produto/estilo.
+  const promptAutomatico = useRef("");
   const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
   const {
     enqueueBatch,
@@ -127,13 +129,26 @@ const MagicUpGenerate = () => {
   };
 
   const applySmartPrompt = () => {
-    if (smartPrompt) setPrompt(smartPrompt);
+    if (smartPrompt) {
+      promptAutomatico.current = smartPrompt;
+      setPrompt(smartPrompt);
+    }
+  };
+
+  // Troca de produto preserva o que o usuário digitou; só o texto automático é refeito.
+  const selecionarProduto = (product: DbProduct | null) => {
+    const anterior = promptAutomatico.current;
+    const novo = product ? buildSmartPrompt(product, selectedStyle, "") : "";
+    promptAutomatico.current = novo;
+    setPrompt((atual) => (!atual.trim() || atual === anterior ? novo : atual));
+    setSelectedProduct(product);
   };
 
   // Prompts vindos do Banco de Prompts (/magicup/prompts) via state.
   const incomingPrompt = (location.state as { prompt?: string } | null)?.prompt;
   useEffect(() => {
     if (incomingPrompt) {
+      promptAutomatico.current = incomingPrompt;
       setPrompt(incomingPrompt);
       navigate(location.pathname, { replace: true, state: null });
     }
@@ -147,15 +162,13 @@ const MagicUpGenerate = () => {
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center px-4 md:px-6 shrink-0">
         <Sparkles className="w-4 h-4 text-primary " />
-<PageTitle>
-          Magic Up — Gerador de Imagens IA
-        </PageTitle>
+        <PageTitle>Magic Up — Gerador de Imagens IA</PageTitle>
       </div>
 
       <div className="flex-1 flex overflow-hidden">
         <MagicUpLeftPanel
           selectedProduct={selectedProduct}
-          setSelectedProduct={setSelectedProduct}
+          setSelectedProduct={selecionarProduto}
           colorVariants={colorVariants}
           selectedStyle={selectedStyle}
           setSelectedStyle={setSelectedStyle}
@@ -244,6 +257,7 @@ const MagicUpGenerate = () => {
                     if (selectedProduct) {
                       const promptBody =
                         style.prompt ?? buildSmartPrompt(selectedProduct, style.id, "");
+                      promptAutomatico.current = promptBody;
                       setPrompt(promptBody);
                     }
                   }}
@@ -350,9 +364,8 @@ const MagicUpGenerate = () => {
         setProductPage={setProductPage}
         totalProducts={productsData?.total || 0}
         onSelect={(product) => {
-          setSelectedProduct(product);
+          selecionarProduto(product);
           setShowProductPicker(false);
-          setPrompt(buildSmartPrompt(product, selectedStyle, ""));
         }}
       />
     </div>
