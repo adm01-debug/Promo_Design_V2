@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Plus, Copy, Wand2, Pencil, Trash2, AlertCircle, Check, X, BookOpen } from "lucide-react";
+import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";
@@ -21,7 +22,7 @@ const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt
 
 const MagicUpPrompts = () => {
   const navigate = useNavigate();
-  const { prompts, isLoading, isError, error, create, update, remove } = useMagicUpPrompts();
+  const { prompts, isLoading, isError, refetch, create, update, remove } = useMagicUpPrompts();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Todos");
@@ -274,12 +275,12 @@ const MagicUpPrompts = () => {
       </div>
 
       {isError && (
-        <div className="mb-4 flex items-center gap-2 text-xs text-destructive" role="alert">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          {error instanceof Error
-            ? error.message
-            : "Não foi possível carregar os prompts da organização."}{" "}
-          Os templates de fábrica continuam disponíveis.
+        <div className="mb-4">
+          <ErrorState
+            title="Não foi possível carregar os prompts da organização"
+            description="Os modelos de fábrica continuam disponíveis."
+            onRetry={() => void refetch()}
+          />
         </div>
       )}
 

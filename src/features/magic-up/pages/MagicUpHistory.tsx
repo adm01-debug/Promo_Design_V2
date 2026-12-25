@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
@@ -45,7 +46,7 @@ import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 
 const MagicUpHistory = () => {
-  const { items, toggleFavorite, deleteItem } = useMagicUpHistory();
+  const { items, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
   const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState(() => searchParams.get("q") ?? "");
   const [filterFavorites, setFilterFavorites] = useState<boolean>(
@@ -473,7 +474,13 @@ const MagicUpHistory = () => {
       {/* Content */}
       <div className="flex-1 flex overflow-hidden">
         <div className="flex-1 overflow-auto p-4">
-          {filtered.length === 0 ? (
+          {isError ? (
+            <ErrorState
+              size="page"
+              title="Não foi possível carregar o histórico"
+              onRetry={() => void refetch()}
+            />
+          ) : filtered.length === 0 ? (
             items.length === 0 ? (
               <EmptyState
                 icon={History}

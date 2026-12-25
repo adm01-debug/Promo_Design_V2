@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Eye, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { format } from "date-fns";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
@@ -10,7 +11,7 @@ import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
 import { SearchField } from "@/components/SearchField";
 
 const MagicUpFavorites = () => {
-  const { items, toggleFavorite, deleteItem } = useMagicUpHistory();
+  const { items, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
   const [search, setSearch] = useState("");
   const [selectedItem, setSelectedItem] = useState<MagicUpHistoryItem | null>(null);
 
@@ -70,7 +71,13 @@ const MagicUpFavorites = () => {
 
       <div className="flex flex-1 flex overflow-hidden">
         <div className="flex-1 min-w-0 overflow-auto p-4">
-          {filtered.length === 0 ? (
+          {isError ? (
+            <ErrorState
+              size="page"
+              title="Não foi possível carregar os favoritos"
+              onRetry={() => void refetch()}
+            />
+          ) : filtered.length === 0 ? (
             favCount === 0 ? (
               <EmptyState
                 icon={Heart}

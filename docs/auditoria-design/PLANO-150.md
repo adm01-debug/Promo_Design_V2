@@ -1840,7 +1840,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com o servidor e o catálogo externo em 500, as 10 telas e a janela de escolha de produto do Magic Up têm um bloco com papel de alerta e o botão Tentar novamente, que refaz a consulta; nenhuma mostra Nenhum nem os nomes Ana, Lucas ou Equipe Fit; em Gerar Imagem o aviso fica a 16 px ou mais das bordas. Buscar zzz em Vídeos e em Personagens mostra o texto de busca sem resultado. Comando: `rg -l '<ErrorState' src/features/magic-up src/features/video --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `11`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E070, E100, E108, E109, E110
-- Status: [ ]
+- Status: [x]
 
 <a id="e112"></a>
 

@@ -111,8 +111,6 @@ const makeChar = (id: string, name = "Novo"): CharacterProfile => ({
   favorite: false,
 });
 
-const seed = (): CharacterProfile[] => [makeChar("char-seed", "Seed")];
-
 describe("useCharacterProfiles", () => {
   beforeEach(() => {
     localStorage.clear();
@@ -122,9 +120,10 @@ describe("useCharacterProfiles", () => {
     updated.length = 0;
   });
 
-  it("mostra o seed enquanto a consulta nao respondeu", () => {
-    const { result } = renderHook(() => useCharacterProfiles(seed()), { wrapper });
-    expect(result.current.characters.map((c) => c.id)).toEqual(["char-seed"]);
+  it("mostra a lista vazia enquanto a consulta nao respondeu", () => {
+    // A E111 removeu o seed de demonstração: lista vazia até o banco responder.
+    const { result } = renderHook(() => useCharacterProfiles(), { wrapper });
+    expect(result.current.characters).toEqual([]);
   });
 
   it("carrega os personagens da organizacao vindos do banco", async () => {
@@ -140,12 +139,12 @@ describe("useCharacterProfiles", () => {
       favorite: true,
       created_at: "2026-01-05T00:00:00.000Z",
     });
-    const { result } = renderHook(() => useCharacterProfiles(seed()), { wrapper });
+    const { result } = renderHook(() => useCharacterProfiles(), { wrapper });
     await waitFor(() => expect(result.current.characters[0]?.id).toBe("db-1"));
   });
 
   it("grava personagem novo no banco e nao no localStorage", async () => {
-    const { result } = renderHook(() => useCharacterProfiles(seed()), { wrapper });
+    const { result } = renderHook(() => useCharacterProfiles(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     act(() => result.current.add(makeChar("char-novo", "Novo")));
 
@@ -191,7 +190,7 @@ describe("useCharacterProfiles", () => {
 
   it("ignora payload corrompido do localStorage e nao migra nada", async () => {
     localStorage.setItem("character-studio-characters", "{nao-e-json");
-    const { result } = renderHook(() => useCharacterProfiles(seed()), { wrapper });
+    const { result } = renderHook(() => useCharacterProfiles(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(inserted).toHaveLength(0);
   });
