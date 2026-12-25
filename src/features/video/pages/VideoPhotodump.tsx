@@ -19,6 +19,7 @@ import { downloadUrl } from "@/lib/utils";
 import { renderPhotodumpScene } from "@/features/video/lib/photodump-scenes";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const SCENARIOS = [
   {
@@ -181,14 +182,9 @@ const VideoPhotodump = () => {
                     aria-busy="true"
                   >
                     <span className="sr-only">Carregando</span>
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
-                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    {Array.from({ length: 8 }).map((_, i) => (
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                    ))}
                   </div>
                 ) : productsError ? (
                   <ErrorState

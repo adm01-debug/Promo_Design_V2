@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface MfaEnrollment {
   factorId: string;
