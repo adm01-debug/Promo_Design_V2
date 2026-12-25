@@ -173,7 +173,9 @@ const VideoNew = () => {
     if (recipeText) return recipeText;
     return draft.aiPrompt ?? "";
   });
-  const [duration, setDuration] = useState<5 | 10>(() => remix?.durationSeconds ?? draft.duration ?? 5);
+  const [duration, setDuration] = useState<5 | 10>(
+    () => remix?.durationSeconds ?? draft.duration ?? 5,
+  );
   // Handoff do Character Studio: perfil completo (nome, traits, figurinos), não só o emoji.
   const studioCharacter = useMemo(() => readSelectedCharacter(), []);
   const [characterId, setCharacterId] = useState<string | null>(() => studioCharacter?.id ?? null);
@@ -216,7 +218,7 @@ const VideoNew = () => {
 
   // Produto vindo do endereço: recarregar mantém a escolha e dá para compartilhar o link.
   const {
-    product: produtoBuscado,
+    data: produtoBuscado,
     isLoading: produtoBuscando,
     isError: produtoErro,
   } = useProduct(selectedProduct ? null : produtoDaUrl);
@@ -370,7 +372,7 @@ const VideoNew = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-3">
           <Video className="w-4 h-4 text-primary" />
-<PageTitle>Video Studio</PageTitle>
+          <PageTitle>Video Studio</PageTitle>
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
             {(["product", "config", "preview"] as const).map((s, i) => (
               <span key={s} className="flex items-center gap-1">
@@ -443,6 +445,7 @@ const VideoNew = () => {
             </div>
             <Link
               to="/video/moodboard"
+              state={{ volta: location.search }}
               className="text-caption text-primary hover:underline shrink-0"
             >
               Editar
@@ -476,6 +479,7 @@ const VideoNew = () => {
             </div>
             <Link
               to="/video/cinema"
+              state={{ volta: location.search }}
               className="text-caption text-secondary hover:underline shrink-0"
             >
               Editar
@@ -630,7 +634,13 @@ const VideoNew = () => {
               </motion.div>
             )}
 
-            {step === "config" && selectedProduct && (
+            {produtoBuscando && !selectedProduct && step !== "product" && (
+              <div className="flex flex-1 items-center justify-center p-8">
+                <Spinner size="lg" label="Carregando produto" />
+              </div>
+            )}
+
+            {step === "config" && selectedProduct && !produtoBuscando && (
               <motion.div
                 key="config"
                 initial={{ opacity: 0 }}
@@ -875,7 +885,7 @@ const VideoNew = () => {
               </motion.div>
             )}
 
-            {step === "preview" && selectedProduct && (
+            {step === "preview" && selectedProduct && !produtoBuscando && (
               <motion.div
                 key="preview"
                 initial={{ opacity: 0 }}
