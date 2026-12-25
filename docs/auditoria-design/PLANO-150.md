@@ -1599,7 +1599,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/compare a 1366x768: com 4 ou mais rascunhos, pelo menos 4 miniaturas antes da escolha; 2 cliques em imagens abrem a comparação; com 1 escolha, o cartão vazio mostra a instrução; sem rascunhos existe 1 só bloco vazio. Em 1920 título, seletores e grade começam na mesma coluna, com sobra igual dos 2 lados. Comando: `rg -o 'Escolha pelas imagens|Escolha a versão' src/features/mockup/pages/MockupCompare.tsx | wc -l` devolve hoje `0` e deve devolver `2`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E068, E070
-- Status: [ ]
+- Status: [x]
 
 <a id="e097"></a>
 

@@ -35,6 +35,7 @@ const MagicUpPrompts = () => {
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [confirmDelete, setConfirmDelete] = useState<MagicUpPrompt | null>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
+  const formRef = useRef<HTMLFormElement>(null);
 
   const closeDelete = () => {
     setConfirmDelete(null);
@@ -93,6 +94,15 @@ const MagicUpPrompts = () => {
       tags: p.tags.join(", "),
     });
     setShowForm(true);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+      formRef.current
+        ?.querySelector<HTMLElement>("input:not([disabled]),textarea")
+        ?.focus({ preventScroll: true });
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -143,9 +153,7 @@ const MagicUpPrompts = () => {
     <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
-<PageTitle>
-            Banco de Prompts
-          </PageTitle>
+          <PageTitle>Banco de Prompts</PageTitle>
           <p className="text-sm text-muted-foreground">
             Templates da organização + {SAMPLE_PROMPTS.length} de fábrica para geração de imagens
             {isLoading ? " • carregando os da organização..." : ""}
@@ -171,13 +179,14 @@ const MagicUpPrompts = () => {
 
       {showForm && (
         <form
+          ref={formRef}
           onSubmit={handleSubmit}
-          className="rounded-xl border border-border bg-card p-4 space-y-3 max-w-2xl mb-6"
+          className="rounded-xl border border-border bg-card p-4 space-y-3 mb-6"
         >
           <h2 className="text-section font-semibold text-foreground">
             {editing ? `Editando "${editing.title}"` : "Novo prompt da organização"}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1fr_180px_1fr]">
             <div className="space-y-2">
               <Label htmlFor="prompt-title">Título</Label>
               <Input
@@ -204,6 +213,15 @@ const MagicUpPrompts = () => {
                 ))}
               </datalist>
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="prompt-tags">Tags (separadas por vírgula, até 5)</Label>
+              <Input
+                id="prompt-tags"
+                placeholder="ex.: brindes, kit, corporativo"
+                value={form.tags}
+                onChange={(e) => setForm({ ...form, tags: e.target.value })}
+              />
+            </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="prompt-body">
@@ -221,15 +239,6 @@ const MagicUpPrompts = () => {
               Use {"{product}"}, {"{logo}"} e {"{technique}"} como marcadores preenchidos na
               geração.
             </p>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="prompt-tags">Tags (separadas por vírgula, até 5)</Label>
-            <Input
-              id="prompt-tags"
-              placeholder="ex.: brindes, kit, corporativo"
-              value={form.tags}
-              onChange={(e) => setForm({ ...form, tags: e.target.value })}
-            />
           </div>
           <Button
             loading={saving}
