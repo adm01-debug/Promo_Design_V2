@@ -155,6 +155,7 @@ const CatalogProductGrid = ({
                     )}
                   </Button>
                   <Button
+                    variant="ghost"
                     size="icon-sm"
                     aria-label={`Editar ${p.name}`}
                     onClick={() => onEdit(p)}
@@ -164,6 +165,8 @@ const CatalogProductGrid = ({
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
                       <Button
+  variant="ghost"
+                        variant="ghost"
                         size="icon-sm"
                         className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                         aria-label={`Excluir ${p.name}`}
@@ -173,14 +176,15 @@ const CatalogProductGrid = ({
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Excluir produto?</AlertDialogTitle>
+                        <AlertDialogTitle>Excluir o produto "{p.name}"?</AlertDialogTitle>
                         <AlertDialogDescription>
                           "{p.name}" será removido permanentemente do catálogo.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => onDelete(p.id)}>
+                        <AlertDialogAction variant="destructive" onClick={() => onDelete(p.id)}>
+                          variant="destructive"
                           Excluir
                         </AlertDialogAction>
                       </AlertDialogFooter>

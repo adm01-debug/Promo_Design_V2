@@ -332,6 +332,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                     <div className="flex items-center gap-1 group">
                       <Button
                         type="button"
+                        variant="ghost"
                         size="sm"
                         onClick={() => onApply(s.filters)}
                         className="min-w-0 flex-1 justify-start gap-2 px-2 text-sm"
@@ -366,6 +367,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                       <div className="flex opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
                         <Button
                           size="icon-sm"
+                          variant="ghost"
                           onClick={() => handleTogglePin(s)}
                           aria-label={s.is_pinned ? "Desafixar" : "Fixar"}
                           title={s.is_pinned ? "Desafixar" : "Fixar"}
@@ -378,6 +380,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         </Button>
                         <Button
                           size="icon-sm"
+                          variant="ghost"
                           onClick={() => {
                             setRenameId(s.id);
                             setRenameValue(s.name);
@@ -388,7 +391,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           <Pencil className="w-4.5 h-4.5" />
                         </Button>
                         <Button
+  variant="ghost"
                           size="icon-sm"
+                          variant="ghost"
                           className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                           onClick={() => setConfirmDeleteId(s.id)}
                           aria-label="Excluir"
