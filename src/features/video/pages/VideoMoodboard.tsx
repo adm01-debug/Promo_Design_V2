@@ -206,8 +206,11 @@ const VideoMoodboard = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {TONES.map((tone) => (
                 <Button
+                  key={tone.value}
                   variant="outline"
+                  onClick={() => setSelectedTone(tone.value)}
                   aria-pressed={selectedTone === tone.value}
+                  className={`h-auto flex-col gap-2 p-4 rounded-xl border-2 ${
                     selectedTone === tone.value ? "border-primary bg-primary/10" : "border-border"
                   }`}
                   key={tone.value}
@@ -273,8 +276,11 @@ const VideoMoodboard = () => {
               <div className="flex items-center gap-2">
                 {customColors.map((c, i) => (
                   <Button
+                    key={mood.value}
                     variant="outline"
+                    onClick={() => setSelectedMood(mood.value)}
                     aria-pressed={selectedMood === mood.value}
+                    className={`h-auto flex-col gap-2 p-4 rounded-xl border-2 ${
                       selectedMood === mood.value ? "border-primary bg-primary/10" : "border-border"
                     }`}
                     key={i}
@@ -317,6 +323,8 @@ const VideoMoodboard = () => {
                     variant="destructive"
                     size="icon-sm"
                     aria-label="Remover referencia"
+                    onClick={() => setReferenceImages((prev) => prev.filter((_, idx) => idx !== i))}
+                    className="absolute top-1 right-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                     key={scene.id}
                     onClick={() => toggleScene(scene.id)}
                     className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
@@ -400,7 +408,9 @@ const VideoMoodboard = () => {
                   <Button
                     key={scene.id}
                     variant="outline"
+                    onClick={() => toggleScene(scene.id)}
                     aria-pressed={isSelected}
+                    className={`h-auto gap-3 p-3 rounded-xl border-2 justify-start text-left ${
                       isSelected ? "border-primary bg-primary/10" : "border-border"
                     }`}
                     onClick={() => setReferenceImages((prev) => prev.filter((_, idx) => idx !== i))}
