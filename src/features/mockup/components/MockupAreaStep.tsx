@@ -15,7 +15,7 @@ interface MockupAreaStepProps {
   selectedArea: DbPrintAreaTechnique | null;
   printAreas: DbPrintAreaTechnique[] | undefined;
   onSelectArea: (area: DbPrintAreaTechnique) => void;
-  onSelectTemplate: (templateId: string, area: DbPrintAreaTechnique) => void;
+  onSelectTemplate: (templateId: string) => void;
   onManualArea: () => void;
 }
 
@@ -29,6 +29,7 @@ const MockupAreaStep = ({
   printAreas,
   selectedArea,
   onSelectArea,
+  onSelectTemplate,
   onManualArea,
 }: MockupAreaStepProps) => (
   <motion.div
@@ -152,7 +153,7 @@ const MockupAreaStep = ({
         {MOCKUP_TEMPLATES.map((t) => (
           <Button
             key={t.id}
-            onClick={() => onSelectTemplate(t.id, t.area)}
+            onClick={() => onSelectTemplate(t.id)}
             aria-pressed={selectedTemplate === t.id}
             className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               selectedTemplate === t.id

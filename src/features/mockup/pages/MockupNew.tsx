@@ -154,9 +154,8 @@ const MockupNew = () => {
                 setSelectedArea(area);
                 setStep("canvas");
               }}
-              onSelectTemplate={(templateId, area) => {
+              onSelectTemplate={(templateId) => {
                 setSelectedTemplate(templateId);
-                setSelectedArea(area);
                 setStep("canvas");
               }}
               onManualArea={() => {
