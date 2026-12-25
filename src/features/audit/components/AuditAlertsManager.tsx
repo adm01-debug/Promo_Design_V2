@@ -54,7 +54,7 @@ export function AuditAlertsManager({
   const handleToggle = async (rule: AuditAlertRule, value: boolean) => {
     try {
       await update.mutateAsync({ id: rule.id, patch: { is_active: value } });
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "alterar a regra"));
     }
   };
@@ -64,7 +64,7 @@ export function AuditAlertsManager({
     try {
       await remove.mutateAsync(id);
       toast.success("Regra removida");
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "remover a regra"));
     }
   };

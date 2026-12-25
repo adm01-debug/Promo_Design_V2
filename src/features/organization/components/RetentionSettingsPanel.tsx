@@ -105,7 +105,7 @@ export function RetentionSettingsPanel() {
       toast.success("Retenção atualizada");
       qc.invalidateQueries({ queryKey: ["org-retention", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(err, "salvar as configurações")),
+    onError: (err) => toast.error(mensagemErro(err, "salvar as configurações")),
   });
 
   const cleanupMutation = useMutation({

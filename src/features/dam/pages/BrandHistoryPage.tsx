@@ -132,7 +132,7 @@ export default function BrandHistoryPage() {
     try {
       await restore.mutateAsync(version);
       toast.success(`Versão ${version} restaurada como nova revisão`);
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "restaurar a versão"));
     }
   };

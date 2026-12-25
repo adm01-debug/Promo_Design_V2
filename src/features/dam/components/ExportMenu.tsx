@@ -166,7 +166,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         summary: `${scope.length} assets · ${columns.length} colunas`,
       });
       toast.success(`CSV exportado (${scope.length} assets · ${columns.length} colunas)`);
-    } catch (e) {
+    } catch (err) {
       updateJob(id, {
         status: "error",
         error: e instanceof Error ? e.message : "erro",
@@ -228,7 +228,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           `ZIP exportado com ${result.failed} falha(s) — veja manifest.csv (${result.ok} ok)`,
         );
       }
-    } catch (e) {
+    } catch (err) {
       if (e instanceof ExportCanceledError) {
         updateJob(id, { status: "canceled", finishedAt: Date.now() });
         toast.info("Exportação cancelada");
@@ -298,7 +298,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         updateJob(id, { status: "done", done: scope.length, finishedAt: Date.now(), summary });
         toast.warning(`ZIP por tipo com ${result.failed} falha(s) — ${summary}`);
       }
-    } catch (e) {
+    } catch (err) {
       if (e instanceof ExportCanceledError) {
         updateJob(id, { status: "canceled", finishedAt: Date.now() });
         toast.info("Exportação cancelada");

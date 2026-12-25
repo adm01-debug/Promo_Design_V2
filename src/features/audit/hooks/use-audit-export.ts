@@ -33,7 +33,7 @@ export function useAuditExport({
       );
       downloadCsv(`auditoria-${format(new Date(), "yyyyMMdd-HHmm")}.csv`, csv);
       toast.success("Exportado", { description: `${all.length} eventos baixados.` });
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "exportar a auditoria"));
     } finally {
       setExporting(false);

@@ -84,7 +84,7 @@ export function useOrganizationInvites(organizationId: string | null) {
       qc.invalidateQueries({ queryKey });
       toast.success("Convite enviado com sucesso!");
     },
-    onError: (error: Error) => {
+    onError: (err) => {
       toast.error(mensagemErro(error, "enviar o convite"));
     },
   });

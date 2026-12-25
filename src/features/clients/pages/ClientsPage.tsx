@@ -128,7 +128,7 @@ const ClientsPage = () => {
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
       toast.success("Resumo gerado", { description: `${orders.length} OS(s) incluídas.` });
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "salvar o cliente"));
     } finally {
       setGeneratingSummary(false);
@@ -177,7 +177,7 @@ const ClientsPage = () => {
       else await addClient.mutateAsync(form);
       toast.success(editingId ? "Cliente atualizado" : "Cliente criado");
       setOpen(false);
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "exportar os clientes"));
     }
   };
@@ -194,7 +194,7 @@ const ClientsPage = () => {
     try {
       await deleteClient.mutateAsync(id);
       toast.success("Cliente excluído");
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "remover o cliente"));
     }
   };

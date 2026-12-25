@@ -78,7 +78,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       } else {
         toast.info("Nenhum texto detectado na imagem");
       }
-    } catch (e) {
+    } catch (err) {
       setOcrStatus("failed");
       toast.error(mensagemErro(err, "extrair o texto"));
     } finally {
@@ -107,7 +107,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       setOcrStatus("none");
       setOcrOpen(false);
       toast.success("OCR removido");
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "limpar o OCR"));
     } finally {
       setOcrClearing(false);

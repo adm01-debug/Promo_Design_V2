@@ -182,7 +182,7 @@ const ServiceOrderList = () => {
     try {
       await updateStatus(id, status);
       toast.success(`Status atualizado para "${STATUS_CONFIG[status].label}"`);
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "mudar a situação"));
     }
   };
@@ -281,7 +281,7 @@ const ServiceOrderList = () => {
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`ordens-servico-${today}.pdf`);
       toast.success(`PDF gerado com ${orders.length} OS(s)`);
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "gerar o PDF"));
     } finally {
       setExporting(false);

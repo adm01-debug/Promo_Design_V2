@@ -639,6 +639,7 @@ const EditorRightPanel = () => {
           >
             <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
+        </div>
           <FormField id="editor-superficie" label="Superfície">
           <div className="mt-2 grid grid-cols-2 gap-1">
             {SURFACE_PRESETS.map((preset) => (
@@ -882,7 +883,7 @@ const EditorRightPanel = () => {
           try {
             const file = await downloadAssetAsFile(asset.file_path, asset.name, asset.mime_type);
             handleLogoUpload(file);
-          } catch (e) {
+          } catch (err) {
             toast.error(mensagemErro(err, "carregar a arte"));
           } finally {
             setIsLoadingFromDam(false);

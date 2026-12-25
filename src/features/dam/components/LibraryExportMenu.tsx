@@ -254,7 +254,7 @@ export function LibraryExportMenu({
         columns: pdfCols,
       });
       toast.success(`PDF exportado (${count} assets)`);
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "gerar o PDF"));
     } finally {
       setBusy(false);
@@ -327,7 +327,7 @@ export function LibraryExportMenu({
         ? `Exportação parcial: ${all.length.toLocaleString("pt-BR")} de ${totalReported.toLocaleString("pt-BR")} (limite ${MAX_EXPORT_ROWS.toLocaleString("pt-BR")}).`
         : `Exportados ${all.length.toLocaleString("pt-BR")} assets.`;
       toast.success(msg, { id: toastId });
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "exportar a biblioteca"));
     } finally {
       setBusy(false);

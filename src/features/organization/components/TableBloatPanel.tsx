@@ -91,7 +91,7 @@ export function TableBloatPanel() {
       toast.success(`ANALYZE em ${tableName} concluído em ${data.result?.duration_ms ?? "?"}ms`);
       await queryClient.invalidateQueries({ queryKey: ["admin-maintenance", "bloat_health"] });
       await queryClient.invalidateQueries({ queryKey: ["admin-maintenance", "history"] });
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "otimizar a tabela"));
     } finally {
       setAnalyzing(null);

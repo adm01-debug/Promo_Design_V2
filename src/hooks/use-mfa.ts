@@ -83,7 +83,7 @@ export function useMfa() {
       await supabase.auth.refreshSession();
       qc.invalidateQueries();
     },
-    onError: (e: Error) =>
+    onError: (err) =>
       toast.error(
         (e as { code?: string }).code === "invalid_code"
           ? "Código incorreto. Confira no aplicativo e tente novamente."

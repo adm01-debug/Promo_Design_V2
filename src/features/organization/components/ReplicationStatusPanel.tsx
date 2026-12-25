@@ -91,7 +91,7 @@ export function ReplicationStatusPanel() {
         `Slots verificados: ${r?.slots_flagged ?? 0} sinalizados, ${r?.alerts_created ?? 0} alertas criados`,
       );
       qc.invalidateQueries({ queryKey: ["admin-maintenance", "replication_status"] });
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "verificar a replicação"));
     } finally {
       setChecking(false);

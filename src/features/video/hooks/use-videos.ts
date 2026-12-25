@@ -58,7 +58,7 @@ export function useVideos(options: { search?: string } = {}) {
       queryClient.invalidateQueries({ queryKey: ["videos"] });
       toast.success("Vídeo removido com sucesso");
     },
-    onError: (error) => {
+    onError: (err) => {
       toast.error(mensagemErro(error, "remover o vídeo"));
     },
   });

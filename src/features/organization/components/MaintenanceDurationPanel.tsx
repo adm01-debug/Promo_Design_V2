@@ -113,7 +113,7 @@ export function MaintenanceDurationPanel() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       toast.success(`${rows.length} execuções exportadas`);
-    } catch (e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "exportar o CSV"));
     }
   };
