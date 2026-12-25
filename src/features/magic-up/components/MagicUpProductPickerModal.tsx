@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, ChevronLeft, ChevronDown, X, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { SearchField } from "@/components/SearchField";
@@ -11,6 +12,8 @@ interface MagicUpProductPickerModalProps {
   onClose: () => void;
   products: DbProduct[];
   productsLoading: boolean;
+  productsError?: boolean;
+  onRetryProducts?: () => void;
   productSearch: string;
   setProductSearch: (s: string) => void;
   productPage: number;
@@ -23,6 +26,8 @@ const MagicUpProductPickerModal = ({
   open,
   onClose,
   products,
+  productsError,
+  onRetryProducts,
   productsLoading,
   productSearch,
   setProductSearch,
@@ -79,6 +84,8 @@ const MagicUpProductPickerModal = ({
                 <Loader2 className="w-5 h-5 text-primary animate-spin" />
                 <span className="ml-2 text-sm text-muted-foreground">Carregando...</span>
               </div>
+            ) : productsError ? (
+              <ErrorState title="Não foi possível carregar os produtos" onRetry={onRetryProducts} />
             ) : products.length === 0 ? (
               <EmptyState
                 size="compact"

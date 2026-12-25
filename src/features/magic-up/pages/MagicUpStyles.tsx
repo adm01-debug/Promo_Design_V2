@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Palette, Plus, Pencil, Trash2, Loader2, AlertCircle, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,7 +15,7 @@ import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
 
 const MagicUpStyles = () => {
   const navigate = useNavigate();
-  const { styles, isLoading, isError, error, create, update, remove } = useMagicUpStyles();
+  const { styles, isLoading, isError, refetch, create, update, remove } = useMagicUpStyles();
 
   const [editing, setEditing] = useState<MagicUpStyle | null>(null);
   const [form, setForm] = useState({ slug: "", name: "", emoji: "🎨", prompt: "" });
@@ -227,18 +228,7 @@ const MagicUpStyles = () => {
             <Loader2 className="w-4 h-4 animate-spin" /> Carregando estilos...
           </div>
         ) : isError ? (
-          <div
-            className="flex flex-col items-center justify-center py-16 text-center gap-2"
-            role="alert"
-          >
-            <AlertCircle className="w-8 h-8 text-destructive" />
-            <p className="text-sm font-medium text-foreground">
-              Não foi possível carregar os estilos
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {error instanceof Error ? error.message : "Tente novamente em instantes."}
-            </p>
-          </div>
+          <ErrorState title="Não foi possível carregar os estilos" onRetry={() => void refetch()} />
         ) : styles.length === 0 ? (
           <EmptyState
             icon={Palette}

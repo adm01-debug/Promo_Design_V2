@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useState } from "react";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useVideos } from "../hooks/use-videos";
@@ -15,7 +16,7 @@ import { StatCard } from "@/components/StatCard";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
-  const { videos, isLoading, deleteVideo } = useVideos({ search });
+  const { videos, isLoading, isError, refetch, deleteVideo } = useVideos({ search });
 
   // videos.video_url pode ser um caminho no bucket privado: resolve sob demanda
   // em vez de a cada render, porque a assinatura é uma chamada de rede.
@@ -125,6 +126,12 @@ const VideoHistory = () => {
             <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
             <p className="text-sm text-muted-foreground">Buscando seu histórico...</p>
           </div>
+        ) : isError ? (
+          <ErrorState
+            size="page"
+            title="Não foi possível carregar os vídeos"
+            onRetry={() => void refetch()}
+          />
         ) : videos.length === 0 ? (
           <div className="rounded-lg border-2 border-dashed border-border">
             {search ? (

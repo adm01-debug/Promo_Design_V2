@@ -52,50 +52,17 @@ const OUTFIT_OPTIONS = [
   "Uniforme de marca",
 ];
 
-const DEMO_CHARACTERS: CharacterProfile[] = [
-  {
-    id: "char-1",
-    name: "Ana — Embaixadora Premium",
-    avatar: "👩‍💼",
-    style: "professional",
-    traits: ["Confiante", "Sorridente", "Líder"],
-    outfits: ["Blazer escuro", "Camisa social"],
-    poses: ["Segurando produto", "Apontando para produto"],
-    createdAt: new Date().toISOString(),
-    favorite: true,
-  },
-  {
-    id: "char-2",
-    name: "Lucas — Lifestyle Casual",
-    avatar: "🧑",
-    style: "casual",
-    traits: ["Amigável", "Jovem", "Criativo"],
-    outfits: ["Camiseta branca", "Jaqueta jeans"],
-    poses: ["Usando produto", "Selfie com produto"],
-    createdAt: new Date().toISOString(),
-    favorite: false,
-  },
-  {
-    id: "char-3",
-    name: "Equipe Fit",
-    avatar: "🏋️",
-    style: "sporty",
-    traits: ["Atlético", "Jovem", "Aventureiro"],
-    outfits: ["Regata", "Moletom cinza"],
-    poses: ["Usando produto", "Grupo usando produto"],
-    createdAt: new Date().toISOString(),
-    favorite: false,
-  },
-];
-
 const CharacterStudio = () => {
   const navigate = useNavigate();
   const {
     characters,
+    isLoading: charactersLoading,
+    isError: charactersError,
+    refetch: refetchCharacters,
     add: addCharacter,
     remove: removeCharacter,
     toggleFavorite,
-  } = useCharacterProfiles(DEMO_CHARACTERS);
+  } = useCharacterProfiles();
   const [selectedChar, setSelectedChar] = useState<CharacterProfile | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -205,9 +172,11 @@ const CharacterStudio = () => {
           <span className="text-muted-foreground bg-primary/10 sm:px-2 .5 rounded">Soul ID</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-caption text-muted-foreground">
-            {characters.length} {characters.length === 1 ? "personagem" : "personagens"}
-          </span>
+          {!charactersLoading && !charactersError && (
+            <span className="text-caption text-muted-foreground">
+              {characters.length} {characters.length === 1 ? "personagem" : "personagens"}
+            </span>
+          )}
           <Button size="xs" className="gap-2" onClick={() => setIsCreating(true)}>
             <Plus className="w-4.5 h-4.5" /> Novo Personagem
           </Button>
@@ -434,6 +403,17 @@ const CharacterStudio = () => {
                   </Button>
                 </div>
               </motion.div>
+            ) : charactersLoading ? (
+              <div className="space-y-3" aria-busy="true">
+                {Array.from({ length: 6 }, (_, i) => (
+                  <Skeleton key={i} className="h-20 rounded-lg" />
+                ))}
+              </div>
+            ) : charactersError ? (
+              <ErrorState
+                title="Não foi possível carregar os personagens"
+                onRetry={() => void refetchCharacters()}
+              />
             ) : characters.length === 0 ? (
               <motion.div
                 key="empty"

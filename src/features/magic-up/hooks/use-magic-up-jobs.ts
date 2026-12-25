@@ -36,11 +36,12 @@ export function useMagicUpJobs() {
     isLoading,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey,
     enabled: !!currentOrgId,
     // Polling: a fila é processada na edge function fora do navegador.
-    refetchInterval: 3000,
+    refetchInterval: (query) => (query.state.status === "error" ? false : 3000),
     queryFn: async () => {
       if (!currentOrgId) return [];
       const { data, error } = await supabase.functions.invoke<{ jobs: MagicUpJob[] }>(
@@ -107,5 +108,14 @@ export function useMagicUpJobs() {
     },
   });
 
-  return { jobs, isLoading, isError, error, styleLabels, enqueueBatch, cancelJob };
+  return {
+    jobs,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    styleLabels,
+    enqueueBatch,
+    cancelJob,
+  };
 }
