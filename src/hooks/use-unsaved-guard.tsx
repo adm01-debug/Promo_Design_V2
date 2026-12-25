@@ -23,6 +23,9 @@ interface UseUnsavedGuardResult {
  * 2. clique em link interno do site, inclusive o botão Voltar das telas;
  * 3. voltar do navegador e qualquer `navigate(-1)` (`popstate` em captura).
  *
+ * A janela abre em `destino`, e `destinoGuardado` guarda o endereço a abrir
+ * quando a pessoa confirma: ele é zerado ao fechar a janela.
+ *
  * Ficam de fora as trocas de tela feitas por código, sem link: busca rápida e
  * clique em notificação. Elas navegam direto e não passam por esta guarda.
  */
@@ -31,12 +34,19 @@ export function useUnsavedGuard({
   titulo,
 }: UseUnsavedGuardOptions): UseUnsavedGuardResult {
   const [destino, setDestino] = React.useState<string | null>(null);
+  const [destinoGuardado, setDestinoGuardado] = React.useState<string | null>(null);
   const ignorarPopRef = React.useRef(0);
   const alteradoRef = React.useRef(alterado);
 
   React.useEffect(() => {
     alteradoRef.current = alterado;
-    if (!alterado) setDestino(null);
+  }, [alterado]);
+
+  // A alteração deixou de existir (salvou, recarregou): fecha a janela.
+  React.useEffect(() => {
+    if (alterado) return;
+    setDestino(null);
+    setDestinoGuardado(null);
   }, [alterado]);
 
   React.useEffect(() => {
@@ -68,6 +78,7 @@ export function useUnsavedGuard({
       event.preventDefault();
       event.stopPropagation();
       setDestino(url.pathname + url.search + url.hash);
+      setDestinoGuardado(url.pathname + url.search + url.hash);
     };
 
     const onPopState = () => {
@@ -76,22 +87,17 @@ export function useUnsavedGuard({
         return;
       }
       if (!alteradoRef.current) return;
-      event_stop();
-      // Devolve o endereço: o histórico acabou de sair, então este passo
-      // desfaz a saída. O popstate gerado por ele é ignorado acima.
+      // O histórico já saiu: este passo devolve para a tela atual e o
+      // popstate gerado por ele é ignorado acima.
       const idx = window.history.state?.idx;
       if (typeof idx === "number") {
         ignorarPopRef.current += 1;
         window.history.go(idx);
       }
-      setDestino(null);
-      setReverter(true);
+      setDestino(window.location.href);
+      // Sem endereço guardado: Descartar repete o voltar.
+      setDestinoGuardado(null);
     };
-
-    function event_stop() {
-      // stopImmediatePropagation precisa de um evento real; o React Router
-      // escuta popstate no mesmo alvo, então interceptamos antes no capture.
-    }
 
     window.addEventListener("beforeunload", onBeforeUnload);
     document.addEventListener("click", onDocumentClick, true);
@@ -106,12 +112,11 @@ export function useUnsavedGuard({
 
   const dialogo = (
     <ConfirmDialog
-      open={destino !== null || reverter}
+      open={destino !== null}
       onOpenChange={(aberto) => {
-        if (!aberto) {
-          setDestino(null);
-          setReverter(false);
-        }
+        if (aberto) return;
+        setDestino(null);
+        setDestinoGuardado(null);
       }}
       title={titulo}
       description="O que você alterou será perdido."
@@ -119,14 +124,11 @@ export function useUnsavedGuard({
       cancelLabel="Continuar editando"
       variant="destructive"
       onConfirm={() => {
-        if (destino) {
-          setDestino(null);
-          setReverter(false);
-          window.location.assign(destino);
-          return;
-        }
-        setReverter(false);
-        window.history.back();
+        const alvo = destinoGuardado;
+        setDestino(null);
+        setDestinoGuardado(null);
+        if (alvo) window.location.assign(alvo);
+        else window.history.back();
       }}
     />
   );

@@ -75,6 +75,8 @@ const ServiceOrder = () => {
   /** O endereço pede uma OS que ainda não temos: nada de formulário em branco editável. */
   const semOrdem = !!editId && !existingOrder && abertaId !== editId;
   const [saved, setSaved] = useState(!!existingOrder);
+  // Diferente de `saved`: a OS nova já nasce com saved = false, o que não é alteração.
+  const [alterado, setAlterado] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -279,6 +281,7 @@ const ServiceOrder = () => {
     setForm((prev) => ({ ...prev, [field]: finalValue }));
     setErrors((prev) => ({ ...prev, [field]: "" }));
     setSaved(false);
+    setAlterado(true);
   };
 
   const handleArtUpload = useCallback(
@@ -297,6 +300,7 @@ const ServiceOrder = () => {
             ...(opts?.keepAssetId ? {} : { artAssetId: null }),
           }));
           setSaved(false);
+          setAlterado(true);
           toast.success("Arte enviada para a nuvem!");
         } else {
           if (!file.type.startsWith("image/")) {
@@ -307,6 +311,7 @@ const ServiceOrder = () => {
               ...(opts?.keepAssetId ? {} : { artAssetId: null }),
             }));
             setSaved(false);
+            setAlterado(true);
             return;
           }
           const reader = new FileReader();
@@ -321,6 +326,7 @@ const ServiceOrder = () => {
                 ...(opts?.keepAssetId ? {} : { artAssetId: null }),
               }));
               setSaved(false);
+              setAlterado(true);
             }
           };
           reader.readAsDataURL(file);
@@ -340,6 +346,7 @@ const ServiceOrder = () => {
     setArtPreviewUrl("");
     setForm((prev) => ({ ...prev, artFile: "", artFileDataUrl: "", artAssetId: null }));
     setSaved(false);
+    setAlterado(true);
   };
 
   const handlePickFromDam = useCallback(
@@ -361,6 +368,7 @@ const ServiceOrder = () => {
       await handleArtUpload(file, { keepAssetId: true });
       setForm((prev) => ({ ...prev, artAssetId: newAssetId }));
       setSaved(false);
+      setAlterado(true);
     },
     [handleArtUpload],
   );
