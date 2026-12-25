@@ -23,7 +23,7 @@ export { generateServiceOrderPdf, generateFinalArtPdf } from "./lib/ServiceOrder
 export type { PdfFormData } from "./lib/ServiceOrderPdf";
 export { generateBatchPdf } from "./lib/ServiceOrderBatchPdf";
 export type { BatchPdfFilters } from "./lib/ServiceOrderBatchPdf";
-export { generateClientSummaryPdf, clientSlug } from "./lib/ClientSummaryPdf";
+export { generateClientSummaryPdf, clientSlug, STATUS_PDF_RGB } from "./lib/ClientSummaryPdf";
 export type { ClientSummaryClient } from "./lib/ClientSummaryPdf";
 export { getLogoDataUrl } from "./lib/logo-loader";
 export { validateForm, generateOsNumber, TECHNIQUES, serviceOrderSchema } from "./types";
