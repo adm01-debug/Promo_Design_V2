@@ -1872,7 +1872,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com a rede presa, a 1366x768: nenhuma lista mostra texto de vazio nem contagem que comece por 0, e todas mostram blocos na grade da lista; no Comparador o título continua visível; em /auth aparece Carregando... no centro da janela (meio entre 374 e 394 px de altura); a tela de carregamento tem no máximo 1 elemento em movimento contínuo. Comando: `rg -o '<Loader2' src --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!src/components/ui/**' | wc -l` devolve hoje `155` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E059, E108, E109
-- Status: [ ]
+- Status: [x]
 
 <a id="e114"></a>
 
