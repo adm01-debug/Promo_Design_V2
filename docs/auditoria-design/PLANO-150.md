@@ -1921,7 +1921,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Com a gravação forçada a responder erro 500: na lista de OS, mudar situação e excluir mostram 1 aviso de erro e 0 de sucesso; no editor, a barra mostra “Não foi possível salvar” e nunca “Salvo na nuvem”; ao abrir o editor vazio não aparece nenhum estado. Com resposta normal, cada uma das 9 ações sem aviso mostra 1 aviso. Comando: `grep -hE 'deleteMutation\.mutate\(id\);|^      updateStatus\(id, status\);|Auto-save failed|^    onSuccess: \(\) =. qc\.invalidateQueries' src/features/service-orders/hooks/use-service-orders.ts src/features/service-orders/pages/ServiceOrderList.tsx src/features/mockup/pages/MockupEditor.tsx src/hooks/use-organization.ts | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029, E074
-- Status: [ ]
+- Status: [x]
 
 <a id="e117"></a>
 

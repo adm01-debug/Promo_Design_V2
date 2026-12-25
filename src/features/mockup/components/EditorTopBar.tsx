@@ -13,7 +13,7 @@ interface EditorTopBarProps {
   onOpenApproval: () => void;
   onTogglePanel?: () => void;
   isExporting: boolean;
-  isSaving?: boolean;
+  saveState?: "idle" | "saving" | "saved" | "error";
   isCreatingApproval?: boolean;
 }
 
@@ -27,7 +27,7 @@ const EditorTopBar = ({
   onOpenApproval,
   onTogglePanel,
   isExporting,
-  isSaving,
+  saveState,
   isCreatingApproval,
 }: EditorTopBarProps) => {
   return (
@@ -47,22 +47,28 @@ const EditorTopBar = ({
           >
             {productName}
           </span>
-          {isSaving !== undefined && (
-            <div className="flex items-center gap-2 xl:ml-2 shrink-0">
-              {isSaving ? (
+          {saveState && saveState !== "idle" && (
+            <span role="status" className="flex items-center gap-2 xl:ml-2 shrink-0">
+              {saveState === "saving" ? (
                 <>
                   <Spinner size="sm" className="text-muted-foreground" />
                   <span className="text-caption text-muted-foreground font-medium">
                     Salvando...
                   </span>
                 </>
-              ) : (
+              ) : saveState === "saved" ? (
                 <>
                   <Check className="w-4 h-4 text-success" />
-                  <span className="text-caption text-success font-medium">Salvo na nuvem</span>
+                  <span className="text-caption text-success font-medium">
+                    Salvo na nuvem
+                  </span>
                 </>
+              ) : (
+                <span className="text-caption text-destructive font-medium">
+                  Não foi possível salvar
+                </span>
               )}
-            </div>
+            </span>
           )}
         </div>
 

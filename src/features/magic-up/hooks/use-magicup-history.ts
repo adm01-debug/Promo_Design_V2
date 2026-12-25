@@ -104,7 +104,11 @@ export function useMagicUpHistory() {
       const { error } = await supabase.from("magicup_history").delete().eq("id", id);
       if (error) throw error;
     },
-    onSuccess: invalidate,
+    onSuccess: () => {
+      invalidate();
+      toast.success("Imagem excluída");
+    },
+    onError: () => toast.error("Não foi possível excluir a imagem. Tente novamente."),
   });
 
   const addGeneration = useCallback(
@@ -122,8 +126,8 @@ export function useMagicUpHistory() {
   );
 
   const deleteItem = useCallback(
-    (id: string) => {
-      deleteMutation.mutate(id);
+    async (id: string) => {
+      await deleteMutation.mutateAsync(id);
     },
     [deleteMutation],
   );
