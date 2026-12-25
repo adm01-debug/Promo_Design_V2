@@ -179,7 +179,11 @@ export function montarTrilha(pathname: string, nomeCliente?: string | null): Tri
       { rotulo: nomeCliente || "Cliente" },
     ];
     return cliente[2]
-      ? [...base, { rotulo: "Guia da marca", to: `/clients/${cliente[1]}/brand` }, { rotulo: "Histórico" }]
+      ? [
+          ...base,
+          { rotulo: "Guia da marca", to: `/clients/${cliente[1]}/brand` },
+          { rotulo: "Histórico" },
+        ]
       : [...base, { rotulo: "Guia da marca" }];
   }
 

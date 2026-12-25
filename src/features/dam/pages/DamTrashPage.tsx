@@ -107,7 +107,7 @@ export default function DamTrashPage() {
     <div className="p-6 space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-<PageTitle>
+          <PageTitle>
             <Trash2 className="w-6 h-6" />
             Lixeira
           </PageTitle>

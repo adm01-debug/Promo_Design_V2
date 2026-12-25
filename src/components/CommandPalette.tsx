@@ -43,9 +43,7 @@ interface Pagina {
 
 const fixas: Pagina[] = [
   { label: "Dashboard", path: "/", icon: Home, group: "Navegação" },
-  ...rodape
-    .filter((r) => r.path !== "/audit")
-    .map((r) => ({ ...r, group: "Navegação" })),
+  ...rodape.filter((r) => r.path !== "/audit").map((r) => ({ ...r, group: "Navegação" })),
   { label: "Novo Mockup", path: "/mockup/new", icon: Image, group: "Mockup Studio" },
   { label: "Rascunhos", path: "/mockup/drafts", icon: FolderOpen, group: "Mockup Studio" },
   {

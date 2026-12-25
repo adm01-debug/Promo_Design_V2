@@ -234,9 +234,7 @@ const VideoInspiration = () => {
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center gap-3 px-4 md:px-6 shrink-0">
         <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
-<PageTitle>
-          Inspiração
-        </PageTitle>
+        <PageTitle>Inspiração</PageTitle>
         <span className="text-xs text-muted-foreground">
           {recipes.length} receita{recipes.length === 1 ? "" : "s"}
         </span>

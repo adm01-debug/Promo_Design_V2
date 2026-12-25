@@ -93,9 +93,7 @@ const DashboardWidgetsPage = () => {
   return (
     <PageContainer variant="leitura">
       <header className="mb-8">
-<PageTitle>
-          Widgets
-        </PageTitle>
+        <PageTitle>Widgets</PageTitle>
         <p className="text-muted-foreground mt-2">
           Escolha quais widgets aparecem no seu dashboard e a ordem em que são exibidos.
         </p>

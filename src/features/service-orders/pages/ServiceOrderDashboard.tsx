@@ -105,7 +105,7 @@ const ServiceOrderDashboard = () => {
   const header = (
     <div className="px-6 pt-6 pb-2 flex items-center justify-between">
       <div>
-<PageTitle>
+        <PageTitle>
           <BarChart3 className="w-5 h-5 text-primary" />
           Dashboard OS
         </PageTitle>

@@ -79,7 +79,7 @@ const MockupTemplates = () => {
     <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
-<PageTitle>
+          <PageTitle>
             <LayoutTemplate className="w-5 h-5 text-primary" /> Templates
           </PageTitle>
           <p className="text-sm text-muted-foreground">

@@ -158,7 +158,7 @@ const CatalogPage = () => {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-<PageTitle>
+          <PageTitle>
             <Package className="w-6 h-6 text-primary" />
             Catálogo
           </PageTitle>

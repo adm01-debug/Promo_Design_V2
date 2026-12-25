@@ -469,10 +469,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={signOut}
-                variant="destructive"
-              >
+              <AlertDialogAction onClick={signOut} variant="destructive">
                 Sair
               </AlertDialogAction>
             </AlertDialogFooter>
