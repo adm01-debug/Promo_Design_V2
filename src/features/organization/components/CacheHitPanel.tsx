@@ -4,6 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Zap, AlertTriangle } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 interface CacheTableRow {
   table_name: string;
@@ -92,39 +100,49 @@ export function CacheHitPanel() {
               <p className="text-sm text-muted-foreground py-4">Sem atividade registrada.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b text-left text-muted-foreground">
-                      <th className="py-2 pr-3 font-medium">Tabela</th>
-                      <th className="py-2 pr-3 font-medium text-right">Seq scans</th>
-                      <th className="py-2 pr-3 font-medium text-right">Idx scans</th>
-                      <th className="py-2 pr-3 font-medium text-right">Uso de índice</th>
-                      <th className="py-2 pr-3 font-medium text-right">Heap hit</th>
-                      <th className="py-2 pr-3 font-medium text-right">Live tuples</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table className="text-xs" containerClassName="max-h-none">
+                  <TableHeader>
+                    <TableRow className="border-b text-left text-muted-foreground">
+                      <TableHead className="py-2 pr-3 font-medium">Tabela</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Seq scans</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Idx scans</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">
+                        Uso de índice
+                      </TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Heap hit</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">
+                        Live tuples
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {tables.map((t) => (
-                      <tr key={t.table_name} className="border-b last:border-none">
-                        <td className="py-2 pr-3 font-mono flex items-center gap-1">
+                      <TableRow key={t.table_name} className="border-b last:border-none">
+                        <TableCell className="py-2 pr-3 font-mono flex items-center gap-1">
                           {t.status === "warning" && (
                             <AlertTriangle className="h-4 w-4 text-warning" />
                           )}
                           {t.table_name}
-                        </td>
-                        <td className="py-2 pr-3 text-right">{nf.format(t.seq_scans)}</td>
-                        <td className="py-2 pr-3 text-right">{nf.format(t.idx_scans)}</td>
-                        <td className="py-2 pr-3 text-right">
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
+                          {nf.format(t.seq_scans)}
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
+                          {nf.format(t.idx_scans)}
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
                           {ratioBadge(t.index_use_ratio, 80, 50)}
-                        </td>
-                        <td className="py-2 pr-3 text-right">{ratioBadge(t.heap_hit_ratio)}</td>
-                        <td className="py-2 pr-3 text-right text-muted-foreground">
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
+                          {ratioBadge(t.heap_hit_ratio)}
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right text-muted-foreground">
                           {nf.format(t.live_tuples)}
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
                 <p className="mt-3 text-caption text-muted-foreground">
                   Tabelas com muitos <em>seq scans</em> e baixa taxa de uso de índice em conjuntos
                   &gt;10k linhas indicam índices ausentes ou seletividade baixa.

@@ -6,6 +6,14 @@ import { TrendingUp, AlertTriangle } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Spinner } from "@/components/ui/spinner";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 interface WriterRow {
   schema: string;
@@ -72,32 +80,34 @@ export function TopWritersPanel() {
           <p className="text-sm text-muted-foreground py-4">Sem atividade de escrita registrada.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead>
-                <tr className="border-b text-left text-muted-foreground">
-                  <th className="py-2 pr-3 font-medium">Tabela</th>
-                  <th className="py-2 pr-3 font-medium text-right">Writes</th>
-                  <th className="py-2 pr-3 font-medium text-right">INS / UPD / DEL</th>
-                  <th className="py-2 pr-3 font-medium text-right">HOT %</th>
-                  <th className="py-2 pr-3 font-medium text-right">Dead</th>
-                  <th className="py-2 pr-3 font-medium">Último autovacuum</th>
-                  <th className="py-2 pr-3 font-medium">Último autoanalyze</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table className="text-xs" containerClassName="max-h-none">
+              <TableHeader>
+                <TableRow className="border-b text-left text-muted-foreground">
+                  <TableHead className="py-2 pr-3 font-medium">Tabela</TableHead>
+                  <TableHead className="py-2 pr-3 font-medium text-right">Writes</TableHead>
+                  <TableHead className="py-2 pr-3 font-medium text-right">
+                    INS / UPD / DEL
+                  </TableHead>
+                  <TableHead className="py-2 pr-3 font-medium text-right">HOT %</TableHead>
+                  <TableHead className="py-2 pr-3 font-medium text-right">Dead</TableHead>
+                  <TableHead className="py-2 pr-3 font-medium">Último autovacuum</TableHead>
+                  <TableHead className="py-2 pr-3 font-medium">Último autoanalyze</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {items.map((r) => {
                   const hotLow =
                     r.hot_update_ratio !== null && r.updates > 100 && r.hot_update_ratio < 30;
                   return (
-                    <tr key={r.table_name} className="border-b last:border-none">
-                      <td className="py-2 pr-3 font-mono">{r.table_name}</td>
-                      <td className="py-2 pr-3 text-right font-medium">
+                    <TableRow key={r.table_name} className="border-b last:border-none">
+                      <TableCell className="py-2 pr-3 font-mono">{r.table_name}</TableCell>
+                      <TableCell className="py-2 pr-3 text-right font-medium">
                         {nf.format(r.total_writes)}
-                      </td>
-                      <td className="py-2 pr-3 text-right text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3 text-right text-muted-foreground">
                         {nf.format(r.inserts)} / {nf.format(r.updates)} / {nf.format(r.deletes)}
-                      </td>
-                      <td className="py-2 pr-3 text-right">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3 text-right">
                         {r.hot_update_ratio === null ? (
                           <span className="text-muted-foreground">—</span>
                         ) : (
@@ -106,27 +116,27 @@ export function TopWritersPanel() {
                             {r.hot_update_ratio}%
                           </Badge>
                         )}
-                      </td>
-                      <td className="py-2 pr-3 text-right text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3 text-right text-muted-foreground">
                         {nf.format(r.dead_tuples)}
-                      </td>
-                      <td className="py-2 pr-3 text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3 text-muted-foreground">
                         {relative(r.last_autovacuum)}
                         {r.autovacuum_count > 0 && (
                           <span className="ml-1 text-caption">({r.autovacuum_count}x)</span>
                         )}
-                      </td>
-                      <td className="py-2 pr-3 text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3 text-muted-foreground">
                         {relative(r.last_autoanalyze)}
                         {r.autoanalyze_count > 0 && (
                           <span className="ml-1 text-caption">({r.autoanalyze_count}x)</span>
                         )}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
             <p className="mt-3 text-caption text-muted-foreground">
               HOT % baixo (&lt;30%) em tabelas com muitos updates indica falta de{" "}
               <code>fillfactor</code> ou índices demais — considere reduzir índices ou ajustar{" "}

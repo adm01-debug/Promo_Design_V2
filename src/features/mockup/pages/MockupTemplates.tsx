@@ -246,10 +246,9 @@ const MockupTemplates = () => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={() => void handleDelete()}>
+            <AlertDialogAction variant="destructive" onClick={handleDelete}>
               Excluir
             </AlertDialogAction>
-              variant="destructive"
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

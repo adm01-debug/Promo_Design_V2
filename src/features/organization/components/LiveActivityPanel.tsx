@@ -5,6 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -194,40 +202,40 @@ export function LiveActivityPanel() {
               <p className="text-sm text-muted-foreground py-4">Nenhuma query ativa no momento.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b text-left text-muted-foreground">
-                      <th className="py-2 pr-3 font-medium">PID</th>
-                      <th className="py-2 pr-3 font-medium">Estado</th>
-                      <th className="py-2 pr-3 font-medium">Duração</th>
-                      <th className="py-2 pr-3 font-medium">Wait</th>
-                      <th className="py-2 pr-3 font-medium">Query</th>
-                      <th className="py-2 pr-3 font-medium text-right">Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table className="text-xs" containerClassName="max-h-none">
+                  <TableHeader>
+                    <TableRow className="border-b text-left text-muted-foreground">
+                      <TableHead className="py-2 pr-3 font-medium">PID</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Estado</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Duração</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Wait</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Query</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Ações</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {activity.map((a) => {
                       const long = (a.duration_ms ?? 0) >= 60_000;
                       const isKilling = killing === a.pid;
                       return (
-                        <tr key={a.pid} className="border-b last:border-none align-top">
-                          <td className="py-2 pr-3 font-mono">{a.pid}</td>
-                          <td className="py-2 pr-3">
+                        <TableRow key={a.pid} className="border-b last:border-none align-top">
+                          <TableCell className="py-2 pr-3 font-mono">{a.pid}</TableCell>
+                          <TableCell className="py-2 pr-3">
                             <Badge variant={a.state === "active" ? "default" : "secondary"}>
                               {a.state}
                             </Badge>
-                          </td>
-                          <td className="py-2 pr-3 font-mono">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 font-mono">
                             {long && <AlertTriangle className="inline h-4 w-4 text-warning " />}
                             {formatDuration(a.duration_ms)}
-                          </td>
-                          <td className="py-2 pr-3 text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 text-muted-foreground">
                             {a.wait_event ? `${a.wait_event_type}:${a.wait_event}` : "—"}
-                          </td>
-                          <td className="py-2 pr-3 font-mono text-caption max-w-md truncate">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 font-mono text-caption max-w-md truncate">
                             {a.query}
-                          </td>
-                          <td className="py-2 pr-3 text-right whitespace-nowrap">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 text-right whitespace-nowrap">
                             <div className="flex justify-end gap-1">
                               <Button
                                 size="sm"
@@ -271,12 +279,12 @@ export function LiveActivityPanel() {
                                 </AlertDialogContent>
                               </AlertDialog>
                             </div>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       );
                     })}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             )}
           </>

@@ -14,6 +14,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const CANVAS_SIZE = 500;
 
@@ -222,49 +230,40 @@ const MockupCompare = () => {
           <h2 className="text-section font-semibold text-foreground mb-3">
             Diferenças de configuração
           </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-xs text-muted-foreground uppercase">
-                  <th className="py-2 pr-4 font-medium">Configuração</th>
-                  <th className="py-2 pr-4 font-medium">Versão A</th>
-                  <th className="py-2 pr-4 font-medium">Versão B</th>
-                  <th className="py-2 font-medium">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {diffRows.map((r) => (
-                  <tr
-                    key={r.label}
-                    className={`border-t border-border ${r.changed ? "bg-primary/5" : ""}`}
-                  >
-                    <td className="py-2 pr-4 font-medium text-foreground">{r.label}</td>
-                    <td
-                      className={`py-2 pr-4 ${r.changed ? "text-foreground" : "text-muted-foreground"}`}
-                    >
-                      {r.left}
-                    </td>
-                    <td
-                      className={`py-2 pr-4 ${r.changed ? "text-foreground" : "text-muted-foreground"}`}
-                    >
-                      {r.right}
-                    </td>
-                    <td className="py-2">
-                      {r.changed ? (
-                        <span className="font-semibold text-warning bg-warning/10 px-2 .5 rounded-md">
-                          Diferente
-                        </span>
-                      ) : (
-                        <span className="font-semibold text-success bg-success/10 px-2 .5 rounded-md">
-                          Igual
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table className="text-sm" containerClassName="max-h-none">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="uppercase text-xs">Configuração</TableHead>
+                <TableHead className="uppercase text-xs">Versão A</TableHead>
+                <TableHead className="uppercase text-xs">Versão B</TableHead>
+                <TableHead className="uppercase text-xs">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {diffRows.map((r) => (
+                <TableRow key={r.label} className={r.changed ? "bg-primary/5" : undefined}>
+                  <TableCell className="font-medium text-foreground">{r.label}</TableCell>
+                  <TableCell className={r.changed ? "text-foreground" : "text-muted-foreground"}>
+                    {r.left}
+                  </TableCell>
+                  <TableCell className={r.changed ? "text-foreground" : "text-muted-foreground"}>
+                    {r.right}
+                  </TableCell>
+                  <TableCell>
+                    {r.changed ? (
+                      <span className="font-semibold text-warning bg-warning/10 px-2 py-0.5 rounded-md">
+                        Diferente
+                      </span>
+                    ) : (
+                      <span className="font-semibold text-success bg-success/10 px-2 py-0.5 rounded-md">
+                        Igual
+                      </span>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
     </div>

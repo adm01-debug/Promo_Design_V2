@@ -4,6 +4,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { GitBranch, AlertCircle, Bell } from "lucide-react";
 import { toast } from "sonner";
@@ -139,39 +147,45 @@ export function ReplicationStatusPanel() {
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead className="text-muted-foreground">
-                      <tr className="text-left border-b">
-                        <th className="py-2 pr-3">App</th>
-                        <th className="py-2 pr-3">Estado</th>
-                        <th className="py-2 pr-3">Sync</th>
-                        <th className="py-2 pr-3">Replay lag</th>
-                        <th className="py-2 pr-3">Flush lag</th>
-                        <th className="py-2 pr-3">Write lag</th>
-                        <th className="py-2 pr-3">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
+                  <Table className="text-xs" containerClassName="max-h-none">
+                    <TableHeader>
+                      <TableRow className="text-left border-b">
+                        <TableHead className="py-2 pr-3">App</TableHead>
+                        <TableHead className="py-2 pr-3">Estado</TableHead>
+                        <TableHead className="py-2 pr-3">Sync</TableHead>
+                        <TableHead className="py-2 pr-3">Replay lag</TableHead>
+                        <TableHead className="py-2 pr-3">Flush lag</TableHead>
+                        <TableHead className="py-2 pr-3">Write lag</TableHead>
+                        <TableHead className="py-2 pr-3">Status</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {result.replicas.map((r) => (
-                        <tr key={r.pid} className="border-b last:border-0">
-                          <td className="py-2 pr-3 font-mono">{r.application_name ?? r.pid}</td>
-                          <td className="py-2 pr-3">{r.state ?? "—"}</td>
-                          <td className="py-2 pr-3">{r.sync_state ?? "—"}</td>
-                          <td className="py-2 pr-3">
+                        <TableRow key={r.pid} className="border-b last:border-0">
+                          <TableCell className="py-2 pr-3 font-mono">
+                            {r.application_name ?? r.pid}
+                          </TableCell>
+                          <TableCell className="py-2 pr-3">{r.state ?? "—"}</TableCell>
+                          <TableCell className="py-2 pr-3">{r.sync_state ?? "—"}</TableCell>
+                          <TableCell className="py-2 pr-3">
                             {formatBytes(r.replay_lag_bytes)}{" "}
                             {r.replay_lag_ms != null && (
                               <span className="text-muted-foreground">({r.replay_lag_ms}ms)</span>
                             )}
-                          </td>
-                          <td className="py-2 pr-3">{formatBytes(r.flush_lag_bytes)}</td>
-                          <td className="py-2 pr-3">{formatBytes(r.write_lag_bytes)}</td>
-                          <td className="py-2 pr-3">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3">
+                            {formatBytes(r.flush_lag_bytes)}
+                          </TableCell>
+                          <TableCell className="py-2 pr-3">
+                            {formatBytes(r.write_lag_bytes)}
+                          </TableCell>
+                          <TableCell className="py-2 pr-3">
                             <Badge variant={statusVariant(r.status)}>{r.status}</Badge>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </div>
@@ -184,30 +198,32 @@ export function ReplicationStatusPanel() {
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead className="text-muted-foreground">
-                      <tr className="text-left border-b">
-                        <th className="py-2 pr-3">Slot</th>
-                        <th className="py-2 pr-3">Tipo</th>
-                        <th className="py-2 pr-3">Ativo</th>
-                        <th className="py-2 pr-3">WAL retido</th>
-                        <th className="py-2 pr-3">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
+                  <Table className="text-xs" containerClassName="max-h-none">
+                    <TableHeader>
+                      <TableRow className="text-left border-b">
+                        <TableHead className="py-2 pr-3">Slot</TableHead>
+                        <TableHead className="py-2 pr-3">Tipo</TableHead>
+                        <TableHead className="py-2 pr-3">Ativo</TableHead>
+                        <TableHead className="py-2 pr-3">WAL retido</TableHead>
+                        <TableHead className="py-2 pr-3">Status</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {result.slots.map((s) => (
-                        <tr key={s.slot_name} className="border-b last:border-0">
-                          <td className="py-2 pr-3 font-mono">{s.slot_name}</td>
-                          <td className="py-2 pr-3">{s.slot_type}</td>
-                          <td className="py-2 pr-3">{s.active ? "sim" : "não"}</td>
-                          <td className="py-2 pr-3">{formatBytes(s.retained_bytes)}</td>
-                          <td className="py-2 pr-3">
+                        <TableRow key={s.slot_name} className="border-b last:border-0">
+                          <TableCell className="py-2 pr-3 font-mono">{s.slot_name}</TableCell>
+                          <TableCell className="py-2 pr-3">{s.slot_type}</TableCell>
+                          <TableCell className="py-2 pr-3">{s.active ? "sim" : "não"}</TableCell>
+                          <TableCell className="py-2 pr-3">
+                            {formatBytes(s.retained_bytes)}
+                          </TableCell>
+                          <TableCell className="py-2 pr-3">
                             <Badge variant={statusVariant(s.status)}>{s.status}</Badge>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </div>
