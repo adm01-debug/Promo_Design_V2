@@ -99,3 +99,67 @@ Deno.test("inventario: a lista de excecoes nao cresce em silencio", async () => 
   }
   assertEquals(Object.keys(VALIDACAO_EXTERNA).length <= 2, true, "lista de excecoes cresceu");
 });
+
+/**
+ * Resolve os imports relativos (`./x.ts`, `../y/z.ts`) de um arquivo, sem
+ * executa-lo: so leitura de texto.
+ */
+async function importsRelativos(caminho: string): Promise<string[]> {
+  const src = await Deno.readTextFile(caminho);
+  const base = caminho.slice(0, caminho.lastIndexOf("/"));
+  const encontrados: string[] = [];
+  for (const m of src.matchAll(/from\s+["'](\.[^"']+)["']/g)) {
+    const alvo = new URL(m[1], `file://${base}/`).pathname;
+    encontrados.push(alvo);
+  }
+  return encontrados;
+}
+
+async function temImportNpm(caminho: string): Promise<boolean> {
+  const src = await Deno.readTextFile(caminho);
+  return /from\s+["']npm:/.test(src);
+}
+
+Deno.test("inventario: nenhum teste alcanca import `npm:` (quebra o CI)", async () => {
+  // O CI roda `deno test` com `node_modules` instalado pelo `npm ci`. Nesse
+  // modo o Deno resolve `npm:@supabase/supabase-js@2.112.4` pelo node_modules
+  // e falha ("Could not find a matching package"), porque a versao instalada e
+  // outra. Um teste que importe (direta ou indiretamente) um index.ts com
+  // `npm:` derruba o gate inteiro — aconteceu com brand-guidelines-infer, e e
+  // por isso que os schemas testaveis moram em lib.ts/contract.ts.
+  const culpados: string[] = [];
+  for await (const entry of Deno.readDir(ROOT)) {
+    const pastas = entry.isDirectory && !entry.name.startsWith("_") ? [entry.name] : [];
+    const arquivos: string[] = [];
+    if (entry.isFile && entry.name.endsWith("_test.ts")) arquivos.push(`${ROOT}${entry.name}`);
+    for (const pasta of pastas) {
+      for await (const f of Deno.readDir(`${ROOT}${pasta}`)) {
+        if (f.isFile && f.name.endsWith("_test.ts")) arquivos.push(`${ROOT}${pasta}/${f.name}`);
+      }
+    }
+    for (const teste of arquivos) {
+      const vistos = new Set<string>();
+      const fila = [teste];
+      while (fila.length > 0) {
+        const atual = fila.pop()!;
+        if (vistos.has(atual)) continue;
+        vistos.add(atual);
+        try {
+          if (atual !== teste && (await temImportNpm(atual))) {
+            culpados.push(`${teste.replace(ROOT, "")} -> ${atual.replace(ROOT, "")}`);
+            break;
+          }
+          fila.push(...(await importsRelativos(atual)));
+        } catch {
+          // arquivo fora do alcance (ex.: caminho gerado) — ignorado
+        }
+      }
+    }
+  }
+  assertEquals(
+    culpados,
+    [],
+    `teste(s) alcancando import npm: ${culpados.join("; ")}. ` +
+      `Mova o schema para lib.ts/contract.ts e importe de la.`,
+  );
+});

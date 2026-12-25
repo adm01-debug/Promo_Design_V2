@@ -9,7 +9,7 @@ import {
   parseJsonBody,
   parseValue,
 } from "../_shared/validation.ts";
-import { ProposalSchema, RequestSchema } from "./index.ts";
+import { ProposalSchema, RequestSchema } from "./lib.ts";
 
 const REQUEST_ID = "req-brand-guidelines-infer";
 const CLIENT_ID = "11111111-2222-3333-4444-555555555555";

@@ -5,7 +5,6 @@
 // O usuário revisa e aplica pelo hook `useBrandGuidelines.upsert` existente.
 
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/logger.ts";
 import {
@@ -18,35 +17,7 @@ import {
   getAiTextApiKey,
 } from "../_shared/ai.ts";
 import { contractError, fieldsFromZod, parseJsonBody } from "../_shared/validation.ts";
-
-/** Resposta da IA que nao bate com o ProposalSchema (nao e erro do chamador). */
-const AI_CONTRACT_MISMATCH = "AI_CONTRACT_MISMATCH";
-
-export const RequestSchema = z.object({
-  client_id: z.string().uuid(),
-  asset_urls: z.array(z.string().url()).max(10).optional(),
-});
-
-export const ProposalSchema = z.object({
-  primary_colors: z
-    .array(
-      z.object({ name: z.string().min(1).max(60), hex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
-    )
-    .max(6)
-    .default([]),
-  secondary_colors: z
-    .array(
-      z.object({ name: z.string().min(1).max(60), hex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
-    )
-    .max(6)
-    .default([]),
-  fonts: z
-    .array(z.object({ name: z.string().min(1).max(80), usage: z.string().max(120).optional() }))
-    .max(4)
-    .default([]),
-  do_rules: z.array(z.string().min(3).max(200)).max(8).default([]),
-  dont_rules: z.array(z.string().min(3).max(200)).max(8).default([]),
-});
+import { AI_CONTRACT_MISMATCH, ProposalSchema, RequestSchema } from "./lib.ts";
 
 function jsonResponse(body: unknown, status: number, req: Request): Response {
   return new Response(JSON.stringify(body), {
