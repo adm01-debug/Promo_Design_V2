@@ -91,15 +91,17 @@ export function IntegrationQueueTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead scope="col">Evento</TableHead>
-          <TableHead scope="col">Destino</TableHead>
-          <TableHead scope="col">Origem</TableHead>
-          <TableHead scope="col">Situação</TableHead>
-          <TableHead scope="col">Tentativas</TableHead>
-          <TableHead scope="col">Criado em</TableHead>
-          <TableHead scope="col">Próxima tentativa</TableHead>
-          <TableHead scope="col">Último erro</TableHead>
-          <TableHead scope="col" className="text-right">
+          <TableHead scope="col" className="whitespace-nowrap">Evento</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">Destino</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">Origem</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">Situação</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap text-right">
+            Tentativas
+          </TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">Criado em</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">Próxima tentativa</TableHead>
+          <TableHead scope="col" className="whitespace-nowrap">Último erro</TableHead>
+          <TableHead scope="col" className="sticky right-0 bg-card text-right">
             Ações
           </TableHead>
         </TableRow>
@@ -115,9 +117,9 @@ export function IntegrationQueueTable({
 
           return (
             <TableRow key={event.event_id}>
-              <TableCell className="font-medium">{eventLabel(event.event)}</TableCell>
+              <TableCell className="whitespace-nowrap font-medium">{eventLabel(event.event)}</TableCell>
               <TableCell>
-                <span>{DESTINATION_LABEL[event.destination] ?? event.destination}</span>
+                <span className="whitespace-nowrap">{DESTINATION_LABEL[event.destination] ?? event.destination}</span>
                 {unmapped && (
                   <div className="mt-1 flex flex-wrap items-center gap-2">
                     <Badge variant="outline" className="w-fit">
@@ -142,22 +144,26 @@ export function IntegrationQueueTable({
                   </div>
                 )}
               </TableCell>
-              <TableCell>
-                <Link
-                  to={referenceHref(event)}
-                  className="text-primary underline-offset-4 hover:underline"
-                >
-                  {event.reference ?? "Abrir registro"}
-                </Link>
-                {event.detail && (
-                  <span className="block text-xs text-muted-foreground">{event.detail}</span>
-                )}
+              <TableCell className="whitespace-nowrap">
+                <div className="flex max-w-[14rem] items-center gap-2">
+                  <Link
+                    to={referenceHref(event)}
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
+                    {event.reference ?? "Abrir registro"}
+                  </Link>
+                  {event.detail && (
+                    <span className="truncate text-xs text-muted-foreground" title={event.detail}>
+                      {event.detail}
+                    </span>
+                  )}
+                </div>
               </TableCell>
-              <TableCell>
+              <TableCell className="whitespace-nowrap">
                 <Badge variant={meta.variant}>{meta.label}</Badge>
               </TableCell>
-              <TableCell>{event.attempts}</TableCell>
-              <TableCell>
+              <TableCell className="text-right tabular-nums">{event.attempts}</TableCell>
+              <TableCell className="whitespace-nowrap">
                 <span title={formatDateTime(event.created_at)}>
                   {formatDistanceToNow(new Date(event.created_at), {
                     addSuffix: true,
@@ -165,8 +171,8 @@ export function IntegrationQueueTable({
                   })}
                 </span>
               </TableCell>
-              <TableCell>{formatDateTime(event.next_attempt_at)}</TableCell>
-              <TableCell className="max-w-[16rem]">
+              <TableCell className="whitespace-nowrap">{formatDateTime(event.next_attempt_at)}</TableCell>
+              <TableCell className="max-w-[12rem]">
                 {event.last_error ? (
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -183,7 +189,7 @@ export function IntegrationQueueTable({
                   <span className="text-muted-foreground">-</span>
                 )}
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="sticky right-0 bg-card text-right">
                 <Button
                   type="button"
                   size="sm"
@@ -193,9 +199,10 @@ export function IntegrationQueueTable({
                   aria-label={`Reprocessar evento ${eventLabel(event.event)} para ${
                     DESTINATION_LABEL[event.destination] ?? event.destination
                   }`}
+                  title="Reprocessar"
                 >
                   <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="ml-2">Reprocessar</span>
+                  <span className="ml-2 hidden 2xl:inline">Reprocessar</span>
                 </Button>
               </TableCell>
             </TableRow>

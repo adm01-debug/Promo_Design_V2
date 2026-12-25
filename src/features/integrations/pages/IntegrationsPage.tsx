@@ -24,7 +24,7 @@ const IntegrationsPage = () => {
         </p>
       </header>
 
-      <Tabs defaultValue="erp" className="space-y-6">
+      <Tabs defaultValue="erp" className="space-y-4">
         <TabsList>
           <TabsTrigger value="erp">ERP (ordens de serviço)</TabsTrigger>
           <TabsTrigger value="sistemas">Champions, Supply e Fast Gravações</TabsTrigger>
