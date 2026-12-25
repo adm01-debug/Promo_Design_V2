@@ -1759,7 +1759,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /docs a 1366 e 1920: nenhum caractere | nem crase visível nos textos, `document.querySelectorAll('h1').length` = 1 com 24 px, nenhum texto acima de 24 px e uma só barra de rolagem. O título de /docs e o do guia da marca começam na mesma coluna. Nenhuma linha de parágrafo passa de 75 caracteres. Comando: `grep -c '^|' ARCHITECTURE.md` devolve hoje `40` e deve devolver `0`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e107"></a>
 
