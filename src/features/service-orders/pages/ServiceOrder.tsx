@@ -56,6 +56,7 @@ import type { Asset } from "@/features/dam";
 import AssetVersionUpdateBanner from "@/features/service-orders/components/AssetVersionUpdateBanner";
 import StatusHistoryPanel from "@/features/service-orders/components/StatusHistoryPanel";
 import { ErrorLogger } from "@/lib/error-logger";
+import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { maskPhone } from "@/lib/format";
 
 const ServiceOrder = () => {
@@ -78,6 +79,10 @@ const ServiceOrder = () => {
   // Diferente de `saved`: a OS nova já nasce com saved = false, o que não é alteração.
   const [alterado, setAlterado] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+  const { dialogo: dialogoSaida } = useUnsavedGuard({
+    alterado,
+    titulo: `Sair sem salvar a OS ${form.osNumber}?`,
+  });
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [damPickerOpen, setDamPickerOpen] = useState(false);
@@ -385,6 +390,7 @@ const ServiceOrder = () => {
         await updateOrder(editId, { ...form, status: currentStatus });
         toast.success("Ordem de Serviço atualizada!");
         setSaved(true);
+        setAlterado(false);
       } else {
         const {
           lockVersion: _lv,
@@ -396,6 +402,7 @@ const ServiceOrder = () => {
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
         toast.success("Ordem de Serviço salva!");
         setSaved(true);
+        setAlterado(false);
       }
     } catch (err) {
       ErrorLogger.error("Failed to save service order", err, { editId, osNumber: form.osNumber });
@@ -535,12 +542,16 @@ const ServiceOrder = () => {
   }
 
   return (
+    <>
     <div className="bg-background">
       <ServiceOrderTopBar
         osNumber={form.osNumber}
         editId={editId}
         currentStatus={currentStatus}
-        setCurrentStatus={setCurrentStatus}
+        setCurrentStatus={(novo) => {
+          setCurrentStatus(novo);
+          setAlterado(true);
+        }}
         saved={saved}
         setSaved={setSaved}
         onSave={handleSave}
