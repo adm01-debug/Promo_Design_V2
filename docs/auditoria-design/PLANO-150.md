@@ -2001,7 +2001,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 375 e 1366 px: em /auth, com a rede lenta, o botão mostra o giro e continua escrito “Entrar”; pedir o link deixa na tela “Enviamos um link para {e-mail}” até a pessoa voltar; abrir /reset-password sem link mostra 1 aviso no login; com link válido, o botão de olho mostra a senha e Voltar ao login abre a tela de entrada; a tela do código tem 1 só título e nenhuma sigla MFA. Comando: `grep -c 'MFA' src/components/MfaChallenge.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029, E059
-- Status: [ ]
+- Status: [x]
 
 ## Onda 8 — Navegação e acessibilidade
 

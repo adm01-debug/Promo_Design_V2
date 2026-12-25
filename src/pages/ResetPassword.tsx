@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { motion } from "framer-motion";
-import { Lock, CheckCircle, Layers } from "lucide-react";
+import { Lock, CheckCircle, Layers, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import PasswordStrength from "@/components/PasswordStrength";
@@ -13,11 +13,15 @@ const ResetPassword = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash.includes("type=recovery")) {
+      toast.error("Link inválido ou vencido. Peça um novo em “Esqueceu a senha?”.", {
+        id: "link-senha",
+      });
       navigate("/auth", { replace: true });
     }
   }, [navigate]);
@@ -80,18 +84,34 @@ const ResetPassword = () => {
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     id="new-password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 pr-10"
                     required
                     minLength={10}
+                    autoComplete="new-password"
                     aria-describedby="regra-senha"
                   />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    )}
+                  </Button>
                 </div>
                 <p id="regra-senha" className="text-caption text-muted-foreground">
-                  Use pelo menos 10 caracteres. Letra maiúscula, número e símbolo deixam a senha mais forte.
+                  Use pelo menos 10 caracteres. Letra maiúscula, número e símbolo deixam a senha
+                  mais forte.
                 </p>
                 <PasswordStrength password={password} />
               </div>
@@ -102,6 +122,16 @@ const ResetPassword = () => {
               >
                 Salvar nova senha
               </Button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await supabase.auth.signOut({ scope: "local" });
+                  navigate("/auth", { replace: true });
+                }}
+                className="mt-4 block w-full text-center text-body text-primary hover:underline"
+              >
+                Voltar ao login
+              </button>
             </form>
           )}
         </div>

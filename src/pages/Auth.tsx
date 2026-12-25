@@ -36,6 +36,7 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
   const [touched, setTouched] = useState<{ email?: boolean; password?: boolean }>({});
+  const [sentTo, setSentTo] = useState("");
 
   const emailError = useMemo(() => {
     if (!touched.email || !email) return "";
@@ -58,10 +59,7 @@ const Auth = () => {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast.success("E-mail enviado", {
-          description: "Verifique sua caixa de entrada para redefinir a senha.",
-        });
-        setMode("login");
+        setSentTo(email);
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -144,6 +142,7 @@ const Auth = () => {
                   className="space-y-4"
                   aria-describedby="auth-description"
                   aria-label={headingText[mode]}
+                  hidden={!!sentTo}
                 >
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
@@ -287,6 +286,26 @@ const Auth = () => {
                   </Button>
                 </form>
 
+                {sentTo && (
+                  <div className="space-y-4">
+                    <p role="status" className="text-body">
+                      Enviamos um link para {sentTo}. Confira também a caixa de spam.
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full h-11"
+                      onClick={() => {
+                        setSentTo("");
+                        setMode("login");
+                        setPassword("");
+                      }}
+                    >
+                      Voltar ao login
+                    </Button>
+                  </div>
+                )}
+
                 {mode !== "forgot" && (
                   <>
                     <div className="relative mt-4" role="separator">
@@ -399,7 +418,9 @@ const MENSAGEM_ENTRADA: Record<string, string> = {
 
 function mensagemErroLogin(error: unknown, modo: AuthMode): string {
   const padrao =
-    modo === "forgot" ? "Não foi possível enviar o link. Tente novamente." : "Não foi possível entrar. Tente novamente.";
+    modo === "forgot"
+      ? "Não foi possível enviar o link. Tente novamente."
+      : "Não foi possível entrar. Tente novamente.";
   const codigo = (error as { code?: string } | null)?.code;
   if (codigo && MENSAGEM_ENTRADA[codigo]) return MENSAGEM_ENTRADA[codigo];
   if (error instanceof Error && /failed to fetch|networkerror/i.test(error.message)) {
