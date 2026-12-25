@@ -1985,7 +1985,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px: em /magicup/generate, digitar um texto, escolher um produto e depois removê-lo mantém o texto, e com o campo vazio trocar de produto troca o texto automático; em /video/new, recarregar no passo 2 mantém passo, produto e formato, e o voltar do navegador no passo 3 vai ao passo 2; aplicar Golden Hour e clicar em Editar abre o Cinema com Golden Hour marcado, e Aplicar ao Vídeo volta ao mesmo passo e produto; o Moodboard reabre com o mesmo tom, paleta e cenários. Comando: `grep -hE 'setPrompt\(""\)|useState.(Tone|Mood) \| null.\(null\)|useState.GradingPreset.\(GRADING_PRESETS\[0\]\)|\[step, setStep\] = useState' src/features/magic-up/components/MagicUpLeftPanel.tsx src/features/video/pages/VideoNew.tsx src/features/video/pages/VideoCinema.tsx src/features/video/pages/VideoMoodboard.tsx | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E113
-- Status: [ ]
+- Status: [x]
 
 <a id="e121"></a>
 
