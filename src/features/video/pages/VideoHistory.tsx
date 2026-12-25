@@ -14,9 +14,11 @@ import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
+  const [aExcluir, setAExcluir] = useState<string | null>(null);
   const { videos, isLoading, isError, refetch, deleteVideo } = useVideos({ search });
 
   // videos.video_url pode ser um caminho no bucket privado: resolve sob demanda
@@ -210,10 +212,7 @@ const VideoHistory = () => {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    onClick={() => deleteVideo.mutate(video.id)}
-                    aria-label={`Apagar ${video.name}`}
-                    className="absolute top-2 right-2 z-10 rounded-lg bg-background/60 text-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-destructive [@media(hover:none)]:opacity-100"
-                    onClick={() => deleteVideo.mutate(video.id)}
+                    onClick={() => setAExcluir(video.id)}
                     aria-label={`Apagar ${video.name}`}
                     className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-2 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
                   >
