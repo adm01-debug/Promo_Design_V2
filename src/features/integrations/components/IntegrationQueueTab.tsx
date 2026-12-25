@@ -158,8 +158,8 @@ export function IntegrationQueueTab() {
           <details className="mt-2 text-caption">
             <summary>Detalhe técnico</summary>
             <p className="mt-1 break-words font-mono">
-              CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL, FAST_GRAVACOES_API_URL
-              (edge function integration-dispatcher)
+              CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL, FAST_GRAVACOES_API_URL (edge function
+              integration-dispatcher)
             </p>
           </details>
         </Alert>

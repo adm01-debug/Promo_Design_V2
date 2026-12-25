@@ -670,7 +670,10 @@ const ServiceOrderList = () => {
                                   </AlertDialogHeader>
                                   <AlertDialogFooter>
                                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                    <AlertDialogAction variant="destructive" onClick={() => handleDelete(order.id)}>
+                                    <AlertDialogAction
+                                      variant="destructive"
+                                      onClick={() => handleDelete(order.id)}
+                                    >
                                       Excluir
                                     </AlertDialogAction>
                                   </AlertDialogFooter>

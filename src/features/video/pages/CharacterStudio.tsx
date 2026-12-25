@@ -172,7 +172,9 @@ const CharacterStudio = () => {
           if (!aberto) setAExcluir(null);
         }}
         title={
-          personagemAlvo ? `Excluir o personagem "${personagemAlvo.name}"?` : "Excluir o personagem?"
+          personagemAlvo
+            ? `Excluir o personagem "${personagemAlvo.name}"?`
+            : "Excluir o personagem?"
         }
         description="Não dá para desfazer."
         confirmLabel="Excluir"

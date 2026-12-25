@@ -90,35 +90,36 @@ const OrganizationPage = () => {
 
   return (
     <>
-        <ConfirmDialog
-          open={!!membroAlvo}
-          onOpenChange={(aberto) => {
-            if (!aberto) setMembroAlvo(null);
-          }}
-          title="Remover este membro da organização?"
-          description={`Membro ${membro?.user_id.slice(0, 8) ?? ""}…, papel ${membro ? ROLE_LABEL[membro.role as AppRole] : ""}. A pessoa perde o acesso.`}
-          confirmLabel="Remover"
-          variant="destructive"
-          loading={removeMember.isPending}
-          onConfirm={() => {
-            if (membroAlvo) removeMember.mutate(membroAlvo, { onSuccess: () => setMembroAlvo(null) });
-          }}
-        />
-        <ConfirmDialog
-          open={!!conviteAlvo}
-          onOpenChange={(aberto) => {
-            if (!aberto) setConviteAlvo(null);
-          }}
-          title={`Cancelar o convite de ${convite?.email ?? ""}?`}
-          description="O link enviado deixa de valer."
-          confirmLabel="Cancelar convite"
-          cancelLabel="Voltar"
-          variant="destructive"
-          loading={deleteInvite.isPending}
-          onConfirm={() => {
-            if (conviteAlvo) deleteInvite.mutate(conviteAlvo, { onSuccess: () => setConviteAlvo(null) });
-          }}
-        />
+      <ConfirmDialog
+        open={!!membroAlvo}
+        onOpenChange={(aberto) => {
+          if (!aberto) setMembroAlvo(null);
+        }}
+        title="Remover este membro da organização?"
+        description={`Membro ${membro?.user_id.slice(0, 8) ?? ""}…, papel ${membro ? ROLE_LABEL[membro.role as AppRole] : ""}. A pessoa perde o acesso.`}
+        confirmLabel="Remover"
+        variant="destructive"
+        loading={removeMember.isPending}
+        onConfirm={() => {
+          if (membroAlvo) removeMember.mutate(membroAlvo, { onSuccess: () => setMembroAlvo(null) });
+        }}
+      />
+      <ConfirmDialog
+        open={!!conviteAlvo}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConviteAlvo(null);
+        }}
+        title={`Cancelar o convite de ${convite?.email ?? ""}?`}
+        description="O link enviado deixa de valer."
+        confirmLabel="Cancelar convite"
+        cancelLabel="Voltar"
+        variant="destructive"
+        loading={deleteInvite.isPending}
+        onConfirm={() => {
+          if (conviteAlvo)
+            deleteInvite.mutate(conviteAlvo, { onSuccess: () => setConviteAlvo(null) });
+        }}
+      />
       <div className="container mx-auto p-6 space-y-6">
         <div className="flex items-center justify-between">
           <div>
@@ -246,7 +247,10 @@ const OrganizationPage = () => {
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="convite-papel">Papel</Label>
-                        <Select value={inviteRole} onValueChange={(v) => setInviteRole(v as AppRole)}>
+                        <Select
+                          value={inviteRole}
+                          onValueChange={(v) => setInviteRole(v as AppRole)}
+                        >
                           <SelectTrigger id="convite-papel">
                             <SelectValue />
                           </SelectTrigger>
@@ -385,8 +389,8 @@ const OrganizationPage = () => {
                 </div>
               )}
               <p className="text-xs text-muted-foreground mt-6 pt-4 border-t border-border/50">
-                💡 Os membros convidados podem aceitar o convite através do link enviado por e-mail ou
-                na tela de login.
+                💡 Os membros convidados podem aceitar o convite através do link enviado por e-mail
+                ou na tela de login.
               </p>
             </CardContent>
           </Card>

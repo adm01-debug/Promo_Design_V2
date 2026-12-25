@@ -340,11 +340,7 @@ const MagicUpStyles = () => {
           if (!aberto) closeDelete();
         }}
         variant="destructive"
-        title={
-          confirmDelete
-            ? "Excluir o estilo “{confirmDelete.name}”?"
-            : "Excluir estilo?"
-        }
+        title={confirmDelete ? "Excluir o estilo “{confirmDelete.name}”?" : "Excluir estilo?"}
         description="Gerações já feitas permanecem no histórico."
         confirmLabel="Excluir"
         onConfirm={() => void handleDelete()}

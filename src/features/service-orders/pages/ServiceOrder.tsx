@@ -739,9 +739,7 @@ const ServiceOrder = () => {
                   error={errors.technique}
                 >
                   <Select value={form.technique} onValueChange={(v) => update("technique", v)}>
-                    <SelectTrigger
-                      id="os-t-cnica-de-grava-o"
-                    >
+                    <SelectTrigger id="os-t-cnica-de-grava-o">
                       <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>

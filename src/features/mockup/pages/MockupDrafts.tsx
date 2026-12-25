@@ -219,16 +219,15 @@ const MockupDrafts = () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-                Excluir o rascunho "{drafts.find((d) => d.id === deleteId)?.name}"?
-              </AlertDialogTitle>
+              Excluir o rascunho "{drafts.find((d) => d.id === deleteId)?.name}"?
+            </AlertDialogTitle>
             <AlertDialogDescription>Esta ação não pode ser desfeita.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={handleDelete}>
-                Excluir
-              </AlertDialogAction>
-              variant="destructive"
+              Excluir
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

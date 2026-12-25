@@ -443,25 +443,26 @@ const ClientApprovalPage = () => {
             </div>
           </>
         )}
-      <ConfirmDialog
-        open={confirmar !== null}
-        onOpenChange={(aberto) => {
-          if (!aberto) setConfirmar(null);
-        }}
-        title={confirmar === "approved" ? "Confirmar aprovação?" : "Confirmar rejeição?"}
-        description={confirmar === "rejected" && !note.trim()
-          ? "Você não escreveu o que precisa mudar. Depois de enviar, a resposta não pode ser alterada."
-          : "Depois de enviar, a resposta não pode ser alterada."
-        }
-        confirmLabel={confirmar === "approved" ? "Aprovar" : "Rejeitar"}
-        variant={confirmar === "approved" ? "success" : "destructive"}
-        loading={!!submitting}
-        onConfirm={() => {
-          const decisao = confirmar;
-          setConfirmar(null);
-          if (decisao) void handleDecide(decisao);
-        }}
-      />
+        <ConfirmDialog
+          open={confirmar !== null}
+          onOpenChange={(aberto) => {
+            if (!aberto) setConfirmar(null);
+          }}
+          title={confirmar === "approved" ? "Confirmar aprovação?" : "Confirmar rejeição?"}
+          description={
+            confirmar === "rejected" && !note.trim()
+              ? "Você não escreveu o que precisa mudar. Depois de enviar, a resposta não pode ser alterada."
+              : "Depois de enviar, a resposta não pode ser alterada."
+          }
+          confirmLabel={confirmar === "approved" ? "Aprovar" : "Rejeitar"}
+          variant={confirmar === "approved" ? "success" : "destructive"}
+          loading={!!submitting}
+          onConfirm={() => {
+            const decisao = confirmar;
+            setConfirmar(null);
+            if (decisao) void handleDecide(decisao);
+          }}
+        />
       </motion.div>
     </div>
   );

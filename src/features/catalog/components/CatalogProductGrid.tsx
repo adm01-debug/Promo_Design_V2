@@ -183,8 +183,7 @@ const CatalogProductGrid = ({
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancelar</AlertDialogCancel>
                         <AlertDialogAction variant="destructive" onClick={() => onDelete(p.id)}>
-                          variant="destructive"
-                          Excluir
+                          variant="destructive" Excluir
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>

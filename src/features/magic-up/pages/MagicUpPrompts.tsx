@@ -396,11 +396,7 @@ const MagicUpPrompts = () => {
           if (!aberto) closeDelete();
         }}
         variant="destructive"
-        title={
-          confirmDelete
-            ? "Excluir o prompt “{confirmDelete.title}”?"
-            : "Excluir prompt?"
-        }
+        title={confirmDelete ? "Excluir o prompt “{confirmDelete.title}”?" : "Excluir prompt?"}
         description="Gerações já feitas permanecem no histórico."
         confirmLabel="Excluir"
         onConfirm={() => void handleDelete()}

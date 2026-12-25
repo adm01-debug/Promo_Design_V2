@@ -193,7 +193,11 @@ export function AuditSavedViewsMenu({
       setName("");
       setSaveOpen(false);
     } catch (_e) {
-      toast.error("Não foi possível " + (action.kind === "update" ? "atualizar a vista" : "salvar a vista") + ". Tente novamente.");
+      toast.error(
+        "Não foi possível " +
+          (action.kind === "update" ? "atualizar a vista" : "salvar a vista") +
+          ". Tente novamente.",
+      );
     }
   };
 
@@ -222,7 +226,11 @@ export function AuditSavedViewsMenu({
         onConfirm={() => {
           const alvo = confirmDelete;
           setConfirmDelete(null);
-          if (alvo) void handleDelete(alvo, { preventDefault() {}, stopPropagation() {} } as React.MouseEvent);
+          if (alvo)
+            void handleDelete(alvo, {
+              preventDefault() {},
+              stopPropagation() {},
+            } as React.MouseEvent);
         }}
       />
       <DropdownMenu>

@@ -59,9 +59,7 @@ const EditorTopBar = ({
               ) : saveState === "saved" ? (
                 <>
                   <Check className="w-4 h-4 text-success" />
-                  <span className="text-caption text-success font-medium">
-                    Salvo na nuvem
-                  </span>
+                  <span className="text-caption text-success font-medium">Salvo na nuvem</span>
                 </>
               ) : (
                 <span className="text-caption text-destructive font-medium">

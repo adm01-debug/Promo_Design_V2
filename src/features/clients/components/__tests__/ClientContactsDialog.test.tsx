@@ -58,12 +58,13 @@ beforeAll(() => {
 const renderDialog = (canEdit = true) =>
   render(
     <ConfirmProvider>
-    <ClientContactsDialog
-      client={client}
-      organizationId="org-1"
-      canEdit={canEdit}
-      onOpenChange={vi.fn()}
-    />,
+      <ClientContactsDialog
+        client={client}
+        organizationId="org-1"
+        canEdit={canEdit}
+        onOpenChange={vi.fn()}
+      />
+      ,
     </ConfirmProvider>,
   );
 
