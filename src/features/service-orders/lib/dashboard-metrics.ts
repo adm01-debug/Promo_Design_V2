@@ -39,6 +39,18 @@ export interface DashboardMetrics {
 }
 
 /**
+ * Uma ordem está atrasada quando tem data de entrega e ainda não foi
+ * concluída nem cancelada. Regra única: o painel conta e a lista marca com a
+ * mesma função.
+ */
+export function isOverdue(order: StoredServiceOrder, reference: Date = new Date()): boolean {
+  if (!order.deliveryDate || order.status === "concluida" || order.status === "cancelada") {
+    return false;
+  }
+  return new Date(order.deliveryDate) < reference;
+}
+
+/**
  * Compute every dashboard metric. `reference` (defaults to `new Date()`)
  * anchors the "this month" and "overdue" windows so tests are deterministic.
  */
@@ -76,10 +88,7 @@ export function computeDashboardMetrics(
     return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
   });
 
-  const overdue = orders.filter((o) => {
-    if (!o.deliveryDate || o.status === "concluida" || o.status === "cancelada") return false;
-    return new Date(o.deliveryDate) < reference;
-  });
+  const overdue = orders.filter((o) => isOverdue(o, reference));
 
   const totalQty = orders.reduce((sum, o) => sum + (parseInt(o.quantity) || 0), 0);
 

@@ -320,8 +320,6 @@ const VideoNew = () => {
               size="icon-sm"
               aria-label="Remover moodboard"
               onClick={clearMoodboard}
-              className="text-muted-foreground hover:text-destructive"
-              onClick={clearMoodboard}
               className="text-muted-foreground hover:text-destructive shrink-0"
             >
               <X className="w-4.5 h-4.5" />
@@ -354,8 +352,6 @@ const VideoNew = () => {
               variant="ghost"
               size="icon-sm"
               aria-label="Remover cinema"
-              onClick={clearCinema}
-              className="text-muted-foreground hover:text-destructive"
               onClick={clearCinema}
               className="text-muted-foreground hover:text-destructive shrink-0"
             >
@@ -393,14 +389,9 @@ const VideoNew = () => {
                       aria-busy="true"
                     >
                       <span className="sr-only">Carregando</span>
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
-                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      {Array.from({ length: 8 }).map((_, i) => (
+                        <Skeleton key={i} className="aspect-square rounded-lg" />
+                      ))}
                     </div>
                   ) : productsError ? (
                     <ErrorState
@@ -540,9 +531,7 @@ const VideoNew = () => {
                     <div className="flex gap-2">
                       <Button
                         variant="outline"
-                        onClick={() => setCreationMode("template")}
                         aria-pressed={creationMode === "template"}
-                        className={`h-auto flex-1 flex-col gap-2 p-3 border-2 ${creationMode === "template" ? "border-primary bg-primary/10" : "border-border"}`}
                         onClick={() => setCreationMode("template")}
                         className={`flex-1 flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "template" ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                       >
@@ -551,9 +540,7 @@ const VideoNew = () => {
                       </Button>
                       <Button
                         variant="outline"
-                        onClick={() => setCreationMode("ai")}
                         aria-pressed={creationMode === "ai"}
-                        className={`h-auto flex-1 flex-col gap-2 p-3 border-2 ${creationMode === "ai" ? "border-secondary bg-secondary/10" : "border-border"}`}
                         onClick={() => setCreationMode("ai")}
                         className={`flex-1 flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${creationMode === "ai" ? "border-secondary bg-secondary/10" : "border-border hover:border-primary/40"}`}
                       >
@@ -569,11 +556,8 @@ const VideoNew = () => {
                     <div className="grid grid-cols-4 gap-2">
                       {ASPECT_RATIOS.map((ar) => (
                         <Button
-                          key={ar.value}
                           variant="outline"
-                          onClick={() => setAspectRatio(ar.value)}
                           aria-pressed={aspectRatio === ar.value}
-                          className={`h-auto flex-col gap-1 p-2 border-2 ${aspectRatio === ar.value ? "border-primary bg-primary/10" : "border-border"}`}
                           key={ar.value}
                           onClick={() => setAspectRatio(ar.value)}
                           className={`flex flex-col items-center gap-1 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${aspectRatio === ar.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
@@ -595,11 +579,8 @@ const VideoNew = () => {
                     <div className="flex gap-2">
                       {([5, 10] as const).map((d) => (
                         <Button
-                          key={d}
                           variant="outline"
-                          onClick={() => setDuration(d)}
                           aria-pressed={duration === d}
-                          className={`h-auto flex-1 gap-2 py-2 border-2 ${duration === d ? "border-primary bg-primary/10" : "border-border"}`}
                           key={d}
                           onClick={() => setDuration(d)}
                           className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${duration === d ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
@@ -619,11 +600,8 @@ const VideoNew = () => {
                     <div className="grid grid-cols-3 gap-2">
                       {VIDEO_STYLES.map((vs) => (
                         <Button
-                          key={vs.value}
                           variant="outline"
-                          onClick={() => setVideoStyle(vs.value)}
                           aria-pressed={videoStyle === vs.value}
-                          className={`h-auto flex-col gap-1 p-2 border-2 ${videoStyle === vs.value ? "border-primary bg-primary/10" : "border-border"}`}
                           key={vs.value}
                           onClick={() => setVideoStyle(vs.value)}
                           className={`flex flex-col items-center gap-1 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${videoStyle === vs.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}

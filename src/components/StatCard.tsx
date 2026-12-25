@@ -35,7 +35,7 @@ export const StatCard = ({
   inline,
   className,
 }: {
-  label: string;
+  label: React.ReactNode;
   /** Nulo ou vazio mostra um tra?o, nunca zero. */
   value: React.ReactNode;
   icon?: StatCardIcon;

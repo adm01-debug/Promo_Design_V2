@@ -54,15 +54,9 @@ const CatalogProductGrid = ({
         aria-busy="true"
       >
         <span className="sr-only">Carregando</span>
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
-        <Skeleton key={i} className="h-32 rounded-lg" />
+        {Array.from({ length: 9 }).map((_, i) => (
+          <Skeleton key={i} className="h-32 rounded-lg" />
+        ))}
       </div>
     );
   }
@@ -183,8 +177,7 @@ const CatalogProductGrid = ({
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancelar</AlertDialogCancel>
                         <AlertDialogAction variant="destructive" onClick={() => onDelete(p.id)}>
-                          variant="destructive"
-                          Excluir
+                          variant="destructive" Excluir
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>

@@ -602,10 +602,9 @@ export default function BrandGuidelinesPage() {
           <div className="space-y-4" role="status" aria-busy="true">
             <span className="sr-only">Carregando guia da marca</span>
             <Skeleton className="h-8 w-64" />
-            <Skeleton key={i} className="h-32 rounded-lg" />
-            <Skeleton key={i} className="h-32 rounded-lg" />
-            <Skeleton key={i} className="h-32 rounded-lg" />
-            <Skeleton key={i} className="h-32 rounded-lg" />
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Skeleton key={i} className="h-32 rounded-lg" />
+            ))}
           </div>
         ) : !guidelines ? (
           <Card className="p-6 border-dashed text-center text-muted-foreground">

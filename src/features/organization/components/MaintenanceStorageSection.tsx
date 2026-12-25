@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SnapshotHistoryDialog } from "./SnapshotHistoryDialog";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface SizeHistoryRow {
   table_name: string;
@@ -74,7 +75,7 @@ export function MaintenanceStorageSection() {
       qc.invalidateQueries({ queryKey: ["maintenance-table-sizes"] });
       qc.invalidateQueries({ queryKey: ["maintenance-size-history", 90] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "gerar o snapshot")),
+    onError: (err) => toast.error(mensagemErro(err, "gerar o snapshot")),
   });
 
   const tables = sizesQuery.data?.tables ?? [];

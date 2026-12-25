@@ -27,6 +27,7 @@ import { AssetCard } from "../components/AssetCard";
 import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export default function DamCollectionsPage() {
   const askConfirm = useConfirm();
@@ -92,8 +93,8 @@ export default function DamCollectionsPage() {
       toast.success(`Coleção “${createName}” criada`);
       setCreateName("");
       setCreateDesc("");
-    } catch (e) {
-      toast.error(mensagemErro(e, "criar a coleção"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "criar a coleção"));
     }
   };
 
@@ -102,8 +103,8 @@ export default function DamCollectionsPage() {
     try {
       await rename.mutateAsync({ id: renaming.id, name: renameName });
       toast.success(`Coleção “${renameName}” renomeada`);
-    } catch (e) {
-      toast.error(mensagemErro(e, "renomear a coleção"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "renomear a coleção"));
     }
   };
 
@@ -295,7 +296,6 @@ export default function DamCollectionsPage() {
                       <Pencil className="w-4.5 h-4.5" />
                     </Button>
                     <Button
-                      variant="ghost"
                       variant="ghost"
                       size="icon-sm"
                       className="text-destructive hover:bg-destructive/10 hover:text-destructive"

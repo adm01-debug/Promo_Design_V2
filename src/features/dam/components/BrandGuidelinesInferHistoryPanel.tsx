@@ -13,6 +13,7 @@ import {
   type InferHistoryRow,
   type InferDiffSection,
 } from "../hooks/use-brand-guidelines-infer";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   clientId: string | null;
@@ -110,11 +111,9 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
               >
                 <CollapsibleTrigger asChild>
                   <Button
-                    type="button"
                     variant="ghost"
-                    onClick={() => setExpanded((v) => !v)}
-                    aria-expanded={expanded}
-                    className="h-auto w-full justify-start gap-3 rounded-none px-3 py-2 font-normal"
+                    onClick={() => setExpandedId(isOpen ? null : row.id)}
+                    aria-expanded={isOpen}
                     type="button"
                     className="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-accent/40 transition-colors"
                   >

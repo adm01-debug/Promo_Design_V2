@@ -19,6 +19,7 @@ import {
 import { Save, Settings2, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface RetentionRow {
   audit_retention_days: number;
@@ -104,7 +105,7 @@ export function RetentionSettingsPanel() {
       toast.success("Retenção atualizada");
       qc.invalidateQueries({ queryKey: ["org-retention", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "salvar as configurações")),
+    onError: (err) => toast.error(mensagemErro(err, "salvar as configurações")),
   });
 
   const cleanupMutation = useMutation({
@@ -132,7 +133,7 @@ export function RetentionSettingsPanel() {
       qc.invalidateQueries({ queryKey: ["maintenance-stats"] });
       qc.invalidateQueries({ queryKey: ["maintenance-history"] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "limpar os dados antigos")),
+    onError: (err) => toast.error(mensagemErro(err, "limpar os dados antigos")),
   });
 
   const dirty =

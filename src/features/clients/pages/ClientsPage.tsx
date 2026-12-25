@@ -48,6 +48,7 @@ import ClientContactsDialog from "../components/ClientContactsDialog";
 import { maskPhoneInput } from "@/lib/format";
 import { SearchField } from "@/components/SearchField";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
@@ -127,7 +128,7 @@ const ClientsPage = () => {
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
       toast.success("Resumo gerado", { description: `${orders.length} OS(s) incluídas.` });
-    } catch (_e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "salvar o cliente"));
     } finally {
       setGeneratingSummary(false);
@@ -176,7 +177,7 @@ const ClientsPage = () => {
       else await addClient.mutateAsync(form);
       toast.success(editingId ? "Cliente atualizado" : "Cliente criado");
       setOpen(false);
-    } catch (_e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "exportar os clientes"));
     }
   };
@@ -193,7 +194,7 @@ const ClientsPage = () => {
     try {
       await deleteClient.mutateAsync(id);
       toast.success("Cliente excluído");
-    } catch (_e) {
+    } catch (err) {
       toast.error(mensagemErro(err, "remover o cliente"));
     }
   };
@@ -373,7 +374,7 @@ const ClientsPage = () => {
               <Label htmlFor="cliente-nome">Nome *</Label>
               <Input
                 value={form.name}
-                onChange={(e) => (id = "cliente-nome" > setForm({ ...form, name: e.target.value }))}
+                onChange={(e) => (setForm({ ...form, name: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
@@ -381,7 +382,7 @@ const ClientsPage = () => {
               <Input
                 value={form.company ?? ""}
                 onChange={(e) =>
-                  (id = "cliente-empresa" > setForm({ ...form, company: e.target.value }))
+                  (setForm({ ...form, company: e.target.value }))
                 }
               />
             </div>
@@ -392,7 +393,7 @@ const ClientsPage = () => {
                   type="email"
                   value={form.email ?? ""}
                   onChange={(e) =>
-                    (id = "cliente-e-mail" > setForm({ ...form, email: e.target.value }))
+                    (setForm({ ...form, email: e.target.value }))
                   }
                 />
               </div>
@@ -401,11 +402,7 @@ const ClientsPage = () => {
                 <Input
                   inputMode="tel"
                   value={form.phone ?? ""}
-                  onChange={(e) =>
-                    (id =
-                      "cliente-telefone" >
-                      setForm({ ...form, phone: maskPhoneInput(e.target.value) }))
-                  }
+                  onChange={(e) => setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
                 />
               </div>
             </div>
@@ -415,7 +412,7 @@ const ClientsPage = () => {
                 rows={3}
                 value={form.notes ?? ""}
                 onChange={(e) =>
-                  (id = "cliente-observa-es" > setForm({ ...form, notes: e.target.value }))
+                  (setForm({ ...form, notes: e.target.value }))
                 }
               />
             </div>

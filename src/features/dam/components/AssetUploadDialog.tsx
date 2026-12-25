@@ -364,7 +364,6 @@ export function AssetUploadDialog({
                 onChange={setTags}
                 suggestions={tagSuggestions}
                 maxTags={MAX_TAGS}
-                id="asset-tags"
               />
               <AssetUploadAutoSuggestions
                 suggestions={autoSuggestions}

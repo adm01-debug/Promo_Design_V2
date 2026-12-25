@@ -1293,7 +1293,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders a 1366x768, com 20 ordens, 8 ou mais aparecem inteiras; produto e cliente medem 14 px e nenhum texto mede menos de 12 px; em 1920 cada linha tem 1500 px ou mais e título e linhas têm o mesmo x inicial; com nome de 80 caracteres todas as linhas têm a mesma altura e o nome inteiro aparece ao passar o mouse. Comando: `grep -c 'max-w-5xl\|space-y-3\|muted-foreground/60 mt-1' src/features/service-orders/pages/ServiceOrderList.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E057, E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e078"></a>
 
@@ -1309,7 +1309,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders toda ordem vencida mostra ícone de relógio e o texto "Atrasada · dd/mm/aaaa"; o número de atrasadas do painel é o mesmo de antes da etapa, e a soma das marcas em todas as páginas da lista, sem filtro, é igual a ele; prazo com 12 px ou mais e contraste de 4,5:1 ou mais nos dois temas; os testes de dashboard-metrics passam. Comando: `grep -rl 'isOverdue' src/features/service-orders --include=*.ts --include=*.tsx --exclude-dir=__tests__ | wc -l` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E033, E077
-- Status: [ ]
+- Status: [x]
 
 <a id="e079"></a>
 

@@ -3,6 +3,7 @@ import { format } from "date-fns";
 import { toast } from "sonner";
 import { fetchAuditExport, type AuditFilters } from "../hooks/use-audit-log";
 import { buildAuditCsv, downloadCsv } from "../lib/audit-csv";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export function useAuditExport({
   currentOrgId,

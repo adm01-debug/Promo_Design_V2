@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Shield, ArrowLeft } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { ErrorLogger } from "@/lib/error-logger";
 
 interface MfaChallengeProps {
   onSuccess: () => void;

@@ -19,6 +19,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { AuditAction } from "../hooks/use-audit-log";
+import { cn } from "@/lib/utils";
+import { FilterChip } from "@/components/FilterChip";
 
 export interface AuditFilterState {
   from?: Date;

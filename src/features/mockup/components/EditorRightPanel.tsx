@@ -37,6 +37,8 @@ import {
   type BlendMode,
   type ExportFormat,
 } from "../context/mockup-editor-context";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { Spinner } from "@/components/ui/spinner";
 
 // Re-export shared types so consumers importing them from this module keep working.
 export type {
@@ -504,14 +506,9 @@ const EditorRightPanel = () => {
                 .reverse()
                 .map((s) => (
                   <Button
-                    key={bm.id}
+                    key={s.id}
                     variant="outline"
                     size="xs"
-                    onClick={() => setBlendMode(bm.id)}
-                    aria-pressed={blendMode === bm.id}
-                    title={bm.desc}
-                    className={`px-2 ${blendMode === bm.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
-                    key={s.id}
                     onClick={() => {
                       if (s.type === "placement" && s.data.placement) {
                         setSuggestedPlacement({
@@ -560,15 +557,11 @@ const EditorRightPanel = () => {
             <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <Button
-                  key={bm.id}
                   variant="outline"
                   size="xs"
-                  onClick={() => setBlendMode(bm.id)}
-                  aria-pressed={blendMode === bm.id}
-                  title={bm.desc}
-                  className={`px-2 ${blendMode === bm.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
+                  aria-pressed={blendMode === bm.id}
                   title={bm.desc}
                   className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
@@ -647,19 +640,15 @@ const EditorRightPanel = () => {
             <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
-        <FormField id="editor-superf-cie" label="Superfície">
-          <div id="editor-superf-cie" className="grid grid-cols-2 gap-1">
+          <FormField id="editor-superficie" label="Superfície">
+          <div className="mt-2 grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <Button
-                key={preset.id}
                 variant="outline"
                 size="xs"
-                onClick={() => setSurfaceType(preset.id)}
-                aria-pressed={surfaceType === preset.id}
-                title={preset.description}
-                className={`px-2 ${surfaceType === preset.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
+                aria-pressed={surfaceType === preset.id}
                 title={preset.description}
                 className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
@@ -667,7 +656,7 @@ const EditorRightPanel = () => {
               </Button>
             ))}
           </div>
-        </FormField>
+          </FormField>
       </section>
 
       {/* Position */}
@@ -834,14 +823,11 @@ const EditorRightPanel = () => {
                       ["center", "top-left", "top-right", "bottom-left", "bottom-right"] as const
                     ).map((pos) => (
                       <Button
-                        key={fmt}
                         variant="outline"
                         size="xs"
-                        onClick={() => setExportFormat(fmt)}
-                        aria-pressed={exportFormat === fmt}
-                        className={`px-2 uppercase ${exportFormat === fmt ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
+                        aria-pressed={watermarkConfig.position === pos}
                         className={`h-8 rounded uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}

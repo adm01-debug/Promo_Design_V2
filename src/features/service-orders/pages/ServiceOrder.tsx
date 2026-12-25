@@ -56,6 +56,8 @@ import StatusHistoryPanel from "@/features/service-orders/components/StatusHisto
 import { ErrorLogger } from "@/lib/error-logger";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { maskPhone } from "@/lib/format";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { FormField } from "@/components/FormField";
 
 const ORDEM_CAMPOS = [
   ["clientName", "os-nome-do-contato"],
@@ -86,7 +88,7 @@ const ServiceOrder = () => {
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const { dialogo: dialogoSaida } = useUnsavedGuard({
     alterado,
-    titulo: `Sair sem salvar a OS ${form.osNumber}?`,
+    titulo: "Sair sem salvar esta ordem de serviço?",
   });
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);

@@ -29,6 +29,7 @@ import { toast } from "sonner";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface VacuumItem {
   schema: string;
@@ -94,8 +95,8 @@ export function VacuumHealthPanel() {
       const dur = data?.result?.duration_ms;
       toast.success(`VACUUM ${mode} em ${table} concluído${dur ? ` (${dur}ms)` : ""}`);
       qc.invalidateQueries({ queryKey: ["admin-maintenance", "vacuum_health"] });
-    } catch (e) {
-      toast.error(mensagemErro(e, "rodar a manutenção do banco"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "rodar a manutenção do banco"));
     } finally {
       setRunning(null);
     }

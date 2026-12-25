@@ -37,6 +37,7 @@ import { format } from "date-fns";
 import { useExportQueue, newJobId } from "../hooks/use-export-queue";
 import { CsvColumnsDialog } from "./CsvColumnsDialog";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Props {
   assets: Asset[];
@@ -165,10 +166,10 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         summary: `${scope.length} assets · ${columns.length} colunas`,
       });
       toast.success(`CSV exportado (${scope.length} assets · ${columns.length} colunas)`);
-    } catch (e) {
+    } catch (err) {
       updateJob(id, {
         status: "error",
-        error: e instanceof Error ? e.message : "erro",
+        error: err instanceof Error ? err.message : "erro",
         finishedAt: Date.now(),
       });
       toast.error(mensagemErro(err, "gerar o CSV"));
@@ -227,14 +228,14 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           `ZIP exportado com ${result.failed} falha(s) — veja manifest.csv (${result.ok} ok)`,
         );
       }
-    } catch (e) {
-      if (e instanceof ExportCanceledError) {
+    } catch (err) {
+      if (err instanceof ExportCanceledError) {
         updateJob(id, { status: "canceled", finishedAt: Date.now() });
         toast.info("Exportação cancelada");
       } else {
         updateJob(id, {
           status: "error",
-          error: e instanceof Error ? e.message : "erro",
+          error: err instanceof Error ? err.message : "erro",
           finishedAt: Date.now(),
         });
         toast.error(mensagemErro(err, "gerar o ZIP"));
@@ -297,14 +298,14 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         updateJob(id, { status: "done", done: scope.length, finishedAt: Date.now(), summary });
         toast.warning(`ZIP por tipo com ${result.failed} falha(s) — ${summary}`);
       }
-    } catch (e) {
-      if (e instanceof ExportCanceledError) {
+    } catch (err) {
+      if (err instanceof ExportCanceledError) {
         updateJob(id, { status: "canceled", finishedAt: Date.now() });
         toast.info("Exportação cancelada");
       } else {
         updateJob(id, {
           status: "error",
-          error: e instanceof Error ? e.message : "erro",
+          error: err instanceof Error ? err.message : "erro",
           finishedAt: Date.now(),
         });
         toast.error(mensagemErro(err, "gerar o ZIP"));

@@ -166,7 +166,7 @@ describe("useCharacterProfiles", () => {
       favorite: false,
       created_at: "2026-01-05T00:00:00.000Z",
     });
-    const { result } = renderHook(() => useCharacterProfiles([]), { wrapper });
+    const { result } = renderHook(() => useCharacterProfiles(), { wrapper });
     await waitFor(() => expect(result.current.characters).toHaveLength(1));
 
     act(() => result.current.toggleFavorite("db-2"));
@@ -181,7 +181,7 @@ describe("useCharacterProfiles", () => {
       "character-studio-characters",
       JSON.stringify([makeChar("legado-1", "Antigo")]),
     );
-    renderHook(() => useCharacterProfiles([]), { wrapper });
+    renderHook(() => useCharacterProfiles(), { wrapper });
 
     await waitFor(() => expect(inserted).toHaveLength(1));
     expect(inserted[0]).toMatchObject({ name: "Antigo", organization_id: ORG_ID });

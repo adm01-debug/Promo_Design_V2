@@ -220,12 +220,9 @@ const MagicUpStyles = () => {
             aria-busy="true"
           >
             <span className="sr-only">Carregando</span>
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-36 rounded-lg" />
+            ))}
           </div>
         ) : isError ? (
           <ErrorState title="Não foi possível carregar os estilos" onRetry={() => void refetch()} />
@@ -305,11 +302,8 @@ const MagicUpStyles = () => {
         {/* Estilos de sistema (fallback) */}
         <div className="rounded-xl border border-border bg-card overflow-hidden">
           <Button
-            type="button"
             variant="ghost"
-            onClick={() => setShowSystem(!showSystem)}
             aria-expanded={showSystem}
-            className="w-full justify-between rounded-none px-4 py-3 text-xs font-semibold text-muted-foreground"
             type="button"
             onClick={() => setShowSystem(!showSystem)}
             className="w-full px-4 py-3 text-left flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
@@ -340,11 +334,7 @@ const MagicUpStyles = () => {
           if (!aberto) closeDelete();
         }}
         variant="destructive"
-        title={
-          confirmDelete
-            ? "Excluir o estilo “{confirmDelete.name}”?"
-            : "Excluir estilo?"
-        }
+        title={confirmDelete ? "Excluir o estilo “{confirmDelete.name}”?" : "Excluir estilo?"}
         description="Gerações já feitas permanecem no histórico."
         confirmLabel="Excluir"
         onConfirm={() => void handleDelete()}

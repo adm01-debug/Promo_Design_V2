@@ -40,6 +40,7 @@ import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { formatBytes } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
+import { Label } from "@/components/ui/label";
 
 interface SnapshotRow {
   id: string;

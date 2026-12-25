@@ -31,8 +31,6 @@ const DashboardWidgetWrapper = ({ id, children, isEditing }: DashboardWidgetWrap
           {...listeners}
           variant="outline"
           size="icon-sm"
-          aria-label="Arrastar para reordenar"
-          className="absolute -left-1 top-1/2 z-base -translate-y-1/2 cursor-grab text-muted-foreground hover:text-foreground active:cursor-grabbing"
           {...attributes}
           {...listeners}
           aria-label="Arrastar para reordenar"

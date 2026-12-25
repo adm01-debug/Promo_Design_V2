@@ -31,6 +31,7 @@ import { useCreateAuditAlertRule } from "../hooks/use-audit-alerts";
 import type { AuditAdvancedCondition, AuditAdvancedOp } from "../hooks/use-audit-alerts";
 import type { AuditAction } from "../hooks/use-audit-log";
 import type { AuditFilterState } from "./AuditFilters";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const ALL_ACTIONS: AuditAction[] = ["INSERT", "UPDATE", "DELETE"];
 const SENTINEL_ANY = "__any__";

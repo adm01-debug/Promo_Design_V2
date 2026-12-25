@@ -431,9 +431,6 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                 size="icon-sm"
                 onClick={openShortcuts}
                 aria-label="Abrir atalhos de teclado"
-                className="text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
-                onClick={openShortcuts}
-                aria-label="Abrir atalhos de teclado"
                 className="inline-flex items-center justify-center h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Keyboard className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -547,8 +544,6 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
                 localStorage.removeItem("promo-tour-completed");
                 window.location.href = "/";
               }}
-              aria-label="Reiniciar tour de onboarding"
-              className="text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
               aria-label="Sair da conta"
               className="w-full flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-destructive hover:bg-destructive/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
@@ -578,8 +573,6 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
         {!naGaveta && (
           <Button
             variant="ghost"
-            aria-label="Sair da conta"
-            className="w-full justify-start gap-3 px-3 text-destructive hover:bg-destructive/10 hover:text-destructive [@media(pointer:coarse)]:h-11"
             onClick={() => mudarRecolhido(!collapsed)}
             aria-label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
             className="w-full flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

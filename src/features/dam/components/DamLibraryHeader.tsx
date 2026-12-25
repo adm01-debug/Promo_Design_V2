@@ -21,6 +21,7 @@ import type { UseDamFiltersReturn } from "../hooks/use-dam-filters";
 import type { Asset, AssetType } from "../hooks/use-assets";
 import type { SortValue } from "../lib/dam-constants";
 import type { Client } from "@/features/clients/hooks/use-clients";
+import { FilterChip } from "@/components/FilterChip";
 
 interface Props {
   filters: UseDamFiltersReturn;
