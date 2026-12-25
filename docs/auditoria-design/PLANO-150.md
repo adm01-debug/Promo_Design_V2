@@ -1033,7 +1033,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor a 1366 px, os 9 botões da barra medem 32×32 px e, com Tab, cada um mostra anel de 2 px; em /auth o olho da senha recebe foco visível; o comando devolve "até 87" Comando: `n=$(rg -o '<button\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l); [ $n -le 87 ] && echo 'até 87' || echo $n` devolve hoje `147` e deve devolver `até 87`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e062"></a>
 
