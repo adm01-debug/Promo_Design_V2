@@ -161,11 +161,11 @@ const DashboardAnalyticsPage = () => {
                   }
                   labelFormatter={(label) => `Dia ${label}`}
                 />
-                <Bar dataKey="calls" radius={[4, 4, 0, 0]}>
-                  {chartData.map((_, i) => (
-                    <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                  ))}
-                </Bar>
+                <Bar
+                  dataKey="calls"
+                  fill="hsl(var(--chart-1))"
+                  radius={[4, 4, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           )}
