@@ -172,7 +172,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         error: e instanceof Error ? e.message : "erro",
         finishedAt: Date.now(),
       });
-      toast.error(mensagemErro(err, "gerar o CSV"));
+      toast.error(mensagemErro(e, "gerar o CSV"));
     }
   };
 
@@ -238,7 +238,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           error: e instanceof Error ? e.message : "erro",
           finishedAt: Date.now(),
         });
-        toast.error(mensagemErro(err, "gerar o ZIP"));
+        toast.error(mensagemErro(e, "gerar o ZIP"));
       }
     } finally {
       setIsExporting(false);
@@ -308,7 +308,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           error: e instanceof Error ? e.message : "erro",
           finishedAt: Date.now(),
         });
-        toast.error(mensagemErro(err, "gerar o ZIP"));
+        toast.error(mensagemErro(e, "gerar o ZIP"));
       }
     } finally {
       setIsExporting(false);

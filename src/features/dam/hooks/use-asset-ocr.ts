@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ErroAviso } from "@/lib/mensagem-erro";
+import { ErroAviso, mensagemErro } from "@/lib/mensagem-erro";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
 import { toast } from "sonner";

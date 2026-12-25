@@ -255,7 +255,7 @@ export function LibraryExportMenu({
       });
       toast.success(`PDF exportado (${count} assets)`);
     } catch (e) {
-      toast.error(mensagemErro(err, "gerar o PDF"));
+      toast.error(mensagemErro(e, "gerar o PDF"));
     } finally {
       setBusy(false);
     }
@@ -328,7 +328,7 @@ export function LibraryExportMenu({
         : `Exportados ${all.length.toLocaleString("pt-BR")} assets.`;
       toast.success(msg, { id: toastId });
     } catch (e) {
-      toast.error(mensagemErro(err, "exportar a biblioteca"));
+      toast.error(mensagemErro(e, "exportar a biblioteca"));
     } finally {
       setBusy(false);
       setProgress(null);

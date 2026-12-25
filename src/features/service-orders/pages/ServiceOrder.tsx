@@ -369,7 +369,7 @@ const ServiceOrder = () => {
         setForm((prev) => ({ ...prev, artAssetId: asset.id }));
         toast.success("Arte vinculada à biblioteca");
       } catch (err) {
-        toast.error(mensagemErro(err, "carregar a arte do DAM"));
+        toast.error(mensagemErro(e, "carregar a arte do DAM"));
       }
     },
     [handleArtUpload],
@@ -426,7 +426,7 @@ const ServiceOrder = () => {
       }
     } catch (err) {
       ErrorLogger.error("Failed to save service order", err, { editId, osNumber: form.osNumber });
-      toast.error(mensagemErro(err, "salvar a OS"));
+      toast.error(mensagemErro(e, "salvar a OS"));
     }
   }, [form, editId, currentStatus, updateOrder, addOrder, navigate, mostrarErros]);
 
