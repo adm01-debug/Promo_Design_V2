@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import ErrorState from "@/components/ErrorState";
 import { StatCard } from "@/components/StatCard";
 import { useOrganizations } from "@/hooks/use-organization";
 import { IntegrationQueueTable } from "./IntegrationQueueTable";
@@ -191,7 +192,7 @@ export function IntegrationQueueTab() {
             key={item.label}
             index={i}
             icon={item.icon}
-            value={item.value}
+            value={isLoading ? "—" : isError ? "—" : item.value}
             label={item.label}
           />
         ))}
@@ -254,13 +255,7 @@ export function IntegrationQueueTab() {
               <Skeleton className="h-8 w-full" />
             </div>
           ) : isError ? (
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <AlertTitle>Não foi possível carregar a fila</AlertTitle>
-              <AlertDescription>
-                {error instanceof Error ? error.message : "Erro desconhecido ao consultar a fila."}
-              </AlertDescription>
-            </Alert>
+            <ErrorState title="Não foi possível carregar a fila" onRetry={() => void refetch()} />
           ) : (
             <IntegrationQueueTable
               events={events}
