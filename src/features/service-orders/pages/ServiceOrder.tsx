@@ -8,7 +8,7 @@ import {
   isInlineArt,
 } from "@/hooks/use-file-upload";
 import { motion } from "framer-motion";
-import { useServiceOrders, type OsStatus } from "@/features/service-orders";
+import { useServiceOrders, type OsStatus, type ValidationErrors } from "@/features/service-orders";
 import { ProductPicker } from "@/features/catalog";
 import {
   FileText,
@@ -58,6 +58,13 @@ import StatusHistoryPanel from "@/features/service-orders/components/StatusHisto
 import { ErrorLogger } from "@/lib/error-logger";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { maskPhone } from "@/lib/format";
+
+const ORDEM_CAMPOS = [
+  ["clientName", "os-nome-do-contato"],
+  ["productName", "os-nome-do-produto"],
+  ["technique", "os-t-cnica-de-grava-o"],
+  ["quantity", "os-quantidade-pe-as"],
+] as const;
 
 const ServiceOrder = () => {
   const [searchParams] = useSearchParams();
@@ -378,11 +385,24 @@ const ServiceOrder = () => {
     [handleArtUpload],
   );
 
+  const mostrarErros = useCallback((validationErrors: ValidationErrors) => {
+    const faltando = ORDEM_CAMPOS.filter(([campo]) => validationErrors[campo]);
+    const n = Object.keys(validationErrors).length;
+    toast.error(n === 1 ? "Falta 1 campo obrigatório" : `Faltam ${n} campos obrigatórios`);
+    setErrors(validationErrors);
+    const alvoId = faltando[0]?.[1];
+    if (!alvoId) return;
+    requestAnimationFrame(() => {
+      const campo = document.getElementById(alvoId);
+      campo?.scrollIntoView({ block: "center" });
+      campo?.focus({ preventScroll: true });
+    });
+  }, []);
+
   const handleSave = useCallback(async () => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      toast.error(Object.values(validationErrors)[0]);
+      mostrarErros(validationErrors);
       return;
     }
     try {
@@ -408,7 +428,7 @@ const ServiceOrder = () => {
       ErrorLogger.error("Failed to save service order", err, { editId, osNumber: form.osNumber });
       toast.error(mensagemErro(err, "salvar a OS"));
     }
-  }, [form, editId, currentStatus, updateOrder, addOrder, navigate]);
+  }, [form, editId, currentStatus, updateOrder, addOrder, navigate, mostrarErros]);
 
   // PDF recebe a URL resolvida (assinatura nova), nunca o caminho cru do Storage.
   const artResolvedForm = useCallback(
@@ -417,16 +437,15 @@ const ServiceOrder = () => {
   );
 
   const getValidatedPdfBlob = useCallback(
-    (actionLabel: "visualizar" | "gerar") => {
+    (_actionLabel: "visualizar" | "gerar") => {
       const validationErrors = validateForm(form);
       if (Object.keys(validationErrors).length > 0) {
-        setErrors(validationErrors);
-        toast.error(`Preencha os campos obrigatórios antes de ${actionLabel} o PDF`);
+        mostrarErros(validationErrors);
         return null;
       }
       return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
     },
-    [form, artResolvedForm],
+    [form, artResolvedForm, mostrarErros],
   );
 
   const handlePreviewPdf = useCallback(() => {
@@ -446,20 +465,18 @@ const ServiceOrder = () => {
   const handleDownloadFinalArt = useCallback(() => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      toast.error("Preencha os campos obrigatórios antes de gerar a arte final");
+      mostrarErros(validationErrors);
       return;
     }
     const doc = generateFinalArtPdf(artResolvedForm());
     doc.save(`ARTE_FINAL_${form.osNumber}.pdf`);
     toast.success("Arte Final gerada com sucesso!");
-  }, [form, artResolvedForm]);
+  }, [form, artResolvedForm, mostrarErros]);
 
   const handlePrint = useCallback(() => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      toast.error("Preencha os campos obrigatórios antes de imprimir");
+      mostrarErros(validationErrors);
       return;
     }
     const doc = generateServiceOrderPdf(artResolvedForm(), logoRef.current);
@@ -480,7 +497,7 @@ const ServiceOrder = () => {
       URL.revokeObjectURL(url);
       toast.error("Habilite popups para imprimir a OS");
     }
-  }, [form, artResolvedForm]);
+  }, [form, artResolvedForm, mostrarErros]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -611,14 +628,17 @@ const ServiceOrder = () => {
             <section className="bg-card rounded-xl border border-border p-6">
               <SectionTitle icon={User} title="Dados do Cliente" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField id="os-nome-do-contato" label="Nome do Contato" required>
+                <FormField
+                  id="os-nome-do-contato"
+                  label="Nome do Contato"
+                  required
+                  error={errors.clientName}
+                >
                   <Input
                     id="os-nome-do-contato"
                     placeholder="Jo?o Silva"
                     value={form.clientName}
                     onChange={(e) => update("clientName", e.target.value)}
-                    aria-invalid={!!errors.clientName || undefined}
-                    className={errors.clientName ? "border-destructive" : ""}
                   />
                 </FormField>
                 <FormField id="os-empresa" label="Empresa">
@@ -669,13 +689,16 @@ const ServiceOrder = () => {
                 />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField id="os-nome-do-produto" label="Nome do Produto" required>
+                <FormField
+                  id="os-nome-do-produto"
+                  label="Nome do Produto"
+                  required
+                  error={errors.productName}
+                >
                   <Input
                     id="os-nome-do-produto"
                     value={form.productName}
                     onChange={(e) => update("productName", e.target.value)}
-                    aria-invalid={!!errors.productName || undefined}
-                    className={errors.productName ? "border-destructive" : ""}
                   />
                 </FormField>
                 <FormField id="os-sku" label="SKU">
@@ -709,12 +732,15 @@ const ServiceOrder = () => {
             <section className="bg-card rounded-xl border border-border p-6">
               <SectionTitle icon={Palette} title="Especificações de Gravação" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField id="os-t-cnica-de-grava-o" label="Técnica de Gravação" required>
+                <FormField
+                  id="os-t-cnica-de-grava-o"
+                  label="Técnica de Gravação"
+                  required
+                  error={errors.technique}
+                >
                   <Select value={form.technique} onValueChange={(v) => update("technique", v)}>
                     <SelectTrigger
                       id="os-t-cnica-de-grava-o"
-                      aria-invalid={!!errors.technique || undefined}
-                      className={errors.technique ? "border-destructive" : ""}
                     >
                       <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
@@ -808,7 +834,12 @@ const ServiceOrder = () => {
             <section className="bg-card rounded-xl border border-border p-6">
               <SectionTitle icon={Hash} title="Produção" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField id="os-quantidade-pe-as" label="Quantidade (peças)" required>
+                <FormField
+                  id="os-quantidade-pe-as"
+                  label="Quantidade (peças)"
+                  required
+                  error={errors.quantity}
+                >
                   <Input
                     id="os-quantidade-pe-as"
                     type="number"
@@ -816,8 +847,7 @@ const ServiceOrder = () => {
                     placeholder="500"
                     value={form.quantity}
                     onChange={(e) => update("quantity", e.target.value)}
-                    aria-invalid={!!errors.quantity || undefined}
-                    className={`font-mono ${errors.quantity ? "border-destructive" : ""}`}
+                    className="font-mono"
                   />
                 </FormField>
                 <FormField id="os-qtd-compra" label="Qtd. Compra">
