@@ -176,7 +176,6 @@ export function RetentionSettingsPanel() {
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
-                  variant="destructive"
                   size="xs"
                   className="gap-2"
                   disabled={cleanupMutation.isPending || !currentOrgId}
@@ -198,7 +197,6 @@ export function RetentionSettingsPanel() {
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
                   <AlertDialogAction onClick={() => cleanupMutation.mutate()}>
-                    variant="destructive"
                     Executar
                   </AlertDialogAction>
                 </AlertDialogFooter>

@@ -242,7 +242,6 @@ export function LiveActivityPanel() {
                                 <AlertDialogTrigger asChild>
                                   <Button
                                     size="sm"
-                                    variant="destructive"
                                     disabled={isKilling}
                                     aria-label="Encerrar sessão"
                                     title="Encerrar sessão"
@@ -263,7 +262,6 @@ export function LiveActivityPanel() {
                                   <AlertDialogFooter>
                                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                     <AlertDialogAction
-                                      variant="destructive"
                                       onClick={() => killBackend(a.pid, "terminate")}
                                     >
                                       Terminar sessão

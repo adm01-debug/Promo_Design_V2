@@ -192,7 +192,6 @@ export function VacuumHealthPanel() {
                             <AlertDialogTrigger asChild>
                               <Button
                                 size="sm"
-                                variant="destructive"
                                 disabled={busy}
                                 aria-label={`VACUUM FULL em ${i.table_name}`}
                                 title="VACUUM FULL (bloqueia a tabela)"
@@ -212,7 +211,6 @@ export function VacuumHealthPanel() {
                               <AlertDialogFooter>
                                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                 <AlertDialogAction onClick={() => runVacuum(i.table_name, "full")}>
-                                  variant="destructive"
                                   Executar VACUUM FULL
                                 </AlertDialogAction>
                               </AlertDialogFooter>
