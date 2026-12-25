@@ -1856,7 +1856,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com o servidor em 500: Biblioteca, Lixeira, Pré-visualização, Coleções, guia e histórico da marca, Auditoria, detalhe do evento e as 2 filas de Integrações mostram a mensagem e Tentar novamente, que refaz a busca; no guia da marca não existe formulário nem Salvar; nas filas os números mostram um traço. Na Auditoria, erro, vazio com filtro e vazio sem filtro têm textos diferentes. Comando: `rg -l '<ErrorState' src/features/dam src/features/audit src/features/integrations --glob '!**/BrandSharePublicPage.tsx' --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `10`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E108
-- Status: [ ]
+- Status: [x]
 
 <a id="e113"></a>
 

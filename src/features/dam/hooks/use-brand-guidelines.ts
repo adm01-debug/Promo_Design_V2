@@ -84,5 +84,13 @@ export function useBrandGuidelines(organizationId: string | null, clientId: stri
     onSuccess: () => qc.invalidateQueries({ queryKey: ["brand_guidelines", clientId] }),
   });
 
-  return { guidelines: query.data ?? null, isLoading: query.isLoading, upsert };
+  return {
+    guidelines: query.data ?? null,
+    isLoading: query.isLoading,
+    // Falhou sem nunca ter carregado: uma falha de atualizacao em segundo plano
+    // nao pode esconder o formulario de quem esta escrevendo o primeiro guia.
+    isError: query.isLoadingError,
+    refetch: query.refetch,
+    upsert,
+  };
 }

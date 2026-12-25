@@ -180,7 +180,7 @@ export default function DamPreviewPage() {
     };
   }, [state, debouncedSearch]);
 
-  const { assets, isLoading } = useAssets(currentOrgId, queryFilters);
+  const { assets, isLoading, isError, refetch } = useAssets(currentOrgId, queryFilters);
 
   const { activeAsset, goPrev, goNext, selectAssetAt } = usePreviewNavigation({
     assets,
@@ -465,6 +465,8 @@ export default function DamPreviewPage() {
               onPrev={goPrev}
               onNext={goNext}
               onOpenDetails={() => activeAsset && setDetailAsset(activeAsset)}
+              isError={isError}
+              onRetry={() => void refetch()}
             />
           )}
           {assetRemovedByFilter && (

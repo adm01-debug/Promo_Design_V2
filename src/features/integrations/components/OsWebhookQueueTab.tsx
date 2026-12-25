@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import ErrorState from "@/components/ErrorState";
 import { StatCard } from "@/components/StatCard";
 import { OsWebhookQueueTable } from "./OsWebhookQueueTable";
 import {
@@ -32,7 +33,7 @@ export function OsWebhookQueueTab() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [eventFilter, setEventFilter] = useState<EventFilter>("all");
 
-  const { data, isLoading, isError, error, refetch, isFetching } = useOsWebhookQueue({
+  const { data, isLoading, isError, refetch, isFetching } = useOsWebhookQueue({
     status: statusFilter,
     event: eventFilter,
   });
@@ -69,7 +70,7 @@ export function OsWebhookQueueTab() {
             key={item.label}
             index={i}
             icon={item.icon}
-            value={item.value}
+            value={isLoading ? "—" : isError ? "—" : item.value}
             label={item.label}
           />
         ))}
@@ -132,13 +133,7 @@ export function OsWebhookQueueTab() {
               <Skeleton className="h-8 w-full" />
             </div>
           ) : isError ? (
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <AlertTitle>Não foi possível carregar a fila</AlertTitle>
-              <AlertDescription>
-                {error instanceof Error ? error.message : "Erro desconhecido ao consultar a fila."}
-              </AlertDescription>
-            </Alert>
+            <ErrorState title="Não foi possível carregar a fila" onRetry={() => void refetch()} />
           ) : (
             <OsWebhookQueueTable
               events={events}
