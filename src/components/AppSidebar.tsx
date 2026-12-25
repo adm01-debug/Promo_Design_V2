@@ -567,7 +567,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
               <AlertDialogAction
                 onClick={signOut}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                variant="destructive"
               >
                 Sair
               </AlertDialogAction>

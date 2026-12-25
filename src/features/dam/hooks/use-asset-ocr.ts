@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
 import { toast } from "sonner";
+import { useConfirm } from "@/components/ConfirmDialog";
 import type { Asset } from "../hooks/use-assets";
 
 export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
@@ -84,9 +85,16 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
     }
   };
 
+  const askConfirm = useConfirm();
   const clearOcr = async () => {
     if (!asset) return;
-    if (!confirm("Limpar o texto OCR deste asset? Você pode reprocessar depois.")) return;
+    const ok = await askConfirm({
+      title: "Limpar o texto OCR deste asset?",
+      description: "Você pode reprocessar depois.",
+      confirmLabel: "Limpar",
+      variant: "default",
+    });
+    if (!ok) return;
     setOcrClearing(true);
     try {
       const { error } = await supabase
