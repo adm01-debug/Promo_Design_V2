@@ -46,8 +46,24 @@ const VideoHistory = () => {
 
   const pieData = Object.entries(stats.byFormat).map(([name, value]) => ({ name, value }));
 
+  const videoExcluir = videos.find((v) => v.id === aExcluir);
+
   return (
     <div className="p-6 max-w-6xl">
+      <ConfirmDialog
+        open={!!aExcluir}
+        onOpenChange={(aberto) => {
+          if (!aberto) setAExcluir(null);
+        }}
+        title={videoExcluir ? `Excluir o vídeo "${videoExcluir.name}"?` : "Excluir o vídeo?"}
+        description="Não dá para desfazer."
+        confirmLabel="Excluir"
+        variant="destructive"
+        loading={deleteVideo.isPending}
+        onConfirm={() => {
+          if (aExcluir) deleteVideo.mutate(aExcluir, { onSuccess: () => setAExcluir(null) });
+        }}
+      />
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-semibold mb-1">
           Histórico de Vídeos
