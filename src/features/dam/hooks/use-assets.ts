@@ -306,6 +306,8 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
       : 1,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
+    isError: query.isError,
+    refetch: query.refetch,
     create,
     update,
     archive,

@@ -117,5 +117,11 @@ export function useBrandGuidelinesHistory(organizationId: string | null, clientI
     },
   });
 
-  return { history: history.data ?? [], isLoading: history.isLoading, restore };
+  return {
+    history: history.data ?? [],
+    isLoading: history.isLoading,
+    isError: history.isError,
+    refetch: history.refetch,
+    restore,
+  };
 }
