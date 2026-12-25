@@ -16,7 +16,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { toast } from "sonner";
-import { useClients } from "@/features/clients/hooks/use-clients";
+import { useClients } from
+import ErrorState from "@/components/ErrorState"; "@/features/clients/hooks/use-clients";
 import { useOrganizations } from "@/hooks/use-organization";
 import {
   useBrandGuidelinesHistory,
@@ -64,10 +65,13 @@ export default function BrandHistoryPage() {
   const organizationId = currentOrg?.id ?? null;
   const { clients } = useClients(organizationId);
   const client = clients?.find((c) => c.id === clientId);
-  const { history, isLoading, restore } = useBrandGuidelinesHistory(
-    organizationId,
-    clientId ?? null,
-  );
+  const {
+    history,
+    isLoading,
+    restore,
+    isError: historyError,
+    refetch: refetchHistory,
+  } = useBrandGuidelinesHistory(organizationId, clientId ?? null);
   const [selected, setSelected] = useState<string | null>(null);
   const [compareTo, setCompareTo] = useState<string | null>(null);
 
@@ -101,6 +105,18 @@ export default function BrandHistoryPage() {
     return (
       <div className="flex items-center justify-center p-16 text-muted-foreground">
         <Loader2 className=" h-5 w-5 animate-spin" /> Carregando histórico…
+      </div>
+    );
+  }
+
+  if (historyError) {
+    return (
+      <div className="mx-auto flex max-w-xl flex-col gap-4 p-4 md:p-6">
+        <ErrorState
+          size="page"
+          title="N\u00e3o foi poss\u00edvel carregar o hist\u00f3rico da marca"
+          onRetry={() => void refetchHistory()}
+        />
       </div>
     );
   }

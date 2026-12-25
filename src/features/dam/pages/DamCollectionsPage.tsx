@@ -26,7 +26,6 @@ import {
   Images,
   ArrowLeft,
   X,
-  AlertCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";

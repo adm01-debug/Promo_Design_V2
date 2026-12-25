@@ -31,7 +31,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useOrganizations } from "@/hooks/use-organization";
-import { useClients } from "@/features/clients/hooks/use-clients";
+import { useClients } from
+import ErrorState from "@/components/ErrorState"; "@/features/clients/hooks/use-clients";
 import { useBrandGuidelines, type ColorEntry, type FontEntry } from "../hooks/use-brand-guidelines";
 import { createBrandShareLink } from "../lib/brand-share";
 import {
@@ -245,7 +246,13 @@ export default function BrandGuidelinesPage() {
   const { clientId } = useParams<{ clientId: string }>();
   const { currentOrgId, can } = useOrganizations();
   const { clients } = useClients(currentOrgId);
-  const { guidelines, isLoading, upsert } = useBrandGuidelines(currentOrgId, clientId ?? null);
+  const {
+    guidelines,
+    isLoading,
+    upsert,
+    isError: guidelinesError,
+    refetch: refetchGuidelines,
+  } = useBrandGuidelines(currentOrgId, clientId ?? null);
   const { assets } = useAssets(currentOrgId, { clientId, assetType: "logo" });
 
   const client = clients.find((c) => c.id === clientId) ?? null;
@@ -491,6 +498,18 @@ export default function BrandGuidelinesPage() {
   if (!currentOrgId || !clientId) {
     return (
       <div className="p-6 text-sm text-muted-foreground">Cliente/organização não definido.</div>
+    );
+  }
+
+  if (guidelinesError) {
+    return (
+      <div className="p-6 space-y-6 max-w-4xl mx-auto">
+        <ErrorState
+          size="page"
+          title="N\u00e3o foi poss\u00edvel carregar o guia da marca"
+          onRetry={() => void refetchGuidelines()}
+        />
+      </div>
     );
   }
 
