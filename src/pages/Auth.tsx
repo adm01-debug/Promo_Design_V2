@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import LoadingScreen from "@/components/LoadingScreen";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
@@ -44,7 +45,7 @@ const Auth = () => {
     return password.length < 10 ? "Mínimo de 10 caracteres" : "";
   }, [password, touched.password, mode]);
 
-  if (authLoading) return null;
+  if (authLoading) return <LoadingScreen fullScreen />;
   if (user) return <Navigate to="/" replace />;
 
   const handleSubmit = async (e: React.FormEvent) => {

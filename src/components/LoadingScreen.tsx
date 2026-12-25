@@ -1,35 +1,24 @@
 import { motion } from "framer-motion";
 import { Layers } from "lucide-react";
 
-const LoadingScreen = () => (
+const LoadingScreen = ({ fullScreen = false }: { fullScreen?: boolean }) => (
   <div
-    className="flex flex-col items-center justify-center min-h-[60vh] gap-5"
+    className={`flex flex-col items-center justify-center gap-5 ${
+      fullScreen ? "min-h-screen" : "min-h-[60vh]"
+    }`}
     role="status"
     aria-label="Carregando conteúdo"
   >
     {/* Animated logo */}
     <motion.div
-      initial={{ scale: 0.8, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.3 }}
       className="relative"
     >
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        className="absolute -inset-3 rounded-lg border-2 border-transparent"
-        style={{
-          borderImage:
-            "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent))) 1",
-          borderRadius: "1rem",
-        }}
-      />
-      <motion.div
-        animate={{ y: [0, -4, 0] }}
-        transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-        className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow"
-      >
+      <div className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
         <Layers className="w-8 h-8 text-primary-foreground" />
-      </motion.div>
+      </div>
     </motion.div>
 
     {/* Progress bar */}
