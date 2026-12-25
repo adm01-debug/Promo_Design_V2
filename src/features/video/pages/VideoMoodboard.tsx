@@ -86,11 +86,13 @@ const REFERENCE_SCENES = [
 const VideoMoodboard = () => {
   const navigate = useNavigate();
   const setPreferences = useMoodboardStore((s) => s.setPreferences);
-  const [selectedTone, setSelectedTone] = useState<Tone | null>(null);
-  const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
-  const [selectedScenes, setSelectedScenes] = useState<string[]>([]);
-  const [customColors, setCustomColors] = useState<string[]>([]);
-  const [keywords, setKeywords] = useState<string[]>([]);
+  // Reabrir a tela devolve o que já foi escolhido, em vez de zerar.
+  const salvo = useMoodboardStore((s) => s.preferences);
+  const [selectedTone, setSelectedTone] = useState<Tone | null>(salvo?.tone ?? null);
+  const [selectedMood, setSelectedMood] = useState<Mood | null>(salvo?.palette ?? null);
+  const [selectedScenes, setSelectedScenes] = useState<string[]>(salvo?.scenes ?? []);
+  const [customColors, setCustomColors] = useState<string[]>(salvo?.customColors ?? []);
+  const [keywords, setKeywords] = useState<string[]>(salvo?.keywords ?? []);
   const [newKeyword, setNewKeyword] = useState("");
   const [referenceImages, setReferenceImages] = useState<string[]>([]);
 
@@ -118,7 +120,7 @@ const VideoMoodboard = () => {
       customColors,
       keywords,
     });
-    navigate("/video/new");
+    navigate(`/video/new${volta ?? ""}`);
   };
 
   const toggleScene = (id: string) => {
@@ -155,9 +157,7 @@ const VideoMoodboard = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-3">
           <Palette className="w-4 h-4 text-secondary" />
-<PageTitle>
-            Moodboard Creator
-          </PageTitle>
+          <PageTitle>Moodboard Creator</PageTitle>
           <span className="text-muted-foreground bg-surface-2 sm:px-2 sm:.5 leading-[14px] sm:leading-4 rounded border border-border">
             Inspirado no Higgsfield
           </span>
