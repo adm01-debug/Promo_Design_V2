@@ -57,6 +57,7 @@ import {
 import { logRemixApplied } from "@/features/video/lib/remix-telemetry";
 import { SearchField } from "@/components/SearchField";
 import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const CHARACTER_DESCRIPTIONS: Record<string, string> = {
   "👩‍💼": "a professional female brand ambassador presenting the product",
@@ -390,10 +391,18 @@ const VideoNew = () => {
                 </div>
                 <div className="flex-1 overflow-auto p-4">
                   {productsLoading ? (
-                    <div className="flex items-center justify-center py-20">
-                      <Spinner size="lg" className="text-primary" />
-                      <span className="ml-2 text-sm text-muted-foreground">Carregando...</span>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" role="status" aria-busy="true">
+                      <span className="sr-only">Carregando</span>
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
                     </div>
+                  
                   ) : productsError ? (
                     <ErrorState
                       title="Não foi possível carregar os produtos"
