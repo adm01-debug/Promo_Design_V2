@@ -265,30 +265,33 @@ const MagicUpHistory = () => {
 
         {/* Analytics */}
         {items.length > 0 && (
-          <div className="px-4 pt-3 border-b border-border pb-4">
-            <div className="mb-3 grid grid-cols-3 gap-3">
+          <div className="px-4 py-2 border-b border-border">
+            <div className="mb-2 grid grid-cols-3 gap-3">
               <StatCard
                 index={0}
                 value={isLoading ? <Skeleton className="h-8 w-12" /> : items.length}
                 label="Total Geradas"
+                inline
               />
               <StatCard
                 index={1}
                 value={isLoading ? <Skeleton className="h-8 w-12" /> : favCount}
                 label="Favoritas"
+                inline
               />
               <StatCard
                 index={2}
                 value={isLoading ? <Skeleton className="h-8 w-12" /> : productNames.length}
                 label="Produtos"
+                inline
               />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="rounded-lg border border-border bg-card p-4">
+            <div className={`hidden md:grid gap-3 ${styleChartData.length > 1 ? "md:grid-cols-2" : ""}`}>
+              <div className="rounded-lg border border-border bg-card px-3 py-2">
                 <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
                   <TrendingUp className="w-4.5 h-4.5 text-primary" /> Gerações (14 dias)
                 </h3>
-                <ResponsiveContainer width="100%" height={120}>
+                <ResponsiveContainer width="100%" height={64}>
                   <AreaChart data={dailyChartData}>
                     <defs>
                       <linearGradient id="magicGrad" x1="0" y1="0" x2="0" y2="1">
@@ -321,19 +324,21 @@ const MagicUpHistory = () => {
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
-              {styleChartData.length > 1 && (
-                <div className="rounded-lg border border-border bg-card p-4">
+              {styleChartData.length > 0 && (
+                <div className="rounded-lg border border-border bg-card px-3 py-2">
                   <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2">
                     Por Estilo
                   </h3>
-                  <ResponsiveContainer width="100%" height={120}>
+                  <div className="flex items-center gap-4">
+                  <div className="h-16 w-16 shrink-0">
+                  <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
                         data={styleChartData}
                         cx="50%"
                         cy="50%"
-                        innerRadius={30}
-                        outerRadius={50}
+                        innerRadius={16}
+                        outerRadius={28}
                         paddingAngle={3}
                         dataKey="value"
                         stroke="none"
@@ -345,7 +350,8 @@ const MagicUpHistory = () => {
                       <Tooltip {...chartTooltip} />
                     </PieChart>
                   </ResponsiveContainer>
-                  <div className="flex flex-wrap gap-2 justify-center">
+                  </div>
+                  <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {styleChartData.map((d, i) => (
                       <span
                         key={d.name}
@@ -359,6 +365,7 @@ const MagicUpHistory = () => {
                       </span>
                     ))}
                   </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -366,7 +373,7 @@ const MagicUpHistory = () => {
         )}
 
         {/* Filters */}
-        <div className="p-4 border-b border-border space-y-3 shrink-0">
+        <div className="px-4 py-2 border-b border-border space-y-2 shrink-0">
           <div className="flex gap-3">
             <SearchField
               value={search}
