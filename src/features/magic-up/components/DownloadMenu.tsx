@@ -7,6 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
 
 interface Props {
   imageUrl: string;
@@ -50,10 +51,10 @@ async function downloadAs(url: string, fileName: string, format: "png" | "jpg") 
     ctx.drawImage(img, 0, 0);
 
     const mimeType = format === "png" ? "image/png" : "image/jpeg";
-    await new Promise<void>((resolve) => {
+    await new Promise<void>((resolve, reject) => {
       canvas.toBlob(
         (b) => {
-          if (!b) return resolve();
+          if (!b) return reject(new Error("conversao_falhou"));
           downloadObjectUrl = URL.createObjectURL(b);
           const a = document.createElement("a");
           a.href = downloadObjectUrl;
@@ -70,6 +71,7 @@ async function downloadAs(url: string, fileName: string, format: "png" | "jpg") 
       );
     });
   } catch {
+    toast.warning("Baixando no formato original");
     // Fallback direct download
     const a = document.createElement("a");
     a.href = url;
@@ -78,6 +80,14 @@ async function downloadAs(url: string, fileName: string, format: "png" | "jpg") 
   } finally {
     if (srcObjectUrl) URL.revokeObjectURL(srcObjectUrl);
   }
+}
+
+function baixarComAviso(url: string, fileName: string, format: "png" | "jpg") {
+  void toast.promise(downloadAs(url, fileName, format), {
+    loading: "Preparando arquivo…",
+    success: "Arquivo pronto",
+    error: "Não foi possível baixar o arquivo.",
+  });
 }
 
 function shareWhatsApp(imageUrl: string, text?: string) {
@@ -102,13 +112,13 @@ const DownloadMenu = ({ imageUrl, fileName = "mockup", fullWidth = false, label 
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
         <DropdownMenuItem
-          onClick={() => downloadAs(imageUrl, fileName, "png")}
+          onClick={() => baixarComAviso(imageUrl, fileName, "png")}
           className="gap-2 text-xs"
         >
           <ImageIcon className="w-4.5 h-4.5" aria-hidden="true" /> Baixar PNG
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => downloadAs(imageUrl, fileName, "jpg")}
+          onClick={() => baixarComAviso(imageUrl, fileName, "jpg")}
           className="gap-2 text-xs"
         >
           <FileImage className="w-4.5 h-4.5" aria-hidden="true" /> Baixar JPG
