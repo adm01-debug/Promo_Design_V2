@@ -44,7 +44,7 @@ export function useAssetTags(
       toast.success("Tags atualizadas");
       setEditingTags(false);
     } catch (e) {
-      toast.error(mensagemErro(errorErr, "salvar as tags"));
+      toast.error(mensagemErro(e, "salvar as tags"));
     } finally {
       setSavingTags(false);
     }

@@ -68,7 +68,7 @@ const OrganizationPage = () => {
       setOpen(false);
       setNewName("");
     } catch (e) {
-      toast.error(mensagemErro(errorErr, "criar o registro"));
+      toast.error(mensagemErro(e, "criar o registro"));
     }
   };
 

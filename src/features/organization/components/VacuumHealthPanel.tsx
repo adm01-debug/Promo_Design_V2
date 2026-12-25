@@ -87,7 +87,7 @@ export function VacuumHealthPanel() {
       toast.success(`VACUUM ${mode} em ${table} concluído${dur ? ` (${dur}ms)` : ""}`);
       qc.invalidateQueries({ queryKey: ["admin-maintenance", "vacuum_health"] });
     } catch (e) {
-      toast.error(mensagemErro(errorErr, "rodar a manutenção do banco"));
+      toast.error(mensagemErro(e, "rodar a manutenção do banco"));
     } finally {
       setRunning(null);
     }
