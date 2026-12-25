@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ErrorState from "@/components/ErrorState";
-import { Check, X, Clock, ShieldCheck, Package, ZoomIn, ZoomOut } from "lucide-react";
+import { Check, X, Clock, ShieldCheck, Package, ZoomIn, ZoomOut, Link2Off, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
@@ -23,6 +23,7 @@ import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { Label } from "@/components/ui/label";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-approval";
 
@@ -195,7 +196,7 @@ const ClientApprovalPage = () => {
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium mb-3">
             <ShieldCheck className="w-4.5 h-4.5" aria-hidden="true" />
-            Aprovação segura de mockup
+            Promo Brindes · Aprovação de mockup
           </div>
           <h1 className="text-2xl font-display font-semibold text-foreground">
             {data?.mockup?.name ?? "Aprovação de mockup"}
@@ -207,7 +208,12 @@ const ClientApprovalPage = () => {
             </p>
           )}
           {data?.client_name && (
-            <p className="text-xs text-muted-foreground mt-1">Preparado para {data.client_name}</p>
+            <p className="text-sm text-muted-foreground mt-1">Preparado para {data.client_name}</p>
+          )}
+          {data?.mockup?.name && data?.expires_at && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              Responda até {format(new Date(data.expires_at), "dd/MM/yyyy", { locale: ptBR })}
+            </p>
           )}
         </div>
 
@@ -233,6 +239,7 @@ const ClientApprovalPage = () => {
         {error === "invalido" && (
           <ErrorState
             size="page"
+            icon={<Link2Off className="h-6 w-6 text-muted-foreground" aria-hidden="true" />}
             title="Link inválido ou expirado"
             description="Peça um link novo a quem enviou este mockup."
           />
@@ -240,7 +247,7 @@ const ClientApprovalPage = () => {
 
         {!loading && !error && !data && (
           <div className="text-center py-20">
-            <div className="text-3xl mb-3">🔍</div>
+            <SearchX className="mx-auto mb-3 h-6 w-6 text-muted-foreground" aria-hidden="true" />
             <h2 className="text-section font-semibold text-foreground mb-1">Nada por aqui</h2>
             <p className="text-sm text-muted-foreground">Link não encontrado.</p>
           </div>
@@ -267,7 +274,7 @@ const ClientApprovalPage = () => {
               </p>
             )}
             {data?.decided_at && (
-              <p className="text-xs text-muted-foreground mt-2">
+              <p className="text-sm text-muted-foreground mt-2">
                 Respondido em{" "}
                 {format(new Date(data.decided_at), "dd 'de' MMMM 'de' yyyy 'às' HH:mm", {
                   locale: ptBR,
@@ -325,9 +332,6 @@ const ClientApprovalPage = () => {
                       aria-pressed={view.id === currentView.id}
                       onClick={() => setActiveViewId(view.id)}
                     >
-                      <span aria-hidden="true" className="mr-1">
-                        {view.icon}
-                      </span>
                       {view.label}
                     </Button>
                   ))}
@@ -400,29 +404,25 @@ const ClientApprovalPage = () => {
                     </div>
                   </ScaledCanvas>
                 </div>
-                {/* Fora do quadro escalado: o texto da validade não encolhe no celular. */}
-                {data.expires_at && (
-                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 .5 text-muted-foreground flex items-center gap-1">
-                    <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
-                  </span>
-                )}
               </div>
             </div>
 
             <div className="bg-card border border-border rounded-xl p-4 mt-4 shadow-card">
               <h2 className="text-section font-semibold text-foreground mb-3">Sua decisão</h2>
+              <Label htmlFor="comentario">Comentário (opcional)</Label>
               <Textarea
+                id="comentario"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Comentário (opcional) — ex.: ajustar cor da logo, aumentar logo..."
-                className="min-h-[80px] mb-3"
+                placeholder="Ex.: aumentar a logo"
+                className="mb-3 mt-2 min-h-[80px] text-base md:text-sm"
                 maxLength={1000}
               />
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col-reverse sm:flex-row gap-3">
                 <Button
-                  variant="destructive"
-                  className="flex-1"
+                  variant="outline"
+                  size="lg"
+                  className="flex-1 text-destructive"
                   onClick={() => setConfirmar("rejected")}
                   disabled={!!submitting}
                 >
@@ -431,6 +431,7 @@ const ClientApprovalPage = () => {
                 </Button>
                 <Button
                   variant="success"
+                  size="lg"
                   className="flex-1"
                   onClick={() => setConfirmar("approved")}
                   disabled={!!submitting}

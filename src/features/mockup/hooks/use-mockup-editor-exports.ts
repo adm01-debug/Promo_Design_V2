@@ -18,7 +18,6 @@ type ExportFormat = "png" | "jpeg" | "webp";
 type ViewDef = {
   id: string;
   label: string;
-  icon: string;
   areaPercent: { x: number; y: number; w: number; h: number };
   bgRotation?: number;
 };

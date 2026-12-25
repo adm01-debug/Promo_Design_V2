@@ -70,7 +70,7 @@ function makeDefaults(overrides: Partial<MockupEditorContextValue> = {}): Mockup
     updatePlacement: vi.fn(),
     currentViewLabel: "Frente",
     views: [
-      { id: "front", label: "Frente", icon: "🟦", areaPercent: { x: 0, y: 0, w: 100, h: 100 } },
+      { id: "front", label: "Frente", areaPercent: { x: 0, y: 0, w: 100, h: 100 } },
     ],
     approvedViews: new Set(),
     toggleApproval: vi.fn(),

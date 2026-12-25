@@ -244,9 +244,7 @@ const MagicUpHistory = () => {
         <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
           <div className="flex items-center gap-2">
             <History className="w-4 h-4 text-primary" />
-<PageTitle>
-              Histórico Magic Up
-            </PageTitle>
+            <PageTitle>Histórico Magic Up</PageTitle>
             <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
               {filtered.length} de {items.length}
             </span>
@@ -286,7 +284,9 @@ const MagicUpHistory = () => {
                 inline
               />
             </div>
-            <div className={`hidden md:grid gap-3 ${styleChartData.length > 1 ? "md:grid-cols-2" : ""}`}>
+            <div
+              className={`hidden md:grid gap-3 ${styleChartData.length > 1 ? "md:grid-cols-2" : ""}`}
+            >
               <div className="rounded-lg border border-border bg-card px-3 py-2">
                 <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
                   <TrendingUp className="w-4.5 h-4.5 text-primary" /> Gerações (14 dias)
@@ -330,41 +330,41 @@ const MagicUpHistory = () => {
                     Por Estilo
                   </h3>
                   <div className="flex items-center gap-4">
-                  <div className="h-16 w-16 shrink-0">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={styleChartData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={16}
-                        outerRadius={28}
-                        paddingAngle={3}
-                        dataKey="value"
-                        stroke="none"
-                      >
-                        {styleChartData.map((_, i) => (
-                          <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip {...chartTooltip} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                  </div>
-                  <div className="flex flex-wrap gap-x-3 gap-y-1">
-                    {styleChartData.map((d, i) => (
-                      <span
-                        key={d.name}
-                        className="flex items-center gap-1 text-xs text-muted-foreground"
-                      >
+                    <div className="h-16 w-16 shrink-0">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={styleChartData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={16}
+                            outerRadius={28}
+                            paddingAngle={3}
+                            dataKey="value"
+                            stroke="none"
+                          >
+                            {styleChartData.map((_, i) => (
+                              <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
+                            ))}
+                          </Pie>
+                          <Tooltip {...chartTooltip} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1">
+                      {styleChartData.map((d, i) => (
                         <span
-                          className="w-2 h-2 rounded-full"
-                          style={{ background: CHART_COLORS[i % CHART_COLORS.length] }}
-                        />
-                        {d.name}
-                      </span>
-                    ))}
-                  </div>
+                          key={d.name}
+                          className="flex items-center gap-1 text-xs text-muted-foreground"
+                        >
+                          <span
+                            className="w-2 h-2 rounded-full"
+                            style={{ background: CHART_COLORS[i % CHART_COLORS.length] }}
+                          />
+                          {d.name}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
