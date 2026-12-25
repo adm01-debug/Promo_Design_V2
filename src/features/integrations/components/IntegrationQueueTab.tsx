@@ -153,9 +153,15 @@ export function IntegrationQueueTab() {
             {stuck === 1
               ? "1 evento está pendente há mais de 15 minutos e o envio já deveria ter acontecido."
               : `${stuck} eventos estão pendentes há mais de 15 minutos e o envio já deveria ter acontecido.`}{" "}
-            Confira as credenciais do destino (CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL,
-            FAST_GRAVACOES_API_URL) na edge function integration-dispatcher.
+            Avise o administrador: o envio está parado.
           </AlertDescription>
+          <details className="mt-2 text-caption">
+            <summary>Detalhe técnico</summary>
+            <p className="mt-1 break-words font-mono">
+              CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL, FAST_GRAVACOES_API_URL
+              (edge function integration-dispatcher)
+            </p>
+          </details>
         </Alert>
       )}
 
