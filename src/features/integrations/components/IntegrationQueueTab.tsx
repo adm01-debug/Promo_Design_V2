@@ -337,6 +337,7 @@ export function IntegrationQueueTab() {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleteEntry.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               disabled={deleteEntry.isPending}
               onClick={(event) => {
                 event.preventDefault();

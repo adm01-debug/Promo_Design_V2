@@ -263,6 +263,7 @@ export function LiveActivityPanel() {
                                   <AlertDialogFooter>
                                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                     <AlertDialogAction
+                                      variant="destructive"
                                       onClick={() => killBackend(a.pid, "terminate")}
                                     >
                                       Terminar sessão

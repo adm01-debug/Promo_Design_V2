@@ -217,6 +217,7 @@ export const CategoryDialog = ({
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
                     <AlertDialogAction onClick={() => onDeleteCategory(c.id)}>
+                      variant="destructive"
                       Excluir
                     </AlertDialogAction>
                   </AlertDialogFooter>
