@@ -9,3 +9,6 @@ src/integrations/supabase/client.ts
 supabase/functions/_shared/promo-tarefas
 supabase/functions/eventos-inbox
 supabase/functions/eventos-despachante
+
+# Checagem da copia do kit promo-tarefas: vem pronta do kit, nao se formata aqui.
+scripts/check-promo-tarefas.mjs
