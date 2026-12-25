@@ -12,7 +12,16 @@ import {
   ChartSkeleton,
 } from "@/components/DashboardSkeleton";
 import type { WidgetId } from "@/hooks/use-widget-layout";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+  Legend,
+} from "recharts";
 import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { StatCard } from "@/components/StatCard";
 import { quickActions, columnClasses } from "../constants";
@@ -25,7 +34,8 @@ export interface WidgetProps {
     value: number | null;
     icon: React.ComponentType<{ className?: string }>;
     change: string;
-    sparkData: number[];
+    sparkData?: number[];
+    to: string;
   }[];
   isLoading: boolean;
   /** Alguma das consultas falhou e não há dado guardado dela. */
@@ -38,7 +48,7 @@ export interface WidgetProps {
     category: string;
     thumbnail: string;
     lastEdited: string;
-    views: number;
+    views?: number;
     path?: string;
   }[];
   viewMode: "grid" | "list";
@@ -110,7 +120,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
       >
         <h2 className="text-section font-semibold text-foreground mb-4">Atividade Semanal</h2>
         {hasActivity ? (
-          <ResponsiveContainer width="100%" height={180}>
+          <ResponsiveContainer width="100%" height={208}>
             <BarChart data={weeklyData} barGap={2}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
               <XAxis dataKey="label" tick={chartTick} axisLine={false} tickLine={false} />
@@ -130,6 +140,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
                 radius={[3, 3, 0, 0]}
               />
               <Bar dataKey="ia" name="Magic Up" fill="hsl(var(--accent))" radius={[3, 3, 0, 0]} />
+              <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
             </BarChart>
           </ResponsiveContainer>
         ) : (
@@ -146,16 +157,16 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
     ),
 
   heatmap: ({ heatmapData }) => {
-    const WEEKDAY_LABELS = ["D", "S", "T", "Q", "Q", "S", "S"];
+    const WEEKDAY_NAMES = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "S\u00e1b"];
     const { days, maxCount, monthName, year, today, firstDayOfWeek } = heatmapData;
     const totalWeeks = Math.ceil((firstDayOfWeek + days.length) / 7);
     const getIntensityClass = (count: number) => {
       if (count === 0) return "bg-muted/50";
       const ratio = count / maxCount;
-      if (ratio <= 0.25) return "bg-primary/20";
-      if (ratio <= 0.5) return "bg-primary/40";
-      if (ratio <= 0.75) return "bg-primary/70";
-      return "bg-primary";
+      if (ratio <= 0.25) return "bg-primary/15 text-foreground";
+      if (ratio <= 0.5) return "bg-primary/30 text-foreground";
+      if (ratio <= 0.75) return "bg-primary/45 text-foreground";
+      return "bg-primary text-primary-foreground";
     };
     return (
       <motion.div
@@ -171,29 +182,21 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               Atividade — {monthName} {year}
             </h2>
           </div>
-          <div className="flex items-center gap-2 text-caption text-muted-foreground">
-            <span>Menos</span>
-            <div className="w-4 h-4 rounded-sm bg-muted/50" />
-            <div className="w-4 h-4 rounded-sm bg-primary/20" />
-            <div className="w-4 h-4 rounded-sm bg-primary/40" />
-            <div className="w-4 h-4 rounded-sm bg-primary/70" />
-            <div className="w-4 h-4 rounded-sm bg-primary" />
-            <span>Mais</span>
-          </div>
         </div>
-        <div className="flex gap-1">
-          <div className="flex flex-col gap-1 mr-1 pt-0">
-            {WEEKDAY_LABELS.map((label, i) => (
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+          <div className="flex gap-1 shrink-0">
+          <div className="flex w-8 flex-col gap-1 mr-1 pt-0">
+            {WEEKDAY_NAMES.map((label) => (
               <div
-                key={i}
-                className="w-6 h-6 flex items-center justify-center text-caption text-muted-foreground "
+                key={label}
+                className="h-6 flex items-center text-xs text-muted-foreground"
               >
-                {i % 2 === 1 ? label : ""}
+                {label}
               </div>
             ))}
           </div>
           {Array.from({ length: totalWeeks }).map((_, weekIdx) => (
-            <div key={weekIdx} className="flex flex-col gap-1 flex-1">
+            <div key={weekIdx} className="flex w-10 flex-col gap-1">
               {Array.from({ length: 7 }).map((_, dayIdx) => {
                 const dayNum = weekIdx * 7 + dayIdx - firstDayOfWeek + 1;
                 const dayData = days.find((d) => d.day === dayNum);
@@ -205,8 +208,10 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: dayData.day * 0.01 }}
-                        className={`h-6 rounded-sm cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
-                      />
+                        className={`h-6 w-10 flex items-center justify-center text-xs rounded-sm cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
+                      >
+                        {dayData.day}
+                      </motion.div>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">
                       <span className="font-semibold">
@@ -222,6 +227,24 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
               })}
             </div>
           ))}
+          </div>
+          <div className="shrink-0">
+            <p className="text-2xl font-semibold tabular-nums">
+              {days.reduce((acc, d) => acc + d.count, 0).toLocaleString("pt-BR")}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              ordens, mockups e imagens criados em {monthName}
+            </p>
+            <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+              <span>Menos</span>
+              <div className="w-4 h-4 rounded-sm bg-muted/50" />
+              <div className="w-4 h-4 rounded-sm bg-primary/15" />
+              <div className="w-4 h-4 rounded-sm bg-primary/30" />
+              <div className="w-4 h-4 rounded-sm bg-primary/45" />
+              <div className="w-4 h-4 rounded-sm bg-primary" />
+              <span>Mais</span>
+            </div>
+          </div>
         </div>
       </motion.div>
     );
