@@ -15,7 +15,6 @@ import {
   Palette,
   Camera,
   User,
-  Settings,
   History,
   FolderOpen,
   ClipboardList,
@@ -27,22 +26,34 @@ import {
   ScanText,
   Sparkles,
   ListTodo,
+  LayoutTemplate,
 } from "lucide-react";
 import { modules, rodape } from "@/components/nav-items";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
 
-const pages = [
+type Icone = React.ComponentType<{ className?: string }>;
+interface Pagina {
+  label: string;
+  path: string;
+  icon: Icone;
+  group: string;
+}
+
+const fixas: Pagina[] = [
   { label: "Dashboard", path: "/", icon: Home, group: "Navegação" },
   ...rodape
-    .filter((r) => r.path !== "/docs" && r.path !== "/audit")
+    .filter((r) => r.path !== "/audit")
     .map((r) => ({ ...r, group: "Navegação" })),
   { label: "Novo Mockup", path: "/mockup/new", icon: Image, group: "Mockup Studio" },
   { label: "Rascunhos", path: "/mockup/drafts", icon: FolderOpen, group: "Mockup Studio" },
-  { label: "Novo Mockup", path: "/mockup/new", icon: Image, group: "Mockup Studio" },
-  { label: "Rascunhos", path: "/mockup/drafts", icon: FolderOpen, group: "Mockup Studio" },
-  { label: "Templates", path: "/mockup/templates", icon: Image, group: "Mockup Studio" },
+  {
+    label: "Templates",
+    path: "/mockup/templates",
+    icon: LayoutTemplate,
+    group: "Mockup Studio",
+  },
   {
     label: "Ordens de Serviço",
     path: "/mockup/service-orders",
@@ -74,6 +85,14 @@ const pages = [
   { label: "Photodump", path: "/video/photodump", icon: Camera, group: "Video Studio" },
   { label: "Character Studio", path: "/video/characters", icon: User, group: "Video Studio" },
   { label: "Histórico", path: "/video/history", icon: History, group: "Video Studio" },
+];
+
+/** Todo item do menu precisa aparecer na busca: o que faltar entra aqui. */
+const pages: Pagina[] = [
+  ...fixas,
+  ...modules
+    .flatMap((modulo) => modulo.children.map((item) => ({ ...item, group: modulo.label })))
+    .filter((item) => !fixas.some((p) => p.path === item.path)),
 ];
 
 interface CommandPaletteProps {
