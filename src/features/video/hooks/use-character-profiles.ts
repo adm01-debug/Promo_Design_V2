@@ -72,7 +72,7 @@ function rowToProfile(r: {
  * unica vez: o que existir la e migrado para a tabela e a chave e apagada, para
  * que dois navegadores não ressuscitem perfis ja removidos no servidor.
  */
-export function useCharacterProfiles(seed: CharacterProfile[] = []) {
+export function useCharacterProfiles() {
   const qc = useQueryClient();
   const { currentOrgId } = useOrganizations();
 
@@ -176,11 +176,13 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     onError: (e: Error) => toast.error(`Não foi possível favoritar: ${e.message}`),
   });
 
-  const characters = query.isSuccess ? (query.data ?? []) : seed;
+  const characters = query.data ?? [];
 
   return {
     characters,
     isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
     error: query.error as Error | null,
     add: useCallback((c: CharacterProfile) => add.mutate(c), [add]),
     remove: useCallback((id: string) => remove.mutate(id), [remove]),

@@ -127,7 +127,11 @@ const VideoHistory = () => {
             <p className="text-sm text-muted-foreground">Buscando seu histórico...</p>
           </div>
         ) : isError ? (
-          <ErrorState size="page" title="Não foi possível carregar os vídeos" onRetry={() => void refetch()} />
+          <ErrorState
+            size="page"
+            title="Não foi possível carregar os vídeos"
+            onRetry={() => void refetch()}
+          />
         ) : videos.length === 0 ? (
           <div className="rounded-lg border-2 border-dashed border-border">
             {search ? (
