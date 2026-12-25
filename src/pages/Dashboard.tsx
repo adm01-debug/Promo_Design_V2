@@ -140,6 +140,12 @@ const Dashboard = () => {
     setRetrying(false);
   };
 
+  const pecas = (q: unknown) => {
+    const n = parseInt(String(q)) || 0;
+    if (n === 0) return "";
+    return ` \u00b7 ${n.toLocaleString("pt-BR")} ${n === 1 ? "pe\u00e7a" : "pe\u00e7as"}`;
+  };
+
   const stats = useMemo(() => {
     const abertas = orders.filter((o) => o.status === "aberta").length;
     const producao = orders.filter((o) => o.status === "em_producao").length;
@@ -150,18 +156,19 @@ const Dashboard = () => {
     const weeklyIa = weeklyData.map((w) => w.ia);
     return [
       {
-        label: "Ordens de Serviço",
-        value: ordersMissing ? null : orders.length,
+        label: "OS abertas",
+        value: ordersMissing ? null : abertas,
         icon: ClipboardList,
-        change: `${abertas} abertas`,
+        change: `${orders.length} no total`,
         sparkData: weeklyOs,
+        to: "/mockup/service-orders?status=aberta",
       },
       {
         label: "Em Produção",
         value: ordersMissing ? null : producao,
         icon: Clock,
         change: `${concluidas} concluídas`,
-        sparkData: weeklyOs,
+        to: "/mockup/service-orders?status=em_producao",
       },
       {
         label: "Imagens IA",
@@ -169,6 +176,7 @@ const Dashboard = () => {
         icon: Sparkles,
         change: `${magicUpItems.filter((i) => i.favorite).length} favoritas`,
         sparkData: weeklyIa,
+        to: "/magicup/history",
       },
       {
         label: "Rascunhos",
@@ -176,6 +184,7 @@ const Dashboard = () => {
         icon: FolderOpen,
         change: draftCount > 0 ? `${draftCount} salvos` : "Sem rascunhos",
         sparkData: weeklyMockups,
+        to: "/mockup/drafts",
       },
     ];
   }, [orders, magicUpItems, drafts, weeklyData, ordersMissing, magicUpMissing, draftsMissing]);
@@ -192,7 +201,7 @@ const Dashboard = () => {
       category: string;
       thumbnail: string;
       lastEdited: string;
-      views: number;
+      views?: number;
       path?: string;
       _sortDate: string;
     };
@@ -203,7 +212,6 @@ const Dashboard = () => {
         category: "Mockup",
         thumbnail: d.thumbnailUrl || heroMockup,
         lastEdited: formatRelativeDate(d.updatedAt),
-        views: 0,
         path: `/mockup/new?draft=${d.id}`,
         _sortDate: d.updatedAt,
       });
@@ -213,8 +221,7 @@ const Dashboard = () => {
         title: `OS ${o.osNumber} — ${o.productName}`,
         category: o.technique,
         thumbnail: o.mockupImageUrl || mockupCard,
-        lastEdited: formatRelativeDate(o.updatedAt),
-        views: parseInt(String(o.quantity)) || 0,
+        lastEdited: `${formatRelativeDate(o.updatedAt)}${pecas(o.quantity)}`,
         path: `/mockup/service-order?edit=${o.id}`,
         _sortDate: o.updatedAt,
       });
@@ -225,7 +232,6 @@ const Dashboard = () => {
         category: "Magic Up",
         thumbnail: m.imageUrl || mockupSocial,
         lastEdited: formatRelativeDate(m.createdAt),
-        views: 0,
         path: `/magicup/history`,
         _sortDate: m.createdAt,
       });

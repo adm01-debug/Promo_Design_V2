@@ -33,13 +33,13 @@ const WIDGET_META: Record<WidgetId, { label: string; description: string; icon: 
       icon: <Flame className="w-5 h-5" />,
     },
     "activity-chart": {
-      label: "Atividade recente",
+      label: "Atividade semanal",
       description: "Gráfico de atividade semanal",
       icon: <BarChart3 className="w-5 h-5" />,
     },
     heatmap: {
       label: "Mapa de calor",
-      description: "Distribuição de atividade por dia e hora",
+      description: "Atividade por dia do mês",
       icon: <CalendarDays className="w-5 h-5" />,
     },
     "recent-projects": {

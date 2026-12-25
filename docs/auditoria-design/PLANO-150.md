@@ -1485,7 +1485,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em / o primeiro cartão mostra o número de ordens abertas; os 4 cartões abrem a lista certa por clique e por Enter; nenhum par de cartões tem a mesma linha; as 3 séries têm nome visível em 375; cada dia do mapa mostra seu número e a grade ocupa até 300 px de largura; nenhum cartão de ordem mostra o olho; nomes iguais em /dashboard/widgets. Comando: `grep -c 'sparkData: weeklyOs' src/pages/Dashboard.tsx` devolve hoje `2` e deve devolver `1`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E069
-- Status: [ ]
+- Status: [x]
 
 <a id="e090"></a>
 
