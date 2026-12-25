@@ -166,10 +166,8 @@ const CatalogProductGrid = ({
                     <AlertDialogTrigger asChild>
                       <Button
   variant="ghost"
-                        variant="ghost"
                         size="icon-sm"
                         variant="ghost"
-variant="ghost"
 className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                         aria-label={`Excluir ${p.name}`}
                       >
