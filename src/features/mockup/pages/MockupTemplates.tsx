@@ -80,7 +80,7 @@ const MockupTemplates = () => {
       <div className="flex items-center justify-between mb-6">
         <div>
 <PageTitle>
-            <LayoutTemplate className="w-5 h-5 text-primary" /> Templates de Mockup
+            <LayoutTemplate className="w-5 h-5 text-primary" /> Templates
           </PageTitle>
           <p className="text-sm text-muted-foreground">
             Reuse configurações e artes prontas para novos pedidos

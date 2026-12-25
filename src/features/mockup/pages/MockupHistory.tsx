@@ -32,7 +32,7 @@ const MockupHistory = () => {
       <div className="flex items-center justify-between mb-6">
         <div>
 <PageTitle>
-            <History className="w-5 h-5 text-primary" /> Histórico de Mockups
+            <History className="w-5 h-5 text-primary" /> Histórico
           </PageTitle>
           <p className="text-sm text-muted-foreground">Mockups salvos e rascunhos recentes</p>
         </div>

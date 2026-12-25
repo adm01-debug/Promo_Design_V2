@@ -109,7 +109,7 @@ export default function DamTrashPage() {
         <div>
 <PageTitle>
             <Trash2 className="w-6 h-6" />
-            Lixeira de arquivos
+            Lixeira
           </PageTitle>
           <p className="text-sm text-muted-foreground">
             Assets arquivados aguardando restauração ou exclusão definitiva

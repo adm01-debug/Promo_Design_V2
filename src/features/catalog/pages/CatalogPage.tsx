@@ -160,7 +160,7 @@ const CatalogPage = () => {
         <div>
 <PageTitle>
             <Package className="w-6 h-6 text-primary" />
-            Catálogo de Produtos
+            Catálogo
           </PageTitle>
           <p className="text-sm text-muted-foreground mt-1">
             {isLoading ? (

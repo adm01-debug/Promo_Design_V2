@@ -78,7 +78,7 @@ const VideoHistory = () => {
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
         <PageHeader
           className="mb-6"
-          title={<PageTitle>Histórico de Vídeos</PageTitle>}
+          title={<PageTitle>Histórico</PageTitle>}
           description="Vídeos publicitários gerados anteriormente"
           actions={
             <SearchField

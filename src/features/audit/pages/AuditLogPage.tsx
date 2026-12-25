@@ -188,7 +188,7 @@ const AuditLogPage = () => {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <PageTitle>
-            <ScrollText className="w-5 h-5" /> Trilha de auditoria
+            <ScrollText className="w-5 h-5" /> Auditoria
           </PageTitle>
           <p className="text-sm text-muted-foreground">
             Consulte todas as ações da sua organização com filtros avançados.

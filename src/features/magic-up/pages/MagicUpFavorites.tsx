@@ -72,7 +72,7 @@ const MagicUpFavorites = () => {
           <div className="flex items-center gap-2">
             <Heart className="w-4 h-4 text-primary fill-current" />
 <PageTitle>
-              Favoritos Magic Up
+              Favoritos
             </PageTitle>
             <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
               {filtered.length} de {favCount}

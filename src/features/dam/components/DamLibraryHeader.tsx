@@ -93,7 +93,7 @@ export function DamLibraryHeader({
         <div className="min-w-0">
 <PageTitle>
             <FolderArchive className="w-6 h-6 shrink-0" />
-            Biblioteca de arquivos
+            Biblioteca (DAM)
           </PageTitle>
           <p className="text-sm text-muted-foreground">
             Logos, artes, fotos e mockups da organização

@@ -362,7 +362,7 @@ export default function DamPreviewPage() {
             </div>
             <div>
 <PageTitle>
-                Pré-visualização
+                Preview de Assets
               </PageTitle>
               <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Navegue e compare assets

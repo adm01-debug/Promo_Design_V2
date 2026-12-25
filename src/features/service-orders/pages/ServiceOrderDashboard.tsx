@@ -107,7 +107,7 @@ const ServiceOrderDashboard = () => {
       <div>
 <PageTitle>
           <BarChart3 className="w-5 h-5 text-primary" />
-          Dashboard — Ordens de Serviço
+          Dashboard OS
         </PageTitle>
         {!semDados && (
           <p className="text-xs text-muted-foreground mt-1">
