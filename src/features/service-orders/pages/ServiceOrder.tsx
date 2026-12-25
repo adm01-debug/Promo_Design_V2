@@ -588,7 +588,7 @@ const ServiceOrder = () => {
             {/* OS Info */}
             <section className="bg-card rounded-xl border border-border p-6">
               <SectionTitle icon={FileText} title="Informações da OS" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <FormField id="os-n-da-os" label="Nº da OS">
                   <Input
                     id="os-n-da-os"
@@ -671,7 +671,7 @@ const ServiceOrder = () => {
 
             {/* Product */}
             <section className="bg-card rounded-xl border border-border p-6">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <SectionTitle icon={Package} title="Dados do Produto" />
                 <ProductPicker
                   value={{
@@ -831,7 +831,7 @@ const ServiceOrder = () => {
             {/* Production */}
             <section className="bg-card rounded-xl border border-border p-6">
               <SectionTitle icon={Hash} title="Produção" />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <FormField
                   id="os-quantidade-pe-as"
                   label="Quantidade (peças)"
@@ -924,26 +924,9 @@ const ServiceOrder = () => {
 
             {editId && <StatusHistoryPanel serviceOrderId={editId} />}
 
-            <div className="flex flex-col sm:flex-row gap-3 pb-10">
-              <Button size="lg" className="flex-1 gap-2" onClick={handleSave} disabled={saved}>
-                <CheckCircle2 className="w-4 h-4 shrink-0" />{" "}
-                {saved ? "OS Salva ✓" : "Salvar Ordem de Serviço"}
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                className="flex-1 gap-2"
-                onClick={handlePreviewPdf}
-              >
-                <Eye className="w-4 h-4 shrink-0" /> Pré-visualizar PDF
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="flex-1 gap-2"
-                onClick={handleDownloadPdf}
-              >
-                <Download className="w-4 h-4 shrink-0" /> Pré-visualizar e baixar
+            <div className="flex justify-end pb-6">
+              <Button className="gap-2" onClick={handleSave} disabled={saved}>
+                <CheckCircle2 className="w-4 h-4 shrink-0" /> {saved ? "Salvo" : "Salvar"}
               </Button>
             </div>
           </motion.div>
