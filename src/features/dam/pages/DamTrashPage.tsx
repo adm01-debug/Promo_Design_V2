@@ -94,7 +94,7 @@ export default function DamTrashPage() {
     try {
       const purged = await purgeMany.mutateAsync(
         Array.from(selectedIds),
-        { onError: (e) => mensagemErro(err, "excluir arquivos") },
+        { onError: (err) => mensagemErro(err, "excluir arquivos") },
       );
       toast.success(`${plural(purged, "arquivo excluídos")} definitivamente`);
       setSelectedIds(new Set());

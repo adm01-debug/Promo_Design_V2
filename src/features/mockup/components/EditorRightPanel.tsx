@@ -642,7 +642,7 @@ const EditorRightPanel = () => {
         </div>
           <FormField id="editor-superficie" label="Superfície">
           <div className="mt-2 grid grid-cols-2 gap-1">
-            {SURFACE_PRESETS.map((preset) => (
+            {PERSPECTIVE_PRESETS.map((preset) => (
               <Button
                 variant="outline"
                 size="xs"
