@@ -510,7 +510,7 @@ export default function BrandGuidelinesPage() {
       toast.success("Brand kit exportado", { id: tId });
     } catch (err) {
       console.error(err);
-      toast.error("Falha ao gerar PDF", { id: tId });
+      toast.error("Não foi possível gerar o PDF. Tente novamente.", { id: tId });
     } finally {
       setIsExporting(false);
     }

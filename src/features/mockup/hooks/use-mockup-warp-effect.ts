@@ -99,7 +99,7 @@ export function useMockupWarpEffect({
             return null;
           });
           setIsWarping(false);
-          toast.error("Erro ao processar deformação da logo. Tente simplificar a escala.");
+          toast.error("Não foi possível aplicar a deformação. Simplifique a escala e tente novamente.");
         }
       }
     };

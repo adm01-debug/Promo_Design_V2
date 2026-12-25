@@ -43,7 +43,7 @@ export function useRequeueOsWebhook() {
     },
     onError: (error: Error) => {
       const known = Object.entries(ERROR_MESSAGES).find(([code]) => error.message.includes(code));
-      toast.error("Falha ao reprocessar", {
+      toast.error("Não foi possível reprocessar o envio. Tente novamente.", {
         description: known?.[1] ?? "Não foi possível reprocessar o evento.",
       });
     },

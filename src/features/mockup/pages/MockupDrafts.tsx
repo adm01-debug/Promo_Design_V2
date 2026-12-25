@@ -44,7 +44,7 @@ const MockupDrafts = () => {
       await deleteDraft(deleteId);
       toast.success("Rascunho excluído!");
     } catch {
-      toast.error("Erro ao excluir rascunho.");
+      toast.error("Não foi possível excluir o rascunho. Tente novamente.");
     }
     setDeleteId(null);
   };
@@ -54,7 +54,7 @@ const MockupDrafts = () => {
       await setTemplate(d.id, !d.isTemplate);
       toast.success(d.isTemplate ? "Removido dos templates." : "Promovido a template!");
     } catch {
-      toast.error("Erro ao atualizar template.");
+      toast.error("Não foi possível atualizar o modelo. Tente novamente.");
     }
   };
 

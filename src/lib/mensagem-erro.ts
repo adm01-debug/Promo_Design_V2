@@ -22,6 +22,8 @@ export function mensagemErro(erro: unknown, acao: string): string {
   if (erro instanceof ErroAviso) return erro.message;
 
   if (erro instanceof Error) {
+    const prefixo = (erro as { mensagemPublica?: string }).mensagemPublica;
+    if (prefixo) return prefixo;
     if (SEM_CONEXAO.test(erro.message)) {
       return "Sem conexão. Confira a internet e tente novamente.";
     }

@@ -211,7 +211,7 @@ const ServiceOrderList = () => {
       toast.success(`OS ${osNumber} duplicada com sucesso!`);
       navigate(`/mockup/service-order?edit=${newOrder.id}`);
     } catch {
-      toast.error("Erro ao duplicar OS");
+      toast.error("Não foi possível duplicar a OS. Tente novamente.");
     }
   };
 

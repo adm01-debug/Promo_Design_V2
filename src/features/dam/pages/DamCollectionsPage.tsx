@@ -119,7 +119,7 @@ export default function DamCollectionsPage() {
       toast.success(`Coleção “${name}” excluída`);
       if (selectedId === id) setSelectedId(null);
     } catch {
-      toast.error("Falha ao excluir coleção");
+      toast.error("Não foi possível excluir a coleção. Tente novamente.");
     }
   };
 
@@ -134,7 +134,7 @@ export default function DamCollectionsPage() {
         toast.success(`Adicionado a "${selected?.name}"`);
       }
     } catch {
-      toast.error("Falha ao atualizar coleção");
+      toast.error("Não foi possível atualizar a coleção. Tente novamente.");
     }
   };
 

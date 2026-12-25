@@ -339,7 +339,7 @@ const ServiceOrder = () => {
         }
       } catch (err) {
         ErrorLogger.error("Art upload failed", err);
-        toast.error("Erro ao enviar a arte.");
+        toast.error("Não foi possível enviar a arte. Tente novamente.");
       } finally {
         setUploading(false);
       }

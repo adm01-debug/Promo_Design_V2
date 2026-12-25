@@ -155,7 +155,7 @@ const ClientApprovalPage = () => {
       }
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body.error ?? "Erro ao registrar sua resposta");
+        toast.error(body.error ?? "Não foi possível registrar sua resposta. Tente novamente.");
         return;
       }
       toast.success(
@@ -165,7 +165,7 @@ const ClientApprovalPage = () => {
       );
       reload();
     } catch {
-      toast.error("Erro de conexão. Tente novamente.");
+      toast.error("Sem conexão. Confira a internet e tente novamente.");
     } finally {
       setSubmitting(null);
     }
