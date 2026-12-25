@@ -10,7 +10,7 @@ import { useMagicUpJobs, useMagicUpStyles, DEFAULT_STYLE_OPTIONS } from "@/featu
 import MagicUpLeftPanel from "@/features/magic-up/components/MagicUpLeftPanel";
 import MagicUpProductPickerModal from "@/features/magic-up/components/MagicUpProductPickerModal";
 import MagicUpResultsGrid from "@/features/magic-up/components/MagicUpResultsGrid";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import ErrorState from "@/components/ErrorState";
 import { Textarea } from "@/components/ui/textarea";
 import { FilterChip } from "@/components/FilterChip";
 import { buildSmartPrompt } from "@/features/magic-up/lib/prompt-builder";
@@ -23,7 +23,7 @@ const MagicUpGenerate = () => {
     jobs,
     isLoading: jobsLoading,
     isError: jobsError,
-    error: jobsErrorObj,
+    refetch: refetchJobs,
   } = useMagicUpJobs();
   const { styles: customStyles } = useMagicUpStyles();
   const navigate = useNavigate();
@@ -35,7 +35,12 @@ const MagicUpGenerate = () => {
   const [productSearch, setProductSearch] = useState("");
   const [productPage, setProductPage] = useState(0);
 
-  const { data: productsData, isLoading: productsLoading } = useProducts({
+  const {
+    data: productsData,
+    isLoading: productsLoading,
+    isError: productsError,
+    refetch: refetchProducts,
+  } = useProducts({
     search: productSearch,
     page: productPage,
     pageSize: 12,
@@ -166,17 +171,6 @@ const MagicUpGenerate = () => {
         />
 
         <div className="flex-1 flex flex-col">
-          {jobsError && (
-            <Alert variant="destructive" className="mb-4">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <AlertTitle>Erro ao carregar a fila</AlertTitle>
-              <AlertDescription>
-                {jobsErrorObj instanceof Error
-                  ? jobsErrorObj.message
-                  : "Não foi possível consultar os jobs de geração."}
-              </AlertDescription>
-            </Alert>
-          )}
           {/* Prompt input */}
           <div className="p-4 border-b border-border">
             <div className="flex gap-3">
@@ -315,12 +309,19 @@ const MagicUpGenerate = () => {
           </AnimatePresence>
 
           <div className="flex-1 overflow-auto p-4">
-            <MagicUpResultsGrid
-              jobs={jobs}
-              jobsLoading={jobsLoading}
-              selectedProduct={selectedProduct}
-              onOpenProductPicker={() => setShowProductPicker(true)}
-            />
+            {jobsError ? (
+              <ErrorState
+                title="Não foi possível carregar a fila de gerações"
+                onRetry={() => void refetchJobs()}
+              />
+            ) : (
+              <MagicUpResultsGrid
+                jobs={jobs}
+                jobsLoading={jobsLoading}
+                selectedProduct={selectedProduct}
+                onOpenProductPicker={() => setShowProductPicker(true)}
+              />
+            )}
           </div>
         </div>
       </div>
@@ -330,6 +331,8 @@ const MagicUpGenerate = () => {
         onClose={() => setShowProductPicker(false)}
         products={products}
         productsLoading={productsLoading}
+        productsError={productsError}
+        onRetryProducts={() => void refetchProducts()}
         productSearch={productSearch}
         setProductSearch={setProductSearch}
         productPage={productPage}

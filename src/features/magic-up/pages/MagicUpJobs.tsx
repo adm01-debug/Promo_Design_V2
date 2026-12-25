@@ -148,7 +148,6 @@ const MagicUpJobs = () => {
             title="Não foi possível carregar a fila"
             onRetry={() => void refetch()}
           />
-
         ) : filtered.length === 0 ? (
           jobs.length === 0 ? (
             <EmptyState

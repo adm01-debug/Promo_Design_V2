@@ -228,11 +228,7 @@ const MagicUpStyles = () => {
             <Loader2 className="w-4 h-4 animate-spin" /> Carregando estilos...
           </div>
         ) : isError ? (
-          <ErrorState
-            title="Não foi possível carregar os estilos"
-            onRetry={() => void refetch()}
-          />
-
+          <ErrorState title="Não foi possível carregar os estilos" onRetry={() => void refetch()} />
         ) : styles.length === 0 ? (
           <EmptyState
             icon={Palette}
