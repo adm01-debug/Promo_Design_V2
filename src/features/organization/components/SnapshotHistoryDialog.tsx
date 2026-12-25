@@ -270,7 +270,7 @@ export function SnapshotHistoryDialog() {
               Nenhum snapshot encontrado para os filtros atuais.
             </p>
           ) : (
-            <Table>
+            <Table containerClassName="max-h-none overflow-visible">
               <TableHeader>
                 <TableRow>
                   <TableHead className="text-caption uppercase">Capturado em</TableHead>
