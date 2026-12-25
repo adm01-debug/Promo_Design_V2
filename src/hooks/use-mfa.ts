@@ -76,13 +76,18 @@ export function useMfa() {
       if (error) throw error;
     },
     onSuccess: async () => {
-      toast.success("Segundo fator verificado — sessão em AAL2");
+      toast.success("Verificação em duas etapas confirmada");
       setEnrollment(null);
       // Recarrega a sessão para o contexto ler o novo `aal` do JWT.
       await supabase.auth.refreshSession();
       qc.invalidateQueries();
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "confirmar o código")),
+    onError: (e: Error) =>
+      toast.error(
+        (e as { code?: string }).code === "invalid_code"
+          ? "Código incorreto. Confira no aplicativo e tente novamente."
+          : mensagemErro(e, "confirmar o código"),
+      ),
   });
 
   const unenroll = useMutation({
@@ -97,7 +102,7 @@ export function useMfa() {
       if (unenrollError) throw unenrollError;
     },
     onSuccess: async () => {
-      toast.success("2FA desativado");
+      toast.success("Verificação em duas etapas desativada");
       setEnrollment(null);
       setPendingFactorId(null);
       await supabase.auth.refreshSession();
