@@ -589,12 +589,11 @@ export default function BrandGuidelinesPage() {
         <Card className="p-6 border-dashed text-center text-muted-foreground">
           <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary" />
           <p className="text-sm">
-          <p className="text-sm">
             Nenhuma brand guideline salva ainda. Preencha os campos abaixo e clique em
             <span className="font-semibold"> Salvar</span> para criar.
           </p>
         </Card>
-      )}
+      ) : null}
 
       <Card className="p-4">
         <h3 className="font-semibold mb-3">Logo principal</h3>
