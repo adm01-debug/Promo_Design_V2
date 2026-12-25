@@ -417,7 +417,7 @@ const MENSAGEM_ENTRADA: Record<string, string> = {
   over_request_rate_limit: "Muitas tentativas. Aguarde um minuto.",
 };
 
-function mensagemErroLogin(error: unknown, modo: AuthMode): string {
+function mensagemErroLogin(error: unknown, modo: AuthMode | "mfa"): string {
   const padrao =
     modo === "forgot"
       ? "Não foi possível enviar o link. Tente novamente."
