@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 import { checkOrderEdit, OrderEditError, type OrderEditViolation } from "../lib/order-edit-guard";
+import { ErroAviso } from "@/lib/mensagem-erro";
 
 /**
  * Telemetria de conformidade: registra tentativas bloqueadas pela guarda de edição.
@@ -377,9 +378,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
 
       if (error) throw error;
       if (!data || data.length === 0) {
-        throw new Error(
-          "Conflito de concorrência: A ordem de serviço foi alterada por outro usuário. Por favor, recarregue a página.",
-        );
+        throw new ErroAviso("Esta OS foi alterada por outra pessoa. Recarregue a página.");
       }
     },
     onSuccess: invalidate,
@@ -420,8 +419,8 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
     async (id: string, newStatus: OsStatus) => {
       const order = orders.find((o) => o.id === id);
       if (order && !canTransition(order.status, newStatus)) {
-        throw new Error(
-          `Transição inválida: ${STATUS_CONFIG[order.status].label} → ${STATUS_CONFIG[newStatus].label}`,
+        throw new ErroAviso(
+          `Não é possível mudar de ${STATUS_CONFIG[order.status].label} para ${STATUS_CONFIG[newStatus].label}.`,
         );
       }
       await updateOrder(id, { status: newStatus });

@@ -1,6 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
-import { AlertTriangle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ErrorState from "@/components/ErrorState";
 import { ErrorLogger } from "@/lib/error-logger";
 
 interface Props {
@@ -41,33 +41,26 @@ class RouteErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex flex-col items-center justify-center min-h-[80vh] gap-6 p-6">
-          <div className="w-20 h-20 rounded-lg bg-destructive/10 flex items-center justify-center animate-pulse">
-            <AlertTriangle className="w-10 h-10 text-destructive" />
-          </div>
-          <div className="text-center space-y-2">
-            <h2 className="text-section font-display font-semibold text-foreground">
-              Ops! Algo saiu do roteiro.
-            </h2>
-            <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
-              {this.state.error?.message || "Ocorreu um erro inesperado ao processar esta página."}
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3 w-full max-w-xs">
-            <Button onClick={this.handleRetry} className="flex-1 gap-2 shadow-card">
-              <RefreshCw className="w-4 h-4 shrink-0" /> Tentar novamente
-            </Button>
-            <Button
-              onClick={this.handleHardReset}
-              variant="outline"
-              className="flex-1 gap-2 border-destructive/20 text-destructive hover:bg-destructive/5"
-            >
-              Limpar Cache
-            </Button>
-          </div>
-          <p className="text-caption text-muted-foreground font-mono mt-4">
-            Código do erro: {this.state.error?.name || "UnknownError"}
-          </p>
+        <div className="flex flex-col items-center gap-4">
+          <ErrorState
+            size="page"
+            title="Não foi possível abrir esta página"
+            description="Um erro inesperado interrompeu esta tela."
+            onRetry={this.handleRetry}
+            retrySize="lg"
+          />
+          <Button
+            onClick={this.handleHardReset}
+            variant="outline"
+            size="sm"
+            className="border-destructive/20 text-destructive hover:bg-destructive/5"
+          >
+            Limpar dados deste navegador e recarregar
+          </Button>
+          <details className="max-w-md text-center text-caption text-muted-foreground">
+            <summary>Detalhe para o suporte</summary>
+            <p className="mt-1 break-words font-mono">{this.state.error?.message}</p>
+          </details>
         </div>
       );
     }

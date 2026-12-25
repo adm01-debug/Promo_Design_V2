@@ -26,7 +26,7 @@ export function useAssetDetailActions(
       await navigator.clipboard.writeText(url);
       toast.success("URL copiada");
     } catch {
-      toast.error("Erro ao copiar URL");
+      toast.error("Não foi possível copiar o link. Tente novamente.");
     }
   };
 

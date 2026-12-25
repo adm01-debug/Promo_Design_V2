@@ -83,7 +83,7 @@ export function ReplicationStatusPanel() {
       );
       qc.invalidateQueries({ queryKey: ["admin-maintenance", "replication_status"] });
     } catch (e) {
-      toast.error(`Falha ao verificar slots: ${(e as Error).message}`);
+      toast.error(mensagemErro(e, "verificar a replicação"));
     } finally {
       setChecking(false);
     }

@@ -77,7 +77,7 @@ export default function DamTrashPage() {
       toast.success(plural(selectedIds.size, "arquivo restaurado", "arquivos restaurados"));
       setSelectedIds(new Set());
     } catch {
-      toast.error("Falha ao restaurar. Tente novamente.");
+      toast.error("Não foi possível restaurar. Tente novamente.");
     }
   };
 
@@ -95,7 +95,7 @@ export default function DamTrashPage() {
       toast.success(`${plural(purged, "arquivo excluídos")} definitivamente`);
       setSelectedIds(new Set());
     } catch {
-      toast.error("Falha ao excluir definitivamente. Tente novamente.");
+      toast.error("Não foi possível excluir. Tente novamente.");
     }
   };
 

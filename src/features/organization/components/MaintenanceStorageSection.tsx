@@ -74,7 +74,7 @@ export function MaintenanceStorageSection() {
       qc.invalidateQueries({ queryKey: ["maintenance-table-sizes"] });
       qc.invalidateQueries({ queryKey: ["maintenance-size-history", 90] });
     },
-    onError: (e: Error) => toast.error(`Falha no snapshot: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "gerar o snapshot")),
   });
 
   const tables = sizesQuery.data?.tables ?? [];

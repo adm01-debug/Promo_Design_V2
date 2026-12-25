@@ -120,7 +120,7 @@ const CharacterStudio = () => {
       URL.revokeObjectURL(url);
       toast.success("Foto do personagem exportada");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível gerar a foto");
+      toast.error(mensagemErro(err, "gerar a foto"));
     }
   };
 

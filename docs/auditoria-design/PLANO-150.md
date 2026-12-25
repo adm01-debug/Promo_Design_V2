@@ -1937,7 +1937,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 3 (as 3 validações de campo já escritas em português). Em /auth, a 375 e 1366 px, senha errada deixa “E-mail ou senha incorretos.” fixo acima de Entrar. Com um erro forçado dentro de uma tela, a página não contém “Cannot read” nem “TypeError” com o detalhe fechado. `rg 'title: "Erro"' src` devolve 0 linhas. Em /integrations, nenhum texto visível tem palavra em maiúsculas com sublinhado. Comando: `rg -n '\.message' src --glob '*.ts' --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' | rg 'toast|description|setError' | wc -l` devolve hoje `64` e deve devolver `3`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E029, E074, E108
-- Status: [ ]
+- Status: [x]
 
 <a id="e118"></a>
 

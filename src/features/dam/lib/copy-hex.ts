@@ -17,7 +17,7 @@ export async function copyHexToClipboard(rawHex: string): Promise<boolean> {
     toast.success(`Copiado ${normalized}`);
     return true;
   } catch {
-    toast.error("Falha ao copiar para a área de transferência");
+    toast.error("Não foi possível copiar a cor. Tente novamente.");
     return false;
   }
 }

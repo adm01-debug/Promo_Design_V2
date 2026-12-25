@@ -130,7 +130,7 @@ const VideoCinema = () => {
       URL.revokeObjectURL(url);
       toast.success("Frame exportado em PNG");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível exportar o frame");
+      toast.error(mensagemErro(err, "exportar o quadro"));
     }
   };
 

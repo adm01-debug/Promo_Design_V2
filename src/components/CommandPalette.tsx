@@ -116,7 +116,7 @@ const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPalettePr
       .like("mime_type", "image/%")
       .limit(100);
     if (error) {
-      toast.error("Falha ao listar assets pendentes");
+      toast.error("Não foi possível carregar os arquivos pendentes. Tente novamente.");
       return;
     }
     const pending = (data ?? []) as { id: string; file_path: string; mime_type: string | null }[];

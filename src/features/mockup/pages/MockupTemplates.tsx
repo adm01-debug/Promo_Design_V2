@@ -48,7 +48,7 @@ const MockupTemplates = () => {
       await deleteDraft(deleteId);
       toast.success("Template excluído!");
     } catch {
-      toast.error("Erro ao excluir template.");
+      toast.error("Não foi possível excluir o modelo. Tente novamente.");
     }
     setDeleteId(null);
   };
@@ -69,7 +69,7 @@ const MockupTemplates = () => {
       toast.success("Cópia criada em seus rascunhos.");
       navigate("/mockup/drafts");
     } catch {
-      toast.error("Erro ao clonar template.");
+      toast.error("Não foi possível duplicar o modelo. Tente novamente.");
     }
   };
 

@@ -33,7 +33,7 @@ const ResetPassword = () => {
     } catch (error: unknown) {
       const raw = error instanceof Error ? error.message : "";
       const lower = raw.toLowerCase();
-      let description = raw || "Não foi possível redefinir a senha.";
+      let description = "Não foi possível trocar a senha. Tente novamente.";
       if (
         lower.includes("pwned") ||
         lower.includes("compromised") ||
@@ -87,8 +87,12 @@ const ResetPassword = () => {
                     className="pl-10"
                     required
                     minLength={10}
+                    aria-describedby="regra-senha"
                   />
                 </div>
+                <p id="regra-senha" className="text-caption text-muted-foreground">
+                  Use pelo menos 10 caracteres. Letra maiúscula, número e símbolo deixam a senha mais forte.
+                </p>
                 <PasswordStrength password={password} />
               </div>
               <Button

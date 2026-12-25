@@ -39,13 +39,18 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         code,
       });
 
-      if (verify.error) throw verify.error;
+      if (verify.error) {
+        toast.error("Código incorreto. Confira no aplicativo e tente novamente.");
+        setError("Código incorreto. Confira no aplicativo e tente novamente.");
+        setCode("");
+        return;
+      }
 
-      toast.success("Sucesso", { description: "Autenticação MFA concluída." });
+      toast.success("Verificação concluída", { description: "Sua identidade foi confirmada." });
       onSuccess();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Erro desconhecido";
-      setError(message || "Código inválido. Tente novamente.");
+      ErrorLogger.error("Falha ao verificar código MFA", err);
+      setError("Não foi possível verificar o código. Tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -85,7 +90,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         </div>
 
         {error && (
-          <p className="text-xs text-destructive text-center font-medium animate-in fade-in slide-in-from-top-1">
+          <p role="alert" className="text-body text-destructive text-center">
             {error}
           </p>
         )}

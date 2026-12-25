@@ -79,7 +79,7 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                       await refetch();
                       toast.success(`Adicionado a "${c.name}"`);
                     } catch {
-                      toast.error("Falha ao adicionar à coleção");
+                      toast.error("Não foi possível adicionar à coleção. Tente novamente.");
                     } finally {
                       setBusyId(null);
                     }

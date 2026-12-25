@@ -58,7 +58,7 @@ export function useMfa() {
       setEnrollment(data);
       setPendingFactorId(data.factorId);
     },
-    onError: (e: Error) => toast.error(`Falha ao iniciar enrollment: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "começar a verificação em duas etapas")),
   });
 
   const verify = useMutation({
@@ -76,13 +76,18 @@ export function useMfa() {
       if (error) throw error;
     },
     onSuccess: async () => {
-      toast.success("Segundo fator verificado — sessão em AAL2");
+      toast.success("Verificação em duas etapas confirmada");
       setEnrollment(null);
       // Recarrega a sessão para o contexto ler o novo `aal` do JWT.
       await supabase.auth.refreshSession();
       qc.invalidateQueries();
     },
-    onError: (e: Error) => toast.error(`Código inválido: ${e.message}`),
+    onError: (e: Error) =>
+      toast.error(
+        (e as { code?: string }).code === "invalid_code"
+          ? "Código incorreto. Confira no aplicativo e tente novamente."
+          : mensagemErro(e, "confirmar o código"),
+      ),
   });
 
   const unenroll = useMutation({
@@ -97,13 +102,13 @@ export function useMfa() {
       if (unenrollError) throw unenrollError;
     },
     onSuccess: async () => {
-      toast.success("2FA desativado");
+      toast.success("Verificação em duas etapas desativada");
       setEnrollment(null);
       setPendingFactorId(null);
       await supabase.auth.refreshSession();
       qc.invalidateQueries();
     },
-    onError: (e: Error) => toast.error(`Falha ao desativar: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "desativar a verificação em duas etapas")),
   });
 
   return {

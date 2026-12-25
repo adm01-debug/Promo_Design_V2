@@ -82,7 +82,7 @@ export function useMaintenanceData() {
       qc.invalidateQueries({ queryKey: ["maintenance-history"] });
       qc.invalidateQueries({ queryKey: ["maintenance-table-sizes"] });
     },
-    onError: (e: Error) => toast.error(`Falha na limpeza: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "limpar os dados antigos")),
   });
 
   const stats = statsQuery.data?.stats;
