@@ -19,6 +19,7 @@ import {
   Share2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { ErrorLogger } from "@/lib/error-logger";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
@@ -94,7 +95,8 @@ const VIRTUAL_CANVAS_SIZE = 800;
 const MockupEditor = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { saveDraft, isSaving } = useMockupDrafts();
+  const { saveDraft } = useMockupDrafts();
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const isMobile = useIsMobile();
 
   const draftId = searchParams.get("id") || searchParams.get("edit");
@@ -445,6 +447,7 @@ const MockupEditor = () => {
     if (!logoPreview) return;
 
     const timer = setTimeout(async () => {
+      setSaveState("saving");
       try {
         await saveDraft({
           id: draftId || undefined,
@@ -464,8 +467,11 @@ const MockupEditor = () => {
             selectedClientId,
           },
         });
+        setSaveState("saved");
       } catch (error) {
-        console.error("Auto-save failed:", error);
+        setSaveState("error");
+        ErrorLogger.error("Auto-save failed", error);
+        toast.error("Não foi possível salvar o rascunho.");
       }
     }, 2000); // 2s debounce
 
@@ -546,6 +552,7 @@ const MockupEditor = () => {
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <EditorTopBar
         productName={productName}
+        saveState={saveState}
         allApproved={allApproved}
         onExportPdf={handleExportPdf}
         onExportPng={handleExportPng}
@@ -559,7 +566,6 @@ const MockupEditor = () => {
         }}
         onTogglePanel={() => setShowRightPanel(!showRightPanel)}
         isExporting={isExporting}
-        isSaving={isSaving}
         isCreatingApproval={isCreatingApproval}
       />
 
