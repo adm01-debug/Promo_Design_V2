@@ -19,8 +19,6 @@ import {
   MessageSquare,
   Image as ImageIcon,
   CheckCircle2,
-  Eye,
-  Download,
   ChevronLeft,
 } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
