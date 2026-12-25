@@ -198,6 +198,7 @@ const MagicUpGenerate = () => {
                     size="sm"
                     onClick={handleGenerateBatch}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
+                    aria-describedby={!prompt.trim() && !smartPrompt ? "motivo-gerar" : undefined}
                   >
                     <Layers className="w-4.5 h-4.5" /> Gerar lote
                   </Button>
@@ -206,10 +207,19 @@ const MagicUpGenerate = () => {
                     className=""
                     onClick={handleGenerate}
                     disabled={enqueueBatch.isPending || (!prompt.trim() && !smartPrompt)}
+                    aria-describedby={!prompt.trim() && !smartPrompt ? "motivo-gerar" : undefined}
                   >
                     <Send className="w-4.5 h-4.5" /> Gerar
                   </Button>
                 </div>
+                {!prompt.trim() && !smartPrompt && (
+                  <p
+                    id="motivo-gerar"
+                    className="text-caption text-muted-foreground text-right mt-1"
+                  >
+                    Escreva um prompt ou escolha um produto para gerar.
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex gap-2 mt-3 flex-wrap">
