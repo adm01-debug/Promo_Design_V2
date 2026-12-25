@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ArrowLeft, Copy, ExternalLink, ScrollText, AlertCircle, ChevronDown } from "lucide-react";
+import ErrorState from "@/components/ErrorState";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -121,7 +122,7 @@ const AuditEventDetailPage = () => {
   const navigate = useNavigate();
   const [onlyChanged, setOnlyChanged] = useState(false);
 
-  const { data: event, isLoading, isError, error } = useAuditEvent(eventId);
+  const { data: event, isLoading, isError, error, refetch } = useAuditEvent(eventId);
   const { currentOrgId } = useOrganizations();
   const { members } = useOrgMembers(currentOrgId);
   const { data: history = [] } = useAuditRecordHistory(event?.table_name, event?.record_id);
@@ -149,29 +150,48 @@ const AuditEventDetailPage = () => {
   }
 
   if (isError || !event) {
+    if ((error as Error | undefined)?.message === "Evento não encontrado") {
+      return (
+        <div className="container mx-auto p-6">
+          <Card className="max-w-xl mx-auto">
+            <CardContent className="p-8 flex flex-col items-center text-center gap-4">
+              <AlertCircle className="h-12 w-12 text-destructive" />
+              <div>
+                <h2 className="text-section font-semibold">Evento não encontrado</h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  O evento não existe ou você não tem permissão para visualizá-lo.
+                </p>
+              </div>
+              <Button asChild>
+                <Link to="/audit">
+                  <ArrowLeft className="h-4 w-4 shrink-0" />
+                  Voltar para auditoria
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      );
+    }
     return (
-      <div className="container mx-auto p-6">
-        <Card className="max-w-xl mx-auto">
-          <CardContent className="p-8 flex flex-col items-center text-center gap-4">
-            <AlertCircle className="h-12 w-12 text-destructive" />
-            <div>
-              <h2 className="text-section font-semibold">Evento não encontrado</h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                {(error as Error | undefined)?.message ??
-                  "O evento não existe ou você não tem permissão para visualizá-lo."}
-              </p>
-            </div>
-            <Button asChild>
-              <Link to="/audit">
-                <ArrowLeft className="h-4 w-4 shrink-0" />
-                Voltar para auditoria
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="container mx-auto p-6 space-y-4">
+        <ErrorState
+          size="page"
+          title="Não foi possível abrir o evento"
+          onRetry={() => void refetch()}
+        />
+        <div className="flex justify-center">
+          <Button asChild variant="outline">
+            <Link to="/audit">
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              Voltar para auditoria
+            </Link>
+          </Button>
+        </div>
       </div>
     );
   }
+
 
   return (
     <div className="container mx-auto p-6 space-y-4">
