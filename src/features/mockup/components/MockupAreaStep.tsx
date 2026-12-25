@@ -197,6 +197,12 @@ const MockupAreaStep = ({
         {MOCKUP_TEMPLATES.map((t) => (
           <Button
             key={t.id}
+            aria-pressed={selectedTemplate === t.id}
+            className={`h-auto flex-col items-stretch p-3 rounded-xl border-2 text-left ${
+              selectedTemplate === t.id ? "border-primary bg-primary/10" : "border-border"
+            }`}
+            onClick={() => {
+              const area: DbPrintAreaTechnique = {
                 id: `tpl-${t.id}`,
                 product_id: selectedProduct.id,
                 tabela_preco_id: "",
