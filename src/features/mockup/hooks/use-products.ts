@@ -427,7 +427,9 @@ async function fetchProductsWithFallback(opts: {
       err instanceof Error ? err.message : err,
     );
     if (!CATALOG_PLACEHOLDER_ENABLED) {
-      throw new Error(`Catálogo indisponível: ${err instanceof Error ? err.message : String(err)}`, { cause: err });
+      const causa = new Error(`Catálogo indisponível: ${err instanceof Error ? err.message : String(err)}`);
+      (causa as Error & { cause?: unknown }).cause = err;
+      throw causa;
     }
     if (typeof window !== "undefined") sessionStorage.setItem(cacheKey, "1");
     return fallbackToMain(opts);
