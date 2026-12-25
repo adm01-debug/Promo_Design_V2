@@ -10,7 +10,6 @@ import {
   RotateCcw,
   Layers,
   ImageIcon,
-  AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
