@@ -271,7 +271,6 @@ const MagicUpStyles = () => {
                       <span className="sr-only">Editar {style.name}</span>
                     </Button>
                     <Button
-  variant="ghost"
                       variant="ghost"
                       size="icon-sm"
                       className="text-destructive hover:bg-destructive/10 hover:text-destructive"

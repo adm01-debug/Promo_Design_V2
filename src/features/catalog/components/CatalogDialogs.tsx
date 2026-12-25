@@ -199,7 +199,6 @@ export const CategoryDialog = ({
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button
-  variant="ghost"
                     variant="ghost"
                     size="icon-sm"
                     className="text-destructive hover:bg-destructive/10 hover:text-destructive"
