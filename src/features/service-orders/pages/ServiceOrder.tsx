@@ -919,6 +919,8 @@ const ServiceOrder = () => {
             <section className="bg-card rounded-xl border border-border p-6">
               <SectionTitle icon={MessageSquare} title="Observações Técnicas" />
               <Textarea
+                id="os-observacoes"
+                aria-label="Observações"
                 placeholder="Informações adicionais sobre acabamento, embalagem, tratamento de cores, cuidados especiais..."
                 rows={4}
                 value={form.observations}
