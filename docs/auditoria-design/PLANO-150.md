@@ -1517,7 +1517,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/history a 1366x768 a primeira imagem começa até y 410 e a primeira fileira de 4 aparece inteira; em 375x812 a primeira imagem começa até y 480; com imagens de um só estilo o gráfico de gerações ocupa a largura toda. Comando: `grep -c 'height={120}' src/features/magic-up/pages/MagicUpHistory.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E069
-- Status: [ ]
+- Status: [x]
 
 <a id="e092"></a>
 
