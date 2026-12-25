@@ -109,50 +109,7 @@ const MockupAreaStep = ({
       {!printAreas || printAreas.length === 0 ? (
         <div className="p-4 rounded-xl bg-card border border-border text-center">
           <p className="text-sm text-muted-foreground mb-2">
-            Nenhuma área cadastrada. Use um modelo abaixo ou crie área manual.
-          </p>
-          <Button onClick={onManualArea}>Usar Área Manual →</Button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-          {printAreas.map((area) => (
-            <Button
-              key={area.id}
-              onClick={() => onSelectArea(area)}
-              aria-pressed={selectedArea?.id === area.id}
-              className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
-                selectedArea?.id === area.id
-                  ? "border-primary bg-primary/10"
-                  : "border-border hover:border-primary/40 bg-card"
-              }`}
-            >
-              <Palette
-                className={`w-5 h-5 mb-2 ${selectedArea?.id === area.id ? "text-primary" : "text-muted-foreground"}`}
-              />
-              <h4 className="text-sm font-semibold text-foreground">{area.location_name}</h4>
-              <p className="text-xs text-muted-foreground mt-1">
-                {area.max_width}×{area.max_height}cm · {area.shape}
-                {area.is_curved && " · Curvo"}
-              </p>
-              {area.tecnica_nome && (
-                <p className="text-caption text-primary mt-1 truncate" title={area.tecnica_nome}>
-                  {area.tecnica_nome}
-                </p>
-              )}
-            </Button>
-          ))}
-        </div>
-      )}
-    </div>
-
-    <div className="mb-6">
-      <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
-        Áreas de Personalização do Produto
-      </h3>
-      {!printAreas || printAreas.length === 0 ? (
-        <div className="p-4 rounded-xl bg-card border border-border text-center">
-          <p className="text-sm text-muted-foreground mb-2">
-            Nenhuma área cadastrada. Use um modelo abaixo ou crie área manual.
+            Nenhuma área cadastrada. Use um modelo abaixo ou crie uma área manual.
           </p>
           <Button onClick={onManualArea}>Usar Área Manual →</Button>
         </div>
@@ -196,6 +153,7 @@ const MockupAreaStep = ({
         {MOCKUP_TEMPLATES.map((t) => (
           <Button
             key={t.id}
+            onClick={() => onSelectTemplate(t.id, t.area)}
             aria-pressed={selectedTemplate === t.id}
             className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               selectedTemplate === t.id
