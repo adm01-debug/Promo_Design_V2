@@ -13,10 +13,10 @@ import AuthLeftPanel from "@/components/AuthLeftPanel";
 import MfaChallenge from "@/components/MfaChallenge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-import LoadingScreen from "@/components/LoadingScreen";
   isRememberDeviceEnabled,
   setRememberDevice,
 } from "@/integrations/supabase/session-storage";
+import LoadingScreen from "@/components/LoadingScreen";
 
 type AuthMode = "login" | "forgot";
 
