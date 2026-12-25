@@ -1325,7 +1325,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order e em ?edit= o topo tem 1 só botão cheio, Salvar; o rodapé tem 1 botão, Salvar, alinhado à direita; pré-visualizar, imprimir e baixar continuam funcionando pela barra. Comando: `grep -c 'size="lg"' src/features/service-orders/pages/ServiceOrder.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E060
-- Status: [ ]
+- Status: [x]
 
 <a id="e080"></a>
 
@@ -1357,7 +1357,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order a 1366 os 4 campos de Informações da OS ficam em 1 fileira e os 3 de Produção em outra, alinhados aos 3 interruptores; a distância entre título e primeiro campo é igual em todas as seções; o ícone do arquivo mede 20 px. Comando: `grep -c 'lg:grid-cols-4' src/features/service-orders/pages/ServiceOrder.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e082"></a>
 
