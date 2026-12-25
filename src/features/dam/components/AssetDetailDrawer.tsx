@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useAssets, type Asset } from "../hooks/use-assets";
 import { toast } from "sonner";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { formatBytes } from "@/lib/format";
 import { useOrganizations } from "@/hooks/use-organization";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -50,6 +51,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
   const { currentOrgId, can } = useOrganizations();
   const { archive, restore, remove, update, assets } = useAssets(currentOrgId);
   const { isFavorite, toggleFavorite } = useAssetFavorites(currentOrgId);
+  const askConfirm = useConfirm();
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   const [collectionDialogOpen, setCollectionDialogOpen] = useState(false);
 
@@ -313,7 +315,12 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                   variant="destructive"
                   size="sm"
                   onClick={async () => {
-                    if (!confirm("Excluir definitivamente este asset?")) return;
+                    const ok = await askConfirm({
+                      title: "Excluir definitivamente este asset?",
+                      description: "O arquivo sai do storage. Esta ação não pode ser desfeita.",
+                      confirmLabel: "Excluir",
+                    });
+                    if (!ok) return;
                     await remove.mutateAsync(asset);
                     toast.success("Asset excluído");
                     onClose();
