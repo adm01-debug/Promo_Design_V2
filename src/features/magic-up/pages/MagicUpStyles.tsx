@@ -305,7 +305,6 @@ const MagicUpStyles = () => {
         {/* Estilos de sistema (fallback) */}
         <div className="rounded-xl border border-border bg-card overflow-hidden">
           <Button
-            type="button"
             variant="ghost"
             onClick={() => setShowSystem(!showSystem)}
             aria-expanded={showSystem}

@@ -110,7 +110,6 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
               >
                 <CollapsibleTrigger asChild>
                   <Button
-                    type="button"
                     variant="ghost"
                     onClick={() => setExpanded((v) => !v)}
                     aria-expanded={expanded}

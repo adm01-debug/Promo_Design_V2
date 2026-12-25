@@ -331,7 +331,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                   ) : (
                     <div className="flex items-center gap-1 group">
                       <Button
-                        type="button"
                         variant="ghost"
                         size="sm"
                         onClick={() => onApply(s.filters)}

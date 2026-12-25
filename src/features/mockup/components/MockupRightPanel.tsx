@@ -336,7 +336,6 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             <div id="mockup-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <Button
-                  key={bm.id}
                   variant="outline"
                   size="xs"
                   onClick={() => setBlendMode(bm.id)}
@@ -414,7 +413,6 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <div id="mockup-superf-cie" className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <Button
-                key={preset.id}
                 variant="outline"
                 size="xs"
                 onClick={() => setSurfaceType(preset.id)}
@@ -582,7 +580,6 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           <div id="mockup-formato" className="grid grid-cols-3 gap-1">
             {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
               <Button
-                key={fmt}
                 variant="outline"
                 size="xs"
                 onClick={() => setExportFormat(fmt)}

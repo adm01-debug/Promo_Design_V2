@@ -296,7 +296,6 @@ export default function DamCollectionsPage() {
                     </Button>
                     <Button
                       variant="ghost"
-                      variant="ghost"
                       size="icon-sm"
                       className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       aria-label={`Excluir ${c.name}`}

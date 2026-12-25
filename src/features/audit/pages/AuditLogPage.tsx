@@ -383,7 +383,6 @@ const AuditLogPage = () => {
                           <Button
                             variant="ghost"
                             size="xs"
-                            onClick={() => e.record_id && copyId(e.record_id)}
                             title="Copiar ID"
                             aria-label="Copiar ID do registro"
                             className="font-mono text-muted-foreground"

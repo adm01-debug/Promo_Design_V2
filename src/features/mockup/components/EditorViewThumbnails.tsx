@@ -30,7 +30,6 @@ const EditorViewThumbnails = ({
   >
     {views.map((view) => (
       <Button
-        key={view.id}
         variant="outline"
         onClick={() => setActiveView(view.id)}
         aria-label={`Mudar para vista ${view.label}`}

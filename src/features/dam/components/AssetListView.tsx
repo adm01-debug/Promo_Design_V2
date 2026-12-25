@@ -55,7 +55,6 @@ export function AssetListView({
               <TableHead className="w-28">
                 {onToggleSizeSort ? (
                   <Button
-                    type="button"
                     variant="ghost"
                     size="xs"
                     onClick={onToggleSizeSort}

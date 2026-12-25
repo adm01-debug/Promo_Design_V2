@@ -92,7 +92,6 @@ const CharacterCreator = ({
       >
         {styles.map((style) => (
           <Button
-            key={style.id}
             variant="outline"
             onClick={() => setNewStyle(style.id)}
             aria-pressed={newStyle === style.id}

@@ -278,7 +278,6 @@ const VideoCinema = () => {
               <div className="grid grid-cols-2 gap-2">
                 {GRADING_PRESETS.map((preset) => (
                   <Button
-                    key={preset.id}
                     variant="outline"
                     onClick={() => applyPreset(preset)}
                     aria-pressed={selectedPreset.id === preset.id}

@@ -322,7 +322,6 @@ const VideoPhotodump = () => {
                       variant="link"
                       size="xs"
                       onClick={() => setSelectedScenarios(SCENARIOS.slice(0, 6).map((s) => s.id))}
-                      onClick={() => setSelectedScenarios(SCENARIOS.slice(0, 6).map((s) => s.id))}
                       className="text-caption text-primary hover:underline"
                     >
                       Resetar
@@ -333,7 +332,6 @@ const VideoPhotodump = () => {
                       const isSelected = selectedScenarios.includes(scenario.id);
                       return (
                         <Button
-                          key={scenario.id}
                           variant="outline"
                           onClick={() => toggleScenario(scenario.id)}
                           aria-pressed={isSelected}

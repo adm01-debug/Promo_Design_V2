@@ -74,7 +74,6 @@ export function MotionPresetPicker({
 
       {value.length > 0 && (
         <Button
-          type="button"
           variant="ghost"
           size="xs"
           onClick={() => onChange([])}

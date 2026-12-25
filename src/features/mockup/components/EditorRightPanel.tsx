@@ -504,14 +504,9 @@ const EditorRightPanel = () => {
                 .reverse()
                 .map((s) => (
                   <Button
-                    key={bm.id}
+                    key={s.id}
                     variant="outline"
                     size="xs"
-                    onClick={() => setBlendMode(bm.id)}
-                    aria-pressed={blendMode === bm.id}
-                    title={bm.desc}
-                    className={`px-2 ${blendMode === bm.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
-                    key={s.id}
                     onClick={() => {
                       if (s.type === "placement" && s.data.placement) {
                         setSuggestedPlacement({

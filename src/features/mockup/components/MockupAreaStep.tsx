@@ -118,7 +118,6 @@ const MockupAreaStep = ({
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {printAreas.map((area) => (
             <Button
-              key={area.id}
               variant="outline"
               onClick={() => onSelectArea(area)}
               aria-pressed={selectedArea?.id === area.id}
@@ -169,7 +168,6 @@ const MockupAreaStep = ({
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {printAreas.map((area) => (
             <Button
-              key={area.id}
               variant="outline"
               onClick={() => onSelectArea(area)}
               aria-pressed={selectedArea?.id === area.id}
@@ -212,7 +210,6 @@ const MockupAreaStep = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {MOCKUP_TEMPLATES.map((t) => (
           <Button
-            key={t.id}
             variant="outline"
             onClick={() => {
               const area: DbPrintAreaTechnique = {

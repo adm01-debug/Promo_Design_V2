@@ -197,7 +197,6 @@ export default function BrandHistoryPage() {
                   const isCmp = r.id === compareTo;
                   return (
                     <Button
-                      key={r.id}
                       type="button"
                       variant="outline"
                       onClick={() => setSelected(r.id)}

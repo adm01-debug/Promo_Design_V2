@@ -319,7 +319,6 @@ const VideoNew = () => {
               variant="ghost"
               size="icon-sm"
               aria-label="Remover moodboard"
-              onClick={clearMoodboard}
               className="text-muted-foreground hover:text-destructive"
               onClick={clearMoodboard}
               className="text-muted-foreground hover:text-destructive shrink-0"
@@ -354,7 +353,6 @@ const VideoNew = () => {
               variant="ghost"
               size="icon-sm"
               aria-label="Remover cinema"
-              onClick={clearCinema}
               className="text-muted-foreground hover:text-destructive"
               onClick={clearCinema}
               className="text-muted-foreground hover:text-destructive shrink-0"
@@ -540,7 +538,6 @@ const VideoNew = () => {
                     <div className="flex gap-2">
                       <Button
                         variant="outline"
-                        onClick={() => setCreationMode("template")}
                         aria-pressed={creationMode === "template"}
                         className={`h-auto flex-1 flex-col gap-2 p-3 border-2 ${creationMode === "template" ? "border-primary bg-primary/10" : "border-border"}`}
                         onClick={() => setCreationMode("template")}
@@ -551,7 +548,6 @@ const VideoNew = () => {
                       </Button>
                       <Button
                         variant="outline"
-                        onClick={() => setCreationMode("ai")}
                         aria-pressed={creationMode === "ai"}
                         className={`h-auto flex-1 flex-col gap-2 p-3 border-2 ${creationMode === "ai" ? "border-secondary bg-secondary/10" : "border-border"}`}
                         onClick={() => setCreationMode("ai")}
@@ -569,7 +565,6 @@ const VideoNew = () => {
                     <div className="grid grid-cols-4 gap-2">
                       {ASPECT_RATIOS.map((ar) => (
                         <Button
-                          key={ar.value}
                           variant="outline"
                           onClick={() => setAspectRatio(ar.value)}
                           aria-pressed={aspectRatio === ar.value}
@@ -595,7 +590,6 @@ const VideoNew = () => {
                     <div className="flex gap-2">
                       {([5, 10] as const).map((d) => (
                         <Button
-                          key={d}
                           variant="outline"
                           onClick={() => setDuration(d)}
                           aria-pressed={duration === d}
@@ -619,7 +613,6 @@ const VideoNew = () => {
                     <div className="grid grid-cols-3 gap-2">
                       {VIDEO_STYLES.map((vs) => (
                         <Button
-                          key={vs.value}
                           variant="outline"
                           onClick={() => setVideoStyle(vs.value)}
                           aria-pressed={videoStyle === vs.value}

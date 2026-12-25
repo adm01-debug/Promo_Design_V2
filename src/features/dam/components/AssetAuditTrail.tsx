@@ -235,7 +235,6 @@ export function AssetAuditTrail({ asset }: Props) {
     <Collapsible open={open} onOpenChange={setOpen} className="mt-4 border-t pt-3">
       <CollapsibleTrigger asChild>
         <Button
-          type="button"
           variant="ghost"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
