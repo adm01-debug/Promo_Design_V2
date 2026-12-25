@@ -390,7 +390,7 @@ describe("useProducts — nunca mostrar produto de exemplo", () => {
     // Placeholder desligado: a falha não pode virar catálogo vazio nem despejar
     // as 36 linhas fictícias de `catalog_products` — a tela mostra ErrorState.
     const external = await import("@/lib/external-supabase");
-    const spy = vi.spyOn(external.externalSupabase, "from").mockImplementation(() => {
+    vi.spyOn(external.externalSupabase, "from").mockImplementation(() => {
       throw new Error("network down");
     });
 
