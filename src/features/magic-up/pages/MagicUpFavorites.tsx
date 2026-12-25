@@ -54,8 +54,8 @@ const MagicUpFavorites = () => {
         }}
         title={confirmDelete ? `Excluir a imagem de ${confirmDelete.productName ?? "sem produto"}?` : "Excluir esta imagem?"}
         description={confirmDelete ? `${confirmDelete.productName ?? "Sem produto"}, gerada em ${format(new Date(confirmDelete.createdAt), "dd/MM/yyyy")}. Não dá para desfazer.` : ""}
-        confirmLabel="Excluir",
-        variant="destructive",
+        confirmLabel="Excluir"
+        variant="destructive"
         onConfirm={confirmarExclusao}
       />
       <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">

@@ -67,7 +67,7 @@ const CharacterStudio = () => {
   const [selectedChar, setSelectedChar] = useState<CharacterProfile | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [aExcluir, setAExcluir] = useState("" | null>(null);
+  const [aExcluir, setAExcluir] = useState<string | null>(null);
   const [newName, setNewName] = useState("");
   const [newStyle, setNewStyle] = useState("professional");
   const [newTraits, setNewTraits] = useState<string[]>([]);
