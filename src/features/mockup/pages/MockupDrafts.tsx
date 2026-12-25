@@ -12,7 +12,6 @@ import { ptBR } from "date-fns/locale";
 import { formatDateTimeBr } from "@/lib/format";
 import { StatCard } from "@/components/StatCard";
 import {
-import { Skeleton } from "@/components/ui/skeleton";
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -22,6 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const MockupDrafts = () => {
   const { drafts, isLoading, isError, refetch, deleteDraft, setTemplate, isSettingTemplate } =

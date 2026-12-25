@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const CANVAS_SIZE = 500;
 
@@ -167,7 +168,7 @@ const MockupCompare = () => {
           <Skeleton key={i} className="h-96 rounded-lg" />
           <Skeleton key={i} className="h-96 rounded-lg" />
         </div>
-      ) : {!isError && drafts.length === 0 && !isLoading && (
+      ) : !isError && drafts.length === 0 && (
         <div className="rounded-lg border-2 border-dashed border-border">
           <EmptyState
             icon={GitCompareArrows}

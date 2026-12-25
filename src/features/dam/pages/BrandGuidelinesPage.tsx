@@ -63,10 +63,10 @@ import {
 import { BrandGuidelinesInferDialog } from "../components/BrandGuidelinesInferDialog";
 import { BrandGuidelinesInferHistoryPanel } from "../components/BrandGuidelinesInferHistoryPanel";
 import {
-import { Skeleton } from "@/components/ui/skeleton";
   useMarkInferHistoryApplied,
   type InferHistoryRow,
 } from "../hooks/use-brand-guidelines-infer";
+import { Skeleton } from "@/components/ui/skeleton";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -589,7 +589,7 @@ export default function BrandGuidelinesPage() {
         <Card className="p-6 border-dashed text-center text-muted-foreground">
           <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary" />
           <p className="text-sm">
-        <Card className="p-6 border-dashed text-center text-muted-foreground">
+          <p className="text-sm">
           <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary" />
           <p className="text-sm">
             Nenhuma brand guideline salva ainda. Preencha os campos abaixo e clique em
