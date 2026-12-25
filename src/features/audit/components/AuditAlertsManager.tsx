@@ -20,6 +20,7 @@ import {
 import { AuditAlertRuleForm } from "./AuditAlertRuleForm";
 import type { AuditFilterState } from "./AuditFilters";
 import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 interface Props {
   open: boolean;
@@ -44,6 +45,7 @@ export function AuditAlertsManager({
   const update = useUpdateAuditAlertRule();
   const remove = useDeleteAuditAlertRule();
   const [formOpen, setFormOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
   const ownRules = rules.filter((r) => r.user_id === currentUserId);
   const teamRules = rules.filter((r) => r.user_id !== currentUserId);
@@ -57,6 +59,7 @@ export function AuditAlertsManager({
   };
 
   const handleDelete = async (id: string) => {
+    setConfirmDelete(null);
     try {
       await remove.mutateAsync(id);
       toast.success("Regra removida");
@@ -67,6 +70,21 @@ export function AuditAlertsManager({
 
   return (
     <>
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmDelete(null);
+        }}
+        title={`Excluir a regra ${rules.find((r) => r.id === confirmDelete)?.name ?? ""}?`}
+        confirmLabel="Excluir"
+        variant="destructive"
+        loading={remove.isPending}
+        onConfirm={() => {
+          const alvo = confirmDelete;
+          setConfirmDelete(null);
+          if (alvo) void handleDelete(alvo);
+        }}
+      />
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent
           className="w-full sm:max-w-md overflow-y-auto"
@@ -104,7 +122,7 @@ export function AuditAlertsManager({
                   rules={ownRules}
                   isOwner
                   onToggle={handleToggle}
-                  onDelete={handleDelete}
+                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
                 <RuleSection
@@ -112,7 +130,7 @@ export function AuditAlertsManager({
                   rules={teamRules}
                   isOwner={false}
                   onToggle={handleToggle}
-                  onDelete={handleDelete}
+                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
               </>
