@@ -126,15 +126,6 @@ const MockupCompare = () => {
     </Select>
   );
 
-  if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20">
-        <Spinner size="lg" className="text-primary mb-2" />
-        <p className="text-sm text-muted-foreground">Carregando versões...</p>
-      </div>
-    );
-  }
-
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="flex items-center gap-2 mb-6">
@@ -170,7 +161,13 @@ const MockupCompare = () => {
         />
       )}
 
-      {!isError && drafts.length === 0 && !isLoading && (
+      {isLoading && drafts.length === 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" role="status" aria-busy="true">
+          <span className="sr-only">Carregando versões</span>
+          <Skeleton key={i} className="h-96 rounded-lg" />
+          <Skeleton key={i} className="h-96 rounded-lg" />
+        </div>
+      ) : {!isError && drafts.length === 0 && !isLoading && (
         <div className="rounded-lg border-2 border-dashed border-border">
           <EmptyState
             icon={GitCompareArrows}

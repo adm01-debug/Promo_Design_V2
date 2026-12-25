@@ -3,6 +3,7 @@ import { Clock, Eye, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface MockupListItemProps {
   title: string;
@@ -40,7 +41,7 @@ const MockupListItem = ({
     >
       {/* Thumbnail */}
       <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-lg overflow-hidden shrink-0 bg-surface-2">
-        {!imageLoaded && <div className="absolute inset-0 bg-muted animate-pulse" />}
+        {!imageLoaded && <Skeleton className="absolute inset-0 rounded-none" />}
         <img
           src={thumbnail}
           alt={title}
