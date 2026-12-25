@@ -124,18 +124,21 @@ const VideoHistory = () => {
         </div>
 
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-20">
-<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" role="status" aria-busy="true">
-  <span className="sr-only">Carregando</span>
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-  <Skeleton key={i} className="aspect-video rounded-lg" />
-</div>
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+            role="status"
+            aria-busy="true"
+          >
+            <span className="sr-only">Carregando</span>
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+          </div>
         ) : isError ? (
           <ErrorState
             size="page"

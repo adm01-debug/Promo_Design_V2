@@ -482,16 +482,20 @@ const MagicUpHistory = () => {
               onRetry={() => void refetch()}
             />
           ) : isLoading && items.length === 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" role="status" aria-busy="true">
+            <div
+              className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+              role="status"
+              aria-busy="true"
+            >
               <span className="sr-only">Carregando</span>
-            <Skeleton key={i} className="aspect-square rounded-lg" />
-            <Skeleton key={i} className="aspect-square rounded-lg" />
-            <Skeleton key={i} className="aspect-square rounded-lg" />
-            <Skeleton key={i} className="aspect-square rounded-lg" />
-            <Skeleton key={i} className="aspect-square rounded-lg" />
-            <Skeleton key={i} className="aspect-square rounded-lg" />
-            <Skeleton key={i} className="aspect-square rounded-lg" />
-            <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
             </div>
           ) : filtered.length === 0 ? (
             items.length === 0 ? (

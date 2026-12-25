@@ -59,7 +59,11 @@ const MockupProductStep = ({
     </div>
     <div className="flex-1 overflow-auto p-4">
       {productsLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" role="status" aria-busy="true">
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
           <span className="sr-only">Carregando</span>
           <Skeleton key={i} className="aspect-square rounded-lg" />
           <Skeleton key={i} className="aspect-square rounded-lg" />
@@ -70,7 +74,6 @@ const MockupProductStep = ({
           <Skeleton key={i} className="aspect-square rounded-lg" />
           <Skeleton key={i} className="aspect-square rounded-lg" />
         </div>
-      
       ) : productsError ? (
         <ErrorState title="Não foi possível carregar os produtos" onRetry={onRetry} />
       ) : products.length === 0 ? (

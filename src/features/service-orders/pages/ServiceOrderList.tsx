@@ -493,14 +493,14 @@ const ServiceOrderList = () => {
         {isLoading ? (
           <div className="space-y-3" role="status" aria-busy="true">
             <span className="sr-only">Carregando</span>
-          <Skeleton key={i} className="h-16 rounded-lg" />
-          <Skeleton key={i} className="h-16 rounded-lg" />
-          <Skeleton key={i} className="h-16 rounded-lg" />
-          <Skeleton key={i} className="h-16 rounded-lg" />
-          <Skeleton key={i} className="h-16 rounded-lg" />
-          <Skeleton key={i} className="h-16 rounded-lg" />
-          <Skeleton key={i} className="h-16 rounded-lg" />
-          <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
           </div>
         ) : semLista ? (
           <ErrorState

@@ -88,7 +88,8 @@ const MockupDrafts = () => {
         <Skeleton key={i} className="aspect-video rounded-lg" />
         <Skeleton key={i} className="aspect-video rounded-lg" />
         <Skeleton key={i} className="aspect-video rounded-lg" />
-      </div>      ) : isError && drafts.length === 0 ? (
+      </div>
+        ) : isError && drafts.length === 0 ? (
         <ErrorState
           size="page"
           title="Não foi possível carregar seus mockups"
