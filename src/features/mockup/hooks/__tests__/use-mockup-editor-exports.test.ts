@@ -59,7 +59,7 @@ const baseOpts = (): UseMockupEditorExportsOptions => ({
   exportQuality: 0.9,
   exportFormat: "png",
   approvedViews: new Set(["front"]),
-  views: [{ id: "front", label: "Frente", icon: "F", areaPercent: { x: 0, y: 0, w: 1, h: 1 } }],
+  views: [{ id: "front", label: "Frente", areaPercent: { x: 0, y: 0, w: 1, h: 1 } }],
   watermarkConfig: { include: false, opacity: 0.5, scale: 1, position: "center" },
   navigate: navigateMock,
 });

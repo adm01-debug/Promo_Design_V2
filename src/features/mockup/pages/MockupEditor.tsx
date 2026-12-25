@@ -883,7 +883,7 @@ const MockupEditor = () => {
                 )}
               </div>
               <div className="absolute top-2 left-2 bg-card/80 backdrop-blur-sm px-2 py-1 rounded text-caption font-semibold text-foreground">
-                {currentView.icon} {currentView.label}
+                {currentView.label}
               </div>
             </div>
           </div>

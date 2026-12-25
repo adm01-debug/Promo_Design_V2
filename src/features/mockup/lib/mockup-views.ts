@@ -8,24 +8,21 @@
 export interface MockupView {
   id: string;
   label: string;
-  icon: string;
   areaPercent: { x: number; y: number; w: number; h: number };
   bgRotation?: number;
 }
 
 export const MOCKUP_VIEWS: MockupView[] = [
-  { id: "front", label: "Frente", icon: "🟦", areaPercent: { x: 30, y: 20, w: 40, h: 45 } },
-  { id: "back", label: "Costas", icon: "🟧", areaPercent: { x: 25, y: 15, w: 50, h: 50 } },
+  { id: "front", label: "Frente", areaPercent: { x: 30, y: 20, w: 40, h: 45 } },
+  { id: "back", label: "Costas", areaPercent: { x: 25, y: 15, w: 50, h: 50 } },
   {
     id: "side-left",
     label: "Lateral Esq.",
-    icon: "◀",
     areaPercent: { x: 35, y: 30, w: 30, h: 40 },
   },
   {
     id: "side-right",
     label: "Lateral Dir.",
-    icon: "▶",
     areaPercent: { x: 35, y: 30, w: 30, h: 40 },
   },
 ];
