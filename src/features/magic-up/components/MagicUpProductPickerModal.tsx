@@ -6,7 +6,6 @@ import ErrorState from "@/components/ErrorState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { SearchField } from "@/components/SearchField";
-import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface MagicUpProductPickerModalProps {

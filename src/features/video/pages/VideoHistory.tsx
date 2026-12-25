@@ -13,7 +13,6 @@ import { ptBR } from "date-fns/locale";
 import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
-import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const VideoHistory = () => {
