@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -26,7 +27,17 @@ export default function DamTrashPage() {
   const [detail, setDetail] = useState<Asset | null>(null);
   const debouncedSearch = useDebounce(search, 300);
 
-  const { assets, total, totalPages, isLoading, isFetching, restoreMany, purgeMany } = useAssets(
+  const {
+    assets,
+    total,
+    totalPages,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+    restoreMany,
+    purgeMany,
+  } = useAssets(
     currentOrgId || "",
     {
       archivedOnly: true,
@@ -122,6 +133,12 @@ export default function DamTrashPage() {
 
       {isLoading && !isFetching ? (
         <AssetGridSkeleton viewMode="grid" count={PAGE_SIZE} />
+      ) : isError && assets.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar os arquivos"
+          onRetry={() => void refetch()}
+        />
       ) : assets.length === 0 ? (
         searchDetails ? (
           <EmptyState
