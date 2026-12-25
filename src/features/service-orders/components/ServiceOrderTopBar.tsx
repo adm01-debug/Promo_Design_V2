@@ -111,13 +111,7 @@ const ServiceOrderTopBar = ({
             </SelectContent>
           </Select>
         )}
-        <Button
-          variant="outline"
-          size="sm"
-          className="gap-2 text-xs"
-          onClick={onSave}
-          disabled={saved}
-        >
+        <Button size="sm" className="gap-2 text-xs" onClick={onSave} disabled={saved}>
           <CheckCircle2 className="w-4.5 h-4.5" /> {saved ? "Salvo" : "Salvar"}
         </Button>
         <Button variant="outline" size="sm" className="gap-2 text-xs" onClick={onPreviewPdf}>
@@ -129,7 +123,7 @@ const ServiceOrderTopBar = ({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="sm" className="gap-2 text-xs">
+            <Button variant="outline" size="sm" className="gap-2 text-xs">
               <Download className="w-4.5 h-4.5" /> Download{" "}
               <FileDown className="w-4.5 h-4.5 opacity-50" />
             </Button>

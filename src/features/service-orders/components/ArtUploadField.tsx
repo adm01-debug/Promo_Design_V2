@@ -111,7 +111,7 @@ const ArtUploadField = ({
         </div>
       ) : artFile ? (
         <div className="rounded-lg border border-border bg-muted/30 p-3 flex items-center gap-3">
-          <FileImage className="w-8 h-8 text-muted-foreground shrink-0" />
+          <FileImage className="h-5 w-5 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-foreground truncate">{artFile}</p>
             <p className="text-caption text-muted-foreground">
