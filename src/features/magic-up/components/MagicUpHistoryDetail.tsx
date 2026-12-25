@@ -111,9 +111,10 @@ const MagicUpHistoryDetail = ({
           {item.favorite ? "Desfav." : "Favoritar"}
         </Button>
         <Button
+  variant="ghost"
           variant="outline"
           size="sm"
-          className="flex-1 gap-2 text-xs text-destructive hover:bg-destructive/10"
+          className="text-destructive hover:bg-destructive/10 hover:text-destructive flex-1 gap-2 text-xs text-destructive hover:bg-destructive/10"
           onClick={() => onDelete(item.id)}
         >
           <Trash2 className="w-4.5 h-4.5" /> Excluir

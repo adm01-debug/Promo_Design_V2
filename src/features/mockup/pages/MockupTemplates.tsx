@@ -204,9 +204,10 @@ const MockupTemplates = () => {
                       <Copy className="w-4 h-4 shrink-0" /> Clonar
                     </Button>
                     <Button
+  variant="ghost"
                       variant="ghost"
                       size="xs"
-                      className="gap-1 text-destructive"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1 text-destructive"
                       onClick={(e) => {
                         e.stopPropagation();
                         setDeleteId(t.id);
