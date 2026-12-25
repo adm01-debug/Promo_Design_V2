@@ -555,9 +555,13 @@ const EditorRightPanel = () => {
         <div className="space-y-3">
           <FormField id="editor-blend-mode" label="Blend Mode">
             <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
-                  className={`px-2 ${blendMode === bm.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
+              {BLEND_MODES.map((bm) => (
+                <Button
+                  variant="outline"
+                  size="xs"
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
+                  aria-pressed={blendMode === bm.id}
                   title={bm.desc}
                   className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
                 >
@@ -635,11 +639,15 @@ const EditorRightPanel = () => {
           >
             <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
-                aria-pressed={surfaceType === preset.id}
-                title={preset.description}
-                className={`px-2 ${surfaceType === preset.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
+          <FormField id="editor-superficie" label="Superfície">
+          <div className="mt-2 grid grid-cols-2 gap-1">
+            {SURFACE_PRESETS.map((preset) => (
+              <Button
+                variant="outline"
+                size="xs"
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
+                aria-pressed={surfaceType === preset.id}
                 title={preset.description}
                 className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
               >
@@ -647,7 +655,7 @@ const EditorRightPanel = () => {
               </Button>
             ))}
           </div>
-        </FormField>
+          </FormField>
       </section>
 
       {/* Position */}
@@ -810,9 +818,15 @@ const EditorRightPanel = () => {
                 </div>
                 <FormField id="editor-posi-o" label="Posição">
                   <div id="editor-posi-o" className="grid grid-cols-3 gap-1">
-                        className={`px-2 uppercase ${exportFormat === fmt ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
+                    {(
+                      ["center", "top-left", "top-right", "bottom-left", "bottom-right"] as const
+                    ).map((pos) => (
+                      <Button
+                        variant="outline"
+                        size="xs"
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
+                        aria-pressed={watermarkConfig.position === pos}
                         className={`h-8 rounded uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}
