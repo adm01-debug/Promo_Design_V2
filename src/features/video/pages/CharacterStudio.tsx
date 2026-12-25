@@ -68,6 +68,7 @@ const CharacterStudio = () => {
   const [isCreating, setIsCreating] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [aExcluir, setAExcluir] = useState<string | null>(null);
+  const personagemAlvo = characters.find((c) => c.id === aExcluir);
   const [newName, setNewName] = useState("");
   const [newStyle, setNewStyle] = useState("professional");
   const [newTraits, setNewTraits] = useState<string[]>([]);
@@ -171,9 +172,7 @@ const CharacterStudio = () => {
           if (!aberto) setAExcluir(null);
         }}
         title={
-          characters.find((c) => c.id === aExcluir)
-            ? `Excluir o personagem "${characters.find((c) => c.id === aExcluir)!.name}"?`
-            : "Excluir o personagem?"
+          personagemAlvo ? `Excluir o personagem "${personagemAlvo.name}"?` : "Excluir o personagem?"
         }
         description="Não dá para desfazer."
         confirmLabel="Excluir"
