@@ -204,10 +204,9 @@ const MockupTemplates = () => {
                       <Copy className="w-4 h-4 shrink-0" /> Clonar
                     </Button>
                     <Button
-  variant="ghost"
                       variant="ghost"
                       size="xs"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1 text-destructive"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1"
                       onClick={(e) => {
                         e.stopPropagation();
                         setDeleteId(t.id);
@@ -237,7 +236,9 @@ const MockupTemplates = () => {
       <AlertDialog open={!!deleteId} onOpenChange={(o) => !o && setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir template?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Excluir o modelo "{templates.find((t) => t.id === deleteId)?.name}"?
+            </AlertDialogTitle>
             <AlertDialogDescription>
               Este template será removido permanentemente. Rascunhos criados a partir dele não são
               afetados.
@@ -245,7 +246,9 @@ const MockupTemplates = () => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={() => void handleDelete()}>Excluir</AlertDialogAction>
+            <AlertDialogAction variant="destructive" onClick={() => void handleDelete()}>
+              Excluir
+            </AlertDialogAction>
               variant="destructive"
           </AlertDialogFooter>
         </AlertDialogContent>

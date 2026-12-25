@@ -199,10 +199,9 @@ export const CategoryDialog = ({
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button
-  variant="ghost"
                     variant="ghost"
                     size="icon-sm"
-                    className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive"
+                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                     aria-label={`Excluir categoria ${c.name}`}
                   >
                     <Trash2 className="w-4.5 h-4.5" />
@@ -210,14 +209,14 @@ export const CategoryDialog = ({
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Excluir categoria?</AlertDialogTitle>
+                    <AlertDialogTitle>Excluir a categoria "{c.name}"?</AlertDialogTitle>
                     <AlertDialogDescription>
                       Produtos dessa categoria ficarão sem categoria.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onDeleteCategory(c.id)}>
+                    <AlertDialogAction variant="destructive" onClick={() => onDeleteCategory(c.id)}>
                       variant="destructive"
                       Excluir
                     </AlertDialogAction>
