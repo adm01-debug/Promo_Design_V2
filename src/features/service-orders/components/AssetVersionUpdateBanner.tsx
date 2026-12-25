@@ -29,7 +29,7 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
       await onUpdate(file, latest.id);
       toast.success(`Arte atualizada para v${latest.version}`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Falha ao atualizar arte");
+      toast.error(mensagemErro(err, "atualizar a arte"));
     } finally {
       setLoading(false);
     }

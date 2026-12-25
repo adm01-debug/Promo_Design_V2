@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { ErroAviso } from "@/lib/mensagem-erro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
@@ -49,7 +50,7 @@ export function useMagicUpJobs() {
         { body: { action: "list", organizationId: currentOrgId } },
       );
       if (error)
-        throw new Error(await edgeErrorMessage(error, "Falha ao carregar a fila de jobs."));
+        throw new ErroAviso(await edgeErrorMessage(error, "Falha ao carregar a fila de jobs."));
       return data?.jobs ?? [];
     },
   });
@@ -78,7 +79,7 @@ export function useMagicUpJobs() {
           },
         },
       );
-      if (error) throw new Error(await edgeErrorMessage(error, "Falha ao enfileirar o lote."));
+      if (error) throw new ErroAviso(await edgeErrorMessage(error, "Falha ao enfileirar o lote."));
       return data?.jobs ?? [];
     },
     onSuccess: (created) => {
@@ -98,7 +99,7 @@ export function useMagicUpJobs() {
       const { data, error } = await supabase.functions.invoke("magic-up-jobs", {
         body: { action: "cancel", jobId },
       });
-      if (error) throw new Error(await edgeErrorMessage(error, "Falha ao cancelar o job."));
+      if (error) throw new ErroAviso(await edgeErrorMessage(error, "Falha ao cancelar o job."));
       return data;
     },
     onSuccess: () => {

@@ -77,7 +77,7 @@ export function PreviewStage({
       window.setTimeout(() => setCopied(false), 1500);
       toast.success("URL copiada");
     } catch {
-      toast.error("Falha ao copiar");
+      toast.error("Não foi possível copiar. Tente novamente.");
     }
   };
 

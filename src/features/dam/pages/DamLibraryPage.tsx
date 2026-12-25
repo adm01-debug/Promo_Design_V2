@@ -120,7 +120,7 @@ export default function DamLibraryPage() {
       await restore.mutateAsync(asset.id);
       toast.success(`"${asset.name}" restaurado`);
     } catch {
-      toast.error("Falha ao restaurar");
+      toast.error("Não foi possível restaurar o arquivo. Tente novamente.");
     }
   };
 

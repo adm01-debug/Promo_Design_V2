@@ -113,7 +113,7 @@ export function AuditAlertRuleForm({
       reset();
       onOpenChange(false);
     } catch (err) {
-      toast.error("Erro ao criar regra", { description: (err as Error).message });
+      toast.error(mensagemErro(err, "criar a regra"));
     }
   };
 

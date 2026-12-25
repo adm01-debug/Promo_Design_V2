@@ -135,7 +135,7 @@ const MagicUpStyles = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="space-y-2">
-              <Label htmlFor="style-slug">Slug</Label>
+              <Label htmlFor="style-slug">Identificador</Label>
               <Input
                 id="style-slug"
                 ref={slugRef}

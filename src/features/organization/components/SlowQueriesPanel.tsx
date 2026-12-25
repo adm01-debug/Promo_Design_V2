@@ -65,7 +65,7 @@ export function SlowQueriesPanel() {
       await navigator.clipboard.writeText(q);
       toast.success("Query copiada");
     } catch {
-      toast.error("Falha ao copiar");
+      toast.error("Não foi possível copiar. Tente novamente.");
     }
   };
 

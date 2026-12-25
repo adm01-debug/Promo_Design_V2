@@ -93,7 +93,7 @@ export default function DamCollectionsPage() {
       setCreateName("");
       setCreateDesc("");
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Falha ao criar coleção");
+      toast.error(mensagemErro(e, "criar a coleção"));
     }
   };
 
@@ -103,7 +103,7 @@ export default function DamCollectionsPage() {
       await rename.mutateAsync({ id: renaming.id, name: renameName });
       toast.success(`Coleção “${renameName}” renomeada`);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Falha ao renomear");
+      toast.error(mensagemErro(e, "renomear a coleção"));
     }
   };
 
@@ -119,7 +119,7 @@ export default function DamCollectionsPage() {
       toast.success(`Coleção “${name}” excluída`);
       if (selectedId === id) setSelectedId(null);
     } catch {
-      toast.error("Falha ao excluir coleção");
+      toast.error("Não foi possível excluir a coleção. Tente novamente.");
     }
   };
 
@@ -134,7 +134,7 @@ export default function DamCollectionsPage() {
         toast.success(`Adicionado a "${selected?.name}"`);
       }
     } catch {
-      toast.error("Falha ao atualizar coleção");
+      toast.error("Não foi possível atualizar a coleção. Tente novamente.");
     }
   };
 

@@ -192,10 +192,8 @@ export function AuditSavedViewsMenu({
       }
       setName("");
       setSaveOpen(false);
-    } catch (err) {
-      toast.error(action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista", {
-        description: (err as Error).message,
-      });
+    } catch (_e) {
+      toast.error("Não foi possível " + (action.kind === "update" ? "atualizar a vista" : "salvar a vista") + ". Tente novamente.");
     }
   };
 
@@ -206,7 +204,7 @@ export function AuditSavedViewsMenu({
       await remove.mutateAsync(v.id);
       toast.success("Vista removida", { description: v.name });
     } catch (err) {
-      toast.error("Erro ao remover", { description: (err as Error).message });
+      toast.error(mensagemErro(err, "salvar a visualização"));
     }
   };
 

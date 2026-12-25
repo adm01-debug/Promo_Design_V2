@@ -100,7 +100,7 @@ export function useSaveTechniqueMapEntry() {
       });
     },
     onError: (error: Error) => {
-      toast.error("Falha ao salvar o mapeamento", { description: techniqueMapErrorMessage(error) });
+      toast.error("Não foi possível salvar o mapeamento. Tente novamente.", { description: techniqueMapErrorMessage(error) });
     },
   });
 }
@@ -132,7 +132,7 @@ export function useDeleteTechniqueMapEntry() {
       });
     },
     onError: (error: Error) => {
-      toast.error("Falha ao excluir o mapeamento", {
+      toast.error("Não foi possível excluir o mapeamento. Tente novamente.", {
         description: techniqueMapErrorMessage(error),
       });
     },

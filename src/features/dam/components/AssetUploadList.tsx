@@ -124,7 +124,7 @@ export function AssetUploadList({
                 <div className="mt-1 space-y-0.5">
                   <div className="flex items-center gap-2 text-caption text-muted-foreground">
                     <Label htmlFor={`pdf-page-${e.id}`} className="m-0 text-caption">
-                      Thumb:
+                      Página da miniatura:
                     </Label>
                     <Input
                       id={`pdf-page-${e.id}`}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ErroAviso } from "@/lib/mensagem-erro";
 import {
   Dialog,
   DialogContent,
@@ -154,7 +155,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
         });
         const durationMs = Math.round(performance.now() - startedAt);
         if (error) {
-          throw new Error(await edgeErrorMessage(error, "Falha ao processar o OCR."));
+          throw new ErroAviso(await edgeErrorMessage(error, "Falha ao processar o OCR."));
         }
         const result = data as {
           ok?: boolean;

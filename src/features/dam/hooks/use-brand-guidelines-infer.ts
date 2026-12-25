@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ErroAviso } from "@/lib/mensagem-erro";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
 import type { ColorEntry, FontEntry } from "@/features/dam/hooks/use-brand-guidelines";
@@ -77,7 +78,7 @@ export function useBrandGuidelinesInfer() {
         { body: input },
       );
       if (error)
-        throw new Error(await edgeErrorMessage(error, "Falha ao gerar a proposta com IA."));
+        throw new ErroAviso(await edgeErrorMessage(error, "Falha ao gerar a proposta com IA."));
       if (!data) throw new Error("Resposta vazia da IA");
       return data;
     },

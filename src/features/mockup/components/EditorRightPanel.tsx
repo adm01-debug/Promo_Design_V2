@@ -898,7 +898,7 @@ const EditorRightPanel = () => {
             const file = await downloadAssetAsFile(asset.file_path, asset.name, asset.mime_type);
             handleLogoUpload(file);
           } catch (err) {
-            toast.error(err instanceof Error ? err.message : "Não foi possível carregar o asset");
+            toast.error(mensagemErro(err, "carregar a arte"));
           } finally {
             setIsLoadingFromDam(false);
           }

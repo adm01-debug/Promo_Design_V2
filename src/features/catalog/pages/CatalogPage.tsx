@@ -106,7 +106,7 @@ const CatalogPage = () => {
       }
       setDialogOpen(false);
     } catch {
-      toast.error("Erro ao salvar produto");
+      toast.error("Não foi possível salvar o produto. Tente novamente.");
     }
   };
 
@@ -115,7 +115,7 @@ const CatalogPage = () => {
       await deleteProduct.mutateAsync(id);
       toast.success("Produto excluído");
     } catch {
-      toast.error("Erro ao excluir");
+      toast.error("Não foi possível excluir o produto. Tente novamente.");
     }
   };
   const handleToggleActive = async (p: CatalogProduct) => {
@@ -123,7 +123,7 @@ const CatalogPage = () => {
       await updateProduct.mutateAsync({ ...p, id: p.id, name: p.name, active: !p.active });
       toast.success(p.active ? "Produto desativado" : "Produto ativado");
     } catch {
-      toast.error("Erro ao alterar status");
+      toast.error("Não foi possível mudar a situação do produto. Tente novamente.");
     }
   };
   const handleAddCategory = async () => {
@@ -135,7 +135,7 @@ const CatalogPage = () => {
       setNewCatDesc("");
       setCatDialogOpen(false);
     } catch {
-      toast.error("Erro ao criar categoria");
+      toast.error("Não foi possível criar a categoria. Tente novamente.");
     }
   };
   const handleDeleteCategory = async (id: string) => {
@@ -143,7 +143,7 @@ const CatalogPage = () => {
       await deleteCategory.mutateAsync(id);
       toast.success("Categoria excluída");
     } catch {
-      toast.error("Erro ao excluir categoria");
+      toast.error("Não foi possível excluir a categoria. Tente novamente.");
     }
   };
 

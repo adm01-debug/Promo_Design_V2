@@ -96,7 +96,7 @@ export function LongRunningTxnsPanel() {
       setReason("");
       await refetch();
     } catch (e) {
-      toast.error("Erro ao encerrar", { description: e instanceof Error ? e.message : String(e) });
+      toast.error(mensagemErro(e, "encerrar a consulta"));
     } finally {
       setTerminatingPid(null);
     }

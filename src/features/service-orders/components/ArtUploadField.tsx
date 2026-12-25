@@ -86,7 +86,7 @@ const ArtUploadField = ({
               <p className="text-caption text-muted-foreground mt-1">
                 {showPreview
                   ? "Preview da arte carregada"
-                  : "Arte no Storage (preview indisponível)"}
+                  : "Arte guardada (pré-visualização indisponível)"}
               </p>
               <div className="flex gap-2 mt-3">
                 <Button

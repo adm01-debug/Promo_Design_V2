@@ -58,9 +58,14 @@ export function OsWebhookQueueTab() {
             {stuck === 1
               ? "1 evento está pendente há mais de 15 minutos e o envio já deveria ter acontecido."
               : `${stuck} eventos estão pendentes há mais de 15 minutos e o envio já deveria ter acontecido.`}{" "}
-            Verifique a configuração de ERP_WEBHOOK_URL e ERP_WEBHOOK_SECRET na edge function
-            os-webhook-dispatcher.
+            Avise o administrador: o envio está parado.
           </AlertDescription>
+          <details className="mt-2 text-caption">
+            <summary>Detalhe técnico</summary>
+            <p className="mt-1 break-words font-mono">
+              ERP_WEBHOOK_URL, ERP_WEBHOOK_SECRET (edge function os-webhook-dispatcher)
+            </p>
+          </details>
         </Alert>
       )}
 

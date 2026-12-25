@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { ErroAviso } from "@/lib/mensagem-erro";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
 import { toast } from "sonner";
@@ -48,7 +49,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
         headers: { "X-Request-Id": requestId },
       });
       if (error) {
-        throw new Error(await edgeErrorMessage(error, "Falha ao extrair texto desta imagem."));
+        throw new ErroAviso(await edgeErrorMessage(error, "Falha ao extrair texto desta imagem."));
       }
       const result = data as {
         ok?: boolean;
@@ -79,7 +80,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       }
     } catch (e) {
       setOcrStatus("failed");
-      toast.error(e instanceof Error ? e.message : "Falha ao extrair texto");
+      toast.error(mensagemErro(e, "extrair o texto"));
     } finally {
       setOcrLoading(false);
     }
@@ -107,7 +108,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       setOcrOpen(false);
       toast.success("OCR removido");
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Falha ao limpar OCR");
+      toast.error(mensagemErro(e, "limpar o OCR"));
     } finally {
       setOcrClearing(false);
     }

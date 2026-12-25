@@ -114,7 +114,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       URL.revokeObjectURL(url);
       toast.success("Filtros exportados", { description: "JSON baixado com sucesso." });
     } catch (e) {
-      toast.error("Erro ao exportar", { description: (e as Error).message });
+      toast.error(mensagemErro(e, "exportar as buscas"));
     }
   };
 
@@ -126,10 +126,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       const parsed = migrateSavedFilters(raw);
       onApply(parsed);
       toast.success("Filtros importados", { description: "Snapshot aplicado." });
-    } catch (e) {
-      toast.error("Arquivo inválido", {
-        description: (e as Error).message ?? "JSON não corresponde ao formato esperado.",
-      });
+    } catch (_e) {
+      toast.error("Não foi possível ler o arquivo. Confira se é um arquivo de filtros salvo.");
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
@@ -178,7 +176,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       setName("");
       setSaveOpen(false);
     } catch (e) {
-      toast.error("Erro ao salvar", { description: (e as Error).message });
+      toast.error(mensagemErro(e, "ler o arquivo"));
     }
   };
 
@@ -194,7 +192,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       toast.success("Renomeado");
       setRenameId(null);
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message });
+      toast.error(mensagemErro(e, "salvar a busca"));
     }
   };
 
@@ -208,7 +206,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     try {
       await update.mutateAsync({ id: s.id, patch: { is_pinned: !s.is_pinned } });
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message });
+      toast.error(mensagemErro(e, "salvar a busca"));
     }
   };
 
@@ -237,7 +235,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
         },
       });
     } catch (e) {
-      toast.error("Erro", { description: (e as Error).message });
+      toast.error(mensagemErro(e, "remover a busca"));
     }
   };
 

@@ -120,7 +120,7 @@ const VideoPhotodump = () => {
       setGeneratedImages(rendered);
       toast.success(`${rendered.length} cenas geradas`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Falha ao gerar as cenas");
+      toast.error(mensagemErro(err, "gerar as cenas"));
     } finally {
       setIsGenerating(false);
     }
