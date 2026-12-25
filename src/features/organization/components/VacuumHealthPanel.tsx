@@ -5,6 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -132,39 +140,43 @@ export function VacuumHealthPanel() {
 
         {items.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead className="text-muted-foreground">
-                <tr className="text-left border-b">
-                  <th className="py-2 pr-3">Tabela</th>
-                  <th className="py-2 pr-3">Tamanho</th>
-                  <th className="py-2 pr-3">Vivos / Mortos</th>
-                  <th className="py-2 pr-3">% mortos</th>
-                  <th className="py-2 pr-3">Último vacuum</th>
-                  <th className="py-2 pr-3">Último analyze</th>
-                  <th className="py-2 pr-3">Status</th>
-                  <th className="py-2 pr-3">Ações</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table className="text-xs" containerClassName="max-h-none">
+              <TableHeader>
+                <TableRow className="text-left border-b">
+                  <TableHead className="py-2 pr-3">Tabela</TableHead>
+                  <TableHead className="py-2 pr-3">Tamanho</TableHead>
+                  <TableHead className="py-2 pr-3">Vivos / Mortos</TableHead>
+                  <TableHead className="py-2 pr-3">% mortos</TableHead>
+                  <TableHead className="py-2 pr-3">Último vacuum</TableHead>
+                  <TableHead className="py-2 pr-3">Último analyze</TableHead>
+                  <TableHead className="py-2 pr-3">Status</TableHead>
+                  <TableHead className="py-2 pr-3">Ações</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {items.slice(0, 20).map((i) => {
                   const busy = running?.startsWith(`${i.table_name}:`);
                   return (
-                    <tr key={i.table_name} className="border-b last:border-0">
-                      <td className="py-2 pr-3 font-mono">{i.table_name}</td>
-                      <td className="py-2 pr-3">{i.total_pretty}</td>
-                      <td className="py-2 pr-3">
+                    <TableRow key={i.table_name} className="border-b last:border-0">
+                      <TableCell className="py-2 pr-3 font-mono">{i.table_name}</TableCell>
+                      <TableCell className="py-2 pr-3">{i.total_pretty}</TableCell>
+                      <TableCell className="py-2 pr-3">
                         {i.live_tuples.toLocaleString("pt-BR")} /{" "}
                         <span className={i.dead_tuples > 1000 ? "text-destructive" : ""}>
                           {i.dead_tuples.toLocaleString("pt-BR")}
                         </span>
-                      </td>
-                      <td className="py-2 pr-3">{i.dead_ratio}%</td>
-                      <td className="py-2 pr-3">{fmtDate(i.last_autovacuum ?? i.last_vacuum)}</td>
-                      <td className="py-2 pr-3">{fmtDate(i.last_autoanalyze ?? i.last_analyze)}</td>
-                      <td className="py-2 pr-3">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">{i.dead_ratio}%</TableCell>
+                      <TableCell className="py-2 pr-3">
+                        {fmtDate(i.last_autovacuum ?? i.last_vacuum)}
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">
+                        {fmtDate(i.last_autoanalyze ?? i.last_analyze)}
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">
                         <Badge variant={statusVariant(i.status)}>{i.status}</Badge>
-                      </td>
-                      <td className="py-2 pr-3">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">
                         <div className="flex items-center gap-1">
                           <Button
                             size="sm"
@@ -221,12 +233,12 @@ export function VacuumHealthPanel() {
                             </AlertDialogContent>
                           </AlertDialog>
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         )}
       </CardContent>
