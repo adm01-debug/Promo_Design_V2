@@ -27,7 +27,9 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
 
       const totpFactor = factors.data.totp.find((f) => f.status === "verified");
       if (!totpFactor) {
-        throw new Error("Nenhum fator MFA verificado encontrado.");
+        setError("Não encontramos um autenticador nesta conta.");
+        setLoading(false);
+        return;
       }
 
       const challenge = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
@@ -46,10 +48,10 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         return;
       }
 
-      toast.success("Verificação concluída", { description: "Sua identidade foi confirmada." });
+      toast.success("Acesso confirmado.");
       onSuccess();
     } catch (err: unknown) {
-      ErrorLogger.error("Falha ao verificar código MFA", err);
+      ErrorLogger.error("Falha ao verificar o código do autenticador", err);
       setError("Não foi possível verificar o código. Tente novamente.");
     } finally {
       setLoading(false);
@@ -69,9 +71,8 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
           <Shield className="w-6 h-6 text-primary" />
         </div>
-        <h2 className="text-section font-semibold">Verificação de Segurança</h2>
         <p className="text-sm text-muted-foreground">
-          Sua conta possui MFA ativado. Insira o código de 6 dígitos do seu aplicativo autenticador.
+          Digite o código de 6 dígitos do seu aplicativo autenticador.
         </p>
       </div>
 
@@ -101,7 +102,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
             disabled={loading || code.length < 6}
             className="w-full bg-gradient-primary"
           >
-            Verificar Código
+            Verificar código
           </Button>
           {onCancel && (
             <Button
