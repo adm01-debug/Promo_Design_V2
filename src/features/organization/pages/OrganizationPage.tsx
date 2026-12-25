@@ -37,6 +37,7 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { PageTitle } from "../../../components/PageHeader";
 
 const ROLES: AppRole[] = ["owner", "admin", "designer", "approver", "viewer"];
 const ROLE_LABEL: Record<AppRole, string> = {
@@ -124,9 +125,9 @@ const OrganizationPage = () => {
       <div className="container mx-auto p-6 space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground flex items-center gap-2">
+<PageTitle>
               <Building2 className="w-5 h-5" /> Organizações
-            </h1>
+            </PageTitle>
             <p className="text-muted-foreground">Gerencie workspaces, membros e papéis.</p>
           </div>
           <Dialog open={open} onOpenChange={setOpen}>

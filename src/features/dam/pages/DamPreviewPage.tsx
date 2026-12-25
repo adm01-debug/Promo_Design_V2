@@ -26,6 +26,7 @@ import { usePreviewDiagnosis } from "../hooks/use-preview-diagnosis";
 import { usePreviewShortcuts } from "../hooks/use-preview-shortcuts";
 import { usePreviewShare } from "../hooks/use-preview-share";
 import { usePreviewNavigation } from "../hooks/use-preview-navigation";
+import { PageTitle } from "../../../components/PageHeader";
 
 export const LAST_ASSET_KEY = "dam-last-preview-asset";
 export const LAST_ASSET_TTL_MS = 24 * 60 * 60 * 1000;
@@ -360,9 +361,9 @@ export default function DamPreviewPage() {
               <FolderArchive className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
                 Pré-visualização
-              </h1>
+              </PageTitle>
               <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Navegue e compare assets
               </p>

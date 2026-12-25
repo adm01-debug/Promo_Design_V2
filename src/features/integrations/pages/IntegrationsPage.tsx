@@ -2,6 +2,7 @@ import { PlugZap } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IntegrationQueueTab } from "../components/IntegrationQueueTab";
 import { OsWebhookQueueTab } from "../components/OsWebhookQueueTab";
+import { PageTitle } from "../../../components/PageHeader";
 
 /**
  * Painel das filas de integracao. As duas filas nasceram trancadas no banco
@@ -13,10 +14,10 @@ const IntegrationsPage = () => {
   return (
     <div className="container mx-auto space-y-6 py-6">
       <header>
-        <h1 className="flex items-center gap-2 text-title font-semibold">
+<PageTitle>
           <PlugZap className="w-5 h-5" aria-hidden="true" />
           Integrações
-        </h1>
+        </PageTitle>
         <p className="text-sm text-muted-foreground">
           Filas de eventos que saem do Promo Design. Atualizam automaticamente a cada 30 segundos.
         </p>

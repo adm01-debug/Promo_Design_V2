@@ -2,6 +2,7 @@ import { Check, Download, FileText, FileDown, PlusCircle, PanelRight, Share2 } f
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Spinner } from "@/components/ui/spinner";
+import { PageTitle } from "../../../components/PageHeader";
 
 interface EditorTopBarProps {
   productName: string;
@@ -37,9 +38,9 @@ const EditorTopBar = ({
         role="banner"
       >
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:flex-1 md:basis-96 md:flex-nowrap">
-          <h1 className="text-title-sm font-display font-semibold text-foreground shrink-0">
+<PageTitle>
             Editor Multivistas
-          </h1>
+          </PageTitle>
           <span
             className="text-xs text-muted-foreground min-w-0 truncate"
             title={productName}

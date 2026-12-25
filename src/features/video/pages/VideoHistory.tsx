@@ -15,6 +15,7 @@ import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { PageTitle } from "../../../components/PageHeader";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -65,9 +66,9 @@ const VideoHistory = () => {
         }}
       />
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-semibold mb-1">
+<PageTitle>
           Histórico de Vídeos
-        </h1>
+        </PageTitle>
         <p className="text-sm text-muted-foreground mb-6">
           Vídeos publicitários gerados anteriormente
         </p>

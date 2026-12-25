@@ -19,6 +19,7 @@ import {
 import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
 
@@ -141,9 +142,9 @@ const MagicUpPrompts = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-semibold">
+<PageTitle>
             Banco de Prompts
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             Templates da organização + {SAMPLE_PROMPTS.length} de fábrica para geração de imagens
             {isLoading ? " • carregando os da organização..." : ""}

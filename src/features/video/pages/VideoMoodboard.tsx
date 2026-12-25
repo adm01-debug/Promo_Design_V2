@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FilterChip } from "@/components/FilterChip";
 import { Input } from "@/components/ui/input";
+import { PageTitle } from "../../../components/PageHeader";
 
 type Tone = "energetico" | "sofisticado" | "minimalista" | "divertido" | "luxuoso" | "natural";
 type Mood = "quente" | "frio" | "neutro" | "vibrante" | "pastel" | "escuro";
@@ -154,9 +155,9 @@ const VideoMoodboard = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-3">
           <Palette className="w-4 h-4 text-secondary" />
-          <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
             Moodboard Creator
-          </h1>
+          </PageTitle>
           <span className="text-muted-foreground bg-surface-2 sm:px-2 sm:.5 leading-[14px] sm:leading-4 rounded border border-border">
             Inspirado no Higgsfield
           </span>

@@ -36,6 +36,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { PageTitle } from "../components/PageHeader";
 
 const levelColor: Record<string, string> = {
   debug: "bg-muted text-muted-foreground",
@@ -396,9 +397,9 @@ const Settings = () => {
   return (
     <div className="bg-background">
       <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-6 py-4">
-        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
+<PageTitle>
           Configurações
-        </h1>
+        </PageTitle>
         <p className="text-xs text-muted-foreground">Preferências do Promo Design</p>
       </div>
 

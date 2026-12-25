@@ -27,6 +27,7 @@ import {
   type GradingPreset,
 } from "@/features/video/components/CinemaConstants";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { PageTitle } from "../../../components/PageHeader";
 
 const VideoCinema = () => {
   const navigate = useNavigate();
@@ -140,7 +141,7 @@ const VideoCinema = () => {
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
           <Film className="w-4 h-4 text-primary" />
-          <h1 className="text-title-sm font-display font-semibold text-foreground">Cinema Mode</h1>
+<PageTitle>Cinema Mode</PageTitle>
           <span className="text-muted-foreground bg-muted lg:px-2 lg:.5 leading-[14px] lg:leading-4 rounded border border-border">
             Color Grading & Iluminação
           </span>

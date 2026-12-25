@@ -10,6 +10,7 @@ import { ptBR } from "date-fns/locale";
 import { Link, useNavigate } from "react-router-dom";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
 
 const MockupHistory = () => {
   const navigate = useNavigate();
@@ -29,9 +30,9 @@ const MockupHistory = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground flex items-center gap-2">
+<PageTitle>
             <History className="w-5 h-5 text-primary" /> Histórico de Mockups
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground">Mockups salvos e rascunhos recentes</p>
         </div>
       </div>

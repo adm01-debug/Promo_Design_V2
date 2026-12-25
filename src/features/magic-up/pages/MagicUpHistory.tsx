@@ -47,6 +47,7 @@ import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 import { Label } from "@/components/ui/label";
+import { PageTitle } from "../../../components/PageHeader";
 
 const MagicUpHistory = () => {
   const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
@@ -243,9 +244,9 @@ const MagicUpHistory = () => {
         <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
           <div className="flex items-center gap-2">
             <History className="w-4 h-4 text-primary" />
-            <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
               Histórico Magic Up
-            </h1>
+            </PageTitle>
             <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
               {filtered.length} de {items.length}
             </span>

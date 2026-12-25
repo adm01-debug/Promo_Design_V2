@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import { BookOpen, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { PageTitle } from "../components/PageHeader";
 
 const ArchitectureDocs = () => {
   const navigate = useNavigate();
@@ -16,9 +17,9 @@ const ArchitectureDocs = () => {
         </Button>
         <div className="flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-primary" />
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
+<PageTitle>
             Arquitetura do Sistema
-          </h1>
+          </PageTitle>
         </div>
       </header>
 

@@ -17,6 +17,7 @@ import { AssetCard } from "../components/AssetCard";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
 
 const PAGE_SIZE = 24;
 
@@ -106,10 +107,10 @@ export default function DamTrashPage() {
     <div className="p-6 space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-title font-semibold flex items-center gap-2">
+<PageTitle>
             <Trash2 className="w-6 h-6" />
             Lixeira de arquivos
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             Assets arquivados aguardando restauração ou exclusão definitiva
           </p>

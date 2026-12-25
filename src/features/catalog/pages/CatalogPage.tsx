@@ -16,6 +16,7 @@ import CatalogProductGrid from "@/features/catalog/components/CatalogProductGrid
 import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components/CatalogDialogs";
 import { SearchField } from "@/components/SearchField";
 import { ResultsPagination } from "@/components/ResultsPagination";
+import { PageTitle } from "../../../components/PageHeader";
 
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 
@@ -158,10 +159,10 @@ const CatalogPage = () => {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-title font-semibold flex items-center gap-2">
+<PageTitle>
             <Package className="w-6 h-6 text-primary" />
             Catálogo de Produtos
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground mt-1">
             {isLoading ? (
               "Carregando…"

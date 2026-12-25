@@ -17,6 +17,7 @@ import { useOrganizations, useOrgMembers } from "@/hooks/use-organization";
 import { type AuditAction, useAuditEvent, useAuditRecordHistory } from "../hooks/use-audit-log";
 import { AuditDiffView } from "../components/AuditDiffView";
 import { cn } from "@/lib/utils";
+import { PageTitle } from "../../../components/PageHeader";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -201,14 +202,14 @@ const AuditEventDetailPage = () => {
             Voltar
           </Button>
           <div>
-            <h1 className="text-title font-semibold flex items-center gap-2 flex-wrap">
+<PageTitle>
               <ScrollText className="w-5 h-5" />
               <span>Evento de auditoria</span>
               <Badge variant={ACTION_VARIANT[event.action]} role="status">
                 {event.action}
               </Badge>
               <span className="font-mono text-base text-muted-foreground">{event.table_name}</span>
-            </h1>
+            </PageTitle>
             <p className="text-sm text-muted-foreground mt-1">
               {format(new Date(event.created_at), "dd/MM/yyyy HH:mm:ss")}{" "}
               <span className="ml-2">

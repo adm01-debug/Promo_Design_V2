@@ -28,6 +28,7 @@ import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { PageTitle } from "../../../components/PageHeader";
 
 export default function DamCollectionsPage() {
   const askConfirm = useConfirm();
@@ -143,10 +144,10 @@ export default function DamCollectionsPage() {
     <div className="p-6 space-y-6">
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-title font-semibold flex items-center gap-2">
+<PageTitle>
             <Folder className="w-6 h-6" />
             {selected ? selected.name : "Coleções"}
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             {selected
               ? `${plural(assetIds.length, "arquivo", "arquivos")} na coleção`

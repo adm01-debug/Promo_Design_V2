@@ -48,6 +48,7 @@ import {
   WIDGET_RENDERERS,
   type WidgetProps,
 } from "@/features/dashboard";
+import { PageTitle } from "../components/PageHeader";
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -321,7 +322,7 @@ const Dashboard = () => {
               ))}
             </div>
           )}
-          <h1 className="text-xl sm:text-2xl font-semibold text-foreground flex flex-wrap items-center gap-2">
+<PageTitle>
             <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               {greeting}
               {firstName ? "," : "!"}
@@ -344,7 +345,7 @@ const Dashboard = () => {
             >
               👋
             </motion.span>
-          </h1>
+          </PageTitle>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Sistema de Criação para o Time de Artes
           </p>
