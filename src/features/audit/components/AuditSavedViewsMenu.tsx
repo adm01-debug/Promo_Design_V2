@@ -104,7 +104,7 @@ export function resolveSaveAction(
   return { kind: "create" };
 }
 
-function hasActiveFilters(s: AuditFilterState): boolean {
+export function hasActiveFilters(s: AuditFilterState): boolean {
   return (
     !!s.from ||
     !!s.to ||

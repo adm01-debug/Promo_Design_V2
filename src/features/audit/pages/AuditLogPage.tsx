@@ -20,6 +20,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import {
   Table,
   TableBody,
@@ -39,7 +40,7 @@ import {
 import { AuditFilters } from "../components/AuditFilters";
 import { AuditDiffDialog } from "../components/AuditDiffDialog";
 import { AuditAlertsManager } from "../components/AuditAlertsManager";
-import { AuditSavedViewsMenu } from "../components/AuditSavedViewsMenu";
+import { AuditSavedViewsMenu, hasActiveFilters } from "../components/AuditSavedViewsMenu";
 import { AuditTableSkeleton } from "../components/AuditTableSkeleton";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { cn } from "@/lib/utils";
@@ -119,7 +120,13 @@ const AuditLogPage = () => {
     userLabel,
   });
 
-  const { data, isLoading, isFetching } = useAuditLog(queryFilters);
+  const {
+    data,
+    isLoading,
+    isFetching,
+    isError: logError,
+    refetch: refetchLog,
+  } = useAuditLog(queryFilters);
   const [loadedPage, setLoadedPage] = useState<number>(page);
   useEffect(() => {
     if (!isFetching) setLoadedPage(page);
@@ -292,6 +299,18 @@ const AuditLogPage = () => {
             <div className="animate-fade-in">
               <AuditTableSkeleton rows={Math.min(pageSize, 8)} />
             </div>
+          ) : logError && rows.length === 0 ? (
+            <ErrorState
+              size="page"
+              title="N\u00e3o foi poss\u00edvel carregar a auditoria"
+              onRetry={() => void refetchLog()}
+            />
+          ) : rows.length === 0 && !hasActiveFilters(filterState) ? (
+            <EmptyState
+              icon={SearchX}
+              title="Nenhum evento registrado ainda"
+              description="As a\u00e7\u00f5es da equipe aparecem aqui."
+            />
           ) : rows.length === 0 ? (
             <EmptyState
               icon={SearchX}
