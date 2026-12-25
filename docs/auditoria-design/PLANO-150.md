@@ -1889,7 +1889,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 11. Na tela, a 1366 e a 375 px: clicar em cada uma das 14 ações abre 1 janela com o nome do item e 0 requisições de gravação saem antes do botão de confirmar; Cancelar fecha sem gravar. No link de aprovação, Rejeitar sem comentário abre a janela com “Você não escreveu o que precisa mudar.”, e confirmar envia a resposta. Comando: `rg -l 'ConfirmDialog' src/features/video/pages/VideoHistory.tsx src/features/video/pages/CharacterStudio.tsx src/features/magic-up/pages/MagicUpHistory.tsx src/features/magic-up/pages/MagicUpFavorites.tsx src/features/organization/pages/OrganizationPage.tsx src/features/audit/components/AuditAlertsManager.tsx src/features/audit/components/AuditSavedViewsMenu.tsx src/components/NotificationPanel.tsx src/features/dam/pages/BrandHistoryPage.tsx src/pages/Settings.tsx src/features/mockup/pages/ClientApprovalPage.tsx | wc -l` devolve hoje `0` e deve devolver `11`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029, E060, E067
-- Status: [ ]
+- Status: [x]
 
 <a id="e115"></a>
 
