@@ -476,7 +476,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
               onClick={() => {
                 if (confirmDeleteId) handleDelete(confirmDeleteId);
               }}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               disabled={remove.isPending}
             >
               Excluir

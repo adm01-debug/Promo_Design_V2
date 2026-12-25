@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Palette, Plus, Pencil, Trash2, AlertCircle, Check, X } from "lucide-react";
+import { Palette, Plus, Pencil, Trash2, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -25,20 +25,7 @@ const MagicUpStyles = () => {
   const [confirmDelete, setConfirmDelete] = useState<MagicUpStyle | null>(null);
   const [showSystem, setShowSystem] = useState(false);
   const slugRef = useRef<HTMLInputElement | null>(null);
-  const deleteCancelRef = useRef<HTMLButtonElement | null>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  // Foco inicial no botão Cancelar (ação menos destrutiva) e retorno ao
-  // disparador ao fechar. Escape também fecha — requisitos de dialog modal.
-  useEffect(() => {
-    if (!confirmDelete) return;
-    deleteCancelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setConfirmDelete(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [confirmDelete]);
 
   const closeDelete = () => {
     setConfirmDelete(null);
