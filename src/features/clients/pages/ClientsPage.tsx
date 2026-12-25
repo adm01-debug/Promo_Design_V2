@@ -185,7 +185,7 @@ const ClientsPage = () => {
   const handleDelete = async (id: string) => {
     const alvo = clients.find((c) => c.id === id);
     const ok = await askConfirm({
-      title: "Excluir o cliente ${`${alvo?.name ?? "sem nome"}`}",
+      title: `Excluir o cliente ${alvo?.name ?? "sem nome"}?`,
       description: "Esta ação não pode ser desfeita.",
       confirmLabel: "Excluir",
     });

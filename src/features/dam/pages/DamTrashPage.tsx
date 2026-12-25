@@ -84,7 +84,7 @@ export default function DamTrashPage() {
   const handlePurgeSelected = async () => {
     const count = selectedIds.size;
     const confirmed = await askConfirm({
-      title: "Excluir definitivamente ${plural(count, "arquivo", "arquivos")}?",
+      title: `Excluir definitivamente ${plural(count, "arquivo", "arquivos")}?`,
       description: "Os arquivos serão removidos do storage. Isso não pode ser desfeito.",
       confirmLabel: "Excluir",
     });
