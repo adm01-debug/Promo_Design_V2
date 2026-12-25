@@ -13,9 +13,10 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useAssets, MIN_SEARCH_LENGTH, type Asset } from "../hooks/use-assets";
 import { AssetCard } from "../components/AssetCard";
-import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
+
 
 const PAGE_SIZE = 24;
 
@@ -129,7 +130,14 @@ export default function DamTrashPage() {
       </div>
 
       {isLoading && !isFetching ? (
-        <AssetGridSkeleton viewMode="grid" count={PAGE_SIZE} />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
       ) : isError && assets.length === 0 ? (
         <ErrorState
           size="page"
