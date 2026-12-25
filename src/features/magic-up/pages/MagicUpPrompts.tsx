@@ -400,47 +400,22 @@ const MagicUpPrompts = () => {
         </div>
       )}
 
-      {confirmDelete && (
-        <div
-          className="fixed inset-0 z-overlay bg-black/50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-prompt-delete-title"
-          aria-describedby="confirm-prompt-delete-desc"
-        >
-          <div className="rounded-xl border border-border bg-card p-6 max-w-sm w-full shadow-elevated">
-            <div className="flex items-start gap-3 mb-3">
-              <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-              <div>
-                <h3
-                  id="confirm-prompt-delete-title"
-                  className="text-sm font-semibold text-foreground"
-                >
-                  Excluir prompt?
-                </h3>
-                <p id="confirm-prompt-delete-desc" className="text-xs text-muted-foreground mt-1">
-                  "{confirmDelete.title}" será removido do banco de prompts da organização. Gerações
-                  já feitas permanecem no histórico.
-                </p>
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" size="sm" ref={deleteCancelRef} onClick={closeDelete}>
-                Cancelar
-              </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                className="gap-2"
-                onClick={handleDelete}
-                disabled={remove.isPending}
-              >
-                Excluir
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) closeDelete();
+        }}
+        variant="destructive"
+        title={
+          confirmDelete
+            ? "Excluir o prompt “{confirmDelete.title}”?"
+            : "Excluir prompt?"
+        }
+        description="Gerações já feitas permanecem no histórico."
+        confirmLabel="Excluir"
+        onConfirm={() => void handleDelete()}
+        loading={remove.isPending}
+      />
     </div>
   );
 };
