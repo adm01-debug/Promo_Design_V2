@@ -1259,7 +1259,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /audit e /integrations a 1366 px, linha de um texto só mede de 40 a 48 px e o cabeçalho mede 40 px; ao rolar a tabela até o fim, os nomes das colunas continuam visíveis; o comando devolve 0 Comando: `rg -o '<table\b ' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l` devolve hoje `9` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E040, E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e076"></a>
 
