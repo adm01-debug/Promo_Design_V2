@@ -86,6 +86,7 @@ describe("DashboardWidgets — falha ao carregar", () => {
           icon: ClipboardList,
           change: "Sem rascunhos",
           sparkData: [1, 2, 3],
+          to: "/mockup/drafts",
         },
       ],
     });

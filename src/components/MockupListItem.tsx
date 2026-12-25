@@ -10,7 +10,7 @@ interface MockupListItemProps {
   category: string;
   thumbnail: string;
   lastEdited: string;
-  views: number;
+  views?: number;
   index: number;
   path?: string;
 }
