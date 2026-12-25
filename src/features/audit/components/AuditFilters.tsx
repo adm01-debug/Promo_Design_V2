@@ -189,7 +189,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               onChange({ ...state, tableName: v === SENTINEL_ALL ? undefined : v })
             }
           >
-            <SelectTrigger className="h-9 w-[180px]">
+            <SelectTrigger className="h-9 w-[180px]" aria-label="Filtrar por tabela">
               <SelectValue placeholder="Tabela" />
             </SelectTrigger>
             <SelectContent>
@@ -209,7 +209,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
               onChange({ ...state, userId: v === SENTINEL_ALL ? undefined : v })
             }
           >
-            <SelectTrigger className="h-9 w-[200px]">
+            <SelectTrigger className="h-9 w-[200px]" aria-label="Filtrar por usuário">
               <SelectValue placeholder="Usuário" />
             </SelectTrigger>
             <SelectContent>

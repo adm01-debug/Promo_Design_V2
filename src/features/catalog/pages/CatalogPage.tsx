@@ -202,7 +202,7 @@ const CatalogPage = () => {
           className="flex-1"
         />
         <Select value={catFilter} onValueChange={setCatFilter}>
-          <SelectTrigger className="w-48">
+          <SelectTrigger className="w-48" aria-label="Filtrar por categoria">
             <SelectValue placeholder="Categoria" />
           </SelectTrigger>
           <SelectContent>

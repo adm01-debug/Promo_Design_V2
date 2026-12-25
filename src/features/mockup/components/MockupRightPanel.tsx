@@ -357,6 +357,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               </span>
             </FormField>
             <Slider
+              aria-label="Opacidade do logo"
               aria-labelledby="mockup-opacidade"
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
@@ -382,6 +383,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
                   </span>
                 </FormField>
                 <Slider
+                  aria-label="Intensidade da sombra"
                   aria-labelledby="mockup-intensidade"
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
@@ -455,6 +457,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               </span>
             </FormField>
             <Slider
+              aria-label="Escala"
               aria-labelledby="mockup-escala"
               value={[placement.scale * 100]}
               onValueChange={([v]) => setPlacement((p) => ({ ...p, scale: v / 100 }))}
@@ -470,6 +473,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               </span>
             </FormField>
             <Slider
+              aria-label="Rotação"
               aria-labelledby="mockup-rota-o"
               value={[placement.rotation]}
               onValueChange={([v]) => setPlacement((p) => ({ ...p, rotation: v }))}

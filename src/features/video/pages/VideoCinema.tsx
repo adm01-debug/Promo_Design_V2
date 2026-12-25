@@ -382,6 +382,7 @@ const VideoCinema = () => {
                       <span className="text-caption text-primary">{ctrl.value}</span>
                     </div>
                     <Slider
+                      aria-label={ctrl.label}
                       value={[ctrl.value]}
                       onValueChange={(v) => ctrl.onChange(v[0])}
                       min={0}
