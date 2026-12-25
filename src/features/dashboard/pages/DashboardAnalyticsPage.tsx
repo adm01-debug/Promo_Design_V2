@@ -13,11 +13,9 @@ import {
   Tooltip,
   ResponsiveContainer,
   CartesianGrid,
-  Cell,
 } from "recharts";
 import { formatNumberBr } from "@/lib/format";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
-import { CHART_COLORS } from "@/lib/chart-colors";
 
 const currency = (v: number) =>
   new Intl.NumberFormat("pt-BR", {

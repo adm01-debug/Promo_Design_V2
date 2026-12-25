@@ -16,14 +16,15 @@ const STATUS_LABEL: Record<OsStatus, string> = {
   entregue: "Entregue",
 };
 
-const STATUS_COLOR: Record<OsStatus, [number, number, number]> = {
-  aberta: [59, 130, 246],
-  aprovada: [34, 197, 94],
-  em_producao: [234, 179, 8],
-  pronta: [152, 55, 38],
-  entregue: [59, 130, 246],
-  concluida: [34, 197, 94],
-  cancelada: [239, 68, 68],
+// Cores dos selos (src/index.css) convertidas para RGB, no tema claro.
+export const STATUS_PDF_RGB: Record<OsStatus, [number, number, number]> = {
+  aberta: [10, 84, 205],
+  aprovada: [142, 34, 195],
+  em_producao: [127, 83, 5],
+  pronta: [11, 102, 132],
+  entregue: [31, 107, 71],
+  concluida: [31, 107, 71],
+  cancelada: [180, 29, 29],
 };
 
 export interface ClientSummaryClient {
@@ -229,14 +230,14 @@ export async function generateClientSummaryPdf(
     130,
     18,
     (Object.keys(byStatus) as OsStatus[]).map((k) => ({
-      color: STATUS_COLOR[k],
+      color: STATUS_PDF_RGB[k],
       value: byStatus[k],
     })),
   );
   // Legenda
   let lgY = 115;
   (Object.keys(byStatus) as OsStatus[]).forEach((k) => {
-    doc.setFillColor(...STATUS_COLOR[k]);
+    doc.setFillColor(...STATUS_PDF_RGB[k]);
     doc.rect(m + 55, lgY - 3, 4, 4, "F");
     doc.setFontSize(9);
     doc.setTextColor(...DARK);
