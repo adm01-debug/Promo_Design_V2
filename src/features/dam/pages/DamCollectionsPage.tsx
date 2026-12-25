@@ -93,7 +93,7 @@ export default function DamCollectionsPage() {
       setCreateName("");
       setCreateDesc("");
     } catch (e) {
-      toast.error(mensagemErro(err, "criar a coleção"));
+      toast.error(mensagemErro(e, "criar a coleção"));
     }
   };
 
@@ -103,7 +103,7 @@ export default function DamCollectionsPage() {
       await rename.mutateAsync({ id: renaming.id, name: renameName });
       toast.success(`Coleção “${renameName}” renomeada`);
     } catch (e) {
-      toast.error(mensagemErro(err, "renomear a coleção"));
+      toast.error(mensagemErro(e, "renomear a coleção"));
     }
   };
 

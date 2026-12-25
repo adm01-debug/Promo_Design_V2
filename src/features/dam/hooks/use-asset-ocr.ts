@@ -80,7 +80,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       }
     } catch (e) {
       setOcrStatus("failed");
-      toast.error(mensagemErro(err, "extrair o texto"));
+      toast.error(mensagemErro(e, "extrair o texto"));
     } finally {
       setOcrLoading(false);
     }
@@ -108,7 +108,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       setOcrOpen(false);
       toast.success("OCR removido");
     } catch (e) {
-      toast.error(mensagemErro(err, "limpar o OCR"));
+      toast.error(mensagemErro(e, "limpar o OCR"));
     } finally {
       setOcrClearing(false);
     }

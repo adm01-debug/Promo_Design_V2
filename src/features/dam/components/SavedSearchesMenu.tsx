@@ -114,7 +114,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       URL.revokeObjectURL(url);
       toast.success("Filtros exportados", { description: "JSON baixado com sucesso." });
     } catch (e) {
-      toast.error(mensagemErro(err, "exportar as buscas"));
+      toast.error(mensagemErro(e, "exportar as buscas"));
     }
   };
 
@@ -176,7 +176,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       setName("");
       setSaveOpen(false);
     } catch (e) {
-      toast.error(mensagemErro(err, "ler o arquivo"));
+      toast.error(mensagemErro(e, "ler o arquivo"));
     }
   };
 
@@ -192,7 +192,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       toast.success("Renomeado");
       setRenameId(null);
     } catch (e) {
-      toast.error(mensagemErro(err, "salvar a busca"));
+      toast.error(mensagemErro(e, "salvar a busca"));
     }
   };
 
@@ -206,7 +206,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     try {
       await update.mutateAsync({ id: s.id, patch: { is_pinned: !s.is_pinned } });
     } catch (e) {
-      toast.error(mensagemErro(err, "salvar a busca"));
+      toast.error(mensagemErro(e, "salvar a busca"));
     }
   };
 
@@ -235,7 +235,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
         },
       });
     } catch (e) {
-      toast.error(mensagemErro(err, "remover a busca"));
+      toast.error(mensagemErro(e, "remover a busca"));
     }
   };
 
