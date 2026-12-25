@@ -336,9 +336,7 @@ const MagicUpPrompts = () => {
                       <span className="sr-only">Editar {p.title}</span>
                     </Button>
                     <Button
-  variant="ghost"
                       size="icon-sm"
-                      variant="ghost"
                       className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       title="Excluir"
                       ref={(node) => {
@@ -366,7 +364,6 @@ const MagicUpPrompts = () => {
                   <Wand2 className="w-4 h-4 shrink-0" /> Usar
                 </Button>
                 <Button
-                  variant="ghost"
                   size="xs"
                   className="gap-1"
                   onClick={() => {

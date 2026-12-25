@@ -262,7 +262,6 @@ const MagicUpStyles = () => {
                   </div>
                   <div className="flex gap-1 shrink-0">
                     <Button
-                      variant="ghost"
                       size="icon-sm"
                       title="Editar"
                       onClick={() => startEdit(style)}
@@ -271,9 +270,7 @@ const MagicUpStyles = () => {
                       <span className="sr-only">Editar {style.name}</span>
                     </Button>
                     <Button
-  variant="ghost"
                       size="icon-sm"
-                      variant="ghost"
                       className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       title="Excluir"
                       ref={(node) => {
@@ -307,7 +304,6 @@ const MagicUpStyles = () => {
         <div className="rounded-xl border border-border bg-card overflow-hidden">
           <Button
             type="button"
-            variant="ghost"
             onClick={() => setShowSystem(!showSystem)}
             aria-expanded={showSystem}
             className="w-full justify-between rounded-none px-4 py-3 text-xs font-semibold text-muted-foreground"

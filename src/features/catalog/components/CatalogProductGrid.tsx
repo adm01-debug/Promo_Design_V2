@@ -155,7 +155,6 @@ const CatalogProductGrid = ({
                     )}
                   </Button>
                   <Button
-                    variant="ghost"
                     size="icon-sm"
                     aria-label={`Editar ${p.name}`}
                     onClick={() => onEdit(p)}
@@ -165,9 +164,7 @@ const CatalogProductGrid = ({
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
                       <Button
-  variant="ghost"
                         size="icon-sm"
-                        variant="ghost"
                         className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                         aria-label={`Excluir ${p.name}`}
                       >

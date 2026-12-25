@@ -295,9 +295,7 @@ export default function DamCollectionsPage() {
                       <Pencil className="w-4.5 h-4.5" />
                     </Button>
                     <Button
-                      variant="ghost"
                       size="icon-sm"
-                      variant="ghost"
                       className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       aria-label={`Excluir ${c.name}`}
                       onClick={() => handleRemove(c.id, c.name)}
