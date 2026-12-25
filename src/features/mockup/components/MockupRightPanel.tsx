@@ -220,10 +220,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               {showLogo ? "Ocultar" : "Mostrar"}
             </Button>
             <Button
-  variant="ghost"
               variant="ghost"
               size="xs"
-              className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive gap-1 flex-1"
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1 flex-1"
               onClick={() => {
                 clearLogo();
                 if (fileInputRef.current) fileInputRef.current.value = "";
@@ -290,7 +289,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               <Button
                 variant="ghost"
                 size="xs"
-                className="text-destructive"
+                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={() => cancelAIRequest()}
               >
                 Cancelar
