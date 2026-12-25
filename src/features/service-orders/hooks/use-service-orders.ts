@@ -417,21 +417,21 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
   );
 
   const updateStatus = useCallback(
-    (id: string, newStatus: OsStatus) => {
+    async (id: string, newStatus: OsStatus) => {
       const order = orders.find((o) => o.id === id);
       if (order && !canTransition(order.status, newStatus)) {
         throw new Error(
           `Transição inválida: ${STATUS_CONFIG[order.status].label} → ${STATUS_CONFIG[newStatus].label}`,
         );
       }
-      updateOrder(id, { status: newStatus });
+      await updateOrder(id, { status: newStatus });
     },
     [updateOrder, orders],
   );
 
   const deleteOrder = useCallback(
-    (id: string) => {
-      deleteMutation.mutate(id);
+    async (id: string) => {
+      await deleteMutation.mutateAsync(id);
     },
     [deleteMutation],
   );

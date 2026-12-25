@@ -173,18 +173,22 @@ const ServiceOrderList = () => {
     void refetchAllFiltered();
   };
 
-  const handleChangeStatus = (id: string, status: OsStatus) => {
+  const handleChangeStatus = async (id: string, status: OsStatus) => {
     try {
-      updateStatus(id, status);
+      await updateStatus(id, status);
       toast.success(`Status atualizado para "${STATUS_CONFIG[status].label}"`);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Erro ao atualizar status");
+      toast.error(e instanceof Error ? e.message : "Não foi possível mudar a situação. Tente novamente.");
     }
   };
 
-  const handleDelete = (id: string) => {
-    deleteOrder(id);
-    toast.success("Ordem de Serviço excluída");
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteOrder(id);
+      toast.success("Ordem de Serviço excluída");
+    } catch {
+      toast.error("Não foi possível excluir a OS. Tente novamente.");
+    }
   };
 
   const handleDuplicate = async (order: StoredServiceOrder) => {
