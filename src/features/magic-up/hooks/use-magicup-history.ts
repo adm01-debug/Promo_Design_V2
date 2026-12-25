@@ -126,8 +126,8 @@ export function useMagicUpHistory() {
   );
 
   const deleteItem = useCallback(
-    (id: string) => {
-      deleteMutation.mutate(id);
+    async (id: string) => {
+      await deleteMutation.mutateAsync(id);
     },
     [deleteMutation],
   );

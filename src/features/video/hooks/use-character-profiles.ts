@@ -148,7 +148,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Não foi possível salvar o personagem: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "salvar o personagem")),
   });
 
   const remove = useMutation({
@@ -159,7 +159,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Não foi possível excluir o personagem: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "excluir o personagem")),
   });
 
   const toggleFavorite = useMutation({
@@ -173,7 +173,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Não foi possível favoritar: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "favoritar o personagem")),
   });
 
   const characters = query.data ?? [];

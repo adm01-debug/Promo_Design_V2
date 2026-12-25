@@ -470,7 +470,7 @@ const MockupEditor = () => {
         setSaveState("saved");
       } catch (error) {
         setSaveState("error");
-        ErrorLogger.error("Auto-save failed", error);
+        ErrorLogger.error("Falha ao salvar o rascunho automaticamente", error);
         toast.error("Não foi possível salvar o rascunho.");
       }
     }, 2000); // 2s debounce
@@ -1019,10 +1019,7 @@ const MockupEditor = () => {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Continuar processando</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={confirmCancelAIRequest}
-                variant="destructive"
-              >
+              <AlertDialogAction onClick={confirmCancelAIRequest} variant="destructive">
                 Confirmar cancelamento
               </AlertDialogAction>
             </AlertDialogFooter>

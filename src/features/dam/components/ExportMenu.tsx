@@ -171,7 +171,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         error: e instanceof Error ? e.message : "erro",
         finishedAt: Date.now(),
       });
-      toast.error(`Falha ao gerar CSV: ${e instanceof Error ? e.message : "erro"}`);
+      toast.error(mensagemErro(err, "gerar o CSV"));
     }
   };
 
@@ -237,7 +237,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           error: e instanceof Error ? e.message : "erro",
           finishedAt: Date.now(),
         });
-        toast.error(`Falha ao gerar ZIP: ${e instanceof Error ? e.message : "erro"}`);
+        toast.error(mensagemErro(err, "gerar o ZIP"));
       }
     } finally {
       setIsExporting(false);
@@ -307,7 +307,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           error: e instanceof Error ? e.message : "erro",
           finishedAt: Date.now(),
         });
-        toast.error(`Falha ao gerar ZIP por tipo: ${e instanceof Error ? e.message : "erro"}`);
+        toast.error(mensagemErro(err, "gerar o ZIP"));
       }
     } finally {
       setIsExporting(false);

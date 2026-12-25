@@ -58,7 +58,7 @@ export function useMfa() {
       setEnrollment(data);
       setPendingFactorId(data.factorId);
     },
-    onError: (e: Error) => toast.error(`Falha ao iniciar enrollment: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "começar a verificação em duas etapas")),
   });
 
   const verify = useMutation({
@@ -82,7 +82,7 @@ export function useMfa() {
       await supabase.auth.refreshSession();
       qc.invalidateQueries();
     },
-    onError: (e: Error) => toast.error(`Código inválido: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "confirmar o código")),
   });
 
   const unenroll = useMutation({
@@ -103,7 +103,7 @@ export function useMfa() {
       await supabase.auth.refreshSession();
       qc.invalidateQueries();
     },
-    onError: (e: Error) => toast.error(`Falha ao desativar: ${e.message}`),
+    onError: (e: Error) => toast.error(mensagemErro(e, "desativar a verificação em duas etapas")),
   });
 
   return {
