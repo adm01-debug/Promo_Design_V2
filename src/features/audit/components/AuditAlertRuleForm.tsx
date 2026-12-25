@@ -113,7 +113,7 @@ export function AuditAlertRuleForm({
       toast.success("Regra criada", { description: trimmed });
       reset();
       onOpenChange(false);
-    } catch (err) {
+    } catch (e) {
       toast.error(mensagemErro(e, "criar a regra"));
     }
   };
