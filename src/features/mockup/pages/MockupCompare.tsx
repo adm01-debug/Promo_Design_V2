@@ -162,7 +162,15 @@ const MockupCompare = () => {
         </div>
       </div>
 
-      {drafts.length === 0 && !isLoading && (
+      {isError && drafts.length === 0 && (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar seus mockups"
+          onRetry={() => void refetch()}
+        />
+      )}
+
+      {!isError && drafts.length === 0 && !isLoading && (
         <div className="rounded-lg border-2 border-dashed border-border">
           <EmptyState
             icon={GitCompareArrows}

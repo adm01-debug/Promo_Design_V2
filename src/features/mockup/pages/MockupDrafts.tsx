@@ -65,7 +65,10 @@ const MockupDrafts = () => {
             Rascunhos
           </h1>
           <p className="text-sm text-muted-foreground">
-            {drafts.length} {drafts.length === 1 ? "rascunho salvo" : "rascunhos salvos"} na nuvem
+            {isError && drafts.length === 0
+              ? "—"
+              : `${drafts.length} ${drafts.length === 1 ? "rascunho salvo" : "rascunhos salvos"}`}{" "}
+            {isError && drafts.length === 0 ? "" : "na nuvem"}
           </p>
         </div>
         <Link to="/mockup/new">
@@ -77,6 +80,12 @@ const MockupDrafts = () => {
         <div className="flex items-center justify-center py-20">
           <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
         </div>
+      ) : isError && drafts.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar seus mockups"
+          onRetry={() => void refetch()}
+        />
       ) : drafts.length === 0 ? (
         <div className="rounded-lg border-2 border-dashed border-border">
           <EmptyState

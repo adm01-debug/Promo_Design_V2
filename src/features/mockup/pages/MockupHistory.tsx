@@ -51,6 +51,12 @@ const MockupHistory = () => {
           <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
           <p className="text-sm text-muted-foreground">Carregando seu histórico...</p>
         </div>
+      ) : isError && drafts.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar seus mockups"
+          onRetry={() => void refetch()}
+        />
       ) : filteredDrafts.length === 0 ? (
         <div className="rounded-lg border-2 border-dashed border-border">
           {search ? (
