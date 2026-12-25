@@ -127,9 +127,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       onApply(parsed);
       toast.success("Filtros importados", { description: "Snapshot aplicado." });
     } catch (e) {
-      toast.error("Arquivo inválido", {
-        description: (e as Error).message ?? "JSON não corresponde ao formato esperado.",
-      });
+      toast.error("Não foi possível ler o arquivo. Confira se é um arquivo de filtros salvo.");
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }

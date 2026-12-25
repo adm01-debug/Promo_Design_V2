@@ -193,9 +193,7 @@ export function AuditSavedViewsMenu({
       setName("");
       setSaveOpen(false);
     } catch (err) {
-      toast.error(action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista", {
-        description: (err as Error).message,
-      });
+      toast.error("Não foi possível " + (action.kind === "update" ? "atualizar a vista" : "salvar a vista") + ". Tente novamente.");
     }
   };
 

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layers, Mail, Lock, Eye, EyeOff, Shield } from "lucide-react";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 import { useAuth } from "@/hooks/use-auth";
 import { Navigate, useNavigate } from "react-router-dom";
 import AuthLeftPanel from "@/components/AuthLeftPanel";
@@ -33,6 +34,7 @@ const Auth = () => {
     setRememberDevice(checked);
   };
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState("");
   const [touched, setTouched] = useState<{ email?: boolean; password?: boolean }>({});
 
   const emailError = useMemo(() => {
@@ -70,9 +72,7 @@ const Auth = () => {
         }
       }
     } catch (error: unknown) {
-      toast.error("Erro", {
-        description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente.",
-      });
+      setFormError(mensagemErroLogin(error, mode));
     } finally {
       setLoading(false);
     }
@@ -379,3 +379,20 @@ const Auth = () => {
 };
 
 export default Auth;
+
+const MENSAGEM_ENTRADA: Record<string, string> = {
+  invalid_credentials: "E-mail ou senha incorretos.",
+  email_not_confirmed: "Confirme seu e-mail antes de entrar.",
+  over_request_rate_limit: "Muitas tentativas. Aguarde um minuto.",
+};
+
+function mensagemErroLogin(error: unknown, modo: AuthMode): string {
+  const padrao =
+    modo === "forgot" ? "Não foi possível enviar o link. Tente novamente." : "Não foi possível entrar. Tente novamente.";
+  const codigo = (error as { code?: string } | null)?.code;
+  if (codigo && MENSAGEM_ENTRADA[codigo]) return MENSAGEM_ENTRADA[codigo];
+  if (error instanceof Error && /failed to fetch|networkerror/i.test(error.message)) {
+    return mensagemErro(error, "entrar");
+  }
+  return padrao;
+}
