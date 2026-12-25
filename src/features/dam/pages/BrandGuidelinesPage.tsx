@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  ArrowLeft,
   Plus,
   Trash2,
   Save,
@@ -22,14 +21,6 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronDown } from "lucide-react";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { useOrganizations } from "@/hooks/use-organization";
 import ErrorState from "@/components/ErrorState";
 import { useClients } from "@/features/clients/hooks/use-clients";
@@ -537,31 +528,8 @@ export default function BrandGuidelinesPage() {
   return (
     <>
       <div className="p-6 space-y-6 max-w-4xl mx-auto">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/clients">Clientes</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{client?.name ?? "Cliente"}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Guia da marca</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Button variant="ghost" size="sm" asChild className="mb-2">
-              <Link to="/clients">
-                <ArrowLeft className="w-4 h-4 " /> Clientes
-              </Link>
-            </Button>
             <h1 className="text-title font-semibold">Guia da marca</h1>
             <p className="text-sm text-muted-foreground">
               Identidade visual {client?.name ? `de ${client.name}` : "do cliente"}

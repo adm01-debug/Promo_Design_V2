@@ -2099,7 +2099,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px, em /clients/:id/brand, /clients/:id/brand/history, /mockup/service-order, /mockup/editor, /docs, /audit/event/:id e /dam/preview: 1 `nav` de trilha e 1 botão ou link de voltar por tela. Em /clients/:id/brand o título começa em y ≤ 96. Abrir a OS por link direto e clicar em voltar leva a Ordens de Serviço. Comando: `rg '<Breadcrumb\b' src --glob '*.tsx' --glob '!src/components/ui/**' | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E086, E106, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e128"></a>
 

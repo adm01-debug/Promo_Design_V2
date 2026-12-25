@@ -1,14 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  ChevronLeft,
-  CheckCircle2,
-  Copy,
-  Eye,
-  Download,
-  Printer,
-  FileDown,
-} from "lucide-react";
+import { CheckCircle2, Copy, Eye, Download, Printer, FileDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -58,7 +49,6 @@ const ServiceOrderTopBar = ({
   onDownloadPdf,
   onDownloadFinalArt,
 }: ServiceOrderTopBarProps) => {
-  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
 
   const summary = [clientName, productName].filter(Boolean).join(" · ");
@@ -73,41 +63,28 @@ const ServiceOrderTopBar = ({
   return (
     <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
       <div className="flex min-w-0 items-center gap-3">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => navigate(-1)}
-          aria-label="Voltar para a lista de ordens"
-        >
-          <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-        </Button>
         <div className="min-w-0">
-<PageTitle>
-            {editId ? osNumber : "Nova ordem de serviço"}
-          </PageTitle>
+          <PageTitle>{editId ? osNumber : "Nova ordem de serviço"}</PageTitle>
           <div className="flex items-center gap-2 text-caption text-muted-foreground">
             {!editId && <span className="font-mono">{osNumber}</span>}
             {editId && (
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={handleCopyOs}
-              className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
-              aria-label={copied ? "Número da OS copiado" : "Copiar número da OS"}
-            >
-              {copied ? (
-                <CheckCircle2 className="w-4 h-4 text-success" aria-hidden="true" />
-              ) : (
-                <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
-              )}
-            </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={handleCopyOs}
+                className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
+                aria-label={copied ? "Número da OS copiado" : "Copiar número da OS"}
+              >
+                {copied ? (
+                  <CheckCircle2 className="w-4 h-4 text-success" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                )}
+              </Button>
             )}
           </div>
           {editId && summary && (
-            <p
-              className="max-w-xs truncate text-sm text-muted-foreground"
-              title={summary}
-            >
+            <p className="max-w-xs truncate text-sm text-muted-foreground" title={summary}>
               {summary}
             </p>
           )}
