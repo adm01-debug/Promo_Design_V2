@@ -32,6 +32,7 @@ import { BrandRecommendationPanel } from "../components/BrandRecommendationPanel
 import { EndpointTelemetryPanel } from "../components/EndpointTelemetryPanel";
 import { RemixOriginPanel } from "../components/RemixOriginPanel";
 import { MfaPolicyPanel } from "../components/MfaPolicyPanel";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -56,6 +57,8 @@ const OrganizationPage = () => {
   const [newName, setNewName] = useState("");
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<AppRole>("viewer");
+  const [membroAlvo, setMembroAlvo] = useState<string | null>(null);
+  const [conviteAlvo, setConviteAlvo] = useState<string | null>(null);
 
   const handleCreate = async () => {
     if (!newName.trim()) return;
@@ -82,7 +85,39 @@ const OrganizationPage = () => {
 
   const canManage = can(["owner", "admin"]);
 
+  const membro = members.find((m) => m.id === membroAlvo);
+  const convite = invites.find((i) => i.id === conviteAlvo);
+
   return (
+      <ConfirmDialog
+        open={!!membroAlvo}
+        onOpenChange={(aberto) => {
+          if (!aberto) setMembroAlvo(null);
+        }}
+        title="Remover este membro da organização?"
+        description={`Membro ${membro?.user_id.slice(0, 8) ?? ""}…, papel ${membro ? ROLE_LABEL[membro.role as AppRole] : ""}. A pessoa perde o acesso.`}
+        confirmLabel="Remover"
+        variant="destructive"
+        loading={removeMember.isPending}
+        onConfirm={() => {
+          if (membroAlvo) removeMember.mutate(membroAlvo, { onSuccess: () => setMembroAlvo(null) });
+        }}
+      />
+      <ConfirmDialog
+        open={!!conviteAlvo}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConviteAlvo(null);
+        }}
+        title={`Cancelar o convite de ${convite?.email ?? ""}?`}
+        description="O link enviado deixa de valer."
+        confirmLabel="Cancelar convite"
+        cancelLabel="Voltar"
+        variant="destructive"
+        loading={deleteInvite.isPending}
+        onConfirm={() => {
+          if (conviteAlvo) deleteInvite.mutate(conviteAlvo, { onSuccess: () => setConviteAlvo(null) });
+        }}
+      />
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
@@ -287,7 +322,7 @@ const OrganizationPage = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => removeMember.mutate(m.id)}
+                            onClick={() => setMembroAlvo(m.id)}
                             aria-label="Remover"
                           >
                             <Trash2 className="h-4 w-4 shrink-0" />
@@ -336,7 +371,7 @@ const OrganizationPage = () => {
                             variant="ghost"
                             size="icon-sm"
                             className="text-muted-foreground hover:text-destructive"
-                            onClick={() => deleteInvite.mutate(inv.id)}
+                            onClick={() => setConviteAlvo(inv.id)}
                             title="Cancelar convite"
                             aria-label="Cancelar convite"
                           >
