@@ -58,7 +58,7 @@ const VideoHistory = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <StatCard
             index={0}
-            value={stats.total}
+            value={isLoading ? <Skeleton className="h-8 w-12" /> : stats.total}
             label="Total de Vídeos"
             className="flex flex-col justify-center"
           />

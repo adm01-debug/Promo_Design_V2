@@ -112,8 +112,16 @@ const MockupDrafts = () => {
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            <StatCard inline label="Rascunhos salvos" value={drafts.length} />
-            <StatCard inline label="Templates" value={templates} />
+            <StatCard
+              inline
+              label="Rascunhos salvos"
+              value={isLoading ? <Skeleton className="h-8 w-12" /> : drafts.length}
+            />
+            <StatCard
+              inline
+              label="Templates"
+              value={isLoading ? <Skeleton className="h-8 w-12" /> : templates}
+            />
             <StatCard inline label="Último salvo" value={lastSaved} />
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

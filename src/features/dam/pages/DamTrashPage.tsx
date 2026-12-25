@@ -17,7 +17,6 @@ import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 
-
 const PAGE_SIZE = 24;
 
 export default function DamTrashPage() {
@@ -130,14 +129,21 @@ export default function DamTrashPage() {
       </div>
 
       {isLoading && !isFetching ? (
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando arquivos</span>
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+        </div>
       ) : isError && assets.length === 0 ? (
         <ErrorState
           size="page"
