@@ -91,9 +91,9 @@ export function DamLibraryHeader({
     <header className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-<PageTitle>
+          <PageTitle>
             <FolderArchive className="w-6 h-6 shrink-0" />
-            Biblioteca de arquivos
+            Biblioteca (DAM)
           </PageTitle>
           <p className="text-sm text-muted-foreground">
             Logos, artes, fotos e mockups da organização

@@ -361,9 +361,7 @@ export default function DamPreviewPage() {
               <FolderArchive className="h-5 w-5" />
             </div>
             <div>
-<PageTitle>
-                Pré-visualização
-              </PageTitle>
+              <PageTitle>Preview de Assets</PageTitle>
               <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Navegue e compare assets
               </p>

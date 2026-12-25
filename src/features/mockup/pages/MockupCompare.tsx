@@ -146,7 +146,7 @@ const MockupCompare = () => {
     <PageContainer variant="largo">
       <div className="flex items-center gap-2 mb-1">
         <GitCompareArrows className="w-5 h-5 text-primary" />
-        <PageTitle>Comparador de Mockups</PageTitle>
+        <PageTitle>Comparador</PageTitle>
       </div>
       <p className="text-sm text-muted-foreground mb-6">
         Compare duas versões lado a lado para revisão A/B.

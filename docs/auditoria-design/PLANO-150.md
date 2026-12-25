@@ -2083,7 +2083,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px, abrir cada rota de App.tsx com trilha: nenhum trecho em minúsculas de inglês (dam, trash, audit, brand…), nenhum código de 36 caracteres, 1 item com `aria-current="page"`, e todo link da trilha responde uma tela que existe. Em /clients/:id/brand aparece o nome do cliente. Menu, busca, trilha e título têm o mesmo texto nas telas do menu, menos no início, que mostra a saudação. Comando: `grep -c 'LABEL_MAP' src/components/Breadcrumbs.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e127"></a>
 

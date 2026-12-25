@@ -5,15 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/StatCard";
 import { BarChart3, CalendarDays, Coins, Layers, Zap } from "lucide-react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  CartesianGrid,
-} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { formatNumberBr } from "@/lib/format";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
 import { PageTitle } from "../../../components/PageHeader";
@@ -57,9 +49,9 @@ const DashboardAnalyticsPage = () => {
 
   const header = (
     <header>
-<PageTitle>
+      <PageTitle>
         <BarChart3 className="w-5 h-5 text-primary" aria-hidden="true" />
-        Analytics de uso
+        Analytics
       </PageTitle>
       <p className="text-muted-foreground mt-2">
         Métricas de uso de IA da sua organização no mês corrente.
@@ -161,11 +153,7 @@ const DashboardAnalyticsPage = () => {
                   }
                   labelFormatter={(label) => `Dia ${label}`}
                 />
-                <Bar
-                  dataKey="calls"
-                  fill="hsl(var(--chart-1))"
-                  radius={[4, 4, 0, 0]}
-                />
+                <Bar dataKey="calls" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
