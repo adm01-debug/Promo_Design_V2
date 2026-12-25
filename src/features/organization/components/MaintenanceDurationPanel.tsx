@@ -13,6 +13,7 @@ import {
 import { Activity, RefreshCcw, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 type SourceKey = "cron" | "manual" | "snapshot_cron" | "snapshot_manual";
 
@@ -112,8 +113,8 @@ export function MaintenanceDurationPanel() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       toast.success(`${rows.length} execuções exportadas`);
-    } catch (e) {
-      toast.error(mensagemErro(e, "exportar o CSV"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "exportar o CSV"));
     }
   };
 

@@ -36,6 +36,7 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const ROLES: AppRole[] = ["owner", "admin", "designer", "approver", "viewer"];
 const ROLE_LABEL: Record<AppRole, string> = {
@@ -67,8 +68,8 @@ const OrganizationPage = () => {
       toast.success("Organização criada", { description: newName });
       setOpen(false);
       setNewName("");
-    } catch (e) {
-      toast.error(mensagemErro(e, "criar o registro"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "criar o registro"));
     }
   };
 

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { FilterChip } from "@/components/FilterChip";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface CharacterCreatorProps {
   newName: string;
@@ -92,11 +93,8 @@ const CharacterCreator = ({
       >
         {styles.map((style) => (
           <Button
-            key={style.id}
             variant="outline"
-            onClick={() => setNewStyle(style.id)}
             aria-pressed={newStyle === style.id}
-            className={`h-auto p-3 rounded-xl border-2 justify-start text-left flex-col items-start ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border"}`}
             key={style.id}
             onClick={() => setNewStyle(style.id)}
             className={`rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}

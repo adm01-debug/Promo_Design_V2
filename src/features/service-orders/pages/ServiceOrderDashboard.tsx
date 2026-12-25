@@ -34,6 +34,8 @@ import {
 } from "recharts";
 import { chartLegend, chartTick } from "@/lib/chart-theme";
 import { CHART_COLORS } from "@/lib/chart-colors";
+import { StatCard } from "@/components/StatCard";
+import type { LucideIcon } from "lucide-react";
 
 const STATUS_CHART_COLORS: Record<OsStatus, string> = {
   aberta: "hsl(210, 70%, 55%)",
@@ -198,8 +200,11 @@ const ServiceOrderDashboard = () => {
                   >
                     <div>
                       <p className="text-xs font-semibold text-foreground">{o.productName}</p>
-                      <p className="text-caption leading-[18px] text-destructive">
-                        {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
+                      <p className="text-xs leading-[18px] text-foreground">
+                        {o.clientName} • Entrega:{" "}
+                        <span className="font-semibold text-destructive">
+                          {formatDateBr(o.deliveryDate)}
+                        </span>
                       </p>
                     </div>
                   </Link>

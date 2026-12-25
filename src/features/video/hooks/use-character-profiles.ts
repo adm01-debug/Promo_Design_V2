@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface CharacterProfile {
   id: string;
@@ -148,7 +149,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "salvar o personagem")),
+    onError: (err) => toast.error(mensagemErro(err, "salvar o personagem")),
   });
 
   const remove = useMutation({
@@ -159,7 +160,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "excluir o personagem")),
+    onError: (err) => toast.error(mensagemErro(err, "excluir o personagem")),
   });
 
   const toggleFavorite = useMutation({
@@ -173,7 +174,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "favoritar o personagem")),
+    onError: (err) => toast.error(mensagemErro(err, "favoritar o personagem")),
   });
 
   const characters = query.data ?? [];

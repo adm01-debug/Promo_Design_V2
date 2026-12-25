@@ -17,6 +17,7 @@ import { GitBranch, AlertCircle, Bell } from "lucide-react";
 import { toast } from "sonner";
 import { formatBytes } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Replica {
   pid: number;
@@ -90,8 +91,8 @@ export function ReplicationStatusPanel() {
         `Slots verificados: ${r?.slots_flagged ?? 0} sinalizados, ${r?.alerts_created ?? 0} alertas criados`,
       );
       qc.invalidateQueries({ queryKey: ["admin-maintenance", "replication_status"] });
-    } catch (e) {
-      toast.error(mensagemErro(e, "verificar a replicação"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "verificar a replicação"));
     } finally {
       setChecking(false);
     }

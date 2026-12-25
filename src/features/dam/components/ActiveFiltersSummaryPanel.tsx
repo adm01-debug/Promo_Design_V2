@@ -5,6 +5,7 @@ import type { Asset, AssetType } from "../hooks/use-assets";
 import type { DamFiltersState } from "../hooks/use-dam-filters";
 import { FilterChip } from "@/components/FilterChip";
 import { diagnoseAssetRemoval, type DiagnosisCauseKind } from "../lib/filter-diagnosis";
+import { Badge } from "@/components/ui/badge";
 
 const TYPE_LABELS: Record<AssetType, string> = {
   logo: "Logo",

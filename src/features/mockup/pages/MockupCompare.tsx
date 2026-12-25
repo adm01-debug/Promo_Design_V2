@@ -173,8 +173,9 @@ const MockupCompare = () => {
       {isLoading && drafts.length === 0 ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" role="status" aria-busy="true">
           <span className="sr-only">Carregando versões</span>
-          <Skeleton key={i} className="h-96 rounded-lg" />
-          <Skeleton key={i} className="h-96 rounded-lg" />
+          {Array.from({ length: 2 }).map((_, i) => (
+            <Skeleton key={i} className="h-96 rounded-lg" />
+          ))}
         </div>
       ) : (
         !isError &&

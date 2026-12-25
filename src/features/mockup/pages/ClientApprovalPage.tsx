@@ -53,19 +53,18 @@ function useApprovalLookup(token: string | undefined) {
 
   const reload = useCallback(async () => {
     if (!token || !TOKEN_RE.test(token)) {
-      setState({ loading: false, error: "Link inválido", data: null });
+      setState({ loading: false, error: "invalido", data: null });
       return;
     }
     setState({ loading: true, error: null, data: null });
     try {
       const res = await fetch(`${EDGE_URL}?token=${encodeURIComponent(token)}`);
       if (res.status === 404) {
-        setState({ loading: false, error: "Link inválido ou expirado", data: null });
+        setState({ loading: false, error: "invalido", data: null });
         return;
       }
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        setState({ loading: false, error: body.error ?? "Erro ao carregar aprovação", data: null });
+        setState({ loading: false, error: "falha", data: null });
         return;
       }
       const body = await res.json();
@@ -73,7 +72,7 @@ function useApprovalLookup(token: string | undefined) {
     } catch {
       setState({
         loading: false,
-        error: "Erro de conexão. Verifique sua internet e tente novamente.",
+        error: "falha",
         data: null,
       });
     }
@@ -443,25 +442,26 @@ const ClientApprovalPage = () => {
             </div>
           </>
         )}
-      <ConfirmDialog
-        open={confirmar !== null}
-        onOpenChange={(aberto) => {
-          if (!aberto) setConfirmar(null);
-        }}
-        title={confirmar === "approved" ? "Confirmar aprovação?" : "Confirmar rejeição?"}
-        description={confirmar === "rejected" && !note.trim()
-          ? "Você não escreveu o que precisa mudar. Depois de enviar, a resposta não pode ser alterada."
-          : "Depois de enviar, a resposta não pode ser alterada."
-        }
-        confirmLabel={confirmar === "approved" ? "Aprovar" : "Rejeitar"}
-        variant={confirmar === "approved" ? "success" : "destructive"}
-        loading={!!submitting}
-        onConfirm={() => {
-          const decisao = confirmar;
-          setConfirmar(null);
-          if (decisao) void handleDecide(decisao);
-        }}
-      />
+        <ConfirmDialog
+          open={confirmar !== null}
+          onOpenChange={(aberto) => {
+            if (!aberto) setConfirmar(null);
+          }}
+          title={confirmar === "approved" ? "Confirmar aprovação?" : "Confirmar rejeição?"}
+          description={
+            confirmar === "rejected" && !note.trim()
+              ? "Você não escreveu o que precisa mudar. Depois de enviar, a resposta não pode ser alterada."
+              : "Depois de enviar, a resposta não pode ser alterada."
+          }
+          confirmLabel={confirmar === "approved" ? "Aprovar" : "Rejeitar"}
+          variant={confirmar === "approved" ? "success" : "destructive"}
+          loading={!!submitting}
+          onConfirm={() => {
+            const decisao = confirmar;
+            setConfirmar(null);
+            if (decisao) void handleDecide(decisao);
+          }}
+        />
       </motion.div>
     </div>
   );

@@ -5,6 +5,7 @@ import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useLatestAssetVersion, downloadAssetAsFile } from "@/features/dam";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Props {
   currentAssetId: string | null;

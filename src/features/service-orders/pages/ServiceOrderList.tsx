@@ -15,6 +15,7 @@ import {
   Download,
   X,
   Copy,
+  Clock,
 } from "lucide-react";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
@@ -62,8 +63,12 @@ import {
   hasActiveFilters as hasActiveFiltersFn,
   toDateRangeIso,
 } from "@/features/service-orders/lib/list-url-state";
+import { isOverdue } from "@/features/service-orders/lib/dashboard-metrics";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { FilterChip } from "@/components/FilterChip";
+import { Label } from "@/components/ui/label";
 
 const PAGE_SIZE = 20;
 
@@ -177,8 +182,8 @@ const ServiceOrderList = () => {
     try {
       await updateStatus(id, status);
       toast.success(`Status atualizado para "${STATUS_CONFIG[status].label}"`);
-    } catch (e) {
-      toast.error(mensagemErro(e, "mudar a situação"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "mudar a situação"));
     }
   };
 
@@ -276,8 +281,8 @@ const ServiceOrderList = () => {
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`ordens-servico-${today}.pdf`);
       toast.success(`PDF gerado com ${orders.length} OS(s)`);
-    } catch (e) {
-      toast.error(mensagemErro(e, "gerar o PDF"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "gerar o PDF"));
     } finally {
       setExporting(false);
       setPdfProgress(null);
@@ -330,8 +335,8 @@ const ServiceOrderList = () => {
   return (
     <div className="bg-background">
       {/* Header */}
-      <div className="lg:sticky lg:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div className="lg:sticky lg:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <div>
             <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
               Ordens de Serviço
@@ -396,29 +401,23 @@ const ServiceOrderList = () => {
         </div>
 
         {/* Advanced filters: product + creation date range — all URL-synced */}
-        <div className="grid grid-cols-2 items-end gap-2 mt-3 lg:flex lg:flex-wrap">
-          <div className="col-span-2 flex flex-col lg:col-auto">
-            <Label
-              htmlFor="lista-produto"
-              className="text-caption text-muted-foreground uppercase mb-1"
-            >
+        <div className="flex flex-wrap items-center gap-2 mt-2">
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-produto" className="text-xs text-muted-foreground">
               Produto
             </Label>
             <div className="relative">
               <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
               <Input
                 value={productQuery}
-                onChange={(e) => (id = "lista-produto" > handleProductChange(e.target.value))}
+                onChange={(e) => (handleProductChange(e.target.value))}
                 placeholder="Nome ou SKU…"
                 className="h-9 w-full pl-7 lg:w-[200px]"
               />
             </div>
           </div>
-          <div className="flex flex-col">
-            <Label
-              htmlFor="lista-criada-de"
-              className="text-caption text-muted-foreground uppercase mb-1"
-            >
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-criada-de" className="text-xs text-muted-foreground">
               Criada de
             </Label>
             <Popover>
@@ -446,11 +445,8 @@ const ServiceOrderList = () => {
               </PopoverContent>
             </Popover>
           </div>
-          <div className="flex flex-col">
-            <Label
-              htmlFor="lista-criada-at"
-              className="text-caption text-muted-foreground uppercase mb-1"
-            >
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-criada-at" className="text-xs text-muted-foreground">
               Criada até
             </Label>
             <Popover>
@@ -493,18 +489,13 @@ const ServiceOrderList = () => {
       </div>
 
       {/* List */}
-      <div className="max-w-5xl mx-auto p-6 md:pb-20">
+      <div className="px-4 md:px-6 pt-3 pb-6 md:pb-20">
         {isLoading ? (
-          <div className="space-y-3" role="status" aria-busy="true">
+          <div className="space-y-2" role="status" aria-busy="true">
             <span className="sr-only">Carregando</span>
-            <Skeleton key={i} className="h-16 rounded-lg" />
-            <Skeleton key={i} className="h-16 rounded-lg" />
-            <Skeleton key={i} className="h-16 rounded-lg" />
-            <Skeleton key={i} className="h-16 rounded-lg" />
-            <Skeleton key={i} className="h-16 rounded-lg" />
-            <Skeleton key={i} className="h-16 rounded-lg" />
-            <Skeleton key={i} className="h-16 rounded-lg" />
-            <Skeleton key={i} className="h-16 rounded-lg" />
+            {Array.from({ length: 8 }).map((_, i) => (
+              <Skeleton key={i} className="h-16 rounded-lg" />
+            ))}
           </div>
         ) : semLista ? (
           <ErrorState
@@ -534,7 +525,7 @@ const ServiceOrderList = () => {
           )
         ) : (
           <>
-            <div className="space-y-3">
+            <div className="space-y-2">
               <AnimatePresence>
                 {paginated.map((order) => {
                   const cfg = STATUS_CONFIG[order.status] ?? STATUS_CONFIG.aberta;
@@ -546,14 +537,14 @@ const ServiceOrderList = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="group relative bg-card border border-border rounded-xl p-4 hover:border-primary/30 transition-colors"
+                      className="group relative bg-card border border-border rounded-xl px-4 py-2 hover:border-primary/30 transition-colors"
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-3 mb-1">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                             <Link
                               to={`/mockup/service-order?edit=${order.id}`}
-                              className="font-mono text-sm font-semibold text-foreground after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                              className="font-mono text-sm text-foreground after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
                             >
                               {order.osNumber}
                             </Link>
@@ -567,32 +558,54 @@ const ServiceOrderList = () => {
                               {cfg.label}
                             </Badge>
                           </div>
-                          <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
-                            <span className="flex items-center gap-1">
-                              <Package className="w-4 h-4 shrink-0" />
-                              {order.productName || "Sem produto"}
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                            {isOverdue(order) ? (
+                              <span className="inline-flex items-center gap-1 text-xs font-medium text-destructive">
+                                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                Atrasada · {formatDateBr(order.deliveryDate)}
+                              </span>
+                            ) : order.deliveryDate ? (
+                              <span className="text-xs text-muted-foreground">
+                                Entrega:{" "}
+                                <span className="font-medium text-foreground">
+                                  {formatDateBr(order.deliveryDate)}
+                                </span>
+                              </span>
+                            ) : null}
+                            {order.quantity && (
+                              <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>
+                            )}
+                            <span className="inline-flex items-center gap-1">
+                              <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+                              {new Date(order.createdAt).toLocaleDateString("pt-BR")}
+                            </span>
+                          </div>
+                          <div className="flex min-w-0 items-center gap-3 text-sm">
+                            <span
+                              className="flex min-w-0 items-center gap-2"
+                              title={order.productName || "Sem produto"}
+                            >
+                              <Package className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                              <span className="truncate text-sm text-foreground">
+                                {order.productName || "Sem produto"}
+                              </span>
                             </span>
                             {order.clientName && (
-                              <span className="flex items-center gap-1">
-                                <FileText className="w-4 h-4 shrink-0" />
-                                {order.clientName}
-                                {order.clientCompany && ` • ${order.clientCompany}`}
+                              <span
+                                className="flex min-w-0 items-center gap-2"
+                                title={`${order.clientName}${order.clientCompany ? ` • ${order.clientCompany}` : ""}`}
+                              >
+                                <FileText className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                                <span className="truncate text-sm text-muted-foreground">
+                                  {order.clientName}
+                                  {order.clientCompany && ` • ${order.clientCompany}`}
+                                </span>
                               </span>
                             )}
                             {order.technique && (
-                              <span className="hidden md:inline">{order.technique}</span>
-                            )}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-x-4 text-caption text-muted-foreground mt-1">
-                            <span className="flex items-center gap-1">
-                              <Calendar className="w-4 h-4 shrink-0" />
-                              Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}
-                            </span>
-                            {order.deliveryDate && (
-                              <span>Entrega: {formatDateBr(order.deliveryDate)}</span>
-                            )}
-                            {order.quantity && (
-                              <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>
+                              <span className="hidden shrink-0 text-sm text-muted-foreground md:inline">
+                                {order.technique}
+                              </span>
                             )}
                           </div>
                         </div>

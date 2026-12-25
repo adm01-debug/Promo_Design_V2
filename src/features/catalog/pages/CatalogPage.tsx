@@ -15,6 +15,7 @@ import CatalogAnalytics from "@/features/catalog/components/CatalogAnalytics";
 import CatalogProductGrid from "@/features/catalog/components/CatalogProductGrid";
 import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components/CatalogDialogs";
 import { SearchField } from "@/components/SearchField";
+import { ResultsPagination } from "@/components/ResultsPagination";
 
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 

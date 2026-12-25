@@ -22,6 +22,7 @@ import type { Client } from "../hooks/use-clients";
 import { maskPhoneInput } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const emptyDraft: ClientContactInput = {
   name: "",
@@ -96,8 +97,8 @@ const ClientContactsDialog = ({
       else await addContact.mutateAsync(draft);
       toast.success(editingId ? "Contato atualizado" : "Contato adicionado");
       resetDraft();
-    } catch (_e) {
-      toast.error(mensagemErro(e, "salvar o contato"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar o contato"));
     }
   };
 
@@ -112,8 +113,8 @@ const ClientContactsDialog = ({
       await deleteContact.mutateAsync(id);
       if (editingId === id) resetDraft();
       toast.success("Contato excluído");
-    } catch (_e) {
-      toast.error(mensagemErro(e, "alterar o contato"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "alterar o contato"));
     }
   };
 
@@ -121,8 +122,8 @@ const ClientContactsDialog = ({
     try {
       await setPrimary.mutateAsync(id);
       toast.success("Contato principal atualizado");
-    } catch (_e) {
-      toast.error(mensagemErro(e, "remover o contato"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "remover o contato"));
     }
   };
 

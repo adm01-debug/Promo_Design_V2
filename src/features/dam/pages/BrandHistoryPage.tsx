@@ -27,6 +27,7 @@ import {
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface DiffRowProps {
   label: string;
@@ -108,12 +109,9 @@ export default function BrandHistoryPage() {
     return (
       <div className="space-y-3" role="status" aria-busy="true">
         <span className="sr-only">Carregando</span>
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
+        {Array.from({ length: 6 }).map((_, i) => (
+          <Skeleton key={i} className="h-16 rounded-lg" />
+        ))}
       </div>
     );
   }
@@ -134,8 +132,8 @@ export default function BrandHistoryPage() {
     try {
       await restore.mutateAsync(version);
       toast.success(`Versão ${version} restaurada como nova revisão`);
-    } catch (e) {
-      toast.error(mensagemErro(e, "restaurar a versão"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "restaurar a versão"));
     }
   };
 
@@ -197,12 +195,7 @@ export default function BrandHistoryPage() {
                   const isCmp = r.id === compareTo;
                   return (
                     <Button
-                      key={r.id}
-                      type="button"
                       variant="outline"
-                      onClick={() => setSelected(r.id)}
-                      aria-pressed={isSel}
-                      className={`h-auto w-full items-start justify-start gap-3 p-3 text-left ${isSel ? "border-primary bg-primary/5" : ""}`}
                       key={r.id}
                       type="button"
                       onClick={() => setSelected(r.id)}

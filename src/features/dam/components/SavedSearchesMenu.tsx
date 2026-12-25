@@ -44,6 +44,7 @@ import {
   SAVED_FILTERS_VERSION,
   migrateSavedFilters,
 } from "../hooks/use-saved-searches";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Props {
   currentFilters: SavedFiltersPayload;
@@ -113,8 +114,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       toast.success("Filtros exportados", { description: "JSON baixado com sucesso." });
-    } catch (e) {
-      toast.error(mensagemErro(e, "exportar as buscas"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "exportar as buscas"));
     }
   };
 
@@ -126,7 +127,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       const parsed = migrateSavedFilters(raw);
       onApply(parsed);
       toast.success("Filtros importados", { description: "Snapshot aplicado." });
-    } catch (_e) {
+    } catch {
       toast.error("Não foi possível ler o arquivo. Confira se é um arquivo de filtros salvo.");
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -175,8 +176,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       toast.success("Filtros salvos", { description: `"${trimmed}" foi adicionado.` });
       setName("");
       setSaveOpen(false);
-    } catch (e) {
-      toast.error(mensagemErro(e, "ler o arquivo"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "ler o arquivo"));
     }
   };
 
@@ -191,8 +192,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       await update.mutateAsync({ id, patch: { name: trimmed } });
       toast.success("Renomeado");
       setRenameId(null);
-    } catch (e) {
-      toast.error(mensagemErro(e, "salvar a busca"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar a busca"));
     }
   };
 
@@ -205,8 +206,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     }
     try {
       await update.mutateAsync({ id: s.id, patch: { is_pinned: !s.is_pinned } });
-    } catch (e) {
-      toast.error(mensagemErro(e, "salvar a busca"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar a busca"));
     }
   };
 
@@ -234,8 +235,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
           },
         },
       });
-    } catch (e) {
-      toast.error(mensagemErro(e, "remover a busca"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "remover a busca"));
     }
   };
 
@@ -331,11 +332,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                   ) : (
                     <div className="flex items-center gap-1 group">
                       <Button
-                        type="button"
                         variant="ghost"
                         size="sm"
-                        onClick={() => onApply(s.filters)}
-                        className="min-w-0 flex-1 justify-start gap-2 px-2 text-sm"
                         type="button"
                         onClick={() => onApply(s.filters)}
                         className="flex-1 flex items-center gap-2 px-2 py-1 text-sm rounded-sm hover:bg-accent text-left min-w-0"

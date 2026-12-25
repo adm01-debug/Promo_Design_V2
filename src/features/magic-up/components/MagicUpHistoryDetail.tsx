@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { MagicUpHistoryItem } from "@/features/magic-up";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
+import { Label } from "@/components/ui/label";
 
 interface MagicUpHistoryDetailProps {
   item: MagicUpHistoryItem;
@@ -111,7 +112,6 @@ const MagicUpHistoryDetail = ({
           {item.favorite ? "Desfav." : "Favoritar"}
         </Button>
         <Button
-  variant="ghost"
           variant="outline"
           size="sm"
           className="text-destructive hover:bg-destructive/10 hover:text-destructive flex-1 gap-2 text-xs text-destructive hover:bg-destructive/10"

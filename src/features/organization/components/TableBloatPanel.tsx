@@ -17,6 +17,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 type BloatRow = {
   schema: string;
@@ -90,8 +91,8 @@ export function TableBloatPanel() {
       toast.success(`ANALYZE em ${tableName} concluído em ${data.result?.duration_ms ?? "?"}ms`);
       await queryClient.invalidateQueries({ queryKey: ["admin-maintenance", "bloat_health"] });
       await queryClient.invalidateQueries({ queryKey: ["admin-maintenance", "history"] });
-    } catch (e) {
-      toast.error(mensagemErro(e, "otimizar a tabela"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "otimizar a tabela"));
     } finally {
       setAnalyzing(null);
     }

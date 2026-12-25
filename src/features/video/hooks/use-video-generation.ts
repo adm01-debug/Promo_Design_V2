@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { ErroAviso } from "@/lib/mensagem-erro";
+import { ErroAviso, mensagemErro } from "@/lib/mensagem-erro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -98,7 +98,7 @@ export function useVideoGeneration() {
         toast.success("Vídeo enfileirado para geração.");
       }
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "gerar o vídeo")),
+    onError: (err) => toast.error(mensagemErro(err, "gerar o vídeo")),
   });
 
   const jobQuery = useQuery({
@@ -138,7 +138,7 @@ export function useVideoGeneration() {
       queryClient.invalidateQueries({ queryKey: ["video-job", jobId] });
       toast.success("Geração cancelada.");
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "gerar o vídeo")),
+    onError: (err) => toast.error(mensagemErro(err, "gerar o vídeo")),
   });
 
   const job = jobQuery.data ?? null;

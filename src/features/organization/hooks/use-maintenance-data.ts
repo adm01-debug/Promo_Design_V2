@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { invokeMaintenance } from "@/features/organization/lib/invoke-maintenance";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface MaintenanceStats {
   audit_log_total: number;
@@ -82,7 +83,7 @@ export function useMaintenanceData() {
       qc.invalidateQueries({ queryKey: ["maintenance-history"] });
       qc.invalidateQueries({ queryKey: ["maintenance-table-sizes"] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "limpar os dados antigos")),
+    onError: (err) => toast.error(mensagemErro(err, "limpar os dados antigos")),
   });
 
   const stats = statsQuery.data?.stats;

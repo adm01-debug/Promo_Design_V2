@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Layers,
   ImageIcon,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -116,7 +117,7 @@ const MagicUpJobs = () => {
               key={s}
               inline
               value={isError ? "—" : counts[s]}
-              label={STATUS_FILTERS.find((f) => f.value === s)?.label}
+              label={STATUS_FILTERS.find((f) => f.value === s)?.label ?? s}
               active={statusFilter === s}
               onClick={() => setStatusFilter(statusFilter === s ? "all" : s)}
             />
@@ -140,12 +141,9 @@ const MagicUpJobs = () => {
         {isLoading && jobs.length === 0 ? (
           <div className="space-y-3" role="status" aria-busy="true">
             <span className="sr-only">Carregando</span>
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-28 rounded-lg" />
+            ))}
           </div>
         ) : isError ? (
           <ErrorState

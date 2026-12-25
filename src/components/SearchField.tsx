@@ -43,12 +43,8 @@ const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
       />
       {value ? (
         <Button
-          type="button"
           variant="ghost"
           size="icon-sm"
-          onClick={() => onValueChange("")}
-          aria-label="Limpar busca"
-          className="absolute right-2 top-1/2 h-6 w-6 -translate-y-1/2 text-muted-foreground"
           type="button"
           onClick={() => onValueChange("")}
           aria-label="Limpar busca"

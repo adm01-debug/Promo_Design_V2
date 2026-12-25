@@ -21,6 +21,8 @@ import { toast } from "sonner";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { Label } from "@/components/ui/label";
 
 interface Txn {
   pid: number;
@@ -95,8 +97,8 @@ export function LongRunningTxnsPanel() {
       );
       setReason("");
       await refetch();
-    } catch (e) {
-      toast.error(mensagemErro(e, "encerrar a consulta"));
+    } catch (err) {
+      toast.error(mensagemErro(err, "encerrar a consulta"));
     } finally {
       setTerminatingPid(null);
     }

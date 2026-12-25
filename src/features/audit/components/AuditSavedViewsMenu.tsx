@@ -31,6 +31,7 @@ import {
 import type { AuditFilterState } from "./AuditFilters";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const MAX_VIEWS = 50;
 
@@ -192,8 +193,12 @@ export function AuditSavedViewsMenu({
       }
       setName("");
       setSaveOpen(false);
-    } catch (_e) {
-      toast.error("Não foi possível " + (action.kind === "update" ? "atualizar a vista" : "salvar a vista") + ". Tente novamente.");
+    } catch {
+      toast.error(
+        "Não foi possível " +
+          (action.kind === "update" ? "atualizar a vista" : "salvar a vista") +
+          ". Tente novamente.",
+      );
     }
   };
 
@@ -222,7 +227,11 @@ export function AuditSavedViewsMenu({
         onConfirm={() => {
           const alvo = confirmDelete;
           setConfirmDelete(null);
-          if (alvo) void handleDelete(alvo, { preventDefault() {}, stopPropagation() {} } as React.MouseEvent);
+          if (alvo)
+            void handleDelete(alvo, {
+              preventDefault() {},
+              stopPropagation() {},
+            } as React.MouseEvent);
         }}
       />
       <DropdownMenu>
