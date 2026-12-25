@@ -16,6 +16,7 @@ import {
   buildCharacterDescription,
 } from "@/features/video/lib/selected-character";
 import { SearchField } from "@/components/SearchField";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const TRAIT_OPTIONS = [
   "Sorridente",
@@ -66,6 +67,8 @@ const CharacterStudio = () => {
   const [selectedChar, setSelectedChar] = useState<CharacterProfile | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [aExcluir, setAExcluir] = useState<string | null>(null);
+  const personagemAlvo = characters.find((c) => c.id === aExcluir);
   const [newName, setNewName] = useState("");
   const [newStyle, setNewStyle] = useState("professional");
   const [newTraits, setNewTraits] = useState<string[]>([]);
@@ -163,6 +166,22 @@ const CharacterStudio = () => {
 
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
+      <ConfirmDialog
+        open={!!aExcluir}
+        onOpenChange={(aberto) => {
+          if (!aberto) setAExcluir(null);
+        }}
+        title={
+          personagemAlvo ? `Excluir o personagem "${personagemAlvo.name}"?` : "Excluir o personagem?"
+        }
+        description="Não dá para desfazer."
+        confirmLabel="Excluir"
+        variant="destructive"
+        onConfirm={() => {
+          if (aExcluir) deleteChar(aExcluir);
+          setAExcluir(null);
+        }}
+      />
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
           <User className="w-5 h-5 text-primary" />
@@ -333,7 +352,7 @@ const CharacterStudio = () => {
                       variant="ghost"
                       size="xs"
                       className="text-destructive gap-1"
-                      onClick={() => deleteChar(atual.id)}
+                      onClick={() => setAExcluir(atual.id)}
                       aria-label="Excluir personagem"
                       title="Excluir personagem"
                     >

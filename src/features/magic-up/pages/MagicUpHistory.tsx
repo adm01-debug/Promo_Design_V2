@@ -28,6 +28,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import {
   XAxis,
   YAxis,
@@ -164,9 +165,17 @@ const MagicUpHistory = () => {
     [items, search, filterFavorites, filterProduct, dateFrom, dateTo],
   );
 
+  const [confirmDelete, setConfirmDelete] = useState<MagicUpHistoryItem | null>(null);
   const handleDelete = (id: string) => {
-    deleteItem(id);
-    if (selectedItem?.id === id) setSelectedItem(null);
+    const alvo = items.find((i) => i.id === id) ?? null;
+    setConfirmDelete(alvo);
+  };
+  const confirmarExclusao = () => {
+    const alvo = confirmDelete;
+    setConfirmDelete(null);
+    if (!alvo) return;
+    deleteItem(alvo.id);
+    if (selectedItem?.id === alvo.id) setSelectedItem(null);
   };
   /** Resets every filter and clears all related URL params in one shot. */
   const clearFilters = () => {
@@ -209,7 +218,19 @@ const MagicUpHistory = () => {
   const favCount = items.filter((i) => i.favorite).length;
 
   return (
-    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
+    <>
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmDelete(null);
+        }}
+        title={confirmDelete ? `Excluir a imagem de ${confirmDelete.productName ?? "sem produto"}?` : "Excluir esta imagem?"}
+        description={confirmDelete ? `${confirmDelete.productName ?? "Sem produto"}, gerada em ${format(new Date(confirmDelete.createdAt), "dd/MM/yyyy")}. Não dá para desfazer.` : ""}
+        confirmLabel="Excluir"
+        variant="destructive"
+        onConfirm={confirmarExclusao}
+      />
+      <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2">
           <History className="w-4 h-4 text-primary" />
@@ -625,6 +646,7 @@ const MagicUpHistory = () => {
         </AnimatePresence>
       </div>
     </div>
+    </>
   );
 };
 

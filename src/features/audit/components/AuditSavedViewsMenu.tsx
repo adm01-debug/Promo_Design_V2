@@ -30,6 +30,7 @@ import {
 } from "../hooks/use-audit-views";
 import type { AuditFilterState } from "./AuditFilters";
 import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const MAX_VIEWS = 50;
 
@@ -142,6 +143,7 @@ export function AuditSavedViewsMenu({
 
   const [saveOpen, setSaveOpen] = useState(false);
   const [name, setName] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState<AuditSavedView | null>(null);
 
   const currentPayload = useMemo(
     () => toFiltersPayload(currentFilters, currentPage, currentPageSize),
@@ -210,6 +212,21 @@ export function AuditSavedViewsMenu({
 
   return (
     <>
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmDelete(null);
+        }}
+        title={`Excluir a vista ${confirmDelete?.name ?? ""}?`}
+        confirmLabel="Excluir"
+        variant="destructive"
+        loading={remove.isPending}
+        onConfirm={() => {
+          const alvo = confirmDelete;
+          setConfirmDelete(null);
+          if (alvo) void handleDelete(alvo, { preventDefault() {}, stopPropagation() {} } as React.MouseEvent);
+        }}
+      />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" data-testid="audit-views-button">
@@ -273,12 +290,11 @@ export function AuditSavedViewsMenu({
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                    onClick={(e) => handleDelete(v, e)}
-                    className="text-muted-foreground hover:text-destructive"
-                    aria-label={`Remover vista ${v.name}`}
-                    data-testid={`audit-view-delete-${v.id}`}
-                    type="button"
-                    onClick={(e) => handleDelete(v, e)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setConfirmDelete(v);
+                    }}
                     className="rounded p-1 hover:bg-muted text-muted-foreground hover:text-destructive transition-colors"
                     aria-label={`Remover vista ${v.name}`}
                     data-testid={`audit-view-delete-${v.id}`}

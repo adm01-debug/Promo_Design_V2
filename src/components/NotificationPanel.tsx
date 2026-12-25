@@ -9,6 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 function formatTime(dateStr: string): string {
   const date = new Date(dateStr);
@@ -154,6 +155,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
     fetchNextPage,
   } = useNotifications();
   const [open, setOpen] = useState(false);
+  const [confirmarLimpar, setConfirmarLimpar] = useState(false);
   const navigate = useNavigate();
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -229,7 +231,8 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
   const rotuloSino = `Notificações${unreadCount > 0 ? ` (${unreadCount} ${unreadCount === 1 ? "não lida" : "não lidas"})` : ""}`;
 
   return (
-    <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
+    <>
+      <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon-sm" aria-label={rotuloSino} title={rotuloSino}>
           <span className="relative">
@@ -260,7 +263,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
           <h3 className="text-section font-semibold text-foreground" id="notif-heading">
             Notificações
           </h3>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             {unreadCount > 0 && (
               <Button
                 variant="ghost"
@@ -276,7 +279,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                onClick={clearAll}
+                onClick={() => setConfirmarLimpar(true)}
                 className="text-muted-foreground hover:text-destructive"
                 aria-label="Limpar todas as notificações"
               >
@@ -349,7 +352,20 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
           </div>
         )}
       </PopoverContent>
-    </Popover>
+      <ConfirmDialog
+        open={confirmarLimpar}
+        onOpenChange={setConfirmarLimpar}
+        title={`Limpar ${notifications.length} ${notifications.length === 1 ? "notificação" : "notificações"}?`}
+        description="Não dá para desfazer."
+        confirmLabel="Limpar"
+        variant="destructive"
+        onConfirm={() => {
+          setConfirmarLimpar(false);
+          clearAll();
+        }}
+      />
+      </Popover>
+    </>
   );
 };
 

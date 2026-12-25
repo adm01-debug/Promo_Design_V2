@@ -14,9 +14,11 @@ import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
+  const [aExcluir, setAExcluir] = useState<string | null>(null);
   const { videos, isLoading, isError, refetch, deleteVideo } = useVideos({ search });
 
   // videos.video_url pode ser um caminho no bucket privado: resolve sob demanda
@@ -44,8 +46,24 @@ const VideoHistory = () => {
 
   const pieData = Object.entries(stats.byFormat).map(([name, value]) => ({ name, value }));
 
+  const videoExcluir = videos.find((v) => v.id === aExcluir);
+
   return (
     <div className="p-6 max-w-6xl">
+      <ConfirmDialog
+        open={!!aExcluir}
+        onOpenChange={(aberto) => {
+          if (!aberto) setAExcluir(null);
+        }}
+        title={videoExcluir ? `Excluir o vídeo "${videoExcluir.name}"?` : "Excluir o vídeo?"}
+        description="Não dá para desfazer."
+        confirmLabel="Excluir"
+        variant="destructive"
+        loading={deleteVideo.isPending}
+        onConfirm={() => {
+          if (aExcluir) deleteVideo.mutate(aExcluir, { onSuccess: () => setAExcluir(null) });
+        }}
+      />
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="text-title-sm font-semibold text-foreground md:text-title md:font-semibold mb-1">
           Histórico de Vídeos
@@ -210,10 +228,7 @@ const VideoHistory = () => {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    onClick={() => deleteVideo.mutate(video.id)}
-                    aria-label={`Apagar ${video.name}`}
-                    className="absolute top-2 right-2 z-10 rounded-lg bg-background/60 text-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-destructive [@media(hover:none)]:opacity-100"
-                    onClick={() => deleteVideo.mutate(video.id)}
+                    onClick={() => setAExcluir(video.id)}
                     aria-label={`Apagar ${video.name}`}
                     className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-2 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
                   >
