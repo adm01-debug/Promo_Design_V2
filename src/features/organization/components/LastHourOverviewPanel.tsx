@@ -15,7 +15,6 @@ import {
   AlertOctagon,
   CheckCircle2,
   Cpu,
-  Loader2,
   RefreshCcw,
   ShieldAlert,
   Sparkles,
@@ -24,6 +23,7 @@ import {
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useLastHourOverview, type LastHourOverviewPayload } from "../hooks/use-last-hour-overview";
+import { Spinner } from "@/components/ui/spinner";
 
 const WINDOW_OPTIONS = [
   { value: "15", label: "Últimos 15 min" },
@@ -130,7 +130,7 @@ export function LastHourOverviewPanel() {
 
       {isLoading && !payload && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-8 justify-center">
-          <Loader2 className="h-4 w-4 animate-spin" /> Consolidando sinais…
+          <Spinner size="sm" /> Consolidando sinais…
         </div>
       )}
 

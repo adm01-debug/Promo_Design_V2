@@ -4,7 +4,6 @@ import {
   Download,
   FileSpreadsheet,
   FileArchive,
-  Loader2,
   FolderTree,
   ChevronDown,
   Star,
@@ -36,6 +35,7 @@ import {
 import { format } from "date-fns";
 import { useExportQueue, newJobId } from "../hooks/use-export-queue";
 import { CsvColumnsDialog } from "./CsvColumnsDialog";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   assets: Asset[];
@@ -404,7 +404,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           >
             {!pref &&
               (isExporting ? (
-                <Loader2 className="w-4.5 h-4.5 animate-spin" />
+                <Spinner size="sm" className=".5 .5" />
               ) : (
                 <Download className="w-4.5 h-4.5" />
               ))}

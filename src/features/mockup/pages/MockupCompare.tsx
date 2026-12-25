@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { GitCompareArrows, Loader2, Package, LayoutTemplate } from "lucide-react";
+import { GitCompareArrows, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import EmptyState from "@/components/EmptyState";
@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const CANVAS_SIZE = 500;
 
@@ -126,15 +127,6 @@ const MockupCompare = () => {
     </Select>
   );
 
-  if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
-        <p className="text-sm text-muted-foreground">Carregando versões...</p>
-      </div>
-    );
-  }
-
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="flex items-center gap-2 mb-6">
@@ -170,16 +162,25 @@ const MockupCompare = () => {
         />
       )}
 
-      {!isError && drafts.length === 0 && !isLoading && (
-        <div className="rounded-lg border-2 border-dashed border-border">
-          <EmptyState
-            icon={GitCompareArrows}
-            title="Nenhum mockup salvo ainda"
-            description="Salve pelo menos dois mockups para compará-los aqui."
-            actionLabel="Criar mockup"
-            actionPath="/mockup/new"
-          />
+      {isLoading && drafts.length === 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" role="status" aria-busy="true">
+          <span className="sr-only">Carregando versões</span>
+          <Skeleton key={i} className="h-96 rounded-lg" />
+          <Skeleton key={i} className="h-96 rounded-lg" />
         </div>
+      ) : (
+        !isError &&
+        drafts.length === 0 && (
+          <div className="rounded-lg border-2 border-dashed border-border">
+            <EmptyState
+              icon={GitCompareArrows}
+              title="Nenhum mockup salvo ainda"
+              description="Salve pelo menos dois mockups para compará-los aqui."
+              actionLabel="Criar mockup"
+              actionPath="/mockup/new"
+            />
+          </div>
+        )
       )}
 
       {drafts.length === 0 ? null : !left && !right ? (

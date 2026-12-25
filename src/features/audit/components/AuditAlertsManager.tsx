@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bell, Plus, Trash2, Loader2 } from "lucide-react";
+import { Bell, Plus, Trash2 } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -19,6 +19,7 @@ import {
 } from "../hooks/use-audit-alerts";
 import { AuditAlertRuleForm } from "./AuditAlertRuleForm";
 import type { AuditFilterState } from "./AuditFilters";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   open: boolean;
@@ -94,7 +95,7 @@ export function AuditAlertsManager({
 
             {isLoading ? (
               <div className="py-8 text-center text-muted-foreground">
-                <Loader2 className="h-5 w-5 animate-spin mx-auto" />
+                <Spinner size="md" className="mx-auto" />
               </div>
             ) : (
               <>

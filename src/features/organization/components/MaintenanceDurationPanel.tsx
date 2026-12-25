@@ -10,8 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Activity, Loader2, RefreshCcw, Download } from "lucide-react";
+import { Activity, RefreshCcw, Download } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 type SourceKey = "cron" | "manual" | "snapshot_cron" | "snapshot_manual";
 
@@ -158,7 +159,7 @@ export function MaintenanceDurationPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Calculando percentis…
+          <Spinner size="sm" /> Calculando percentis…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar estatísticas de latência.</p>

@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Loader2, Save, ShieldCheck, ShieldAlert, RotateCcw } from "lucide-react";
+import { Save, ShieldCheck, ShieldAlert, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 const ROLES: Array<{ value: AppRole; label: string; hint: string }> = [
   { value: "owner", label: "Owner", hint: "Controle total da organização" },
@@ -92,7 +93,7 @@ export function MfaPolicyPanel() {
       <CardContent className="space-y-4">
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando política…
+            <Spinner size="sm" /> Carregando política…
           </div>
         ) : query.isError ? (
           <p className="text-sm text-destructive">Não foi possível carregar a política de MFA.</p>

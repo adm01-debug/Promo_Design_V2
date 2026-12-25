@@ -15,8 +15,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Loader2, Activity, Lock, AlertTriangle, Ban, Skull } from "lucide-react";
+import { Activity, Lock, AlertTriangle, Ban, Skull } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ActivityRow {
   pid: number;
@@ -146,7 +147,7 @@ export function LiveActivityPanel() {
       <CardContent>
         {isLoading ? (
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <Spinner size="md" className="text-muted-foreground" />
           </div>
         ) : (
           <>

@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { CalendarClock, Clock, Loader2, ShieldCheck } from "lucide-react";
+import { CalendarClock, Clock, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { ptBR } from "date-fns/locale";
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { RuleChips } from "../components/RuleChips";
 import type { ColorEntry, FontEntry } from "../hooks/use-brand-guidelines";
+import { Spinner } from "@/components/ui/spinner";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/brand-share";
 
@@ -91,8 +92,8 @@ const BrandSharePublicPage = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex items-center gap-3 text-muted-foreground">
-          <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+        <div className="flex items-center gap-3 text-muted-foreground" role="status">
+          <Spinner size="md" />
           Carregando manual…
         </div>
       </div>

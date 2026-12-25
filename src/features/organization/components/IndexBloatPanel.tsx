@@ -2,8 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { typedRpc } from "../lib/typed-rpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Database } from "lucide-react";
+import { Database } from "lucide-react";
 import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface IndexBloatRow {
   schema_name: string;
@@ -51,7 +52,7 @@ export function IndexBloatPanel() {
       <CardContent>
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Analisando índices…
+            <Spinner size="sm" /> Analisando índices…
           </div>
         ) : query.isError ? (
           <p className="text-sm text-destructive">

@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { Loader2, Package } from "lucide-react";
+import { Package } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { SearchField } from "@/components/SearchField";
 import { ResultsPagination } from "@/components/ResultsPagination";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface MockupProductStepProps {
   search: string;
@@ -58,9 +59,20 @@ const MockupProductStep = ({
     </div>
     <div className="flex-1 overflow-auto p-4">
       {productsLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 text-primary animate-spin" />
-          <span className="ml-2 text-sm text-muted-foreground">Carregando produtos...</span>
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando</span>
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+          <Skeleton key={i} className="aspect-square rounded-lg" />
         </div>
       ) : productsError ? (
         <ErrorState title="Não foi possível carregar os produtos" onRetry={onRetry} />

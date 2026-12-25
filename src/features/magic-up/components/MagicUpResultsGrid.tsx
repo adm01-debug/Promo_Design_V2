@@ -1,11 +1,12 @@
 ﻿import { motion } from "framer-motion";
-import { Copy, Image as ImageIcon, Package, Loader2, AlertCircle, Clock } from "lucide-react";
+import { Copy, Image as ImageIcon, Package, AlertCircle, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
 import type { MagicUpJob } from "@/features/magic-up/hooks/use-magic-up-jobs";
 import type { DbProduct } from "@/features/mockup";
+import { Spinner } from "@/components/ui/spinner";
 
 interface MagicUpResultsGridProps {
   jobs: MagicUpJob[];
@@ -24,9 +25,16 @@ const MagicUpResultsGrid = ({
 }: MagicUpResultsGridProps) => {
   if (jobsLoading) {
     return (
-      <div className="flex flex-col items-center justify-center h-full">
-        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
-        <p className="text-xs text-muted-foreground">Carregando gerações…</p>
+      <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full" role="status" aria-busy="true">
+        <span className="sr-only">Carregando gerações</span>
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
       </div>
     );
   }
@@ -75,7 +83,7 @@ const MagicUpResultsGrid = ({
               />
             ) : isPending(job.status) ? (
               <div className="flex flex-col items-center gap-2">
-                <Loader2 className="w-6 h-6 text-primary animate-spin" />
+                <Spinner size="lg" className="text-primary" />
                 <span className="text-caption text-muted-foreground">
                   {job.status === "queued" ? "Na fila" : "Gerando"}
                 </span>

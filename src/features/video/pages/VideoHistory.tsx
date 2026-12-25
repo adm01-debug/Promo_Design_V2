@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2, Loader2 } from "lucide-react";
+import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -13,6 +13,7 @@ import { ptBR } from "date-fns/locale";
 import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -57,7 +58,7 @@ const VideoHistory = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <StatCard
             index={0}
-            value={stats.total}
+            value={isLoading ? <Skeleton className="h-8 w-12" /> : stats.total}
             label="Total de Vídeos"
             className="flex flex-col justify-center"
           />
@@ -122,9 +123,20 @@ const VideoHistory = () => {
         </div>
 
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
-            <p className="text-sm text-muted-foreground">Buscando seu histórico...</p>
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+            role="status"
+            aria-busy="true"
+          >
+            <span className="sr-only">Carregando</span>
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+            <Skeleton key={i} className="aspect-video rounded-lg" />
           </div>
         ) : isError ? (
           <ErrorState

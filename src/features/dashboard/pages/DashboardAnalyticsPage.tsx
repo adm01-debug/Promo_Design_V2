@@ -44,7 +44,7 @@ const DashboardAnalyticsPage = () => {
   if (isLoading) {
     return (
       <div className="container mx-auto max-w-5xl py-8 px-4 sm:px-6 space-y-6" aria-busy="true">
-        <div className="h-8 w-64 rounded bg-muted/50 animate-pulse" />
+        <Skeleton className="h-8 w-64" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-28 rounded-xl" />

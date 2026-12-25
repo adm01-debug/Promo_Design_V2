@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import type { CatalogProduct } from "@/features/catalog";
 import ProgressiveImage from "@/components/ProgressiveImage";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface CatalogProductGridProps {
   filtered: CatalogProduct[];
@@ -47,10 +48,21 @@ const CatalogProductGrid = ({
 }: CatalogProductGridProps) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="h-40 rounded-xl bg-muted animate-pulse" />
-        ))}
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        role="status"
+        aria-busy="true"
+      >
+        <span className="sr-only">Carregando</span>
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
       </div>
     );
   }

@@ -12,7 +12,6 @@ import {
   FileText,
   Download,
   Layers,
-  Loader2,
   Library,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,6 +29,7 @@ import type { Placement, BlendMode, ExportFormat } from "@/features/mockup/hooks
 import { BLEND_MODES } from "@/features/mockup/hooks/use-mockup-editor";
 import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface MockupRightPanelProps {
   selectedProduct: DbProduct;
@@ -197,7 +197,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         </div>
         {isLoadingFromDam ? (
           <p className="text-caption text-primary mt-2 flex items-center gap-1">
-            <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
+            <Spinner size="sm" /> Baixando logo do DAM…
           </p>
         ) : (
           logoFile && (
@@ -307,7 +307,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         </div>
         {isSuggestingPlacement && (
           <div className="flex items-center gap-2 text-caption text-primary animate-pulse mb-2">
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Spinner size="sm" />
             <span>IA está analisando o produto e a logo...</span>
           </div>
         )}

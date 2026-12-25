@@ -4,9 +4,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Activity, Heart, ShieldCheck, ShieldAlert, ShieldX, Loader2 } from "lucide-react";
+import { Activity, Heart, ShieldCheck, ShieldAlert, ShieldX } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 interface MaintenanceStats {
   audit_log_total: number;
@@ -246,7 +247,7 @@ export function HealthDashboardPanel() {
       <CardContent className="space-y-4">
         {loading && signals.length === 0 ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Consolidando métricas…
+            <Spinner size="sm" /> Consolidando métricas…
           </div>
         ) : (
           <>

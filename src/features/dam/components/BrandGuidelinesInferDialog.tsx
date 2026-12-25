@@ -12,11 +12,12 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, Sparkles, Wand2, ArrowRight } from "lucide-react";
+import { Sparkles, Wand2, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { normalizeHex, isValidHex } from "../lib/color-contrast";
 import type { InferredGuidelines } from "../hooks/use-brand-guidelines-infer";
 import type { ColorEntry, FontEntry } from "../hooks/use-brand-guidelines";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface BrandGuidelinesInferDialogProps {
   open: boolean;
@@ -138,7 +139,7 @@ export function BrandGuidelinesInferDialog({
 
         {loading && !proposal && (
           <div className="flex-1 flex flex-col items-center justify-center py-16 gap-3 text-muted-foreground">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <Spinner size="lg" className="text-primary" />
             <div className="text-sm">Analisando assets do cliente com IA…</div>
             <div className="text-xs">Isso pode levar alguns segundos.</div>
           </div>

@@ -2,8 +2,9 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
-import { Rocket, Loader2, AlertTriangle } from "lucide-react";
+import { Rocket, AlertTriangle } from "lucide-react";
 import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SizeHistoryRow {
   table_name: string;
@@ -111,7 +112,7 @@ export function StorageProjectionPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Calculando projeções…
+          <Spinner size="sm" /> Calculando projeções…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar projeção.</p>

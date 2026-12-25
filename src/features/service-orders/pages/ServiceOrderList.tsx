@@ -63,6 +63,7 @@ import {
   toDateRangeIso,
 } from "@/features/service-orders/lib/list-url-state";
 import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const PAGE_SIZE = 20;
 
@@ -490,7 +491,17 @@ const ServiceOrderList = () => {
       {/* List */}
       <div className="max-w-5xl mx-auto p-6 md:pb-20">
         {isLoading ? (
-          <div className="min-h-64" aria-busy="true" />
+          <div className="space-y-3" role="status" aria-busy="true">
+            <span className="sr-only">Carregando</span>
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+            <Skeleton key={i} className="h-16 rounded-lg" />
+          </div>
         ) : semLista ? (
           <ErrorState
             size="page"

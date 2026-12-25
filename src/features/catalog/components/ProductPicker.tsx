@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useProducts } from "@/features/mockup/hooks/use-products";
 import { SearchField } from "@/components/SearchField";
 import { ResultsPagination } from "@/components/ResultsPagination";
@@ -94,7 +95,15 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
 
         <div className="flex-1 overflow-y-auto min-h-0 space-y-1 pr-1">
           {isLoading ? (
-            <p className="text-sm text-muted-foreground text-center py-8">Carregando...</p>
+            <div className="space-y-1" role="status" aria-busy="true">
+              <span className="sr-only">Carregando</span>
+              <Skeleton key={i} className="h-12 rounded-md" />
+              <Skeleton key={i} className="h-12 rounded-md" />
+              <Skeleton key={i} className="h-12 rounded-md" />
+              <Skeleton key={i} className="h-12 rounded-md" />
+              <Skeleton key={i} className="h-12 rounded-md" />
+              <Skeleton key={i} className="h-12 rounded-md" />
+            </div>
           ) : isError ? (
             <ErrorState
               title="Não foi possível carregar os produtos"

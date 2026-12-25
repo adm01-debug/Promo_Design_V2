@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Flame, Loader2 } from "lucide-react";
+import { Flame } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Run {
   status: "success" | "error" | "partial" | "skipped";
@@ -65,7 +66,7 @@ export function FailureHeatmapPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Agregando falhas…
+          <Spinner size="sm" /> Agregando falhas…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar heatmap.</p>

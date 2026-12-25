@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Palette, Plus, Pencil, Trash2, Loader2, AlertCircle, Check, X } from "lucide-react";
+import { Palette, Plus, Pencil, Trash2, AlertCircle, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useMagicUpStyles, STYLE_SLUG_RE, type MagicUpStyle } from "@/features/magic-up";
 import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
+import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const MagicUpStyles = () => {
   const navigate = useNavigate();
@@ -211,7 +213,7 @@ const MagicUpStyles = () => {
               disabled={!formReady || create.isPending || update.isPending}
             >
               {create.isPending || update.isPending ? (
-                <Loader2 className="w-4.5 h-4.5 animate-spin" />
+                <Spinner size="sm" className=".5 .5" />
               ) : editing ? (
                 <Check className="w-4.5 h-4.5" />
               ) : (
@@ -224,8 +226,18 @@ const MagicUpStyles = () => {
 
         {/* Lista de estilos da org */}
         {isLoading ? (
-          <div className="flex items-center justify-center py-16 text-muted-foreground gap-2">
-            <Loader2 className="w-4 h-4 animate-spin" /> Carregando estilos...
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            role="status"
+            aria-busy="true"
+          >
+            <span className="sr-only">Carregando</span>
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
           </div>
         ) : isError ? (
           <ErrorState title="Não foi possível carregar os estilos" onRetry={() => void refetch()} />

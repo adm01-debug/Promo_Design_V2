@@ -8,7 +8,6 @@ import {
   XCircle,
   CheckCircle2,
   AlertCircle,
-  Loader2,
   Trash2,
   ChevronDown,
   ChevronUp,
@@ -16,10 +15,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { Spinner } from "@/components/ui/spinner";
 
 function statusIcon(s: ExportJob["status"]) {
   if (s === "running" || s === "queued")
-    return <Loader2 className="w-4.5 h-4.5 animate-spin text-primary" />;
+    return <Spinner size="sm" className=".5 .5 text-primary" />;
   if (s === "done") return <CheckCircle2 className="w-4.5 h-4.5 text-primary" />;
   if (s === "canceled") return <Ban className="w-4.5 h-4.5 text-muted-foreground" />;
   return <AlertCircle className="w-4.5 h-4.5 text-destructive" />;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LayoutTemplate, Clock, Copy, Trash2, Loader2, Package, Check } from "lucide-react";
+import { LayoutTemplate, Clock, Copy, Trash2, Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -20,6 +20,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
 
 /** Templates de mockup salvos — reuso de configurações/arte pronta. */
 const MockupTemplates = () => {
@@ -96,9 +97,20 @@ const MockupTemplates = () => {
       </div>
 
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
-          <p className="text-sm text-muted-foreground">Carregando templates...</p>
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando</span>
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
         </div>
       ) : isError && drafts.length === 0 ? (
         <ErrorState

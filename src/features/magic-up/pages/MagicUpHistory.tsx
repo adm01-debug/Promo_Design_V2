@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import { Skeleton } from "@/components/ui/skeleton";
 import ErrorState from "@/components/ErrorState";
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -46,7 +47,7 @@ import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 
 const MagicUpHistory = () => {
-  const { items, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
+  const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
   const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState(() => searchParams.get("q") ?? "");
   const [filterFavorites, setFilterFavorites] = useState<boolean>(
@@ -235,9 +236,21 @@ const MagicUpHistory = () => {
       {items.length > 0 && (
         <div className="px-4 pt-3 border-b border-border pb-4">
           <div className="mb-3 grid grid-cols-3 gap-3">
-            <StatCard index={0} value={items.length} label="Total Geradas" />
-            <StatCard index={1} value={favCount} label="Favoritas" />
-            <StatCard index={2} value={productNames.length} label="Produtos" />
+            <StatCard
+              index={0}
+              value={isLoading ? <Skeleton className="h-8 w-12" /> : items.length}
+              label="Total Geradas"
+            />
+            <StatCard
+              index={1}
+              value={isLoading ? <Skeleton className="h-8 w-12" /> : favCount}
+              label="Favoritas"
+            />
+            <StatCard
+              index={2}
+              value={isLoading ? <Skeleton className="h-8 w-12" /> : productNames.length}
+              label="Produtos"
+            />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="rounded-lg border border-border bg-card p-4">
@@ -480,6 +493,22 @@ const MagicUpHistory = () => {
               title="Não foi possível carregar o histórico"
               onRetry={() => void refetch()}
             />
+          ) : isLoading && items.length === 0 ? (
+            <div
+              className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+              role="status"
+              aria-busy="true"
+            >
+              <span className="sr-only">Carregando</span>
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+            </div>
           ) : filtered.length === 0 ? (
             items.length === 0 ? (
               <EmptyState

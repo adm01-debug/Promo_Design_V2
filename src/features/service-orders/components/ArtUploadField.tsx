@@ -1,8 +1,9 @@
 import { useRef } from "react";
-import { Upload, X, FileImage, Loader2, Library } from "lucide-react";
+import { Upload, X, FileImage, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { UPLOAD_TOO_LARGE_MESSAGE, exceedsUploadLimit } from "@/lib/upload-limits";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ArtUploadFieldProps {
   artFile: string;
@@ -128,7 +129,7 @@ const ArtUploadField = ({
         </div>
       ) : uploading ? (
         <div className="rounded-lg border-2 border-dashed border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
+          <Spinner size="lg" className="text-primary mb-2" />
           <p className="text-sm text-muted-foreground">Enviando arte para a nuvem...</p>
         </div>
       ) : (

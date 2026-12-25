@@ -10,7 +10,6 @@ import {
   ExternalLink,
   Bell,
   Keyboard,
-  Loader2,
   SearchX,
   Inbox,
 } from "lucide-react";
@@ -47,6 +46,7 @@ import { cn } from "@/lib/utils";
 import { useAuditFilters } from "../hooks/use-audit-filters";
 import { useAuditShortcuts } from "../hooks/use-audit-shortcuts";
 import { useAuditExport } from "../hooks/use-audit-export";
+import { Spinner } from "@/components/ui/spinner";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -284,7 +284,7 @@ const AuditLogPage = () => {
                 aria-live="polite"
                 data-testid="audit-page-loading"
               >
-                <Loader2 className="h-4.5 w-4.5 animate-spin" />
+                <Spinner size="sm" className=".5 .5" />
                 Atualizando…
               </span>
             )}

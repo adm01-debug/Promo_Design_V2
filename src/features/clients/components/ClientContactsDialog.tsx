@@ -11,17 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  AlertTriangle,
-  Loader2,
-  Mail,
-  Pencil,
-  Phone,
-  Plus,
-  Star,
-  Trash2,
-  UserRound,
-} from "lucide-react";
+import { AlertTriangle, Mail, Pencil, Phone, Plus, Star, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import {
   useClientContacts,
@@ -30,6 +20,7 @@ import {
 } from "../hooks/use-client-contacts";
 import type { Client } from "../hooks/use-clients";
 import { maskPhoneInput } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 const emptyDraft: ClientContactInput = {
   name: "",
@@ -210,7 +201,7 @@ const ClientContactsDialog = ({
 
           {isLoading ? (
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando contatos…
+              <Spinner size="sm" /> Carregando contatos…
             </p>
           ) : isError ? (
             <div

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { X, RotateCcw, Minimize2, Maximize2, FileText, Loader2 } from "lucide-react";
+import { X, RotateCcw, Minimize2, Maximize2, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getAssetSignedUrl, type Asset } from "../hooks/use-assets";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   assets: Asset[];
@@ -468,7 +469,7 @@ function CompareCell({
             }}
           />
         ) : (
-          <Loader2 className="w-6 h-6 text-muted-foreground animate-spin" />
+          <Spinner size="lg" className="text-muted-foreground" />
         )}
       </div>
     </div>

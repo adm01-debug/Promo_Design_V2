@@ -35,10 +35,11 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, LineChart, TrendingUp, TrendingDown, Minus, RefreshCcw, X } from "lucide-react";
+import { LineChart, TrendingUp, TrendingDown, Minus, RefreshCcw, X } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SnapshotRow {
   id: string;
@@ -258,7 +259,7 @@ export function SnapshotHistoryDialog() {
         <div className="flex-1 overflow-auto">
           {query.isLoading ? (
             <div className="flex items-center gap-2 text-muted-foreground text-sm py-10 justify-center">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando snapshots…
+              <Spinner size="sm" /> Carregando snapshots…
             </div>
           ) : query.isError ? (
             <p className="text-sm text-destructive py-6 text-center">
