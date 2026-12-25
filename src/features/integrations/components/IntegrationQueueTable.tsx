@@ -21,10 +21,10 @@ import type {
 
 const STATUS_META: Record<
   IntegrationStatus,
-  { label: string; variant: "default" | "secondary" | "destructive" | "outline" }
+  { label: string; variant: "success" | "warning" | "destructive" | "outline" }
 > = {
-  pending: { label: "Pendente", variant: "secondary" },
-  delivered: { label: "Entregue", variant: "default" },
+  pending: { label: "Pendente", variant: "warning" },
+  delivered: { label: "Entregue", variant: "success" },
   failed: { label: "Falhou", variant: "destructive" },
   dead: { label: "Descartado", variant: "destructive" },
   skipped: { label: "Ignorado", variant: "outline" },
