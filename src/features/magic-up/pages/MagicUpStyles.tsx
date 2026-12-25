@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useMagicUpStyles, STYLE_SLUG_RE, type MagicUpStyle } from "@/features/magic-up";
 import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
@@ -346,53 +347,22 @@ const MagicUpStyles = () => {
         </div>
       </div>
 
-      {/* Confirmação de exclusão */}
-      {confirmDelete && (
-        <div
-          className="fixed inset-0 z-overlay bg-black/50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-delete-title"
-          aria-describedby="confirm-delete-desc"
-        >
-          <div className="rounded-xl border border-border bg-card p-6 max-w-sm w-full shadow-elevated">
-            <div className="flex items-start gap-3 mb-3">
-              <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-              <div>
-                <h3
-                  id="confirm-delete-title"
-                  className="text-section font-semibold text-foreground"
-                >
-                  Excluir estilo?
-                </h3>
-                <p id="confirm-delete-desc" className="text-xs text-muted-foreground mt-1">
-                  "{confirmDelete.name}" será removido dos presets da organização. Gerações já
-                  feitas permanecem no histórico.
-                </p>
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                ref={deleteCancelRef}
-                onClick={() => closeDelete()}
-              >
-                Cancelar
-              </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                className="gap-2"
-                onClick={handleDelete}
-                disabled={remove.isPending}
-              >
-                Excluir
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) closeDelete();
+        }}
+        variant="destructive"
+        title={
+          confirmDelete
+            ? "Excluir o estilo “{confirmDelete.name}”?"
+            : "Excluir estilo?"
+        }
+        description="Gerações já feitas permanecem no histórico."
+        confirmLabel="Excluir"
+        onConfirm={() => void handleDelete()}
+        loading={remove.isPending}
+      />
     </div>
   );
 };

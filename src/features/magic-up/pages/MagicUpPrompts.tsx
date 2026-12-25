@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Plus, Copy, Wand2, Pencil, Trash2, AlertCircle, Check, X, BookOpen } from "lucide-react";
+import { Plus, Copy, Wand2, Pencil, Trash2, Check, X, BookOpen } from "lucide-react";
 import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorLogger } from "@/lib/error-logger";
 import { SAMPLE_PROMPTS, PROMPT_CATEGORIES } from "@/features/magic-up";
 import {
@@ -31,18 +32,7 @@ const MagicUpPrompts = () => {
   const [editing, setEditing] = useState<MagicUpPrompt | null>(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [confirmDelete, setConfirmDelete] = useState<MagicUpPrompt | null>(null);
-  const deleteCancelRef = useRef<HTMLButtonElement | null>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  useEffect(() => {
-    if (!confirmDelete) return;
-    deleteCancelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setConfirmDelete(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [confirmDelete]);
 
   const closeDelete = () => {
     setConfirmDelete(null);
