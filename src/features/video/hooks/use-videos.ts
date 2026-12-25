@@ -65,7 +65,9 @@ export function useVideos(options: { search?: string } = {}) {
   return {
     videos: query.data || [],
     isLoading: query.isLoading,
+    isError: query.isError,
     error: query.error,
+    refetch: query.refetch,
     deleteVideo,
   };
 }
