@@ -38,6 +38,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const ROLES: AppRole[] = ["owner", "admin", "designer", "approver", "viewer"];
 const ROLE_LABEL: Record<AppRole, string> = {
@@ -122,7 +123,7 @@ const OrganizationPage = () => {
             deleteInvite.mutate(conviteAlvo, { onSuccess: () => setConviteAlvo(null) });
         }}
       />
-      <div className="container mx-auto p-6 space-y-6">
+      <PageContainer variant="largo">
         <div className="flex items-center justify-between">
           <div>
 <PageTitle>
@@ -397,7 +398,7 @@ const OrganizationPage = () => {
             </CardContent>
           </Card>
         )}
-      </div>
+      </PageContainer>
     </>
   );
 };

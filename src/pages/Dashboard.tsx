@@ -49,6 +49,7 @@ import {
   type WidgetProps,
 } from "@/features/dashboard";
 import { PageTitle } from "../components/PageHeader";
+import PageContainer from "../components/PageContainer";
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -258,7 +259,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-6xl">
+    <PageContainer variant="largo">
       {noOrg && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -444,7 +445,7 @@ const Dashboard = () => {
           </div>
         </SortableContext>
       </DndContext>
-    </div>
+    </PageContainer>
   );
 };
 

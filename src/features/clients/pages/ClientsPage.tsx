@@ -50,6 +50,7 @@ import { SearchField } from "@/components/SearchField";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
@@ -219,7 +220,7 @@ const ClientsPage = () => {
   }
 
   return (
-    <div className="container mx-auto p-6 md:pb-20 space-y-6">
+    <PageContainer variant="largo">
       <div className="flex items-center justify-between">
         <div>
 <PageTitle>
@@ -481,7 +482,7 @@ const ClientsPage = () => {
         title={summaryTitle}
         progress={summaryProgress}
       />
-    </div>
+    </PageContainer>
   );
 };
 

@@ -59,6 +59,7 @@ import { maskPhone } from "@/lib/format";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { FormField } from "@/components/FormField";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const ORDEM_CAMPOS = [
   ["clientName", "os-nome-do-contato"],
@@ -531,7 +532,7 @@ const ServiceOrder = () => {
             Ordem de Serviço
           </PageTitle>
         </div>
-        <div className="w-full max-w-4xl mx-auto p-4 md:p-6 md:pb-20 space-y-6">
+        <PageContainer variant="leitura">
           {isLoading || isFetching ? (
             <>
               <Skeleton className="h-48 rounded-lg" />
@@ -554,7 +555,7 @@ const ServiceOrder = () => {
               actionPath="/mockup/service-orders"
             />
           )}
-        </div>
+        </PageContainer>
       </div>
     );
   }

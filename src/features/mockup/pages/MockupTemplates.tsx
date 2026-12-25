@@ -22,6 +22,7 @@ import {
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 /** Templates de mockup salvos — reuso de configurações/arte pronta. */
 const MockupTemplates = () => {
@@ -75,7 +76,7 @@ const MockupTemplates = () => {
   };
 
   return (
-    <div className="p-6">
+    <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
 <PageTitle>
@@ -248,7 +249,7 @@ const MockupTemplates = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </PageContainer>
   );
 };
 

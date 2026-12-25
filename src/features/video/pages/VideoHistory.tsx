@@ -16,6 +16,7 @@ import { StatCard } from "@/components/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -50,7 +51,7 @@ const VideoHistory = () => {
   const videoExcluir = videos.find((v) => v.id === aExcluir);
 
   return (
-    <div className="p-6 max-w-6xl">
+    <PageContainer variant="largo">
       <ConfirmDialog
         open={!!aExcluir}
         onOpenChange={(aberto) => {
@@ -258,7 +259,7 @@ const VideoHistory = () => {
           </div>
         )}
       </motion.div>
-    </div>
+    </PageContainer>
   );
 };
 

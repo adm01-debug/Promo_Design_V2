@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const MockupDrafts = () => {
   const { drafts, isLoading, isError, refetch, deleteDraft, setTemplate, isSettingTemplate } =
@@ -60,7 +61,7 @@ const MockupDrafts = () => {
   };
 
   return (
-    <div className="p-6">
+    <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
 <PageTitle>
@@ -227,7 +228,7 @@ const MockupDrafts = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </PageContainer>
   );
 };
 

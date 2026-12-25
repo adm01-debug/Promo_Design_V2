@@ -20,6 +20,7 @@ import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
 
@@ -139,7 +140,7 @@ const MagicUpPrompts = () => {
   const saving = create.isPending || update.isPending;
 
   return (
-    <div className="p-6">
+    <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
 <PageTitle>
@@ -400,7 +401,7 @@ const MagicUpPrompts = () => {
         onConfirm={() => void handleDelete()}
         loading={remove.isPending}
       />
-    </div>
+    </PageContainer>
   );
 };
 

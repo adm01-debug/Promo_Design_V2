@@ -48,6 +48,7 @@ import { useAuditShortcuts } from "../hooks/use-audit-shortcuts";
 import { useAuditExport } from "../hooks/use-audit-export";
 import { Spinner } from "@/components/ui/spinner";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -183,7 +184,7 @@ const AuditLogPage = () => {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-4">
+    <PageContainer variant="largo">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
 <PageTitle>
@@ -443,7 +444,7 @@ const AuditLogPage = () => {
           prefill={filterState}
         />
       )}
-    </div>
+    </PageContainer>
   );
 };
 

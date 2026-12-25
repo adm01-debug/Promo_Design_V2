@@ -17,6 +17,7 @@ import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components
 import { SearchField } from "@/components/SearchField";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 
@@ -150,7 +151,7 @@ const CatalogPage = () => {
   };
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto p-4 md:p-6 md:pb-20 space-y-6">
+    <PageContainer variant="largo">
       <CatalogAnalytics products={products} categories={categories} />
 
       <motion.div
@@ -267,7 +268,7 @@ const CatalogPage = () => {
         onDeleteCategory={handleDeleteCategory}
         isAdding={addCategory.isPending}
       />
-    </div>
+    </PageContainer>
   );
 };
 

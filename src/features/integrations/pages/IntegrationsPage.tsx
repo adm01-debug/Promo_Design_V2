@@ -3,6 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IntegrationQueueTab } from "../components/IntegrationQueueTab";
 import { OsWebhookQueueTab } from "../components/OsWebhookQueueTab";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 /**
  * Painel das filas de integracao. As duas filas nasceram trancadas no banco
@@ -12,7 +13,7 @@ import { PageTitle } from "../../../components/PageHeader";
  */
 const IntegrationsPage = () => {
   return (
-    <div className="container mx-auto space-y-6 py-6">
+    <PageContainer variant="largo">
       <header>
 <PageTitle>
           <PlugZap className="w-5 h-5" aria-hidden="true" />
@@ -35,7 +36,7 @@ const IntegrationsPage = () => {
           <IntegrationQueueTab />
         </TabsContent>
       </Tabs>
-    </div>
+    </PageContainer>
   );
 };
 

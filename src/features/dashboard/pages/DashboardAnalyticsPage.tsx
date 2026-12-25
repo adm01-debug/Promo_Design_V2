@@ -17,6 +17,7 @@ import {
 import { formatNumberBr } from "@/lib/format";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
 import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const currency = (v: number) =>
   new Intl.NumberFormat("pt-BR", {
@@ -42,7 +43,7 @@ const DashboardAnalyticsPage = () => {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto max-w-5xl py-8 px-4 sm:px-6 space-y-6" aria-busy="true">
+      <PageContainer variant="largo" aria-busy="true">
         <Skeleton className="h-8 w-64" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[0, 1, 2, 3].map((i) => (
@@ -50,7 +51,7 @@ const DashboardAnalyticsPage = () => {
           ))}
         </div>
         <Skeleton className="h-80 rounded-xl" />
-      </div>
+      </PageContainer>
     );
   }
 
@@ -215,8 +216,7 @@ const DashboardAnalyticsPage = () => {
             )}
           </CardContent>
         </Card>
-      </div>
-    </div>
+      </PageContainer>
   );
 };
 

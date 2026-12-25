@@ -5,6 +5,7 @@ import { BookOpen, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { PageTitle } from "../components/PageHeader";
+import PageContainer from "../components/PageContainer";
 
 const ArchitectureDocs = () => {
   const navigate = useNavigate();
@@ -24,11 +25,11 @@ const ArchitectureDocs = () => {
       </header>
 
       <ScrollArea className="flex-1">
-        <div className="max-w-4xl mx-auto py-12 px-6">
+        <PageContainer variant="leitura">
           <article className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:tracking-tight prose-a:text-primary prose-code:text-primary prose-pre:bg-muted prose-pre:border">
             <ReactMarkdown>{architectureMd}</ReactMarkdown>
           </article>
-        </div>
+        </PageContainer>
       </ScrollArea>
     </div>
   );
