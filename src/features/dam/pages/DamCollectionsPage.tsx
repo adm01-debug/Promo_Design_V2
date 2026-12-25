@@ -109,7 +109,7 @@ export default function DamCollectionsPage() {
 
   const handleRemove = async (id: string, name: string) => {
     const ok = await askConfirm({
-      title: "Excluir a coleção ${name}?",
+      title: `Excluir a coleção ${name}?`,
       description: "Os assets não serão apagados.",
       confirmLabel: "Excluir",
     });

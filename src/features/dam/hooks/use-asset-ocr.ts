@@ -85,6 +85,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
     }
   };
 
+  const askConfirm = useConfirm();
   const clearOcr = async () => {
     if (!asset) return;
     const ok = await askConfirm({
