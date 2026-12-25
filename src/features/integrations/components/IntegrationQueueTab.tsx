@@ -144,7 +144,7 @@ export function IntegrationQueueTab() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {stuck > 0 && (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -192,7 +192,7 @@ export function IntegrationQueueTab() {
         </Alert>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {summary.map((item, i) => (
           <StatCard
             key={item.label}
@@ -200,6 +200,7 @@ export function IntegrationQueueTab() {
             icon={item.icon}
             value={isLoading ? "—" : isError ? "—" : item.value}
             label={item.label}
+            inline
           />
         ))}
       </div>
@@ -252,16 +253,18 @@ export function IntegrationQueueTab() {
       </div>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="p-0">
           {isLoading ? (
-            <div className="space-y-3" aria-busy="true" aria-live="polite">
+            <div className="space-y-3 p-4" aria-busy="true" aria-live="polite">
               <span className="sr-only">Carregando a fila de integracao</span>
               <Skeleton className="h-8 w-full" />
               <Skeleton className="h-8 w-full" />
               <Skeleton className="h-8 w-full" />
             </div>
           ) : isError ? (
-            <ErrorState title="Não foi possível carregar a fila" onRetry={() => void refetch()} />
+            <div className="p-4">
+              <ErrorState title="Não foi possível carregar a fila" onRetry={() => void refetch()} />
+            </div>
           ) : (
             <IntegrationQueueTable
               events={events}
