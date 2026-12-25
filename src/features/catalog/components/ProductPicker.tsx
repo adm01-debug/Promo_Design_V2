@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import {
   Dialog,
   DialogContent,
@@ -33,7 +34,7 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
 
-  const { data, isLoading } = useProducts({
+  const { data, isLoading, isError, refetch } = useProducts({
     search: search.trim(),
     page,
     pageSize: PAGE_SIZE,
@@ -94,11 +95,16 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
         <div className="flex-1 overflow-y-auto min-h-0 space-y-1 pr-1">
           {isLoading ? (
             <p className="text-sm text-muted-foreground text-center py-8">Carregando...</p>
+          ) : isError ? (
+            <ErrorState
+              title="Não foi possível carregar os produtos"
+              onRetry={() => void refetch()}
+            />
           ) : products.length === 0 ? (
             <EmptyState
               size="compact"
               icon={Package}
-              title={search ? "Nenhum produto encontrado" : "Catálogo indisponível no momento"}
+              title={search ? "Nenhum produto encontrado" : "Nenhum produto no catálogo"}
               description={
                 search ? "Tente outro nome ou SKU." : "Digite o nome do produto manualmente."
               }

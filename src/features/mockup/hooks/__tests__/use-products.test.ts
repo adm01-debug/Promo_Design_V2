@@ -386,19 +386,16 @@ describe("useProductTechniques — técnicas de gravação ligadas ao SKU", () =
 });
 
 describe("useProducts — nunca mostrar produto de exemplo", () => {
-  it("devolve lista vazia com total 0 quando o catálogo real não responde", async () => {
-    // Simula o externo fora do ar: `useProducts` recai em `fallbackToMain`, que antes
-    // despejava as 36 linhas fictícias de `catalog_products`.
+  it("entra em erro quando o catálogo real não responde", async () => {
+    // Placeholder desligado: a falha não pode virar catálogo vazio nem despejar
+    // as 36 linhas fictícias de `catalog_products` — a tela mostra ErrorState.
     const external = await import("@/lib/external-supabase");
-    const spy = vi.spyOn(external.externalSupabase, "from").mockImplementation(() => {
+    vi.spyOn(external.externalSupabase, "from").mockImplementation(() => {
       throw new Error("network down");
     });
 
     const { result } = renderHook(() => useProducts({ pageSize: 20 }), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data?.products).toHaveLength(0);
-    expect(result.current.data?.total).toBe(0);
-
-    spy.mockRestore();
+    await waitFor(() => expect(result.current.isError).toBe(true), { timeout: 8000 });
+    expect(result.current.data).toBeUndefined();
   });
 });

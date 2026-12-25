@@ -25,7 +25,12 @@ const MockupNew = () => {
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [step, setStep] = useState<"product" | "area" | "canvas">("product");
 
-  const { data: productsData, isLoading: productsLoading } = useProducts({
+  const {
+    data: productsData,
+    isLoading: productsLoading,
+    isError: productsError,
+    refetch: refetchProducts,
+  } = useProducts({
     search,
     page,
     pageSize: 24,
@@ -122,6 +127,8 @@ const MockupNew = () => {
               total={productsData?.total ?? 0}
               pageSize={24}
               productsLoading={productsLoading}
+              productsError={productsError}
+              onRetry={() => void refetchProducts()}
               selectedProductId={selectedProduct?.id || null}
               onSelect={(product) => {
                 setSelectedProduct(product);
