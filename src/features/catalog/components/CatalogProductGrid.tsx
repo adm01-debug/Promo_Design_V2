@@ -102,11 +102,11 @@ const CatalogProductGrid = ({
                 <ProgressiveImage
                   src={p.imageUrl}
                   alt={p.name}
-                  wrapperClassName="w-14 h-14 rounded-lg shrink-0"
-                  className="w-14 h-14 object-cover shrink-0"
+                  wrapperClassName="w-20 h-20 rounded-lg shrink-0"
+                  className="w-20 h-20 object-cover shrink-0"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-lg bg-muted flex items-center justify-center shrink-0">
+                <div className="w-20 h-20 rounded-lg bg-muted flex items-center justify-center shrink-0">
                   <Package className="w-6 h-6 text-muted-foreground" />
                 </div>
               )}

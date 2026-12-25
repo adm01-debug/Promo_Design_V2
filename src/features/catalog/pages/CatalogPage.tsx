@@ -152,8 +152,6 @@ const CatalogPage = () => {
 
   return (
     <PageContainer variant="largo">
-      <CatalogAnalytics products={products} categories={categories} />
-
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -245,6 +243,8 @@ const CatalogPage = () => {
         onPageChange={setPage}
         itemNoun="produto"
       />
+
+      <CatalogAnalytics products={products} categories={categories} total={total} />
 
       <ProductFormDialog
         open={dialogOpen}
