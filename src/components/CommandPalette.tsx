@@ -15,7 +15,6 @@ import {
   Palette,
   Camera,
   User,
-  Settings,
   History,
   FolderOpen,
   ClipboardList,
@@ -27,16 +26,32 @@ import {
   ScanText,
   Sparkles,
   ListTodo,
+  LayoutTemplate,
 } from "lucide-react";
+import { modules, rodape } from "@/components/nav-items";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
 
-const pages = [
+type Icone = React.ComponentType<{ className?: string }>;
+interface Pagina {
+  label: string;
+  path: string;
+  icon: Icone;
+  group: string;
+}
+
+const fixas: Pagina[] = [
   { label: "Dashboard", path: "/", icon: Home, group: "Navegação" },
-  { label: "Configurações", path: "/settings", icon: Settings, group: "Navegação" },
+  ...rodape.filter((r) => r.path !== "/audit").map((r) => ({ ...r, group: "Navegação" })),
   { label: "Novo Mockup", path: "/mockup/new", icon: Image, group: "Mockup Studio" },
   { label: "Rascunhos", path: "/mockup/drafts", icon: FolderOpen, group: "Mockup Studio" },
+  {
+    label: "Templates",
+    path: "/mockup/templates",
+    icon: LayoutTemplate,
+    group: "Mockup Studio",
+  },
   {
     label: "Ordens de Serviço",
     path: "/mockup/service-orders",
@@ -49,17 +64,17 @@ const pages = [
     icon: BarChart3,
     group: "Mockup Studio",
   },
-  { label: "Histórico Mockup", path: "/mockup/history", icon: History, group: "Mockup Studio" },
-  { label: "Catálogo de Produtos", path: "/catalog", icon: Image, group: "Mockup Studio" },
-  { label: "Gerar Imagem IA", path: "/magicup/generate", icon: Wand2, group: "Magic Up" },
+  { label: "Histórico", path: "/mockup/history", icon: History, group: "Mockup Studio" },
+  { label: "Catálogo", path: "/catalog", icon: Image, group: "Mockup Studio" },
+  { label: "Gerar Imagem", path: "/magicup/generate", icon: Wand2, group: "Magic Up" },
   { label: "Banco de Prompts", path: "/magicup/prompts", icon: BookOpen, group: "Magic Up" },
-  { label: "Histórico Magic Up", path: "/magicup/history", icon: History, group: "Magic Up" },
-  { label: "Fila de Jobs Magic Up", path: "/magicup/jobs", icon: ListTodo, group: "Magic Up" },
-  { label: "Estilos Magic Up", path: "/magicup/styles", icon: Palette, group: "Magic Up" },
+  { label: "Histórico", path: "/magicup/history", icon: History, group: "Magic Up" },
+  { label: "Fila de Jobs", path: "/magicup/jobs", icon: ListTodo, group: "Magic Up" },
+  { label: "Estilos", path: "/magicup/styles", icon: Palette, group: "Magic Up" },
   { label: "Novo Vídeo", path: "/video/new", icon: Film, group: "Video Studio" },
   { label: "Cinema Mode", path: "/video/cinema", icon: Eye, group: "Video Studio" },
   {
-    label: "Feed de Inspiração",
+    label: "Inspiração",
     path: "/video/inspiration",
     icon: Sparkles,
     group: "Video Studio",
@@ -67,7 +82,15 @@ const pages = [
   { label: "Moodboard", path: "/video/moodboard", icon: Palette, group: "Video Studio" },
   { label: "Photodump", path: "/video/photodump", icon: Camera, group: "Video Studio" },
   { label: "Character Studio", path: "/video/characters", icon: User, group: "Video Studio" },
-  { label: "Histórico Vídeo", path: "/video/history", icon: History, group: "Video Studio" },
+  { label: "Histórico", path: "/video/history", icon: History, group: "Video Studio" },
+];
+
+/** Todo item do menu precisa aparecer na busca: o que faltar entra aqui. */
+const pages: Pagina[] = [
+  ...fixas,
+  ...modules
+    .flatMap((modulo) => modulo.children.map((item) => ({ ...item, group: modulo.label })))
+    .filter((item) => !fixas.some((p) => p.path === item.path)),
 ];
 
 interface CommandPaletteProps {

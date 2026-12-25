@@ -162,7 +162,7 @@ const MagicUpGenerate = () => {
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center px-4 md:px-6 shrink-0">
         <Sparkles className="w-4 h-4 text-primary " />
-        <PageTitle>Magic Up — Gerador de Imagens IA</PageTitle>
+        <PageTitle>Gerar Imagem</PageTitle>
       </div>
 
       <div className="flex-1 flex overflow-hidden">

@@ -6,41 +6,18 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import {
   Layers,
-  Image,
-  Sparkles,
-  History,
   Settings,
   ChevronLeft,
   ChevronRight,
-  FolderOpen,
-  Palette,
-  Wand2,
   BookOpen,
-  Video,
-  Film,
-  Camera,
-  Eye,
-  User,
-  ClipboardList,
-  BarChart3,
   Keyboard,
   LogOut,
-  Package,
   GraduationCap,
   Building2,
-  Users,
   ScrollText,
-  FolderArchive,
-  Folder,
-  Trash2,
-  Heart,
-  LayoutDashboard,
-  SlidersHorizontal,
-  LayoutTemplate,
-  GitCompareArrows,
-  ListTodo,
   Webhook,
 } from "lucide-react";
+import { modules } from "./nav-items";
 import ThemeToggle from "./ThemeToggle";
 import NotificationPanel from "./NotificationPanel";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -58,74 +35,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-
-const modules = [
-  {
-    id: "dashboard",
-    label: "Dashboard",
-    icon: LayoutDashboard,
-    path: "/",
-    description: "Visão geral",
-    children: [
-      { label: "Visão Geral", path: "/", icon: LayoutDashboard },
-      { label: "Analytics", path: "/dashboard/analytics", icon: BarChart3 },
-      { label: "Widgets", path: "/dashboard/widgets", icon: SlidersHorizontal },
-    ],
-  },
-  {
-    id: "mockup",
-    label: "Mockup Studio",
-    icon: Image,
-    path: "/mockup",
-    description: "Layout Técnico",
-    children: [
-      { label: "Novo Mockup", path: "/mockup/new", icon: Palette },
-      { label: "Rascunhos", path: "/mockup/drafts", icon: FolderOpen },
-      { label: "Templates", path: "/mockup/templates", icon: LayoutTemplate },
-      { label: "Comparador", path: "/mockup/compare", icon: GitCompareArrows },
-      { label: "Ordens de Serviço", path: "/mockup/service-orders", icon: ClipboardList },
-      { label: "Dashboard OS", path: "/mockup/service-dashboard", icon: BarChart3 },
-      { label: "Catálogo", path: "/catalog", icon: Package },
-      { label: "Clientes", path: "/clients", icon: Users },
-      { label: "Biblioteca (DAM)", path: "/dam", icon: FolderArchive },
-      { label: "Coleções", path: "/dam/collections", icon: Folder },
-      { label: "Preview de Assets", path: "/dam/preview", icon: Eye },
-      { label: "Lixeira", path: "/dam/trash", icon: Trash2 },
-      { label: "Histórico", path: "/mockup/history", icon: History },
-    ],
-  },
-  {
-    id: "magicup",
-    label: "Magic Up",
-    icon: Sparkles,
-    path: "/magicup",
-    description: "Suíte Publicitária IA",
-    children: [
-      { label: "Gerar Imagem", path: "/magicup/generate", icon: Wand2 },
-      { label: "Banco de Prompts", path: "/magicup/prompts", icon: BookOpen },
-      { label: "Histórico", path: "/magicup/history", icon: History },
-      { label: "Favoritos", path: "/magicup/favorites", icon: Heart },
-      { label: "Estilos", path: "/magicup/styles", icon: Palette },
-      { label: "Fila de Jobs", path: "/magicup/jobs", icon: ListTodo },
-    ],
-  },
-  {
-    id: "video",
-    label: "Video Studio",
-    icon: Video,
-    path: "/video",
-    description: "Vídeos Publicitários",
-    children: [
-      { label: "Novo Vídeo", path: "/video/new", icon: Film },
-      { label: "Cinema Mode", path: "/video/cinema", icon: Eye },
-      { label: "Inspiração", path: "/video/inspiration", icon: Sparkles },
-      { label: "Moodboard", path: "/video/moodboard", icon: Palette },
-      { label: "Photodump", path: "/video/photodump", icon: Camera },
-      { label: "Character Studio", path: "/video/characters", icon: User },
-      { label: "Histórico", path: "/video/history", icon: History },
-    ],
-  },
-];
 
 /** Caminhos que a tela aberta ocupa no menu (ordem do mais específico ao mais genérico). */
 const ALIAS_PATH: Record<string, string> = {
@@ -560,10 +469,7 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={signOut}
-                variant="destructive"
-              >
+              <AlertDialogAction onClick={signOut} variant="destructive">
                 Sair
               </AlertDialogAction>
             </AlertDialogFooter>

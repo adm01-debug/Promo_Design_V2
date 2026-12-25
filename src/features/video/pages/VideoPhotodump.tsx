@@ -134,9 +134,7 @@ const VideoPhotodump = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-3">
           <Camera className="w-4 h-4 text-accent" />
-<PageTitle>
-            Product Photodump
-          </PageTitle>
+          <PageTitle>Photodump</PageTitle>
           <span className="hidden sm:inline text-muted-foreground bg-surface-2 px-2 .5 rounded border border-border">
             Cenas Diferentes, Mesmo Produto
           </span>

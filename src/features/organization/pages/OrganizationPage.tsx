@@ -126,8 +126,8 @@ const OrganizationPage = () => {
       <PageContainer variant="largo">
         <div className="flex items-center justify-between">
           <div>
-<PageTitle>
-              <Building2 className="w-5 h-5" /> Organizações
+            <PageTitle>
+              <Building2 className="w-5 h-5" /> Organização
             </PageTitle>
             <p className="text-muted-foreground">Gerencie workspaces, membros e papéis.</p>
           </div>
