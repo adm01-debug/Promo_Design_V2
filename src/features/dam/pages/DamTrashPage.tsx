@@ -9,7 +9,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { toast } from "sonner";
-import { mensagemErro } from "@/lib/mensagem-erro";
 import { Trash2, ArchiveRestore } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useDebounce } from "@/hooks/use-debounce";

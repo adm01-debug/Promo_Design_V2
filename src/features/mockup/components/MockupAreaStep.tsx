@@ -198,9 +198,6 @@ const MockupAreaStep = ({
           <Button
             key={t.id}
             aria-pressed={selectedTemplate === t.id}
-            className={`h-auto flex-col items-stretch p-3 rounded-xl border-2 text-left ${
-              selectedTemplate === t.id ? "border-primary bg-primary/10" : "border-border"
-            }`}
             className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               selectedTemplate === t.id
                 ? "border-primary bg-primary/10"

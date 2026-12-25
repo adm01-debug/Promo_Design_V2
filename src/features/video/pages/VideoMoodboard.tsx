@@ -207,8 +207,8 @@ const VideoMoodboard = () => {
               {TONES.map((tone) => (
                 <Button
                   key={tone.value}
-                  key={tone.value}
                   onClick={() => setSelectedTone(tone.value)}
+                  aria-pressed={selectedTone === tone.value}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     selectedTone === tone.value
                       ? "border-primary bg-primary/10 "
