@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useMoodboardStore } from "@/hooks/use-moodboard-preferences";
 import {
   Palette,
@@ -85,6 +85,8 @@ const REFERENCE_SCENES = [
 
 const VideoMoodboard = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const volta = (location.state as { volta?: string } | null)?.volta;
   const setPreferences = useMoodboardStore((s) => s.setPreferences);
   // Reabrir a tela devolve o que já foi escolhido, em vez de zerar.
   const salvo = useMoodboardStore((s) => s.preferences);
