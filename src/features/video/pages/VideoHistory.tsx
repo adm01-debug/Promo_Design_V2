@@ -8,14 +8,14 @@ import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useVideos } from "../hooks/use-videos";
 import { downloadUrl } from "@/lib/utils";
 import { resolveVideoUrl } from "../lib/video-url";
-import { format } from "date-fns";
+import { format, isSameDay, subDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { PageTitle } from "../../../components/PageHeader";
+import { PageHeader, PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
 
 const VideoHistory = () => {
@@ -48,6 +48,15 @@ const VideoHistory = () => {
 
   const pieData = Object.entries(stats.byFormat).map(([name, value]) => ({ name, value }));
 
+  const dias = Array.from({ length: 7 }, (_, i) => {
+    const d = subDays(new Date(), 6 - i);
+    return {
+      rotulo: format(d, "dd/MM"),
+      n: videos.filter((v) => isSameDay(new Date(v.created_at), d)).length,
+    };
+  });
+  const maxDia = Math.max(1, ...dias.map((d) => d.n));
+
   const videoExcluir = videos.find((v) => v.id === aExcluir);
 
   return (
@@ -67,84 +76,97 @@ const VideoHistory = () => {
         }}
       />
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-<PageTitle>
-          Histórico de Vídeos
-        </PageTitle>
-        <p className="text-sm text-muted-foreground mb-6">
-          Vídeos publicitários gerados anteriormente
-        </p>
+        <PageHeader
+          className="mb-6"
+          title={<PageTitle>Histórico de Vídeos</PageTitle>}
+          description="Vídeos publicitários gerados anteriormente"
+          actions={
+            <SearchField
+              value={search}
+              onValueChange={(v) => setSearch(v)}
+              label="Buscar"
+              placeholder="Buscar vídeos..."
+              className="w-full sm:w-72"
+            />
+          }
+        />
 
         {/* Analytics Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
           <StatCard
+            inline
             index={0}
             value={isLoading ? <Skeleton className="h-8 w-12" /> : stats.total}
-            label="Total de Vídeos"
-            className="flex flex-col justify-center"
+            label="Total de vídeos"
           />
-          <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
-              <TrendingUp className="w-4.5 h-4.5 text-primary" /> Atividade
+          <div className="rounded-lg border border-border bg-card px-3 py-2 flex items-center gap-4">
+            <h3 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
+              <TrendingUp className="w-4.5 h-4.5 text-primary" /> Últimos 7 dias
             </h3>
-            <div className="h-[80px] flex items-end gap-1">
-              {/* Simple dummy bar chart for activity since we don't have daily counts yet */}
-              {[30, 45, 25, 60, 40, 55, 35].map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 bg-primary/20 rounded-t-sm hover:bg-primary/40 transition-colors"
-                  style={{ height: `${h}%` }}
-                />
-              ))}
-            </div>
+            {videos.length === 0 ? (
+              <p className="text-caption text-muted-foreground">Sem dados</p>
+            ) : (
+              <div className="h-10 flex-1 flex items-end gap-1">
+                {dias.map((d) => (
+                  <div
+                    key={d.rotulo}
+                    className="flex-1 bg-primary/40 rounded-t-sm hover:bg-primary/60 transition-colors"
+                    style={{ height: `${Math.max(4, (d.n / maxDia) * 100)}%` }}
+                    title={`${d.rotulo}: ${d.n}`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-2">
+          <div className="rounded-lg border border-border bg-card px-3 py-2 flex items-center gap-4">
+            <h3 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
               <Film className="w-4.5 h-4.5 text-primary" /> Por Formato
             </h3>
-            <div className="h-[80px]">
-              {pieData.length > 0 ? (
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={pieData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={20}
-                      outerRadius={35}
-                      dataKey="value"
-                      stroke="none"
-                    >
-                      {pieData.map((_, index) => (
-                        <Cell
-                          key={`cell-${index}`}
-                          fill={CHART_COLORS[index % CHART_COLORS.length]}
-                        />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-              ) : (
-                <div className="flex items-center justify-center h-full text-caption text-muted-foreground">
-                  Sem dados
+            {pieData.length > 0 ? (
+              <>
+                <div className="h-10 w-10 shrink-0">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={pieData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={10}
+                        outerRadius={18}
+                        dataKey="value"
+                        stroke="none"
+                      >
+                        {pieData.map((_, index) => (
+                          <Cell
+                            key={`cell-${index}`}
+                            fill={CHART_COLORS[index % CHART_COLORS.length]}
+                          />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
                 </div>
-              )}
-            </div>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  {pieData.map((fatia, index) => (
+                    <li key={fatia.name} className="flex items-center gap-1">
+                      <span
+                        className="h-2 w-2 rounded-full shrink-0"
+                        style={{ background: CHART_COLORS[index % CHART_COLORS.length] }}
+                      />
+                      {fatia.name} · {fatia.value}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="text-caption text-muted-foreground">Sem dados</p>
+            )}
           </div>
-        </div>
-
-        <div className="flex gap-3 mb-6">
-          <SearchField
-            value={search}
-            onValueChange={(v) => setSearch(v)}
-            label="Buscar"
-            placeholder="Buscar vídeos..."
-            className="flex-1"
-          />
         </div>
 
         {isLoading ? (
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"
             role="status"
             aria-busy="true"
           >
@@ -179,7 +201,7 @@ const VideoHistory = () => {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
             {videos.map((video, i: number) => (
               <motion.div
                 key={video.id}
