@@ -406,7 +406,9 @@ async function fetchProductsWithFallback(opts: {
     if (!result) {
       // A UI precisa saber que a busca falhou: lista vazia faria o vendedor
       // concluir que o cat?logo n?o tem produtos.
-      if (!CATALOG_PLACEHOLDER_ENABLED) throw new Error("Cat?logo indispon?vel");
+      if (!CATALOG_PLACEHOLDER_ENABLED) {
+        throw new Error("Catálogo indisponível", { cause: err });
+      }
       if (typeof window !== "undefined") sessionStorage.setItem(cacheKey, "1");
       return fallbackToMain(opts);
     }
