@@ -29,7 +29,8 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
       )}
       aria-label="Navegação"
     >
-      <BackButton />
+      {/* Em /dam/preview a seta da própria tela guarda os filtros da Biblioteca. */}
+      {location.pathname !== "/dam/preview" && <BackButton />}
       <div className="flex min-w-0 items-center gap-2">
         <Link
           to="/"

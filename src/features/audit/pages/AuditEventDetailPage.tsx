@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ArrowLeft, Copy, ExternalLink, ScrollText, AlertCircle, ChevronDown } from "lucide-react";
@@ -120,7 +120,6 @@ function JsonBlock({ title, value }: { title: string; value: unknown }) {
 
 const AuditEventDetailPage = () => {
   const { eventId } = useParams<{ eventId: string }>();
-  const navigate = useNavigate();
   const [onlyChanged, setOnlyChanged] = useState(false);
 
   const { data: event, isLoading, isError, error, refetch } = useAuditEvent(eventId);
@@ -133,11 +132,6 @@ const AuditEventDetailPage = () => {
     const m = members.find((mb) => mb.user_id === event.user_id);
     return m ? `${m.user_id.slice(0, 8)}… (${m.role})` : (event.user_id ?? "").slice(0, 8) + "…";
   }, [members, event]);
-
-  const goBack = () => {
-    if (window.history.length > 1) navigate(-1);
-    else navigate("/audit");
-  };
 
   if (isLoading) {
     return (
@@ -197,12 +191,8 @@ const AuditEventDetailPage = () => {
     <div className="container mx-auto p-6 space-y-4">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-start gap-3">
-          <Button variant="ghost" size="sm" onClick={goBack} aria-label="Voltar">
-            <ArrowLeft className="h-4 w-4 shrink-0" />
-            Voltar
-          </Button>
           <div>
-<PageTitle>
+            <PageTitle>
               <ScrollText className="w-5 h-5" />
               <span>Evento de auditoria</span>
               <Badge variant={ACTION_VARIANT[event.action]} role="status">
