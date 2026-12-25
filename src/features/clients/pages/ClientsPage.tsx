@@ -402,11 +402,7 @@ const ClientsPage = () => {
                 <Input
                   inputMode="tel"
                   value={form.phone ?? ""}
-                  onChange={(e) =>
-                    (id =
-                      "cliente-telefone" >
-                      setForm({ ...form, phone: maskPhoneInput(e.target.value) }))
-                  }
+                  onChange={(e) => setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
                 />
               </div>
             </div>

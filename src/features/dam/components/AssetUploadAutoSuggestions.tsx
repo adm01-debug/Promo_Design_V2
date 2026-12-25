@@ -43,7 +43,6 @@ export function AssetUploadAutoSuggestions({
           <Button
             variant="outline"
             size="xs"
-            onClick={() => onAddTag(t)}
             key={t}
             type="button"
             onClick={() => onAddTag(t)}

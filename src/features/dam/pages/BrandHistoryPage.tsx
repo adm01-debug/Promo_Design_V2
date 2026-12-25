@@ -196,9 +196,6 @@ export default function BrandHistoryPage() {
                   return (
                     <Button
                       variant="outline"
-                      onClick={() => setSelected(r.id)}
-                      aria-pressed={isSel}
-                      className={`h-auto w-full items-start justify-start gap-3 p-3 text-left ${isSel ? "border-primary bg-primary/5" : ""}`}
                       key={r.id}
                       type="button"
                       onClick={() => setSelected(r.id)}
