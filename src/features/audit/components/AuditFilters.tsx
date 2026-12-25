@@ -99,203 +99,204 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
   return (
     <div className="space-y-3">
       <Collapsible open={aberto} onOpenChange={setAberto}>
-      <div className="flex flex-wrap items-center gap-2">
-        {/* Period presets */}
-        <div className="flex gap-1">
-          <Button size="sm" variant="outline" onClick={() => setPreset("today")}>
-            Hoje
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => setPreset(7)}>
-            7d
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => setPreset(30)}>
-            30d
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => setPreset(90)}>
-            90d
-          </Button>
-        </div>
-
-        {/* From */}
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              size="sm"
-              variant="outline"
-              className={cn(!state.from && "text-muted-foreground")}
-            >
-              <CalendarIcon className="h-4 w-4 shrink-0" />
-              {state.from ? format(state.from, "dd/MM/yyyy") : "De"}
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Period presets */}
+          <div className="flex gap-1">
+            <Button size="sm" variant="outline" onClick={() => setPreset("today")}>
+              Hoje
             </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
-            <Calendar
-              mode="single"
-              selected={state.from}
-              onSelect={(d) => onChange({ ...state, from: d ?? undefined })}
-              autoFocus
-              className={cn("p-3 pointer-events-auto")}
-            />
-          </PopoverContent>
-        </Popover>
-
-        {/* To */}
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              size="sm"
-              variant="outline"
-              className={cn(!state.to && "text-muted-foreground")}
-            >
-              <CalendarIcon className="h-4 w-4 shrink-0" />
-              {state.to ? format(state.to, "dd/MM/yyyy") : "Até"}
+            <Button size="sm" variant="outline" onClick={() => setPreset(7)}>
+              7d
             </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
-            <Calendar
-              mode="single"
-              selected={state.to}
-              onSelect={(d) => onChange({ ...state, to: d ?? undefined })}
-              autoFocus
-              className={cn("p-3 pointer-events-auto")}
-            />
-          </PopoverContent>
-        </Popover>
-
-        {/* Actions multi-select */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button size="sm" variant="outline">
-              Ação{state.actions.length > 0 ? ` (${state.actions.length})` : ""}
+            <Button size="sm" variant="outline" onClick={() => setPreset(30)}>
+              30d
             </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            {ALL_ACTIONS.map((a) => (
-              <DropdownMenuCheckboxItem
-                key={a}
-                checked={state.actions.includes(a)}
-                onCheckedChange={() => toggleAction(a)}
+            <Button size="sm" variant="outline" onClick={() => setPreset(90)}>
+              90d
+            </Button>
+          </div>
+
+          {/* From */}
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                size="sm"
+                variant="outline"
+                className={cn(!state.from && "text-muted-foreground")}
               >
-                {a}
-              </DropdownMenuCheckboxItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+                <CalendarIcon className="h-4 w-4 shrink-0" />
+                {state.from ? format(state.from, "dd/MM/yyyy") : "De"}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={state.from}
+                onSelect={(d) => onChange({ ...state, from: d ?? undefined })}
+                autoFocus
+                className={cn("p-3 pointer-events-auto")}
+              />
+            </PopoverContent>
+          </Popover>
 
-        {/* Table */}
-        <Select
-          value={state.tableName ?? SENTINEL_ALL}
-          onValueChange={(v) =>
-            onChange({ ...state, tableName: v === SENTINEL_ALL ? undefined : v })
-          }
-        >
-          <SelectTrigger className="h-9 w-[180px]">
-            <SelectValue placeholder="Tabela" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={SENTINEL_ALL}>Todas as tabelas</SelectItem>
-            {tables.map((t) => (
-              <SelectItem key={t} value={t} className="font-mono text-xs">
-                {t}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          {/* To */}
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                size="sm"
+                variant="outline"
+                className={cn(!state.to && "text-muted-foreground")}
+              >
+                <CalendarIcon className="h-4 w-4 shrink-0" />
+                {state.to ? format(state.to, "dd/MM/yyyy") : "Até"}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={state.to}
+                onSelect={(d) => onChange({ ...state, to: d ?? undefined })}
+                autoFocus
+                className={cn("p-3 pointer-events-auto")}
+              />
+            </PopoverContent>
+          </Popover>
 
-        {/* User */}
-        <Select
-          value={state.userId ?? SENTINEL_ALL}
-          onValueChange={(v) => onChange({ ...state, userId: v === SENTINEL_ALL ? undefined : v })}
-        >
-          <SelectTrigger className="h-9 w-[200px]">
-            <SelectValue placeholder="Usuário" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={SENTINEL_ALL}>Todos os usuários</SelectItem>
-            {members.map((m) => (
-              <SelectItem key={m.user_id} value={m.user_id} className="font-mono text-xs">
-                {m.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          {/* Actions multi-select */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button size="sm" variant="outline">
+                Ação{state.actions.length > 0 ? ` (${state.actions.length})` : ""}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {ALL_ACTIONS.map((a) => (
+                <DropdownMenuCheckboxItem
+                  key={a}
+                  checked={state.actions.includes(a)}
+                  onCheckedChange={() => toggleAction(a)}
+                >
+                  {a}
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
-        <CollapsibleTrigger asChild>
-          <Button id="audit-more-filters" type="button" variant="ghost" size="sm">
-            Mais filtros <ChevronDown className="h-4 w-4" />
-          </Button>
-        </CollapsibleTrigger>
-
-        {hasAny && (
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() =>
-              onChange({
-                actions: [],
-                recordIdQuery: "",
-                from: undefined,
-                to: undefined,
-                tableName: undefined,
-                userId: undefined,
-                valueKey: "",
-                valueQuery: "",
-                ipQuery: "",
-                userAgentQuery: "",
-              })
+          {/* Table */}
+          <Select
+            value={state.tableName ?? SENTINEL_ALL}
+            onValueChange={(v) =>
+              onChange({ ...state, tableName: v === SENTINEL_ALL ? undefined : v })
             }
           >
-            Limpar
-          </Button>
-        )}
-      </div>
+            <SelectTrigger className="h-9 w-[180px]">
+              <SelectValue placeholder="Tabela" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={SENTINEL_ALL}>Todas as tabelas</SelectItem>
+              {tables.map((t) => (
+                <SelectItem key={t} value={t} className="font-mono text-xs">
+                  {t}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-      <CollapsibleContent className="flex flex-wrap gap-2 pt-2">
-        {/* Record ID search */}
-        <Input
-          id="audit-record-id-input"
-          data-testid="audit-record-id-input"
-          placeholder="ID do registro (mín. 4)"
-          value={state.recordIdQuery}
-          onChange={(e) => onChange({ ...state, recordIdQuery: e.target.value })}
-          className="h-9 w-[220px]"
-        />
+          {/* User */}
+          <Select
+            value={state.userId ?? SENTINEL_ALL}
+            onValueChange={(v) =>
+              onChange({ ...state, userId: v === SENTINEL_ALL ? undefined : v })
+            }
+          >
+            <SelectTrigger className="h-9 w-[200px]">
+              <SelectValue placeholder="Usuário" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={SENTINEL_ALL}>Todos os usuários</SelectItem>
+              {members.map((m) => (
+                <SelectItem key={m.user_id} value={m.user_id} className="font-mono text-xs">
+                  {m.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-        {/* Value search inside old_values/new_values */}
-        <Input
-          placeholder="Chave (ex: status)"
-          value={state.valueKey}
-          onChange={(e) => onChange({ ...state, valueKey: e.target.value })}
-          className="h-9 w-[220px]"
-          aria-label="Chave dentro de old_values/new_values"
-        />
-        <Input
-          placeholder="Valor contém…"
-          value={state.valueQuery}
-          onChange={(e) => onChange({ ...state, valueQuery: e.target.value })}
-          className="h-9 w-[220px]"
-          aria-label="Texto a procurar nos valores"
-        />
+          <CollapsibleTrigger asChild>
+            <Button id="audit-more-filters" type="button" variant="ghost" size="sm">
+              Mais filtros <ChevronDown className="h-4 w-4" />
+            </Button>
+          </CollapsibleTrigger>
 
-        {/* IP address */}
-        <Input
-          placeholder="IP contém (ex: 192.168)"
-          value={state.ipQuery}
-          onChange={(e) => onChange({ ...state, ipQuery: e.target.value })}
-          className="h-9 w-[220px]"
-          aria-label="IP address contém"
-        />
+          {hasAny && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() =>
+                onChange({
+                  actions: [],
+                  recordIdQuery: "",
+                  from: undefined,
+                  to: undefined,
+                  tableName: undefined,
+                  userId: undefined,
+                  valueKey: "",
+                  valueQuery: "",
+                  ipQuery: "",
+                  userAgentQuery: "",
+                })
+              }
+            >
+              Limpar
+            </Button>
+          )}
+        </div>
 
-        {/* User agent */}
-        <Input
-          placeholder="User agent (ex: Chrome)"
-          value={state.userAgentQuery}
-          onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
-          className="h-9 w-[220px]"
-          aria-label="User agent contém"
-        />
+        <CollapsibleContent className="flex flex-wrap gap-2 pt-2">
+          {/* Record ID search */}
+          <Input
+            id="audit-record-id-input"
+            data-testid="audit-record-id-input"
+            placeholder="ID do registro (mín. 4)"
+            value={state.recordIdQuery}
+            onChange={(e) => onChange({ ...state, recordIdQuery: e.target.value })}
+            className="h-9 w-[220px]"
+          />
 
-      </CollapsibleContent>
+          {/* Value search inside old_values/new_values */}
+          <Input
+            placeholder="Chave (ex: status)"
+            value={state.valueKey}
+            onChange={(e) => onChange({ ...state, valueKey: e.target.value })}
+            className="h-9 w-[220px]"
+            aria-label="Chave dentro de old_values/new_values"
+          />
+          <Input
+            placeholder="Valor contém…"
+            value={state.valueQuery}
+            onChange={(e) => onChange({ ...state, valueQuery: e.target.value })}
+            className="h-9 w-[220px]"
+            aria-label="Texto a procurar nos valores"
+          />
+
+          {/* IP address */}
+          <Input
+            placeholder="IP contém (ex: 192.168)"
+            value={state.ipQuery}
+            onChange={(e) => onChange({ ...state, ipQuery: e.target.value })}
+            className="h-9 w-[220px]"
+            aria-label="IP address contém"
+          />
+
+          {/* User agent */}
+          <Input
+            placeholder="User agent (ex: Chrome)"
+            value={state.userAgentQuery}
+            onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
+            className="h-9 w-[220px]"
+            aria-label="User agent contém"
+          />
+        </CollapsibleContent>
       </Collapsible>
 
       {/* Hint when only value text is provided without key */}

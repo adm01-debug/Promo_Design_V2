@@ -53,11 +53,18 @@ export function useAuditShortcuts({
       if (editable) return;
 
       if (e.key === "/") {
-        const input = document.getElementById("audit-record-id-input") as HTMLInputElement | null;
-        if (input) {
-          e.preventDefault();
-          input.focus();
-          input.select();
+        e.preventDefault();
+        const focar = () => {
+          const input = document.getElementById("audit-record-id-input") as HTMLInputElement | null;
+          input?.focus();
+          input?.select();
+        };
+        if (document.getElementById("audit-record-id-input")) {
+          focar();
+        } else {
+          const abrir = document.getElementById("audit-more-filters") as HTMLButtonElement | null;
+          abrir?.click();
+          requestAnimationFrame(focar);
         }
         return;
       }

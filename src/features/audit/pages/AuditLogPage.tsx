@@ -187,7 +187,7 @@ const AuditLogPage = () => {
     <PageContainer variant="largo">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-<PageTitle>
+          <PageTitle>
             <ScrollText className="w-5 h-5" /> Trilha de auditoria
           </PageTitle>
           <p className="text-sm text-muted-foreground">
