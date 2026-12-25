@@ -29,7 +29,6 @@ const MockupAreaStep = ({
   printAreas,
   selectedArea,
   onSelectArea,
-  onSelectTemplate,
   onManualArea,
 }: MockupAreaStepProps) => (
   <motion.div
