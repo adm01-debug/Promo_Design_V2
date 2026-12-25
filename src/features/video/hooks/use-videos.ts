@@ -58,7 +58,7 @@ export function useVideos(options: { search?: string } = {}) {
       toast.success("Vídeo removido com sucesso");
     },
     onError: (error) => {
-      toast.error(mensagemErro(err, "remover o vídeo"));
+      toast.error(mensagemErro(errorErr, "remover o vídeo"));
     },
   });
 

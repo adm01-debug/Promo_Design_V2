@@ -83,7 +83,7 @@ export function ReplicationStatusPanel() {
       );
       qc.invalidateQueries({ queryKey: ["admin-maintenance", "replication_status"] });
     } catch (e) {
-      toast.error(mensagemErro(err, "verificar a replicação"));
+      toast.error(mensagemErro(errorErr, "verificar a replicação"));
     } finally {
       setChecking(false);
     }
