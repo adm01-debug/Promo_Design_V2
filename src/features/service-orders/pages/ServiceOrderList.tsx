@@ -488,7 +488,7 @@ const ServiceOrderList = () => {
       {/* List */}
       <div className="px-4 md:px-6 pt-3 pb-6 md:pb-20">
         {isLoading ? (
-          <div className="space-y-3" role="status" aria-busy="true">
+          <div className="space-y-2" role="status" aria-busy="true">
             <span className="sr-only">Carregando</span>
             <Skeleton key={i} className="h-16 rounded-lg" />
             <Skeleton key={i} className="h-16 rounded-lg" />
@@ -560,32 +560,54 @@ const ServiceOrderList = () => {
                               {cfg.label}
                             </Badge>
                           </div>
-                          <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
-                            <span className="flex items-center gap-1">
-                              <Package className="w-4 h-4 shrink-0" />
-                              {order.productName || "Sem produto"}
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                            {isOverdue(order) ? (
+                              <span className="inline-flex items-center gap-1 text-xs font-medium text-destructive">
+                                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                Atrasada · {formatDateBr(order.deliveryDate)}
+                              </span>
+                            ) : order.deliveryDate ? (
+                              <span className="text-xs text-muted-foreground">
+                                Entrega:{" "}
+                                <span className="font-medium text-foreground">
+                                  {formatDateBr(order.deliveryDate)}
+                                </span>
+                              </span>
+                            ) : null}
+                            {order.quantity && (
+                              <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>
+                            )}
+                            <span className="inline-flex items-center gap-1">
+                              <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+                              {new Date(order.createdAt).toLocaleDateString("pt-BR")}
+                            </span>
+                          </div>
+                          <div className="flex min-w-0 items-center gap-3 text-sm">
+                            <span
+                              className="flex min-w-0 items-center gap-2"
+                              title={order.productName || "Sem produto"}
+                            >
+                              <Package className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                              <span className="truncate text-sm text-foreground">
+                                {order.productName || "Sem produto"}
+                              </span>
                             </span>
                             {order.clientName && (
-                              <span className="flex items-center gap-1">
-                                <FileText className="w-4 h-4 shrink-0" />
-                                {order.clientName}
-                                {order.clientCompany && ` • ${order.clientCompany}`}
+                              <span
+                                className="flex min-w-0 items-center gap-2"
+                                title={`${order.clientName}${order.clientCompany ? ` • ${order.clientCompany}` : ""}`}
+                              >
+                                <FileText className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                                <span className="truncate text-sm text-muted-foreground">
+                                  {order.clientName}
+                                  {order.clientCompany && ` • ${order.clientCompany}`}
+                                </span>
                               </span>
                             )}
                             {order.technique && (
-                              <span className="hidden md:inline">{order.technique}</span>
-                            )}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-x-4 text-caption text-muted-foreground mt-1">
-                            <span className="flex items-center gap-1">
-                              <Calendar className="w-4 h-4 shrink-0" />
-                              Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}
-                            </span>
-                            {order.deliveryDate && (
-                              <span>Entrega: {formatDateBr(order.deliveryDate)}</span>
-                            )}
-                            {order.quantity && (
-                              <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>
+                              <span className="hidden shrink-0 text-sm text-muted-foreground md:inline">
+                                {order.technique}
+                              </span>
                             )}
                           </div>
                         </div>
