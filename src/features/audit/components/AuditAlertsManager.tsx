@@ -59,6 +59,7 @@ export function AuditAlertsManager({
   };
 
   const handleDelete = async (id: string) => {
+    setConfirmDelete(null);
     try {
       await remove.mutateAsync(id);
       toast.success("Regra removida");
@@ -121,7 +122,7 @@ export function AuditAlertsManager({
                   rules={ownRules}
                   isOwner
                   onToggle={handleToggle}
-                  onDelete={handleDelete}
+                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
                 <RuleSection
@@ -129,7 +130,7 @@ export function AuditAlertsManager({
                   rules={teamRules}
                   isOwner={false}
                   onToggle={handleToggle}
-                  onDelete={handleDelete}
+                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
               </>
