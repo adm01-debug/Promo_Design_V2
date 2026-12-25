@@ -134,11 +134,6 @@ const AuditEventDetailPage = () => {
     return m ? `${m.user_id.slice(0, 8)}… (${m.role})` : (event.user_id ?? "").slice(0, 8) + "…";
   }, [members, event]);
 
-  const goBack = () => {
-    if (window.history.length > 1) navigate(-1);
-    else navigate("/audit");
-  };
-
   if (isLoading) {
     return (
       <div className="container mx-auto p-6 space-y-4">
@@ -197,10 +192,6 @@ const AuditEventDetailPage = () => {
     <div className="container mx-auto p-6 space-y-4">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-start gap-3">
-          <Button variant="ghost" size="sm" onClick={goBack} aria-label="Voltar">
-            <ArrowLeft className="h-4 w-4 shrink-0" />
-            Voltar
-          </Button>
           <div>
 <PageTitle>
               <ScrollText className="w-5 h-5" />

@@ -157,25 +157,6 @@ export default function BrandHistoryPage() {
         }}
       />
       <div>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/clients">Clientes</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to={`/clients/${clientId}/brand`}>Guia da marca</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Histórico</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
         <PageTitle>
           <HistoryIcon className="h-5 w-5 shrink-0" /> Histórico de versões —{" "}
           {client?.name ?? "cliente"}

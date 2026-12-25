@@ -73,14 +73,6 @@ const ServiceOrderTopBar = ({
   return (
     <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
       <div className="flex min-w-0 items-center gap-3">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => navigate(-1)}
-          aria-label="Voltar para a lista de ordens"
-        >
-          <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-        </Button>
         <div className="min-w-0">
 <PageTitle>
             {editId ? osNumber : "Nova ordem de serviço"}
