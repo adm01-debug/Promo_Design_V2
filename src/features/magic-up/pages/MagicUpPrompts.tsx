@@ -339,7 +339,7 @@ const MagicUpPrompts = () => {
   variant="ghost"
                       size="icon-sm"
                       variant="ghost"
-className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(p.id, node);

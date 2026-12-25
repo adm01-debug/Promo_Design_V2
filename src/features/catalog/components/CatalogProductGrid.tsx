@@ -168,7 +168,7 @@ const CatalogProductGrid = ({
   variant="ghost"
                         size="icon-sm"
                         variant="ghost"
-className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                         aria-label={`Excluir ${p.name}`}
                       >
                         <Trash2 className="w-4.5 h-4.5" />
