@@ -2,6 +2,7 @@ import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -27,9 +28,20 @@ interface Props {
   onPrev: () => void;
   onNext: () => void;
   onOpenDetails: () => void;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetails }: Props) {
+export function PreviewStage({
+  asset,
+  index,
+  total,
+  onPrev,
+  onNext,
+  onOpenDetails,
+  isError = false,
+  onRetry,
+}: Props) {
   const [url, setUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [zoom, setZoom] = useState<"fit" | "actual">("fit");
@@ -144,7 +156,11 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
   if (!asset) {
     return (
       <div className="flex-1 flex items-center justify-center bg-muted/20">
-        <EmptyState size="compact" icon={FileText} title="Nenhum arquivo selecionado" />
+        {isError ? (
+          <ErrorState title="Não foi possível carregar os arquivos" onRetry={onRetry} />
+        ) : (
+          <EmptyState size="compact" icon={FileText} title="Nenhum arquivo selecionado" />
+        )}
       </div>
     );
   }

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useClients } from "@/features/clients/hooks/use-clients";
@@ -103,6 +104,8 @@ export default function DamLibraryPage() {
     isLoading,
     isFetching,
     isPaginating,
+    isError,
+    refetch,
     restore,
     displayedAssets,
     hasMore,
@@ -286,6 +289,12 @@ export default function DamLibraryPage() {
 
       {(isLoading && displayedAssets.length === 0) || isPaginating ? (
         <AssetGridSkeleton viewMode={viewMode} count={pageSize} />
+      ) : isError && displayedAssets.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar os arquivos"
+          onRetry={() => void refetch()}
+        />
       ) : displayedAssets.length === 0 ? (
         hasFilters ? (
           <EmptyState

@@ -72,7 +72,7 @@ export function useDamLibraryResults(
     anchorNow,
   ]);
 
-  const { assets, total, totalPages, isLoading, isFetching, restore } = useAssets(
+  const { assets, total, totalPages, isLoading, isFetching, isError, refetch, restore } = useAssets(
     organizationId,
     filters,
   );
@@ -109,6 +109,8 @@ export function useDamLibraryResults(
     isLoading,
     isFetching,
     isPaginating,
+    isError,
+    refetch,
     restore,
     displayedAssets,
     hasMore,
