@@ -73,7 +73,6 @@ const MagicUpLeftPanel = ({
             aria-label="Remover produto"
             onClick={() => {
               setSelectedProduct(null);
-              setPrompt("");
             }}
             className="text-muted-foreground"
           >

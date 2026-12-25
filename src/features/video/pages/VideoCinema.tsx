@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { useCinemaStore } from "@/hooks/use-cinema-preferences";
@@ -31,16 +31,32 @@ import { PageTitle } from "../../../components/PageHeader";
 
 const VideoCinema = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const volta = (location.state as { volta?: string } | null)?.volta;
   const setCinemaPrefs = useCinemaStore((s) => s.setPreferences);
-  const [selectedPreset, setSelectedPreset] = useState<GradingPreset>(GRADING_PRESETS[0]);
-  const [lighting, setLighting] = useState("three-point");
-  const [temperature, setTemperature] = useState(selectedPreset.filters.temperature);
-  const [contrast, setContrast] = useState(selectedPreset.filters.contrast);
-  const [saturation, setSaturation] = useState(selectedPreset.filters.saturation);
-  const [brightness, setBrightness] = useState(selectedPreset.filters.brightness);
-  const [vignette, setVignette] = useState(selectedPreset.filters.vignette);
-  const [letterbox, setLetterbox] = useState(true);
-  const [grain, setGrain] = useState(true);
+  // Reabrir a tela devolve o que já foi escolhido, em vez de zerar.
+  const salvo = useCinemaStore((s) => s.preferences);
+  const [selectedPreset, setSelectedPreset] = useState<GradingPreset>(
+    GRADING_PRESETS.find((p) => p.id === salvo?.presetId) ?? GRADING_PRESETS[0],
+  );
+  const [lighting, setLighting] = useState(salvo?.lighting ?? "three-point");
+  const [temperature, setTemperature] = useState(
+    salvo?.filters.temperature ?? selectedPreset.filters.temperature,
+  );
+  const [contrast, setContrast] = useState(
+    salvo?.filters.contrast ?? selectedPreset.filters.contrast,
+  );
+  const [saturation, setSaturation] = useState(
+    salvo?.filters.saturation ?? selectedPreset.filters.saturation,
+  );
+  const [brightness, setBrightness] = useState(
+    salvo?.filters.brightness ?? selectedPreset.filters.brightness,
+  );
+  const [vignette, setVignette] = useState(
+    salvo?.filters.vignette ?? selectedPreset.filters.vignette,
+  );
+  const [letterbox, setLetterbox] = useState(salvo?.letterbox ?? true);
+  const [grain, setGrain] = useState(salvo?.grain ?? true);
   const [selectedProductIdx, setSelectedProductIdx] = useState(0);
 
   const { data: productsData } = useProducts({ page: 0, pageSize: 8, onlyWithImages: true });
@@ -141,7 +157,7 @@ const VideoCinema = () => {
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
           <Film className="w-4 h-4 text-primary" />
-<PageTitle>Cinema Mode</PageTitle>
+          <PageTitle>Cinema Mode</PageTitle>
           <span className="text-muted-foreground bg-muted lg:px-2 lg:.5 leading-[14px] lg:leading-4 rounded border border-border">
             Color Grading & Iluminação
           </span>
@@ -167,7 +183,8 @@ const VideoCinema = () => {
                 grain,
                 filters: { temperature, contrast, saturation, brightness, vignette },
               });
-              navigate("/video/new");
+              // Volta ao mesmo passo e produto de onde veio o Editar.
+              navigate(`/video/new${volta ?? ""}`);
             }}
           >
             <Sparkles className="w-4.5 h-4.5" /> Aplicar ao Vídeo
