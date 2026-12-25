@@ -426,7 +426,9 @@ async function fetchProductsWithFallback(opts: {
       "[useProducts] Catálogo externo lançou exceção:",
       err instanceof Error ? err.message : err,
     );
-    if (!CATALOG_PLACEHOLDER_ENABLED) throw new Error("Cat?logo indispon?vel");
+    if (!CATALOG_PLACEHOLDER_ENABLED) {
+      throw new Error("Catálogo indisponível", { cause: err });
+    }
     if (typeof window !== "undefined") sessionStorage.setItem(cacheKey, "1");
     return fallbackToMain(opts);
   }
