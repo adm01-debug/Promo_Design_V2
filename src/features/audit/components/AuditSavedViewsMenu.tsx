@@ -236,7 +236,7 @@ export function AuditSavedViewsMenu({
       />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" data-testid="audit-views-button">
+          <Button variant="outline" size="sm" data-testid="audit-views-button">
             <Bookmark className="h-4 w-4 shrink-0" />
             {activeView ? activeView.name : "Vistas"}
           </Button>

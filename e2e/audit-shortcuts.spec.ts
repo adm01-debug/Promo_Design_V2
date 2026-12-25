@@ -44,13 +44,11 @@ test.describe.serial("Audit shortcuts (full flow)", () => {
     await page.goto("/audit");
 
     const input = page.locator("#audit-record-id-input");
-    await expect(input).toBeVisible();
 
-    // Move focus away from any input first.
+    // Com o grupo "Mais filtros" fechado, a tecla abre o grupo e foca o campo.
     await page.locator("h1").first().click();
-    await expect(input).not.toBeFocused();
-
     await page.keyboard.press("/");
+    await expect(input).toBeVisible();
     await expect(input).toBeFocused();
   });
 
@@ -83,6 +81,7 @@ test.describe.serial("Audit shortcuts (full flow)", () => {
 
     await expect(page).toHaveURL(/action=INSERT/);
 
+    await page.getByRole("button", { name: /mais filtros/i }).click();
     const input = page.locator("#audit-record-id-input");
     await input.focus();
     await expect(input).toBeFocused();
