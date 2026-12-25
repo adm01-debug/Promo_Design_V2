@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { StatCard } from "@/components/StatCard";
 import { Sparkles, Zap, Coins, AlertTriangle } from "lucide-react";
 import { useAiUsage } from "../hooks/use-ai-usage";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface Props {
   organizationId: string | null | undefined;
@@ -38,7 +39,7 @@ export function AiUsagePanel({ organizationId }: Props) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="h-24 animate-pulse rounded-md bg-muted/50" />
+          <Skeleton className="h-24 w-full" />
         </CardContent>
       </Card>
     );

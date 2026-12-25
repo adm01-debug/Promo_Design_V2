@@ -4,10 +4,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, RefreshCcw, Recycle, AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
+import { RefreshCcw, Recycle, AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 type BloatRow = {
   schema: string;
@@ -122,7 +123,7 @@ export function TableBloatPanel() {
       <CardContent>
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando…
+            <Spinner size="sm" /> Carregando…
           </div>
         ) : query.isError ? (
           <div className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">

@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { typedRpc } from "../lib/typed-rpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Hash } from "lucide-react";
+import { Hash } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SequenceRow {
   schema_name: string;
@@ -52,7 +53,7 @@ export function SequenceSaturationPanel() {
       <CardContent>
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Analisando sequências…
+            <Spinner size="sm" /> Analisando sequências…
           </div>
         ) : query.isError ? (
           <p className="text-sm text-destructive">

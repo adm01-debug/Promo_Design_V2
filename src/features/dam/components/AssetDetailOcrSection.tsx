@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ScanText, Loader2, Eraser } from "lucide-react";
+import { ScanText, Eraser } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   ocrText: string | null;
@@ -77,7 +78,7 @@ export function AssetDetailOcrSection({
               disabled={ocrLoading || ocrStatus === "pending" || ocrClearing}
             >
               {ocrLoading || ocrStatus === "pending" ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Spinner size="sm" />
               ) : (
                 <ScanText className="w-4 h-4 " />
               )}

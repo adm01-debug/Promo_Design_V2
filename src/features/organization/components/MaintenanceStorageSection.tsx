@@ -1,14 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  Camera,
-  HardDrive,
-  Loader2,
-  Minus,
-  TrendingDown,
-  TrendingUp,
-  AlertCircle,
-} from "lucide-react";
+import { Camera, HardDrive, Minus, TrendingDown, TrendingUp, AlertCircle } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -20,6 +12,7 @@ import MiniSparkline from "@/components/MiniSparkline";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SnapshotHistoryDialog } from "./SnapshotHistoryDialog";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SizeHistoryRow {
   table_name: string;
@@ -145,7 +138,7 @@ export function MaintenanceStorageSection() {
         </div>
         {growthQuery.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Calculando delta…
+            <Spinner size="sm" /> Calculando delta…
           </div>
         ) : growth.length === 0 ? (
           <p className="text-xs text-muted-foreground">
@@ -203,7 +196,7 @@ export function MaintenanceStorageSection() {
         </div>
         {sizesQuery.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Medindo tabelas…
+            <Spinner size="sm" /> Medindo tabelas…
           </div>
         ) : tables.length === 0 ? (
           <p className="text-xs text-muted-foreground">Sem dados disponíveis.</p>

@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { Layers, Mail, Lock, Loader2, Eye, EyeOff, Shield } from "lucide-react";
-
+import { Layers, Mail, Lock, Eye, EyeOff, Shield } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -17,6 +16,7 @@ import {
   isRememberDeviceEnabled,
   setRememberDevice,
 } from "@/integrations/supabase/session-storage";
+import LoadingScreen from "@/components/LoadingScreen";
 
 type AuthMode = "login" | "forgot";
 
@@ -44,7 +44,7 @@ const Auth = () => {
     return password.length < 10 ? "Mínimo de 10 caracteres" : "";
   }, [password, touched.password, mode]);
 
-  if (authLoading) return null;
+  if (authLoading) return <LoadingScreen fullScreen />;
   if (user) return <Navigate to="/" replace />;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -266,7 +266,7 @@ const Auth = () => {
                     aria-busy={loading}
                   >
                     {loading ? (
-                      <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+                      <Spinner size="md" />
                     ) : (
                       <>
                         {mode === "login" && "Entrar"}

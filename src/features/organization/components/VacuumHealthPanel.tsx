@@ -16,10 +16,11 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, Wrench, AlertCircle, Play, Zap } from "lucide-react";
+import { Wrench, AlertCircle, Play, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 interface VacuumItem {
   schema: string;
@@ -115,7 +116,7 @@ export function VacuumHealthPanel() {
       <CardContent>
         {query.isLoading && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando saúde do autovacuum…
+            <Spinner size="sm" /> Carregando saúde do autovacuum…
           </div>
         )}
 
@@ -173,7 +174,7 @@ export function VacuumHealthPanel() {
                             title="VACUUM padrão"
                           >
                             {busy && running === `${i.table_name}:standard` ? (
-                              <Loader2 className="h-4 w-4 animate-spin" />
+                              <Spinner size="sm" />
                             ) : (
                               <Play className="h-4 w-4 shrink-0" />
                             )}

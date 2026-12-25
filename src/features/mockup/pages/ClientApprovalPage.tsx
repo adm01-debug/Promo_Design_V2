@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ErrorState from "@/components/ErrorState";
-import { Check, X, Loader2, Clock, ShieldCheck, Package, ZoomIn, ZoomOut } from "lucide-react";
+import { Check, X, Clock, ShieldCheck, Package, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
@@ -21,6 +21,7 @@ import type { SurfaceType } from "@/features/mockup";
 import type { Placement } from "@/features/mockup/hooks/use-mockup-editor-state";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
+import { Spinner } from "@/components/ui/spinner";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-approval";
 
@@ -214,7 +215,7 @@ const ClientApprovalPage = () => {
             className="flex flex-col items-center justify-center py-24 text-muted-foreground"
             role="status"
           >
-            <Loader2 className="w-8 h-8 animate-spin mb-3" aria-hidden="true" />
+            <Spinner size="lg" className="mb-3" />
             <span className="text-sm">Carregando mockup...</span>
           </div>
         )}

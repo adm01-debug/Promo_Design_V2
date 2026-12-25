@@ -13,7 +13,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import {
-  Loader2,
   Trash2,
   RefreshCcw,
   Database,
@@ -52,6 +51,7 @@ import { RecentIncidentsPanel } from "./RecentIncidentsPanel";
 import { LongRunningTxnsPanel } from "./LongRunningTxnsPanel";
 import { IndexBloatPanel } from "./IndexBloatPanel";
 import { SequenceSaturationPanel } from "./SequenceSaturationPanel";
+import { Spinner } from "@/components/ui/spinner";
 
 const STATUS_META: Record<
   MaintenanceRun["status"],
@@ -127,7 +127,7 @@ export function MaintenancePanel() {
         {/* Métricas de retenção */}
         {isStatsLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-6">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando estatísticas…
+            <Spinner size="sm" /> Carregando estatísticas…
           </div>
         ) : isStatsError ? (
           <p className="text-sm text-destructive">
@@ -202,7 +202,7 @@ export function MaintenancePanel() {
           </h3>
           {isHistoryLoading ? (
             <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando histórico…
+              <Spinner size="sm" /> Carregando histórico…
             </div>
           ) : history.length === 0 ? (
             <p className="text-xs text-muted-foreground">Nenhuma execução registrada ainda.</p>

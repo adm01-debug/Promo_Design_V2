@@ -20,7 +20,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     return () => clearTimeout(timer);
   }, [loading, location.pathname]);
 
-  if (loading && !isTimedOut) return <LoadingScreen />;
+  if (loading && !isTimedOut) return <LoadingScreen fullScreen />;
 
   if (!user && !loading) {
     return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname)}`} replace />;

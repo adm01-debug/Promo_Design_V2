@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Loader2,
   Sparkles,
   Camera,
   Download,
@@ -19,6 +18,7 @@ import type { DbProduct } from "@/features/mockup";
 import { downloadUrl } from "@/lib/utils";
 import { renderPhotodumpScene } from "@/features/video/lib/photodump-scenes";
 import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const SCENARIOS = [
   {
@@ -175,8 +175,20 @@ const VideoPhotodump = () => {
               </div>
               <div className="flex-1 overflow-auto p-4">
                 {isLoading ? (
-                  <div className="flex items-center justify-center py-20">
-                    <Loader2 className="w-6 h-6 text-primary animate-spin" />
+                  <div
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+                    role="status"
+                    aria-busy="true"
+                  >
+                    <span className="sr-only">Carregando</span>
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
+                    <Skeleton key={i} className="aspect-square rounded-lg" />
                   </div>
                 ) : productsError ? (
                   <ErrorState

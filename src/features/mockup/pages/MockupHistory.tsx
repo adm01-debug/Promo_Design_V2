@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { History, Eye, Loader2, Package, Clock } from "lucide-react";
+import { History, Eye, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -9,6 +9,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Link, useNavigate } from "react-router-dom";
 import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const MockupHistory = () => {
   const navigate = useNavigate();
@@ -47,9 +48,20 @@ const MockupHistory = () => {
       </div>
 
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
-          <p className="text-sm text-muted-foreground">Carregando seu histórico...</p>
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando</span>
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
         </div>
       ) : isError && drafts.length === 0 ? (
         <ErrorState

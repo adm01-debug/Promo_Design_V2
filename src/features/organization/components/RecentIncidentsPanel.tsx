@@ -12,17 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Activity,
-  AlertOctagon,
-  Bell,
-  Loader2,
-  RefreshCcw,
-  ShieldAlert,
-  Clock,
-} from "lucide-react";
+import { Activity, AlertOctagon, Bell, RefreshCcw, ShieldAlert, Clock } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 interface MaintenanceError {
   id: string;
@@ -154,7 +147,7 @@ export function RecentIncidentsPanel() {
 
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground py-8 justify-center">
-          <Loader2 className="h-4 w-4 animate-spin" /> Carregando incidentes...
+          <Spinner size="sm" /> Carregando incidentes...
         </div>
       ) : error ? (
         <div className="text-sm text-destructive">Erro ao carregar: {(error as Error).message}</div>

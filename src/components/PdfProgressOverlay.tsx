@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Progress } from "@/components/ui/progress";
-import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface PdfProgress {
   stage: string;
@@ -59,7 +59,7 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
           )}
         >
           <div className="flex items-center gap-3">
-            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+            <Spinner size="md" className="text-primary" />
             <DialogPrimitive.Title className="text-base font-semibold text-foreground">
               {title}
             </DialogPrimitive.Title>

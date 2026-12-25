@@ -14,7 +14,6 @@ import {
   PinOff,
   Sparkles,
   ImageIcon,
-  Loader2,
   GitCompare,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
@@ -26,6 +25,7 @@ import { getAssetSignedUrl, useLatestAssetVersion, type Asset } from "../hooks/u
 import type { Client } from "@/features/clients/hooks/use-clients";
 import { FilterChip } from "@/components/FilterChip";
 import { QuickVersionCompareDialog } from "./QuickVersionCompareDialog";
+import { Spinner } from "@/components/ui/spinner";
 
 interface QuickPreviewPanelProps {
   asset: Asset | null;
@@ -146,7 +146,7 @@ function PanelBody({
                 className="gap-1 text-muted-foreground"
                 aria-label="Verificando versão"
               >
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Spinner size="sm" />
                 Verificando…
               </Badge>
             )}

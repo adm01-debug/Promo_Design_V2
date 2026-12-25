@@ -4,8 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Zap, Loader2, RefreshCcw, Copy, ChevronDown, ChevronUp } from "lucide-react";
+import { Zap, RefreshCcw, Copy, ChevronDown, ChevronUp } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SlowQuery {
   query: string;
@@ -99,7 +100,7 @@ export function SlowQueriesPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Consultando pg_stat_statements…
+          <Spinner size="sm" /> Consultando pg_stat_statements…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">

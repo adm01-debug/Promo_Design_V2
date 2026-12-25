@@ -16,10 +16,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Loader2, RefreshCcw, Skull, Timer, AlertTriangle } from "lucide-react";
+import { RefreshCcw, Skull, Timer, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Txn {
   pid: number;
@@ -166,7 +167,7 @@ export function LongRunningTxnsPanel() {
 
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground py-8 justify-center">
-          <Loader2 className="h-4 w-4 animate-spin" /> Carregando...
+          <Spinner size="sm" /> Carregando...
         </div>
       ) : error ? (
         <div className="text-sm text-destructive">Erro: {(error as Error).message}</div>

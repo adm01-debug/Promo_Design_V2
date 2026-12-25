@@ -12,11 +12,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Progress } from "@/components/ui/progress";
-import { Loader2, ScanText, Check, X as XIcon, AlertCircle, MinusCircle } from "lucide-react";
+import { ScanText, Check, X as XIcon, AlertCircle, MinusCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Asset } from "../hooks/use-assets";
 import { cn } from "@/lib/utils";
 import { edgeErrorMessage } from "@/lib/functions-client";
+import { Spinner } from "@/components/ui/spinner";
 
 interface BatchOcrDialogProps {
   open: boolean;
@@ -46,7 +47,7 @@ function StatusIcon({ status }: { status: LogEntry["status"] }) {
     case "pending":
       return <MinusCircle className="w-4.5 h-4.5 text-muted-foreground" />;
     case "running":
-      return <Loader2 className="w-4.5 h-4.5 animate-spin text-primary" />;
+      return <Spinner size="sm" className=".5 .5 text-primary" />;
     case "ok":
       return <Check className="w-4.5 h-4.5 text-success" />;
     case "empty":

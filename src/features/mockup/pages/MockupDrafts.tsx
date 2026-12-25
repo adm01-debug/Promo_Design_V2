@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FolderOpen, Clock, Trash2, Edit3, Loader2, Package, Star } from "lucide-react";
+import { FolderOpen, Clock, Trash2, Edit3, Package, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -21,6 +21,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const MockupDrafts = () => {
   const { drafts, isLoading, isError, refetch, deleteDraft, setTemplate, isSettingTemplate } =
@@ -77,8 +78,20 @@ const MockupDrafts = () => {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando</span>
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
         </div>
       ) : isError && drafts.length === 0 ? (
         <ErrorState
@@ -99,8 +112,16 @@ const MockupDrafts = () => {
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            <StatCard inline label="Rascunhos salvos" value={drafts.length} />
-            <StatCard inline label="Templates" value={templates} />
+            <StatCard
+              inline
+              label="Rascunhos salvos"
+              value={isLoading ? <Skeleton className="h-8 w-12" /> : drafts.length}
+            />
+            <StatCard
+              inline
+              label="Templates"
+              value={isLoading ? <Skeleton className="h-8 w-12" /> : templates}
+            />
             <StatCard inline label="Último salvo" value={lastSaved} />
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

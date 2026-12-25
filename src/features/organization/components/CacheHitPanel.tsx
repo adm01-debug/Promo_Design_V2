@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Zap, AlertTriangle } from "lucide-react";
+import { Zap, AlertTriangle } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface CacheTableRow {
   table_name: string;
@@ -62,7 +63,7 @@ export function CacheHitPanel() {
       <CardContent>
         {isLoading ? (
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <Spinner size="md" className="text-muted-foreground" />
           </div>
         ) : (
           <>

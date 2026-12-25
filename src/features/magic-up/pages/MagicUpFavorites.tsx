@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Eye, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import { Skeleton } from "@/components/ui/skeleton";
 import ErrorState from "@/components/ErrorState";
 import { format } from "date-fns";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
@@ -11,7 +12,7 @@ import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
 import { SearchField } from "@/components/SearchField";
 
 const MagicUpFavorites = () => {
-  const { items, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
+  const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
   const [search, setSearch] = useState("");
   const [selectedItem, setSelectedItem] = useState<MagicUpHistoryItem | null>(null);
 
@@ -77,6 +78,22 @@ const MagicUpFavorites = () => {
               title="Não foi possível carregar os favoritos"
               onRetry={() => void refetch()}
             />
+          ) : isLoading && items.length === 0 ? (
+            <div
+              className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+              role="status"
+              aria-busy="true"
+            >
+              <span className="sr-only">Carregando</span>
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+              <Skeleton key={i} className="aspect-square rounded-lg" />
+            </div>
           ) : filtered.length === 0 ? (
             favCount === 0 ? (
               <EmptyState

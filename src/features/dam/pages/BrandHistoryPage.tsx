@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { History as HistoryIcon, RotateCcw, Loader2, FileDiff } from "lucide-react";
+import { History as HistoryIcon, RotateCcw, FileDiff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +25,7 @@ import {
   type BrandHistoryDiff,
 } from "../hooks/use-brand-guidelines-history";
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface DiffRowProps {
   label: string;
@@ -103,8 +104,14 @@ export default function BrandHistoryPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-16 text-muted-foreground">
-        <Loader2 className=" h-5 w-5 animate-spin" /> Carregando histórico…
+      <div className="space-y-3" role="status" aria-busy="true">
+        <span className="sr-only">Carregando</span>
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
       </div>
     );
   }

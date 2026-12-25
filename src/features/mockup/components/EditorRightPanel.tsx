@@ -9,7 +9,6 @@ import {
   Check,
   Printer,
   Download,
-  Loader2,
   Library,
   Sparkles,
   XCircle,
@@ -318,7 +317,7 @@ const EditorRightPanel = () => {
         </div>
         {isLoadingFromDam && (
           <p className="text-caption text-primary mt-2 flex items-center gap-1">
-            <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
+            <Spinner size="sm" /> Baixando logo do DAM…
           </p>
         )}
         {logoPreview && (

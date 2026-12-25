@@ -14,12 +14,12 @@ import {
   Minimize2,
   Info,
   FileText,
-  Loader2,
   Check,
 } from "lucide-react";
 import { toast } from "sonner";
 import { formatBytes } from "@/lib/format";
 import { getAssetSignedUrl, type Asset } from "../hooks/use-assets";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   asset: Asset | null;
@@ -281,7 +281,7 @@ export function PreviewStage({
         className="flex-1 min-h-0 overflow-auto flex items-center justify-center px-16 pt-4 pb-12"
       >
         {loading ? (
-          <Loader2 className="w-8 h-8 text-muted-foreground animate-spin" />
+          <Spinner size="lg" className="text-muted-foreground" />
         ) : !isImage ? (
           <div className="flex flex-col items-center gap-3 text-muted-foreground">
             <FileText className="w-16 h-16" />
