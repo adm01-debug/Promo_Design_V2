@@ -12,7 +12,6 @@ import { ptBR } from "date-fns/locale";
 import { formatDateTimeBr } from "@/lib/format";
 import { StatCard } from "@/components/StatCard";
 import {
-import { Spinner } from "@/components/ui/spinner";
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,

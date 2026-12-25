@@ -9,7 +9,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import {
-import { Spinner } from "@/components/ui/spinner";
   useBrandGuidelinesInferHistory,
   type InferHistoryRow,
   type InferDiffSection,

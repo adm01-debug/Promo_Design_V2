@@ -1,6 +1,19 @@
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Upload, Eye, EyeOff, Trash2, Maximize, Check, Printer, Download, Library, Sparkles, XCircle, Info } from "lucide-react";
+import {
+  Upload,
+  Eye,
+  EyeOff,
+  Trash2,
+  Maximize,
+  Check,
+  Printer,
+  Download,
+  Library,
+  Sparkles,
+  XCircle,
+  Info,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { FormField } from "@/components/FormField";
@@ -20,7 +33,6 @@ import {
 import { ClientPatternBadge } from "./ClientPatternBadge";
 import { ClientSelector } from "./ClientSelector";
 import {
-import { Spinner } from "@/components/ui/spinner";
   useMockupEditorContext,
   type BlendMode,
   type ExportFormat,
