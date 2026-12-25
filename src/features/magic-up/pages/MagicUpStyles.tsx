@@ -14,6 +14,7 @@ import { ErrorLogger } from "@/lib/error-logger";
 import { useMagicUpStyles, STYLE_SLUG_RE, type MagicUpStyle } from "@/features/magic-up";
 import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
 import { Spinner } from "@/components/ui/spinner";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
 
@@ -26,6 +27,7 @@ const MagicUpStyles = () => {
   const [confirmDelete, setConfirmDelete] = useState<MagicUpStyle | null>(null);
   const [showSystem, setShowSystem] = useState(false);
   const slugRef = useRef<HTMLInputElement | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
 
   const closeDelete = () => {
@@ -64,6 +66,7 @@ const MagicUpStyles = () => {
       });
       toast.success("Estilo atualizado");
       setEditing(null);
+      resetForm();
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Erro ao atualizar estilo";
       ErrorLogger.error("magic_up_style_update_failed", { message: msg });
@@ -74,6 +77,15 @@ const MagicUpStyles = () => {
   const startEdit = (style: MagicUpStyle) => {
     setEditing(style);
     setForm({ slug: style.slug, name: style.name, emoji: style.emoji, prompt: style.prompt });
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+      formRef.current
+        ?.querySelector<HTMLElement>("input:not([disabled]),textarea")
+        ?.focus({ preventScroll: true });
+    });
   };
 
   const handleDelete = async () => {
@@ -101,9 +113,7 @@ const MagicUpStyles = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2">
           <Palette className="w-4 h-4 text-primary" />
-<PageTitle>
-            Estilos — Magic Up
-          </PageTitle>
+          <PageTitle>Estilos — Magic Up</PageTitle>
           <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
             {styles.length}
           </span>
@@ -113,28 +123,46 @@ const MagicUpStyles = () => {
       <div className="relative flex-1 overflow-y-auto p-4 space-y-6">
         {/* Form de criação / edição */}
         <form
+          ref={formRef}
           onSubmit={editing ? handleUpdate : handleCreate}
-          className="rounded-xl border border-border bg-card p-4 space-y-3 max-w-2xl"
+          className="rounded-xl border border-border bg-card p-4 space-y-3"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="text-section font-semibold text-foreground">
               {editing ? `Editando " ${editing.name} "` : "Novo estilo da marca"}
             </h2>
-            {editing && (
+            <div className="flex items-center gap-2 shrink-0">
+              {editing && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setEditing(null);
+                    resetForm();
+                  }}
+                >
+                  <X className="w-4.5 h-4.5" /> Cancelar
+                </Button>
+              )}
               <Button
-                type="button"
-                variant="ghost"
+                type="submit"
                 size="sm"
-                onClick={() => {
-                  setEditing(null);
-                  resetForm();
-                }}
+                className="gap-2"
+                disabled={!formReady || create.isPending || update.isPending}
               >
-                <X className="w-4.5 h-4.5" /> Cancelar
+                {create.isPending || update.isPending ? (
+                  <Spinner size="sm" className=".5 .5" />
+                ) : editing ? (
+                  <Check className="w-4.5 h-4.5" />
+                ) : (
+                  <Plus className="w-4.5 h-4.5" />
+                )}
+                {editing ? "Salvar alterações" : "Criar estilo"}
               </Button>
-            )}
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 xl:grid-cols-[180px_180px_80px_1fr]">
             <div className="space-y-2">
               <Label htmlFor="style-slug">Identificador</Label>
               <Input
@@ -173,13 +201,14 @@ const MagicUpStyles = () => {
               />
             </div>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 md:col-span-3 xl:col-span-1">
             <Label htmlFor="style-prompt">
               Prompt (em inglês — instrução para o gerador de imagem)
             </Label>
             <Textarea
               id="style-prompt"
               rows={3}
+              className={cn("resize-y", form.prompt ? "h-24" : "h-10 min-h-10")}
               placeholder="ex.: black friday themed product photography, red and black accents, lightning bolt graphics, sales energy"
               value={form.prompt}
               onChange={(e) => setForm({ ...form, prompt: e.target.value })}
@@ -193,23 +222,6 @@ const MagicUpStyles = () => {
                 Mínimo de 3 caracteres
               </p>
             )}
-          </div>
-          <div className="flex gap-2">
-            <Button
-              type="submit"
-              size="sm"
-              className="gap-2"
-              disabled={!formReady || create.isPending || update.isPending}
-            >
-              {create.isPending || update.isPending ? (
-                <Spinner size="sm" className=".5 .5" />
-              ) : editing ? (
-                <Check className="w-4.5 h-4.5" />
-              ) : (
-                <Plus className="w-4.5 h-4.5" />
-              )}
-              {editing ? "Salvar alterações" : "Criar estilo"}
-            </Button>
           </div>
         </form>
 

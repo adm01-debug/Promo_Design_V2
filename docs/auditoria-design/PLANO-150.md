@@ -1615,7 +1615,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/styles a 1366x768 a lista começa a 320 px ou menos e 6 estilos aparecem inteiros; em 1366 e 1920 a borda direita do formulário é a mesma da grade nas 2 telas; Editar no último cartão deixa o formulário visível com o foco no primeiro campo liberado; depois de salvar a edição de um estilo, Slug, Nome e Prompt ficam vazios e Emoji volta ao valor inicial. Comando: `rg -o 'max-w-2xl' src/features/magic-up/pages/MagicUpStyles.tsx src/features/magic-up/pages/MagicUpPrompts.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e098"></a>
 
