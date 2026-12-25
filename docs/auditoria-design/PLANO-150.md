@@ -1389,7 +1389,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-dashboard a soma dos 7 cartões é igual ao total de ordens e cada cartão abre a lista já filtrada; de 1024 px em diante nenhum filtro da lista fica fora do alcance; cada fatia tem a cor do selo da mesma situação nos dois temas; as barras de uma série têm uma cor só no painel e em Analytics; o PDF de resumo do cliente com uma ordem de cada situação usa as cores dos selos do tema claro. Comando: `grep -hE 'hsl\([0-9]|"#[0-9a-f]{6}"' src/features/service-orders/pages/ServiceOrderDashboard.tsx src/features/dashboard/pages/DashboardAnalyticsPage.tsx | wc -l` devolve hoje `18` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E020, E036, E037
-- Status: [ ]
+- Status: [x]
 
 <a id="e084"></a>
 

@@ -12,6 +12,10 @@ import {
   FileText,
   Package,
   Clock,
+  ThumbsUp,
+  Truck,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react";
 import ErrorState from "@/components/ErrorState";
 import { formatDateBr } from "@/lib/format";
@@ -33,18 +37,17 @@ import {
   Legend,
 } from "recharts";
 import { chartLegend, chartTick } from "@/lib/chart-theme";
-import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 import type { LucideIcon } from "lucide-react";
 
 const STATUS_CHART_COLORS: Record<OsStatus, string> = {
-  aberta: "hsl(210, 70%, 55%)",
-  aprovada: "hsl(155, 60%, 45%)",
-  em_producao: "hsl(40, 80%, 55%)",
-  pronta: "hsl(25, 75%, 55%)",
-  entregue: "hsl(190, 70%, 50%)",
-  concluida: "hsl(155, 60%, 45%)",
-  cancelada: "hsl(0, 65%, 55%)",
+  aberta: "hsl(var(--status-aberta))",
+  aprovada: "hsl(var(--status-aprovada))",
+  em_producao: "hsl(var(--status-producao))",
+  pronta: "hsl(var(--status-pronta))",
+  entregue: "hsl(var(--status-entregue))",
+  concluida: "hsl(var(--status-concluida))",
+  cancelada: "hsl(var(--status-cancelada))",
 };
 
 const CustomTooltip = ({
@@ -77,9 +80,12 @@ const ServiceOrderDashboard = () => {
 
   const statusCards: { key: OsStatus; icon: LucideIcon }[] = [
     { key: "aberta", icon: FileText },
+    { key: "aprovada", icon: ThumbsUp },
     { key: "em_producao", icon: Clock },
-    { key: "concluida", icon: TrendingUp },
-    { key: "cancelada", icon: Package },
+    { key: "pronta", icon: Package },
+    { key: "entregue", icon: Truck },
+    { key: "concluida", icon: CheckCircle2 },
+    { key: "cancelada", icon: XCircle },
   ];
 
   /** Falha sem nada guardado para mostrar: nunca vira zero nem "nenhuma atrasada". */
@@ -129,7 +135,7 @@ const ServiceOrderDashboard = () => {
           />
         ) : (
           <div className="px-6 py-4 space-y-6" aria-busy="true">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4">
               {statusCards.map(({ key }) => (
                 <Skeleton key={key} className="h-32 rounded-lg" />
               ))}
@@ -150,7 +156,7 @@ const ServiceOrderDashboard = () => {
 
       <div className="px-6 py-4 space-y-6">
         {/* Status Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4">
           {statusCards.map(({ key, icon }, i) => {
             const cfg = STATUS_CONFIG[key] ?? STATUS_CONFIG.aberta;
             const StatusIcon = cfg.icon;
@@ -158,7 +164,7 @@ const ServiceOrderDashboard = () => {
               <StatCard
                 key={key}
                 index={i}
-                to="/mockup/service-orders"
+                to={`/mockup/service-orders?status=${key}`}
                 icon={icon}
                 value={metrics.byStatus[key]}
                 label={
@@ -366,11 +372,13 @@ const ServiceOrderDashboard = () => {
                   <XAxis type="number" allowDecimals={false} tick={chartTick} />
                   <YAxis type="category" dataKey="name" width={110} tick={chartTick} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="count" name="Ordens" radius={[0, 4, 4, 0]} barSize={18}>
-                    {metrics.techniqueBarData.map((_, i) => (
-                      <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                    ))}
-                  </Bar>
+                  <Bar
+                    dataKey="count"
+                    name="Ordens"
+                    fill="hsl(var(--chart-1))"
+                    radius={[0, 4, 4, 0]}
+                    barSize={18}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -408,9 +416,9 @@ const ServiceOrderDashboard = () => {
                   type="monotone"
                   dataKey="concluidas"
                   name="Concluídas"
-                  stroke="hsl(155, 60%, 45%)"
+                  stroke="hsl(var(--status-concluida))"
                   strokeWidth={2}
-                  dot={{ r: 4, fill: "hsl(155, 60%, 45%)" }}
+                  dot={{ r: 4, fill: "hsl(var(--status-concluida))" }}
                 />
                 <Legend wrapperStyle={chartLegend} />
               </LineChart>

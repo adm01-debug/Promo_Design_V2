@@ -13,11 +13,9 @@ import {
   Tooltip,
   ResponsiveContainer,
   CartesianGrid,
-  Cell,
 } from "recharts";
 import { formatNumberBr } from "@/lib/format";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
-import { CHART_COLORS } from "@/lib/chart-colors";
 
 const currency = (v: number) =>
   new Intl.NumberFormat("pt-BR", {
@@ -161,11 +159,11 @@ const DashboardAnalyticsPage = () => {
                   }
                   labelFormatter={(label) => `Dia ${label}`}
                 />
-                <Bar dataKey="calls" radius={[4, 4, 0, 0]}>
-                  {chartData.map((_, i) => (
-                    <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                  ))}
-                </Bar>
+                <Bar
+                  dataKey="calls"
+                  fill="hsl(var(--chart-1))"
+                  radius={[4, 4, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           )}

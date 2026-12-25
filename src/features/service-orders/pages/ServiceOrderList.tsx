@@ -76,7 +76,10 @@ const PAGE_SIZE = 20;
 const STATUS_FILTERS: { value: OsStatus | "all"; label: string }[] = [
   { value: "all", label: "Todas" },
   { value: "aberta", label: "Abertas" },
-  { value: "em_producao", label: "Em Produção" },
+  { value: "aprovada", label: "Aprovadas" },
+  { value: "em_producao", label: "Em produção" },
+  { value: "pronta", label: "Prontas" },
+  { value: "entregue", label: "Entregues" },
   { value: "concluida", label: "Concluídas" },
   { value: "cancelada", label: "Canceladas" },
 ];
@@ -369,7 +372,7 @@ const ServiceOrderList = () => {
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-3">
+        <div className="flex flex-col xl:flex-row gap-3">
           <SearchField
             value={search}
             onValueChange={(v) => handleSearch(v)}
@@ -379,7 +382,7 @@ const ServiceOrderList = () => {
             className="flex-1"
           />
           <div className="flex items-center gap-2">
-            <div className="flex w-0 flex-1 gap-2 overflow-x-auto lg:w-auto lg:flex-none lg:overflow-visible">
+            <div className="flex w-0 flex-1 gap-2 overflow-x-auto xl:w-auto xl:flex-none xl:overflow-visible">
               {STATUS_FILTERS.map((f) => (
                 <FilterChip
                   key={f.value}
