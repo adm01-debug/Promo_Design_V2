@@ -2,6 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { RefreshCcw, Database, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
@@ -98,31 +106,35 @@ export function UnusedIndexesPanel() {
               </span>
             </div>
             <div className="max-h-[420px] overflow-y-auto rounded-md border">
-              <table className="w-full text-xs">
-                <thead className="sticky top-0 bg-muted/50 backdrop-blur">
-                  <tr className="text-left">
-                    <th className="px-3 py-2 font-medium">Índice</th>
-                    <th className="px-3 py-2 font-medium">Tabela</th>
-                    <th className="px-3 py-2 text-right font-medium">Tamanho</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table className="text-xs" containerClassName="max-h-none">
+                <TableHeader>
+                  <TableRow className="text-left">
+                    <TableHead className="px-3 py-2 font-medium">Índice</TableHead>
+                    <TableHead className="px-3 py-2 font-medium">Tabela</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Tamanho</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {items.map((idx) => (
-                    <tr key={`${idx.schema}.${idx.index_name}`} className="border-t">
-                      <td className="px-3 py-2 font-mono">
+                    <TableRow key={`${idx.schema}.${idx.index_name}`} className="border-t">
+                      <TableCell className="px-3 py-2 font-mono">
                         {idx.index_name}
                         {idx.is_unique && (
                           <Badge variant="outline" className="ml-2 text-caption">
                             unique
                           </Badge>
                         )}
-                      </td>
-                      <td className="px-3 py-2 text-muted-foreground">{idx.table_name}</td>
-                      <td className="px-3 py-2 text-right font-medium">{idx.size_pretty}</td>
-                    </tr>
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-muted-foreground">
+                        {idx.table_name}
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-right font-medium">
+                        {idx.size_pretty}
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
             <p className="text-caption leading-[18px] text-muted-foreground">
               Dica: estatísticas acumulam desde o último reset do pg_stat_statements. Índices

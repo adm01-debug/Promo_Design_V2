@@ -3,6 +3,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { RefreshCcw, Recycle, AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
@@ -149,41 +157,41 @@ export function TableBloatPanel() {
               </Badge>
             </div>
             <div className="max-h-[480px] overflow-y-auto rounded-md border">
-              <table className="w-full text-xs">
-                <thead className="sticky top-0 bg-muted/50 backdrop-blur">
-                  <tr className="text-left">
-                    <th className="px-3 py-2 font-medium">Tabela</th>
-                    <th className="px-3 py-2 text-right font-medium">Dead ratio</th>
-                    <th className="px-3 py-2 text-right font-medium">Live / Dead</th>
-                    <th className="px-3 py-2 font-medium">Último autovacuum</th>
-                    <th className="px-3 py-2 text-right font-medium">Tamanho</th>
-                    <th className="px-3 py-2 text-right font-medium">Status</th>
-                    <th className="px-3 py-2 text-right font-medium">Ações</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table className="text-xs" containerClassName="max-h-none">
+                <TableHeader>
+                  <TableRow className="text-left">
+                    <TableHead className="px-3 py-2 font-medium">Tabela</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Dead ratio</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Live / Dead</TableHead>
+                    <TableHead className="px-3 py-2 font-medium">Último autovacuum</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Tamanho</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Status</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {items.map((row) => (
-                    <tr key={`${row.schema}.${row.table_name}`} className="border-t">
-                      <td className="px-3 py-2 font-mono">{row.table_name}</td>
-                      <td className="px-3 py-2 text-right font-medium">
+                    <TableRow key={`${row.schema}.${row.table_name}`} className="border-t">
+                      <TableCell className="px-3 py-2 font-mono">{row.table_name}</TableCell>
+                      <TableCell className="px-3 py-2 text-right font-medium">
                         {row.dead_ratio.toFixed(1)}%
-                      </td>
-                      <td className="px-3 py-2 text-right text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-right text-muted-foreground">
                         {row.live_tuples.toLocaleString("pt-BR")} /{" "}
                         <span className={row.dead_tuples > 0 ? "text-foreground" : ""}>
                           {row.dead_tuples.toLocaleString("pt-BR")}
                         </span>
-                      </td>
-                      <td className="px-3 py-2 text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-muted-foreground">
                         {relativeTime(row.last_autovacuum ?? row.last_vacuum)}
-                      </td>
-                      <td className="px-3 py-2 text-right">{row.total_pretty}</td>
-                      <td className="px-3 py-2 text-right">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-right">{row.total_pretty}</TableCell>
+                      <TableCell className="px-3 py-2 text-right">
                         <Badge variant="outline" className={statusStyles[row.status]}>
                           {statusLabel[row.status]}
                         </Badge>
-                      </td>
-                      <td className="px-3 py-2 text-right">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-right">
                         <Button
                           size="xs"
                           variant="ghost"
@@ -195,11 +203,11 @@ export function TableBloatPanel() {
                           <Sparkles className="h-4 w-4 shrink-0" />
                           Analisar
                         </Button>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
             <p className="text-caption leading-[18px] text-muted-foreground">
               Regras: ratio ≥ 30% = crítico, ≥ 15% = atenção. Tabelas com menos de 1.000 linhas são
