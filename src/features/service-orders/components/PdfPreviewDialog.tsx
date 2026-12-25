@@ -7,7 +7,8 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Download, Printer, Loader2, X } from "lucide-react";
+import { Download, Printer, X } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface PdfPreviewDialogProps {
   open: boolean;
@@ -91,7 +92,7 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
           {iframeLoading && pdfUrl && (
             <div className="absolute inset-0 flex items-center justify-center z-base bg-background/60">
               <div className="flex flex-col items-center gap-2">
-                <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                <Spinner size="lg" className="text-primary" />
                 <span className="text-xs text-muted-foreground">Carregando PDF…</span>
               </div>
             </div>
@@ -106,7 +107,7 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
             />
           ) : (
             <div className="flex items-center justify-center h-full">
-              <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+              <Spinner size="lg" className="text-muted-foreground" />
             </div>
           )}
         </div>

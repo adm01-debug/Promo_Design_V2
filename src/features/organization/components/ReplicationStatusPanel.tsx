@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, GitBranch, AlertCircle, Bell } from "lucide-react";
+import { GitBranch, AlertCircle, Bell } from "lucide-react";
 import { toast } from "sonner";
 import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Replica {
   pid: number;
@@ -110,7 +111,7 @@ export function ReplicationStatusPanel() {
       <CardContent className="space-y-4">
         {query.isLoading && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando status de replicação…
+            <Spinner size="sm" /> Carregando status de replicação…
           </div>
         )}
 

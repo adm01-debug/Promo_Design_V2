@@ -10,11 +10,12 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Check, Loader2, FolderPlus } from "lucide-react";
+import { Check, FolderPlus } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useDamCollections } from "../hooks/use-dam-collections";
 import type { Asset } from "../hooks/use-assets";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   open: boolean;
@@ -85,7 +86,7 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                   }}
                 >
                   {busyId === c.id ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Spinner size="sm" />
                   ) : isMember ? (
                     <Check className="w-4 h-4 shrink-0" />
                   ) : (

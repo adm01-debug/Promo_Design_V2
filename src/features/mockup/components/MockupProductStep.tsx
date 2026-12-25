@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { Loader2, Package } from "lucide-react";
+import { Package } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { SearchField } from "@/components/SearchField";
 import { ResultsPagination } from "@/components/ResultsPagination";
+import { Spinner } from "@/components/ui/spinner";
 
 interface MockupProductStepProps {
   search: string;
@@ -59,7 +60,7 @@ const MockupProductStep = ({
     <div className="flex-1 overflow-auto p-4">
       {productsLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 text-primary animate-spin" />
+          <Spinner size="lg" className="text-primary" />
           <span className="ml-2 text-sm text-muted-foreground">Carregando produtos...</span>
         </div>
       ) : productsError ? (

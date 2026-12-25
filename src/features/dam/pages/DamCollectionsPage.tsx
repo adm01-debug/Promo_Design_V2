@@ -16,17 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Folder,
-  FolderPlus,
-  FolderOpen,
-  Loader2,
-  Trash2,
-  Pencil,
-  Images,
-  ArrowLeft,
-  X,
-} from "lucide-react";
+import { Folder, FolderPlus, FolderOpen, Trash2, Pencil, Images, ArrowLeft, X } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,6 +25,7 @@ import { useAssets, type Asset } from "../hooks/use-assets";
 import { AssetCard } from "../components/AssetCard";
 import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function DamCollectionsPage() {
   const { currentOrgId, can } = useOrganizations();
@@ -215,7 +206,7 @@ export default function DamCollectionsPage() {
               </div>
               {allLoading ? (
                 <Card className="p-8 text-center text-muted-foreground flex items-center justify-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Carregando biblioteca...
+                  <Spinner size="sm" /> Carregando biblioteca...
                 </Card>
               ) : allAssets.length === 0 ? (
                 <Card className="p-8 text-center text-muted-foreground">

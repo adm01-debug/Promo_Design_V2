@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { History, ChevronDown, Check, Sparkles, Loader2 } from "lucide-react";
+import { History, ChevronDown, Check, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import {
+import { Spinner } from "@/components/ui/spinner";
   useBrandGuidelinesInferHistory,
   type InferHistoryRow,
   type InferDiffSection,
@@ -77,7 +78,7 @@ export function BrandGuidelinesInferHistoryPanel({ clientId, onReview }: Props) 
 
       {isLoading && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-6 justify-center">
-          <Loader2 className="w-4.5 h-4.5 animate-spin" />
+          <Spinner size="sm" className=".5 .5" />
           Carregando histórico…
         </div>
       )}

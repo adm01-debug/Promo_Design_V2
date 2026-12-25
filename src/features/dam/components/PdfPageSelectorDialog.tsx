@@ -10,11 +10,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { rasterizePdfFirstPage } from "../lib/file-preview";
 import { parsePagesString, formatPagesString, MAX_PDF_PAGES_PER_ASSET } from "../lib/pdf-pages";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   open: boolean;
@@ -174,7 +175,7 @@ export function PdfPageSelectorDialog({
           <div className="border rounded-md p-2 max-h-[50vh] overflow-y-auto">
             {!totalPages ? (
               <div className="flex items-center gap-2 text-xs text-muted-foreground p-4 justify-center">
-                <Loader2 className="w-4 h-4 animate-spin" /> Lendo PDF…
+                <Spinner size="sm" /> Lendo PDF…
               </div>
             ) : (
               <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
@@ -199,7 +200,7 @@ export function PdfPageSelectorDialog({
                       {url ? (
                         <img src={url} alt={`Pág. ${p}`} className="w-full h-full object-contain" />
                       ) : (
-                        <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
+                        <Spinner size="sm" className="text-muted-foreground" />
                       )}
                       <span className="absolute bottom-0 left-0 right-0 bg-background/80 .5 text-center tabular-nums">
                         {p}

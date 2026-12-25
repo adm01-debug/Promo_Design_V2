@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { History, Eye, Loader2, Package, Clock } from "lucide-react";
+import { History, Eye, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -9,6 +9,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Link, useNavigate } from "react-router-dom";
 import { SearchField } from "@/components/SearchField";
+import { Spinner } from "@/components/ui/spinner";
 
 const MockupHistory = () => {
   const navigate = useNavigate();
@@ -48,7 +49,7 @@ const MockupHistory = () => {
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
+          <Spinner size="lg" className="text-primary mb-2" />
           <p className="text-sm text-muted-foreground">Carregando seu histórico...</p>
         </div>
       ) : isError && drafts.length === 0 ? (

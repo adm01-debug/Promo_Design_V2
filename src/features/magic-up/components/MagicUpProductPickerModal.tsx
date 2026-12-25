@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, ChevronLeft, ChevronDown, X, Package } from "lucide-react";
+import { ChevronLeft, ChevronDown, X, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { SearchField } from "@/components/SearchField";
+import { Spinner } from "@/components/ui/spinner";
 
 interface MagicUpProductPickerModalProps {
   open: boolean;
@@ -81,7 +82,7 @@ const MagicUpProductPickerModal = ({
           <div className="flex-1 overflow-auto p-4">
             {productsLoading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-5 h-5 text-primary animate-spin" />
+                <Spinner size="md" className="text-primary" />
                 <span className="ml-2 text-sm text-muted-foreground">Carregando...</span>
               </div>
             ) : productsError ? (

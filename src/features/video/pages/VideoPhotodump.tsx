@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Loader2,
   Sparkles,
   Camera,
   Download,
@@ -19,6 +18,7 @@ import type { DbProduct } from "@/features/mockup";
 import { downloadUrl } from "@/lib/utils";
 import { renderPhotodumpScene } from "@/features/video/lib/photodump-scenes";
 import { SearchField } from "@/components/SearchField";
+import { Spinner } from "@/components/ui/spinner";
 
 const SCENARIOS = [
   {
@@ -176,7 +176,7 @@ const VideoPhotodump = () => {
               <div className="flex-1 overflow-auto p-4">
                 {isLoading ? (
                   <div className="flex items-center justify-center py-20">
-                    <Loader2 className="w-6 h-6 text-primary animate-spin" />
+                    <Spinner size="lg" className="text-primary" />
                   </div>
                 ) : productsError ? (
                   <ErrorState

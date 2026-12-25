@@ -18,7 +18,6 @@ import {
   CheckCircle2,
   XCircle,
   AlertTriangle,
-  Loader2,
   RefreshCcw,
   ChevronDown,
   ChevronRight,
@@ -27,6 +26,7 @@ import {
 } from "lucide-react";
 import { format, parseISO, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 type RunStatus = "success" | "error" | "skipped" | "partial";
 type RunSource = "cron" | "manual" | "snapshot_cron" | "snapshot_manual";
@@ -170,7 +170,7 @@ export function MaintenanceFailuresPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Carregando diagnóstico…
+          <Spinner size="sm" /> Carregando diagnóstico…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bookmark, BookmarkPlus, Check, Loader2, RefreshCw, Trash2 } from "lucide-react";
+import { Bookmark, BookmarkPlus, Check, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,6 +29,7 @@ import {
   type AuditSavedViewFilters,
 } from "../hooks/use-audit-views";
 import type { AuditFilterState } from "./AuditFilters";
+import { Spinner } from "@/components/ui/spinner";
 
 const MAX_VIEWS = 50;
 
@@ -237,7 +238,7 @@ export function AuditSavedViewsMenu({
           <DropdownMenuSeparator />
           {isLoading ? (
             <div className="py-3 text-center text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin mx-auto" />
+              <Spinner size="sm" className="mx-auto" />
             </div>
           ) : views.length === 0 ? (
             <div className="px-2 py-3 text-xs text-muted-foreground text-center">

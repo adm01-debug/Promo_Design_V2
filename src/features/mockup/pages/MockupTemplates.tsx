@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LayoutTemplate, Clock, Copy, Trash2, Loader2, Package, Check } from "lucide-react";
+import { LayoutTemplate, Clock, Copy, Trash2, Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -20,6 +20,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { SearchField } from "@/components/SearchField";
+import { Spinner } from "@/components/ui/spinner";
 
 /** Templates de mockup salvos — reuso de configurações/arte pronta. */
 const MockupTemplates = () => {
@@ -97,7 +98,7 @@ const MockupTemplates = () => {
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
+          <Spinner size="lg" className="text-primary mb-2" />
           <p className="text-sm text-muted-foreground">Carregando templates...</p>
         </div>
       ) : isError && drafts.length === 0 ? (

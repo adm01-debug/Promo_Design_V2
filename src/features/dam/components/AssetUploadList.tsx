@@ -2,11 +2,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FileImage, FileType, Loader2, X, Layers } from "lucide-react";
+import { FileImage, FileType, X, Layers } from "lucide-react";
 import type { FileEntry } from "../hooks/use-asset-upload-entries";
 import { UPLOAD_PHASE_LABELS } from "../hooks/use-asset-upload";
 import { formatPagesString } from "../lib/pdf-pages";
 import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   entries: FileEntry[];
@@ -63,7 +64,7 @@ export function AssetUploadList({
               <img src={e.preview} alt="" className="w-10 h-10 rounded object-cover bg-muted" />
             ) : e.previewLoading ? (
               <div className="w-10 h-10 rounded bg-muted flex items-center justify-center">
-                <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
+                <Spinner size="sm" className="text-muted-foreground" />
               </div>
             ) : e.kind === "ai" || e.kind === "psd" ? (
               <div className="w-10 h-10 rounded bg-muted flex flex-col items-center justify-center">

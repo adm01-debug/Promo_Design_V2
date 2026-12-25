@@ -1,20 +1,6 @@
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  Upload,
-  Eye,
-  EyeOff,
-  Trash2,
-  Maximize,
-  Check,
-  Printer,
-  Download,
-  Loader2,
-  Library,
-  Sparkles,
-  XCircle,
-  Info,
-} from "lucide-react";
+import { Upload, Eye, EyeOff, Trash2, Maximize, Check, Printer, Download, Library, Sparkles, XCircle, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { FormField } from "@/components/FormField";
@@ -34,6 +20,7 @@ import {
 import { ClientPatternBadge } from "./ClientPatternBadge";
 import { ClientSelector } from "./ClientSelector";
 import {
+import { Spinner } from "@/components/ui/spinner";
   useMockupEditorContext,
   type BlendMode,
   type ExportFormat,
@@ -318,7 +305,7 @@ const EditorRightPanel = () => {
         </div>
         {isLoadingFromDam && (
           <p className="text-caption text-primary mt-2 flex items-center gap-1">
-            <Loader2 className="w-4 h-4 animate-spin" /> Baixando logo do DAM…
+            <Spinner size="sm" /> Baixando logo do DAM…
           </p>
         )}
         {logoPreview && (

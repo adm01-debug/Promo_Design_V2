@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FolderOpen, Clock, Trash2, Edit3, Loader2, Package, Star } from "lucide-react";
+import { FolderOpen, Clock, Trash2, Edit3, Package, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -12,6 +12,7 @@ import { ptBR } from "date-fns/locale";
 import { formatDateTimeBr } from "@/lib/format";
 import { StatCard } from "@/components/StatCard";
 import {
+import { Spinner } from "@/components/ui/spinner";
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -78,7 +79,7 @@ const MockupDrafts = () => {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+          <Spinner size="lg" className="text-muted-foreground" />
         </div>
       ) : isError && drafts.length === 0 ? (
         <ErrorState

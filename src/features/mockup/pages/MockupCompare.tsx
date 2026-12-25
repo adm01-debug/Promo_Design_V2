@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { GitCompareArrows, Loader2, Package, LayoutTemplate } from "lucide-react";
+import { GitCompareArrows, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { format } from "date-fns";
 import {
+import { Spinner } from "@/components/ui/spinner";
   Select,
   SelectContent,
   SelectItem,
@@ -129,7 +130,7 @@ const MockupCompare = () => {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
+        <Spinner size="lg" className="text-primary mb-2" />
         <p className="text-sm text-muted-foreground">Carregando versões...</p>
       </div>
     );

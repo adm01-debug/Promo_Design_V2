@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2, Loader2 } from "lucide-react";
+import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -13,6 +13,7 @@ import { ptBR } from "date-fns/locale";
 import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
+import { Spinner } from "@/components/ui/spinner";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -123,7 +124,7 @@ const VideoHistory = () => {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
+            <Spinner size="lg" className="text-primary mb-2" />
             <p className="text-sm text-muted-foreground">Buscando seu histórico...</p>
           </div>
         ) : isError ? (

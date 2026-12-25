@@ -2,8 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/StatCard";
-import { HeartPulse, Loader2, RefreshCcw, AlertTriangle } from "lucide-react";
+import { HeartPulse, RefreshCcw, AlertTriangle } from "lucide-react";
 import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface DbHealth {
   db_size_bytes: number;
@@ -96,7 +97,7 @@ export function DbHealthPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Consultando servidor…
+          <Spinner size="sm" /> Consultando servidor…
         </div>
       ) : query.isError || !h ? (
         <p className="text-sm text-destructive">Falha ao consultar saúde do Postgres.</p>

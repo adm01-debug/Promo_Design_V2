@@ -11,7 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Gauge, Loader2, RefreshCcw } from "lucide-react";
+import { Gauge, RefreshCcw } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SloRow {
   source: string;
@@ -140,7 +141,7 @@ export function SloBaselinePanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Calculando baseline…
+          <Spinner size="sm" /> Calculando baseline…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar baseline de SLO.</p>

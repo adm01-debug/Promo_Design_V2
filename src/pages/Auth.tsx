@@ -1,13 +1,11 @@
 import { useState, useMemo } from "react";
-import LoadingScreen from "@/components/LoadingScreen";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { Layers, Mail, Lock, Loader2, Eye, EyeOff, Shield } from "lucide-react";
-
+import { Layers, Mail, Lock, Eye, EyeOff, Shield } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -15,6 +13,8 @@ import AuthLeftPanel from "@/components/AuthLeftPanel";
 import MfaChallenge from "@/components/MfaChallenge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
+import { Spinner } from "@/components/ui/spinner";
+import LoadingScreen from "@/components/LoadingScreen";
   isRememberDeviceEnabled,
   setRememberDevice,
 } from "@/integrations/supabase/session-storage";
@@ -267,7 +267,7 @@ const Auth = () => {
                     aria-busy={loading}
                   >
                     {loading ? (
-                      <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+                      <Spinner size="md" />
                     ) : (
                       <>
                         {mode === "login" && "Entrar"}

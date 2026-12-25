@@ -1,15 +1,7 @@
-import {
-  Check,
-  Download,
-  FileText,
-  Loader2,
-  FileDown,
-  PlusCircle,
-  PanelRight,
-  Share2,
-} from "lucide-react";
+import { Check, Download, FileText, FileDown, PlusCircle, PanelRight, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Spinner } from "@/components/ui/spinner";
 
 interface EditorTopBarProps {
   productName: string;
@@ -59,7 +51,7 @@ const EditorTopBar = ({
             <div className="flex items-center gap-2 xl:ml-2 shrink-0">
               {isSaving ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
+                  <Spinner size="sm" className="text-muted-foreground" />
                   <span className="text-caption text-muted-foreground font-medium">
                     Salvando...
                   </span>

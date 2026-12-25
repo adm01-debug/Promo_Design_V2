@@ -3,15 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Toggle } from "@/components/ui/toggle";
-import {
-  Archive,
-  ArchiveRestore,
-  LayoutGrid,
-  List,
-  Loader2,
-  ChevronDown,
-  Images,
-} from "lucide-react";
+import { Archive, ArchiveRestore, LayoutGrid, List, ChevronDown, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -43,6 +35,7 @@ import {
   UPDATED_RANGE_OPTIONS,
 } from "../lib/dam-constants";
 import {
+import { Spinner } from "@/components/ui/spinner";
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -317,7 +310,7 @@ export default function DamLibraryPage() {
           <div className="flex-1 min-w-0 relative">
             {isFetching && !isLoading && !isPaginating && (
               <div className="absolute inset-0 bg-background/50 z-base flex items-center justify-center rounded-lg">
-                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                <Spinner size="lg" className="text-primary" />
               </div>
             )}
             {viewMode === "list" ? (

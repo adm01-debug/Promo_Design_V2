@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import {
   Video,
-  Loader2,
   Package,
   Sparkles,
   Play,
@@ -57,6 +56,7 @@ import {
 } from "@/features/video/lib/inspiration-recipes";
 import { logRemixApplied } from "@/features/video/lib/remix-telemetry";
 import { SearchField } from "@/components/SearchField";
+import { Spinner } from "@/components/ui/spinner";
 
 const CHARACTER_DESCRIPTIONS: Record<string, string> = {
   "👩‍💼": "a professional female brand ambassador presenting the product",
@@ -391,7 +391,7 @@ const VideoNew = () => {
                 <div className="flex-1 overflow-auto p-4">
                   {productsLoading ? (
                     <div className="flex items-center justify-center py-20">
-                      <Loader2 className="w-6 h-6 text-primary animate-spin" />
+                      <Spinner size="lg" className="text-primary" />
                       <span className="ml-2 text-sm text-muted-foreground">Carregando...</span>
                     </div>
                   ) : productsError ? (
@@ -817,7 +817,7 @@ const VideoNew = () => {
                         className="gap-2 px-6"
                         onClick={() => cancel(job.id)}
                       >
-                        <Loader2 className="w-4 h-4 animate-spin" /> Cancelar geração
+                        <Spinner size="sm" /> Cancelar geração
                       </Button>
                     ) : (
                       <Button

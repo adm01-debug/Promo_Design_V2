@@ -8,10 +8,11 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Loader2, ImageOff } from "lucide-react";
+import { ImageOff } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { getAssetSignedUrl, useAssetVersions, type Asset } from "../hooks/use-assets";
+import { Spinner } from "@/components/ui/spinner";
 
 interface QuickVersionCompareDialogProps {
   asset: Asset | null;
@@ -114,7 +115,7 @@ export function QuickVersionCompareDialog({
 
         {versionsQuery.isLoading ? (
           <div className="flex items-center justify-center gap-2 py-12 text-muted-foreground text-sm">
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Spinner size="sm" />
             Carregando versões…
           </div>
         ) : (

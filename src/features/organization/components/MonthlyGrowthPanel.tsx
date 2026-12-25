@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Loader2, Trophy } from "lucide-react";
+import { TrendingUp, Trophy } from "lucide-react";
 import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface GrowthRow {
   table: string;
@@ -56,7 +57,7 @@ export function MonthlyGrowthPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Ranqueando…
+          <Spinner size="sm" /> Ranqueando…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar ranking.</p>

@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Bell,
-  CheckCheck,
-  Trash2,
-  ClipboardList,
-  ArrowRight,
-  ShieldAlert,
-  Loader2,
-} from "lucide-react";
+import { Bell, CheckCheck, Trash2, ClipboardList, ArrowRight, ShieldAlert } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNotifications, type Notification } from "@/hooks/use-notifications";
 import { STATUS_CONFIG, type OsStatus } from "@/features/service-orders";
@@ -16,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 function formatTime(dateStr: string): string {
   const date = new Date(dateStr);
@@ -334,7 +327,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                   >
                     {isFetchingNextPage ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                        <Spinner size="sm" />
                         Carregando…
                       </>
                     ) : (

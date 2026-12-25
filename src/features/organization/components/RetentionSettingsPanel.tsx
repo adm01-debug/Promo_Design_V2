@@ -16,8 +16,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Loader2, Save, Settings2, RotateCcw, Trash2 } from "lucide-react";
+import { Save, Settings2, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface RetentionRow {
   audit_retention_days: number;
@@ -208,7 +209,7 @@ export function RetentionSettingsPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Carregando configurações…
+          <Spinner size="sm" /> Carregando configurações…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">
