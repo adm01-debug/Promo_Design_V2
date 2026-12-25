@@ -25,7 +25,7 @@ describe("@sentry/react contrato de runtime", () => {
     Sentry.init({
       dsn: "https://public@o0.ingest.sentry.io/1",
       integrations: [Sentry.browserTracingIntegration()],
-      tracesSampleRate: 1.0,
+      tracesSampleRate: 0.1,
       environment: "test",
       ...opcoesDePrivacidade(),
     });

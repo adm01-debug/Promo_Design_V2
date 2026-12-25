@@ -242,10 +242,10 @@ describe("limparTexto, limparTrilha e limparEvento", () => {
       "/storage/v1/object/sign/assets/[arquivo]",
     );
     expect(limparTexto("https://app/mockup/approve/a1b2c3d4")).toBe(
-      "https://app/mockup/approve/[token]",
+      "https://app/mockup/approve/[codigo]",
     );
     expect(limparTexto("https://app/brand/public/a1b2c3d4")).toBe(
-      "https://app/brand/public/[token]",
+      "https://app/brand/public/[codigo]",
     );
     expect(limparTexto('div > img[alt="Maria Silva"]')).toBe("div > img[alt]");
     expect(limparTexto("Failing row contains (1, Maria Silva, x).")).toBe(

@@ -14,7 +14,7 @@ if (SENTRY_DSN) {
     dsn: SENTRY_DSN,
     integrations: [Sentry.browserTracingIntegration()],
     // Performance Monitoring
-    tracesSampleRate: 1.0,
+    tracesSampleRate: 0.1,
     environment: import.meta.env.MODE,
     // Sentry é serviço externo: sem gravação de tela e sem dado de pessoa.
     ...opcoesDePrivacidade(),
