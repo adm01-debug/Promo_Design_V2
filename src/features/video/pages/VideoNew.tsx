@@ -48,6 +48,7 @@ import FrameAnchorsPicker, {
 } from "@/features/video/components/FrameAnchorsPicker";
 import { buildVideoPrompt } from "@/features/video/lib/build-video-prompt";
 import { useVideoGeneration } from "@/features/video/hooks/use-video-generation";
+import { useProduct } from "@/features/mockup";
 import { useOrganizations } from "@/hooks/use-organization";
 import {
   parseRemixState,
@@ -57,6 +58,7 @@ import {
 import { logRemixApplied } from "@/features/video/lib/remix-telemetry";
 import { SearchField } from "@/components/SearchField";
 import { Spinner } from "@/components/ui/spinner";
+import { useSearchParams } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
 
@@ -91,6 +93,36 @@ const JOB_STATUS_LABELS: Record<string, string> = {
   cancelled: "Cancelado",
 };
 
+type Passo = "product" | "config" | "preview";
+
+const PASSOS: Passo[] = ["product", "config", "preview"];
+
+const DRAFT_KEY = "video-new-draft";
+
+interface Draft {
+  aspectRatio: AspectRatio;
+  videoStyle: VideoStyle;
+  selectedTemplate: string;
+  creationMode: CreationMode;
+  aiPrompt: string;
+  duration: 5 | 10;
+  selectedCharacter: string;
+  motionPresetIds: string[];
+  promptOverride: string | null;
+  startFrameUrl: string;
+  endFrameUrl: string;
+}
+
+/** Rascunho da tela: sobrevive a recarregar e a voltar de Cinema/Moodboard. */
+function lerDraft(): Partial<Draft> {
+  try {
+    const bruto = sessionStorage.getItem(DRAFT_KEY);
+    return bruto ? (JSON.parse(bruto) as Partial<Draft>) : {};
+  } catch {
+    return {};
+  }
+}
+
 const VideoNew = () => {
   const { currentOrgId } = useOrganizations();
   const location = useLocation();
@@ -117,36 +149,135 @@ const VideoNew = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState<DbProduct | null>(null);
-  const [aspectRatio, setAspectRatio] = useState<AspectRatio>(() => remix?.aspectRatio ?? "9:16");
+  /** O que já foi preenchido fica guardado ao recarregar ou sair e voltar. */
+  const draft = useMemo(() => lerDraft(), []);
+  const [aspectRatio, setAspectRatio] = useState<AspectRatio>(
+    () => remix?.aspectRatio ?? draft.aspectRatio ?? "9:16",
+  );
   const [videoStyle, setVideoStyle] = useState<VideoStyle>(
     () =>
       remix?.videoStyle ??
-      (moodboard?.tone ? ((TONE_TO_STYLE[moodboard.tone] || "premium") as VideoStyle) : "premium"),
+      (moodboard?.tone
+        ? ((TONE_TO_STYLE[moodboard.tone] || "premium") as VideoStyle)
+        : (draft.videoStyle ?? "premium")),
   );
   const [selectedTemplate, setSelectedTemplate] = useState<string>(
-    () => remix?.templateId ?? "reveal",
+    () => remix?.templateId ?? draft.selectedTemplate ?? "reveal",
   );
-  const [creationMode, setCreationMode] = useState<CreationMode>("template");
-  const [aiPrompt, setAiPrompt] = useState(() => remix?.extraInstructions ?? "");
-  const [duration, setDuration] = useState<5 | 10>(() => remix?.durationSeconds ?? 5);
+  const [creationMode, setCreationMode] = useState<CreationMode>(
+    () => draft.creationMode ?? "template",
+  );
+  const [aiPrompt, setAiPrompt] = useState(() => {
+    const recipeText = remix?.extraInstructions;
+    // Receita do Moodboard não pode ser sobrescrita por um rascunho antigo.
+    if (recipeText) return recipeText;
+    return draft.aiPrompt ?? "";
+  });
+  const [duration, setDuration] = useState<5 | 10>(() => remix?.durationSeconds ?? draft.duration ?? 5);
   // Handoff do Character Studio: perfil completo (nome, traits, figurinos), não só o emoji.
   const studioCharacter = useMemo(() => readSelectedCharacter(), []);
   const [characterId, setCharacterId] = useState<string | null>(() => studioCharacter?.id ?? null);
   const [selectedCharacter, setSelectedCharacter] = useState<string>(() => {
-    return studioCharacter?.avatar || "👩‍💼";
+    return studioCharacter?.avatar || draft.selectedCharacter || "👩‍💼";
   });
   const [motionPresetIds, setMotionPresetIds] = useState<string[]>(
-    () => remix?.motionPresetIds ?? [],
+    () => remix?.motionPresetIds ?? draft.motionPresetIds ?? [],
   );
-  const [promptOverride, setPromptOverride] = useState<string | null>(null);
-  const [startFrameUrl, setStartFrameUrl] = useState("");
-  const [endFrameUrl, setEndFrameUrl] = useState("");
-  const [step, setStep] = useState<"product" | "config" | "preview">("product");
+  const [promptOverride, setPromptOverride] = useState<string | null>(
+    () => draft.promptOverride ?? null,
+  );
+  const [startFrameUrl, setStartFrameUrl] = useState(() => draft.startFrameUrl ?? "");
+  const [endFrameUrl, setEndFrameUrl] = useState(() => draft.endFrameUrl ?? "");
+
+  // O passo vive no endereço: recarregar e o voltar do navegador respeitam a ordem.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const produtoDaUrl = searchParams.get("produto");
+  const passoDaUrl = searchParams.get("step") as Passo | null;
+  const step: Passo =
+    produtoDaUrl && passoDaUrl && PASSOS.includes(passoDaUrl) ? passoDaUrl : "product";
+  const setStep = useCallback(
+    (passo: Passo) => {
+      setSearchParams(
+        (atual) => {
+          const proximo = new URLSearchParams(atual);
+          proximo.set("step", passo);
+          return proximo;
+        },
+        { state: location.state },
+      );
+    },
+    [setSearchParams, location.state],
+  );
 
   useEffect(() => {
     // Clear selection after consumption to avoid sticky states between sessions
     return () => clearSelectedCharacter();
   }, []);
+
+  // Produto vindo do endereço: recarregar mantém a escolha e dá para compartilhar o link.
+  const {
+    product: produtoBuscado,
+    isLoading: produtoBuscando,
+    isError: produtoErro,
+  } = useProduct(selectedProduct ? null : produtoDaUrl);
+
+  useEffect(() => {
+    if (!produtoDaUrl || selectedProduct) return;
+    if (produtoBuscado) {
+      setSelectedProduct(produtoBuscado);
+      return;
+    }
+    if (produtoErro) {
+      setSearchParams(
+        (atual) => {
+          const proximo = new URLSearchParams(atual);
+          proximo.delete("produto");
+          proximo.delete("step");
+          return proximo;
+        },
+        { state: location.state },
+      );
+    }
+  }, [produtoDaUrl, produtoBuscado, produtoErro, selectedProduct, setSearchParams, location.state]);
+
+  // Guarda o preenchimento: recarregar ou voltar de Cinema/Moodboard não apaga nada.
+  useEffect(() => {
+    const guardado: Draft = {
+      aspectRatio,
+      videoStyle,
+      selectedTemplate,
+      creationMode,
+      aiPrompt,
+      duration,
+      selectedCharacter,
+      motionPresetIds,
+      promptOverride,
+      startFrameUrl,
+      endFrameUrl,
+    };
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(guardado));
+    } catch {
+      // Modo privado ou cota cheia: a tela continua funcionando sem o rascunho.
+    }
+  }, [
+    aspectRatio,
+    videoStyle,
+    selectedTemplate,
+    creationMode,
+    aiPrompt,
+    duration,
+    selectedCharacter,
+    motionPresetIds,
+    promptOverride,
+    startFrameUrl,
+    endFrameUrl,
+  ]);
+
+  // Job na fila: o rascunho cumpriu o papel e sai de cena.
+  useEffect(() => {
+    if (job?.id) sessionStorage.removeItem(DRAFT_KEY);
+  }, [job?.id]);
 
   // Escolher outro avatar no grid invalida o personagem do Studio.
   const handleSelectCharacter = useCallback((avatar: string) => {
@@ -427,7 +558,16 @@ const VideoNew = () => {
                             key={product.id}
                             onClick={() => {
                               setSelectedProduct(product);
-                              setStep("config");
+                              // Produto e passo no mesmo ajuste: dois seguidos se apagam.
+                              setSearchParams(
+                                (atual) => {
+                                  const proximo = new URLSearchParams(atual);
+                                  proximo.set("produto", product.id);
+                                  proximo.set("step", "config");
+                                  return proximo;
+                                },
+                                { state: location.state },
+                              );
                             }}
                             className="group rounded-lg border border-border hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left"
                           >
