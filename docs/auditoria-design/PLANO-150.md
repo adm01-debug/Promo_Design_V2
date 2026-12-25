@@ -2131,7 +2131,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 1. A 1366 px, Ctrl+K e digitar clientes, biblioteca, auditoria, organização, integra, lixeira, coleções e documenta: nos 8 casos a tela certa é o primeiro item e Enter a abre. As 34 telas do menu aparecem na lista sem filtro. Clicar em Busca rápida no menu abre a janela, que tem nome acessível “Busca rápida”. No Windows, a janela de atalhos e o menu mostram Ctrl. Comando: `grep -c 'nav-items' src/components/CommandPalette.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E029, E056, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e130"></a>
 
