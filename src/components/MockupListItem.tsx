@@ -75,7 +75,7 @@ const MockupListItem = ({
           <span className="flex items-center gap-2 text-xs">
             <Clock className="w-4 h-4 shrink-0" /> {lastEdited}
           </span>
-          {views > 0 && (
+          {!!views && views > 0 && (
             <span className="flex items-center gap-2 text-xs">
               <Eye className="w-4 h-4 shrink-0" /> {views}
             </span>
