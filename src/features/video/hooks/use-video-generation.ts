@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { ErroAviso } from "@/lib/mensagem-erro";
+import { ErroAviso, mensagemErro } from "@/lib/mensagem-erro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
