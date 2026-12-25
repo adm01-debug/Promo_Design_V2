@@ -555,13 +555,6 @@ const EditorRightPanel = () => {
         <div className="space-y-3">
           <FormField id="editor-blend-mode" label="Blend Mode">
             <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
-              {BLEND_MODES.map((bm) => (
-                <Button
-                  variant="outline"
-                  size="xs"
-                  onClick={() => setBlendMode(bm.id)}
-                  aria-pressed={blendMode === bm.id}
-                  title={bm.desc}
                   className={`px-2 ${blendMode === bm.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
@@ -642,14 +635,6 @@ const EditorRightPanel = () => {
           >
             <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
-        </div>
-        <FormField id="editor-superf-cie" label="Superfície">
-          <div id="editor-superf-cie" className="grid grid-cols-2 gap-1">
-            {PERSPECTIVE_PRESETS.map((preset) => (
-              <Button
-                variant="outline"
-                size="xs"
-                onClick={() => setSurfaceType(preset.id)}
                 aria-pressed={surfaceType === preset.id}
                 title={preset.description}
                 className={`px-2 ${surfaceType === preset.id ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
@@ -825,14 +810,6 @@ const EditorRightPanel = () => {
                 </div>
                 <FormField id="editor-posi-o" label="Posição">
                   <div id="editor-posi-o" className="grid grid-cols-3 gap-1">
-                    {(
-                      ["center", "top-left", "top-right", "bottom-left", "bottom-right"] as const
-                    ).map((pos) => (
-                      <Button
-                        variant="outline"
-                        size="xs"
-                        onClick={() => setExportFormat(fmt)}
-                        aria-pressed={exportFormat === fmt}
                         className={`px-2 uppercase ${exportFormat === fmt ? "border-primary bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}

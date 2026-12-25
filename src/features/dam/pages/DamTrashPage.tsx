@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 import { Trash2, ArchiveRestore } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useDebounce } from "@/hooks/use-debounce";
@@ -91,7 +92,10 @@ export default function DamTrashPage() {
     if (!confirmed) return;
 
     try {
-      const purged = await purgeMany.mutateAsync(Array.from(selectedIds));
+      const purged = await purgeMany.mutateAsync(
+        Array.from(selectedIds),
+        { onError: (e) => mensagemErro(e, "excluir arquivos") },
+      );
       toast.success(`${plural(purged, "arquivo excluídos")} definitivamente`);
       setSelectedIds(new Set());
     } catch {

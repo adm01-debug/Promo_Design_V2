@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Layers,
   ImageIcon,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -116,7 +117,7 @@ const MagicUpJobs = () => {
               key={s}
               inline
               value={isError ? "—" : counts[s]}
-              label={STATUS_FILTERS.find((f) => f.value === s)?.label}
+              label={STATUS_FILTERS.find((f) => f.value === s)?.label ?? s}
               active={statusFilter === s}
               onClick={() => setStatusFilter(statusFilter === s ? "all" : s)}
             />
