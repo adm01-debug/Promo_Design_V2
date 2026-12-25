@@ -42,7 +42,7 @@ export const ChartSkeleton = React.memo(() => (
     aria-label="Carregando gráfico"
   >
     <Skeleton className="h-4 w-32 mb-4" />
-    <Skeleton className="h-[180px] w-full rounded-lg" />
+    <Skeleton className="h-[208px] w-full rounded-lg" />
   </div>
 ));
 ChartSkeleton.displayName = "ChartSkeleton";
