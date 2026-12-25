@@ -144,7 +144,6 @@ const MockupAreaStep = ({
         </div>
       )}
     </div>
-
     <div className="mb-6">
       <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
         Modelos rápidos
