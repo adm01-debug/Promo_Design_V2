@@ -92,6 +92,7 @@ const App = () => (
     <AuthProvider>
       <OrganizationProvider>
         <ThemeProvider>
+          <ConfirmProvider>
           <TooltipProvider>
             <MotionConfig
               reducedMotion="user"
@@ -272,6 +273,7 @@ const App = () => (
               </BrowserRouter>
             </MotionConfig>
           </TooltipProvider>
+          </ConfirmProvider>
         </ThemeProvider>
       </OrganizationProvider>
     </AuthProvider>
