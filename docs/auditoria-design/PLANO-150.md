@@ -1130,7 +1130,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /clients, /mockup/drafts, /catalog e /mockup/service-orders, a janela de excluir cita o nome ou número do item e o botão Excluir usa --destructive; Esc e Cancelar não apagam nada; o comando devolve 0 Comando: `rg -o '\bconfirm\(' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | wc -l` devolve hoje `9` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E060
-- Status: [ ]
+- Status: [x]
 
 <a id="e068"></a>
 
@@ -1953,7 +1953,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Em /mockup/service-order vazio, a 1366x768 e a 375 px: clicar no Salvar do rodapé mostra “Faltam 4 campos obrigatórios”, `document.activeElement` é o campo Nome do contato, ele está inteiro na parte visível, há 4 campos com `aria-invalid="true"` e cada erro aparece 1 vez só; preencher só esse campo e salvar leva ao Nome do produto. Ver PDF, Imprimir e Arte final fazem o mesmo. Comando: `grep -c 'setErrors(validationErrors)' src/features/service-orders/pages/ServiceOrder.tsx` devolve hoje `4` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029, E065
-- Status: [ ]
+- Status: [x]
 
 <a id="e119"></a>
 
