@@ -89,7 +89,7 @@ export default function DamCollectionsPage() {
   const handleCreate = async () => {
     try {
       await create.mutateAsync({ name: createName, description: createDesc || null });
-      setCreateOpen(false);
+      toast.success(`Coleção “${createName}” criada`);
       setCreateName("");
       setCreateDesc("");
     } catch (e) {
@@ -101,7 +101,7 @@ export default function DamCollectionsPage() {
     if (!renaming) return;
     try {
       await rename.mutateAsync({ id: renaming.id, name: renameName });
-      setRenaming(null);
+      toast.success(`Coleção “${renameName}” renomeada`);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Falha ao renomear");
     }
@@ -116,6 +116,7 @@ export default function DamCollectionsPage() {
     if (!ok) return;
     try {
       await remove.mutateAsync(id);
+      toast.success(`Coleção “${name}” excluída`);
       if (selectedId === id) setSelectedId(null);
     } catch {
       toast.error("Falha ao excluir coleção");
