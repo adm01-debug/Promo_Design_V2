@@ -101,7 +101,10 @@ export function useMagicUpJobs() {
       if (error) throw new Error(await edgeErrorMessage(error, "Falha ao cancelar o job."));
       return data;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
+    onSuccess: () => {
+      toast.success("Geração cancelada");
+      return queryClient.invalidateQueries({ queryKey });
+    },
     onError: (err) => {
       const message = err instanceof Error ? err.message : "Falha ao cancelar o job";
       toast.error(message);
