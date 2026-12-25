@@ -248,16 +248,12 @@ const VideoNew = () => {
                   size="xs"
                   aria-current={step === s ? "step" : undefined}
                   aria-pressed={step === s}
-                  onClick={() => {
-                    if (s === "product" || selectedProduct) setStep(s);
-                  }}
-                  className={
-                    step === s ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground"
+                  disabled={s !== "product" && !selectedProduct}
+                  title={
+                    s !== "product" && !selectedProduct ? "Escolha um produto primeiro" : undefined
                   }
-                  onClick={() => {
-                    if (s === "product" || selectedProduct) setStep(s);
-                  }}
-                  className={`px-2 py-1 rounded-md transition-colors ${step === s ? "bg-primary/20 text-primary font-medium" : "hover:text-foreground"}`}
+                  onClick={() => setStep(s)}
+                  className={`px-2 py-1 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:text-muted-foreground ${step === s ? "bg-primary/20 text-primary font-medium" : "hover:text-foreground"}`}
                 >
                   {i + 1}. {s === "product" ? "Produto" : s === "config" ? "Configurar" : "Preview"}
                 </Button>

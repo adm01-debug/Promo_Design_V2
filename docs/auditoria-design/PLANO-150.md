@@ -1969,7 +1969,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 3. A 1366 px, sem produto: em /mockup/new os botões Salvar, PDF e PNG HD e as etapas 2 e 3 têm `disabled = true` e o motivo aparece escrito; só com o produto, Salvar já funciona; escolhidos produto e área, os 5 ficam ativos e o motivo some. Em /video/new os passos 2 e 3 têm `disabled = true`. Em /magicup/generate e /video/moodboard há um texto visível dizendo o que falta, que some quando o botão fica ativo. Comando: `rg -o 'id="motivo-(acoes|gerar|moodboard)"' src/features -g '*.tsx' | wc -l` devolve hoje `0` e deve devolver `3`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029, E061
-- Status: [ ]
+- Status: [x]
 
 <a id="e120"></a>
 
