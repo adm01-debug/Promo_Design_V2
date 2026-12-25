@@ -48,15 +48,19 @@ const CatalogProductGrid = ({
 }: CatalogProductGridProps) => {
   if (isLoading) {
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="status" aria-busy="true">
-          <span className="sr-only">Carregando</span>
-          <Skeleton key={i} className="h-40 rounded-lg" />
-          <Skeleton key={i} className="h-40 rounded-lg" />
-          <Skeleton key={i} className="h-40 rounded-lg" />
-          <Skeleton key={i} className="h-40 rounded-lg" />
-          <Skeleton key={i} className="h-40 rounded-lg" />
-          <Skeleton key={i} className="h-40 rounded-lg" />
-        </div>
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        role="status"
+        aria-busy="true"
+      >
+        <span className="sr-only">Carregando</span>
+        <Skeleton key={i} className="h-40 rounded-lg" />
+        <Skeleton key={i} className="h-40 rounded-lg" />
+        <Skeleton key={i} className="h-40 rounded-lg" />
+        <Skeleton key={i} className="h-40 rounded-lg" />
+        <Skeleton key={i} className="h-40 rounded-lg" />
+        <Skeleton key={i} className="h-40 rounded-lg" />
+      </div>
     );
   }
 

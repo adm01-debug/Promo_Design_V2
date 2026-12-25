@@ -226,7 +226,11 @@ const MagicUpStyles = () => {
 
         {/* Lista de estilos da org */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="status" aria-busy="true">
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            role="status"
+            aria-busy="true"
+          >
             <span className="sr-only">Carregando</span>
             <Skeleton key={i} className="h-36 rounded-lg" />
             <Skeleton key={i} className="h-36 rounded-lg" />

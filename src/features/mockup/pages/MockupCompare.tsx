@@ -168,16 +168,19 @@ const MockupCompare = () => {
           <Skeleton key={i} className="h-96 rounded-lg" />
           <Skeleton key={i} className="h-96 rounded-lg" />
         </div>
-      ) : !isError && drafts.length === 0 && (
-        <div className="rounded-lg border-2 border-dashed border-border">
-          <EmptyState
-            icon={GitCompareArrows}
-            title="Nenhum mockup salvo ainda"
-            description="Salve pelo menos dois mockups para compará-los aqui."
-            actionLabel="Criar mockup"
-            actionPath="/mockup/new"
-          />
-        </div>
+      ) : (
+        !isError &&
+        drafts.length === 0 && (
+          <div className="rounded-lg border-2 border-dashed border-border">
+            <EmptyState
+              icon={GitCompareArrows}
+              title="Nenhum mockup salvo ainda"
+              description="Salve pelo menos dois mockups para compará-los aqui."
+              actionLabel="Criar mockup"
+              actionPath="/mockup/new"
+            />
+          </div>
+        )
       )}
 
       {drafts.length === 0 ? null : !left && !right ? (

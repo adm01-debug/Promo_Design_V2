@@ -78,18 +78,22 @@ const MockupDrafts = () => {
       </div>
 
       {isLoading ? (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" role="status" aria-busy="true">
-        <span className="sr-only">Carregando</span>
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-        <Skeleton key={i} className="aspect-video rounded-lg" />
-      </div>
-        ) : isError && drafts.length === 0 ? (
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando</span>
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+          <Skeleton key={i} className="aspect-video rounded-lg" />
+        </div>
+      ) : isError && drafts.length === 0 ? (
         <ErrorState
           size="page"
           title="Não foi possível carregar seus mockups"

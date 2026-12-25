@@ -48,7 +48,11 @@ const MockupHistory = () => {
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" role="status" aria-busy="true">
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
           <span className="sr-only">Carregando</span>
           <Skeleton key={i} className="aspect-video rounded-lg" />
           <Skeleton key={i} className="aspect-video rounded-lg" />
@@ -58,8 +62,6 @@ const MockupHistory = () => {
           <Skeleton key={i} className="aspect-video rounded-lg" />
           <Skeleton key={i} className="aspect-video rounded-lg" />
           <Skeleton key={i} className="aspect-video rounded-lg" />
-        </div>
-          <p className="text-sm text-muted-foreground">Carregando seu histórico...</p>
         </div>
       ) : isError && drafts.length === 0 ? (
         <ErrorState
