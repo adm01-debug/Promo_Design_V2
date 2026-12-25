@@ -56,8 +56,7 @@ export const DASHBOARD_TOUR_STEPS: TourStep[] = [
     id: "sidebar",
     targetSelector: "[data-tour='sidebar-nav']",
     title: "Navegação por módulos",
-    description:
-      `Explore Mockup Studio, Magic Up e Video Studio. Use ${tecla}+K para busca rápida ou ? para atalhos.`,
+    description: `Explore Mockup Studio, Magic Up e Video Studio. Use ${tecla}+K para busca rápida ou ? para atalhos.`,
     position: "right",
   },
 ];

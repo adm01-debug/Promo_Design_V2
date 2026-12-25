@@ -592,11 +592,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             ))}
           </div>
         </FormField>
-        <Button
-          variant="outline"
-          className="w-full gap-2 text-xs"
-          onClick={handleExportPdf}
-        >
+        <Button variant="outline" className="w-full gap-2 text-xs" onClick={handleExportPdf}>
           <FileText className="w-4.5 h-4.5" /> Layout Aprovação (PDF)
         </Button>
         <Button

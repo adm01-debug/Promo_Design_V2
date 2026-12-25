@@ -9,25 +9,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import {
-  Image,
-  Film,
-  Palette,
-  Camera,
-  User,
-  History,
-  FolderOpen,
-  ClipboardList,
-  BarChart3,
-  BookOpen,
-  Eye,
-  Wand2,
-  Home,
-  ScanText,
-  Sparkles,
-  ListTodo,
-  LayoutTemplate,
-} from "lucide-react";
+import { ScanText } from "lucide-react";
 import { modules, rodape } from "@/components/nav-items";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganizations } from "@/hooks/use-organization";
@@ -41,6 +23,38 @@ interface Pagina {
   group: string;
   value?: string;
 }
+
+const semAcento = (texto: string) =>
+  texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+/** Palavras de apoio, sem acento, para achar a tela por outro nome. */
+const APOIOS: Record<string, string> = {
+  "/dam": "arquivos dam",
+  "/dam/preview": "pre-visualizacao arquivos",
+  "/dam/trash": "excluidos",
+  "/mockup/templates": "modelos",
+  "/magicup/jobs": "fila de geracoes",
+  "/mockup/service-dashboard": "painel ordens de servico",
+};
+
+/** Uma entrada por item do menu, com o nome, o grupo e as palavras de apoio. */
+const pages: Pagina[] = [
+  ...modules.flatMap((modulo) =>
+    modulo.children.map((item) => ({
+      label: item.label,
+      path: item.path,
+      icon: item.icon,
+      group: modulo.label,
+    })),
+  ),
+  ...rodape.map((item) => ({ ...item, group: "Navegação" })),
+].map((p) => ({
+  ...p,
+  value: semAcento(`${p.label} ${p.group} ${APOIOS[p.path] ?? ""}`),
+}));
 
 interface CommandPaletteProps {
   open?: boolean;
@@ -119,8 +133,15 @@ const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPalettePr
 
   const groups = [...new Set(pages.map((p) => p.group))];
 
+  // O botão Busca rápida do menu abre esta janela.
+  useEffect(() => {
+    const abrir = () => setOpen(true);
+    window.addEventListener("promo-open-palette", abrir);
+    return () => window.removeEventListener("promo-open-palette", abrir);
+  }, [setOpen]);
+
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={setOpen} title="Busca rápida">
       <CommandInput placeholder="Buscar páginas, ações..." />
       <CommandList>
         <CommandEmpty>Nenhum resultado encontrado.</CommandEmpty>
@@ -133,7 +154,7 @@ const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPalettePr
                 .map((page) => (
                   <CommandItem
                     key={page.path}
-                    value={`${page.label} ${page.group}`}
+                    value={page.value}
                     onSelect={() => handleSelect(page.path)}
                     className="gap-3 cursor-pointer"
                   >

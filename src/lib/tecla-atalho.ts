@@ -1,6 +1,5 @@
 /** Símbolo do modificador principal no teclado da pessoa. */
-const ehMac =
-  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform ?? "");
+const ehMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform ?? "");
 
 export const tecla = ehMac ? "\u2318" : "Ctrl";
 
