@@ -293,7 +293,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
       if (deleteError) throw deleteError;
       return targets.length;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["assets", organizationId] }),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["assets", organizationId] }),
   });
 
   return {

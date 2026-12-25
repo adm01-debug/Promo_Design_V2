@@ -91,7 +91,7 @@ export default function DamTrashPage() {
     if (!confirmed) return;
 
     try {
-      const purged = await purgeMany.mutateAsync(Array.from(selectedIds));
+      const purged = await purgeMany.mutateAsync(Array.from(selectedIds), undefined);
       toast.success(`${plural(purged, "arquivo excluídos")} definitivamente`);
       setSelectedIds(new Set());
     } catch {
