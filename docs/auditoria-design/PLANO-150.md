@@ -1469,7 +1469,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1920 a diferença entre a sobra da esquerda e a da direita na área de conteúdo é de até 8 px em / e em /video/history; em 1366, com 12 itens recentes, a última fileira fica completa em 3, 4 e 5 colunas; os 6 atalhos têm a mesma altura em 1366 e 1920. Comando: `grep -c 'items.slice(0, 6)' src/pages/Dashboard.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e089"></a>
 

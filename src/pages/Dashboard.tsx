@@ -231,8 +231,8 @@ const Dashboard = () => {
       });
     });
     items.sort((a, b) => new Date(b._sortDate).getTime() - new Date(a._sortDate).getTime());
-    return items.slice(0, 6);
-  }, [drafts, orders, magicUpItems]);
+    return items.slice(0, gridColumns === 5 ? 10 : gridColumns * 2);
+  }, [drafts, orders, magicUpItems, gridColumns]);
 
   const heatmapData = useMemo(
     () =>
