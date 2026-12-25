@@ -7,6 +7,7 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { ConfirmProvider } from "@/components/ConfirmDialog";
 import OnlineIndicator from "@/components/OnlineIndicator";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import ModuleErrorBoundary from "@/components/ModuleErrorBoundary";
@@ -92,6 +93,7 @@ const App = () => (
     <AuthProvider>
       <OrganizationProvider>
         <ThemeProvider>
+          <ConfirmProvider>
           <TooltipProvider>
             <MotionConfig
               reducedMotion="user"
@@ -272,6 +274,7 @@ const App = () => (
               </BrowserRouter>
             </MotionConfig>
           </TooltipProvider>
+          </ConfirmProvider>
         </ThemeProvider>
       </OrganizationProvider>
     </AuthProvider>

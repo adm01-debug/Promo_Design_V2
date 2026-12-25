@@ -11,6 +11,7 @@ import {
   Settings2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -116,6 +117,7 @@ const SCOPE_LABEL: Record<ExportScope, string> = {
 };
 
 export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Props) {
+  const askConfirm = useConfirm();
   const [isExporting, setIsExporting] = useState(false);
   const [pref, setPref] = useState<ExportPref | null>(() => readPref());
   useEffect(() => {
@@ -179,9 +181,12 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
       return;
     }
     if (scope.length > ZIP_CONFIRM_THRESHOLD) {
-      const ok = window.confirm(
-        `Exportar ${scope.length} assets como ZIP? Isso pode levar alguns minutos.`,
-      );
+      const ok = await askConfirm({
+        title: "Exportar ${scope.length} assets como ZIP?",
+        description: "Isso pode levar alguns minutos.",
+        confirmLabel: "Exportar",
+        variant: "default",
+      });
       if (!ok) return;
     }
     setIsExporting(true);
@@ -246,15 +251,21 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
     }
     const types = new Set(scope.map((a) => a.asset_type || "other"));
     if (types.size < 2) {
-      const ok = window.confirm(
-        `Todos os ${scope.length} assets são do mesmo tipo (${[...types][0]}). Gerar ZIP por tipo mesmo assim?`,
-      );
+      const ok = await askConfirm({
+        title: "Todos os assets são do mesmo tipo",
+        description: "Gerar ZIP por tipo mesmo assim?",
+        confirmLabel: "Exportar",
+        variant: "default",
+      });
       if (!ok) return;
     }
     if (scope.length > ZIP_CONFIRM_THRESHOLD) {
-      const ok = window.confirm(
-        `Exportar ${scope.length} assets em ZIPs separados por tipo? Isso pode levar alguns minutos.`,
-      );
+      const ok = await askConfirm({
+        title: "Exportar em ZIPs separados por tipo?",
+        description: "${scope.length} assets. Isso pode levar alguns minutos.",
+        confirmLabel: "Exportar",
+        variant: "default",
+      });
       if (!ok) return;
     }
     setIsExporting(true);

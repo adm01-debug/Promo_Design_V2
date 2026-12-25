@@ -1121,6 +1121,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 
 - Onda: 4 Componentes base
 - Tipo: Padronização
+- Status: [x]
 - Problema: 9 confirmações usam a caixa do navegador, 2 são montadas à mão e só 5 das 17 do sistema pintam de vermelho o botão que apaga.
 - Usuário percebe: Antes de apagar, a pessoa vê o nome do que vai sumir e um botão vermelho, sempre na mesma janela.
 - Evidência: `src/features/clients/pages/ClientsPage.tsx:175` · `src/features/dam/pages/DamCollectionsPage.tsx:115` · `src/features/mockup/pages/MockupDrafts.tsx:234` · `src/features/mockup/pages/MockupTemplates.tsx:220` · `src/features/service-orders/pages/ServiceOrderList.tsx:608` · `src/features/magic-up/pages/MagicUpPrompts.tsx:410` (9 confirm() do navegador em 7 arquivos; 17 AlertDialogAction, 5 vermelhos (Configurações, Transações longas, menu lateral, buscas salvas e editor); 2 janelas à mão em Prompts e Estilos)

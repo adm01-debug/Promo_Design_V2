@@ -275,7 +275,7 @@ export function LongRunningTxnsPanel() {
                       <AlertDialogCancel>Cancelar</AlertDialogCancel>
                       <AlertDialogAction
                         onClick={() => handleTerminate(t.pid)}
-                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        variant="destructive"
                       >
                         Encerrar
                       </AlertDialogAction>

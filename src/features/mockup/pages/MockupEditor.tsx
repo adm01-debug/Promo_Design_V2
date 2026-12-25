@@ -1015,7 +1015,7 @@ const MockupEditor = () => {
               <AlertDialogCancel>Continuar processando</AlertDialogCancel>
               <AlertDialogAction
                 onClick={confirmCancelAIRequest}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                variant="destructive"
               >
                 Confirmar cancelamento
               </AlertDialogAction>

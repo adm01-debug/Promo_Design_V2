@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Folder, FolderPlus, FolderOpen, Trash2, Pencil, Images, ArrowLeft, X } from "lucide-react";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { supabase } from "@/integrations/supabase/client";
@@ -28,6 +29,7 @@ import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { Spinner } from "@/components/ui/spinner";
 
 export default function DamCollectionsPage() {
+  const askConfirm = useConfirm();
   const { currentOrgId, can } = useOrganizations();
   const {
     items,
@@ -106,7 +108,12 @@ export default function DamCollectionsPage() {
   };
 
   const handleRemove = async (id: string, name: string) => {
-    if (!confirm(`Excluir a coleção "${name}"? Os assets não serão apagados.`)) return;
+    const ok = await askConfirm({
+      title: `Excluir a coleção ${name}?`,
+      description: "Os assets não serão apagados.",
+      confirmLabel: "Excluir",
+    });
+    if (!ok) return;
     try {
       await remove.mutateAsync(id);
       if (selectedId === id) setSelectedId(null);
@@ -287,9 +294,10 @@ export default function DamCollectionsPage() {
                       <Pencil className="w-4.5 h-4.5" />
                     </Button>
                     <Button
+  variant="ghost"
                       variant="ghost"
                       size="icon-sm"
-                      className="text-destructive"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive"
                       aria-label={`Excluir ${c.name}`}
                       onClick={() => handleRemove(c.id, c.name)}
                     >

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Plus, Copy, Wand2, Pencil, Trash2, AlertCircle, Check, X, BookOpen } from "lucide-react";
+import { Plus, Copy, Wand2, Pencil, Trash2, Check, X, BookOpen } from "lucide-react";
 import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorLogger } from "@/lib/error-logger";
 import { SAMPLE_PROMPTS, PROMPT_CATEGORIES } from "@/features/magic-up";
 import {
@@ -31,18 +32,7 @@ const MagicUpPrompts = () => {
   const [editing, setEditing] = useState<MagicUpPrompt | null>(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [confirmDelete, setConfirmDelete] = useState<MagicUpPrompt | null>(null);
-  const deleteCancelRef = useRef<HTMLButtonElement | null>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  useEffect(() => {
-    if (!confirmDelete) return;
-    deleteCancelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setConfirmDelete(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [confirmDelete]);
 
   const closeDelete = () => {
     setConfirmDelete(null);
@@ -346,9 +336,10 @@ const MagicUpPrompts = () => {
                       <span className="sr-only">Editar {p.title}</span>
                     </Button>
                     <Button
+  variant="ghost"
                       variant="ghost"
                       size="icon-sm"
-                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive hover:text-destructive hover:bg-destructive/10"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(p.id, node);
@@ -400,47 +391,22 @@ const MagicUpPrompts = () => {
         </div>
       )}
 
-      {confirmDelete && (
-        <div
-          className="fixed inset-0 z-overlay bg-black/50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-prompt-delete-title"
-          aria-describedby="confirm-prompt-delete-desc"
-        >
-          <div className="rounded-xl border border-border bg-card p-6 max-w-sm w-full shadow-elevated">
-            <div className="flex items-start gap-3 mb-3">
-              <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-              <div>
-                <h3
-                  id="confirm-prompt-delete-title"
-                  className="text-sm font-semibold text-foreground"
-                >
-                  Excluir prompt?
-                </h3>
-                <p id="confirm-prompt-delete-desc" className="text-xs text-muted-foreground mt-1">
-                  "{confirmDelete.title}" será removido do banco de prompts da organização. Gerações
-                  já feitas permanecem no histórico.
-                </p>
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" size="sm" ref={deleteCancelRef} onClick={closeDelete}>
-                Cancelar
-              </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                className="gap-2"
-                onClick={handleDelete}
-                disabled={remove.isPending}
-              >
-                Excluir
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) closeDelete();
+        }}
+        variant="destructive"
+        title={
+          confirmDelete
+            ? "Excluir o prompt “{confirmDelete.title}”?"
+            : "Excluir prompt?"
+        }
+        description="Gerações já feitas permanecem no histórico."
+        confirmLabel="Excluir"
+        onConfirm={() => void handleDelete()}
+        loading={remove.isPending}
+      />
     </div>
   );
 };

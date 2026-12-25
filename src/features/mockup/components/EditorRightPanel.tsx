@@ -338,7 +338,7 @@ const EditorRightPanel = () => {
             <Button
               variant="ghost"
               size="xs"
-              className="text-destructive gap-1 flex-1"
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1 flex-1"
               onClick={() => {
                 setLogoPreview(null);
                 setLogoFile(null);
@@ -380,7 +380,7 @@ const EditorRightPanel = () => {
               <Button
                 variant="ghost"
                 size="xs"
-                className="w-full gap-2 text-destructive hover:bg-destructive/10"
+                className="w-full gap-2 text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={cancelAIRequest}
               >
                 <XCircle className="w-4 h-4 shrink-0" /> Cancelar IA

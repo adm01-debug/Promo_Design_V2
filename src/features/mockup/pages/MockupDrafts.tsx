@@ -197,9 +197,10 @@ const MockupDrafts = () => {
                         />
                       </Button>
                       <Button
+  variant="ghost"
                         variant="ghost"
                         size="icon-sm"
-                        className="text-destructive"
+                        className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive"
                         aria-label={`Excluir rascunho ${draft.name}`}
                         title="Excluir rascunho"
                         onClick={() => setDeleteId(draft.id)}
@@ -224,6 +225,7 @@ const MockupDrafts = () => {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction onClick={handleDelete}>Excluir</AlertDialogAction>
+              variant="destructive"
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

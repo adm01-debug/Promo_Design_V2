@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Palette, Plus, Pencil, Trash2, AlertCircle, Check, X } from "lucide-react";
+import { Palette, Plus, Pencil, Trash2, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useMagicUpStyles, STYLE_SLUG_RE, type MagicUpStyle } from "@/features/magic-up";
 import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
@@ -24,20 +25,7 @@ const MagicUpStyles = () => {
   const [confirmDelete, setConfirmDelete] = useState<MagicUpStyle | null>(null);
   const [showSystem, setShowSystem] = useState(false);
   const slugRef = useRef<HTMLInputElement | null>(null);
-  const deleteCancelRef = useRef<HTMLButtonElement | null>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  // Foco inicial no botão Cancelar (ação menos destrutiva) e retorno ao
-  // disparador ao fechar. Escape também fecha — requisitos de dialog modal.
-  useEffect(() => {
-    if (!confirmDelete) return;
-    deleteCancelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setConfirmDelete(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [confirmDelete]);
 
   const closeDelete = () => {
     setConfirmDelete(null);
@@ -283,9 +271,10 @@ const MagicUpStyles = () => {
                       <span className="sr-only">Editar {style.name}</span>
                     </Button>
                     <Button
+  variant="ghost"
                       variant="ghost"
                       size="icon-sm"
-                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive hover:text-destructive hover:bg-destructive/10"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(style.id, node);
@@ -346,53 +335,22 @@ const MagicUpStyles = () => {
         </div>
       </div>
 
-      {/* Confirmação de exclusão */}
-      {confirmDelete && (
-        <div
-          className="fixed inset-0 z-overlay bg-black/50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-delete-title"
-          aria-describedby="confirm-delete-desc"
-        >
-          <div className="rounded-xl border border-border bg-card p-6 max-w-sm w-full shadow-elevated">
-            <div className="flex items-start gap-3 mb-3">
-              <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-              <div>
-                <h3
-                  id="confirm-delete-title"
-                  className="text-section font-semibold text-foreground"
-                >
-                  Excluir estilo?
-                </h3>
-                <p id="confirm-delete-desc" className="text-xs text-muted-foreground mt-1">
-                  "{confirmDelete.name}" será removido dos presets da organização. Gerações já
-                  feitas permanecem no histórico.
-                </p>
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                ref={deleteCancelRef}
-                onClick={() => closeDelete()}
-              >
-                Cancelar
-              </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                className="gap-2"
-                onClick={handleDelete}
-                disabled={remove.isPending}
-              >
-                Excluir
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) closeDelete();
+        }}
+        variant="destructive"
+        title={
+          confirmDelete
+            ? "Excluir o estilo “{confirmDelete.name}”?"
+            : "Excluir estilo?"
+        }
+        description="Gerações já feitas permanecem no histórico."
+        confirmLabel="Excluir"
+        onConfirm={() => void handleDelete()}
+        loading={remove.isPending}
+      />
     </div>
   );
 };
