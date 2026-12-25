@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeDashboardMetrics } from "@/features/service-orders/lib/dashboard-metrics";
+import { computeDashboardMetrics, isOverdue } from "@/features/service-orders/lib/dashboard-metrics";
 import type { OsStatus, StoredServiceOrder } from "@/features/service-orders";
 
 /**
@@ -202,5 +202,41 @@ describe("computeDashboardMetrics — monthly trend", () => {
       expect(bucket.total).toBe(0);
       expect(bucket.concluidas).toBe(0);
     }
+  });
+});
+
+describe("isOverdue", () => {
+  it("marks an order in production as overdue when the delivery date has passed", () => {
+    const o = makeOrder({ status: "em_producao", deliveryDate: "2025-06-10" });
+    expect(isOverdue(o, REF)).toBe(true);
+  });
+
+  it("does not mark orders without a delivery date", () => {
+    expect(isOverdue(makeOrder({ deliveryDate: "" }), REF)).toBe(false);
+  });
+
+  it("does not mark concluded or cancelled orders as overdue", () => {
+    expect(isOverdue(makeOrder({ status: "concluida", deliveryDate: "2025-06-10" }), REF)).toBe(
+      false,
+    );
+    expect(isOverdue(makeOrder({ status: "cancelada", deliveryDate: "2025-06-10" }), REF)).toBe(
+      false,
+    );
+  });
+
+  it("does not mark an order whose delivery date is in the future", () => {
+    expect(isOverdue(makeOrder({ status: "aberta", deliveryDate: "2025-06-20" }), REF)).toBe(false);
+  });
+
+  it("agrees with the dashboard count", () => {
+    const orders = [
+      makeOrder({ status: "em_producao", deliveryDate: "2025-06-10" }),
+      makeOrder({ status: "aberta", deliveryDate: "2025-06-10" }),
+      makeOrder({ status: "concluida", deliveryDate: "2025-06-10" }),
+      makeOrder({ status: "aberta", deliveryDate: "" }),
+    ];
+    const m = computeDashboardMetrics(orders, REF);
+    expect(m.overdue.length).toBe(orders.filter((o) => isOverdue(o, REF)).length);
+    expect(m.overdue.length).toBe(2);
   });
 });
