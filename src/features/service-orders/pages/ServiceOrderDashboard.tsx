@@ -198,8 +198,11 @@ const ServiceOrderDashboard = () => {
                   >
                     <div>
                       <p className="text-xs font-semibold text-foreground">{o.productName}</p>
-                      <p className="text-caption leading-[18px] text-destructive">
-                        {o.clientName} • Entrega: {formatDateBr(o.deliveryDate)}
+                      <p className="text-xs leading-[18px] text-foreground">
+                        {o.clientName} • Entrega:{" "}
+                        <span className="font-semibold text-destructive">
+                          {formatDateBr(o.deliveryDate)}
+                        </span>
                       </p>
                     </div>
                   </Link>

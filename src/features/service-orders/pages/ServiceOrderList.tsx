@@ -15,6 +15,7 @@ import {
   Download,
   X,
   Copy,
+  Clock,
 } from "lucide-react";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
@@ -62,6 +63,7 @@ import {
   hasActiveFilters as hasActiveFiltersFn,
   toDateRangeIso,
 } from "@/features/service-orders/lib/list-url-state";
+import { isOverdue } from "@/features/service-orders/lib/dashboard-metrics";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -330,8 +332,8 @@ const ServiceOrderList = () => {
   return (
     <div className="bg-background">
       {/* Header */}
-      <div className="lg:sticky lg:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div className="lg:sticky lg:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <div>
             <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
               Ordens de Serviço
@@ -396,12 +398,9 @@ const ServiceOrderList = () => {
         </div>
 
         {/* Advanced filters: product + creation date range — all URL-synced */}
-        <div className="grid grid-cols-2 items-end gap-2 mt-3 lg:flex lg:flex-wrap">
-          <div className="col-span-2 flex flex-col lg:col-auto">
-            <Label
-              htmlFor="lista-produto"
-              className="text-caption text-muted-foreground uppercase mb-1"
-            >
+        <div className="flex flex-wrap items-center gap-2 mt-2">
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-produto" className="text-xs text-muted-foreground">
               Produto
             </Label>
             <div className="relative">
@@ -414,11 +413,8 @@ const ServiceOrderList = () => {
               />
             </div>
           </div>
-          <div className="flex flex-col">
-            <Label
-              htmlFor="lista-criada-de"
-              className="text-caption text-muted-foreground uppercase mb-1"
-            >
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-criada-de" className="text-xs text-muted-foreground">
               Criada de
             </Label>
             <Popover>
@@ -446,11 +442,8 @@ const ServiceOrderList = () => {
               </PopoverContent>
             </Popover>
           </div>
-          <div className="flex flex-col">
-            <Label
-              htmlFor="lista-criada-at"
-              className="text-caption text-muted-foreground uppercase mb-1"
-            >
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-criada-at" className="text-xs text-muted-foreground">
               Criada até
             </Label>
             <Popover>
@@ -493,7 +486,7 @@ const ServiceOrderList = () => {
       </div>
 
       {/* List */}
-      <div className="max-w-5xl mx-auto p-6 md:pb-20">
+      <div className="px-4 md:px-6 pt-3 pb-6 md:pb-20">
         {isLoading ? (
           <div className="space-y-3" role="status" aria-busy="true">
             <span className="sr-only">Carregando</span>
@@ -534,7 +527,7 @@ const ServiceOrderList = () => {
           )
         ) : (
           <>
-            <div className="space-y-3">
+            <div className="space-y-2">
               <AnimatePresence>
                 {paginated.map((order) => {
                   const cfg = STATUS_CONFIG[order.status] ?? STATUS_CONFIG.aberta;
@@ -546,14 +539,14 @@ const ServiceOrderList = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="group relative bg-card border border-border rounded-xl p-4 hover:border-primary/30 transition-colors"
+                      className="group relative bg-card border border-border rounded-xl px-4 py-2 hover:border-primary/30 transition-colors"
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-3 mb-1">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                             <Link
                               to={`/mockup/service-order?edit=${order.id}`}
-                              className="font-mono text-sm font-semibold text-foreground after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                              className="font-mono text-sm text-foreground after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
                             >
                               {order.osNumber}
                             </Link>
