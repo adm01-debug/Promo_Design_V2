@@ -640,7 +640,7 @@ const EditorRightPanel = () => {
             <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
-          <FormField id="editor-superficie" label="Superfície">
+        <FormField id="editor-superficie" label="Superfície">
           <div className="mt-2 grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <Button
@@ -656,7 +656,7 @@ const EditorRightPanel = () => {
               </Button>
             ))}
           </div>
-          </FormField>
+        </FormField>
       </section>
 
       {/* Position */}

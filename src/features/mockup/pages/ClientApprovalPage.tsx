@@ -10,7 +10,17 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ErrorState from "@/components/ErrorState";
-import { Check, X, Clock, ShieldCheck, Package, ZoomIn, ZoomOut, Link2Off, SearchX } from "lucide-react";
+import {
+  Check,
+  X,
+  Clock,
+  ShieldCheck,
+  Package,
+  ZoomIn,
+  ZoomOut,
+  Link2Off,
+  SearchX,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
