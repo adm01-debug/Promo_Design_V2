@@ -14,6 +14,7 @@ import { SearchField } from "@/components/SearchField";
 import { CHART_COLORS } from "@/lib/chart-colors";
 import { StatCard } from "@/components/StatCard";
 import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const VideoHistory = () => {
   const [search, setSearch] = useState("");
@@ -124,9 +125,17 @@ const VideoHistory = () => {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <Spinner size="lg" className="text-primary mb-2" />
-            <p className="text-sm text-muted-foreground">Buscando seu histórico...</p>
-          </div>
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" role="status" aria-busy="true">
+  <span className="sr-only">Carregando</span>
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+  <Skeleton key={i} className="aspect-video rounded-lg" />
+</div>
         ) : isError ? (
           <ErrorState
             size="page"
