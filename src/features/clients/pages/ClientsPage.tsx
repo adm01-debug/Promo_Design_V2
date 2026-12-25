@@ -47,6 +47,7 @@ import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOv
 import ClientContactsDialog from "../components/ClientContactsDialog";
 import { maskPhoneInput } from "@/lib/format";
 import { SearchField } from "@/components/SearchField";
+import { useConfirm } from "@/components/ConfirmDialog";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
@@ -180,8 +181,15 @@ const ClientsPage = () => {
     }
   };
 
+  const askConfirm = useConfirm();
   const handleDelete = async (id: string) => {
-    if (!confirm("Excluir este cliente?")) return;
+    const alvo = clients.find((c) => c.id === id);
+    const ok = await askConfirm({
+      title: "Excluir o cliente `${alvo?.name ?? "sem nome"}`?",
+      description: "Esta ação não pode ser desfeita.",
+      confirmLabel: "Excluir",
+    });
+    if (!ok) return;
     try {
       await deleteClient.mutateAsync(id);
       toast.success("Cliente excluído");

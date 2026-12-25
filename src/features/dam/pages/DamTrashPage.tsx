@@ -7,6 +7,7 @@ import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { toast } from "sonner";
 import { Trash2, ArchiveRestore } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
@@ -23,6 +24,7 @@ export default function DamTrashPage() {
   const { currentOrgId, can } = useOrganizations();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const askConfirm = useConfirm();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [detail, setDetail] = useState<Asset | null>(null);
   const debouncedSearch = useDebounce(search, 300);
@@ -81,9 +83,11 @@ export default function DamTrashPage() {
 
   const handlePurgeSelected = async () => {
     const count = selectedIds.size;
-    const confirmed = window.confirm(
-      `Excluir definitivamente ${plural(count, "arquivo", "arquivos")}? Os arquivos serão removidos do storage. Isso não pode ser desfeito.`,
-    );
+    const confirmed = await askConfirm({
+      title: "Excluir definitivamente ${plural(count, "arquivo", "arquivos")}?",
+      description: "Os arquivos serão removidos do storage. Isso não pode ser desfeito.",
+      confirmLabel: "Excluir",
+    });
     if (!confirmed) return;
 
     try {

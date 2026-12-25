@@ -21,6 +21,7 @@ import {
 import type { Client } from "../hooks/use-clients";
 import { maskPhoneInput } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
+import { useConfirm } from "@/components/ConfirmDialog";
 
 const emptyDraft: ClientContactInput = {
   name: "",
@@ -59,6 +60,7 @@ const ClientContactsDialog = ({
     deleteContact,
   } = useClientContacts(client?.id ?? null, organizationId);
   const [draft, setDraft] = useState<ClientContactInput>(emptyDraft);
+  const askConfirm = useConfirm();
   const [editingId, setEditingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -100,7 +102,12 @@ const ClientContactsDialog = ({
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Excluir este contato?")) return;
+    const ok = await askConfirm({
+      title: "Excluir este contato?",
+      description: "Esta ação não pode ser desfeita.",
+      confirmLabel: "Excluir",
+    });
+    if (!ok) return;
     try {
       await deleteContact.mutateAsync(id);
       if (editingId === id) resetDraft();
