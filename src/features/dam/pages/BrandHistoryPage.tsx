@@ -6,7 +6,6 @@ import { History as HistoryIcon, RotateCcw, FileDiff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -80,7 +79,8 @@ export default function BrandHistoryPage() {
   const [compareTo, setCompareTo] = useState<string | null>(null);
   const [confirmarRestauracao, setConfirmarRestauracao] = useState<number | null>(null);
 
-  const selectedRow = history.find((r) => r.id === selected) ?? null;
+  // A lista vem da mais nova para a mais antiga: abrir a primeira já mostra a versão atual.
+  const selectedRow = history.find((r) => r.id === selected) ?? history[0] ?? null;
   const compareRow = history.find((r) => r.id === compareTo) ?? null;
   const diff =
     selectedRow && compareRow ? diffSnapshots(compareRow.guidelines, selectedRow.guidelines) : null;
@@ -176,7 +176,7 @@ export default function BrandHistoryPage() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-<PageTitle>
+        <PageTitle>
           <HistoryIcon className="h-5 w-5 shrink-0" /> Histórico de versões —{" "}
           {client?.name ?? "cliente"}
         </PageTitle>
@@ -187,131 +187,124 @@ export default function BrandHistoryPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-1">
-          <Card>
-            <ScrollArea className="h-[60vh]">
-              <div className="p-2 space-y-1">
-                {history.map((r) => {
-                  const isSel = r.id === selected;
-                  const isCmp = r.id === compareTo;
-                  return (
-                    <Button
-                      variant="outline"
-                      key={r.id}
-                      type="button"
-                      onClick={() => setSelected(r.id)}
-                      className={`w-full text-left p-3 rounded-lg border flex gap-3 items-start ${
-                        isSel
-                          ? "border-primary bg-primary/5"
-                          : isCmp
-                            ? "border-muted bg-muted/40"
-                            : "border-transparent hover:bg-accent"
-                      }`}
-                    >
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold">v{r.version}</span>
-                          <Badge variant="outline" className="text-caption">
-                            {r.change_summary}
-                          </Badge>
-                        </div>
-                        <div className="text-xs text-muted-foreground mt-1">
-                          {formatDistanceToNow(new Date(r.created_at), {
-                            addSuffix: true,
-                            locale: ptBR,
-                          })}
-                        </div>
-                      </div>
-                      <span className="shrink-0">
-                        {isCmp && (
-                          <Badge variant="outline" className="mr-2 text-caption">
-                            base
-                          </Badge>
-                        )}
-                        <Button
-                          type="button"
-                          size="xs"
-                          variant="ghost"
-
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setCompareTo(isCmp ? null : r.id);
-                          }}
-                        >
-                          {isCmp ? "remover base" : "comparar"}
-                        </Button>
-                      </span>
-                    </Button>
-                  );
-                })}
-              </div>
-            </ScrollArea>
+        {history.length === 0 ? (
+          <Card className="p-6 text-center text-sm text-muted-foreground lg:col-span-3">
+            Nenhuma versão ainda. Cada vez que o guia for salvo, uma versão aparece aqui.
           </Card>
-        </div>
-
-        <div className="lg:col-span-2 space-y-4">
-          {!selectedRow && (
-            <Card className="p-8 text-center text-muted-foreground">
-              <FileDiff className="h-8 w-8 mx-auto mb-2" />
-              Selecione uma versão para ver os detalhes.
-            </Card>
-          )}
-
-          {selectedRow && (
-            <>
-              <Card className="p-4">
-                <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <div>
-                    <div className="font-semibold">Versão {selectedRow.version}</div>
-                    <div className="text-sm text-muted-foreground">
-                      {selectedRow.change_summary}
-                    </div>
+        ) : (
+          <>
+            <div className="lg:col-span-1">
+              <Card>
+                <div className="max-h-[60vh] overflow-y-auto">
+                  <div className="p-2 space-y-1">
+                    {history.map((r) => {
+                      const isSel = r.id === selectedRow?.id;
+                      const isCmp = r.id === compareTo;
+                      return (
+                        <div
+                          key={r.id}
+                          className={`flex items-center gap-2 rounded-lg border p-3 ${
+                            isSel
+                              ? "border-primary bg-primary/5"
+                              : isCmp
+                                ? "border-muted bg-muted/40"
+                                : "border-transparent hover:bg-muted"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            className="flex-1 min-w-0 text-left"
+                            onClick={() => setSelected(r.id)}
+                            aria-current={isSel}
+                          >
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-semibold">v{r.version}</span>
+                              <Badge variant="outline" className="text-caption">
+                                {r.change_summary}
+                              </Badge>
+                            </div>
+                            <div className="text-xs text-muted-foreground mt-1">
+                              {formatDistanceToNow(new Date(r.created_at), {
+                                addSuffix: true,
+                                locale: ptBR,
+                              })}
+                            </div>
+                          </button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="xs"
+                            className="shrink-0"
+                            onClick={() => setCompareTo(isCmp ? null : r.id)}
+                          >
+                            {isCmp ? "Tirar da comparação" : "Comparar"}
+                          </Button>
+                        </div>
+                      );
+                    })}
                   </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setConfirmarRestauracao(selectedRow.version)}
-                    disabled={restore.isPending}
-                  >
-                    <RotateCcw className=" h-4.5 w-4.5" />
-                    Restaurar
-                  </Button>
                 </div>
               </Card>
+            </div>
 
-              <BrandPreviewCard
-                clientName={client?.name ?? ""}
-                primary={selectedRow.guidelines.primary_colors}
-                secondary={selectedRow.guidelines.secondary_colors}
-                fonts={selectedRow.guidelines.fonts}
-                logo={null}
-              />
-
-              {compareRow && diff && (
-                <Card className="p-4">
-                  <div className="font-semibold mb-2 flex items-center gap-2">
-                    <FileDiff className="h-4 w-4 shrink-0" />
-                    Comparação v{compareRow.version} → v{selectedRow.version}
-                  </div>
-                  {diffRows.length === 0 && (
-                    <div className="text-sm text-muted-foreground">
-                      Nenhuma diferença entre as versões.
+            <div className="lg:col-span-2 space-y-4">
+              {selectedRow && (
+                <>
+                  <Card className="p-4">
+                    <div className="flex items-center justify-between gap-3 flex-wrap">
+                      <div>
+                        <div className="font-semibold">Versão {selectedRow.version}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {selectedRow.change_summary}
+                        </div>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setConfirmarRestauracao(selectedRow.version)}
+                        disabled={restore.isPending}
+                      >
+                        <RotateCcw className=" h-4.5 w-4.5" />
+                        Restaurar
+                      </Button>
                     </div>
+                  </Card>
+
+                  <BrandPreviewCard
+                    clientName={client?.name ?? ""}
+                    primary={selectedRow.guidelines.primary_colors}
+                    secondary={selectedRow.guidelines.secondary_colors}
+                    fonts={selectedRow.guidelines.fonts}
+                    logo={null}
+                  />
+
+                  {compareRow && diff && (
+                    <Card className="p-4">
+                      <div className="font-semibold mb-2 flex items-center gap-2">
+                        <FileDiff className="h-4 w-4 shrink-0" />
+                        Comparação v{compareRow.version} → v{selectedRow.version}
+                      </div>
+                      {diffRows.length === 0 && (
+                        <div className="text-sm text-muted-foreground">
+                          Nenhuma diferença entre as versões.
+                        </div>
+                      )}
+                      {diffRows.map((r) => (
+                        <DiffRow
+                          key={r.key}
+                          label={r.label}
+                          changed={r.changed}
+                          before={r.before}
+                          after={r.after}
+                        />
+                      ))}
+                    </Card>
                   )}
-                  {diffRows.map((r) => (
-                    <DiffRow
-                      key={r.key}
-                      label={r.label}
-                      changed={r.changed}
-                      before={r.before}
-                      after={r.after}
-                    />
-                  ))}
-                </Card>
+                </>
               )}
-            </>
-          )}
-        </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
