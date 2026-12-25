@@ -26,6 +26,7 @@ import {
 } from "../hooks/use-brand-guidelines-history";
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 interface DiffRowProps {
   label: string;
@@ -75,6 +76,7 @@ export default function BrandHistoryPage() {
   } = useBrandGuidelinesHistory(organizationId, clientId ?? null);
   const [selected, setSelected] = useState<string | null>(null);
   const [compareTo, setCompareTo] = useState<string | null>(null);
+  const [confirmarRestauracao, setConfirmarRestauracao] = useState<number | null>(null);
 
   const selectedRow = history.find((r) => r.id === selected) ?? null;
   const compareRow = history.find((r) => r.id === compareTo) ?? null;
@@ -139,6 +141,22 @@ export default function BrandHistoryPage() {
 
   return (
     <div className="p-4 md:p-6 flex flex-col gap-4">
+      <ConfirmDialog
+        open={confirmarRestauracao !== null}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmarRestauracao(null);
+        }}
+        title={`Restaurar a versão ${confirmarRestauracao}?`}
+        description="O guia atual vira histórico e pode ser restaurado depois."
+        confirmLabel="Restaurar"
+        variant="default"
+        loading={restore.isPending}
+        onConfirm={() => {
+          const versao = confirmarRestauracao;
+          setConfirmarRestauracao(null);
+          if (versao !== null) void onRestore(versao);
+        }}
+      />
       <div>
         <Breadcrumb>
           <BreadcrumbList>
@@ -258,7 +276,7 @@ export default function BrandHistoryPage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => onRestore(selectedRow.version)}
+                    onClick={() => setConfirmarRestauracao(selectedRow.version)}
                     disabled={restore.isPending}
                   >
                     <RotateCcw className=" h-4.5 w-4.5" />
