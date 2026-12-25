@@ -197,7 +197,6 @@ export default function BrandHistoryPage() {
                   const isCmp = r.id === compareTo;
                   return (
                     <Button
-                      type="button"
                       variant="outline"
                       onClick={() => setSelected(r.id)}
                       aria-pressed={isSel}

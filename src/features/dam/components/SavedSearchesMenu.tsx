@@ -333,8 +333,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => onApply(s.filters)}
-                        className="min-w-0 flex-1 justify-start gap-2 px-2 text-sm"
                         type="button"
                         onClick={() => onApply(s.filters)}
                         className="flex-1 flex items-center gap-2 px-2 py-1 text-sm rounded-sm hover:bg-accent text-left min-w-0"

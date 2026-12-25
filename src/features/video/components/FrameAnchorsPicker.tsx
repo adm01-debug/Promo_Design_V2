@@ -61,7 +61,6 @@ const FrameField = ({
             <Button
               variant="link"
               size="xs"
-              onClick={() => onChange(suggestedUrl)}
               type="button"
               onClick={() => onChange(suggestedUrl)}
               className="flex items-center gap-1 text-caption text-primary hover:underline"

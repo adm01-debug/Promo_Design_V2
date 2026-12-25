@@ -41,7 +41,6 @@ export function AssetUploadAutoSuggestions({
       <div className="flex flex-wrap gap-2">
         {suggestions.map((t) => (
           <Button
-            type="button"
             variant="outline"
             size="xs"
             onClick={() => onAddTag(t)}

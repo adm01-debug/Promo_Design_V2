@@ -119,9 +119,7 @@ const MockupAreaStep = ({
           {printAreas.map((area) => (
             <Button
               variant="outline"
-              onClick={() => onSelectArea(area)}
               aria-pressed={selectedArea?.id === area.id}
-              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
                 selectedArea?.id === area.id
                   ? "border-primary bg-primary/10"
                   : "border-border bg-card"
@@ -169,9 +167,7 @@ const MockupAreaStep = ({
           {printAreas.map((area) => (
             <Button
               variant="outline"
-              onClick={() => onSelectArea(area)}
               aria-pressed={selectedArea?.id === area.id}
-              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
                 selectedArea?.id === area.id
                   ? "border-primary bg-primary/10"
                   : "border-border bg-card"
@@ -211,7 +207,6 @@ const MockupAreaStep = ({
         {MOCKUP_TEMPLATES.map((t) => (
           <Button
             variant="outline"
-            onClick={() => {
               const area: DbPrintAreaTechnique = {
                 id: `tpl-${t.id}`,
                 product_id: selectedProduct.id,
@@ -230,7 +225,6 @@ const MockupAreaStep = ({
               onSelectTemplate(t.id, area);
             }}
             aria-pressed={selectedTemplate === t.id}
-            className={`h-auto flex-col items-stretch p-3 rounded-xl border-2 text-left ${
               selectedTemplate === t.id ? "border-primary bg-primary/10" : "border-border"
             }`}
             key={t.id}

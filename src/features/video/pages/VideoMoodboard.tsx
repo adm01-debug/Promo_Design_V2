@@ -207,9 +207,7 @@ const VideoMoodboard = () => {
               {TONES.map((tone) => (
                 <Button
                   variant="outline"
-                  onClick={() => setSelectedTone(tone.value)}
                   aria-pressed={selectedTone === tone.value}
-                  className={`h-auto flex-col gap-2 p-4 rounded-xl border-2 ${
                     selectedTone === tone.value ? "border-primary bg-primary/10" : "border-border"
                   }`}
                   key={tone.value}
@@ -276,9 +274,7 @@ const VideoMoodboard = () => {
                 {customColors.map((c, i) => (
                   <Button
                     variant="outline"
-                    onClick={() => setSelectedMood(mood.value)}
                     aria-pressed={selectedMood === mood.value}
-                    className={`h-auto flex-col gap-2 p-4 rounded-xl border-2 ${
                       selectedMood === mood.value ? "border-primary bg-primary/10" : "border-border"
                     }`}
                     key={i}
@@ -321,7 +317,6 @@ const VideoMoodboard = () => {
                     variant="destructive"
                     size="icon-sm"
                     aria-label="Remover referencia"
-                    className="absolute top-1 right-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                     key={scene.id}
                     onClick={() => toggleScene(scene.id)}
                     className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
@@ -406,7 +401,6 @@ const VideoMoodboard = () => {
                     key={scene.id}
                     variant="outline"
                     aria-pressed={isSelected}
-                    className={`h-auto gap-3 p-3 rounded-xl border-2 justify-start text-left ${
                       isSelected ? "border-primary bg-primary/10" : "border-border"
                     }`}
                     onClick={() => setReferenceImages((prev) => prev.filter((_, idx) => idx !== i))}

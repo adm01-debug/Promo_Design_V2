@@ -76,8 +76,6 @@ export function MotionPresetPicker({
         <Button
           variant="ghost"
           size="xs"
-          onClick={() => onChange([])}
-          className="text-muted-foreground hover:text-destructive"
           type="button"
           onClick={() => onChange([])}
           className="inline-flex items-center gap-1 text-caption text-muted-foreground hover:text-destructive"

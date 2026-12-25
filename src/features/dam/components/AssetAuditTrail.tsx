@@ -238,7 +238,6 @@ export function AssetAuditTrail({ asset }: Props) {
           variant="ghost"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="h-auto w-full justify-between px-0 text-sm font-medium hover:bg-transparent"
           type="button"
           className="w-full flex items-center justify-between text-sm font-medium hover:text-muted-foreground transition-colors"
         >

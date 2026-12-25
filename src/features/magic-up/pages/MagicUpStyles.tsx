@@ -306,9 +306,7 @@ const MagicUpStyles = () => {
         <div className="rounded-xl border border-border bg-card overflow-hidden">
           <Button
             variant="ghost"
-            onClick={() => setShowSystem(!showSystem)}
             aria-expanded={showSystem}
-            className="w-full justify-between rounded-none px-4 py-3 text-xs font-semibold text-muted-foreground"
             type="button"
             onClick={() => setShowSystem(!showSystem)}
             className="w-full px-4 py-3 text-left flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"

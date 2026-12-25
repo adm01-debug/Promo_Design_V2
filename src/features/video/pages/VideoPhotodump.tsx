@@ -333,9 +333,7 @@ const VideoPhotodump = () => {
                       return (
                         <Button
                           variant="outline"
-                          onClick={() => toggleScenario(scenario.id)}
                           aria-pressed={isSelected}
-                          className={`h-auto gap-2 p-2 border-2 justify-start text-left ${
                             isSelected ? "border-primary bg-primary/10" : "border-border"
                           }`}
                           key={scenario.id}

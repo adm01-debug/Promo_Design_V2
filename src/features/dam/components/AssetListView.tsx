@@ -57,9 +57,6 @@ export function AssetListView({
                   <Button
                     variant="ghost"
                     size="xs"
-                    onClick={onToggleSizeSort}
-                    aria-label="Ordenar por tamanho"
-                    title="Ordenar por tamanho"
                     type="button"
                     onClick={onToggleSizeSort}
                     className="inline-flex items-center gap-1 hover:text-foreground transition-colors"

@@ -555,7 +555,6 @@ const EditorRightPanel = () => {
             <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <Button
-                  key={bm.id}
                   variant="outline"
                   size="xs"
                   onClick={() => setBlendMode(bm.id)}
@@ -646,7 +645,6 @@ const EditorRightPanel = () => {
           <div id="editor-superf-cie" className="grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
               <Button
-                key={preset.id}
                 variant="outline"
                 size="xs"
                 onClick={() => setSurfaceType(preset.id)}
@@ -829,7 +827,6 @@ const EditorRightPanel = () => {
                       ["center", "top-left", "top-right", "bottom-left", "bottom-right"] as const
                     ).map((pos) => (
                       <Button
-                        key={fmt}
                         variant="outline"
                         size="xs"
                         onClick={() => setExportFormat(fmt)}
