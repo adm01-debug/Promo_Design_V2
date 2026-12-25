@@ -590,8 +590,6 @@ export default function BrandGuidelinesPage() {
           <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary" />
           <p className="text-sm">
           <p className="text-sm">
-          <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary" />
-          <p className="text-sm">
             Nenhuma brand guideline salva ainda. Preencha os campos abaixo e clique em
             <span className="font-semibold"> Salvar</span> para criar.
           </p>
