@@ -1,5 +1,4 @@
 import {
-  Layers,
   Image,
   Sparkles,
   History,
@@ -107,3 +106,106 @@ export const rodape = [
   { label: "Auditoria", path: "/audit", icon: ScrollText },
   { label: "Documentação", path: "/docs", icon: BookOpen },
 ];
+
+export interface TrilhaItem {
+  rotulo: string;
+  /** Sem `to` o item é a tela atual, mostrado como texto. */
+  to?: string;
+}
+
+const ALIAS_TRILHA: Record<string, string> = {
+  "/mockup/service-order": "/mockup/service-orders",
+  "/mockup/editor": "/mockup/drafts",
+  "/video/gallery": "/video/inspiration",
+};
+
+/** Nome de um trecho de endereço que não é tela do menu. */
+const ROTULO_TRECHO: Record<string, string> = {
+  brand: "Guia da marca",
+  history: "Histórico",
+  new: "Novo",
+  edit: "Editar",
+  preview: "Preview",
+  collections: "Coleções",
+  trash: "Lixeira",
+  event: "Evento",
+};
+
+function rotuloDoTrecho(seg: string): string {
+  const fixo = ROTULO_TRECHO[seg];
+  if (fixo) return fixo;
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}/i.test(seg)) return "Detalhe";
+  return seg.charAt(0).toUpperCase() + seg.slice(1);
+}
+
+const casaCaminhoTrilha = (pathname: string, path: string) =>
+  pathname === path || (path !== "/" && pathname.startsWith(path + "/"));
+
+/** Item do menu que representa a tela aberta: em caso de empate vence o caminho mais longo. */
+function itemDaTela(pathname: string) {
+  const alvo = ALIAS_TRILHA[pathname] ?? pathname;
+  let melhor: { item: { label: string; path: string }; modulo: (typeof modules)[number] } | null =
+    null;
+  for (const modulo of modules) {
+    for (const item of modulo.children) {
+      if (!casaCaminhoTrilha(alvo, item.path)) continue;
+      if (!melhor || item.path.length > melhor.item.path.length) melhor = { item, modulo };
+    }
+  }
+  return melhor;
+}
+
+/**
+ * Caminho no topo da tela com os mesmos nomes do menu.
+ * Caminho desconhecido devolve lista vazia.
+ */
+export function montarTrilha(pathname: string, nomeCliente?: string | null): TrilhaItem[] {
+  const limpo = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+
+  const rodapeItem = rodape.find((r) => casaCaminhoTrilha(limpo, r.path));
+  if (limpo === "/") return [{ rotulo: "Dashboard" }];
+  if (rodapeItem) {
+    if (limpo === "/audit") return [{ rotulo: rodapeItem.label }];
+    if (limpo.startsWith("/audit/event/"))
+      return [{ rotulo: rodapeItem.label, to: rodapeItem.path }, { rotulo: "Evento" }];
+    return [{ rotulo: rodapeItem.label }];
+  }
+
+  const cliente = limpo.match(/^\/clients\/([^/]+)\/brand(\/history)?$/);
+  if (cliente) {
+    const base = [
+      { rotulo: "Mockup Studio", to: "/mockup/new" },
+      { rotulo: "Clientes", to: "/clients" },
+      { rotulo: nomeCliente || "Cliente" },
+    ];
+    return cliente[2]
+      ? [...base, { rotulo: "Guia da marca", to: `/clients/${cliente[1]}/brand` }, { rotulo: "Histórico" }]
+      : [...base, { rotulo: "Guia da marca" }];
+  }
+
+  if (limpo === "/mockup/service-order")
+    return [
+      { rotulo: "Mockup Studio", to: "/mockup/new" },
+      { rotulo: "Ordens de Serviço", to: "/mockup/service-orders" },
+      { rotulo: "Ordem de Serviço" },
+    ];
+
+  if (limpo === "/mockup/editor")
+    return [
+      { rotulo: "Mockup Studio", to: "/mockup/new" },
+      { rotulo: "Rascunhos", to: "/mockup/drafts" },
+      { rotulo: "Editor" },
+    ];
+
+  const segments = limpo.split("/").filter(Boolean);
+  const achado = itemDaTela(limpo);
+  if (!achado) return [];
+  const { item, modulo } = achado;
+  if (item.path === "/") return [{ rotulo: item.label }];
+  // Telas dentro de uma pasta sem link (ex.: /dam/preview) mostram módulo › pasta › tela.
+  const pasta = segments.slice(1, -1);
+  const itens: TrilhaItem[] = [{ rotulo: modulo.label, to: modulo.path }];
+  pasta.forEach((seg) => itens.push({ rotulo: rotuloDoTrecho(seg) }));
+  itens.push({ rotulo: item.label });
+  return itens;
+}
