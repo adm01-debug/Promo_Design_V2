@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, CheckCircle2, Copy, Eye, Download, Printer, FileDown } from "lucide-react";
+import {
+  ChevronLeft,
+  CheckCircle2,
+  Copy,
+  Eye,
+  Download,
+  Printer,
+  FileDown,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -21,6 +29,8 @@ import {
 interface ServiceOrderTopBarProps {
   osNumber: string;
   editId: string | null;
+  clientName?: string;
+  productName?: string;
   currentStatus: OsStatus;
   setCurrentStatus: (s: OsStatus) => void;
   saved: boolean;
@@ -35,6 +45,8 @@ interface ServiceOrderTopBarProps {
 const ServiceOrderTopBar = ({
   osNumber,
   editId,
+  clientName,
+  productName,
   currentStatus,
   setCurrentStatus,
   saved,
@@ -48,6 +60,8 @@ const ServiceOrderTopBar = ({
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
 
+  const summary = [clientName, productName].filter(Boolean).join(" · ");
+
   const handleCopyOs = () => {
     navigator.clipboard.writeText(osNumber);
     setCopied(true);
@@ -57,7 +71,7 @@ const ServiceOrderTopBar = ({
 
   return (
     <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         <Button
           variant="ghost"
           size="icon"
@@ -66,12 +80,13 @@ const ServiceOrderTopBar = ({
         >
           <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
         </Button>
-        <div>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
-            Ordem de Serviço
+        <div className="min-w-0">
+          <h1 className="truncate font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
+            {editId ? osNumber : "Nova ordem de serviço"}
           </h1>
           <div className="flex items-center gap-2 text-caption text-muted-foreground">
-            <span className="font-mono">{osNumber}</span>
+            {!editId && <span className="font-mono">{osNumber}</span>}
+            {editId && (
             <Button
               variant="ghost"
               size="icon-sm"
@@ -85,7 +100,16 @@ const ServiceOrderTopBar = ({
                 <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}
             </Button>
+            )}
           </div>
+          {editId && summary && (
+            <p
+              className="max-w-xs truncate text-sm text-muted-foreground"
+              title={summary}
+            >
+              {summary}
+            </p>
+          )}
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -97,7 +121,10 @@ const ServiceOrderTopBar = ({
               setSaved(false);
             }}
           >
-            <SelectTrigger className="w-[140px] h-9">
+            <SelectTrigger
+              className={`w-40 h-9 text-sm font-medium ${STATUS_CONFIG[currentStatus].bg} ${STATUS_CONFIG[currentStatus].color}`}
+              aria-label="Situação da OS"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -564,6 +564,8 @@ const ServiceOrder = () => {
         <ServiceOrderTopBar
           osNumber={form.osNumber}
           editId={editId}
+          clientName={form.clientName}
+          productName={form.productName}
           currentStatus={currentStatus}
           setCurrentStatus={(novo) => {
             setCurrentStatus(novo);

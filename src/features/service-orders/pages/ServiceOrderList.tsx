@@ -11,11 +11,12 @@ import {
   Package,
   Calendar,
   ArrowUpDown,
-  CheckCircle2,
   Download,
   X,
   Copy,
   Clock,
+  ArrowRight,
+  XCircle,
 } from "lucide-react";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
@@ -94,6 +95,7 @@ const ServiceOrderList = () => {
   const [dateTo, setDateTo] = useState<Date | undefined>(initial.dateTo);
   const [exporting, setExporting] = useState(false);
   const [pdfProgress, setPdfProgress] = useState<PdfProgress | null>(null);
+  const [cancelTarget, setCancelTarget] = useState<StoredServiceOrder | null>(null);
 
   // Convert local Date -> inclusive day range ISO bounds for the query.
   const { dateFromIso, dateToIso } = useMemo(
@@ -179,6 +181,7 @@ const ServiceOrderList = () => {
   };
 
   const handleChangeStatus = async (id: string, status: OsStatus) => {
+    setCancelTarget(null);
     try {
       await updateStatus(id, status);
       toast.success(`Status atualizado para "${STATUS_CONFIG[status].label}"`);
@@ -645,12 +648,22 @@ const ServiceOrderList = () => {
                                   {nextStatuses.map((s) => (
                                     <DropdownMenuItem
                                       key={s}
-                                      onClick={() => handleChangeStatus(order.id, s)}
+                                      onClick={() =>
+                                        s === "cancelada"
+                                          ? setCancelTarget(order)
+                                          : handleChangeStatus(order.id, s)
+                                      }
                                     >
-                                      <CheckCircle2
-                                        className={`w-4.5 h-4.5 ${STATUS_CONFIG[s].color}`}
-                                      />
-                                      {STATUS_CONFIG[s].label}
+                                      {s === "cancelada" ? (
+                                        <XCircle className="w-4.5 h-4.5 text-destructive" />
+                                      ) : (
+                                        <ArrowRight
+                                          className={`w-4.5 h-4.5 ${STATUS_CONFIG[s].color}`}
+                                        />
+                                      )}
+                                      {s === "cancelada"
+                                        ? "Cancelar OS"
+                                        : `Mudar para ${STATUS_CONFIG[s].label}`}
                                     </DropdownMenuItem>
                                   ))}
                                   <DropdownMenuSeparator />
@@ -724,6 +737,31 @@ const ServiceOrderList = () => {
         title="Gerando PDF consolidado…"
         progress={pdfProgress}
       />
+
+      <AlertDialog
+        open={!!cancelTarget}
+        onOpenChange={(aberto) => !aberto && setCancelTarget(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancelar {cancelTarget?.osNumber}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A ordem sai da produção. Você ainda poderá consultá-la na lista.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() =>
+                cancelTarget && handleChangeStatus(cancelTarget.id, "cancelada")
+              }
+            >
+              Cancelar OS
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
