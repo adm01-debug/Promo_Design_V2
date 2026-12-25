@@ -101,9 +101,7 @@ const MagicUpJobs = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2">
           <ListTodo className="w-4 h-4 text-primary" />
-<PageTitle>
-            Fila de Jobs — Magic Up
-          </PageTitle>
+          <PageTitle>Fila de Jobs — Magic Up</PageTitle>
           <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
             {isError ? "—" : `${filtered.length} de ${jobs.length}`}
           </span>
@@ -140,7 +138,7 @@ const MagicUpJobs = () => {
       {/* Lista */}
       <div className="flex-1 overflow-auto p-4">
         {isLoading && jobs.length === 0 ? (
-          <div className="space-y-3" role="status" aria-busy="true">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4" role="status" aria-busy="true">
             <span className="sr-only">Carregando</span>
             {Array.from({ length: 6 }).map((_, i) => (
               <Skeleton key={i} className="h-28 rounded-lg" />
@@ -170,9 +168,12 @@ const MagicUpJobs = () => {
             />
           )
         ) : (
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
             {filtered.map((job) => (
-              <div key={job.id} className="rounded-xl border border-border bg-card p-4 flex gap-3">
+              <div
+                key={job.id}
+                className="rounded-lg border border-border bg-card p-4 flex gap-4 min-w-0"
+              >
                 <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-2 border border-border flex items-center justify-center">
                   {job.result_image_url && job.result_image_url !== "/placeholder.svg" ? (
                     <img
@@ -191,11 +192,11 @@ const MagicUpJobs = () => {
                       <span className="text-xs font-semibold text-foreground">
                         {styleLabels[job.style] ?? job.style}
                       </span>
-                      {isFinal(job) && job.completed_at && (
-                        <span className="text-caption text-muted-foreground">
-                          {format(new Date(job.completed_at), "dd/MM/yyyy HH:mm")}
-                        </span>
-                      )}
+                      <span className="text-xs text-muted-foreground">
+                        {isFinal(job) && job.completed_at
+                          ? format(new Date(job.completed_at), "dd/MM/yyyy HH:mm")
+                          : `Pedido em ${format(new Date(job.created_at), "dd/MM/yyyy HH:mm")}`}
+                      </span>
                     </div>
                     {!isFinal(job) && (
                       <Button

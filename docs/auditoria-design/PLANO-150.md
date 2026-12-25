@@ -1631,7 +1631,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/jobs a 1366 e 1920 há 2 colunas de cartões e em 1920 o maior retângulo vazio fica abaixo de 30% da área útil; gerações na fila e processando mostram `Pedido em` com data e hora. Comando: `rg -o 'Pedido em' src/features/magic-up/pages/MagicUpJobs.tsx | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E072
-- Status: [ ]
+- Status: [x]
 
 <a id="e099"></a>
 
