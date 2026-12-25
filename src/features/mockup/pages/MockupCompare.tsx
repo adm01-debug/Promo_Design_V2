@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { GitCompareArrows, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
@@ -37,6 +36,12 @@ const MockupCompare = () => {
   const right = drafts.find((d) => d.id === rightId) ?? null;
 
   const selectedIds = useMemo(() => new Set([leftId, rightId]), [leftId, rightId]);
+
+  const escolhas = (leftId ? 1 : 0) + (rightId ? 1 : 0);
+  const candidatos = useMemo(
+    () => drafts.filter((d) => d.id !== leftId && d.id !== rightId).slice(0, 12),
+    [drafts, leftId, rightId],
+  );
 
   const diffRows = useMemo(() => {
     if (!left || !right) return [];
@@ -139,30 +144,30 @@ const MockupCompare = () => {
 
   return (
     <PageContainer variant="largo">
-      <div className="flex items-center gap-2 mb-6">
+      <div className="flex items-center gap-2 mb-1">
         <GitCompareArrows className="w-5 h-5 text-primary" />
-<PageTitle>
-          Comparador de Mockups
-        </PageTitle>
+        <PageTitle>Comparador de Mockups</PageTitle>
       </div>
-      <p className="text-sm text-muted-foreground -mt-3 mb-6">
+      <p className="text-sm text-muted-foreground mb-6">
         Compare duas versões lado a lado para revisão A/B.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <div className="space-y-2">
-          <p id="versao-a" className="text-xs font-semibold text-muted-foreground uppercase">
-            Versão A
-          </p>
-          {selector(leftId, setLeftId, selectedIds)}
+      {drafts.length === 0 ? null : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div className="space-y-2">
+            <p id="versao-a" className="text-xs font-semibold text-muted-foreground uppercase">
+              Versão A
+            </p>
+            {selector(leftId, setLeftId, selectedIds)}
+          </div>
+          <div className="space-y-2">
+            <p id="versao-b" className="text-xs font-semibold text-muted-foreground uppercase">
+              Versão B
+            </p>
+            {selector(rightId, setRightId, selectedIds)}
+          </div>
         </div>
-        <div className="space-y-2">
-          <p id="versao-b" className="text-xs font-semibold text-muted-foreground uppercase">
-            Versão B
-          </p>
-          {selector(rightId, setRightId, selectedIds)}
-        </div>
-      </div>
+      )}
 
       {isError && drafts.length === 0 && (
         <ErrorState
@@ -182,30 +187,17 @@ const MockupCompare = () => {
       ) : (
         !isError &&
         drafts.length === 0 && (
-          <div className="rounded-lg border-2 border-dashed border-border">
-            <EmptyState
-              icon={GitCompareArrows}
-              title="Nenhum mockup salvo ainda"
-              description="Salve pelo menos dois mockups para compará-los aqui."
-              actionLabel="Criar mockup"
-              actionPath="/mockup/new"
-            />
-          </div>
+          <EmptyState
+            icon={LayoutTemplate}
+            title="Nenhum mockup salvo ainda"
+            description="Salve uma versão no editor para comparar aqui."
+            actionLabel="Criar mockup"
+            actionPath="/mockup/new"
+          />
         )
       )}
 
-      {drafts.length === 0 ? null : !left && !right ? (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-lg"
-        >
-          <GitCompareArrows className="w-10 h-10 text-muted-foreground mb-3" />
-          <p className="text-sm text-muted-foreground">
-            Selecione duas versões acima para comparar
-          </p>
-        </motion.div>
-      ) : (
+      {drafts.length === 0 || (!left && !right) ? null : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {[left, right].map((d, i) => (
             <div key={i} className="rounded-xl border border-border bg-card p-4">
@@ -222,10 +214,53 @@ const MockupCompare = () => {
                   </span>
                 )}
               </div>
-              {d ? renderCanvas(d) : null}
+              {d ? (
+                renderCanvas(d)
+              ) : (
+                <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
+                  Escolha a versão {i === 0 ? "A" : "B"} no campo acima ou nas imagens abaixo
+                </div>
+              )}
             </div>
           ))}
         </div>
+      )}
+
+      {escolhas < 2 && candidatos.length > 0 && (
+        <section className="mt-6">
+          <h2 className="text-section font-semibold text-foreground mb-3">Escolha pelas imagens</h2>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
+            {candidatos.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                aria-label={`Comparar ${d.name}`}
+                onClick={() => (leftId ? setRightId(d.id) : setLeftId(d.id))}
+                className="rounded-lg border border-border bg-card overflow-hidden text-left hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {d.thumbnailUrl ? (
+                  <img
+                    src={d.thumbnailUrl}
+                    alt=""
+                    className="aspect-video w-full object-contain bg-muted"
+                  />
+                ) : (
+                  <div className="flex aspect-video w-full items-center justify-center bg-muted">
+                    <LayoutTemplate className="h-8 w-8 text-muted-foreground" aria-hidden="true" />
+                  </div>
+                )}
+                <div className="px-3 py-2">
+                  <p className="truncate text-sm text-foreground" title={d.name}>
+                    {d.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {format(new Date(d.updatedAt), "dd/MM/yyyy")}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
       )}
 
       {left && right && diffRows.length > 0 && (
