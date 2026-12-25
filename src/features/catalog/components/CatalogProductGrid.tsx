@@ -54,12 +54,15 @@ const CatalogProductGrid = ({
         aria-busy="true"
       >
         <span className="sr-only">Carregando</span>
-        <Skeleton key={i} className="h-40 rounded-lg" />
-        <Skeleton key={i} className="h-40 rounded-lg" />
-        <Skeleton key={i} className="h-40 rounded-lg" />
-        <Skeleton key={i} className="h-40 rounded-lg" />
-        <Skeleton key={i} className="h-40 rounded-lg" />
-        <Skeleton key={i} className="h-40 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
+        <Skeleton key={i} className="h-32 rounded-lg" />
       </div>
     );
   }

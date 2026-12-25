@@ -25,9 +25,16 @@ const MagicUpResultsGrid = ({
 }: MagicUpResultsGridProps) => {
   if (jobsLoading) {
     return (
-      <div className="flex flex-col items-center justify-center h-full">
-        <Spinner size="lg" className="text-primary mb-3" />
-        <p className="text-xs text-muted-foreground">Carregando gerações…</p>
+      <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full" role="status" aria-busy="true">
+        <span className="sr-only">Carregando gerações</span>
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
+        <Skeleton key={i} className="aspect-square rounded-lg" />
       </div>
     );
   }
