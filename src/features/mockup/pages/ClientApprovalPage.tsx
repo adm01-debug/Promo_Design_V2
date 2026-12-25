@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
+import ErrorState from "@/components/ErrorState";
 import { Check, X, Loader2, Clock, ShieldCheck, Package, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,7 +45,7 @@ const TOKEN_RE = /^[0-9a-f]{48}$/;
 function useApprovalLookup(token: string | undefined) {
   const [state, setState] = useState<{
     loading: boolean;
-    error: string | null;
+    error: "invalido" | "falha" | null;
     data: ApprovalSnapshot | null;
   }>({ loading: true, error: null, data: null });
 
@@ -218,12 +219,21 @@ const ClientApprovalPage = () => {
           </div>
         )}
 
-        {error && (
-          <div className="text-center py-20">
-            <div className="text-3xl mb-3">🔗</div>
-            <h2 className="text-section font-semibold text-foreground mb-1">{error}</h2>
-            <p className="text-sm text-muted-foreground">Peça ao remetente um link novo.</p>
-          </div>
+        {error === "falha" && (
+          <ErrorState
+            size="page"
+            retrySize="lg"
+            title="Não foi possível abrir o mockup"
+            onRetry={() => void reload()}
+          />
+        )}
+
+        {error === "invalido" && (
+          <ErrorState
+            size="page"
+            title="Link inválido ou expirado"
+            description="Peça um link novo a quem enviou este mockup."
+          />
         )}
 
         {!loading && !error && !data && (
