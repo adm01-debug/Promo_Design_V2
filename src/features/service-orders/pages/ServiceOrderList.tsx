@@ -96,6 +96,7 @@ const ServiceOrderList = () => {
   const [dateTo, setDateTo] = useState<Date | undefined>(initial.dateTo);
   const [exporting, setExporting] = useState(false);
   const [pdfProgress, setPdfProgress] = useState<PdfProgress | null>(null);
+  const [cancelTarget, setCancelTarget] = useState<StoredServiceOrder | null>(null);
 
   // Convert local Date -> inclusive day range ISO bounds for the query.
   const { dateFromIso, dateToIso } = useMemo(
@@ -189,8 +190,6 @@ const ServiceOrderList = () => {
       toast.error(mensagemErro(err, "mudar a situação"));
     }
   };
-
-  const [cancelTarget, setCancelTarget] = useState<StoredServiceOrder | null>(null);
 
   const handleDelete = async (id: string) => {
     try {
@@ -739,6 +738,31 @@ const ServiceOrderList = () => {
         title="Gerando PDF consolidado…"
         progress={pdfProgress}
       />
+
+      <AlertDialog
+        open={!!cancelTarget}
+        onOpenChange={(aberto) => !aberto && setCancelTarget(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancelar {cancelTarget?.osNumber}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A ordem sai da produção. Você ainda poderá consultá-la na lista.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() =>
+                cancelTarget && handleChangeStatus(cancelTarget.id, "cancelada")
+              }
+            >
+              Cancelar OS
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
