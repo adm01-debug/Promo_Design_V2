@@ -1647,7 +1647,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/history a 1366x768 o primeiro vídeo começa a 300 px ou menos; em 1920 as margens esquerda e direita são iguais; com 0 vídeos o cartão da semana mostra Sem dados e com 1 vídeo de hoje só a última barra cresce; cada fatia tem nome e quantidade visíveis. Comando: `rg -o '\[30, 45, 25, 60, 40, 55, 35\]' src/features/video/pages/VideoHistory.tsx | wc -l` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E037, E068, E069
-- Status: [ ]
+- Status: [x]
 
 <a id="e100"></a>
 
