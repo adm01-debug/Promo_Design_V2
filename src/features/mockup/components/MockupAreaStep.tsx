@@ -219,29 +219,6 @@ const MockupAreaStep = ({
               };
               onSelectTemplate(t.id, area);
             }}
-            aria-pressed={selectedTemplate === t.id}
-            className={`h-auto flex-col items-stretch p-3 rounded-xl border-2 text-left ${
-              selectedTemplate === t.id ? "border-primary bg-primary/10" : "border-border"
-            }`}
-            key={t.id}
-            onClick={() => {
-              const area: DbPrintAreaTechnique = {
-                id: `tpl-${t.id}`,
-                product_id: selectedProduct.id,
-                tabela_preco_id: "",
-                max_width: t.area.w / 2,
-                max_height: t.area.h / 2,
-                is_curved: false,
-                shape: "rectangle",
-                location_code: t.id.toUpperCase(),
-                location_name: t.name,
-                location_order: 1,
-                gravacao_largura_max: t.area.w / 2,
-                gravacao_altura_max: t.area.h / 2,
-                is_active: true,
-              };
-              onSelectTemplate(t.id, area);
-            }}
             className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               selectedTemplate === t.id
                 ? "border-primary bg-primary/10"
