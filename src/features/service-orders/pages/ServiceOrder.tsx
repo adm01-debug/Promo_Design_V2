@@ -386,10 +386,10 @@ const ServiceOrder = () => {
   );
 
   const mostrarErros = useCallback((validationErrors: ValidationErrors) => {
-    setErrors(validationErrors);
     const faltando = ORDEM_CAMPOS.filter(([campo]) => validationErrors[campo]);
     const n = Object.keys(validationErrors).length;
     toast.error(n === 1 ? "Falta 1 campo obrigatório" : `Faltam ${n} campos obrigatórios`);
+    setErrors(validationErrors);
     const alvoId = faltando[0]?.[1];
     if (!alvoId) return;
     requestAnimationFrame(() => {
@@ -437,7 +437,7 @@ const ServiceOrder = () => {
   );
 
   const getValidatedPdfBlob = useCallback(
-    (actionLabel: "visualizar" | "gerar") => {
+    (_actionLabel: "visualizar" | "gerar") => {
       const validationErrors = validateForm(form);
       if (Object.keys(validationErrors).length > 0) {
         mostrarErros(validationErrors);
@@ -497,7 +497,7 @@ const ServiceOrder = () => {
       URL.revokeObjectURL(url);
       toast.error("Habilite popups para imprimir a OS");
     }
-  }, [form, artResolvedForm]);
+  }, [form, artResolvedForm, mostrarErros]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
