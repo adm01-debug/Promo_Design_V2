@@ -24,6 +24,7 @@ import { usePollingMetrics } from "@/hooks/use-visibility-polling";
 import { useAuth } from "@/hooks/use-auth";
 import { useMfa } from "@/hooks/use-mfa";
 import { Input } from "@/components/ui/input";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -49,6 +50,7 @@ function DiagnosticsPanel() {
     ErrorLogger.getRecentErrors(),
   );
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [confirmarLimpeza, setConfirmarLimpeza] = useState(false);
 
   const refresh = () => setEntries(ErrorLogger.getRecentErrors());
 
@@ -68,6 +70,18 @@ function DiagnosticsPanel() {
   };
 
   return (
+    <>
+      <ConfirmDialog
+        open={confirmarLimpeza}
+        onOpenChange={setConfirmarLimpeza}
+        title={`Limpar ${entries.length} ${entries.length === 1 ? "registro" : "registros"} de diagnóstico?`}
+        confirmLabel="Limpar"
+        variant="destructive"
+        onConfirm={() => {
+          setConfirmarLimpeza(false);
+          clear();
+        }}
+      />
     <section className="bg-card rounded-xl border border-border p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
@@ -106,7 +120,7 @@ function DiagnosticsPanel() {
           <Button
             variant="ghost"
             size="sm"
-            onClick={clear}
+            onClick={() => setConfirmarLimpeza(true)}
             disabled={entries.length === 0}
             className="text-xs text-destructive"
           >
@@ -170,6 +184,7 @@ function DiagnosticsPanel() {
         </div>
       )}
     </section>
+    </>
   );
 }
 const stateLabels: Record<string, { label: string; color: string }> = {

@@ -22,6 +22,7 @@ import type { Placement } from "@/features/mockup/hooks/use-mockup-editor-state"
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
 import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-approval";
 
@@ -90,6 +91,7 @@ const ClientApprovalPage = () => {
   const { loading, error, data, reload } = useApprovalLookup(token);
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState<"approved" | "rejected" | null>(null);
+  const [confirmar, setConfirmar] = useState<"approved" | "rejected" | null>(null);
   const [zoom, setZoom] = useState(100);
   const [warpUrl, setWarpUrl] = useState<string | null>(null);
 
@@ -422,7 +424,7 @@ const ClientApprovalPage = () => {
                 <Button
                   variant="destructive"
                   className="flex-1"
-                  onClick={() => handleDecide("rejected")}
+                  onClick={() => setConfirmar("rejected")}
                   disabled={!!submitting}
                 >
                   <X className="w-4 h-4 " aria-hidden="true" />
@@ -431,7 +433,7 @@ const ClientApprovalPage = () => {
                 <Button
                   variant="success"
                   className="flex-1"
-                  onClick={() => handleDecide("approved")}
+                  onClick={() => setConfirmar("approved")}
                   disabled={!!submitting}
                 >
                   <Check className="w-4 h-4 " aria-hidden="true" />
@@ -441,6 +443,25 @@ const ClientApprovalPage = () => {
             </div>
           </>
         )}
+      <ConfirmDialog
+        open={confirmar !== null}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmar(null);
+        }}
+        title={confirmar === "approved" ? "Confirmar aprovação?" : "Confirmar rejeição?"}
+        description={confirmar === "rejected" && !note.trim()
+          ? "Você não escreveu o que precisa mudar. Depois de enviar, a resposta não pode ser alterada."
+          : "Depois de enviar, a resposta não pode ser alterada."
+        }
+        confirmLabel={confirmar === "approved" ? "Aprovar" : "Rejeitar"}
+        variant={confirmar === "approved" ? "success" : "destructive"}
+        loading={!!submitting}
+        onConfirm={() => {
+          const decisao = confirmar;
+          setConfirmar(null);
+          if (decisao) void handleDecide(decisao);
+        }}
+      />
       </motion.div>
     </div>
   );
