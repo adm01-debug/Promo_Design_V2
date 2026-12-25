@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { ErroAviso } from "@/lib/mensagem-erro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -81,7 +82,7 @@ export function useVideoGeneration() {
       // Sem provedor a edge responde 503 com o motivo no corpo: ele fica em
       // `error.context`, então precisa ser lido (o supabase-js só expõe
       // "non-2xx status code" em `error.message`).
-      if (error) throw new Error(await edgeErrorMessage(error, "Falha ao enfileirar o vídeo."));
+      if (error) throw new ErroAviso(await edgeErrorMessage(error, "Falha ao enfileirar o vídeo."));
       if (!data?.job) throw new Error(errorMessage(data ?? null, "Falha ao enfileirar o vídeo."));
       return data;
     },
@@ -110,7 +111,7 @@ export function useVideoGeneration() {
       const { data, error } = await supabase.functions.invoke<EdgeResponse>("video-generate", {
         body: { action: "status", videoId: jobId },
       });
-      if (error) throw new Error(await edgeErrorMessage(error, "Falha ao consultar o vídeo."));
+      if (error) throw new ErroAviso(await edgeErrorMessage(error, "Falha ao consultar o vídeo."));
       setAttempt((a) => a + 1);
       return (data?.job as VideoJob | null) ?? null;
     },
@@ -128,7 +129,7 @@ export function useVideoGeneration() {
         body: { action: "cancel", videoId: id },
       });
       if (error) {
-        throw new Error(await edgeErrorMessage(error, "Falha ao cancelar a geração."));
+        throw new ErroAviso(await edgeErrorMessage(error, "Falha ao cancelar a geração."));
       }
       return data;
     },

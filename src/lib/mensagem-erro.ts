@@ -38,4 +38,3 @@ export function mensagemErro(erro: unknown, acao: string): string {
 
   return "Não foi possível " + acao + ". Tente novamente.";
 }
-
