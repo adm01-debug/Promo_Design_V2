@@ -122,7 +122,7 @@ const DashboardAnalyticsPage = () => {
   }));
 
   return (
-    <div className="container mx-auto max-w-5xl py-8 px-4 sm:px-6 space-y-8">
+    <PageContainer variant="largo" className="space-y-8">
       {header}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -216,7 +216,8 @@ const DashboardAnalyticsPage = () => {
             )}
           </CardContent>
         </Card>
-      </PageContainer>
+      </div>
+    </PageContainer>
   );
 };
 
