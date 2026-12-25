@@ -200,7 +200,8 @@ const MockupDrafts = () => {
   variant="ghost"
                         variant="ghost"
                         size="icon-sm"
-                        className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive"
+                        variant="ghost"
+className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                         aria-label={`Excluir rascunho ${draft.name}`}
                         title="Excluir rascunho"
                         onClick={() => setDeleteId(draft.id)}

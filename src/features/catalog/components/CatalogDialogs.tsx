@@ -202,7 +202,8 @@ export const CategoryDialog = ({
   variant="ghost"
                     variant="ghost"
                     size="icon-sm"
-                    className="text-destructive hover:bg-destructive/10 hover:text-destructive text-destructive"
+                    variant="ghost"
+className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                     aria-label={`Excluir categoria ${c.name}`}
                   >
                     <Trash2 className="w-4.5 h-4.5" />

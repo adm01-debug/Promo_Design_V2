@@ -207,7 +207,8 @@ const MockupTemplates = () => {
   variant="ghost"
                       variant="ghost"
                       size="xs"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1 text-destructive"
+                      variant="ghost"
+className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       onClick={(e) => {
                         e.stopPropagation();
                         setDeleteId(t.id);
