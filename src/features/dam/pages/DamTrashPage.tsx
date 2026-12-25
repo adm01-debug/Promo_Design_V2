@@ -139,14 +139,9 @@ export default function DamTrashPage() {
           aria-busy="true"
         >
           <span className="sr-only">Carregando arquivos</span>
-          <Skeleton key={i} className="aspect-square rounded-lg" />
-          <Skeleton key={i} className="aspect-square rounded-lg" />
-          <Skeleton key={i} className="aspect-square rounded-lg" />
-          <Skeleton key={i} className="aspect-square rounded-lg" />
-          <Skeleton key={i} className="aspect-square rounded-lg" />
-          <Skeleton key={i} className="aspect-square rounded-lg" />
-          <Skeleton key={i} className="aspect-square rounded-lg" />
-          <Skeleton key={i} className="aspect-square rounded-lg" />
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-square rounded-lg" />
+          ))}
         </div>
       ) : isError && assets.length === 0 ? (
         <ErrorState

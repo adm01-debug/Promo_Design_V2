@@ -220,12 +220,9 @@ const MagicUpStyles = () => {
             aria-busy="true"
           >
             <span className="sr-only">Carregando</span>
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
-            <Skeleton key={i} className="h-36 rounded-lg" />
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-36 rounded-lg" />
+            ))}
           </div>
         ) : isError ? (
           <ErrorState title="Não foi possível carregar os estilos" onRetry={() => void refetch()} />

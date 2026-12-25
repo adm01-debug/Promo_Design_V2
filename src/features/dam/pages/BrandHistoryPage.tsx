@@ -109,12 +109,9 @@ export default function BrandHistoryPage() {
     return (
       <div className="space-y-3" role="status" aria-busy="true">
         <span className="sr-only">Carregando</span>
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
-        <Skeleton key={i} className="h-16 rounded-lg" />
+        {Array.from({ length: 6 }).map((_, i) => (
+          <Skeleton key={i} className="h-16 rounded-lg" />
+        ))}
       </div>
     );
   }

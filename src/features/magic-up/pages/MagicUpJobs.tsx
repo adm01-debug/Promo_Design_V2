@@ -140,12 +140,9 @@ const MagicUpJobs = () => {
         {isLoading && jobs.length === 0 ? (
           <div className="space-y-3" role="status" aria-busy="true">
             <span className="sr-only">Carregando</span>
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
-            <Skeleton key={i} className="h-28 rounded-lg" />
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-28 rounded-lg" />
+            ))}
           </div>
         ) : isError ? (
           <ErrorState

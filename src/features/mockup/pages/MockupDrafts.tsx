@@ -84,14 +84,9 @@ const MockupDrafts = () => {
           aria-busy="true"
         >
           <span className="sr-only">Carregando</span>
-          <Skeleton key={i} className="aspect-video rounded-lg" />
-          <Skeleton key={i} className="aspect-video rounded-lg" />
-          <Skeleton key={i} className="aspect-video rounded-lg" />
-          <Skeleton key={i} className="aspect-video rounded-lg" />
-          <Skeleton key={i} className="aspect-video rounded-lg" />
-          <Skeleton key={i} className="aspect-video rounded-lg" />
-          <Skeleton key={i} className="aspect-video rounded-lg" />
-          <Skeleton key={i} className="aspect-video rounded-lg" />
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-video rounded-lg" />
+          ))}
         </div>
       ) : isError && drafts.length === 0 ? (
         <ErrorState

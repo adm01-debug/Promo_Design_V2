@@ -278,12 +278,9 @@ const MagicUpPrompts = () => {
       {isLoading && prompts.length === 0 ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" role="status" aria-busy="true">
           <span className="sr-only">Carregando</span>
-          <Skeleton key={i} className="h-36 rounded-lg" />
-          <Skeleton key={i} className="h-36 rounded-lg" />
-          <Skeleton key={i} className="h-36 rounded-lg" />
-          <Skeleton key={i} className="h-36 rounded-lg" />
-          <Skeleton key={i} className="h-36 rounded-lg" />
-          <Skeleton key={i} className="h-36 rounded-lg" />
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-36 rounded-lg" />
+          ))}
         </div>
       ) : filtered.length === 0 ? (
         <EmptyState

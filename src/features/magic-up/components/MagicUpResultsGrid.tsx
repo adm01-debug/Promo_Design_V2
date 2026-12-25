@@ -28,14 +28,9 @@ const MagicUpResultsGrid = ({
     return (
       <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full" role="status" aria-busy="true">
         <span className="sr-only">Carregando gerações</span>
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
-        <Skeleton key={i} className="aspect-square rounded-lg" />
+        {Array.from({ length: 8 }).map((_, i) => (
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+        ))}
       </div>
     );
   }
