@@ -204,7 +204,6 @@ const MockupTemplates = () => {
                       <Copy className="w-4 h-4 shrink-0" /> Clonar
                     </Button>
                     <Button
-  variant="ghost"
                       variant="ghost"
                       size="xs"
                       variant="ghost"

@@ -395,6 +395,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           size="icon-sm"
                           variant="ghost"
                           variant="ghost"
+variant="ghost"
 className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                           onClick={() => setConfirmDeleteId(s.id)}
                           aria-label="Excluir"

@@ -201,6 +201,7 @@ const MockupDrafts = () => {
                         variant="ghost"
                         size="icon-sm"
                         variant="ghost"
+variant="ghost"
 className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                         aria-label={`Excluir rascunho ${draft.name}`}
                         title="Excluir rascunho"
