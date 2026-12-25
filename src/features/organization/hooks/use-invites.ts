@@ -85,7 +85,7 @@ export function useOrganizationInvites(organizationId: string | null) {
       toast.success("Convite enviado com sucesso!");
     },
     onError: (err) => {
-      toast.error(mensagemErro(error, "enviar o convite"));
+      toast.error(mensagemErro(err, "enviar o convite"));
     },
   });
 

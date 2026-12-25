@@ -174,7 +174,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(err, "favoritar o personagem")),
+    onError: (err) => toast.error(mensagemErro(err, "favoritar o personagem")),
   });
 
   const characters = query.data ?? [];

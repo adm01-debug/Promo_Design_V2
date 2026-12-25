@@ -63,7 +63,6 @@ function useShareLookup(token: string | undefined) {
         return;
       }
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
         setState({ loading: false, error: "falha", data: null });
         return;
       }

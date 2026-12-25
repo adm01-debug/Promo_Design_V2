@@ -98,7 +98,7 @@ export function useVideoGeneration() {
         toast.success("Vídeo enfileirado para geração.");
       }
     },
-    onError: (e: Error) => toast.error(mensagemErro(err, "gerar o vídeo")),
+    onError: (err) => toast.error(mensagemErro(err, "gerar o vídeo")),
   });
 
   const jobQuery = useQuery({
@@ -138,7 +138,7 @@ export function useVideoGeneration() {
       queryClient.invalidateQueries({ queryKey: ["video-job", jobId] });
       toast.success("Geração cancelada.");
     },
-    onError: (e: Error) => toast.error(mensagemErro(err, "gerar o vídeo")),
+    onError: (err) => toast.error(mensagemErro(err, "gerar o vídeo")),
   });
 
   const job = jobQuery.data ?? null;
