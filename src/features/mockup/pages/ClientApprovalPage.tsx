@@ -53,19 +53,19 @@ function useApprovalLookup(token: string | undefined) {
 
   const reload = useCallback(async () => {
     if (!token || !TOKEN_RE.test(token)) {
-      setState({ loading: false, error: "Link inválido", data: null });
+      setState({ loading: false, error: "invalido", data: null });
       return;
     }
     setState({ loading: true, error: null, data: null });
     try {
       const res = await fetch(`${EDGE_URL}?token=${encodeURIComponent(token)}`);
       if (res.status === 404) {
-        setState({ loading: false, error: "Link inválido ou expirado", data: null });
+        setState({ loading: false, error: "invalido", data: null });
         return;
       }
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        setState({ loading: false, error: body.error ?? "Erro ao carregar aprovação", data: null });
+        setState({ loading: false, error: "falha", data: null });
         return;
       }
       const body = await res.json();
@@ -73,7 +73,7 @@ function useApprovalLookup(token: string | undefined) {
     } catch {
       setState({
         loading: false,
-        error: "Erro de conexão. Verifique sua internet e tente novamente.",
+        error: "falha",
         data: null,
       });
     }
