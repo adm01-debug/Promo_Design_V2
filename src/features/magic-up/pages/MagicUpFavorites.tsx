@@ -11,6 +11,7 @@ import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryD
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SearchField } from "@/components/SearchField";
+import { PageTitle } from "../../../components/PageHeader";
 
 const MagicUpFavorites = () => {
   const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
@@ -70,9 +71,9 @@ const MagicUpFavorites = () => {
         <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
           <div className="flex items-center gap-2">
             <Heart className="w-4 h-4 text-primary fill-current" />
-            <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
               Favoritos Magic Up
-            </h1>
+            </PageTitle>
             <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
               {filtered.length} de {favCount}
             </span>

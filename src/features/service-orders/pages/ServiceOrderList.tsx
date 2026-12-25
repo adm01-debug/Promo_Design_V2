@@ -70,6 +70,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { FilterChip } from "@/components/FilterChip";
 import { Label } from "@/components/ui/label";
+import { PageTitle } from "../../../components/PageHeader";
 
 const PAGE_SIZE = 20;
 
@@ -344,9 +345,9 @@ const ServiceOrderList = () => {
       <div className="lg:sticky lg:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-2">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <div>
-            <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
+<PageTitle>
               Ordens de Serviço
-            </h1>
+            </PageTitle>
             <p className="text-xs text-muted-foreground">
               {isLoading || loadingTotal
                 ? "Carregando ordens…"

@@ -39,6 +39,7 @@ import {
 import { chartLegend, chartTick } from "@/lib/chart-theme";
 import { StatCard } from "@/components/StatCard";
 import type { LucideIcon } from "lucide-react";
+import { PageTitle } from "../../../components/PageHeader";
 
 const STATUS_CHART_COLORS: Record<OsStatus, string> = {
   aberta: "hsl(var(--status-aberta))",
@@ -104,10 +105,10 @@ const ServiceOrderDashboard = () => {
   const header = (
     <div className="px-6 pt-6 pb-2 flex items-center justify-between">
       <div>
-        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground flex items-center gap-2">
+<PageTitle>
           <BarChart3 className="w-5 h-5 text-primary" />
           Dashboard — Ordens de Serviço
-        </h1>
+        </PageTitle>
         {!semDados && (
           <p className="text-xs text-muted-foreground mt-1">
             {isLoading

@@ -47,6 +47,8 @@ import { useAuditFilters } from "../hooks/use-audit-filters";
 import { useAuditShortcuts } from "../hooks/use-audit-shortcuts";
 import { useAuditExport } from "../hooks/use-audit-export";
 import { Spinner } from "@/components/ui/spinner";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -182,12 +184,12 @@ const AuditLogPage = () => {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-4">
+    <PageContainer variant="largo">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground flex items-center gap-2">
+<PageTitle>
             <ScrollText className="w-5 h-5" /> Trilha de auditoria
-          </h1>
+          </PageTitle>
           <p className="text-muted-foreground">
             Consulte todas as ações da sua organização com filtros avançados.
           </p>
@@ -442,7 +444,7 @@ const AuditLogPage = () => {
           prefill={filterState}
         />
       )}
-    </div>
+    </PageContainer>
   );
 };
 

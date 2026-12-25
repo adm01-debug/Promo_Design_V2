@@ -14,6 +14,7 @@ import ErrorState from "@/components/ErrorState";
 import { Textarea } from "@/components/ui/textarea";
 import { FilterChip } from "@/components/FilterChip";
 import { buildSmartPrompt } from "@/features/magic-up/lib/prompt-builder";
+import { PageTitle } from "../../../components/PageHeader";
 
 const MagicUpGenerate = () => {
   const [prompt, setPrompt] = useState("");
@@ -146,9 +147,9 @@ const MagicUpGenerate = () => {
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <div className="h-12 bg-surface-1 border-b border-border flex items-center px-4 md:px-6 shrink-0">
         <Sparkles className="w-4 h-4 text-primary " />
-        <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
           Magic Up — Gerador de Imagens IA
-        </h1>
+        </PageTitle>
       </div>
 
       <div className="flex-1 flex overflow-hidden">

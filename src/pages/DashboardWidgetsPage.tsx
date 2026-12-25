@@ -17,6 +17,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useWidgetLayout, type WidgetId } from "@/hooks/use-widget-layout";
+import { PageTitle } from "../components/PageHeader";
+import PageContainer from "../components/PageContainer";
 
 const WIDGET_META: Record<WidgetId, { label: string; description: string; icon: React.ReactNode }> =
   {
@@ -89,11 +91,11 @@ const DashboardWidgetsPage = () => {
   }, [replaceHidden]);
 
   return (
-    <div className="container mx-auto max-w-3xl py-6 sm:py-10 px-4 sm:px-6">
+    <PageContainer variant="leitura">
       <header className="mb-8">
-        <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground tracking-tight">
+<PageTitle>
           Widgets do Dashboard
-        </h1>
+        </PageTitle>
         <p className="text-muted-foreground mt-2">
           Escolha quais widgets aparecem no seu dashboard e a ordem em que são exibidos.
         </p>
@@ -181,7 +183,7 @@ const DashboardWidgetsPage = () => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };
 

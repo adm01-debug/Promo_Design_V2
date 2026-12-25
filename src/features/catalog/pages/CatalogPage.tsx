@@ -16,6 +16,8 @@ import CatalogProductGrid from "@/features/catalog/components/CatalogProductGrid
 import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components/CatalogDialogs";
 import { SearchField } from "@/components/SearchField";
 import { ResultsPagination } from "@/components/ResultsPagination";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 
@@ -149,7 +151,7 @@ const CatalogPage = () => {
   };
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto p-4 md:p-6 md:pb-20 space-y-6">
+    <PageContainer variant="largo">
       <CatalogAnalytics products={products} categories={categories} />
 
       <motion.div
@@ -158,10 +160,10 @@ const CatalogPage = () => {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-title font-semibold flex items-center gap-2">
+<PageTitle>
             <Package className="w-6 h-6 text-primary" />
             Catálogo de Produtos
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground mt-1">
             {isLoading ? (
               "Carregando…"
@@ -266,7 +268,7 @@ const CatalogPage = () => {
         onDeleteCategory={handleDeleteCategory}
         isAdding={addCategory.isPending}
       />
-    </div>
+    </PageContainer>
   );
 };
 

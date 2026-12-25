@@ -20,6 +20,7 @@ import { renderPhotodumpScene } from "@/features/video/lib/photodump-scenes";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { PageTitle } from "../../../components/PageHeader";
 
 const SCENARIOS = [
   {
@@ -133,9 +134,9 @@ const VideoPhotodump = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-3">
           <Camera className="w-4 h-4 text-accent" />
-          <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
             Product Photodump
-          </h1>
+          </PageTitle>
           <span className="hidden sm:inline text-muted-foreground bg-surface-2 px-2 .5 rounded border border-border">
             Cenas Diferentes, Mesmo Produto
           </span>

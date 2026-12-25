@@ -20,6 +20,7 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { Skeleton } from "@/components/ui/skeleton";
 import ErrorState from "@/components/ErrorState";
+import { PageTitle } from "../../../components/PageHeader";
 
 const TRAIT_OPTIONS = [
   "Sorridente",
@@ -190,9 +191,9 @@ const CharacterStudio = () => {
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
           <User className="w-5 h-5 text-primary" />
-          <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
             Character Studio
-          </h1>
+          </PageTitle>
           <span className="text-muted-foreground bg-primary/10 sm:px-2 .5 rounded">Soul ID</span>
         </div>
         <div className="flex items-center gap-2">

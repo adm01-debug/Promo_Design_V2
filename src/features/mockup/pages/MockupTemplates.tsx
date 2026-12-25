@@ -21,6 +21,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
 
 /** Templates de mockup salvos — reuso de configurações/arte pronta. */
 const MockupTemplates = () => {
@@ -74,12 +76,12 @@ const MockupTemplates = () => {
   };
 
   return (
-    <div className="p-6">
+    <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground flex items-center gap-2">
+<PageTitle>
             <LayoutTemplate className="w-5 h-5 text-primary" /> Templates de Mockup
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             Reuse configurações e artes prontas para novos pedidos
           </p>
@@ -247,7 +249,7 @@ const MockupTemplates = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </PageContainer>
   );
 };
 

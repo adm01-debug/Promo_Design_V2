@@ -48,6 +48,8 @@ import {
   WIDGET_RENDERERS,
   type WidgetProps,
 } from "@/features/dashboard";
+import { PageTitle } from "../components/PageHeader";
+import PageContainer from "../components/PageContainer";
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -257,7 +259,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-6xl">
+    <PageContainer variant="largo">
       {noOrg && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -321,7 +323,7 @@ const Dashboard = () => {
               ))}
             </div>
           )}
-          <h1 className="text-xl sm:text-2xl font-semibold text-foreground flex flex-wrap items-center gap-2">
+<PageTitle>
             <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               {greeting}
               {firstName ? "," : "!"}
@@ -344,7 +346,7 @@ const Dashboard = () => {
             >
               👋
             </motion.span>
-          </h1>
+          </PageTitle>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Sistema de Criação para o Time de Artes
           </p>
@@ -443,7 +445,7 @@ const Dashboard = () => {
           </div>
         </SortableContext>
       </DndContext>
-    </div>
+    </PageContainer>
   );
 };
 
