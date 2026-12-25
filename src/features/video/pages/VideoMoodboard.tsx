@@ -140,6 +140,13 @@ const VideoMoodboard = () => {
   };
 
   const isComplete = selectedTone && selectedMood && selectedScenes.length > 0;
+  const falta = [
+    !selectedTone && "o tom",
+    !selectedMood && "a paleta de cores",
+    selectedScenes.length === 0 && "um cenário",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
@@ -154,9 +161,25 @@ const VideoMoodboard = () => {
             Inspirado no Higgsfield
           </span>
         </div>
-        <Button size="sm" className="text-xs gap-2" disabled={!isComplete} onClick={handleApply}>
-          Aplicar ao Vídeo <ArrowRight className="w-4.5 h-4.5" />
-        </Button>
+        <div className="flex items-center gap-2">
+          {!isComplete && (
+            <span
+              className="text-caption text-muted-foreground hidden lg:inline"
+              aria-hidden="true"
+            >
+              Falta escolher: {falta}.
+            </span>
+          )}
+          <Button
+            size="sm"
+            className="text-xs gap-2"
+            disabled={!isComplete}
+            onClick={handleApply}
+            aria-describedby={!isComplete ? "motivo-moodboard" : undefined}
+          >
+            Aplicar ao Vídeo <ArrowRight className="w-4.5 h-4.5" />
+          </Button>
+        </div>
       </div>
 
       <div className="flex-1 overflow-auto">
@@ -524,8 +547,22 @@ const VideoMoodboard = () => {
           </motion.section>
 
           {/* Action */}
-          <div className="flex items-center justify-center pb-8">
-            <Button size="lg" className="gap-2 px-8" disabled={!isComplete} onClick={handleApply}>
+          <div className="flex flex-col items-center justify-center pb-8">
+            {!isComplete && (
+              <p
+                id="motivo-moodboard"
+                className="text-caption text-muted-foreground text-center mb-2"
+              >
+                Falta escolher: {falta}.
+              </p>
+            )}
+            <Button
+              size="lg"
+              className="gap-2 px-8"
+              disabled={!isComplete}
+              onClick={handleApply}
+              aria-describedby={!isComplete ? "motivo-moodboard" : undefined}
+            >
               <Sparkles className="w-4 h-4 shrink-0" />
               Aplicar Moodboard e Criar Vídeo
             </Button>
