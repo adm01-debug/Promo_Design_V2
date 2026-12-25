@@ -33,7 +33,7 @@ export function OsWebhookQueueTab() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [eventFilter, setEventFilter] = useState<EventFilter>("all");
 
-  const { data, isLoading, isError, error, refetch, isFetching } = useOsWebhookQueue({
+  const { data, isLoading, isError, refetch, isFetching } = useOsWebhookQueue({
     status: statusFilter,
     event: eventFilter,
   });

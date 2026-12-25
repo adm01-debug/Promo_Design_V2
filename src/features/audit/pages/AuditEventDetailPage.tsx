@@ -192,7 +192,6 @@ const AuditEventDetailPage = () => {
     );
   }
 
-
   return (
     <div className="container mx-auto p-6 space-y-4">
       <div className="flex items-start justify-between gap-4 flex-wrap">

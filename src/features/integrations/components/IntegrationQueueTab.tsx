@@ -71,7 +71,7 @@ export function IntegrationQueueTab() {
   const { can } = useOrganizations();
   const canManageMap = can(["owner", "admin"]);
 
-  const { data, isLoading, isError, error, refetch, isFetching } = useIntegrationQueue({
+  const { data, isLoading, isError, refetch, isFetching } = useIntegrationQueue({
     status: statusFilter,
     destination: destinationFilter,
   });
@@ -293,15 +293,10 @@ export function IntegrationQueueTab() {
               <Skeleton className="h-8 w-full" />
             </div>
           ) : techniqueMap.isError ? (
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <AlertTitle>Não foi possível carregar o mapa de técnicas</AlertTitle>
-              <AlertDescription>
-                {techniqueMap.error instanceof Error
-                  ? techniqueMap.error.message
-                  : "Erro desconhecido ao consultar o mapa de técnicas."}
-              </AlertDescription>
-            </Alert>
+            <ErrorState
+              title="Não foi possível carregar o mapa de técnicas"
+              onRetry={() => void techniqueMap.refetch()}
+            />
           ) : (
             <TechniqueMapTable
               entries={entries}

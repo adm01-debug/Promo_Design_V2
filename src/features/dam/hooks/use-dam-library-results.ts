@@ -72,16 +72,10 @@ export function useDamLibraryResults(
     anchorNow,
   ]);
 
-  const {
-    assets,
-    total,
-    totalPages,
-    isLoading,
-    isFetching,
-    isError,
-    refetch,
-    restore,
-  } = useAssets(organizationId, filters);
+  const { assets, total, totalPages, isLoading, isFetching, isError, refetch, restore } = useAssets(
+    organizationId,
+    filters,
+  );
 
   const [loadedPage, setLoadedPage] = useState<number>(page);
   useEffect(() => {

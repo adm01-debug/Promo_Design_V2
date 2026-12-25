@@ -31,8 +31,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useOrganizations } from "@/hooks/use-organization";
-import { useClients } from
-import ErrorState from "@/components/ErrorState"; "@/features/clients/hooks/use-clients";
+import ErrorState from "@/components/ErrorState";
+import { useClients } from "@/features/clients/hooks/use-clients";
 import { useBrandGuidelines, type ColorEntry, type FontEntry } from "../hooks/use-brand-guidelines";
 import { createBrandShareLink } from "../lib/brand-share";
 import {

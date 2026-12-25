@@ -37,16 +37,13 @@ export default function DamTrashPage() {
     refetch,
     restoreMany,
     purgeMany,
-  } = useAssets(
-    currentOrgId || "",
-    {
-      archivedOnly: true,
-      includeArchived: true,
-      search: debouncedSearch.trim() || undefined,
-      page,
-      pageSize: PAGE_SIZE,
-    },
-  );
+  } = useAssets(currentOrgId || "", {
+    archivedOnly: true,
+    includeArchived: true,
+    search: debouncedSearch.trim() || undefined,
+    page,
+    pageSize: PAGE_SIZE,
+  });
 
   if (!currentOrgId)
     return (
