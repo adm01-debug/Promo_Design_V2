@@ -1711,7 +1711,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /clients/:id/brand/history a 1366x768, ao abrir, o painel da direita mostra a versão mais recente e o maior vazio fica abaixo de 25%; com 1 versão a caixa da lista tem a altura do item; nenhum botão fica dentro de outro (`document.querySelectorAll('button button').length` = 0) e Comparar mede 32 px. Comando: `rg -o 'ScrollArea' src/features/dam/pages/BrandHistoryPage.tsx | wc -l` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e104"></a>
 
