@@ -1567,7 +1567,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /integrations a 1366x768, sem aviso no topo, 8 linhas ou mais aparecem em cada aba e nenhuma linha sem o aviso de técnica fora do mapa passa de 50 px; o botão Reprocessar aparece sem rolar para o lado; o título começa no mesmo x de Clientes em 1366; Entregue é verde e Pendente é âmbar nas duas abas; em 375 a tabela rola dentro do próprio cartão. Comando: `grep -hE 'label: "(Entregue|Pendente)", variant: "(default|secondary)"' src/features/integrations/components/IntegrationQueueTable.tsx src/features/integrations/components/OsWebhookQueueTable.tsx | wc -l` devolve hoje `4` e deve devolver `0`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E057, E068, E069, E072, E075
-- Status: [ ]
+- Status: [x]
 
 <a id="e095"></a>
 
