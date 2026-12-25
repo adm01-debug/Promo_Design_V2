@@ -12,9 +12,10 @@ import {
 } from "../_shared/ai.ts";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
 
 import { createLogger, logger as rootLogger } from "../_shared/logger.ts";
-const BodySchema = z.object({
+export const BodySchema = z.object({
   assetId: z.string().uuid(),
   filePath: z.string().min(1),
   mimeType: z.string().min(1),
@@ -76,15 +77,10 @@ serve(async (req) => {
     }
 
     // Parse + validate
-    const raw = await req.json().catch(() => null);
-    const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      logger.warn("Invalid parameters:", { detail: parsed.error.flatten() });
-      return jsonResponse(
-        { error: "Parâmetros inválidos", details: parsed.error.flatten(), requestId },
-        400,
-        req,
-      );
+    const parsed = await parseJsonBody(req, BodySchema, requestId);
+    if (!parsed.ok) {
+      logger.warn("Invalid parameters:", { detail: parsed.body.fields });
+      return jsonResponse(parsed.body, parsed.status, req);
     }
     const { assetId, filePath, mimeType } = parsed.data;
 

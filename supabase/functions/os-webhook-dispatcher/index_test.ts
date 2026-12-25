@@ -3,7 +3,7 @@ import {
   assertEquals,
   assertRejects,
   assertStrictEquals,
-} from "https://deno.land/std@0.168.0/testing/asserts.ts";
+} from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 import { CircuitBreakerOpenError, CircuitBreaker } from "../_shared/circuit-breaker.ts";
 import {
@@ -11,9 +11,19 @@ import {
   deliverEvent,
   ERP_BREAKER_OPTIONS,
   eventsNeedingBlockedReason,
+  QueuedOsEventSchema,
   signBody,
   type QueuedOsEvent,
 } from "./lib.ts";
+import {
+  INVALID_JSON,
+  INVALID_JSON_STATUS,
+  parseJsonBody,
+  parseValue,
+  VALIDATION_FAILED,
+  VALIDATION_STATUS,
+} from "../_shared/validation.ts";
+import { OUTBOUND_CONTRACT_VERSION } from "../_shared/contract-version.ts";
 
 const EVENT: QueuedOsEvent = {
   event_id: "11111111-1111-4111-8111-111111111111",
@@ -182,4 +192,132 @@ Deno.test("deliverEvent nao abre o breaker quando o ERP aceita", async () => {
   );
   assertEquals(ok, true);
   assertEquals(breaker.getState(), "closed");
+});
+
+/* ------------------------------------------------------------------ *
+ * Contrato da linha da fila (QueuedOsEventSchema) e versao de contrato
+ * ------------------------------------------------------------------ */
+
+const RAW_ROW: Record<string, unknown> = {
+  event_id: "11111111-1111-4111-8111-111111111111",
+  os_id: "22222222-2222-4222-8222-222222222222",
+  event: "os.status_changed",
+  payload: { os_number: "OS-001", status: "concluida" },
+  attempts: 1,
+};
+
+Deno.test("QueuedOsEventSchema aceita a linha valida do dequeue_os_webhooks", () => {
+  const parsed = parseValue(RAW_ROW, QueuedOsEventSchema, "req-1");
+  assertEquals(parsed.ok, true);
+  if (!parsed.ok) throw new Error("linha valida deveria passar");
+  assertEquals(parsed.data.event_id, RAW_ROW.event_id);
+  assertEquals(parsed.data.attempts, 1);
+  assertEquals(parsed.data.payload.status, "concluida");
+});
+
+Deno.test("QueuedOsEventSchema: campo obrigatorio ausente -> 422 VALIDATION_FAILED", () => {
+  const { event_id: _omitido, ...semEventId } = RAW_ROW;
+  const parsed = parseValue(semEventId, QueuedOsEventSchema, "req-2");
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) throw new Error("linha sem event_id deveria reprovar");
+  assertEquals(parsed.status, VALIDATION_STATUS);
+  assertEquals(parsed.status, 422);
+  assertEquals(parsed.body.code, VALIDATION_FAILED);
+  assertEquals(parsed.body.fields.map((f) => f.field).includes("event_id"), true);
+});
+
+Deno.test("QueuedOsEventSchema: tipo incorreto -> 422 com code invalid_type no campo certo", () => {
+  const parsed = parseValue({ ...RAW_ROW, attempts: "1" }, QueuedOsEventSchema, "req-3");
+  if (parsed.ok) throw new Error("attempts string deveria reprovar");
+  assertEquals(parsed.status, 422);
+  const campo = parsed.body.fields.find((f) => f.field === "attempts");
+  assertEquals(campo?.code, "invalid_type");
+});
+
+Deno.test("QueuedOsEventSchema: event vazio -> 422 com too_small", () => {
+  const parsed = parseValue({ ...RAW_ROW, event: "" }, QueuedOsEventSchema, "req-4");
+  if (parsed.ok) throw new Error("event vazio deveria reprovar");
+  assertEquals(parsed.status, 422);
+  const campo = parsed.body.fields.find((f) => f.field === "event");
+  assertEquals(campo?.code, "too_small");
+});
+
+Deno.test("QueuedOsEventSchema: attempts negativo -> 422 com too_small", () => {
+  const parsed = parseValue({ ...RAW_ROW, attempts: -1 }, QueuedOsEventSchema, "req-5");
+  if (parsed.ok) throw new Error("attempts negativo deveria reprovar");
+  const campo = parsed.body.fields.find((f) => f.field === "attempts");
+  assertEquals(campo?.code, "too_small");
+});
+
+Deno.test("linha com dois campos quebrados nomeia ambos (motivo do mark_os_webhook_failed)", () => {
+  const parsed = parseValue(
+    { ...RAW_ROW, os_id: "nao-e-uuid", event: "" },
+    QueuedOsEventSchema,
+    "req-6",
+  );
+  if (parsed.ok) throw new Error("linha quebrada deveria reprovar");
+  const nomes = parsed.body.fields.map((f) => f.field);
+  assertEquals(nomes.includes("os_id"), true);
+  assertEquals(nomes.includes("event"), true);
+});
+
+Deno.test("corpo que nao e JSON -> 400 INVALID_JSON com field body", async () => {
+  const req = new Request("https://edge.example/os-webhook-dispatcher", {
+    method: "POST",
+    body: "nao sou json {{{",
+  });
+  const parsed = await parseJsonBody(req, QueuedOsEventSchema, "req-7");
+  if (parsed.ok) throw new Error("corpo nao-JSON deveria reprovar");
+  assertEquals(parsed.status, INVALID_JSON_STATUS);
+  assertEquals(parsed.status, 400);
+  assertEquals(parsed.body.code, INVALID_JSON);
+  assertEquals(parsed.body.fields.length, 1);
+  assertEquals(parsed.body.fields[0].field, "body");
+});
+
+Deno.test(
+  "corpo de erro tem exatamente error/code/message/fields/requestId e error === message",
+  () => {
+    const parsed = parseValue({ ...RAW_ROW, attempts: "1" }, QueuedOsEventSchema, "req-8");
+    if (parsed.ok) throw new Error("linha invalida deveria reprovar");
+    assertEquals(Object.keys(parsed.body).sort(), [
+      "code",
+      "error",
+      "fields",
+      "message",
+      "requestId",
+    ]);
+    assertEquals(typeof parsed.body.error, "string");
+    assertEquals(parsed.body.error, parsed.body.message);
+    assertEquals(parsed.body.requestId, "req-8");
+  },
+);
+
+Deno.test("deliverEvent manda X-Contract-Version sem mudar o corpo nem a assinatura", async () => {
+  let capturado: { body: string; headers: Record<string, string> } | null = null;
+  const fakeFetch = async (_url: unknown, init?: RequestInit) => {
+    capturado = {
+      body: String(init?.body ?? ""),
+      headers: (init?.headers ?? {}) as Record<string, string>,
+    };
+    return new Response("{}", { status: 200 });
+  };
+
+  // Corpo assinado de hoje: mesmas chaves, mesma ordem.
+  const corpoEsperado = JSON.stringify({
+    event_id: EVENT.event_id,
+    event: EVENT.event,
+    os_id: EVENT.os_id,
+    payload: EVENT.payload,
+    attempts: EVENT.attempts,
+  });
+  const assinaturaEsperada = await signBody(corpoEsperado, "sekrit");
+
+  const ok = await deliverEvent(EVENT, "https://erp.example/hook", "sekrit", fakeFetch);
+  assertEquals(ok, true);
+  const c = capturado!;
+  assertEquals(c.body, corpoEsperado);
+  assertEquals(c.headers["X-Webhook-Signature"], `sha256=${assinaturaEsperada}`);
+  assertEquals(c.headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
+  assertEquals(c.headers["X-Contract-Version"], "v1");
 });

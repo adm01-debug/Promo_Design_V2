@@ -17,6 +17,7 @@
  *  - Nao existe coluna `vendedor`: o CRM de vendedor e o Promo Champions. Aqui
  *    o que importa e qual material comprar e para quando.
  */
+import { OUTBOUND_CONTRACT_VERSION } from "../../_shared/contract-version.ts";
 import type { AdapterContext, AdapterResult, OsPayload, QueuedEvent } from "../contracts.ts";
 import { cleanText, positiveNumber, postJson, signBody, toIsoDate } from "../lib.ts";
 
@@ -66,6 +67,8 @@ export async function deliverToSupply(
       "x-webhook-signature": `sha256=${signature}`,
       "x-webhook-event": ev.event,
       "x-correlation-key": osNumber,
+      // O corpo nao muda: a assinatura HMAC cobre o body, nao o header.
+      "X-Contract-Version": OUTBOUND_CONTRACT_VERSION,
     },
     ctx.fetchImpl,
   );

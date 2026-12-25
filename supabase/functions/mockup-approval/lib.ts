@@ -5,6 +5,7 @@
  * apenas encaixa HTTP/Deno; aqui fica o que dá para testar sem rede.
  */
 import { z } from "https://esm.sh/zod@3.23.8";
+import { contractError, VALIDATION_FAILED, type ContractErrorBody } from "../_shared/validation.ts";
 
 export const TOKEN_RE = /^[0-9a-f]{48}$/;
 
@@ -23,6 +24,35 @@ export const DecideSchema = z.object({
 
 export function isValidToken(token: string): boolean {
   return TOKEN_RE.test(token);
+}
+
+/**
+ * 422 para token de link malformado.
+ *
+ * Token fora do `TOKEN_RE` e validacao de campo como qualquer outra, entao sai
+ * no envelope unico (`code` VALIDATION_FAILED, `fields[].field === "token"`) em
+ * vez do antigo `{ error: "Link invalido" }` com 400.
+ *
+ * `error`/`message` mantem o texto legado "Link inválido": e o campo que o front
+ * mostra ao cliente na pagina publica, e "Dados invalidos em: token" (o resumo
+ * automatico) nao diz nada a quem abriu um link quebrado.
+ */
+export function tokenValidationError(requestId: string): ContractErrorBody {
+  const fields = [
+    { field: "token", code: "invalid_string", message: "Token de compartilhamento inválido" },
+  ];
+  return contractError(VALIDATION_FAILED, "Link inválido", fields, requestId);
+}
+
+/**
+ * `action` no corpo decide o schema do POST: com `action` e create, sem e decisao.
+ *
+ * Antes o index tentava os dois schemas em sequencia; a decisao vinha primeiro,
+ * entao um payload `{ action: "create", token, status }` era tratado como
+ * decisao. Agora o `action` manda, e cada ramo reprova citando os campos certos.
+ */
+export function isCreatePayload(body: unknown): boolean {
+  return typeof body === "object" && body !== null && "action" in body;
 }
 
 export function parseJwtSub(jwt: string): string | null {

@@ -17,13 +17,17 @@ import {
   aiNotConfiguredPayload,
   getAiTextApiKey,
 } from "../_shared/ai.ts";
+import { contractError, fieldsFromZod, parseJsonBody } from "../_shared/validation.ts";
 
-const RequestSchema = z.object({
+/** Resposta da IA que nao bate com o ProposalSchema (nao e erro do chamador). */
+const AI_CONTRACT_MISMATCH = "AI_CONTRACT_MISMATCH";
+
+export const RequestSchema = z.object({
   client_id: z.string().uuid(),
   asset_urls: z.array(z.string().url()).max(10).optional(),
 });
 
-const ProposalSchema = z.object({
+export const ProposalSchema = z.object({
   primary_colors: z
     .array(
       z.object({ name: z.string().min(1).max(60), hex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
@@ -65,20 +69,8 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: "Unauthorized", requestId }, 401, req);
     }
 
-    let rawBody: unknown;
-    try {
-      rawBody = await req.json();
-    } catch {
-      return jsonResponse({ error: "Invalid JSON", requestId }, 400, req);
-    }
-    const parsed = RequestSchema.safeParse(rawBody);
-    if (!parsed.success) {
-      return jsonResponse(
-        { error: "Validação falhou", details: parsed.error.flatten().fieldErrors, requestId },
-        400,
-        req,
-      );
-    }
+    const parsed = await parseJsonBody(req, RequestSchema, requestId);
+    if (!parsed.ok) return jsonResponse(parsed.body, parsed.status, req);
     const { client_id, asset_urls } = parsed.data;
 
     // Autenticação via getClaims (assinaturas rotacionadas)
@@ -230,11 +222,12 @@ Deno.serve(async (req) => {
     if (!proposal.success) {
       logger.error("Proposal validation failed:", { detail: proposal.error.flatten() });
       return jsonResponse(
-        {
-          error: "Proposta da IA falhou validação",
-          details: proposal.error.flatten().fieldErrors,
+        contractError(
+          AI_CONTRACT_MISMATCH,
+          "Proposta da IA falhou validação",
+          fieldsFromZod(proposal.error),
           requestId,
-        },
+        ),
         502,
         req,
       );

@@ -11,6 +11,7 @@
  * deduplicado no destino, sem que o `design.updated` do mesmo design seja descartado como
  * duplicata do `design.created` (a tabela de dedupe do CRM tem UNIQUE so em correlation_key).
  */
+import { OUTBOUND_CONTRACT_VERSION } from "../../_shared/contract-version.ts";
 import type { AdapterContext, AdapterResult, DesignPayload, QueuedEvent } from "../contracts.ts";
 import { cleanText, postJson, signBody } from "../lib.ts";
 
@@ -54,6 +55,8 @@ export async function deliverToChampions(
       "x-webhook-signature": `sha256=${signature}`,
       "x-webhook-event": ev.event,
       "x-correlation-key": correlationKey,
+      // O corpo nao muda: a assinatura HMAC cobre o body, nao o header.
+      "X-Contract-Version": OUTBOUND_CONTRACT_VERSION,
     },
     ctx.fetchImpl,
   );

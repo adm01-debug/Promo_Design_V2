@@ -5,6 +5,11 @@
  * quanto pelo teste de contrato — antes o schema vivia so dentro do teste.
  */
 import { z } from "https://esm.sh/zod@3.23.8";
+import {
+  INVALID_JSON_STATUS,
+  VALIDATION_STATUS,
+  type ContractFieldError,
+} from "../_shared/validation.ts";
 
 export const BRIDGE_ACTIONS = ["sync_order", "fetch_inventory", "update_status"] as const;
 export const BRIDGE_TABLES = ["catalog_products", "service_orders", "audit_logs"] as const;
@@ -37,9 +42,21 @@ export const BridgeSuccessSchema = z.object({
   metadata: z.object({ execution_time_ms: z.number().nonnegative() }),
 });
 
+/** Mesma forma de `ContractFieldError` (../_shared/validation.ts), em zod. */
+export const BridgeFieldErrorSchema = z.object({
+  field: z.string(),
+  code: z.string(),
+  message: z.string(),
+});
+
 export const BridgeErrorSchema = z.object({
   success: z.literal(false),
-  error: z.object({ code: z.enum(BRIDGE_ERROR_CODES), message: z.string() }),
+  error: z.object({
+    code: z.enum(BRIDGE_ERROR_CODES),
+    message: z.string(),
+    // Opcional: respostas sem detalhe de campo (401/404/500) seguem validas.
+    fields: z.array(BridgeFieldErrorSchema).optional(),
+  }),
 });
 
 export const BridgeResponseSchema = z.discriminatedUnion("success", [
@@ -52,6 +69,41 @@ export type BridgeTable = (typeof BRIDGE_TABLES)[number];
 export type BridgeRequest = z.infer<typeof BridgeRequestSchema>;
 export type BridgeResponse = z.infer<typeof BridgeResponseSchema>;
 
+/** Resposta de recusa do bridge, com o status HTTP que a acompanha. */
+export interface BridgeFailure {
+  status: number;
+  body: BridgeResponse;
+}
+
+/**
+ * Payload que nao bate com o contrato: 422 (era 400) no envelope do bridge,
+ * com `error.fields` dizendo QUAL campo reprovou.
+ */
+export function bridgeInvalidPayload(
+  message: string,
+  fields: readonly ContractFieldError[],
+): BridgeFailure {
+  return {
+    status: VALIDATION_STATUS,
+    body: { success: false, error: { code: "INVALID_PAYLOAD", message, fields: [...fields] } },
+  };
+}
+
+/** Corpo que nem JSON e: continua 400 (erro de sintaxe, nao de contrato). */
+export function bridgeInvalidJson(): BridgeFailure {
+  return {
+    status: INVALID_JSON_STATUS,
+    body: {
+      success: false,
+      error: {
+        code: "INVALID_PAYLOAD",
+        message: "Body must be valid JSON",
+        fields: [{ field: "body", code: "invalid_json", message: "Corpo nao e um JSON valido" }],
+      },
+    },
+  };
+}
+
 /**
  * Regras por acao. `write` exige `params.data`; as demais so leitura.
  * Tabela nao listada aqui para a acao = combinacao invalida.
@@ -61,6 +113,16 @@ export const ACTION_RULES: Record<BridgeAction, { tables: BridgeTable[]; write: 
   fetch_inventory: { tables: ["catalog_products"], write: false },
   update_status: { tables: ["service_orders", "audit_logs"], write: true },
 };
+
+/**
+ * Qual campo obrigatorio da acao faltou, para o `fields` do erro 422. Espelha
+ * as regras de `validateRequestShape`; so faz sentido quando ela devolveu
+ * `INVALID_PAYLOAD`.
+ */
+export function missingShapeField(req: BridgeRequest): "params.data" | "params.id" {
+  const rule = ACTION_RULES[req.action];
+  return rule.write && !req.params.data ? "params.data" : "params.id";
+}
 
 /** Valida a combinacao acao × tabela × params depois do parse do schema. */
 export function validateRequestShape(req: BridgeRequest): BridgeErrorCode | null {

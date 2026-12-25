@@ -35,3 +35,15 @@ Deno.test("cors: preflight responde 200 com o header do pedido", () => {
     "https://promo-design-v2.vercel.app",
   );
 });
+
+// O preflight precisa liberar `x-contract-version`: as entradas que negociam
+// versao de contrato (external-db-bridge e as demais) sao chamadas do navegador
+// e o header seria recusado antes de chegar na function.
+Deno.test("cors: permite o header x-contract-version no preflight", () => {
+  const req = new Request("https://edge.test/fn", {
+    method: "OPTIONS",
+    headers: { Origin: "https://promo-design-v2.vercel.app" },
+  });
+  const headers = getCorsHeaders(req);
+  assertEquals(headers["Access-Control-Allow-Headers"].includes("x-contract-version"), true);
+});

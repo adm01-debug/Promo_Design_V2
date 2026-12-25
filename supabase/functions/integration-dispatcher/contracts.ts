@@ -6,6 +6,7 @@
  * sistema aceita. Manter os contratos aqui (e nao espalhados nos adapters)
  * deixa a divergencia com os repos de destino visivel em um unico lugar.
  */
+import { z } from "https://esm.sh/zod@3.23.8";
 
 export const DESTINATIONS = ["champions", "fast_gravacoes", "supply"] as const;
 export type Destination = (typeof DESTINATIONS)[number];
@@ -19,6 +20,23 @@ export interface QueuedEvent {
   payload: Record<string, unknown>;
   attempts: number;
 }
+
+/**
+ * Espelho em zod da interface acima. A linha de `dequeue_integration_events` e
+ * dado de banco, nao contrato garantido: antes o index.ts fazia
+ * `as QueuedEvent[]` e uma linha torta (destino novo que o codigo nao conhece,
+ * `payload` nulo, `attempts` ausente) so estourava la dentro do adapter — ou
+ * passava batido e virava POST com `undefined` no corpo.
+ */
+export const QueuedEventSchema = z.object({
+  event_id: z.string().uuid(),
+  entity: z.enum(["service_order", "design"]),
+  entity_id: z.string().uuid(),
+  event: z.string().min(1),
+  destination: z.enum(DESTINATIONS),
+  payload: z.record(z.unknown()),
+  attempts: z.number().int().gte(0),
+});
 
 /** O que um adapter devolve para o dispatcher. */
 export interface AdapterResult {

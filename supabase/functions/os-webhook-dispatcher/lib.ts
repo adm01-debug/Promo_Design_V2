@@ -4,7 +4,9 @@
  * starting an HTTP listener. index.ts wires it into the edge runtime.
  */
 
+import { z } from "https://esm.sh/zod@3.23.8";
 import { CircuitBreaker } from "../_shared/circuit-breaker.ts";
+import { OUTBOUND_CONTRACT_VERSION } from "../_shared/contract-version.ts";
 
 export interface QueuedOsEvent {
   event_id: string;
@@ -13,6 +15,20 @@ export interface QueuedOsEvent {
   payload: Record<string, unknown>;
   attempts: number;
 }
+
+/**
+ * Contrato da linha devolvida por `dequeue_os_webhooks`. Antes o index.ts so
+ * fazia um cast (`as QueuedOsEvent[]`), entao uma linha malformada era
+ * assinada e enviada ao ERP — ou derrubava o lote inteiro no primeiro acesso a
+ * um campo ausente. Espelha a interface acima.
+ */
+export const QueuedOsEventSchema = z.object({
+  event_id: z.string().uuid(),
+  os_id: z.string().uuid(),
+  event: z.string().min(1),
+  payload: z.record(z.unknown()),
+  attempts: z.number().int().min(0),
+});
 
 export const POST_TIMEOUT_MS = 15_000;
 
@@ -106,6 +122,9 @@ export async function deliverEvent(
         "Content-Type": "application/json",
         "X-Webhook-Signature": `sha256=${signature}`,
         "X-Webhook-Event-Id": event.event_id,
+        // Declara a versao do contrato. O CORPO nao muda: a assinatura HMAC
+        // cobre o corpo, nao os headers, entao receptor de v1 segue igual.
+        "X-Contract-Version": OUTBOUND_CONTRACT_VERSION,
       },
       body,
       signal: controller.signal,

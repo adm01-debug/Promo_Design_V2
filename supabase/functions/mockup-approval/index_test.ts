@@ -1,7 +1,15 @@
 /** Unit tests for the mockup-approval edge logic. */
-import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
-import { CreateSchema, DecideSchema, isValidToken, parseJwtSub } from "./lib.ts";
+import {
+  CreateSchema,
+  DecideSchema,
+  isCreatePayload,
+  isValidToken,
+  parseJwtSub,
+  tokenValidationError,
+} from "./lib.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
 
 Deno.test("isValidToken accepts a 48-char lowercase hex token", () => {
   assertEquals(isValidToken("a".repeat(48)), true);
@@ -71,4 +79,127 @@ Deno.test("parseJwtSub extracts sub from a signed fake JWT", () => {
 Deno.test("parseJwtSub returns null on garbage", () => {
   assertEquals(parseJwtSub(""), null);
   assertEquals(parseJwtSub("a.b.c"), null);
+});
+
+// --- contrato de erro de validacao (envelope unico) ---
+
+const REQUEST_ID = "req-mockup-approval-test";
+const VALID_TOKEN = "a".repeat(48);
+const VALID_UUID = "11111111-1111-4111-8111-111111111111";
+
+function postBody(body: string): Request {
+  return new Request("http://localhost/mockup-approval", { method: "POST", body });
+}
+
+Deno.test("contrato: decisao valida passa pelo parseJsonBody", async () => {
+  const parsed = await parseJsonBody(
+    postBody(JSON.stringify({ token: VALID_TOKEN, status: "approved" })),
+    DecideSchema,
+    REQUEST_ID,
+  );
+  assertEquals(parsed.ok, true);
+  if (!parsed.ok) return;
+  assertEquals(parsed.data.token, VALID_TOKEN);
+  assertEquals(parsed.data.status, "approved");
+});
+
+Deno.test("contrato: campo obrigatorio ausente vira 422 citando o campo", async () => {
+  const parsed = await parseJsonBody(
+    postBody(JSON.stringify({ status: "approved" })),
+    DecideSchema,
+    REQUEST_ID,
+  );
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 422);
+  assertEquals(parsed.body.code, "VALIDATION_FAILED");
+  assertEquals(parsed.body.fields.map((f) => f.field).includes("token"), true);
+});
+
+Deno.test("contrato: tipo incorreto vira 422 com code invalid_type no campo certo", async () => {
+  const parsed = await parseJsonBody(
+    postBody(JSON.stringify({ action: "create", mockup_id: VALID_UUID, valid_days: "14" })),
+    CreateSchema,
+    REQUEST_ID,
+  );
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 422);
+  const field = parsed.body.fields.find((f) => f.field === "valid_days");
+  assertEquals(field?.code, "invalid_type");
+});
+
+Deno.test("contrato: valor abaixo do minimo vira 422 com too_small", async () => {
+  const parsed = await parseJsonBody(
+    postBody(JSON.stringify({ action: "create", mockup_id: VALID_UUID, valid_days: 0 })),
+    CreateSchema,
+    REQUEST_ID,
+  );
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 422);
+  const field = parsed.body.fields.find((f) => f.field === "valid_days");
+  assertEquals(field?.code, "too_small");
+});
+
+Deno.test("contrato: corpo que nao e JSON vira 400 INVALID_JSON no field body", async () => {
+  const parsed = await parseJsonBody(postBody("isto nao e json"), DecideSchema, REQUEST_ID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 400);
+  assertEquals(parsed.body.code, "INVALID_JSON");
+  assertEquals(parsed.body.fields[0].field, "body");
+});
+
+Deno.test("contrato: corpo de erro tem exatamente as chaves do envelope", async () => {
+  const parsed = await parseJsonBody(postBody("{}"), DecideSchema, REQUEST_ID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(Object.keys(parsed.body).sort(), [
+    "code",
+    "error",
+    "fields",
+    "message",
+    "requestId",
+  ]);
+  assertEquals(typeof parsed.body.error, "string");
+  assertEquals(parsed.body.error, parsed.body.message);
+  assertEquals(parsed.body.requestId, REQUEST_ID);
+});
+
+Deno.test("contrato: token malformado no link vira 422 com field token", () => {
+  const body = tokenValidationError(REQUEST_ID);
+  assertEquals(body.code, "VALIDATION_FAILED");
+  assertEquals(body.fields.length, 1);
+  assertEquals(body.fields[0].field, "token");
+  assertEquals(body.error, body.message);
+  assertEquals(Object.keys(body).sort(), ["code", "error", "fields", "message", "requestId"]);
+});
+
+// --- despacho do POST: `action` escolhe o schema (logica nova do index.ts) ---
+
+Deno.test("isCreatePayload: payload com action vai para o ramo de create", () => {
+  assertEquals(isCreatePayload({ action: "create", mockup_id: VALID_UUID }), true);
+  // Mesmo com token/status presentes: antes o ramo de decisao vinha primeiro e
+  // engolia este payload; agora `action` manda.
+  assertEquals(isCreatePayload({ action: "create", token: VALID_TOKEN, status: "approved" }), true);
+});
+
+Deno.test("isCreatePayload: decisao do cliente nao cai no ramo de create", () => {
+  assertEquals(isCreatePayload({ token: VALID_TOKEN, status: "approved" }), false);
+  assertEquals(isCreatePayload({ token: VALID_TOKEN, status: "rejected", note: "nao" }), false);
+});
+
+Deno.test("isCreatePayload: corpo que nao e objeto cai no ramo de decisao (422 do schema)", () => {
+  assertEquals(isCreatePayload(null), false);
+  assertEquals(isCreatePayload("create"), false);
+  assertEquals(isCreatePayload(7), false);
+  assertEquals(isCreatePayload([]), false);
+  assertEquals(isCreatePayload({}), false);
+});
+
+Deno.test("contrato: token malformado no link traz texto legivel em error", () => {
+  const body = tokenValidationError(REQUEST_ID);
+  assertEquals(body.error, "Link inválido");
+  assertEquals(body.fields[0].code, "invalid_string");
 });

@@ -1,0 +1,101 @@
+/**
+ * Guarda de inventario: nenhuma edge function pode ficar sem validacao de
+ * contrato.
+ *
+ * Este teste nao exercita nenhum endpoint — ele varre as pastas de
+ * `supabase/functions/` e reprova quando uma function nao valida o que recebe
+ * (ou nao tem teste de contrato). Sem ele, "todos os endpoints validados" valia
+ * so no dia do commit: a proxima function nasceria sem schema e ninguem veria.
+ */
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+
+const ROOT = new URL(".", import.meta.url).pathname;
+
+/**
+ * Functions que validam por outro caminho, com o motivo. Qualquer pasta fora
+ * desta lista PRECISA importar `_shared/validation.ts`.
+ */
+const VALIDACAO_EXTERNA: Record<string, string> = {
+  // Casca fina sobre o kit promo-tarefas (copia travada por hash em
+  // .promo-tarefas.lock): quem valida o envelope e o contrato e o proprio kit,
+  // em _shared/promo-tarefas/eventos.ts (EnvelopeSchema zod + 422 para
+  // contrato_invalido/contrato_nao_registrado). Editar a copia aqui a
+  // dessincroniza dos outros projetos que a usam.
+  "eventos-inbox": "valida pelo kit promo-tarefas (EnvelopeSchema + modo de contrato)",
+  "eventos-despachante": "nao recebe payload: so x-cron-secret; a fila vem do banco",
+};
+
+async function pastasDeFunction(): Promise<string[]> {
+  const nomes: string[] = [];
+  for await (const entry of Deno.readDir(ROOT)) {
+    if (!entry.isDirectory) continue;
+    if (entry.name.startsWith("_")) continue; // _shared
+    try {
+      await Deno.stat(`${ROOT}${entry.name}/index.ts`);
+      nomes.push(entry.name);
+    } catch {
+      // pasta sem index.ts nao e uma function publicada
+    }
+  }
+  return nomes.sort();
+}
+
+async function arquivosTs(pasta: string): Promise<string[]> {
+  const out: string[] = [];
+  for await (const entry of Deno.readDir(`${ROOT}${pasta}`)) {
+    if (entry.isFile && entry.name.endsWith(".ts")) out.push(entry.name);
+  }
+  return out;
+}
+
+Deno.test("inventario: ha functions para auditar", async () => {
+  const pastas = await pastasDeFunction();
+  assertEquals(pastas.length > 0, true, "nenhuma pasta de edge function encontrada");
+});
+
+Deno.test("inventario: toda function valida o que recebe", async () => {
+  const semValidacao: string[] = [];
+  for (const pasta of await pastasDeFunction()) {
+    if (pasta in VALIDACAO_EXTERNA) continue;
+    const arquivos = await arquivosTs(pasta);
+    let valida = false;
+    for (const arquivo of arquivos) {
+      if (arquivo.endsWith("_test.ts") || arquivo.endsWith(".test.ts")) continue;
+      const src = await Deno.readTextFile(`${ROOT}${pasta}/${arquivo}`);
+      if (src.includes("_shared/validation.ts")) {
+        valida = true;
+        break;
+      }
+    }
+    if (!valida) semValidacao.push(pasta);
+  }
+  assertEquals(
+    semValidacao,
+    [],
+    `function(s) sem validacao de contrato: ${semValidacao.join(", ")}. ` +
+      `Use parseJsonBody/parseValue de _shared/validation.ts, ou documente o motivo em VALIDACAO_EXTERNA.`,
+  );
+});
+
+Deno.test("inventario: toda function tem teste que o CI roda (*_test.ts)", async () => {
+  // O CI roda `find supabase/functions -name "*_test.ts"`: arquivo com outro
+  // sufixo (ex. `mockup-ai.test.ts`) existe mas nunca e executado.
+  const semTeste: string[] = [];
+  for (const pasta of await pastasDeFunction()) {
+    const arquivos = await arquivosTs(pasta);
+    const temTesteDoCi = arquivos.some((a) => a.endsWith("_test.ts"));
+    const temTesteDoKit = pasta in VALIDACAO_EXTERNA; // o kit traz os proprios testes
+    if (!temTesteDoCi && !temTesteDoKit) semTeste.push(pasta);
+  }
+  assertEquals(semTeste, [], `function(s) sem arquivo *_test.ts: ${semTeste.join(", ")}`);
+});
+
+Deno.test("inventario: a lista de excecoes nao cresce em silencio", async () => {
+  // Cada excecao precisa de motivo escrito e de pasta que ainda existe.
+  const pastas = await pastasDeFunction();
+  for (const [pasta, motivo] of Object.entries(VALIDACAO_EXTERNA)) {
+    assertEquals(pastas.includes(pasta), true, `excecao aponta para pasta inexistente: ${pasta}`);
+    assertEquals(motivo.trim().length > 10, true, `excecao sem motivo escrito: ${pasta}`);
+  }
+  assertEquals(Object.keys(VALIDACAO_EXTERNA).length <= 2, true, "lista de excecoes cresceu");
+});
