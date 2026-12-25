@@ -165,6 +165,7 @@ export function MaintenancePanel() {
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button
+                variant="destructive"
                 size="sm"
                 disabled={cleanupMutation.isPending || totalPending === 0}
                 className="gap-2"
@@ -184,7 +185,12 @@ export function MaintenancePanel() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={() => cleanupMutation.mutate()}>
+                <AlertDialogAction
+              variant="destructive"
+              disabled={cleanupMutation.isPending}
+              onClick={() => cleanupMutation.mutate()}
+            >
+                  variant="destructive"
                   Executar
                 </AlertDialogAction>
               </AlertDialogFooter>

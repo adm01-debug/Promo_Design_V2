@@ -242,6 +242,7 @@ export function LiveActivityPanel() {
                                 <AlertDialogTrigger asChild>
                                   <Button
                                     size="sm"
+                                    variant="destructive"
                                     disabled={isKilling}
                                     aria-label="Encerrar sessão"
                                     title="Encerrar sessão"
