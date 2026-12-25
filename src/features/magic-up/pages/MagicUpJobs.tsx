@@ -16,7 +16,7 @@ import ErrorState from "@/components/ErrorState";
 import { FilterChip } from "@/components/FilterChip";
 import { StatCard } from "@/components/StatCard";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
-import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type StatusFilter = "all" | MagicUpJob["status"];
 
@@ -138,8 +138,14 @@ const MagicUpJobs = () => {
       {/* Lista */}
       <div className="flex-1 overflow-auto p-4">
         {isLoading && jobs.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-muted-foreground text-sm">
-            <Spinner size="sm" /> Carregando gerações...
+          <div className="space-y-3" role="status" aria-busy="true">
+            <span className="sr-only">Carregando</span>
+            <Skeleton key={i} className="h-28 rounded-lg" />
+            <Skeleton key={i} className="h-28 rounded-lg" />
+            <Skeleton key={i} className="h-28 rounded-lg" />
+            <Skeleton key={i} className="h-28 rounded-lg" />
+            <Skeleton key={i} className="h-28 rounded-lg" />
+            <Skeleton key={i} className="h-28 rounded-lg" />
           </div>
         ) : isError ? (
           <ErrorState

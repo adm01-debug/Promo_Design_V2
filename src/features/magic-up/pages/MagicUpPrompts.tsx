@@ -17,6 +17,7 @@ import {
 } from "@/features/magic-up/hooks/use-magic-up-prompts";
 import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
 
@@ -284,7 +285,17 @@ const MagicUpPrompts = () => {
         </div>
       )}
 
-      {filtered.length === 0 ? (
+      {isLoading && prompts.length === 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" role="status" aria-busy="true">
+          <span className="sr-only">Carregando</span>
+          <Skeleton key={i} className="h-36 rounded-lg" />
+          <Skeleton key={i} className="h-36 rounded-lg" />
+          <Skeleton key={i} className="h-36 rounded-lg" />
+          <Skeleton key={i} className="h-36 rounded-lg" />
+          <Skeleton key={i} className="h-36 rounded-lg" />
+          <Skeleton key={i} className="h-36 rounded-lg" />
+        </div>
+      ) : filtered.length === 0 ? (
         <EmptyState
           icon={BookOpen}
           title="Nenhum prompt encontrado"

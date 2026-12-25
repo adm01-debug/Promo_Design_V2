@@ -25,7 +25,7 @@ import {
   type BrandHistoryDiff,
 } from "../hooks/use-brand-guidelines-history";
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
-import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface DiffRowProps {
   label: string;
@@ -104,8 +104,14 @@ export default function BrandHistoryPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-16 text-muted-foreground">
-        <Spinner size="md" /> Carregando histórico…
+      <div className="space-y-3" role="status" aria-busy="true">
+        <span className="sr-only">Carregando</span>
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
+        <Skeleton key={i} className="h-16 rounded-lg" />
       </div>
     );
   }

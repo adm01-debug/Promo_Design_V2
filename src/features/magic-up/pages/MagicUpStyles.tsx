@@ -13,6 +13,7 @@ import { ErrorLogger } from "@/lib/error-logger";
 import { useMagicUpStyles, STYLE_SLUG_RE, type MagicUpStyle } from "@/features/magic-up";
 import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
 import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const MagicUpStyles = () => {
   const navigate = useNavigate();
@@ -225,8 +226,14 @@ const MagicUpStyles = () => {
 
         {/* Lista de estilos da org */}
         {isLoading ? (
-          <div className="flex items-center justify-center py-16 text-muted-foreground gap-2">
-            <Spinner size="sm" /> Carregando estilos...
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="status" aria-busy="true">
+            <span className="sr-only">Carregando</span>
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
+            <Skeleton key={i} className="h-36 rounded-lg" />
           </div>
         ) : isError ? (
           <ErrorState title="Não foi possível carregar os estilos" onRetry={() => void refetch()} />
