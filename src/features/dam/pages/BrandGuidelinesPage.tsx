@@ -67,6 +67,7 @@ import {
   type InferHistoryRow,
 } from "../hooks/use-brand-guidelines-infer";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -380,6 +381,25 @@ export default function BrandGuidelinesPage() {
     setNotes(guidelines.notes ?? "");
   }, [guidelines]);
 
+  // Mesma conversão do useEffect acima: compara o que está na tela com o que está salvo.
+  // Sem guia salva, guidelines é null e a comparação é com os valores vazios iniciais.
+  const alterado =
+    !isLoading &&
+    JSON.stringify({ primary, secondary, fonts, doRules, dontRules, logoId, notes }) !==
+      JSON.stringify({
+        primary: guidelines?.primary_colors ?? [],
+        secondary: guidelines?.secondary_colors ?? [],
+        fonts: guidelines?.fonts ?? [],
+        doRules: (guidelines?.do_rules ?? []).join("\n"),
+        dontRules: (guidelines?.dont_rules ?? []).join("\n"),
+        logoId: guidelines?.logo_asset_id ?? null,
+        notes: guidelines?.notes ?? "",
+      });
+  const { dialogo: dialogoSaida } = useUnsavedGuard({
+    alterado,
+    titulo: "Sair sem salvar o guia da marca?",
+  });
+
   const editable = can(["owner", "admin", "designer"]);
   const logoAsset = assets.find((a) => a.id === logoId) ?? null;
 
@@ -515,8 +535,9 @@ export default function BrandGuidelinesPage() {
   }
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl mx-auto">
-      <Breadcrumb>
+    <>
+      <div className="p-6 space-y-6 max-w-4xl mx-auto">
+        <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
@@ -567,6 +588,9 @@ export default function BrandGuidelinesPage() {
               <Share2 className="w-4 h-4 " />
               Compartilhar
             </Button>
+          )}
+          {alterado && (
+            <span className="text-caption text-warning">Alterações não salvas</span>
           )}
           {editable && (
             <Button onClick={handleSave} disabled={upsert.isPending || isLoading}>

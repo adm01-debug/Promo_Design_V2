@@ -515,31 +515,31 @@ const ServiceOrder = () => {
         </div>
         <div className="w-full max-w-4xl mx-auto p-4 md:p-6 md:pb-20 space-y-6">
         {isLoading || isFetching ? (
-          <>
-            <Skeleton className="h-48 rounded-lg" />
-            <Skeleton className="h-48 rounded-lg" />
-            <Skeleton className="h-48 rounded-lg" />
-          </>
-        ) : isError ? (
-          <ErrorState
-            size="page"
-            title="Não foi possível abrir a OS"
-            onRetry={() => void refetch()}
-            retrying={isFetching}
-          />
-        ) : (
-          <EmptyState
-            icon={FileText}
-            title="OS não encontrada"
-            description="Ela pode ter sido excluída."
-            actionLabel="Ver ordens de serviço"
-            actionPath="/mockup/service-orders"
-          />
-        )}
+            <>
+              <Skeleton className="h-48 rounded-lg" />
+              <Skeleton className="h-48 rounded-lg" />
+              <Skeleton className="h-48 rounded-lg" />
+            </>
+          ) : isError ? (
+            <ErrorState
+              size="page"
+              title="Não foi possível abrir a OS"
+              onRetry={() => void refetch()}
+              retrying={isFetching}
+            />
+          ) : (
+            <EmptyState
+              icon={FileText}
+              title="OS não encontrada"
+              description="Ela pode ter sido excluída."
+              actionLabel="Ver ordens de serviço"
+              actionPath="/mockup/service-orders"
+            />
+          )}
+        </div>
       </div>
-    </div>
-  );
-}
+    );
+  }
 
   return (
     <>
