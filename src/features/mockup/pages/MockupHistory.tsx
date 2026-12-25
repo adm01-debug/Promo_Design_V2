@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { History, Eye, Loader2, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useState, useMemo } from "react";
 import { useMockupDrafts } from "../hooks/use-mockup-drafts";
 import { formatDistanceToNow } from "date-fns";
@@ -12,7 +13,7 @@ import { SearchField } from "@/components/SearchField";
 const MockupHistory = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  const { drafts, isLoading } = useMockupDrafts();
+  const { drafts, isLoading, isError, refetch } = useMockupDrafts();
 
   const filteredDrafts = useMemo(() => {
     return drafts.filter(

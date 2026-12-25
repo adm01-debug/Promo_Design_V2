@@ -63,10 +63,7 @@ const MockupProductStep = ({
           <span className="ml-2 text-sm text-muted-foreground">Carregando produtos...</span>
         </div>
       ) : productsError ? (
-        <ErrorState
-          title="Não foi possível carregar os produtos"
-          onRetry={onRetry}
-        />
+        <ErrorState title="Não foi possível carregar os produtos" onRetry={onRetry} />
       ) : products.length === 0 ? (
         <EmptyState
           size="compact"

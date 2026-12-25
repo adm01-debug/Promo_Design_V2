@@ -4,6 +4,7 @@ import { GitCompareArrows, Loader2, Package, LayoutTemplate } from "lucide-react
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { format } from "date-fns";
 import {
   Select,
@@ -17,7 +18,7 @@ const CANVAS_SIZE = 500;
 
 /** Comparador A/B de versões de mockup — revisão entre iterações. */
 const MockupCompare = () => {
-  const { drafts, isLoading } = useMockupDrafts();
+  const { drafts, isLoading, isError, refetch } = useMockupDrafts();
   const [leftId, setLeftId] = useState<string>("");
   const [rightId, setRightId] = useState<string>("");
 

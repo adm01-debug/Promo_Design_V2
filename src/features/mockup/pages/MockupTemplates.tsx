@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LayoutTemplate, Clock, Copy, Trash2, Loader2, Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
 import { toast } from "sonner";
@@ -23,7 +24,7 @@ import { SearchField } from "@/components/SearchField";
 /** Templates de mockup salvos — reuso de configurações/arte pronta. */
 const MockupTemplates = () => {
   const navigate = useNavigate();
-  const { drafts, isLoading, deleteDraft, saveDraft } = useMockupDrafts();
+  const { drafts, isLoading, isError, refetch, deleteDraft, saveDraft } = useMockupDrafts();
   const [search, setSearch] = useState("");
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
