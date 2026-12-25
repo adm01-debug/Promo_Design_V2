@@ -425,7 +425,7 @@ function mensagemErroLogin(error: unknown, modo: AuthMode): string {
   const codigo = (error as { code?: string } | null)?.code;
   if (codigo && MENSAGEM_ENTRADA[codigo]) return MENSAGEM_ENTRADA[codigo];
   if (error instanceof Error && /failed to fetch|networkerror/i.test(error.message)) {
-    return mensagemErro(eor, "entrar");
+    return mensagemErro(error, "entrar");
   }
   return padrao;
 }

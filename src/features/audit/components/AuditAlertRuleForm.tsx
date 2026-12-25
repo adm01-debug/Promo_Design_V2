@@ -114,7 +114,7 @@ export function AuditAlertRuleForm({
       reset();
       onOpenChange(false);
     } catch (e) {
-      toast.error(mensagemErro(e, "criar a regra"));
+      toast.error(mensagemErro(err, "criar a regra"));
     }
   };
 

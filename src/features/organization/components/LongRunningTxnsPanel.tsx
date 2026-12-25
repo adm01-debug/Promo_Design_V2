@@ -98,7 +98,7 @@ export function LongRunningTxnsPanel() {
       setReason("");
       await refetch();
     } catch (e) {
-      toast.error(mensagemErro(e, "encerrar a consulta"));
+      toast.error(mensagemErro(err, "encerrar a consulta"));
     } finally {
       setTerminatingPid(null);
     }

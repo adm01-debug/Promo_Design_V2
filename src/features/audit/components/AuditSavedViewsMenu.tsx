@@ -209,7 +209,7 @@ export function AuditSavedViewsMenu({
       await remove.mutateAsync(v.id);
       toast.success("Vista removida", { description: v.name });
     } catch (err) {
-      toast.error(mensagemErro(e, "salvar a visualização"));
+      toast.error(mensagemErro(err, "salvar a visualização"));
     }
   };
 

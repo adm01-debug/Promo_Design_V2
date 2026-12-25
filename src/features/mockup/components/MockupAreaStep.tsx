@@ -119,14 +119,6 @@ const MockupAreaStep = ({
           {printAreas.map((area) => (
             <Button
               key={area.id}
-              variant="outline"
-              onClick={() => onSelectArea(area)}
-              aria-pressed={selectedArea?.id === area.id}
-              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
-                selectedArea?.id === area.id
-                  ? "border-primary bg-primary/10"
-                  : "border-border bg-card"
-              }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
@@ -170,14 +162,6 @@ const MockupAreaStep = ({
           {printAreas.map((area) => (
             <Button
               key={area.id}
-              variant="outline"
-              onClick={() => onSelectArea(area)}
-              aria-pressed={selectedArea?.id === area.id}
-              className={`h-auto flex-col items-start p-4 rounded-xl border-2 text-left ${
-                selectedArea?.id === area.id
-                  ? "border-primary bg-primary/10"
-                  : "border-border bg-card"
-              }`}
               key={area.id}
               onClick={() => onSelectArea(area)}
               className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
@@ -213,9 +197,6 @@ const MockupAreaStep = ({
         {MOCKUP_TEMPLATES.map((t) => (
           <Button
             key={t.id}
-            variant="outline"
-            onClick={() => {
-              const area: DbPrintAreaTechnique = {
                 id: `tpl-${t.id}`,
                 product_id: selectedProduct.id,
                 tabela_preco_id: "",

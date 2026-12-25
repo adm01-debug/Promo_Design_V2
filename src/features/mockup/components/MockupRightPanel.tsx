@@ -612,7 +612,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             const file = await downloadAssetAsFile(asset.file_path, asset.name, asset.mime_type);
             handleLogoUpload(file);
           } catch (e) {
-            toast.error(mensagemErro(e, "carregar o logo"));
+            toast.error(mensagemErro(err, "carregar o logo"));
           } finally {
             setIsLoadingFromDam(false);
           }

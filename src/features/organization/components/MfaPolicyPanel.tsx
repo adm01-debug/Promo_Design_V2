@@ -65,7 +65,7 @@ export function MfaPolicyPanel() {
       toast.success("Política de MFA atualizada");
       qc.invalidateQueries({ queryKey: ["org-mfa-policy", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(mensagemErro(e, "salvar a política")),
+    onError: (e: Error) => toast.error(mensagemErro(err, "salvar a política")),
   });
 
   const toggle = (role: AppRole) =>

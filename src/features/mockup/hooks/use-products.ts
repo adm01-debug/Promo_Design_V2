@@ -407,7 +407,7 @@ async function fetchProductsWithFallback(opts: {
       // A UI precisa saber que a busca falhou: lista vazia faria o vendedor
       // concluir que o cat?logo n?o tem produtos.
       if (!CATALOG_PLACEHOLDER_ENABLED) {
-        throw new Error("Catálogo indisponível", { cause: err });
+        throw new Error("Catálogo indisponível");
       }
       if (typeof window !== "undefined") sessionStorage.setItem(cacheKey, "1");
       return fallbackToMain(opts);
@@ -427,7 +427,7 @@ async function fetchProductsWithFallback(opts: {
       err instanceof Error ? err.message : err,
     );
     if (!CATALOG_PLACEHOLDER_ENABLED) {
-      throw new Error("Catálogo indisponível", { cause: err });
+      throw new Error(`Catálogo indisponível: ${err instanceof Error ? err.message : String(err)}`);
     }
     if (typeof window !== "undefined") sessionStorage.setItem(cacheKey, "1");
     return fallbackToMain(opts);
