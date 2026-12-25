@@ -15,6 +15,7 @@ import { useMagicUpStyles, STYLE_SLUG_RE, type MagicUpStyle } from "@/features/m
 import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
 import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
 
 const MagicUpStyles = () => {
   const navigate = useNavigate();
@@ -100,9 +101,9 @@ const MagicUpStyles = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2">
           <Palette className="w-4 h-4 text-primary" />
-          <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
             Estilos — Magic Up
-          </h1>
+          </PageTitle>
           <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
             {styles.length}
           </span>

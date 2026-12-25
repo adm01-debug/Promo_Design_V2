@@ -18,6 +18,7 @@ import { FilterChip } from "@/components/FilterChip";
 import { StatCard } from "@/components/StatCard";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
 
 type StatusFilter = "all" | MagicUpJob["status"];
 
@@ -100,9 +101,9 @@ const MagicUpJobs = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2">
           <ListTodo className="w-4 h-4 text-primary" />
-          <h1 className="text-title-sm font-display font-semibold text-foreground">
+<PageTitle>
             Fila de Jobs — Magic Up
-          </h1>
+          </PageTitle>
           <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
             {isError ? "—" : `${filtered.length} de ${jobs.length}`}
           </span>

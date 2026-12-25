@@ -25,6 +25,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PageTitle } from "../../../components/PageHeader";
 
 interface ServiceOrderTopBarProps {
   osNumber: string;
@@ -81,9 +82,9 @@ const ServiceOrderTopBar = ({
           <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
         </Button>
         <div className="min-w-0">
-          <h1 className="truncate font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
+<PageTitle>
             {editId ? osNumber : "Nova ordem de serviço"}
-          </h1>
+          </PageTitle>
           <div className="flex items-center gap-2 text-caption text-muted-foreground">
             {!editId && <span className="font-mono">{osNumber}</span>}
             {editId && (

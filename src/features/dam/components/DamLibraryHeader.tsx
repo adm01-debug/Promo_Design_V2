@@ -22,6 +22,7 @@ import type { Asset, AssetType } from "../hooks/use-assets";
 import type { SortValue } from "../lib/dam-constants";
 import type { Client } from "@/features/clients/hooks/use-clients";
 import { FilterChip } from "@/components/FilterChip";
+import { PageTitle } from "../../../components/PageHeader";
 
 interface Props {
   filters: UseDamFiltersReturn;
@@ -90,10 +91,10 @@ export function DamLibraryHeader({
     <header className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-title font-semibold flex items-center gap-2">
+<PageTitle>
             <FolderArchive className="w-6 h-6 shrink-0" />
             Biblioteca de arquivos
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             Logos, artes, fotos e mockups da organização
           </p>

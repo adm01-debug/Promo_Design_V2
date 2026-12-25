@@ -1146,7 +1146,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 1920 px, o x do título é igual ao x do primeiro bloco de conteúdo em todas as telas (diferença 0 px) e há no máximo 3 posições de título, uma por variante; a 1366 px, o y do título é o mesmo em todas as telas "largo" e "leitura"; o comando devolve 7 (1 no PageHeader e 6 em telas públicas) Comando: `rg -o '<h1\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | wc -l` devolve hoje `45` e deve devolver `7`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E003, E027, E029, E046, E047, E048
-- Status: [ ]
+- Status: [x]
 
 <a id="e069"></a>
 
