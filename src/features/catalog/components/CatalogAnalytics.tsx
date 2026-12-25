@@ -15,7 +15,7 @@ import {
 import type { CatalogProduct } from "@/features/catalog";
 import { chartTick, chartTooltip } from "@/lib/chart-theme";
 import { CHART_COLORS } from "@/lib/chart-colors";
-import StatCard from "@/components/StatCard";
+import { StatCard } from "@/components/StatCard";
 
 interface CatalogAnalyticsProps {
   products: CatalogProduct[];

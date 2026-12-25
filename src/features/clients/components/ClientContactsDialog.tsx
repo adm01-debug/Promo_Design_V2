@@ -97,7 +97,7 @@ const ClientContactsDialog = ({
       else await addContact.mutateAsync(draft);
       toast.success(editingId ? "Contato atualizado" : "Contato adicionado");
       resetDraft();
-    } catch (_e) {
+    } catch (e) {
       toast.error(mensagemErro(e, "salvar o contato"));
     }
   };
@@ -113,7 +113,7 @@ const ClientContactsDialog = ({
       await deleteContact.mutateAsync(id);
       if (editingId === id) resetDraft();
       toast.success("Contato excluído");
-    } catch (_e) {
+    } catch (e) {
       toast.error(mensagemErro(e, "alterar o contato"));
     }
   };
@@ -122,7 +122,7 @@ const ClientContactsDialog = ({
     try {
       await setPrimary.mutateAsync(id);
       toast.success("Contato principal atualizado");
-    } catch (_e) {
+    } catch (e) {
       toast.error(mensagemErro(e, "remover o contato"));
     }
   };

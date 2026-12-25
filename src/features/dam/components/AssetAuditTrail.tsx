@@ -236,8 +236,8 @@ export function AssetAuditTrail({ asset }: Props) {
       <CollapsibleTrigger asChild>
         <Button
           variant="ghost"
-          onClick={() => setExpanded((v) => !v)}
-          aria-expanded={expanded}
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
           type="button"
           className="w-full flex items-center justify-between text-sm font-medium hover:text-muted-foreground transition-colors"
         >

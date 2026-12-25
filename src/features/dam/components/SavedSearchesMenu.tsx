@@ -127,7 +127,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       const parsed = migrateSavedFilters(raw);
       onApply(parsed);
       toast.success("Filtros importados", { description: "Snapshot aplicado." });
-    } catch (_e) {
+    } catch (e) {
       toast.error("Não foi possível ler o arquivo. Confira se é um arquivo de filtros salvo.");
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";

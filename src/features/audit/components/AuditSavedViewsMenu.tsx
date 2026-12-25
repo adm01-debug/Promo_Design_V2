@@ -193,7 +193,7 @@ export function AuditSavedViewsMenu({
       }
       setName("");
       setSaveOpen(false);
-    } catch (_e) {
+    } catch (e) {
       toast.error(
         "Não foi possível " +
           (action.kind === "update" ? "atualizar a vista" : "salvar a vista") +
