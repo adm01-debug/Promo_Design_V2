@@ -212,10 +212,9 @@ export function VacuumHealthPanel() {
                               <AlertDialogFooter>
                                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                 <AlertDialogAction
-                          variant="destructive"
-                          onClick={() => runVacuum(i.table_name, "full")}
-                        >
                                   variant="destructive"
+                                  onClick={() => runVacuum(i.table_name, "full")}
+                                >
                                   Executar VACUUM FULL
                                 </AlertDialogAction>
                               </AlertDialogFooter>
