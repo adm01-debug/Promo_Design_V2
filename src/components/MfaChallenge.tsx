@@ -51,7 +51,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
       toast.success("Acesso confirmado.");
       onSuccess();
     } catch (err: unknown) {
-      ErrorLogger.error("Falha ao verificar código MFA", err);
+      ErrorLogger.error("Falha ao verificar o código do autenticador", err);
       setError("Não foi possível verificar o código. Tente novamente.");
     } finally {
       setLoading(false);
