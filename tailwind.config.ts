@@ -43,12 +43,12 @@ export default {
         glow: "var(--shadow-glow)",
       },
       fontFamily: {
-        sans: ["var(--font-body)"],
+        sans: ["Inter", "system-ui", "sans-serif"],
         display: ["var(--font-display)"],
         mono: ["var(--font-mono)"],
       },
       fontSize: {
-        caption: ["0.75rem", { lineHeight: "1rem" }],
+        caption: ["0.75rem", { lineHeight: "1.125rem" }],
         body: ["0.875rem", { lineHeight: "1.25rem" }],
         "body-lg": ["1rem", { lineHeight: "1.5rem" }],
         section: ["1rem", { lineHeight: "1.375rem", fontWeight: "600" }],
@@ -181,16 +181,11 @@ export default {
           "0%, 100%": { opacity: "0.4" },
           "50%": { opacity: "1" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-6px)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
-        float: "float 4s ease-in-out infinite",
       },
     },
   },

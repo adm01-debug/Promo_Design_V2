@@ -32,7 +32,7 @@ const MockupListItem = ({
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.4) }}
       className={cn(
-        "group relative flex gap-4 p-4 rounded-xl bg-card border border-border/50",
+        "group relative flex gap-4 p-4 rounded-xl bg-card border border-border",
         "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out",
         "hover:border-primary/30 hover:shadow-elevated",
       )}
