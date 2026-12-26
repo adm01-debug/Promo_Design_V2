@@ -135,7 +135,12 @@ BEGIN
   END IF;
   IF (SELECT count(*) FROM public.audit_log) = 0 THEN
     -- Sem dado: nao ha o que preservar, basta descartar a casca vazia.
-    EXECUTE 'DROP TABLE public.audit_log';
+    -- GUARD: as policies do passo anterior (e as criadas por QUALQUER migration
+    -- entre o bootstrap e este arquivo) dependem da tabela, e um DROP sem
+    -- CASCADE e RECUSADO por dependencia externa. Sem CASCADE o passo 3 falhava
+    -- e a tabela ficava nao-particionada; o CASCADE aqui so remove policies da
+    -- PROPRIA tabela, que o passo 5 recria logo abaixo.
+    EXECUTE 'DROP TABLE public.audit_log CASCADE';
   ELSE
     -- Com dado: copia para uma particionada nova, com todas as linhas numa
     -- particao DEFAULT, e troca o nome. A DEFAULT precisa existir antes do

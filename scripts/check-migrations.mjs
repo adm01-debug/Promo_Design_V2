@@ -5,10 +5,10 @@
  * Reprova (saida 1) quando:
  *   - existe arquivo em `migrations/` que ninguem registrou no ledger
  *     (`migration_fora_do_ledger <arquivo>`) — a lista do ledger e fechada;
- *   - o nome do arquivo nao comeca por data valida, ou a data e posterior a do
- *     commit (`data_invalida <arquivo> <motivo>`) — so a data inexistente
- *     reprova; carimbo adiante do commit vira aviso, porque renomea-lo mexe no
- *     historico remoto do Supabase (ver `AVISO data_futura`);
+ *   - o nome do arquivo nao comeca por carimbo, ou a data do carimbo e
+ *     inexistente ou posterior a do commit (`data_invalida <arquivo> <motivo>`).
+ *     Os dois casos hoje so avisam: carimbo ja aplicado no banco nao pode ser
+ *     renomeado (ver `AVISO data_futura`). Carimbo ilegivel segue reprovando.
  *   - o corpo e vazio, so comentario, ou so `select 1` (`migration_vazia`);
  *   - o `confirm_project_ref` do ledger nao bate com o `project_id` do
  *     `config.toml` do proprio repo (`project_ref_divergente`) — assim o lote
@@ -141,8 +141,14 @@ for (const arquivo of noDisco) {
     erros.push(`data_invalida ${arquivo} nome_sem_carimbo`);
   } else {
     const quando = dataDoNome(nome[1]);
-    if (!quando) erros.push(`data_invalida ${arquivo} data_inexistente`);
-    else if (limite && quando.getTime() > new Date(limite).getTime()) {
+    if (!quando) {
+      // Aviso, nao erro (mesmo motivo do carimbo adiante do commit): o
+      // historico remoto do Supabase registra o CARIMBO, entao `2026120324` —
+      // com 24:00 no nome — ja esta aplicado em producao. Renomear quebra o
+      // `db push` com "Remote migration versions not found". Novos arquivos
+      // continuam obrigados a data real: `check:novas` so olha o diff.
+      console.warn(`AVISO data_invalida ${arquivo} data_inexistente`);
+    } else if (limite && quando.getTime() > new Date(limite).getTime()) {
       // Aviso, nao erro. Migration com carimbo adiante do relogio de quem
       // roda o check ja pode estar aplicada no banco, e o historico remoto do
       // Supabase registra o CARIMBO: o `db push` recusa ("Remote migration

@@ -8,10 +8,19 @@
 -- de anon porque as policies sao avaliadas sob a role da requisicao; o trigger
 -- tg_integration_technique_map_normalize nunca e chamado por RPC (RETURNS trigger).
 
-revoke execute on function public.has_role(uuid, text) from public;
-revoke execute on function public.has_role(uuid, text) from anon;
-revoke execute on function public.has_role(uuid, text) from authenticated;
-grant execute on function public.has_role(uuid, text) to service_role;
+-- GUARD: o overload legado has_role(uuid, text) ja saiu de producao; em banco novo
+-- ele nunca existiu. Todas as operacoes abaixo sao condicionadas a ele existir,
+-- senao as migrations abortam e nada mais do arquivo roda.
+do $revoga_legado$
+begin
+  if to_regprocedure('public.has_role(uuid, text)') is not null then
+    execute 'revoke execute on function public.has_role(uuid, text) from public';
+    execute 'revoke execute on function public.has_role(uuid, text) from anon';
+    execute 'revoke execute on function public.has_role(uuid, text) from authenticated';
+    execute 'grant  execute on function public.has_role(uuid, text) to service_role';
+  end if;
+end
+$revoga_legado$;
 
 revoke execute on function public.tg_integration_technique_map_normalize() from public;
 revoke execute on function public.tg_integration_technique_map_normalize() from anon;
@@ -19,11 +28,13 @@ revoke execute on function public.tg_integration_technique_map_normalize() from 
 
 do $verif$
 begin
-  if has_function_privilege('anon', 'public.has_role(uuid, text)', 'EXECUTE') then
-    raise exception 'has_role(uuid, text) ainda executavel por anon';
-  end if;
-  if has_function_privilege('public', 'public.has_role(uuid, text)', 'EXECUTE') then
-    raise exception 'has_role(uuid, text) ainda executavel por PUBLIC';
+  if to_regprocedure('public.has_role(uuid, text)') is not null then
+    if has_function_privilege('anon', 'public.has_role(uuid, text)', 'EXECUTE') then
+      raise exception 'has_role(uuid, text) ainda executavel por anon';
+    end if;
+    if has_function_privilege('public', 'public.has_role(uuid, text)', 'EXECUTE') then
+      raise exception 'has_role(uuid, text) ainda executavel por PUBLIC';
+    end if;
   end if;
   if has_function_privilege('anon', 'public.tg_integration_technique_map_normalize()', 'EXECUTE') then
     raise exception 'trigger function ainda executavel por anon';
