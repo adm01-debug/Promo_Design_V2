@@ -375,6 +375,7 @@ const ClientsPage = () => {
             <div className="space-y-2">
               <Label htmlFor="cliente-nome">Nome *</Label>
               <Input
+                id="cliente-nome"
                 value={form.name}
                 onChange={(e) => (setForm({ ...form, name: e.target.value }))}
               />
@@ -382,6 +383,7 @@ const ClientsPage = () => {
             <div className="space-y-2">
               <Label htmlFor="cliente-empresa">Empresa</Label>
               <Input
+                id="cliente-empresa"
                 value={form.company ?? ""}
                 onChange={(e) =>
                   (setForm({ ...form, company: e.target.value }))
@@ -392,6 +394,7 @@ const ClientsPage = () => {
               <div className="space-y-2">
                 <Label htmlFor="cliente-e-mail">E-mail</Label>
                 <Input
+                id="cliente-e-mail"
                   type="email"
                   value={form.email ?? ""}
                   onChange={(e) =>
@@ -402,6 +405,7 @@ const ClientsPage = () => {
               <div className="space-y-2">
                 <Label htmlFor="cliente-telefone">Telefone</Label>
                 <Input
+                id="cliente-telefone"
                   inputMode="tel"
                   value={form.phone ?? ""}
                   onChange={(e) => setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
@@ -411,6 +415,7 @@ const ClientsPage = () => {
             <div className="space-y-2">
               <Label htmlFor="cliente-observa-es">Observações</Label>
               <Textarea
+                id="cliente-observa-es"
                 rows={3}
                 value={form.notes ?? ""}
                 onChange={(e) =>
