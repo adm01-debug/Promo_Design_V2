@@ -2439,7 +2439,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: `vitest run src/test/contraste-tokens.test.ts` passa com 176 pares. Trocar, sem commitar, `--muted-foreground` do tema claro para 240 5% 60% faz o teste falhar citando o nome do par, o tema e a razão calculada. Comando: `find src/test -name 'contraste-tokens.test.ts' | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E025, E030, E032, E033, E034, E035, E036
-- Status: [ ]
+- Status: [x]
 
 <a id="e149"></a>
 
