@@ -68,7 +68,8 @@ export function TopWritersPanel() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="font-semibold flex items-center gap-2">
-          <TrendingUp className="h-4 w-4 shrink-0" /> Top escritores (autovacuum tuning)
+          <TrendingUp className="h-4 w-4 shrink-0" /> Tabelas mais gravadas (ajuste da limpeza
+          automática)
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -90,7 +91,7 @@ export function TopWritersPanel() {
                   </TableHead>
                   <TableHead className="py-2 pr-3 font-medium text-right">HOT %</TableHead>
                   <TableHead className="py-2 pr-3 font-medium text-right">Dead</TableHead>
-                  <TableHead className="py-2 pr-3 font-medium">Último autovacuum</TableHead>
+                  <TableHead className="py-2 pr-3 font-medium">Última limpeza automática</TableHead>
                   <TableHead className="py-2 pr-3 font-medium">Último autoanalyze</TableHead>
                 </TableRow>
               </TableHeader>

@@ -57,6 +57,11 @@ class RouteErrorBoundary extends Component<Props, State> {
           >
             Limpar dados deste navegador e recarregar
           </Button>
+          <p className="max-w-md text-center text-caption text-muted-foreground">
+            Apaga apenas o que está guardado neste navegador: preferências, rascunhos locais e a
+            sessão. Suas imagens, mockups e demais dados salvos na nuvem não são afetados — você
+            precisará entrar novamente.
+          </p>
           <details className="max-w-md text-center text-caption text-muted-foreground">
             <summary>Detalhe para o suporte</summary>
             <p className="mt-1 break-words font-mono">{this.state.error?.message}</p>

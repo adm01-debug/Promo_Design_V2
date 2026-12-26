@@ -108,11 +108,11 @@ export function TableBloatPanel() {
         <div>
           <CardTitle className="flex items-center gap-2">
             <Recycle className="h-4 w-4 shrink-0" />
-            Saúde do vacuum & tuplas mortas
+            Saúde da limpeza automática & registros obsoletos
           </CardTitle>
           <p className="mt-1 text-xs text-muted-foreground">
-            Ratio de tuplas mortas por tabela e histórico de autovacuum. Ratio alto indica bloat e
-            queda de performance em leituras.
+            Proporção de registros obsoletos por tabela e histórico da limpeza automática. Proporção
+            alta indica espaço desperdiçado e lentidão nas leituras.
           </p>
         </div>
         <Button
@@ -164,7 +164,9 @@ export function TableBloatPanel() {
                     <TableHead className="px-3 py-2 font-medium">Tabela</TableHead>
                     <TableHead className="px-3 py-2 text-right font-medium">Dead ratio</TableHead>
                     <TableHead className="px-3 py-2 text-right font-medium">Live / Dead</TableHead>
-                    <TableHead className="px-3 py-2 font-medium">Último autovacuum</TableHead>
+                    <TableHead className="px-3 py-2 font-medium">
+                      Última limpeza automática
+                    </TableHead>
                     <TableHead className="px-3 py-2 text-right font-medium">Tamanho</TableHead>
                     <TableHead className="px-3 py-2 text-right font-medium">Status</TableHead>
                     <TableHead className="px-3 py-2 text-right font-medium">Ações</TableHead>

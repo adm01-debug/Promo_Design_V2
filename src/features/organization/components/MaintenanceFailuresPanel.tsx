@@ -130,7 +130,7 @@ export function MaintenanceFailuresPanel() {
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <h3 className="text-section font-semibold flex items-center gap-2">
-          <AlertOctagon className="h-4 w-4 text-muted-foreground" /> Falhas & diagnóstico de
+          <AlertOctagon className="h-4 w-4 text-muted-foreground" /> Falhas & diagnóstico da
           manutenção
         </h3>
         <div className="flex items-center gap-2">

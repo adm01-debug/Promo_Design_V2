@@ -111,7 +111,7 @@ export function VacuumHealthPanel() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Wrench className="h-4 w-4 shrink-0" />
-          Saúde de vacuum/analyze
+          Saúde da limpeza automática do banco
           {items.length > 0 && (
             <>
               <Badge variant="destructive" className="ml-2">
@@ -125,7 +125,7 @@ export function VacuumHealthPanel() {
       <CardContent>
         {query.isLoading && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Spinner size="sm" /> Carregando saúde do autovacuum…
+            <Spinner size="sm" /> Carregando saúde da limpeza automática…
           </div>
         )}
 

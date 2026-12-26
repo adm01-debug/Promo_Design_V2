@@ -324,38 +324,41 @@ const ServiceOrderDashboard = () => {
               </p>
             ) : (
               <>
-              <p className="sr-only">
-                Distribuição por status:{" "}
-                {metrics.statusPieData
-                  .map((d) => `${d.name}: ${d.value} ${d.value === 1 ? "ordem" : "ordens"}`)
-                  .join("; ")}
-                .
-              </p>
-              <div aria-hidden="true">
-              <ResponsiveContainer width="100%" height={240}>
-                <PieChart>
-                  <Pie
-                    data={metrics.statusPieData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={45}
-                    outerRadius={75}
-                    paddingAngle={3}
-                    dataKey="value"
-                    stroke="none"
-                  >
-                    {metrics.statusPieData.map((entry) => (
-                      <Cell
-                        key={entry.status}
-                        fill={STATUS_CHART_COLORS[entry.status as OsStatus]}
+                <p className="sr-only">
+                  Distribuição por status:{" "}
+                  {metrics.statusPieData
+                    .map((d) => `${d.name}: ${d.value} ${d.value === 1 ? "ordem" : "ordens"}`)
+                    .join("; ")}
+                  .
+                </p>
+                <div aria-hidden="true">
+                  <ResponsiveContainer width="100%" height={240}>
+                    <PieChart>
+                      <Pie
+                        data={metrics.statusPieData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={45}
+                        outerRadius={75}
+                        paddingAngle={3}
+                        dataKey="value"
+                        stroke="none"
+                      >
+                        {metrics.statusPieData.map((entry) => (
+                          <Cell
+                            key={entry.status}
+                            fill={STATUS_CHART_COLORS[entry.status as OsStatus]}
+                          />
+                        ))}
+                      </Pie>
+                      <Tooltip content={<CustomTooltip />} />
+                      <Legend
+                        verticalAlign="bottom"
+                        wrapperStyle={{ paddingTop: 8, ...chartLegend }}
                       />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<CustomTooltip />} />
-                  <Legend verticalAlign="bottom" wrapperStyle={{ paddingTop: 8, ...chartLegend }} />
-                </PieChart>
-              </ResponsiveContainer>
-              </div>
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
               </>
             )}
           </motion.div>
@@ -377,33 +380,33 @@ const ServiceOrderDashboard = () => {
               </p>
             ) : (
               <>
-              <p className="sr-only">
-                Ordens de serviço por técnica de gravação:{" "}
-                {metrics.techniqueBarData
-                  .map((d) => `${d.name}: ${d.count} ${d.count === 1 ? "ordem" : "ordens"}`)
-                  .join("; ")}
-                .
-              </p>
-              <div aria-hidden="true">
-              <ResponsiveContainer width="100%" height={200}>
-                <BarChart
-                  data={metrics.techniqueBarData}
-                  layout="vertical"
-                  margin={{ left: 10, right: 20 }}
-                >
-                  <XAxis type="number" allowDecimals={false} tick={chartTick} />
-                  <YAxis type="category" dataKey="name" width={110} tick={chartTick} />
-                  <Tooltip content={<CustomTooltip />} />
-                  <Bar
-                    dataKey="count"
-                    name="Ordens"
-                    fill="hsl(var(--chart-1))"
-                    radius={[0, 4, 4, 0]}
-                    barSize={18}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-              </div>
+                <p className="sr-only">
+                  Ordens de serviço por técnica de gravação:{" "}
+                  {metrics.techniqueBarData
+                    .map((d) => `${d.name}: ${d.count} ${d.count === 1 ? "ordem" : "ordens"}`)
+                    .join("; ")}
+                  .
+                </p>
+                <div aria-hidden="true">
+                  <ResponsiveContainer width="100%" height={200}>
+                    <BarChart
+                      data={metrics.techniqueBarData}
+                      layout="vertical"
+                      margin={{ left: 10, right: 20 }}
+                    >
+                      <XAxis type="number" allowDecimals={false} tick={chartTick} />
+                      <YAxis type="category" dataKey="name" width={110} tick={chartTick} />
+                      <Tooltip content={<CustomTooltip />} />
+                      <Bar
+                        dataKey="count"
+                        name="Ordens"
+                        fill="hsl(var(--chart-1))"
+                        radius={[0, 4, 4, 0]}
+                        barSize={18}
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
               </>
             )}
           </motion.div>
@@ -430,31 +433,31 @@ const ServiceOrderDashboard = () => {
               .
             </p>
             <div aria-hidden="true">
-            <ResponsiveContainer width="100%" height={200}>
-              <LineChart data={metrics.monthlyTrend} margin={{ left: -10, right: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" tick={chartTick} />
-                <YAxis allowDecimals={false} tick={chartTick} />
-                <Tooltip content={<CustomTooltip />} />
-                <Line
-                  type="monotone"
-                  dataKey="total"
-                  name="Total"
-                  stroke="hsl(var(--primary))"
-                  strokeWidth={2}
-                  dot={{ r: 4, fill: "hsl(var(--primary))" }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="concluidas"
-                  name="Concluídas"
-                  stroke="hsl(var(--status-concluida))"
-                  strokeWidth={2}
-                  dot={{ r: 4, fill: "hsl(var(--status-concluida))" }}
-                />
-                <Legend wrapperStyle={chartLegend} />
-              </LineChart>
-            </ResponsiveContainer>
+              <ResponsiveContainer width="100%" height={200}>
+                <LineChart data={metrics.monthlyTrend} margin={{ left: -10, right: 10 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis dataKey="month" tick={chartTick} />
+                  <YAxis allowDecimals={false} tick={chartTick} />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Line
+                    type="monotone"
+                    dataKey="total"
+                    name="Total"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth={2}
+                    dot={{ r: 4, fill: "hsl(var(--primary))" }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="concluidas"
+                    name="Concluídas"
+                    stroke="hsl(var(--status-concluida))"
+                    strokeWidth={2}
+                    dot={{ r: 4, fill: "hsl(var(--status-concluida))" }}
+                  />
+                  <Legend wrapperStyle={chartLegend} />
+                </LineChart>
+              </ResponsiveContainer>
             </div>
           </motion.div>
         </div>
