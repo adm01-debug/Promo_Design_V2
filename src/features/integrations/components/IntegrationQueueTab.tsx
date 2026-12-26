@@ -1,16 +1,6 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, Clock3, ListPlus, RefreshCw, Send } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -34,7 +24,6 @@ import {
 } from "../hooks/use-integration-queue";
 import { useRequeueIntegrationEvent } from "../hooks/use-requeue-integration-event";
 import {
-  useDeleteTechniqueMapEntry,
   useSaveTechniqueMapEntry,
   useTechniqueMap,
   type TechniqueMapEntry,
@@ -72,7 +61,6 @@ export function IntegrationQueueTab() {
   const setStatusFilter = (value: StatusFilter) => mudarFiltros({ situacao: value });
   const setDestinationFilter = (value: DestinationFilter) => mudarFiltros({ destino: value });
   const [mapDialog, setMapDialog] = useState<MapDialogState>(CLOSED_MAP_DIALOG);
-  const [entryToDelete, setEntryToDelete] = useState<TechniqueMapEntry | null>(null);
 
   const { can } = useOrganizations();
   const canManageMap = can(["owner", "admin"]);
@@ -84,7 +72,6 @@ export function IntegrationQueueTab() {
   const requeue = useRequeueIntegrationEvent();
   const techniqueMap = useTechniqueMap();
   const saveEntry = useSaveTechniqueMapEntry();
-  const deleteEntry = useDeleteTechniqueMapEntry();
 
   const entries = useMemo(() => techniqueMap.data ?? [], [techniqueMap.data]);
   const events = data?.events ?? [];
@@ -101,9 +88,7 @@ export function IntegrationQueueTab() {
 
   const busyTechnique = saveEntry.isPending
     ? (saveEntry.variables?.originalTechnique ?? null)
-    : deleteEntry.isPending
-      ? (deleteEntry.variables ?? null)
-      : null;
+    : null;
 
   const summary = [
     { label: "Pendentes", value: data?.pending ?? 0, icon: Clock3 },
@@ -140,13 +125,6 @@ export function IntegrationQueueTab() {
         },
       },
     );
-  }
-
-  function confirmDelete() {
-    if (!entryToDelete) return;
-    deleteEntry.mutate(entryToDelete.promo_technique, {
-      onSettled: () => setEntryToDelete(null),
-    });
   }
 
   return (
@@ -318,7 +296,6 @@ export function IntegrationQueueTab() {
               canManage={canManageMap}
               busyTechnique={busyTechnique}
               onEdit={openEditMapDialog}
-              onDelete={(entry) => setEntryToDelete(entry)}
             />
           )}
         </CardContent>
@@ -334,36 +311,6 @@ export function IntegrationQueueTab() {
         onSubmit={submitMapEntry}
       />
 
-      <AlertDialog
-        open={entryToDelete !== null}
-        onOpenChange={(open) => {
-          if (!open) setEntryToDelete(null);
-        }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Excluir mapeamento</AlertDialogTitle>
-            <AlertDialogDescription>
-              A técnica "{entryToDelete?.promo_technique}" deixa de gerar job no Fast Gravações: as
-              OS com essa técnica passam a ir sem a técnica e aparecem como Técnica não mapeada na
-              fila.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleteEntry.isPending}>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              disabled={deleteEntry.isPending}
-              onClick={(event) => {
-                event.preventDefault();
-                confirmDelete();
-              }}
-            >
-              Excluir mapeamento
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
   );
 }

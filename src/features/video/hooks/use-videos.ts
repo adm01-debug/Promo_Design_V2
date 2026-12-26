@@ -34,6 +34,7 @@ export function useVideos(options: { search?: string } = {}) {
         .from("videos")
         .select("*")
         .eq("organization_id", currentOrgId)
+        .is("deleted_at", null)
         .order("created_at", { ascending: false });
 
       if (options.search) {
@@ -49,17 +50,22 @@ export function useVideos(options: { search?: string } = {}) {
     enabled: !!currentOrgId,
   });
 
-  const deleteVideo = useMutation({
+  // Regra do dono (PM-E144): nada é apagado pelo botão. Vídeo sai do histórico
+  // por arquivamento, e o registro continua no banco.
+  const archiveVideo = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("videos").delete().eq("id", id);
+      const { error } = await supabase
+        .from("videos")
+        .update({ deleted_at: new Date().toISOString() })
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["videos"] });
-      toast.success("Vídeo removido com sucesso");
+      toast.success("Vídeo arquivado");
     },
     onError: (err) => {
-      toast.error(mensagemErro(err, "remover o vídeo"));
+      toast.error(mensagemErro(err, "arquivar o vídeo"));
     },
   });
 
@@ -69,6 +75,6 @@ export function useVideos(options: { search?: string } = {}) {
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,
-    deleteVideo,
+    archiveVideo,
   };
 }
