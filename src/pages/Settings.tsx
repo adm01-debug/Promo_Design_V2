@@ -198,8 +198,8 @@ const stateLabels: Record<string, { label: string; color: string }> = {
 /** AAL1 = senha apenas; AAL2 = senha + segundo fator. */
 function aalLabel(aal: string): string {
   const chave = aal.replace(/^aal/i, "").toLowerCase();
-  if (chave === "2") return "AAL2 (senha + código)";
-  if (chave === "1") return "AAL1 (somente senha)";
+  if (chave === "2") return "Reforçado (senha e código)";
+  if (chave === "1") return "Básico (somente senha)";
   return aal;
 }
 
@@ -475,7 +475,7 @@ const Settings = () => {
                 {!isMfaStrong && (
                   <p className="text-caption text-muted-foreground mt-2 italic">
                     Nível de segurança atual:{" "}
-                    <span className="font-mono uppercase">{aalLabel(aal)}</span>
+                    <span className="font-medium">{aalLabel(aal)}</span>
                   </p>
                 )}
               </div>

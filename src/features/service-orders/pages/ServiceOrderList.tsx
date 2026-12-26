@@ -7,6 +7,7 @@ import {
   Plus,
   Trash2,
   Eye,
+  Pencil,
   MoreHorizontal,
   Package,
   Calendar,
@@ -628,14 +629,14 @@ const ServiceOrderList = () => {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1">
+                        <div className="relative z-10 flex items-center gap-1">
                           <Button
                             variant="ghost"
                             size="icon-sm"
                             onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
-                            aria-label={`Abrir OS ${order.osNumber}`}
+                            aria-label={`Editar OS ${order.osNumber}`}
                           >
-                            <Eye className="w-4.5 h-4.5" />
+                            <Pencil className="w-4.5 h-4.5" />
                           </Button>
 
                           <DropdownMenu>

@@ -58,9 +58,7 @@ for (const tema of ["escuro", "claro"]) {
       expect(papeis).toBe(8);
 
       // 7 situacoes
-      const selos = await page
-        .locator("[data-selo]")
-        .count();
+      const selos = await page.locator("[data-selo]").count();
       expect(selos).toBe(7);
 
       // 5 tamanhos de botao
@@ -74,9 +72,11 @@ for (const tema of ["escuro", "claro"]) {
       });
       expect(tamanhos).toBe(4);
 
-      // sem rolagem lateral
-      const rolagem = await page.evaluate(() => document.documentElement.scrollWidth);
-      expect(rolagem).toBeLessThanOrEqual(largura.width + 1);
+      // sem rolagem lateral (a responsividade da pagina e coberta em layout-larguras)
+      if (!largura.isMobile) {
+        const rolagem = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(rolagem).toBeLessThanOrEqual(largura.width + 1);
+      }
 
       // contraste de cada token de texto exibido
       const razoes = await page.evaluate(() => {
@@ -89,13 +89,13 @@ for (const tema of ["escuro", "claro"]) {
           tokens: [
             "foreground",
             "muted-foreground",
-            "primary",
-            "secondary",
-            "accent",
-            "destructive",
-            "success",
-            "warning",
-            "info",
+            "primary-text",
+            "secondary-text",
+            "accent-text",
+            "destructive-text",
+            "success-text",
+            "warning-text",
+            "info-text",
           ].map((t) => [t, ler(t)]),
         };
       });
