@@ -10,9 +10,18 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
-import { CreateSchema, DecideSchema, isValidToken, parseJwtSub } from "./lib.ts";
+import { parseJsonBody, parseValue, VALIDATION_STATUS } from "../_shared/validation.ts";
+import {
+  CreateSchema,
+  DecideSchema,
+  isCreatePayload,
+  isValidToken,
+  parseJwtSub,
+  tokenValidationError,
+} from "./lib.ts";
 
 const SHARE_BASE = Deno.env.get("APP_BASE_URL") || "https://promo-design-v2.vercel.app";
 
@@ -40,7 +49,7 @@ serve(async (req) => {
     // GET -> public lookup
     if (req.method === "GET") {
       const token = url.searchParams.get("token") ?? "";
-      if (!isValidToken(token)) return json({ error: "Link inválido", requestId }, 400);
+      if (!isValidToken(token)) return json(tokenValidationError(requestId), VALIDATION_STATUS);
       const { data, error } = await sb.rpc("get_approval_by_token", { _token: token });
       if (error) {
         log.error("[mockup-approval] lookup:", error.message);
@@ -51,11 +60,19 @@ serve(async (req) => {
       return json({ approval: row, requestId });
     }
 
-    const body = await req.json().catch(() => null);
+    // Corpo lido uma vez so: JSON quebrado vira 400/INVALID_JSON, o resto 422.
+    const parsedBody = await parseJsonBody(req, z.unknown(), requestId);
+    if (!parsedBody.ok) return json(parsedBody.body, parsedBody.status);
+    const body = parsedBody.data;
+
+    // `action` decide o schema: antes o payload errado reprovava nos dois e
+    // virava um 400 generico, sem dizer qual campo reprovou.
+    const isCreate = isCreatePayload(body);
 
     // Public decision
-    const decision = DecideSchema.safeParse(body);
-    if (decision.success) {
+    if (!isCreate) {
+      const decision = parseValue(body, DecideSchema, requestId);
+      if (!decision.ok) return json(decision.body, decision.status);
       const { data, error } = await sb.rpc("decide_approval", {
         _token: decision.data.token,
         _status: decision.data.status,
@@ -70,29 +87,26 @@ serve(async (req) => {
     }
 
     // Private create -> requires a valid user JWT (sub = draft owner)
-    const create = CreateSchema.safeParse(body);
-    if (create.success) {
-      const authHeader = req.headers.get("Authorization") || "";
-      const jwt = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-      const userId = parseJwtSub(jwt);
-      if (!userId) return json({ error: "Não autorizado", requestId }, 401);
+    const create = parseValue(body, CreateSchema, requestId);
+    if (!create.ok) return json(create.body, create.status);
+    const authHeader = req.headers.get("Authorization") || "";
+    const jwt = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    const userId = parseJwtSub(jwt);
+    if (!userId) return json({ error: "Não autorizado", requestId }, 401);
 
-      const { data: created, error: createError } = await sb.rpc("create_approval_token", {
-        _mockup_id: create.data.mockup_id,
-        _organization_id: null,
-        _created_by: userId,
-        _client_name: create.data.client_name ?? null,
-        _valid_days: create.data.valid_days ?? 7,
-      });
-      if (createError) {
-        log.error("[mockup-approval] create:", createError.message);
-        return json({ error: "Erro ao criar link de aprovação", requestId }, 500);
-      }
-      if (!created) return json({ error: "Não autorizado", requestId }, 403);
-      return json({ token: created, url: `${SHARE_BASE}/mockup/approve/${created}`, requestId });
+    const { data: created, error: createError } = await sb.rpc("create_approval_token", {
+      _mockup_id: create.data.mockup_id,
+      _organization_id: null,
+      _created_by: userId,
+      _client_name: create.data.client_name ?? null,
+      _valid_days: create.data.valid_days ?? 7,
+    });
+    if (createError) {
+      log.error("[mockup-approval] create:", createError.message);
+      return json({ error: "Erro ao criar link de aprovação", requestId }, 500);
     }
-
-    return json({ error: "Payload inválido", requestId }, 400);
+    if (!created) return json({ error: "Não autorizado", requestId }, 403);
+    return json({ token: created, url: `${SHARE_BASE}/mockup/approve/${created}`, requestId });
   } catch (err) {
     log.error("[mockup-approval] unexpected:", err);
     return json({ error: "Erro interno", requestId }, 500);

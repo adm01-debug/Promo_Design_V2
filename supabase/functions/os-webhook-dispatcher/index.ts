@@ -26,8 +26,10 @@ import {
   deliverEvent,
   ERP_BREAKER_OPTIONS,
   eventsNeedingBlockedReason,
-  type QueuedOsEvent,
+  QueuedOsEventSchema,
 } from "./lib.ts";
+import { parseValue } from "../_shared/validation.ts";
+import { resolveOutboundVersion } from "../_shared/contract-version.ts";
 
 const BATCH_LIMIT = 25;
 
@@ -122,9 +124,37 @@ serve(async (req) => {
   // Um breaker por invocacao: abriu, o resto do lote volta para a fila sem
   // consumir tentativa, preservando o backoff do ERP.
   const breaker = new CircuitBreaker(ERP_BREAKER_OPTIONS);
-  for (const ev of (events ?? []) as QueuedOsEvent[]) {
+  for (const row of (events ?? []) as unknown[]) {
+    // A linha vinda do RPC e dado externo: valida antes de assinar e enviar.
+    // Linha invalida vira falha isolada e o lote continua.
+    const parsedRow = parseValue(row, QueuedOsEventSchema, requestId);
+    if (!parsedRow.ok) {
+      const invalidos = parsedRow.body.fields.map((f) => f.field).join(", ");
+      const reason = `Linha invalida na fila os_webhook_queue (campos: ${invalidos})`;
+      const rawId = (row as { event_id?: unknown } | null)?.event_id;
+      log.error("linha invalida de dequeue_os_webhooks:", reason);
+      if (typeof rawId === "string" && rawId !== "") {
+        try {
+          await admin.rpc("mark_os_webhook_failed", { _event_id: rawId, _error: reason });
+        } catch (err) {
+          log.error(`[${rawId}] mark_os_webhook_failed falhou:`, err);
+        }
+      }
+      failed += 1;
+      continue;
+    }
+    const ev = parsedRow.data;
     try {
-      const ok = await deliverEvent(ev, url, secret, fetch, breaker);
+      // OS_WEBHOOK_CONTRACT_VERSION: v1 (padrao, corpo inalterado) | v2
+      // (declara `contract_version` dentro do corpo assinado).
+      const ok = await deliverEvent(
+        ev,
+        url,
+        secret,
+        fetch,
+        breaker,
+        resolveOutboundVersion(Deno.env.get("OS_WEBHOOK_CONTRACT_VERSION")),
+      );
       if (ok) {
         await admin.rpc("mark_os_webhook_delivered", { _event_id: ev.event_id });
         delivered += 1;

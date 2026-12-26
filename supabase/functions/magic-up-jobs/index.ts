@@ -14,6 +14,12 @@ import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-i
 import { sanitizeDbError } from "../_shared/db-error.ts";
 import { createLogger } from "../_shared/logger.ts";
 import {
+  INVALID_JSON_STATUS,
+  invalidJsonError,
+  VALIDATION_STATUS,
+  validationError,
+} from "../_shared/validation.ts";
+import {
   AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
   AI_NOT_CONFIGURED_STATUS,
@@ -158,12 +164,12 @@ Deno.serve(async (req) => {
   try {
     raw = await req.json();
   } catch {
-    return json(req, { error: "Corpo da requisição inválido (JSON esperado)." }, 400);
+    return json(req, { ...invalidJsonError(requestId) }, INVALID_JSON_STATUS);
   }
 
   const parsed = BodySchema.safeParse(raw);
   if (!parsed.success) {
-    return json(req, { error: parsed.error.flatten() }, 400);
+    return json(req, { ...validationError(parsed.error, requestId) }, VALIDATION_STATUS);
   }
   const body = parsed.data;
 

@@ -1,7 +1,22 @@
 /** Testes dos adapters de destino e das primitivas de entrega. */
-import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
-import type { AdapterContext, DesignPayload, OsPayload, QueuedEvent } from "./contracts.ts";
+import {
+  type AdapterContext,
+  type DesignPayload,
+  type OsPayload,
+  type QueuedEvent,
+  QueuedEventSchema,
+} from "./contracts.ts";
+import {
+  INVALID_JSON,
+  INVALID_JSON_STATUS,
+  parseJsonBody,
+  parseValue,
+  VALIDATION_FAILED,
+  VALIDATION_STATUS,
+} from "../_shared/validation.ts";
+import { OUTBOUND_CONTRACT_VERSION } from "../_shared/contract-version.ts";
 import { cleanText, positiveNumber, postJson, signBody, toIsoDate } from "./lib.ts";
 import { deliverToChampions } from "./adapters/champions.ts";
 import { deliverToFastGravacoes } from "./adapters/fast_gravacoes.ts";
@@ -309,4 +324,236 @@ Deno.test("Supply: 500 continua retry", async () => {
   const { fetchImpl } = captureFetch(500, JSON.stringify({ error: "boom" }));
   const r = await deliverToSupply(osEvent(), ctx(fetchImpl));
   assertEquals(r.outcome, "retry");
+});
+
+// ── contrato da linha da fila (QueuedEventSchema) ──────────────────────────
+
+const RID = "req-test";
+
+/** Linha crua como o RPC `dequeue_integration_events` devolve. */
+function queueRow(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    event_id: "22222222-2222-4222-8222-222222222222",
+    entity: "service_order",
+    entity_id: "11111111-1111-4111-8111-111111111111",
+    event: "os.closed",
+    destination: "fast_gravacoes",
+    payload: { os_number: "OS-2026-001" },
+    attempts: 0,
+    ...overrides,
+  };
+}
+
+Deno.test("fila: linha valida passa e preserva os campos", () => {
+  const parsed = parseValue(queueRow(), QueuedEventSchema, RID);
+  assertEquals(parsed.ok, true);
+  if (!parsed.ok) return;
+  assertEquals(parsed.data.event_id, "22222222-2222-4222-8222-222222222222");
+  assertEquals(parsed.data.destination, "fast_gravacoes");
+  assertEquals(parsed.data.attempts, 0);
+  assertEquals(parsed.data.payload.os_number, "OS-2026-001");
+});
+
+Deno.test("fila: campo obrigatorio ausente vira 422 citando o campo", () => {
+  const row = queueRow();
+  delete row.destination;
+  const parsed = parseValue(row, QueuedEventSchema, RID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, VALIDATION_STATUS);
+  assertEquals(parsed.body.code, VALIDATION_FAILED);
+  assertEquals(parsed.body.fields.map((f) => f.field).includes("destination"), true);
+  assertEquals(parsed.body.message.includes("destination"), true);
+});
+
+Deno.test("fila: tipo incorreto vira 422 com code invalid_type no campo certo", () => {
+  const parsed = parseValue(queueRow({ attempts: "3" }), QueuedEventSchema, RID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, VALIDATION_STATUS);
+  assertEquals(parsed.body.code, VALIDATION_FAILED);
+  assertEquals(parsed.body.fields.length, 1);
+  assertEquals(parsed.body.fields[0].field, "attempts");
+  assertEquals(parsed.body.fields[0].code, "invalid_type");
+});
+
+Deno.test("fila: payload nulo (o cast antigo deixava passar) reprova", () => {
+  const parsed = parseValue(queueRow({ payload: null }), QueuedEventSchema, RID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.body.fields[0].field, "payload");
+  assertEquals(parsed.body.fields[0].code, "invalid_type");
+});
+
+Deno.test("fila: valor vazio vira 422 com too_small", () => {
+  const vazio = parseValue(queueRow({ event: "" }), QueuedEventSchema, RID);
+  assertEquals(vazio.ok, false);
+  if (vazio.ok) return;
+  assertEquals(vazio.status, VALIDATION_STATUS);
+  assertEquals(vazio.body.fields[0].field, "event");
+  assertEquals(vazio.body.fields[0].code, "too_small");
+
+  // attempts negativo cai na mesma familia de erro (limite inferior).
+  const negativo = parseValue(queueRow({ attempts: -1 }), QueuedEventSchema, RID);
+  assertEquals(negativo.ok, false);
+  if (negativo.ok) return;
+  assertEquals(negativo.body.fields[0].field, "attempts");
+  assertEquals(negativo.body.fields[0].code, "too_small");
+});
+
+Deno.test("fila: destino desconhecido reprova em vez de virar POST as cegas", () => {
+  const parsed = parseValue(queueRow({ destination: "erp_generico" }), QueuedEventSchema, RID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.body.fields[0].field, "destination");
+  assertEquals(parsed.body.fields[0].code, "invalid_enum_value");
+});
+
+Deno.test("fila: corpo que nao e JSON vira 400 INVALID_JSON no campo body", async () => {
+  const req = new Request("https://x.example", { method: "POST", body: "{nao json" });
+  const parsed = await parseJsonBody(req, QueuedEventSchema, RID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, INVALID_JSON_STATUS);
+  assertEquals(parsed.body.code, INVALID_JSON);
+  assertEquals(parsed.body.fields.length, 1);
+  assertEquals(parsed.body.fields[0].field, "body");
+});
+
+Deno.test("fila: corpo de erro tem exatamente as 5 chaves e error === message", () => {
+  const parsed = parseValue(queueRow({ event_id: "nao-uuid" }), QueuedEventSchema, RID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(Object.keys(parsed.body).sort(), [
+    "code",
+    "error",
+    "fields",
+    "message",
+    "requestId",
+  ]);
+  assertEquals(typeof parsed.body.error, "string");
+  assertEquals(parsed.body.error, parsed.body.message);
+  assertEquals(parsed.body.requestId, RID);
+});
+
+// ── versao de contrato nos POSTs de saida ──────────────────────────────────
+
+Deno.test("FG: declara X-Contract-Version sem mudar o corpo", async () => {
+  const { calls, fetchImpl } = captureFetch(201);
+  const r = await deliverToFastGravacoes(osEvent(), ctx(fetchImpl));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
+  assertEquals(calls[0].headers["x-api-key"], "sekrit");
+  // Corpo intocado: mesmas chaves de antes, nada de versao dentro do JSON.
+  assertEquals(Object.keys(JSON.parse(calls[0].body)).sort(), [
+    "client",
+    "external_ref",
+    "notes",
+    "order_number",
+    "priority",
+    "product",
+    "quantity",
+    "scheduled_date",
+    "technique_id",
+  ]);
+  assertEquals(calls[0].body.includes("ontract"), false);
+});
+
+Deno.test("Champions: X-Contract-Version fora do corpo assinado", async () => {
+  const { calls, fetchImpl } = captureFetch(200);
+  const r = await deliverToChampions(designEvent(), ctx(fetchImpl));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
+  assertEquals(Object.keys(JSON.parse(calls[0].body)).sort(), [
+    "correlation_key",
+    "event",
+    "payload",
+  ]);
+  assertEquals(calls[0].body.includes("ontract"), false);
+  // A assinatura continua cobrindo exatamente o corpo enviado.
+  assertEquals(
+    calls[0].headers["x-webhook-signature"],
+    `sha256=${await signBody(calls[0].body, "sekrit")}`,
+  );
+});
+
+Deno.test("Supply: X-Contract-Version fora do corpo assinado", async () => {
+  const { calls, fetchImpl } = captureFetch(201);
+  const r = await deliverToSupply(osEvent(), ctx(fetchImpl));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
+  assertEquals(Object.keys(JSON.parse(calls[0].body)).sort(), [
+    "correlation_key",
+    "event",
+    "payload",
+  ]);
+  assertEquals(calls[0].body.includes("ontract"), false);
+  assertEquals(
+    calls[0].headers["x-webhook-signature"],
+    `sha256=${await signBody(calls[0].body, "sekrit")}`,
+  );
+});
+
+// ── v2 de saida: mesma carga, versao declarada dentro da assinatura ─────────
+// O interruptor e INTEGRATION_CONTRACT_VERSION (padrao v1). Em v1 o corpo e
+// byte a byte o de hoje — e quem garante isso sao os testes acima, que
+// continuam passando sem mudanca.
+
+function ctxV2(fetchImpl: typeof fetch): AdapterContext {
+  return { fetchImpl, config: CONFIG, contractVersion: "v2" };
+}
+
+Deno.test("v2: FG declara a versao no corpo assinado, sem perder nenhum campo", async () => {
+  const v1 = captureFetch(201);
+  await deliverToFastGravacoes(osEvent(), ctx(v1.fetchImpl));
+  const v2 = captureFetch(201);
+  const r = await deliverToFastGravacoes(osEvent(), ctxV2(v2.fetchImpl));
+
+  assertEquals(r.outcome, "delivered");
+  assertEquals(v2.calls[0].headers["X-Contract-Version"], "v2");
+
+  const corpoV1 = JSON.parse(v1.calls[0].body);
+  const corpoV2 = JSON.parse(v2.calls[0].body);
+  assertEquals(corpoV2.contract_version, "v2");
+  // Nada de negocio muda: o v2 e o v1 mais a declaracao da versao.
+  delete corpoV2.contract_version;
+  assertEquals(corpoV2, corpoV1);
+});
+
+Deno.test("v2: Champions declara a versao e a assinatura cobre o campo novo", async () => {
+  const v2 = captureFetch(200);
+  const r = await deliverToChampions(designEvent(), ctxV2(v2.fetchImpl));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(v2.calls[0].headers["X-Contract-Version"], "v2");
+  assertEquals(JSON.parse(v2.calls[0].body).contract_version, "v2");
+  // A assinatura e do corpo COM o campo: receptor que confere HMAC nao recusa.
+  const esperada = await signBody(v2.calls[0].body, CONFIG.secret);
+  assertEquals(v2.calls[0].headers["x-webhook-signature"], `sha256=${esperada}`);
+});
+
+Deno.test("v2: Supply declara a versao e a assinatura cobre o campo novo", async () => {
+  const v2 = captureFetch(200);
+  const r = await deliverToSupply(osEvent(), ctxV2(v2.fetchImpl));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(v2.calls[0].headers["X-Contract-Version"], "v2");
+  assertEquals(JSON.parse(v2.calls[0].body).contract_version, "v2");
+  const esperada = await signBody(v2.calls[0].body, CONFIG.secret);
+  assertEquals(v2.calls[0].headers["x-webhook-signature"], `sha256=${esperada}`);
+});
+
+Deno.test("v2: a assinatura do v1 continua valendo para o corpo do v1", async () => {
+  // Compatibilidade retroativa: ligar o v2 em um destino nao muda o outro.
+  const v1 = captureFetch(200);
+  await deliverToSupply(osEvent(), ctx(v1.fetchImpl));
+  assertEquals(v1.calls[0].headers["X-Contract-Version"], "v1");
+  assertEquals(JSON.parse(v1.calls[0].body).contract_version, undefined);
+  const esperada = await signBody(v1.calls[0].body, CONFIG.secret);
+  assertEquals(v1.calls[0].headers["x-webhook-signature"], `sha256=${esperada}`);
+});
+
+Deno.test("v2: contexto sem versao cai no v1 (destino nao configurado nao muda)", async () => {
+  const semVersao = captureFetch(201);
+  await deliverToFastGravacoes(osEvent(), { fetchImpl: semVersao.fetchImpl, config: CONFIG });
+  assertEquals(semVersao.calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
+  assertEquals(semVersao.calls[0].body.includes("contract_version"), false);
 });

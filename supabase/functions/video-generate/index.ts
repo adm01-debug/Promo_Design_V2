@@ -14,10 +14,10 @@
 // Sem OPENROUTER_API_KEY o job é marcado como 'failed' com mensagem explícita —
 // nunca fica preso em 'generating', o que travaria o polling do cliente.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.112.4";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
 import { createLogger, logger as rootLogger } from "../_shared/logger.ts";
 import {
   AI_MODELS,
@@ -29,53 +29,12 @@ import {
   getAiApiKey,
 } from "../_shared/ai.ts";
 import {
+  BodySchema,
   buildVideoRequest,
   describeTerminalError,
   mapProviderStatus,
   videoStoragePath,
 } from "./lib.ts";
-
-const HttpUrl = z
-  .string()
-  .trim()
-  .url()
-  .max(2048)
-  .refine((v) => /^https?:\/\//i.test(v), "URL deve começar com http(s)://");
-
-const CharacterRefSchema = z.object({
-  id: z.string().trim().max(120).nullable().optional(),
-  label: z.string().trim().max(120).nullable().optional(),
-  avatar: z.string().trim().max(16).nullable().optional(),
-  description: z.string().trim().max(600).nullable().optional(),
-});
-
-const EnqueueSchema = z.object({
-  action: z.literal("enqueue"),
-  organizationId: z.string().uuid(),
-  clientId: z.string().uuid().nullable().optional(),
-  name: z.string().trim().min(1).max(200),
-  productName: z.string().trim().max(200).nullable().optional(),
-  productSku: z.string().trim().max(120).nullable().optional(),
-  prompt: z.string().trim().min(10).max(4000),
-  aspectRatio: z.enum(["9:16", "16:9", "1:1", "4:5"]),
-  duration: z.union([z.literal(5), z.literal(10)]),
-  style: z.string().trim().max(60).nullable().optional(),
-  motionPresets: z.array(z.string().trim().min(1).max(60)).max(8).default([]),
-  startFrameUrl: HttpUrl.nullable().optional(),
-  endFrameUrl: HttpUrl.nullable().optional(),
-  characterRef: CharacterRefSchema.nullable().optional(),
-});
-
-const JobRefSchema = z.object({
-  action: z.enum(["status", "cancel"]),
-  videoId: z.string().uuid(),
-});
-
-const BodySchema = z.discriminatedUnion("action", [
-  EnqueueSchema,
-  JobRefSchema.extend({ action: z.literal("status") }),
-  JobRefSchema.extend({ action: z.literal("cancel") }),
-]);
 
 type Json = Record<string, unknown>;
 
@@ -232,16 +191,14 @@ Deno.serve(async (req) => {
   }
   const userId = String(claimsData.claims.sub);
 
-  let raw: unknown;
-  try {
-    raw = await req.json();
-  } catch {
-    return json(req, { error: "Corpo da requisição inválido (JSON esperado)." }, 400);
-  }
-
-  const parsed = BodySchema.safeParse(raw);
-  if (!parsed.success) {
-    return json(req, { error: parsed.error.flatten() }, 400);
+  // Corpo invalido vira o envelope unico de contrato (422 VALIDATION_FAILED com
+  // `fields`, 400 INVALID_JSON quando nem JSON e). Antes `error` levava o
+  // objeto de `parsed.error.flatten()`, que o front descarta porque
+  // src/lib/functions-client.ts so mostra `body.error` quando e string.
+  const parsed = await parseJsonBody(req, BodySchema, requestId);
+  if (!parsed.ok) {
+    logger.warn("payload invalido", { fields: parsed.body.fields });
+    return json(req, { ...parsed.body }, parsed.status);
   }
   const body = parsed.data;
 

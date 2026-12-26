@@ -1081,6 +1081,9 @@ as $$
   end
 $$;
 
+-- O tipo de retorno já foi uuid em banco antigo; `create or replace` não troca
+-- tipo de retorno, então a função sai antes (o revoke volta logo abaixo).
+drop function if exists public.tarefas_publicar_ponte(public.tarefas, text, timestamptz);
 create or replace function public.tarefas_publicar_ponte(
   t public.tarefas,
   p_status_anterior text,

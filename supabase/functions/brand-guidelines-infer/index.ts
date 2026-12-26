@@ -5,7 +5,6 @@
 // O usuário revisa e aplica pelo hook `useBrandGuidelines.upsert` existente.
 
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight, getCorsHeaders } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/logger.ts";
 import {
@@ -17,32 +16,8 @@ import {
   aiNotConfiguredPayload,
   getAiTextApiKey,
 } from "../_shared/ai.ts";
-
-const RequestSchema = z.object({
-  client_id: z.string().uuid(),
-  asset_urls: z.array(z.string().url()).max(10).optional(),
-});
-
-const ProposalSchema = z.object({
-  primary_colors: z
-    .array(
-      z.object({ name: z.string().min(1).max(60), hex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
-    )
-    .max(6)
-    .default([]),
-  secondary_colors: z
-    .array(
-      z.object({ name: z.string().min(1).max(60), hex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
-    )
-    .max(6)
-    .default([]),
-  fonts: z
-    .array(z.object({ name: z.string().min(1).max(80), usage: z.string().max(120).optional() }))
-    .max(4)
-    .default([]),
-  do_rules: z.array(z.string().min(3).max(200)).max(8).default([]),
-  dont_rules: z.array(z.string().min(3).max(200)).max(8).default([]),
-});
+import { contractError, fieldsFromZod, parseJsonBody } from "../_shared/validation.ts";
+import { AI_CONTRACT_MISMATCH, ProposalSchema, RequestSchema } from "./lib.ts";
 
 function jsonResponse(body: unknown, status: number, req: Request): Response {
   return new Response(JSON.stringify(body), {
@@ -65,20 +40,8 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: "Unauthorized", requestId }, 401, req);
     }
 
-    let rawBody: unknown;
-    try {
-      rawBody = await req.json();
-    } catch {
-      return jsonResponse({ error: "Invalid JSON", requestId }, 400, req);
-    }
-    const parsed = RequestSchema.safeParse(rawBody);
-    if (!parsed.success) {
-      return jsonResponse(
-        { error: "Validação falhou", details: parsed.error.flatten().fieldErrors, requestId },
-        400,
-        req,
-      );
-    }
+    const parsed = await parseJsonBody(req, RequestSchema, requestId);
+    if (!parsed.ok) return jsonResponse(parsed.body, parsed.status, req);
     const { client_id, asset_urls } = parsed.data;
 
     // Autenticação via getClaims (assinaturas rotacionadas)
@@ -230,11 +193,12 @@ Deno.serve(async (req) => {
     if (!proposal.success) {
       logger.error("Proposal validation failed:", { detail: proposal.error.flatten() });
       return jsonResponse(
-        {
-          error: "Proposta da IA falhou validação",
-          details: proposal.error.flatten().fieldErrors,
+        contractError(
+          AI_CONTRACT_MISMATCH,
+          "Proposta da IA falhou validação",
+          fieldsFromZod(proposal.error),
           requestId,
-        },
+        ),
         502,
         req,
       );

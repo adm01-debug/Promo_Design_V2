@@ -11,6 +11,17 @@ export interface EventoRegistrado {
   /** Formato da chave de negocio do publish (E015). Ver chaveNegocio.ts. */
   chave_negocio?: string;
   schema: string;
+  /** Versao ainda aceita, com data para sair. Ver versionamento.ts. */
+  descontinuado?: Descontinuacao;
+}
+
+export interface Descontinuacao {
+  /** AAAA-MM-DD: desde quando os receptores avisam (cabecalho Deprecation). */
+  desde: string;
+  /** AAAA-MM-DD: data prometida para a saida (cabecalho Sunset). */
+  remover_apos: string;
+  /** Versao do mesmo tipo que substitui esta. */
+  substituto: number;
 }
 
 export interface Registro {
@@ -437,7 +448,8 @@ export const REGISTRO: Registro = {
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
         "Task_Gifts_V2",
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "chave_negocio": "tarefa:{id}:atraso:{dia}",
       "schema": "contratos/eventos/tarefa.atrasada/v1.json"
@@ -448,7 +460,8 @@ export const REGISTRO: Registro = {
       "evento_matriz": 46,
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "schema": "contratos/eventos/tarefa.atualizada/v1.json"
     },
@@ -458,7 +471,8 @@ export const REGISTRO: Registro = {
       "evento_matriz": 46,
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "schema": "contratos/eventos/tarefa.cancelada/v1.json"
     },
@@ -469,7 +483,8 @@ export const REGISTRO: Registro = {
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
         "Task_Gifts_V2",
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "chave_negocio": "tarefa:{id}:v{versao}",
       "schema": "contratos/eventos/tarefa.cancelada/v2.json"
@@ -480,7 +495,8 @@ export const REGISTRO: Registro = {
       "evento_matriz": 46,
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "schema": "contratos/eventos/tarefa.concluida/v1.json"
     },
@@ -491,7 +507,8 @@ export const REGISTRO: Registro = {
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
         "Task_Gifts_V2",
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "chave_negocio": "tarefa:{id}:v{versao}",
       "schema": "contratos/eventos/tarefa.concluida/v2.json"
@@ -502,7 +519,8 @@ export const REGISTRO: Registro = {
       "evento_matriz": 46,
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "schema": "contratos/eventos/tarefa.criada/v1.json"
     },
@@ -513,7 +531,8 @@ export const REGISTRO: Registro = {
       "dono": "promo-tarefas (sistema dono da tarefa)",
       "destinos": [
         "Task_Gifts_V2",
-        "Zapp_Web_V2"
+        "Zapp_Web_V2",
+        "Promo_360"
       ],
       "chave_negocio": "tarefa:{id}:v{versao}",
       "schema": "contratos/eventos/tarefa.reaberta/v1.json"

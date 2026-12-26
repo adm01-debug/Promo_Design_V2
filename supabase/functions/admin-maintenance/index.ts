@@ -3,9 +3,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { getCorsHeaders, corsPreflight } from "../_shared/cors.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
+import {
+  contractError,
+  parseJsonBody,
+  VALIDATION_FAILED,
+  VALIDATION_STATUS,
+} from "../_shared/validation.ts";
 
 import { createLogger } from "../_shared/logger.ts";
-const BodySchema = z.object({
+export const BodySchema = z.object({
   action: z.enum([
     "stats",
     "cleanup",
@@ -82,6 +88,21 @@ function json(req: Request, body: unknown, status = 200) {
   });
 }
 
+/**
+ * Corpo 422 para campo que o schema marca como opcional mas a acao exige
+ * (o schema e unico para todas as actions, entao a exigencia so da para
+ * checar depois de saber qual action veio).
+ */
+export function requiredForAction(field: string, action: string, requestId: string) {
+  const message = `${field} é obrigatório para a ação ${action}`;
+  return contractError(
+    VALIDATION_FAILED,
+    message,
+    [{ field, code: "required_for_action", message }],
+    requestId,
+  );
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
 
@@ -120,15 +141,8 @@ serve(async (req) => {
       return json(req, { error: "Permissão negada: requer owner ou admin", requestId }, 403);
     }
 
-    const raw = await req.json().catch(() => ({}));
-    const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json(
-        req,
-        { error: "Parâmetros inválidos", details: parsed.error.flatten(), requestId },
-        400,
-      );
-    }
+    const parsed = await parseJsonBody(req, BodySchema, requestId);
+    if (!parsed.ok) return json(req, parsed.body, parsed.status);
     const params = parsed.data;
 
     if (params.action === "stats") {
@@ -400,7 +414,11 @@ serve(async (req) => {
 
     if (params.action === "cleanup_per_org") {
       if (!params.organization_id) {
-        return json(req, { error: "organization_id é obrigatório", requestId }, 400);
+        return json(
+          req,
+          requiredForAction("organization_id", "cleanup_per_org", requestId),
+          VALIDATION_STATUS,
+        );
       }
       const { data: orgRole, error: orgRoleErr } = await admin
         .from("organization_members")
@@ -453,7 +471,11 @@ serve(async (req) => {
 
     if (params.action === "manual_analyze") {
       if (!params.analyze_table) {
-        return json(req, { error: "analyze_table é obrigatório", requestId }, 400);
+        return json(
+          req,
+          requiredForAction("analyze_table", "manual_analyze", requestId),
+          VALIDATION_STATUS,
+        );
       }
       logger.info("manual analyze", { userId: userData.user.id, table: params.analyze_table });
       const { data, error } = await admin.rpc("run_manual_analyze", {
@@ -483,7 +505,11 @@ serve(async (req) => {
 
     if (params.action === "kill_backend") {
       if (!params.kill_pid) {
-        return json(req, { error: "kill_pid é obrigatório", requestId }, 400);
+        return json(
+          req,
+          requiredForAction("kill_pid", "kill_backend", requestId),
+          VALIDATION_STATUS,
+        );
       }
       const mode = params.kill_mode ?? "cancel";
       logger.info("kill_backend", { pid: params.kill_pid, mode, userId: userData.user.id });
@@ -519,7 +545,11 @@ serve(async (req) => {
 
     if (params.action === "manual_vacuum") {
       if (!params.vacuum_table) {
-        return json(req, { error: "vacuum_table é obrigatório", requestId }, 400);
+        return json(
+          req,
+          requiredForAction("vacuum_table", "manual_vacuum", requestId),
+          VALIDATION_STATUS,
+        );
       }
       const mode = params.vacuum_mode ?? "standard";
       logger.info("manual_vacuum", { table: params.vacuum_table, mode, userId: userData.user.id });
