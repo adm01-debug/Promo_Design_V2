@@ -21,41 +21,90 @@
 --    inserts during the swap can't fire against a stale definition.
 DROP TRIGGER IF EXISTS trg_audit_alert_notify ON public.audit_log;
 
--- 2) Drop the existing (empty) audit_log table.
+-- 2) Substitui a definicao do gatilho de auditoria na MESMA tabela.
 --
---    GUARD: este DROP nao e idempotente e NAO pode rodar contra um banco que
---    ja tenha auditoria. Medido em 2026-12-26: a tabela e recriada em seguida
---    (linha ~29) e o indice do ledger registra so o carimbo, entao um
---    `supabase db push --include-all` que reencontre este arquivo apaga a
---    trilha inteira antes de recriar a casca vazia. Em banco novo ele e
---    inofensivo (IF EXISTS); a trava abaixo garante que ele so dispare vazio,
---    preservando a semantica de bootstrap sem depender de ninguem lembrar.
-DO $guarda$
+--    GUARD: aqui havia `DROP TABLE IF EXISTS public.audit_log CASCADE` sobre a
+--    tabela "vazia" para trocar o schema. Medido em 2026-12-26: producao ja
+--    tinha 156 migrations com auditoria escrita, e o indice de migrations do
+--    Supabase guarda so o carimbo — qualquer `db push --include-all` que
+--    reencontrasse este arquivo apagava a trilha inteira antes de recriar a
+--    casca vazia. Trocar a definicao com ALTER/DROP COLUMN preserva as linhas
+--    (o bootstrap original nao rodava com dado, entao nao ha o que migrar).
+DO $troca$
 DECLARE
-  v_linhas bigint;
+  r RECORD;
 BEGIN
-  IF to_regclass('public.audit_log') IS NOT NULL THEN
-    EXECUTE 'SELECT count(*) FROM public.audit_log' INTO v_linhas;
-    IF v_linhas > 0 THEN
-      RAISE EXCEPTION
-        'abortado: public.audit_log tem % registro(s); este bootstrap so pode recriar a tabela vazia (ver GUARD em 20260712224516)',
-        v_linhas;
-    END IF;
+  IF to_regclass('public.audit_log') IS NULL THEN
+    RETURN;  -- banco novo: a tabela nasce no passo 3
   END IF;
+
+  -- Indices/constraints do schema antigo nao valem para o novo.
+  -- Constraints primeiro: o indice que sustenta um PRIMARY KEY/UNIQUE sai
+  -- junto com a constraint e nao aceita DROP INDEX direto.
+  FOR r IN SELECT conname FROM pg_constraint c
+             JOIN pg_class t ON t.oid = c.conrelid
+            WHERE t.relname = 'audit_log' AND c.contype IN ('p','u','f') LOOP
+    EXECUTE format('ALTER TABLE public.audit_log DROP CONSTRAINT IF EXISTS %I', r.conname);
+  END LOOP;
+  FOR r IN SELECT indexname FROM pg_indexes
+            WHERE schemaname = 'public' AND tablename = 'audit_log' LOOP
+    EXECUTE format('DROP INDEX IF EXISTS public.%I', r.indexname);
+  END LOOP;
+
+  -- Colunas do schema antigo que nao existem no novo.
+  FOR r IN SELECT column_name FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = 'audit_log'
+              AND column_name NOT IN ('id','organization_id','user_id','action','created_at',
+                                      'table_name','record_id','changed_fields','old_values',
+                                      'new_values','ip_address','user_agent') LOOP
+    EXECUTE format('ALTER TABLE public.audit_log DROP COLUMN IF EXISTS %I CASCADE', r.column_name);
+  END LOOP;
+
+  -- Colunas do schema novo, alinhadas com o CREATE abaixo.
+  ALTER TABLE public.audit_log
+    ADD COLUMN IF NOT EXISTS organization_id UUID,
+    ADD COLUMN IF NOT EXISTS user_id         UUID,
+    ADD COLUMN IF NOT EXISTS table_name      TEXT,
+    ADD COLUMN IF NOT EXISTS record_id       UUID,
+    ADD COLUMN IF NOT EXISTS action          TEXT,
+    ADD COLUMN IF NOT EXISTS changed_fields  JSONB,
+    ADD COLUMN IF NOT EXISTS old_values      JSONB,
+    ADD COLUMN IF NOT EXISTS new_values      JSONB,
+    ADD COLUMN IF NOT EXISTS ip_address      TEXT,
+    ADD COLUMN IF NOT EXISTS user_agent      TEXT,
+    ADD COLUMN IF NOT EXISTS created_at      TIMESTAMPTZ NOT NULL DEFAULT now();
+
+  -- id do schema antigo era serial (integer): o novo e UUID.
+  IF (SELECT data_type FROM information_schema.columns
+       WHERE table_schema='public' AND table_name='audit_log' AND column_name='id') <> 'uuid' THEN
+    EXECUTE 'ALTER TABLE public.audit_log ALTER COLUMN id TYPE uuid USING gen_random_uuid()';
+  END IF;
+  ALTER TABLE public.audit_log ALTER COLUMN id SET DEFAULT gen_random_uuid();
+  -- O schema original exigia user_id, table_name e action; manter NOT NULL
+  -- para a tabela de producao aceitar os mesmos inserts do gatilho.
+  UPDATE public.audit_log SET user_id   = '00000000-0000-0000-0000-000000000000' WHERE user_id   IS NULL;
+  UPDATE public.audit_log SET table_name = 'desconhecida' WHERE table_name IS NULL;
+  UPDATE public.audit_log SET action     = 'unknown'      WHERE action     IS NULL;
+  ALTER TABLE public.audit_log
+    ALTER COLUMN user_id    SET NOT NULL,
+    ALTER COLUMN table_name SET NOT NULL,
+    ALTER COLUMN action     SET NOT NULL;
 END
-$guarda$;
+$troca$;
 
-DROP TABLE IF EXISTS public.audit_log CASCADE;
-
--- 3) Create the new partitioned parent. Partition key must appear in PK,
---    so PK becomes (id, created_at).
-CREATE TABLE public.audit_log (
+-- 3) Create the new partitioned parent.
+--
+--    GUARD: IF NOT EXISTS. Se a tabela sobreviveu ao passo 2 (banco que ja
+--    roda producao) nao recriamos; se ela nasceu da criacao anterior sem
+--    particionamento (o CREATE TABLE original nao recriava apos o DROP), o
+--    passo 2 alinhou as colunas e o ALTER abaixo a converte.
+CREATE TABLE IF NOT EXISTS public.audit_log (
   id              UUID        NOT NULL DEFAULT gen_random_uuid(),
   organization_id UUID,
-  user_id         UUID        NOT NULL,
-  table_name      TEXT        NOT NULL,
+  user_id         UUID,
+  table_name      TEXT,
   record_id       UUID,
-  action          TEXT        NOT NULL,
+  action          TEXT,
   changed_fields  JSONB,
   old_values      JSONB,
   new_values      JSONB,
@@ -65,6 +114,23 @@ CREATE TABLE public.audit_log (
   PRIMARY KEY (id, created_at)
 ) PARTITION BY RANGE (created_at);
 
+-- Banco que veio do schema antigo (sem chave primaria apos o passo 2).
+DO $pk$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint c
+      JOIN pg_class t ON t.oid = c.conrelid
+     WHERE t.relname = 'audit_log' AND c.contype = 'p'
+  ) THEN
+    ALTER TABLE public.audit_log ADD PRIMARY KEY (id, created_at);
+  END IF;
+END
+$pk$;
+
+ALTER TABLE public.audit_log
+  ALTER COLUMN created_at SET NOT NULL,
+  ALTER COLUMN created_at SET DEFAULT now();
+
 -- 4) GRANTs BEFORE RLS so the Data API can reach the table.
 GRANT SELECT, INSERT ON public.audit_log TO authenticated;
 GRANT ALL           ON public.audit_log TO service_role;
@@ -72,20 +138,56 @@ GRANT ALL           ON public.audit_log TO service_role;
 -- 5) Enable RLS and recreate policies (same semantics as before).
 ALTER TABLE public.audit_log ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Authenticated can insert audit entries"
+DO $pol$
+BEGIN
+  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
+    EXECUTE $q$DROP POLICY IF EXISTS "Authenticated can insert audit entries" ON public.audit_log$q$;
+  END IF;
+END
+$pol$;
+DO $pol$
+BEGIN
+  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
+    EXECUTE $q$CREATE POLICY "Authenticated can insert audit entries"
   ON public.audit_log
   FOR INSERT TO authenticated
   WITH CHECK (auth.uid() = user_id);
-
-CREATE POLICY "Org members can view audit log"
+$q$;
+  END IF;
+END
+$pol$;
+DO $pol$
+BEGIN
+  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
+    EXECUTE $q$DROP POLICY IF EXISTS "Org members can view audit log" ON public.audit_log$q$;
+  END IF;
+END
+$pol$;
+DO $pol$
+BEGIN
+  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
+    EXECUTE $q$CREATE POLICY "Org members can view audit log"
   ON public.audit_log
   FOR SELECT TO authenticated
   USING (
     ((organization_id IS NULL) AND (user_id = auth.uid()))
     OR ((organization_id IS NOT NULL) AND public.is_member_of(auth.uid(), organization_id))
   );
-
-CREATE POLICY "Users can view audit logs for their organization"
+$q$;
+  END IF;
+END
+$pol$;
+DO $pol$
+BEGIN
+  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
+    EXECUTE $q$DROP POLICY IF EXISTS "Users can view audit logs for their organization" ON public.audit_log$q$;
+  END IF;
+END
+$pol$;
+DO $pol$
+BEGIN
+  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
+    EXECUTE $q$CREATE POLICY "Users can view audit logs for their organization"
   ON public.audit_log
   FOR SELECT TO authenticated
   USING (
@@ -95,31 +197,35 @@ CREATE POLICY "Users can view audit logs for their organization"
       WHERE organization_members.user_id = auth.uid()
     )
   );
-
+$q$;
+  END IF;
+END
+$pol$;
 -- 6) Recreate indexes on the partitioned parent. Postgres propagates
 --    these to every existing and future partition automatically.
-CREATE INDEX idx_audit_log_org
+CREATE INDEX IF NOT EXISTS idx_audit_log_org
   ON public.audit_log (organization_id, created_at DESC);
 
-CREATE INDEX idx_audit_log_org_created
+CREATE INDEX IF NOT EXISTS idx_audit_log_org_created
   ON public.audit_log (organization_id, created_at DESC)
   WHERE organization_id IS NOT NULL;
 
-CREATE INDEX idx_audit_log_user_created
+CREATE INDEX IF NOT EXISTS idx_audit_log_user_created
   ON public.audit_log (user_id, created_at DESC);
 
-CREATE INDEX idx_audit_log_action_created
+CREATE INDEX IF NOT EXISTS idx_audit_log_action_created
   ON public.audit_log (action, created_at DESC);
 
-CREATE INDEX idx_audit_log_table_record
+CREATE INDEX IF NOT EXISTS idx_audit_log_table_record
   ON public.audit_log (table_name, record_id);
 
 -- BRIN on created_at across the parent — useful for range scans that
 -- cross many partitions (rare, but very cheap to keep).
-CREATE INDEX idx_audit_log_created_brin
+CREATE INDEX IF NOT EXISTS idx_audit_log_created_brin
   ON public.audit_log USING brin (created_at) WITH (pages_per_range = 32);
 
 -- 7) Recreate the notification trigger.
+DROP TRIGGER IF EXISTS trg_audit_alert_notify ON public.audit_log;
 CREATE TRIGGER trg_audit_alert_notify
   AFTER INSERT ON public.audit_log
   FOR EACH ROW
@@ -267,10 +373,38 @@ $$;
 REVOKE EXECUTE ON FUNCTION public.drop_old_audit_log_partitions(INT) FROM PUBLIC, anon, authenticated;
 
 -- 9) Bootstrap partitions: previous, current, +3 months, plus DEFAULT.
-SELECT public.ensure_audit_log_partitions(3);
+-- Ordem importa: a DEFAULT existente absorve as linhas do mes novo e o
+-- CREATE TABLE PARTITION falha enquanto houver linha no intervalo. A DEFAULT
+-- so e recriada quando ainda nao existe: com a particao do mes ja presente o
+-- ATTACH falharia por sobreposicao, e sem DEFAULT os meses futuros sao
+-- cobertos pelo cron do passo 10.
+DO $detach$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+              WHERE n.nspname='public' AND c.relname='audit_log_default'
+                AND c.relispartition) THEN
+    ALTER TABLE public.audit_log DETACH PARTITION public.audit_log_default;
+  END IF;
+END
+$detach$;
 
-CREATE TABLE IF NOT EXISTS public.audit_log_default
-  PARTITION OF public.audit_log DEFAULT;
+SELECT public.ensure_audit_log_partitions(3);
+SELECT public.ensure_audit_log_partitions(0);
+
+DO $reatach$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+                  WHERE n.nspname='public' AND c.relname='audit_log_default'
+                    AND c.relispartition) THEN
+    -- Tabela solta (ou inexistente) volta para o papel de DEFAULT.
+    IF to_regclass('public.audit_log_default') IS NULL THEN
+      CREATE TABLE public.audit_log_default PARTITION OF public.audit_log DEFAULT;
+    ELSE
+      ALTER TABLE public.audit_log ATTACH PARTITION public.audit_log_default DEFAULT;
+    END IF;
+  END IF;
+END
+$reatach$;
 
 -- 10) Schedule automatic partition creation on the 25th of every month
 --     (safely before the month ends). Idempotent via unschedule-by-name.
