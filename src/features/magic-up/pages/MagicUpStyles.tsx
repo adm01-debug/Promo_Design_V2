@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Palette, Plus, Pencil, Trash2, Check, X, Brush } from "lucide-react";
+import { Palette, Plus, Pencil, Check, X, Brush } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useMagicUpStyles, STYLE_SLUG_RE, type MagicUpStyle } from "@/features/magic-up";
 import { DEFAULT_STYLE_OPTIONS } from "@/features/magic-up";
@@ -20,22 +19,13 @@ import { PageTitle } from "../../../components/PageHeader";
 
 const MagicUpStyles = () => {
   const navigate = useNavigate();
-  const { styles, isLoading, isError, refetch, create, update, remove } = useMagicUpStyles();
+  const { styles, isLoading, isError, refetch, create, update } = useMagicUpStyles();
 
   const [editing, setEditing] = useState<MagicUpStyle | null>(null);
   const [form, setForm] = useState({ slug: "", name: "", emoji: "🎨", prompt: "" });
-  const [confirmDelete, setConfirmDelete] = useState<MagicUpStyle | null>(null);
   const [showSystem, setShowSystem] = useState(false);
   const slugRef = useRef<HTMLInputElement | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  const closeDelete = () => {
-    setConfirmDelete(null);
-    // Restaura o foco no botão que abriu o modal.
-    const trigger = confirmDelete ? deleteTriggerRefs.current.get(confirmDelete.id) : null;
-    if (trigger) requestAnimationFrame(() => trigger.focus());
-  };
 
   const resetForm = () => setForm({ slug: "", name: "", emoji: "🎨", prompt: "" });
 
@@ -86,19 +76,6 @@ const MagicUpStyles = () => {
         ?.querySelector<HTMLElement>("input:not([disabled]),textarea")
         ?.focus({ preventScroll: true });
     });
-  };
-
-  const handleDelete = async () => {
-    if (!confirmDelete) return;
-    try {
-      await remove.mutateAsync(confirmDelete.id);
-      toast.success("Estilo excluído");
-      closeDelete();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Erro ao excluir estilo";
-      ErrorLogger.error("magic_up_style_delete_failed", { message: msg });
-      toast.error(msg);
-    }
   };
 
   const slugError =
@@ -280,20 +257,6 @@ const MagicUpStyles = () => {
                       <Pencil className="w-4.5 h-4.5" />
                       <span className="sr-only">Editar {style.name}</span>
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                      title="Excluir"
-                      ref={(node) => {
-                        if (node) deleteTriggerRefs.current.set(style.id, node);
-                        else deleteTriggerRefs.current.delete(style.id);
-                      }}
-                      onClick={() => setConfirmDelete(style)}
-                    >
-                      <Trash2 className="w-4.5 h-4.5" />
-                      <span className="sr-only">Excluir {style.name}</span>
-                    </Button>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
@@ -344,18 +307,6 @@ const MagicUpStyles = () => {
         </div>
       </div>
 
-      <ConfirmDialog
-        open={!!confirmDelete}
-        onOpenChange={(aberto) => {
-          if (!aberto) closeDelete();
-        }}
-        variant="destructive"
-        title={confirmDelete ? "Excluir o estilo “{confirmDelete.name}”?" : "Excluir estilo?"}
-        description="Gerações já feitas permanecem no histórico."
-        confirmLabel="Excluir"
-        onConfirm={() => void handleDelete()}
-        loading={remove.isPending}
-      />
     </div>
   );
 };

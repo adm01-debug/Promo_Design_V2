@@ -16,8 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Folder, FolderPlus, FolderOpen, Trash2, Pencil, Images, ArrowLeft, X } from "lucide-react";
-import { useConfirm } from "@/components/ConfirmDialog";
+import { Folder, FolderPlus, FolderOpen, Pencil, Images, ArrowLeft, X } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { supabase } from "@/integrations/supabase/client";
@@ -32,7 +31,6 @@ import { PageTitle } from "../../../components/PageHeader";
 import { useLocation, useSearchParams } from "react-router-dom";
 
 export default function DamCollectionsPage() {
-  const askConfirm = useConfirm();
   const { currentOrgId, can } = useOrganizations();
   const {
     items,
@@ -41,7 +39,6 @@ export default function DamCollectionsPage() {
     refetch,
     create,
     rename,
-    remove,
     addAsset,
     removeAsset,
     useCollectionAssets,
@@ -121,22 +118,6 @@ export default function DamCollectionsPage() {
       toast.success(`Coleção “${renameName}” renomeada`);
     } catch (err) {
       toast.error(mensagemErro(err, "renomear a coleção"));
-    }
-  };
-
-  const handleRemove = async (id: string, name: string) => {
-    const ok = await askConfirm({
-      title: `Excluir a coleção ${name}?`,
-      description: "Os assets não serão apagados.",
-      confirmLabel: "Excluir",
-    });
-    if (!ok) return;
-    try {
-      await remove.mutateAsync(id);
-      toast.success(`Coleção “${name}” excluída`);
-      if (selectedId === id) setSelectedId(null);
-    } catch {
-      toast.error("Não foi possível excluir a coleção. Tente novamente.");
     }
   };
 
@@ -306,15 +287,6 @@ export default function DamCollectionsPage() {
                       }}
                     >
                       <Pencil className="w-4.5 h-4.5" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                      aria-label={`Excluir ${c.name}`}
-                      onClick={() => handleRemove(c.id, c.name)}
-                    >
-                      <Trash2 className="w-4.5 h-4.5" />
                     </Button>
                   </div>
                 )}
