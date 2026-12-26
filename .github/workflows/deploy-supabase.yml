@@ -73,9 +73,9 @@ jobs:
     if: needs.guard.outputs.ready == 'true' && (github.event_name == 'push' || inputs.deploy_functions)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: supabase/setup-cli@v3
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
         with:
           version: 3.4.0
 
@@ -135,9 +135,9 @@ jobs:
     if: needs.guard.outputs.ready == 'true' && (github.event_name == 'push' || inputs.apply_migrations)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: supabase/setup-cli@v3
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
         with:
           version: 3.4.0
 
