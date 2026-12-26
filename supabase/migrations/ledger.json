@@ -1070,14 +1070,14 @@
       "sha256": "4ce4d58ff1a4cdef8e47ef867f016856c9de56bb3bb853ad73449bd805422b21"
     },
     {
-      "arquivo": "20261226010000_pausa_rotinas_de_expurgo.sql",
-      "aplicada_em": null,
-      "sha256": "2bcabb1345e8f07e9c4aea1fee64ae78870706e3d7f525b0b532830038f061be"
-    },
-    {
       "arquivo": "20261226100000_rls_particao_default_audit_log.sql",
       "aplicada_em": null,
       "sha256": "4dc3c746f14495b7db2a94b1385e1315391e19d4d695e1f657cccc362710fbc9"
+    },
+    {
+      "arquivo": "20261226210000_pausa_rotinas_de_expurgo.sql",
+      "aplicada_em": null,
+      "sha256": "2bcabb1345e8f07e9c4aea1fee64ae78870706e3d7f525b0b532830038f061be"
     }
   ]
 }
