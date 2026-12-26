@@ -91,7 +91,7 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex" role="main">
+    <main className="min-h-screen bg-background flex">
       <a
         href="#auth-form"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-tour focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -407,7 +407,7 @@ const Auth = () => {
           </div>
         </motion.div>
       </div>
-    </div>
+    </main>
   );
 };
 

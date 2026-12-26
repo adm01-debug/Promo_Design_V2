@@ -164,7 +164,7 @@ const OrganizationPage = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>Suas organizações</CardTitle>
+            <CardTitle as="h3">Suas organizações</CardTitle>
           </CardHeader>
           <CardContent>
             {isLoading ? (

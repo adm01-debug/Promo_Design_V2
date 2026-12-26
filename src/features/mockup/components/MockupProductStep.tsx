@@ -110,12 +110,12 @@ const MockupProductStep = ({
                   )}
                 </div>
                 <div className="p-2 bg-card">
-                  <h3
+                  <h2
                     className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
                     title={product.name}
                   >
                     {product.name}
-                  </h3>
+                  </h2>
                   <p className="text-caption text-muted-foreground truncate" title={product.sku}>
                     {product.sku}
                   </p>

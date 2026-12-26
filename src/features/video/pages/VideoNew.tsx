@@ -593,12 +593,12 @@ const VideoNew = () => {
                               />
                             </div>
                             <div className="p-2 bg-card">
-                              <h3
+                              <h2
                                 className="text-xs font-semibold text-foreground line-clamp-2"
                                 title={product.name}
                               >
                                 {product.name}
-                              </h3>
+                              </h2>
                               <p
                                 className="text-caption text-muted-foreground truncate"
                                 title={product.sku}
@@ -664,12 +664,12 @@ const VideoNew = () => {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3
+                      <h2
                         className="text-sm font-semibold text-foreground line-clamp-2"
                         title={selectedProduct.name}
                       >
                         {selectedProduct.name}
-                      </h3>
+                      </h2>
                       <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
                     </div>
                     <Button
@@ -789,7 +789,7 @@ const VideoNew = () => {
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h4 className="text-xs font-semibold text-foreground">{t.name}</h4>
+                              <h3 className="text-xs font-semibold text-foreground">{t.name}</h3>
                               <p className="text-caption leading-[18px] text-muted-foreground">
                                 {t.desc}
                               </p>

@@ -61,14 +61,14 @@ const AuthLeftPanel = () => (
       transition={{ delay: 0.2 }}
       className="relative z-base space-y-6"
     >
-      <h2 className="text-section xl:text-5xl font-display font-semibold text-foreground leading-tight my-auto">
+      <p className="text-section xl:text-5xl font-display font-semibold text-foreground leading-tight my-auto">
         Gerencie seus brindes
         <br />
         com{" "}
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
           inteligência
         </span>
-      </h2>
+      </p>
       <p className="text-muted-foreground text-base max-w-md">
         Crie mockups, controle ordens de serviço e organize seu catálogo de produtos em um só lugar.
       </p>

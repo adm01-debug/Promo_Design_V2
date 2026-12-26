@@ -450,9 +450,9 @@ const CharacterStudio = () => {
                 className="flex-1 flex flex-col items-center justify-center text-center p"
               >
                 <User className="w-16 h-16 text-muted-foreground mb-4" />
-                <h3 className="text-section font-semibold text-foreground mb-2">
+                <h2 className="text-section font-semibold text-foreground mb-2">
                   Nenhum personagem ainda
-                </h3>
+                </h2>
                 <p className="text-sm text-muted-foreground max-w-md mb-6">
                   Crie personagens consistentes que interagem com seus produtos em diferentes
                   cenários.

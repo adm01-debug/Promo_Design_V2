@@ -182,7 +182,7 @@ const BrandSharePublicPage = () => {
         {hasRules ? (
           <Card>
             <CardHeader>
-              <CardTitle>Regras</CardTitle>
+              <CardTitle as="h3">Regras</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <RuleChips items={doRules} variant="do" editable={false} />
@@ -194,7 +194,7 @@ const BrandSharePublicPage = () => {
         {g.notes ? (
           <Card>
             <CardHeader>
-              <CardTitle>Notas</CardTitle>
+              <CardTitle as="h3">Notas</CardTitle>
             </CardHeader>
             <CardContent className="whitespace-pre-wrap text-sm text-muted-foreground">
               {g.notes}
