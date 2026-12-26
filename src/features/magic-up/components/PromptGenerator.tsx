@@ -3,37 +3,37 @@ import { Wand2, Target, MessageSquare, Users, CalendarDays } from "lucide-react"
 import { Button } from "@/components/ui/button";
 
 const OBJECTIVES = [
-  { id: "awareness", label: "Reconhecimento", emoji: "📢" },
-  { id: "conversion", label: "Conversão", emoji: "🎯" },
-  { id: "engagement", label: "Engajamento", emoji: "💬" },
-  { id: "branding", label: "Branding", emoji: "✨" },
+  { id: "awareness", label: "Reconhecimento" },
+  { id: "conversion", label: "Conversão" },
+  { id: "engagement", label: "Engajamento" },
+  { id: "branding", label: "Branding" },
 ];
 
 const TONES = [
-  { id: "professional", label: "Profissional", emoji: "💼" },
-  { id: "playful", label: "Descontraído", emoji: "🎉" },
-  { id: "luxurious", label: "Luxuoso", emoji: "👑" },
-  { id: "minimalist", label: "Minimalista", emoji: "◻️" },
-  { id: "bold", label: "Impactante", emoji: "⚡" },
-  { id: "warm", label: "Acolhedor", emoji: "☀️" },
+  { id: "professional", label: "Profissional" },
+  { id: "playful", label: "Descontraído" },
+  { id: "luxurious", label: "Luxuoso" },
+  { id: "minimalist", label: "Minimalista" },
+  { id: "bold", label: "Impactante" },
+  { id: "warm", label: "Acolhedor" },
 ];
 
 const AUDIENCES = [
-  { id: "corporate", label: "Corporativo", emoji: "🏢" },
-  { id: "young", label: "Jovem", emoji: "🎓" },
-  { id: "premium", label: "Premium", emoji: "💎" },
-  { id: "general", label: "Público Geral", emoji: "👥" },
+  { id: "corporate", label: "Corporativo" },
+  { id: "young", label: "Jovem" },
+  { id: "premium", label: "Premium" },
+  { id: "general", label: "Público Geral" },
 ];
 
 const SEASONS = [
-  { id: "none", label: "Atemporal", emoji: "♾️" },
-  { id: "christmas", label: "Natal", emoji: "🎄" },
-  { id: "easter", label: "Páscoa", emoji: "🐣" },
-  { id: "mothers", label: "Dia das Mães", emoji: "💐" },
-  { id: "fathers", label: "Dia dos Pais", emoji: "👔" },
-  { id: "valentines", label: "Namorados", emoji: "❤️" },
-  { id: "blackfriday", label: "Black Friday", emoji: "🏷️" },
-  { id: "summer", label: "Verão", emoji: "🌊" },
+  { id: "none", label: "Atemporal" },
+  { id: "christmas", label: "Natal" },
+  { id: "easter", label: "Páscoa" },
+  { id: "mothers", label: "Dia das Mães" },
+  { id: "fathers", label: "Dia dos Pais" },
+  { id: "valentines", label: "Namorados" },
+  { id: "blackfriday", label: "Black Friday" },
+  { id: "summer", label: "Verão" },
 ];
 
 interface Props {
@@ -105,7 +105,7 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {opt.emoji} {opt.label}
+                {opt.label}
               </Button>
             ))}
           </div>

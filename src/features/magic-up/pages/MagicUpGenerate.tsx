@@ -270,7 +270,7 @@ const MagicUpGenerate = () => {
                       : "bg-surface-2 border-border text-muted-foreground"
                   }`}
                 >
-                  {style.emoji} {style.label}
+                  {style.label}
                 </Button>
               ))}
             </div>

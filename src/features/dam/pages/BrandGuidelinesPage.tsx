@@ -78,7 +78,7 @@ function FontLivePreview({ name }: { name: string }) {
       </span>
       {notFound && (
         <span className="px-2 .5 rounded bg-destructive/10 text-destructive border border-destructive/30">
-          ⚠ Fonte não encontrada no Google Fonts
+          Fonte não encontrada no Google Fonts
         </span>
       )}
     </div>
@@ -719,7 +719,7 @@ export default function BrandGuidelinesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-success font-semibold">✓ Do</p>
+              <p className="text-success font-semibold">A fazer</p>
               <span className="text-xs text-muted-foreground">({doList.length})</span>
             </div>
             <RuleChips
@@ -754,7 +754,7 @@ export default function BrandGuidelinesPage() {
           </Card>
           <Card className="p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-destructive font-semibold">✗ Don't</p>
+              <p className="text-destructive font-semibold">A evitar</p>
               <span className="text-xs text-muted-foreground">({dontList.length})</span>
             </div>
             <RuleChips
