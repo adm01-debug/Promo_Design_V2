@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Shield, ArrowLeft } from "lucide-react";
+import { Shield, ArrowLeft, LogOut } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { ErrorLogger } from "@/lib/error-logger";
 
@@ -15,6 +15,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
 
   const handleVerify = async () => {
     if (code.length < 6) return;
@@ -56,6 +57,24 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
       setError("Não foi possível verificar o código. Tente novamente.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Saída sempre disponível: quem perdeu o autenticador precisa conseguir
+  // descartar a sessão pela metade (AAL1) e voltar ao login.
+  const handleSignOut = async () => {
+    setLeaving(true);
+    setError(null);
+    try {
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) throw signOutError;
+      toast.info("Sessão encerrada. Entre novamente para continuar.");
+      onCancel?.();
+    } catch (err: unknown) {
+      ErrorLogger.error("Falha ao sair da sessão pendente de segundo fator", err);
+      setError("Não foi possível sair. Tente novamente.");
+    } finally {
+      setLeaving(false);
     }
   };
 
@@ -109,12 +128,20 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
             <Button
               variant="ghost"
               onClick={onCancel}
-              disabled={loading}
+              disabled={loading || leaving}
               className="w-full text-xs"
             >
               <ArrowLeft className="w-4 h-4 " /> Voltar ao login
             </Button>
           )}
+          <Button
+            variant="ghost"
+            onClick={handleSignOut}
+            disabled={loading || leaving}
+            className="w-full text-xs"
+          >
+            <LogOut className="w-4 h-4 " /> Sair e entrar com outra conta
+          </Button>
         </div>
       </div>
     </div>

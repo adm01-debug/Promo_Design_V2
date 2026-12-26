@@ -3,6 +3,7 @@ import { CheckCircle2, type LucideIcon } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 import { checkOrderEdit, OrderEditError, type OrderEditViolation } from "../lib/order-edit-guard";
 import { ErroAviso } from "@/lib/mensagem-erro";
@@ -175,12 +176,14 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
     fetchAll = false,
   } = options;
   const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
   const queryClient = useQueryClient();
 
   const { data, isLoading, isError, isFetching, refetch } = useQuery({
     queryKey: [
       "service-orders",
       user?.id,
+      currentOrgId,
       fetchAll,
       page,
       pageSize,
@@ -196,6 +199,12 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
 
       const buildQuery = () => {
         let query = supabase.from("service_orders").select("*", { count: "exact" });
+
+        // Leitura restrita à organização ativa: a policy de SELECT deixa passar
+        // ordens do dono mesmo sem organização, o que misturaria times na tela.
+        if (currentOrgId) {
+          query = query.eq("organization_id", currentOrgId);
+        }
 
         if (status !== "all") {
           query = query.eq("status", status);
@@ -246,7 +255,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
         total: count ?? 0,
       };
     },
-    enabled: !!user,
+    enabled: !!user && !!currentOrgId,
   });
 
   const orders = useMemo<StoredServiceOrder[]>(() => data?.orders ?? [], [data?.orders]);
@@ -263,10 +272,14 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
       >,
     ) => {
       if (!user) throw new Error("Sessao ausente");
+      if (!currentOrgId) {
+        throw new ErroAviso("Selecione uma organização antes de criar a OS");
+      }
       const { data, error } = await supabase
         .from("service_orders")
         .insert({
           user_id: user.id,
+          organization_id: currentOrgId,
           os_number: order.osNumber,
           date: order.date || new Date().toISOString().split("T")[0],
           delivery_date: order.deliveryDate || null,
