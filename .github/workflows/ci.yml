@@ -162,6 +162,58 @@ jobs:
           echo "All gates passed in this job ✓"
 
   # -------------------------------------------------------------
+  # Migrations de verdade num Postgres vazio.
+  #
+  # O step "Migrations" do job checks so valida carimbo/ledger/hash no texto.
+  # Nenhum gate executava o SQL ate agora, e o "Supabase Preview" nativo
+  # nunca rodou neste projeto: era possivel mergear migration que aborta e so
+  # descobrir na hora de subir um banco novo.
+  #
+  # A imagem e a mesma do Supabase hospedado. scripts/ci/supabase-stub.sql
+  # recria o que a plataforma ja entrega (schemas auth/storage, funcoes de JWT,
+  # publicacao de Realtime, roles da Data API) para que uma falha aqui seja
+  # falha da migration, nunca do ambiente.
+  # -------------------------------------------------------------
+  migrations-preview:
+    name: Migrations em banco vazio
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: supabase/postgres:17.6.1.171
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        # pg_cron e pg_net precisam nascer em shared_preload_libraries (so
+        # alteravel no start) e cron.database_name e PGC_SIGHUP: as migrations
+        # usam os dois. As demais opcoes seguem o service padrao do GitHub.
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+          -c max_connections=200
+          -c shared_preload_libraries=pg_stat_statements,pg_cron,pg_net
+          -c cron.database_name=migval
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Criar banco de validacao
+        run: |
+          docker exec ${{ job.services.postgres.id }} \
+            createdb -U supabase_admin -h /var/run/postgresql migval
+
+      - name: Aplicar stub da plataforma + todas as migrations
+        run: |
+          node scripts/ci/simular-migrations.mjs \
+            --container "${{ job.services.postgres.id }}" \
+            --db migval
+
+  # -------------------------------------------------------------
   # Aggregate gate — a single required check for branch protection.
   # Add this job as the only required status; it fails if ANY gate
   # above fails, and stays green only when ALL of them pass.
@@ -170,11 +222,17 @@ jobs:
     name: Quality Gate
     if: always()
     runs-on: ubuntu-latest
-    needs: [checks]
+    # Sem o needs abaixo o job migrations-preview podia falhar sem bloquear o merge.
+    needs: [checks, migrations-preview]
     steps:
       - name: Verify all gates passed
         run: |
-          echo "checks : ${{ needs.checks.result }}"
+          echo "checks            : ${{ needs.checks.result }}"
+          echo "migrations-preview: ${{ needs.migrations-preview.result }}"
+          if [ "${{ needs.migrations-preview.result }}" != "success" ]; then
+            echo "::error::Migrations nao aplicam em banco vazio - merge bloqueado."
+            exit 1
+          fi
           if [ "${{ needs.checks.result }}" != "success" ]; then
             echo "::error::One or more quality gates failed — merge is blocked."
             exit 1

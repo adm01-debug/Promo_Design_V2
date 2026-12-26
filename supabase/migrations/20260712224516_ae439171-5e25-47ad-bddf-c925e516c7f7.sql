@@ -99,6 +99,34 @@ $troca$;
 --    o nome — nenhuma linha e descartada, e nenhum DROP TABLE e usado (o DROP
 --    anterior neste arquivo apagava a trilha de auditoria quando o arquivo era
 --    reaplicado).
+DO $cria_base$
+DECLARE
+  v_existe boolean;
+BEGIN
+  SELECT EXISTS (SELECT 1 FROM pg_class WHERE relname = 'audit_log'
+                   AND relnamespace = 'public'::regnamespace AND relkind = 'r')
+    INTO v_existe;
+  IF NOT v_existe THEN
+    -- Sem a LEGADA: cria direto a particionada (o CREATE IF NOT EXISTS abaixo
+    -- e no-op quando a vazia acabou de ser descartada no $converte$).
+    EXECUTE 'CREATE TABLE IF NOT EXISTS public.audit_log (
+      id              UUID        NOT NULL DEFAULT gen_random_uuid(),
+      organization_id UUID,
+      user_id         UUID,
+      table_name      TEXT,
+      record_id       UUID,
+      action          TEXT,
+      changed_fields  JSONB,
+      old_values      JSONB,
+      new_values      JSONB,
+      ip_address      TEXT,
+      user_agent      TEXT,
+      created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+      PRIMARY KEY (id, created_at)
+    ) PARTITION BY RANGE (created_at)';
+  END IF;
+END
+$cria_base$;
 CREATE TABLE IF NOT EXISTS public.audit_log (
   id              UUID        NOT NULL DEFAULT gen_random_uuid(),
   organization_id UUID,
@@ -114,6 +142,12 @@ CREATE TABLE IF NOT EXISTS public.audit_log (
   created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (id, created_at)
 ) PARTITION BY RANGE (created_at);
+
+-- GUARD: o "IF NOT EXISTS" acima NÃO recria quando o $converte$ (abaixo) descarta
+-- a casca vazia — dentro da mesma transação o catálogo ainda lista a tabela
+-- apagada e o comando vira no-op (relkind fica 'r'). Por isso a garantia roda
+-- DEPOIS do $converte$, com o estado final já resolvido.  (bloco movido para
+-- logo após o DO $converte$.)
 
 DO $converte$
 DECLARE
@@ -134,8 +168,21 @@ BEGIN
                SELECT * FROM public.audit_log';
   END IF;
   IF (SELECT count(*) FROM public.audit_log) = 0 THEN
-    -- Sem dado: nao ha o que preservar, basta descartar a casca vazia.
-    EXECUTE 'DROP TABLE public.audit_log';
+    -- Sem dado: nao ha o que preservar. GUARD: NAO usar DROP aqui. Dentro da
+    -- mesma transacao o catalogo continua listando a tabela apagada e o
+    -- "CREATE TABLE IF NOT EXISTS" do passo 3 vira no-op, deixando a tabela
+    -- nao-particionada. A PK antiga sai para o passo 3 recriar particionada.
+    DECLARE
+      r2 RECORD;
+    BEGIN
+      FOR r2 IN SELECT conname FROM pg_constraint c
+                  JOIN pg_class t ON t.oid = c.conrelid
+                 WHERE t.relname = 'audit_log' AND c.contype IN ('p','u','f','c') LOOP
+        EXECUTE format('ALTER TABLE public.audit_log DROP CONSTRAINT IF EXISTS %I', r2.conname);
+      END LOOP;
+    END;
+    EXECUTE 'TRUNCATE public.audit_log';
+    RAISE NOTICE 'audit_log vazia: sem PK para o passo 3 recriar como particionada';
   ELSE
     -- Com dado: copia para uma particionada nova, com todas as linhas numa
     -- particao DEFAULT, e troca o nome. A DEFAULT precisa existir antes do
@@ -180,6 +227,41 @@ BEGIN
   END IF;
 END
 $converte$;
+
+-- 3b) Garantia final: a tabela existe e e particionada. Em banco novo a
+--     auditoria nasce sem dado; se o passo 3 nao criou a particionada (caso em
+--     que a vazia foi descartada), ela e criada aqui, com o estado real.
+DO $garante_particionada$
+DECLARE
+  v_relkind "char";
+BEGIN
+  IF to_regclass('public.audit_log') IS NOT NULL THEN
+    SELECT relkind INTO v_relkind FROM pg_class WHERE oid = 'public.audit_log'::regclass;
+    IF v_relkind = 'p' THEN
+      RETURN;
+    END IF;
+  END IF;
+
+  DROP TABLE IF EXISTS public.audit_log CASCADE;
+  EXECUTE $ddl$
+    CREATE TABLE public.audit_log (
+      id              UUID        NOT NULL DEFAULT gen_random_uuid(),
+      organization_id UUID,
+      user_id         UUID,
+      table_name      TEXT,
+      record_id       UUID,
+      action          TEXT,
+      changed_fields  JSONB,
+      old_values      JSONB,
+      new_values      JSONB,
+      ip_address      TEXT,
+      user_agent      TEXT,
+      created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+      PRIMARY KEY (id, created_at)
+    ) PARTITION BY RANGE (created_at)
+  $ddl$;
+END
+$garante_particionada$;
 
 ALTER TABLE public.audit_log
   ALTER COLUMN created_at SET NOT NULL,

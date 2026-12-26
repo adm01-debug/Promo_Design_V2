@@ -30,7 +30,15 @@ DROP FUNCTION IF EXISTS public.search_assets_ranked(
 );
 
 -- 2) search_path fixo nas funções SECURITY DEFINER
-ALTER FUNCTION public.has_role(uuid, text) SET search_path = public, pg_temp;
+DO $has_role_legado$
+BEGIN
+  -- O overload legado has_role(uuid, text) ja foi removido em producao; sem esta
+  -- guarda o ALTER aborta a migration inteira em banco novo.
+  IF to_regprocedure('public.has_role(uuid, text)') IS NOT NULL THEN
+    ALTER FUNCTION public.has_role(uuid, text) SET search_path = public, pg_temp;
+  END IF;
+END
+$has_role_legado$;
 ALTER FUNCTION public.user_belongs_to_org(uuid, uuid) SET search_path = public, pg_temp;
 ALTER FUNCTION public.get_index_bloat_estimate(bigint, integer) SET search_path = public, pg_temp;
 
