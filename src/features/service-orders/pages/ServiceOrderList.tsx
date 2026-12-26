@@ -94,6 +94,11 @@ const ServiceOrderList = () => {
   const [statusFilter, setStatusFilter] = useState<OsStatus | "all">(initial.statusFilter);
   const [sortDesc, setSortDesc] = useState(initial.sortDesc);
   const [page, setPage] = useState(initial.page);
+
+  const irParaPagina = (p: number) => {
+    setPage(p);
+    window.scrollTo({ top: 0 });
+  };
   const [productQuery, setProductQuery] = useState(initial.productQuery);
   const [dateFrom, setDateFrom] = useState<Date | undefined>(initial.dateFrom);
   const [dateTo, setDateTo] = useState<Date | undefined>(initial.dateTo);
@@ -732,7 +737,7 @@ const ServiceOrderList = () => {
                 pageSize={PAGE_SIZE}
                 total={total}
                 totalPages={totalPages}
-                onPageChange={setPage}
+                onPageChange={irParaPagina}
                 itemNoun="ordem"
                 itemNounPlural="ordens"
               />

@@ -34,6 +34,7 @@ import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Label } from "@/components/ui/label";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-approval";
 
@@ -97,6 +98,7 @@ function useApprovalLookup(token: string | undefined) {
 }
 
 const ClientApprovalPage = () => {
+  usePageTitle("Aprovação do mockup");
   const { token = "" } = useParams<{ token: string }>();
   const { loading, error, data, reload } = useApprovalLookup(token);
   const [note, setNote] = useState("");
