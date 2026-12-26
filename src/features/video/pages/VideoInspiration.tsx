@@ -242,9 +242,6 @@ const VideoInspiration = () => {
       <div className="h-12 bg-surface-1 border-b border-border flex items-center gap-3 px-4 md:px-6 shrink-0">
         <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
         <PageTitle>Inspiração</PageTitle>
-        <span className="text-xs text-muted-foreground">
-          {recipes.length} receita{recipes.length === 1 ? "" : "s"}
-        </span>
         {popularity && (
           <span
             className="ml-auto text-caption uppercase text-muted-foreground"
@@ -262,7 +259,7 @@ const VideoInspiration = () => {
           onValueChange={setSearch}
           label="Buscar receitas de inspiração"
           placeholder="Buscar por estilo, técnica ou tag…"
-          className="flex-1"
+          className="w-full md:flex-1 md:min-w-[240px]"
         />
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
           {CATEGORIES.map((value) => (
@@ -276,7 +273,7 @@ const VideoInspiration = () => {
           onValueChange={(v) => setClientId(v === "todos" ? null : v)}
         >
           <SelectTrigger
-            className="max-w-[200px]"
+            className="w-full md:w-[200px]"
             aria-label="Cliente para sugestões personalizadas"
           >
             <SelectValue placeholder="Todos os clientes" />

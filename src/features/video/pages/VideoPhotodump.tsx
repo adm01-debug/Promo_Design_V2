@@ -49,7 +49,7 @@ const SCENARIOS = [
   { id: "wood", label: "Madeira", desc: "Mesa ou fundo de madeira rústica" },
   { id: "gradient", label: "Gradiente", desc: "Fundo gradiente colorido" },
   { id: "christmas", label: "Natal", desc: "Decoração e luzes natalinas" },
-  // ── Novos cenários inspirados no Higgsfield ──
+  // ── Cenários de photodump ──
   {
     id: "desert-dusk",
     label: "Deserto ao entardecer",
@@ -101,10 +101,16 @@ const VideoPhotodump = () => {
   const products = productsData?.products || [];
   const totalPages = Math.ceil((productsData?.total || 0) / 20);
 
+  const MAX_SCENARIOS = 8;
   const toggleScenario = (id: string) => {
-    setSelectedScenarios((prev) =>
-      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id].slice(0, 8),
-    );
+    setSelectedScenarios((prev) => {
+      if (prev.includes(id)) return prev.filter((s) => s !== id);
+      if (prev.length >= MAX_SCENARIOS) {
+        toast.warning(`Máximo de ${MAX_SCENARIOS} cenários. Desmarque um para escolher outro.`);
+        return prev;
+      }
+      return [...prev, id];
+    });
   };
 
   const handleGenerate = async () => {
@@ -430,7 +436,8 @@ const VideoPhotodump = () => {
                       Selecione cenários e gere
                     </h2>
                     <p className="text-xs text-muted-foreground max-w-xs">
-                      O produto será inserido em cada cenário selecionado usando IA generativa
+                      O produto é composto em cada cenário selecionado, com a paleta e a luz do
+                      ambiente
                     </p>
                   </div>
                 )}

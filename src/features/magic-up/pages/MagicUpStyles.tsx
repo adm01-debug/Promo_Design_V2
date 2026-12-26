@@ -42,7 +42,7 @@ const MagicUpStyles = () => {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.slug || !form.name || !form.prompt) {
-      toast.error("Preencha slug, nome e prompt");
+      toast.error("Preencha identificador, nome e prompt");
       return;
     }
     try {
@@ -103,7 +103,7 @@ const MagicUpStyles = () => {
 
   const slugError =
     form.slug && !STYLE_SLUG_RE.test(form.slug)
-      ? "Apenas letras minúsculas, números e hifens (máx. 40)"
+      ? "Use só letras minúsculas, números e hífen (até 40 caracteres). Ex.: black-friday"
       : null;
 
   const formReady = Boolean(form.slug && form.name && form.prompt.trim().length >= 3 && !slugError);

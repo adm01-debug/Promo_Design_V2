@@ -972,28 +972,30 @@ const VideoNew = () => {
                           currentOrgId &&
                           enqueue(
                             {
-                            organizationId: currentOrgId,
-                            name: selectedProduct.name,
-                            productName: selectedProduct.name,
-                            productSku: selectedProduct.sku ?? null,
-                            prompt: finalPrompt,
-                            aspectRatio,
-                            duration,
-                            style: videoStyle,
-                            motionPresets: motionPresetIds,
-                            startFrameUrl: validStartFrame,
-                            endFrameUrl: validEndFrame,
-                            characterRef:
-                              selectedTemplate === "ambassador" && creationMode === "template"
-                                ? {
-                                    id: characterId,
-                                    label: soulLabel,
-                                    avatar: selectedCharacter,
-                                    description: characterDescription,
-                                  }
-                                : null,
+                              organizationId: currentOrgId,
+                              name: selectedProduct.name,
+                              productName: selectedProduct.name,
+                              productSku: selectedProduct.sku ?? null,
+                              prompt: finalPrompt,
+                              aspectRatio,
+                              duration,
+                              style: videoStyle,
+                              motionPresets: motionPresetIds,
+                              startFrameUrl: validStartFrame,
+                              endFrameUrl: validEndFrame,
+                              characterRef:
+                                selectedTemplate === "ambassador" && creationMode === "template"
+                                  ? {
+                                      id: characterId,
+                                      label: soulLabel,
+                                      avatar: selectedCharacter,
+                                      description: characterDescription,
+                                    }
+                                  : null,
                             },
-                            { onSuccess: () => navigate("/video/history") },
+                            {
+                              onSuccess: () => navigate("/video/history"),
+                            },
                           )
                         }
                       >
