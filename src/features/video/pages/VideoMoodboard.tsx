@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useMoodboardStore } from "@/hooks/use-moodboard-preferences";
+import { TONE_LABELS, useMoodboardStore } from "@/hooks/use-moodboard-preferences";
 import {
   Palette,
   Sparkles,
@@ -441,8 +441,8 @@ const VideoMoodboard = () => {
                   <span className="text-caption text-muted-foreground uppercase">Tom</span>
                   {selectedTone ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <span className="text-sm font-semibold text-foreground capitalize">
-                        {selectedTone}
+                      <span className="text-sm font-semibold text-foreground">
+                        {TONE_LABELS[selectedTone]}
                       </span>
                     </div>
                   ) : (
@@ -473,8 +473,8 @@ const VideoMoodboard = () => {
                           />
                         ))}
                       </div>
-                      <span className="text-caption text-muted-foreground capitalize">
-                        {selectedMood}
+                      <span className="text-caption text-muted-foreground">
+                        {MOODS.find((m) => m.value === selectedMood)?.label ?? selectedMood}
                       </span>
                     </div>
                   ) : (

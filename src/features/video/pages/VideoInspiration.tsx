@@ -131,7 +131,7 @@ const RecipeCard = ({
           onClick={() => onRemix(recipe)}
           aria-label={`Remixar receita ${recipe.title}`}
         >
-          <Wand2 className="w-4.5 h-4.5" aria-hidden="true" /> Remixar no Studio
+          <Wand2 className="w-4.5 h-4.5" aria-hidden="true" /> Usar esta receita
         </Button>
         <Button
           size="sm"

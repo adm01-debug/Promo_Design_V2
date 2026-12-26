@@ -126,7 +126,7 @@ export function AiUsagePanel({ organizationId }: Props) {
         {data.byFeature.length > 0 && (
           <div>
             <div className="text-caption uppercase tracking-wider text-muted-foreground font-mono mb-2">
-              Top features
+              Recursos mais usados
             </div>
             <ul className="space-y-2">
               {data.byFeature.slice(0, 5).map((f) => (

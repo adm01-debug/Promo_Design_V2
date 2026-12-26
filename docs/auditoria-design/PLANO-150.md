@@ -2357,7 +2357,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, o texto visível dos dois editores não tem Blend, Multiply, Overlay, Grid, Undo nem rectangle; em /audit nenhuma linha mostra INSERT nem nome com sublinhado; /settings, /dashboard/analytics e as 6 telas de vídeo não têm os termos da esquerda. O prompt gerado para o mesmo estilo, movimento e luz é igual ao de antes, inclusive com `Three-Point lighting`. Comando: `rg -n 'Blend Mode|Undo / Redo|Blend preferido|Record ID<|record id|label="IP address|label="User agent|Diff visual|Polling & Rate|Top features|Tokens \(in/out\)|Soma de cost_estimate|Film Grain|Color Grading|Moodboard Creator|Product Photodump<|IA Gen|Soul ID$|Remixar no Studio|/\x3e Reset' src -g '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `26` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: E129
-- Status: [ ]
+- Status: [x]
 
 <a id="e144"></a>
 

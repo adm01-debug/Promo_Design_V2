@@ -45,5 +45,5 @@ export function useServiceOrderRealtime() {
     }
   }, [user, queryClient]);
 
-  useVisibilityPolling(poll, POLL_INTERVAL, !!user, "Service Orders");
+  useVisibilityPolling(poll, POLL_INTERVAL, !!user, "Ordens de serviço");
 }
