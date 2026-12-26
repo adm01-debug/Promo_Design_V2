@@ -2484,13 +2484,13 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - O111 · Configurações mostra métricas internas a qualquer usuário — **feito**: os painéis de polling e de diagnóstico só aparecem para owner e admin
 - O114 · Nível de segurança exibido como código "aal1" — **feito**: “Básico (somente senha)” e “Reforçado (senha e código)”, sem monoespaço
 - O123 · Com um dia de uso, a barra do Analytics ocupa todo o gráfico — **feito**: largura da barra limitada a 32 px
-- M21 · Trocar a área de soltar logo por botão legível
-- M22 · Aumentar a alça de redimensionar a logo
-- M39 · Retirar o número fixo de produtos da busca
-- M57 · Desfazer botão dentro de link
-- M59 · Trocar o olho pelo lápis no Editar do Histórico
+- M21 · Trocar a área de soltar logo por botão legível — **feito**: área aceita arrastar e clicar, com texto instrutivo
+- M22 · Aumentar a alça de redimensionar a logo — **feito**: alça de 44px, arrastar e setas do teclado com limite 10–150%
+- M39 · Retirar o número fixo de produtos da busca — **feito**: placeholder sem quantidade fixa
+- M57 · Desfazer botão dentro de link — **feito**: `Button asChild` em Drafts, Histórico e NotFound
+- M59 · Trocar o olho pelo lápis no Editar do Histórico — **feito**
 - M98 · Trocar o ícone do Catálogo no login
-- M109 · Unir Dashboard e Voltar ao início
+- M109 · Unir Dashboard e Voltar ao início — **feito**: sugestão duplicada removida
 - M111 · Permitir cancelar a geração de PDF
 - M112 · Dar margem à janela de PDF no celular
 - I32 · Trocar o ícone de imagem pelo X de remover

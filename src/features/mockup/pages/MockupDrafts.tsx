@@ -72,9 +72,9 @@ const MockupDrafts = () => {
             {isError && drafts.length === 0 ? "" : "na nuvem"}
           </p>
         </div>
-        <Link to="/mockup/new">
-          <Button className="text-sm">Novo Mockup</Button>
-        </Link>
+        <Button asChild className="text-sm">
+          <Link to="/mockup/new">Novo Mockup</Link>
+        </Button>
       </div>
 
       {isLoading ? (
