@@ -4,18 +4,19 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { useCinemaStore } from "@/hooks/use-cinema-preferences";
 import {
-  Film,
-  Sun,
-  Moon,
+  Check,
   Contrast,
-  Droplets,
-  Thermometer,
-  SlidersHorizontal,
-  RotateCcw,
   Download,
-  Sparkles,
+  Droplets,
   Eye,
+  Film,
+  Moon,
   Package,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+  Sun,
+  Thermometer,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -268,6 +269,7 @@ const VideoCinema = () => {
                 <button
                   key={p.id}
                   onClick={() => setSelectedProductIdx(i)}
+                  aria-pressed={selectedProductIdx === i}
                   className={`w-10 h-10 rounded-lg border-2 overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
                 >
                   <img
@@ -278,6 +280,9 @@ const VideoCinema = () => {
                       (e.target as HTMLImageElement).src = "/placeholder.svg";
                     }}
                   />
+                  {selectedProductIdx === i && (
+                    <Check className="w-3 h-3 text-primary" aria-hidden="true" />
+                  )}
                 </button>
               ))}
             </div>
@@ -382,6 +387,7 @@ const VideoCinema = () => {
                       <span className="text-caption text-primary">{ctrl.value}</span>
                     </div>
                     <Slider
+                      aria-label={ctrl.label}
                       value={[ctrl.value]}
                       onValueChange={(v) => ctrl.onChange(v[0])}
                       min={0}
@@ -410,6 +416,7 @@ const VideoCinema = () => {
                   <button
                     key={setup.id}
                     onClick={() => setLighting(setup.id)}
+                    aria-pressed={lighting === setup.id}
                     className={`flex items-center gap-2 p-2 rounded-lg border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                   >
                     <span className="text-lg">{setup.emoji}</span>

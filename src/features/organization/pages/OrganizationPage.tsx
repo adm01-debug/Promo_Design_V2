@@ -312,7 +312,10 @@ const OrganizationPage = () => {
                                 updateRole.mutate({ memberId: m.id, role: v as AppRole })
                               }
                             >
-                              <SelectTrigger className="w-40">
+                              <SelectTrigger
+                                className="w-40"
+                                aria-label={`Papel do membro ${m.id.slice(0, 8)}`}
+                              >
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>

@@ -243,7 +243,7 @@ export function AssetPicker(props: AssetPickerProps) {
             )}
           </div>
           <Select value={assetType} onValueChange={(v) => setAssetType(v as AssetType | "all")}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-[160px]" aria-label="Filtrar por tipo">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -256,7 +256,7 @@ export function AssetPicker(props: AssetPickerProps) {
           </Select>
           {!lockClient && (
             <Select value={activeClientId} onValueChange={setActiveClientId}>
-              <SelectTrigger className="w-[200px]">
+              <SelectTrigger className="w-[200px]" aria-label="Filtrar por cliente">
                 <SelectValue placeholder="Cliente" />
               </SelectTrigger>
               <SelectContent>

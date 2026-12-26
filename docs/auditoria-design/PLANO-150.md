@@ -2163,7 +2163,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 13. A 1366 px: em /mockup/editor, todo `[role=slider]` tem nome acessível e `querySelectorAll('button[aria-pressed]').length` ≥ 20; em /mockup/approve/:token, /mockup/service-orders, /catalog, /dam e /audit, todo campo e todo `[role=combobox]` tem nome mesmo preenchido; na OS, clicar no texto “Material de Evento?” liga o interruptor; em /magicup/generate, /magicup/jobs, /video/new, /video/cinema, /video/moodboard e /video/photodump, com algo escolhido há pelo menos 1 `[aria-pressed=true]`. Comando: `rg -U -o --no-filename '<Slider\s+aria-label' src --glob '*.tsx' --glob '!**/*.test.*' | grep -c 'aria-label'` devolve hoje `0` e deve devolver `13`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: E064, E065, E073
-- Status: [ ]
+- Status: [x]
 
 <a id="e132"></a>
 

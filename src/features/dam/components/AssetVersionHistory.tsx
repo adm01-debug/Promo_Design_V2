@@ -104,7 +104,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
             value={filters.author}
             onValueChange={(v) => setFilters((f) => ({ ...f, author: v }))}
           >
-            <SelectTrigger className="h-9 flex-1">
+            <SelectTrigger className="h-9 flex-1" aria-label="Filtrar por autor">
               <SelectValue placeholder="Autor" />
             </SelectTrigger>
             <SelectContent>
@@ -120,7 +120,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
             value={filters.sort}
             onValueChange={(v) => setFilters((f) => ({ ...f, sort: v as SortKey }))}
           >
-            <SelectTrigger className="h-9 flex-1">
+            <SelectTrigger className="h-9 flex-1" aria-label="Ordenar versões">
               <SelectValue placeholder="Ordenar" />
             </SelectTrigger>
             <SelectContent>

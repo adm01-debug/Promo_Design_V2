@@ -121,7 +121,7 @@ export function RecentIncidentsPanel() {
 
         <div className="flex items-center gap-2">
           <Select value={windowMin} onValueChange={setWindowMin}>
-            <SelectTrigger className="w-[180px] h-9">
+            <SelectTrigger className="w-[180px] h-9" aria-label="Período">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

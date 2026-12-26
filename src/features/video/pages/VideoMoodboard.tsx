@@ -244,12 +244,16 @@ const VideoMoodboard = () => {
                 <button
                   key={mood.value}
                   onClick={() => setSelectedMood(mood.value)}
+                  aria-pressed={selectedMood === mood.value}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     selectedMood === mood.value
                       ? "border-primary bg-primary/10 "
                       : "border-border hover:border-primary/40"
                   }`}
                 >
+                  {selectedMood === mood.value && (
+                    <Check className="w-4 h-4 text-primary" aria-hidden="true" />
+                  )}
                   <div className="flex gap-1">
                     {mood.colors.map((c, i) => (
                       <div
@@ -286,6 +290,7 @@ const VideoMoodboard = () => {
                     <Plus className="w-4 h-4 text-muted-foreground" />
                     <input
                       type="color"
+                      aria-label="Escolher cor personalizada"
                       className="sr-only"
                       onChange={(e) => addCustomColor(e.target.value)}
                     />
@@ -312,6 +317,7 @@ const VideoMoodboard = () => {
                   <Button
                     key={scene.id}
                     onClick={() => toggleScene(scene.id)}
+                    aria-pressed={isSelected}
                     className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                       isSelected
                         ? "border-primary bg-primary/10"
@@ -344,6 +350,7 @@ const VideoMoodboard = () => {
             <div className="flex gap-2 mb-3">
               <Input
                 type="text"
+                aria-label="Nova palavra-chave"
                 value={newKeyword}
                 onChange={(e) => setNewKeyword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addKeyword()}
@@ -404,6 +411,7 @@ const VideoMoodboard = () => {
                   <span className="text-caption text-muted-foreground">Upload</span>
                   <input
                     type="file"
+                    aria-label="Enviar imagens de referência"
                     accept="image/*"
                     multiple
                     className="hidden"

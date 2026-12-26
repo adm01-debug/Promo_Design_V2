@@ -190,6 +190,7 @@ const MagicUpGenerate = () => {
             <div className="flex gap-3">
               <div className="flex-1 min-w-0">
                 <Textarea
+                  aria-label="Prompt da imagem"
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder={
@@ -263,7 +264,11 @@ const MagicUpGenerate = () => {
                   }}
                   title={style.prompt ?? `Estilo ${style.label}`}
                   aria-pressed={selectedStyle === style.id}
-                  className="rounded-full bg-surface-2 text-muted-foreground"
+                  className={`rounded-full ${
+                    selectedStyle === style.id
+                      ? "bg-primary/20 border-primary/40 text-primary"
+                      : "bg-surface-2 border-border text-muted-foreground"
+                  }`}
                 >
                   {style.emoji} {style.label}
                 </Button>

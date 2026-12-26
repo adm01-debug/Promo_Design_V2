@@ -310,6 +310,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                   {isRenaming ? (
                     <div className="flex items-center gap-1 px-1 py-1">
                       <Input
+                        aria-label="Novo nome da busca"
                         value={renameValue}
                         onChange={(e) => setRenameValue(e.target.value)}
                         onKeyDown={(e) => {
@@ -428,6 +429,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
             </DialogDescription>
           </DialogHeader>
           <Input
+            aria-label="Nome da busca"
             placeholder="Ex.: Logos do cliente Acme"
             value={name}
             onChange={(e) => setName(e.target.value)}
