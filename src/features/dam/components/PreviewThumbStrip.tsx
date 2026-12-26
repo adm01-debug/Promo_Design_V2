@@ -27,7 +27,11 @@ export function PreviewThumbStrip({
   useEffect(() => {
     const el = itemRefs.current[activeIndex];
     if (el && containerRef.current) {
-      el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      el.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
     }
   }, [activeIndex]);
 

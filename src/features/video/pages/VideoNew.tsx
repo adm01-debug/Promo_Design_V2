@@ -422,7 +422,7 @@ const VideoNew = () => {
             </div>
             <Link
               to="/video/inspiration"
-              className="text-caption text-accent hover:underline shrink-0"
+              className="shrink-0 text-caption text-primary underline underline-offset-2 hover:text-primary/80"
             >
               Ver feed
             </Link>
@@ -452,7 +452,7 @@ const VideoNew = () => {
             <Link
               to="/video/moodboard"
               state={{ volta: location.search }}
-              className="text-caption text-primary hover:underline shrink-0"
+              className="shrink-0 text-caption text-primary underline underline-offset-2 hover:text-primary/80"
             >
               Editar
             </Link>
@@ -486,7 +486,7 @@ const VideoNew = () => {
             <Link
               to="/video/cinema"
               state={{ volta: location.search }}
-              className="text-caption text-secondary hover:underline shrink-0"
+              className="shrink-0 text-caption text-primary underline underline-offset-2 hover:text-primary/80"
             >
               Editar
             </Link>

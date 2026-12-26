@@ -482,7 +482,7 @@ const MockupEditor = () => {
       try {
         await saveDraft({
           id: draftId || undefined,
-          name: `Draft ${productName}`,
+          name: `Rascunho — ${productName}`,
           productName,
           productSku,
           editorState: {
@@ -535,7 +535,7 @@ const MockupEditor = () => {
     try {
       const saved = await saveDraft({
         id: draftId || undefined,
-        name: `Draft ${productName}`,
+        name: `Rascunho — ${productName}`,
         productName,
         productSku,
         editorState: {

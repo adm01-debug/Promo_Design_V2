@@ -103,7 +103,10 @@ const OnboardingTour = () => {
 
     // Scroll target into view if needed
     if (rect.top < 0 || rect.bottom > window.innerHeight) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center",
+      });
     }
   }, [step, isActive, nextStep]);
 
