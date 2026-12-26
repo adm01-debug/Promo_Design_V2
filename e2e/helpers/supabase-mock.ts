@@ -84,7 +84,10 @@ export async function installSupabaseMock(context: BrowserContext): Promise<void
     ([chave, valor]) => {
       window.sessionStorage.setItem(chave, valor);
       window.localStorage.setItem("promo-design-onboarded", "true");
-      window.localStorage.setItem("promo-tour-completed", "true");
+      window.localStorage.setItem(
+        "promo-tour-completed",
+        JSON.stringify({ version: 1, completedAt: new Date().toISOString() }),
+      );
     },
     [AUTH_KEY, JSON.stringify(sessao)],
   );
