@@ -663,9 +663,9 @@ const MockupEditor = () => {
                 <RotateCw className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Button>
 
-              <div className="w-px h-5 bg-border xl:mx-1 shrink-0" />
-              <span className="text-caption text-primary">{currentView.label}</span>
-              <span className="text-caption text-muted-foreground ml-1">
+              <div className="w-px h-5 bg-border xl:mx-1 shrink-0 max-md:hidden" />
+              <span className="text-caption text-primary max-md:hidden">{currentView.label}</span>
+              <span className="text-caption text-muted-foreground ml-1 max-md:hidden">
                 ({areaW}×{areaH}cm)
               </span>
             </div>
