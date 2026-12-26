@@ -657,7 +657,7 @@ export default function BrandGuidelinesPage() {
               <div key={i} className="space-y-2">
                 <div className="grid grid-cols-12 gap-2 items-center">
                   <Input
-                    className="col-span-4"
+                    className="col-span-12 sm:col-span-4"
                     aria-label={`Nome da fonte ${i + 1}`}
                     placeholder="Nome (ex: Playfair Display)"
                     value={f.name}
@@ -669,7 +669,7 @@ export default function BrandGuidelinesPage() {
                     }}
                   />
                   <Input
-                    className="col-span-3"
+                    className="col-span-12 sm:col-span-3"
                     aria-label={`Uso da fonte ${i + 1}`}
                     placeholder="Uso (ex: Títulos)"
                     value={f.usage ?? ""}
@@ -681,7 +681,7 @@ export default function BrandGuidelinesPage() {
                     }}
                   />
                   <Input
-                    className="col-span-4"
+                    className="col-span-12 sm:col-span-4"
                     aria-label={`Link da fonte ${i + 1}`}
                     placeholder="Fonte/link"
                     value={f.source ?? ""}
@@ -694,7 +694,7 @@ export default function BrandGuidelinesPage() {
                   />
                   {editable && (
                     <Button
-                      className="col-span-1"
+                      className="col-span-12 sm:col-span-1"
                       size="icon"
                       variant="ghost"
                       aria-label={`Remover fonte ${f.name}`}

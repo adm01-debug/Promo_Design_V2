@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, FolderArchive, Keyboard, Layers, Share2, Check } from "lucide-react";
+import {
+  ArrowLeft,
+  FolderArchive,
+  Keyboard,
+  Layers,
+  Share2,
+  Check,
+  SlidersHorizontal,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -26,6 +34,13 @@ import { usePreviewDiagnosis } from "../hooks/use-preview-diagnosis";
 import { usePreviewShortcuts } from "../hooks/use-preview-shortcuts";
 import { usePreviewShare } from "../hooks/use-preview-share";
 import { usePreviewNavigation } from "../hooks/use-preview-navigation";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { PageTitle } from "../../../components/PageHeader";
 
 export const LAST_ASSET_KEY = "dam-last-preview-asset";
@@ -370,6 +385,16 @@ export default function DamPreviewPage() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            className="md:hidden gap-1.5"
+            onClick={() => setFiltrosAbertos(true)}
+            aria-label="Abrir filtros"
+          >
+            <SlidersHorizontal className="h-4 w-4 shrink-0" />
+            Filtros
+          </Button>
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -432,7 +457,7 @@ export default function DamPreviewPage() {
         </div>
       </header>
 
-      <div className="flex-1 min-h-0 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         <PreviewSidebar
           filters={filters}
           clients={clients}
@@ -440,6 +465,24 @@ export default function DamPreviewPage() {
           total={assets.length}
           isLoading={isLoading}
         />
+        <Sheet open={filtrosAbertos} onOpenChange={setFiltrosAbertos}>
+          <SheetContent side="left" className="w-80 p-0 flex flex-col">
+            <SheetHeader className="p-4 border-b border-border">
+              <SheetTitle>Filtros</SheetTitle>
+              <SheetDescription className="sr-only">
+                Filtre os assets por busca, tipo, cliente e tags
+              </SheetDescription>
+            </SheetHeader>
+            <PreviewSidebar
+              idPrefix="mobile-"
+              filters={filters}
+              clients={clients}
+              assets={assets}
+              total={assets.length}
+              isLoading={isLoading}
+            />
+          </SheetContent>
+        </Sheet>
         <section
           aria-label="Pré-visualização do arquivo"
           className="flex-1 min-w-0 relative flex flex-col bg-muted/20 overflow-hidden"

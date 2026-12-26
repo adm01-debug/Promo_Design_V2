@@ -18,7 +18,7 @@ export interface FilterChipProps {
 }
 
 const BASE =
-  "inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex h-8 coarse:min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 const OFF =
   "border-border bg-transparent text-muted-foreground hover:border-primary/40 hover:text-foreground";
 const ON = "border-primary bg-primary/10 text-primary";

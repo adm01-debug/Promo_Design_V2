@@ -37,7 +37,14 @@ interface Props {
   isLoading: boolean;
 }
 
-export function PreviewSidebar({ filters, idPrefix = "", clients, assets, total, isLoading }: Props) {
+export function PreviewSidebar({
+  filters,
+  idPrefix = "",
+  clients,
+  assets,
+  total,
+  isLoading,
+}: Props) {
   const {
     state,
     setSearch,

@@ -87,7 +87,7 @@ const CharacterCreator = ({
         Estilo Visual
       </p>
       <div
-        className="grid grid-cols-3 gap-2"
+        className="grid grid-cols-2 sm:grid-cols-3 gap-2"
         role="group"
         aria-labelledby="personagem-estilo-visual"
       >
