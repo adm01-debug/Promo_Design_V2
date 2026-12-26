@@ -351,11 +351,7 @@ const ClientApprovalPage = () => {
               )}
               <div className="relative">
                 <div
-                  className="overflow-auto p-6"
-                  style={{
-                    background:
-                      "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
-                  }}
+                  className="overflow-auto p-6 bg-checkerboard"
                 >
                   <ScaledCanvas size={420} zoom={zoom}>
                     <div className="relative h-full w-full bg-white rounded-lg border border-border shadow">

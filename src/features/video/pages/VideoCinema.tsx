@@ -418,7 +418,7 @@ const VideoCinema = () => {
                     key={setup.id}
                     onClick={() => setLighting(setup.id)}
                     aria-pressed={lighting === setup.id}
-                    className={`flex items-center gap-2 p-2 rounded-lg border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                    className={`flex items-center gap-2 p-2 rounded-lg border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                   >
                     <div className="min-w-0">
                       <span className="text-caption font-semibold text-foreground line-clamp-2">

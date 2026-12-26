@@ -239,7 +239,7 @@ const CharacterStudio = () => {
                 role="button"
                 tabIndex={0}
                 aria-label={`Abrir personagem ${char.name}`}
-                className={`w-full rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${atual?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
+                className={`w-full rounded-lg border p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${atual?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
               >
                 <div className="flex items-start gap-3">
                   <User aria-hidden className="h-6 w-6 shrink-0 text-muted-foreground" />

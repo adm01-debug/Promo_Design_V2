@@ -109,7 +109,7 @@ export function MotionPresetPicker({
                     aria-pressed={isSelected}
                     title={preset.description}
                     className={cn(
-                      "flex items-start gap-2 rounded-lg border-2 p-2 text-left transition-colors",
+                      "flex items-start gap-2 rounded-lg border p-2 text-left transition-colors",
                       isSelected
                         ? "border-primary bg-primary/10"
                         : "border-border hover:border-primary/40",

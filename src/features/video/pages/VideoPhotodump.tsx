@@ -348,7 +348,7 @@ const VideoPhotodump = () => {
                           key={scenario.id}
                           onClick={() => toggleScenario(scenario.id)}
                           aria-pressed={isSelected}
-                          className={`flex items-center gap-2 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
+                          className={`flex items-center gap-2 p-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                             isSelected
                               ? "border-primary bg-primary/10"
                               : "border-border hover:border-primary/40"
