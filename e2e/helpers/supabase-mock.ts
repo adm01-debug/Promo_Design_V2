@@ -24,6 +24,27 @@ const NOMES_LONGOS = [
   "Luminaria de mesa em bambu com LED dimerizavel e base giratoria",
 ];
 
+const ORG_ID = "00000000-0000-4000-8000-0000000000ff";
+
+// A organizacao precisa existir: sem ela as telas mostram "selecione uma
+// organizacao" e nenhum conteudo abre.
+const MEMBERSHIPS = [
+  {
+    id: "00000000-0000-4000-8000-0000000000f1",
+    organization_id: ORG_ID,
+    user_id: USER_ID,
+    role: "owner",
+    created_at: new Date(2026, 0, 1).toISOString(),
+    organizations: {
+      id: ORG_ID,
+      name: "Organizacao de exemplo",
+      slug: "organizacao-de-exemplo",
+      created_by: USER_ID,
+      created_at: new Date(2026, 0, 1).toISOString(),
+    },
+  },
+];
+
 const TABELAS: Record<string, Record<string, unknown>> = {
   products: { id: "00000000-0000-4000-8000-0000000000a1", name: "Produto de exemplo" },
   clients: { id: "00000000-0000-4000-8000-0000000000b1", name: "Cliente de exemplo" },
@@ -32,6 +53,7 @@ const TABELAS: Record<string, Record<string, unknown>> = {
 };
 
 function linhas(tabela: string): Record<string, unknown>[] {
+  if (tabela === "organization_members") return MEMBERSHIPS;
   const base = TABELAS[tabela] ?? { id: USER_ID };
   return NOMES_LONGOS.map((nome, i) => ({
     ...base,
@@ -83,6 +105,7 @@ export async function installSupabaseMock(context: BrowserContext): Promise<void
   await context.addInitScript(
     ([chave, valor]) => {
       window.sessionStorage.setItem(chave, valor);
+      window.localStorage.setItem("promo.currentOrgId", "00000000-0000-4000-8000-0000000000ff");
       window.localStorage.setItem("promo-design-onboarded", "true");
       window.localStorage.setItem(
         "promo-tour-completed",
@@ -110,7 +133,7 @@ export async function installSupabaseMock(context: BrowserContext): Promise<void
     return null;
   };
 
-  await context.route("**/*.supabase.co/**", async (rota) => {
+  await context.route(/^https:\/\/[^/]*\.supabase\.co\//, async (rota) => {
     const resposta = await responder(rota.request().url(), rota.request().method());
     if (!resposta) return rota.fulfill(json([]));
     return rota.fulfill(resposta);
