@@ -6,7 +6,7 @@ import { ErrorLogger } from "@/lib/error-logger";
 import { Button } from "@/components/ui/button";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { user, loading, isMfaStrong } = useAuth();
+  const { user, loading, isMfaStrong, aalResolved } = useAuth();
   const location = useLocation();
   const [isTimedOut, setIsTimedOut] = useState(false);
 
@@ -38,7 +38,10 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     );
   }
 
-  // If user has verified factors but session is only AAL1, force MFA verification
+  // If user has verified factors but session is only AAL1, force MFA verification.
+  // Só decide depois de ler o nível real do JWT; antes disso o redirect
+  // mandava para /auth e o Auth devolvia de volta, em loop.
+  if (user && !aalResolved) return <LoadingScreen fullScreen />;
   const hasVerifiedFactors = user?.factors?.some((f) => f.status === "verified");
   if (hasVerifiedFactors && !isMfaStrong && user) {
     return <Navigate to="/auth" replace />;
