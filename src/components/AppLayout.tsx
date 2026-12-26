@@ -18,7 +18,10 @@ import { montarTrilha } from "./nav-items";
 import { usePageTitle } from "@/hooks/use-page-title";
 
 // Telas que batizam a aba sozinhas, com o registro aberto
-const TELAS_COM_TITULO_PROPRIO = [/^\/mockup\/service-order$/, /^\/clients\/[^/]+\/brand(\/history)?$/];
+const TELAS_COM_TITULO_PROPRIO = [
+  /^\/mockup\/service-order$/,
+  /^\/clients\/[^/]+\/brand(\/history)?$/,
+];
 
 const AppLayout = () => {
   useServiceOrderRealtime();
@@ -48,6 +51,7 @@ const AppLayout = () => {
     const anterior = rolagemRef.current.get(chaveQueSai);
     chaveSaindoRef.current = location.key;
 
+    const mapaRolagem = rolagemRef.current;
     let cancelado = false;
     let quadro = 0;
 
@@ -74,7 +78,7 @@ const AppLayout = () => {
     return () => {
       cancelado = true;
       cancelAnimationFrame(quadro);
-      rolagemRef.current.set(chaveQueSai, window.scrollY);
+      mapaRolagem.set(chaveQueSai, window.scrollY);
     };
     // So a troca de tela rola e move o foco; mudar o filtro do endereco nao
     // eslint-disable-next-line react-hooks/exhaustive-deps
