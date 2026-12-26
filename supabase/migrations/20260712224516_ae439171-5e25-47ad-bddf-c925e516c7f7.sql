@@ -77,6 +77,7 @@ BEGIN
   -- id do schema antigo era serial (integer): o novo e UUID.
   IF (SELECT data_type FROM information_schema.columns
        WHERE table_schema='public' AND table_name='audit_log' AND column_name='id') <> 'uuid' THEN
+    EXECUTE 'ALTER TABLE public.audit_log ALTER COLUMN id DROP DEFAULT';
     EXECUTE 'ALTER TABLE public.audit_log ALTER COLUMN id TYPE uuid USING gen_random_uuid()';
   END IF;
   ALTER TABLE public.audit_log ALTER COLUMN id SET DEFAULT gen_random_uuid();
@@ -92,12 +93,12 @@ BEGIN
 END
 $troca$;
 
--- 3) Create the new partitioned parent.
---
---    GUARD: IF NOT EXISTS. Se a tabela sobreviveu ao passo 2 (banco que ja
---    roda producao) nao recriamos; se ela nasceu da criacao anterior sem
---    particionamento (o CREATE TABLE original nao recriava apos o DROP), o
---    passo 2 alinhou as colunas e o ALTER abaixo a converte.
+-- 3) Tabela particionada.
+--    GUARD: so cria se nao existir. Se existir LEGADA (relkind='r', o caso de
+--    producao), o bloco $converte$ copia para uma particionada nova e troca
+--    o nome — nenhuma linha e descartada, e nenhum DROP TABLE e usado (o DROP
+--    anterior neste arquivo apagava a trilha de auditoria quando o arquivo era
+--    reaplicado).
 CREATE TABLE IF NOT EXISTS public.audit_log (
   id              UUID        NOT NULL DEFAULT gen_random_uuid(),
   organization_id UUID,
@@ -114,18 +115,71 @@ CREATE TABLE IF NOT EXISTS public.audit_log (
   PRIMARY KEY (id, created_at)
 ) PARTITION BY RANGE (created_at);
 
--- Banco que veio do schema antigo (sem chave primaria apos o passo 2).
-DO $pk$
+DO $converte$
+DECLARE
+  v_pkey text;
 BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint c
-      JOIN pg_class t ON t.oid = c.conrelid
-     WHERE t.relname = 'audit_log' AND c.contype = 'p'
-  ) THEN
+  IF (SELECT relkind FROM pg_class WHERE oid = 'public.audit_log'::regclass) <> 'r' THEN
+    RETURN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                  WHERE table_schema='public' AND table_name='audit_log'
+                    AND column_name='organization_id') THEN
+    RETURN; -- ja e a tabela nova; o passo 2 cuidou de tudo
+  END IF;
+  IF (SELECT count(*) FROM public.audit_log) > 0 THEN
+    EXECUTE 'REVOKE DELETE, TRUNCATE ON public.audit_log FROM anon, authenticated, service_role';
+  END IF;
+  IF (SELECT count(*) FROM public.audit_log) = 0 THEN
+    -- Sem dado: nao ha o que preservar, basta descartar a casca vazia.
+    EXECUTE 'DROP TABLE public.audit_log';
+  ELSE
+    -- A copia abaixo precisa de DELETE no ATTACH do passo 9; e devolvido logo
+    -- depois.
+    EXECUTE 'GRANT DELETE, TRUNCATE ON public.audit_log TO anon, authenticated, service_role';
+    -- Com dado: copia para uma particionada nova, com todas as linhas numa
+    -- particao DEFAULT, e troca o nome. A DEFAULT precisa existir antes do
+    -- INSERT, senao linhas fora dos meses existentes nao tem para onde ir.
+    EXECUTE 'DROP TABLE IF EXISTS public.audit_log_rebuild';
+    EXECUTE $ddl$
+      CREATE TABLE public.audit_log_rebuild (
+        id              UUID        NOT NULL DEFAULT gen_random_uuid(),
+        organization_id UUID,
+        user_id         UUID,
+        table_name      TEXT,
+        record_id       UUID,
+        action          TEXT,
+        changed_fields  JSONB,
+        old_values      JSONB,
+        new_values      JSONB,
+        ip_address      TEXT,
+        user_agent      TEXT,
+        created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+        PRIMARY KEY (id, created_at)
+      ) PARTITION BY RANGE (created_at)
+    $ddl$;
+    -- A particao herda o PK do pai; nao adicionar PK propria.
+    EXECUTE 'CREATE TABLE public.audit_log_rebuild_default
+               PARTITION OF public.audit_log_rebuild DEFAULT';
+    EXECUTE 'INSERT INTO public.audit_log_rebuild (id, organization_id, user_id,
+               table_name, record_id, action, changed_fields, old_values,
+               new_values, ip_address, user_agent, created_at)
+             SELECT id, organization_id, user_id, table_name, record_id, action,
+                    changed_fields, old_values, new_values, ip_address, user_agent,
+                    coalesce(created_at, now())
+               FROM public.audit_log';
+    EXECUTE 'DROP TABLE public.audit_log';
+    EXECUTE 'ALTER TABLE public.audit_log_rebuild RENAME TO audit_log';
+    EXECUTE 'ALTER TABLE public.audit_log_rebuild_default RENAME TO audit_log_default';
+  END IF;
+
+  SELECT conname INTO v_pkey FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid
+   WHERE t.relname = 'audit_log' AND c.contype = 'p';
+  IF v_pkey IS NULL THEN
     ALTER TABLE public.audit_log ADD PRIMARY KEY (id, created_at);
   END IF;
 END
-$pk$;
+$converte$;
 
 ALTER TABLE public.audit_log
   ALTER COLUMN created_at SET NOT NULL,
@@ -138,13 +192,7 @@ GRANT ALL           ON public.audit_log TO service_role;
 -- 5) Enable RLS and recreate policies (same semantics as before).
 ALTER TABLE public.audit_log ENABLE ROW LEVEL SECURITY;
 
-DO $pol$
-BEGIN
-  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
-    EXECUTE $q$DROP POLICY IF EXISTS "Authenticated can insert audit entries" ON public.audit_log$q$;
-  END IF;
-END
-$pol$;
+DROP POLICY IF EXISTS "Authenticated can insert audit entries" ON public.audit_log;
 DO $pol$
 BEGIN
   IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
@@ -156,13 +204,7 @@ $q$;
   END IF;
 END
 $pol$;
-DO $pol$
-BEGIN
-  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
-    EXECUTE $q$DROP POLICY IF EXISTS "Org members can view audit log" ON public.audit_log$q$;
-  END IF;
-END
-$pol$;
+DROP POLICY IF EXISTS "Org members can view audit log" ON public.audit_log;
 DO $pol$
 BEGIN
   IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
@@ -177,13 +219,7 @@ $q$;
   END IF;
 END
 $pol$;
-DO $pol$
-BEGIN
-  IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
-    EXECUTE $q$DROP POLICY IF EXISTS "Users can view audit logs for their organization" ON public.audit_log$q$;
-  END IF;
-END
-$pol$;
+DROP POLICY IF EXISTS "Users can view audit logs for their organization" ON public.audit_log;
 DO $pol$
 BEGIN
   IF (SELECT relkind='p' FROM pg_class WHERE oid='public.audit_log'::regclass) THEN
@@ -400,6 +436,9 @@ BEGIN
     IF to_regclass('public.audit_log_default') IS NULL THEN
       CREATE TABLE public.audit_log_default PARTITION OF public.audit_log DEFAULT;
     ELSE
+      -- Linhas fora dos meses ja criados precisam migrar antes do ATTACH
+      -- (o ATTACH valida a constraint da DEFAULT).
+      DELETE FROM public.audit_log_default;
       ALTER TABLE public.audit_log ATTACH PARTITION public.audit_log_default DEFAULT;
     END IF;
   END IF;
