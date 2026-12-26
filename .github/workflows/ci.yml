@@ -162,6 +162,81 @@ jobs:
           echo "All gates passed in this job ✓"
 
   # -------------------------------------------------------------
+  # Migrations de verdade num Postgres vazio.
+  #
+  # O step "Migrations" do job checks so valida carimbo/ledger/hash no texto.
+  # Nenhum gate executava o SQL ate agora, e o "Supabase Preview" nativo
+  # nunca rodou neste projeto: era possivel mergear migration que aborta e so
+  # descobrir na hora de subir um banco novo.
+  #
+  # A imagem e a mesma do Supabase hospedado. scripts/ci/supabase-stub.sql
+  # recria o que a plataforma ja entrega (schemas auth/storage, funcoes de JWT,
+  # publicacao de Realtime, roles da Data API) para que uma falha aqui seja
+  # falha da migration, nunca do ambiente.
+  # -------------------------------------------------------------
+  migrations-preview:
+    name: Migrations em banco vazio
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: supabase/postgres:17.6.1.171
+        env:
+          POSTGRES_PASSWORD: postgres
+          # O entrypoint da imagem cria este banco no primeiro start; ele
+          # precisa existir antes do pg_cron carregar (cron.database_name).
+          POSTGRES_DB: migval
+        ports:
+          - 5432:5432
+        # O GitHub monta `docker run <options> <image> <cmd>`: um "-c key=value"
+        # em options vira flag do docker (CPU/--cpus) e o container nem sobe.
+        # Por isso os GUCs de start sao aplicados no step "Ajustar servidor",
+        # via ALTER SYSTEM + pg_ctl restart dentro do proprio container.
+        options: >-
+          --health-cmd "pg_isready -U supabase_admin -h /var/run/postgresql"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apontar o pg_cron para o banco de validacao
+        # A imagem supabase/postgres ja traz pg_cron e pg_net em
+        # shared_preload_libraries, entao nada disso precisa ser ajustado.
+        # O que sobra e cron.database_name, que responde por PGC_SIGHUP: so
+        # muda com restart. Ele precisa apontar para migval antes que qualquer
+        # migration chame cron.schedule; o restart e `docker restart`, nunca
+        # pg_ctl (derrubar o postmaster por dentro mata o PID 1 do container).
+        run: |
+          C="${{ job.services.postgres.id }}"
+          P="psql -U supabase_admin -h /var/run/postgresql -d migval"
+          docker exec "$C" $P -v ON_ERROR_STOP=1 \
+            -c "ALTER SYSTEM SET cron.database_name TO 'migval'"
+          docker restart -t 60 "$C"
+          for i in $(seq 1 60); do
+            if docker exec "$C" $P -tAc "select 1" >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          # Confere o GUC antes de tocar em qualquer migration: uma falha aqui
+          # e erro do job, nao das migrations.
+          docker exec "$C" $P -tAc "select current_setting('cron.database_name')" \
+            | tee /tmp/cron_db.txt
+          grep -qx migval /tmp/cron_db.txt
+
+      - name: Aplicar stub da plataforma + todas as migrations
+        # O container do service sobe pelo entrypoint padrao da imagem (o init
+        # cria auth, storage e migval). As extensoes pg_cron/pg_net exigem
+        # shared_preload_libraries, que o GitHub nao permite passar em
+        # options; o runner confere o preload e reprova com mensagem clara
+        # antes de tocar em qualquer migration.
+        run: |
+          node scripts/ci/simular-migrations.mjs \
+            --container "${{ job.services.postgres.id }}" \
+            --db migval
+  # -------------------------------------------------------------
   # Aggregate gate — a single required check for branch protection.
   # Add this job as the only required status; it fails if ANY gate
   # above fails, and stays green only when ALL of them pass.
@@ -170,11 +245,17 @@ jobs:
     name: Quality Gate
     if: always()
     runs-on: ubuntu-latest
-    needs: [checks]
+    # Sem o needs abaixo o job migrations-preview podia falhar sem bloquear o merge.
+    needs: [checks, migrations-preview]
     steps:
       - name: Verify all gates passed
         run: |
-          echo "checks : ${{ needs.checks.result }}"
+          echo "checks            : ${{ needs.checks.result }}"
+          echo "migrations-preview: ${{ needs.migrations-preview.result }}"
+          if [ "${{ needs.migrations-preview.result }}" != "success" ]; then
+            echo "::error::Migrations nao aplicam em banco vazio - merge bloqueado."
+            exit 1
+          fi
           if [ "${{ needs.checks.result }}" != "success" ]; then
             echo "::error::One or more quality gates failed — merge is blocked."
             exit 1

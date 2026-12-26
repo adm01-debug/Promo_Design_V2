@@ -45,14 +45,27 @@ GRANT EXECUTE ON FUNCTION public.tg_os_integration_enqueue() TO service_role;
 -- (20261124111000_add_techniques_personalizacao.sql) e passam a ser mapeadas
 -- aqui em vez de irem para a fila como 'skipped'.
 -- ---------------------------------------------------------------------------
-INSERT INTO public.integration_technique_map (promo_technique, fg_technique_id) VALUES
-  ('embossing',    'embossing'),
-  ('corte',        'corte'),
-  ('corte midia',  'corte'),
-  ('decalque',     'decalque'),
-  ('decalque forno','decalque'),
-  ('hot stamp',    'hotstamp'),
-  ('hot stamping', 'hotstamp')
-ON CONFLICT (promo_technique) DO UPDATE SET
-  fg_technique_id = EXCLUDED.fg_technique_id,
-  updated_at      = now();
+DO $mapa_tecnicas$
+BEGIN
+  -- A tabela nasce em 20261125120000_integration_multi_destino.sql (carimbo
+  -- POSTERIOR a este). Em producao ela ja existia quando este arquivo rodou; em
+  -- banco novo o INSERT abortava a migration inteira. Sem tabela, o mapa e
+  -- carregado pelo arquivo que a cria e pelos seeds seguintes.
+  IF to_regclass('public.integration_technique_map') IS NULL THEN
+    RAISE NOTICE 'integration_technique_map ainda nao existe; seed adiado';
+    RETURN;
+  END IF;
+
+  INSERT INTO public.integration_technique_map (promo_technique, fg_technique_id) VALUES
+    ('embossing',    'embossing'),
+    ('corte',        'corte'),
+    ('corte midia',  'corte'),
+    ('decalque',     'decalque'),
+    ('decalque forno','decalque'),
+    ('hot stamp',    'hotstamp'),
+    ('hot stamping', 'hotstamp')
+  ON CONFLICT (promo_technique) DO UPDATE SET
+    fg_technique_id = EXCLUDED.fg_technique_id,
+    updated_at      = now();
+END
+$mapa_tecnicas$;
