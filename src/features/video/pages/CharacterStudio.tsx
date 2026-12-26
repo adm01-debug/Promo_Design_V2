@@ -114,7 +114,7 @@ const CharacterStudio = () => {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(char.avatar, size / 2, size * 0.42);
+      ctx.fillText(char.name.slice(0, 1).toUpperCase(), size / 2, size * 0.42);
 
       ctx.font = `bold ${Math.round(size * 0.05)}px sans-serif`;
       ctx.fillText(char.name, size / 2, size * 0.78);
@@ -151,11 +151,10 @@ const CharacterStudio = () => {
       toast.error("Dê um nome ao personagem");
       return;
     }
-    const style = CHARACTER_STYLES.find((s) => s.id === newStyle);
     const newChar: CharacterProfile = {
       id: `char-${Date.now()}`,
       name: newName,
-      avatar: style?.emoji || "👤",
+      avatar: "",
       style: newStyle,
       traits: newTraits,
       outfits: newOutfits,
@@ -243,7 +242,7 @@ const CharacterStudio = () => {
                 className={`w-full rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${atual?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
               >
                 <div className="flex items-start gap-3">
-                  <div className="text-2xl leading-none">{char.avatar}</div>
+                  <User aria-hidden className="h-6 w-6 shrink-0 text-muted-foreground" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <span
@@ -327,8 +326,8 @@ const CharacterStudio = () => {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-lg bg-muted border-2 border-border flex items-center justify-center text-2xl">
-                      {atual.avatar}
+                    <div className="w-16 h-16 rounded-lg bg-muted border-2 border-border flex items-center justify-center text-muted-foreground">
+                      <User aria-hidden className="h-8 w-8" />
                     </div>
                     <div>
                       <h2 className="text-section font-semibold text-foreground">{atual.name}</h2>

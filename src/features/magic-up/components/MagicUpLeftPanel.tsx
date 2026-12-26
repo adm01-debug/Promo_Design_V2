@@ -6,14 +6,14 @@ import PromptGenerator from "@/features/magic-up/components/PromptGenerator";
 import InspirationGallery from "@/features/magic-up/components/InspirationGallery";
 
 const STYLE_OPTIONS = [
-  { id: "premium", label: "Premium", emoji: "✨" },
-  { id: "flatlay", label: "Flat Lay", emoji: "📐" },
-  { id: "lifestyle", label: "Lifestyle", emoji: "🌿" },
-  { id: "corporate", label: "Corporativo", emoji: "🏢" },
-  { id: "ecommerce", label: "E-commerce", emoji: "🛒" },
-  { id: "social", label: "Redes Sociais", emoji: "📱" },
-  { id: "outdoor", label: "Outdoor", emoji: "🌅" },
-  { id: "minimal", label: "Minimalista", emoji: "◻️" },
+  { id: "premium", label: "Premium" },
+  { id: "flatlay", label: "Flat Lay" },
+  { id: "lifestyle", label: "Lifestyle" },
+  { id: "corporate", label: "Corporativo" },
+  { id: "ecommerce", label: "E-commerce" },
+  { id: "social", label: "Redes Sociais" },
+  { id: "outdoor", label: "Outdoor" },
+  { id: "minimal", label: "Minimalista" },
 ];
 
 interface MagicUpLeftPanelProps {
@@ -31,7 +31,7 @@ interface MagicUpLeftPanelProps {
   applySmartPrompt: () => void;
   setPrompt: (p: string) => void;
   onOpenProductPicker: () => void;
-  customStyles?: { id: string; label: string; emoji: string; prompt: string }[];
+  customStyles?: { id: string; label: string; prompt: string }[];
 }
 
 const MagicUpLeftPanel = ({
@@ -147,7 +147,7 @@ const MagicUpLeftPanel = ({
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {style.emoji} {style.label}
+              {style.label}
             </Button>
           ) : (
             <Button
@@ -162,7 +162,7 @@ const MagicUpLeftPanel = ({
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {style.emoji} {style.label}
+              {style.label}
             </Button>
           ),
         )}

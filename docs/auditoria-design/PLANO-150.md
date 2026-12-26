@@ -2501,7 +2501,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - I51 · Dar o mesmo nome e um só destaque à ação repetida
 - I53 · Corrigir o texto que promete IA no Photodump
 - I54 · Chamar de ficha o que Gerar Foto baixa
-- I65 · Tirar os espaços dentro das aspas de Editando
+- I65 · Tirar os espaços dentro das aspas de Editando — **feito**: nome entre aspas sem espaço
 - I66 · Trocar Slug por um nome que a pessoa entenda
 - I90 · Alargar a busca da Inspiração
 - I92 · Escrever por extenso Remover favorito
@@ -2524,14 +2524,14 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - B101 · Ligar "a partir dos filtros" só quando houver filtro
 - B102 · Explicar quando não há regras de alerta
 - B103 · Compactar o cartão de regra de alerta
-- T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up
+- T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up — **feito**: corpo em `text-sm`
 - T28 · Abrir a entrelinha de parágrafos de 12px
 - T33 · Padronizar os seletores de 28px
 - C27 · Usar a cor de link nos atalhos dos avisos do vídeo
 - C36 · Usar uma cor só para favorito
 - C38 · Padronizar o véu escuro atrás de janelas
 - C42 · Apagar tokens e utilitários sem uso
-- C43 · Apagar o App.css do modelo inicial
+- C43 · Apagar o App.css do modelo inicial — **feito**: arquivo morto do modelo Vite removido
 - C48 · Dizer em texto a saúde das rotinas
 - C50 · Marcar com ícone os números fora do limite
 - C55 · Substituir a sombra que não existe nos cartões de arquivo
@@ -2553,10 +2553,10 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - K97 · Usar um só indicador de passos
 - K98 · Usar um só botão de ferramenta do canvas
 - K99 · Unificar os painéis de ajuste do mockup
-- K105 · Trocar emoji por ícone nos estilos, objetivos e tons do Magic Up
-- K106 · Trocar emoji por ícone nos estúdios de vídeo
-- K107 · Trocar emoji solto em textos por ícone ou nada
-- K108 · Trocar símbolos de texto por ícones
+- K105 · Trocar emoji por ícone nos estilos, objetivos e tons do Magic Up — **feito**: listas sem emoji; inspiração com ícone de imagem e estilo de marca com pincel
+- K106 · Trocar emoji por ícone nos estúdios de vídeo — **feito**: cenários, iluminação, figurinos e avatar do personagem sem emoji
+- K107 · Trocar emoji solto em textos por ícone ou nada — **feito**: símbolos de confirmação, atenção e lâmpada removidos de painéis e textos
+- K108 · Trocar símbolos de texto por ícones — **feito**: sinais de certo/errado da auditoria de marca e a estrela do seletor de páginas viraram texto e ícone
 - K109 · Mover o fundo xadrez do canvas para uma classe única
 - K114 · Explicar o que o botão Limpar Cache apaga
 - K115 · Diferenciar conexão lenta de offline

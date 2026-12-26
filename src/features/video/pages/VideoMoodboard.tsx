@@ -73,14 +73,14 @@ const MOODS: { value: Mood; label: string; colors: string[]; desc: string }[] = 
 ];
 
 const REFERENCE_SCENES = [
-  { id: "studio", label: "Estúdio", emoji: "📸", desc: "Fundo infinito, iluminação profissional" },
-  { id: "outdoor", label: "Ao ar livre", emoji: "🌿", desc: "Natureza, luz natural" },
-  { id: "urban", label: "Urbano", emoji: "🏙️", desc: "Cidade, concreto, moderno" },
-  { id: "abstract", label: "Abstrato", emoji: "🎨", desc: "Formas, gradientes, texturas" },
-  { id: "lifestyle", label: "Lifestyle", emoji: "☕", desc: "Contexto de uso real" },
-  { id: "tech", label: "Tecnológico", emoji: "💻", desc: "Futurista, digital, neon" },
-  { id: "vintage", label: "Vintage", emoji: "📻", desc: "Retrô, analógico, filme" },
-  { id: "festive", label: "Festivo", emoji: "🎉", desc: "Celebração, confete, brilho" },
+  { id: "studio", label: "Estúdio", desc: "Fundo infinito, iluminação profissional" },
+  { id: "outdoor", label: "Ao ar livre", desc: "Natureza, luz natural" },
+  { id: "urban", label: "Urbano", desc: "Cidade, concreto, moderno" },
+  { id: "abstract", label: "Abstrato", desc: "Formas, gradientes, texturas" },
+  { id: "lifestyle", label: "Lifestyle", desc: "Contexto de uso real" },
+  { id: "tech", label: "Tecnológico", desc: "Futurista, digital, neon" },
+  { id: "vintage", label: "Vintage", desc: "Retrô, analógico, filme" },
+  { id: "festive", label: "Festivo", desc: "Celebração, confete, brilho" },
 ];
 
 const VideoMoodboard = () => {
@@ -325,7 +325,6 @@ const VideoMoodboard = () => {
                         : "border-border hover:border-primary/40"
                     }`}
                   >
-                    <span className="text-2xl">{scene.emoji}</span>
                     <div>
                       <span className="text-xs font-semibold text-foreground block">
                         {scene.label}
@@ -492,17 +491,7 @@ const VideoMoodboard = () => {
                   <span className="text-caption text-muted-foreground uppercase">Cenários</span>
                   {selectedScenes.length > 0 ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <div className="flex gap-1">
-                        {selectedScenes.map((s) => {
-                          const scene = REFERENCE_SCENES.find((r) => r.id === s);
-                          return (
-                            <span key={s} className="text-lg">
-                              {scene?.emoji}
-                            </span>
-                          );
-                        })}
-                      </div>
-                      <span className="text-caption text-muted-foreground">
+                      <span className="block text-caption text-muted-foreground">
                         {selectedScenes.length} cenário{selectedScenes.length > 1 ? "s" : ""}
                       </span>
                     </div>

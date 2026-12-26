@@ -28,49 +28,44 @@ const SCENARIOS = [
   {
     id: "studio-white",
     label: "Estúdio branco",
-    emoji: "⬜",
     desc: "Fundo infinito branco profissional",
   },
   {
     id: "studio-dark",
     label: "Estúdio escuro",
-    emoji: "⬛",
     desc: "Fundo preto com iluminação dramática",
   },
   {
     id: "lifestyle-desk",
     label: "Mesa de trabalho",
-    emoji: "🖥️",
     desc: "Ambiente de escritório moderno",
   },
-  { id: "outdoor-nature", label: "Natureza", emoji: "🌿", desc: "Jardim, parque ou floresta" },
-  { id: "urban-street", label: "Rua Urbana", emoji: "🏙️", desc: "Cenário urbano com concreto" },
-  { id: "cafe", label: "Cafeteria", emoji: "☕", desc: "Ambiente aconchegante de café" },
-  { id: "beach", label: "Praia", emoji: "🏖️", desc: "Areia, mar e céu azul" },
-  { id: "neon", label: "Neon City", emoji: "🌃", desc: "Luzes neon noturnas" },
-  { id: "marble", label: "Mármore", emoji: "🏛️", desc: "Superfície de mármore luxuosa" },
-  { id: "wood", label: "Madeira", emoji: "🪵", desc: "Mesa ou fundo de madeira rústica" },
-  { id: "gradient", label: "Gradiente", emoji: "🌈", desc: "Fundo gradiente colorido" },
-  { id: "christmas", label: "Natal", emoji: "🎄", desc: "Decoração e luzes natalinas" },
+  { id: "outdoor-nature", label: "Natureza", desc: "Jardim, parque ou floresta" },
+  { id: "urban-street", label: "Rua Urbana", desc: "Cenário urbano com concreto" },
+  { id: "cafe", label: "Cafeteria", desc: "Ambiente aconchegante de café" },
+  { id: "beach", label: "Praia", desc: "Areia, mar e céu azul" },
+  { id: "neon", label: "Neon City", desc: "Luzes neon noturnas" },
+  { id: "marble", label: "Mármore", desc: "Superfície de mármore luxuosa" },
+  { id: "wood", label: "Madeira", desc: "Mesa ou fundo de madeira rústica" },
+  { id: "gradient", label: "Gradiente", desc: "Fundo gradiente colorido" },
+  { id: "christmas", label: "Natal", desc: "Decoração e luzes natalinas" },
   // ── Novos cenários inspirados no Higgsfield ──
   {
     id: "desert-dusk",
     label: "Deserto ao entardecer",
-    emoji: "🏜️",
     desc: "Areia dourada, céu alaranjado",
   },
-  { id: "rain-city", label: "Chuva urbana", emoji: "🌧️", desc: "Reflexos na chuva, luzes de rua" },
+  { id: "rain-city", label: "Chuva urbana", desc: "Reflexos na chuva, luzes de rua" },
   {
     id: "museum",
     label: "Galeria de arte",
-    emoji: "🖼️",
     desc: "Paredes brancas, iluminação de museu",
   },
-  { id: "gym", label: "Academia", emoji: "🏋️", desc: "Ambiente fitness, energia" },
-  { id: "airport", label: "Aeroporto", emoji: "✈️", desc: "Terminal moderno, viagem" },
-  { id: "subway", label: "Metrô", emoji: "🚇", desc: "Plataforma urbana, gritty" },
-  { id: "rooftop", label: "Rooftop", emoji: "🌆", desc: "Terraço com vista da cidade" },
-  { id: "garden-party", label: "Festa no jardim", emoji: "🎉", desc: "Festa ao ar livre, festivo" },
+  { id: "gym", label: "Academia", desc: "Ambiente fitness, energia" },
+  { id: "airport", label: "Aeroporto", desc: "Terminal moderno, viagem" },
+  { id: "subway", label: "Metrô", desc: "Plataforma urbana, gritty" },
+  { id: "rooftop", label: "Rooftop", desc: "Terraço com vista da cidade" },
+  { id: "garden-party", label: "Festa no jardim", desc: "Festa ao ar livre, festivo" },
 ];
 
 const FILTRO_DE_BUSCA_VIDEOPHOTODUMP = { q: "" };
@@ -353,7 +348,6 @@ const VideoPhotodump = () => {
                               : "border-border hover:border-primary/40"
                           }`}
                         >
-                          <span className="text-lg">{scenario.emoji}</span>
                           <div className="min-w-0">
                             <span className="text-caption font-semibold text-foreground line-clamp-2">
                               {scenario.label}
@@ -417,7 +411,6 @@ const VideoPhotodump = () => {
                           </div>
                           <div className="p-3 border-t border-border">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm">{scenario?.emoji}</span>
                               <span className="text-xs font-semibold text-foreground">
                                 {scenario?.label}
                               </span>

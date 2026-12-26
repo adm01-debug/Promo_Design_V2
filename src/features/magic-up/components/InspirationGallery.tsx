@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Lightbulb, Copy, Send } from "lucide-react";
+import { Lightbulb, Copy, Send, Image as ImageIcon } from "lucide-react";
 import { INSPIRATION_GALLERY } from "@/features/magic-up";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -74,7 +74,9 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
               }
             }}
           >
-            <div className="text-2xl text-center mb-2">{item.thumbnail}</div>
+            <div className="text-2xl text-center mb-2 flex justify-center text-muted-foreground">
+              <ImageIcon aria-hidden className="h-6 w-6" />
+            </div>
             <p className="text-caption text-muted-foreground line-clamp-3 leading-relaxed mb-2">
               {item.prompt}
             </p>
