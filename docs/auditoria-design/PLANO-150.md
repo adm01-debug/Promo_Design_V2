@@ -2211,7 +2211,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768: rolar /mockup/service-orders até 900 px e abrir uma OS dá window.scrollY = 0; Voltar devolve 900 (tolerância de 5 px). Enter em Clientes no menu: document.activeElement.id = "main-content". Trocar de página na lista de OS dá scrollY = 0. As abas de /clients e de uma OS aberta mostram `Clientes · Promo Design` e `OS-2026-1200 · Promo Design`. Comando: `rg -l 'document\.title =' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E071, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e135"></a>
 

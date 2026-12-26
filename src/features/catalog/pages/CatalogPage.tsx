@@ -25,6 +25,11 @@ const CatalogPage = () => {
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState("all");
   const [page, setPage] = useState(1);
+
+  const irParaPagina = (p: number) => {
+    setPage(p);
+    window.scrollTo({ top: 0 });
+  };
   const deferredSearch = useDeferredValue(search);
   const deferredCatFilter = useDeferredValue(catFilter);
 
@@ -240,7 +245,7 @@ const CatalogPage = () => {
         pageSize={CATALOG_PAGE_SIZE}
         total={total}
         totalPages={pageCount}
-        onPageChange={setPage}
+        onPageChange={irParaPagina}
         itemNoun="produto"
       />
 

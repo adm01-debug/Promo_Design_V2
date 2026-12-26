@@ -8,8 +8,10 @@ import { Lock, CheckCircle, Layers, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import PasswordStrength from "@/components/PasswordStrength";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 const ResetPassword = () => {
+  usePageTitle("Redefinir senha");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);

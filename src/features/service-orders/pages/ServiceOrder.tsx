@@ -55,6 +55,7 @@ import AssetVersionUpdateBanner from "@/features/service-orders/components/Asset
 import StatusHistoryPanel from "@/features/service-orders/components/StatusHistoryPanel";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { maskPhone } from "@/lib/format";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { FormField } from "@/components/FormField";
@@ -79,6 +80,8 @@ const ServiceOrder = () => {
   const [uploading, setUploading] = useState(false);
   const editId = searchParams.get("edit");
   const existingOrder = editId ? getOrder(editId) : null;
+  const numeroDaOs = existingOrder?.osNumber?.trim();
+  usePageTitle(numeroDaOs ? `${numeroDaOs} · Promo Design` : "Ordem de Serviço");
   // OS que já está no formulário: a recém-salva não passa por "não encontrada"
   // enquanto a lista se atualiza.
   const [abertaId, setAbertaId] = useState<string | null>(null);

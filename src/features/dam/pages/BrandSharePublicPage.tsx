@@ -18,6 +18,7 @@ import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { RuleChips } from "../components/RuleChips";
 import type { ColorEntry, FontEntry } from "../hooks/use-brand-guidelines";
 import { Spinner } from "@/components/ui/spinner";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/brand-share";
 
@@ -85,6 +86,7 @@ function useShareLookup(token: string | undefined) {
 }
 
 const BrandSharePublicPage = () => {
+  usePageTitle("Guia da marca");
   const { token = "" } = useParams<{ token: string }>();
   const { loading, error, data, reload } = useShareLookup(token);
 

@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft, Search, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 const suggestions = [
   { label: "Dashboard", path: "/", icon: Home },
@@ -10,6 +11,7 @@ const suggestions = [
 ];
 
 const NotFound = () => {
+  usePageTitle("Página não encontrada");
   const location = useLocation();
 
   // 404 tracking would go to an analytics/error service in production.

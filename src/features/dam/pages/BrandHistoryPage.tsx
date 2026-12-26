@@ -20,6 +20,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 interface DiffRowProps {
   label: string;
@@ -60,6 +61,9 @@ export default function BrandHistoryPage() {
   const organizationId = currentOrg?.id ?? null;
   const { clients } = useClients(organizationId);
   const client = clients?.find((c) => c.id === clientId);
+  usePageTitle(
+    client ? `Histórico da marca: ${client.name}` : clientId ? null : "Histórico da marca",
+  );
   const {
     history,
     isLoading,
