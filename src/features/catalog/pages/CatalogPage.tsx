@@ -18,13 +18,21 @@ import { SearchField } from "@/components/SearchField";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 
+const FILTROS_DO_CATALOGO = { q: "", cat: "all", page: "1" };
+
 const CatalogPage = () => {
-  const [search, setSearch] = useState("");
-  const [catFilter, setCatFilter] = useState("all");
-  const [page, setPage] = useState(1);
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DO_CATALOGO);
+  const search = filtros.q;
+  const catFilter = filtros.cat;
+  const page = Math.max(1, Number(filtros.page) || 1);
+  // Mudar busca ou filtro volta para a primeira pagina
+  const setSearch = (v: string) => mudarFiltros({ q: v, page: "1" });
+  const setCatFilter = (v: string) => mudarFiltros({ cat: v, page: "1" });
+  const setPage = (p: number) => mudarFiltros({ page: String(p) });
 
   const irParaPagina = (p: number) => {
     setPage(p);
@@ -32,11 +40,6 @@ const CatalogPage = () => {
   };
   const deferredSearch = useDeferredValue(search);
   const deferredCatFilter = useDeferredValue(catFilter);
-
-  // Filtro e busca rodam no banco; a pagina volta a 1 quando o filtro muda.
-  useEffect(() => {
-    setPage(1);
-  }, [deferredSearch, deferredCatFilter]);
 
   const {
     products,
