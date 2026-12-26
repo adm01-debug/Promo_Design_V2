@@ -19,10 +19,12 @@ import {
 } from "@/integrations/supabase/session-storage";
 import LoadingScreen from "@/components/LoadingScreen";
 import { Spinner } from "@/components/ui/spinner";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 type AuthMode = "login" | "forgot";
 
 const Auth = () => {
+  usePageTitle("Entrar");
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const [mode, setMode] = useState<AuthMode | "mfa">("login");
