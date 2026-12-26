@@ -2243,7 +2243,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768: abrir Novo cliente e fechar com Esc deixa document.activeElement no botão Novo cliente; abrir Excluir pelo menu de uma OS e cancelar devolve o foco ao botão de três pontos dessa OS; em /magicup/generate, Selecionar produto abre um [role=dialog] com nome, o Tab não sai dele e Esc fecha só a janela, sem mudar o endereço. Comando: `rg -l 'onCloseAutoFocus' src/components/ui | wc -l` devolve hoje `0` e deve devolver `3`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E066, E122
-- Status: [ ]
+- Status: [x]
 
 <a id="e137"></a>
 

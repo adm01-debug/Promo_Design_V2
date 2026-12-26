@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Image, Sparkles, Video, ArrowRight, Layers } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -65,12 +65,12 @@ const OnboardingDialog = () => {
           >
             <Layers className="w-8 h-8 text-primary-foreground" />
           </motion.div>
-          <h2 className="text-section font-display font-semibold text-foreground">
+          <DialogTitle className="mt-0 text-center text-section font-display font-semibold text-foreground">
             Bem-vindo ao <span className="text-gradient-primary">Promo Design</span>
-          </h2>
-          <p className="text-sm text-muted-foreground mt-1 mb-6">
+          </DialogTitle>
+          <DialogDescription className="mb-6 mt-1 text-center text-sm text-muted-foreground">
             Conheça os módulos criativos do seu novo ambiente de trabalho
-          </p>
+          </DialogDescription>
         </div>
 
         <div className="px-6 space-y-3">
