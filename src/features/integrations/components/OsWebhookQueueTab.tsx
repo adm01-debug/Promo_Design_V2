@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { AlertTriangle, CheckCircle2, Clock3, RefreshCw, Send } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -20,9 +19,12 @@ import {
   type OsWebhookStatus,
 } from "../hooks/use-os-webhook-queue";
 import { useRequeueOsWebhook } from "../hooks/use-requeue-os-webhook";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 type StatusFilter = OsWebhookStatus | "all";
 type EventFilter = OsWebhookEventName | "all";
+
+const FILTROS_DA_FILA_OS = { situacao: "all", evento: "all" };
 
 /**
  * Fila de webhooks das ordens de servico para o ERP (os_webhook_queue). O

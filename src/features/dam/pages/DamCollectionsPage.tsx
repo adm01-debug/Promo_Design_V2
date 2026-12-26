@@ -51,7 +51,20 @@ export default function DamCollectionsPage() {
   const [createDesc, setCreateDesc] = useState("");
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [renameName, setRenameName] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Colecao aberta no endereco: recarregar mantem e o Voltar fecha
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedId = searchParams.get("colecao");
+  const setSelectedId = (id: string | null) => {
+    setSearchParams(
+      (atual) => {
+        const proximo = new URLSearchParams(atual);
+        if (id) proximo.set("colecao", id);
+        else proximo.delete("colecao");
+        return proximo;
+      },
+      { state: location.state },
+    );
+  };
   const [detail, setDetail] = useState<Asset | null>(null);
 
   const selected = items.find((c) => c.id === selectedId) ?? null;
