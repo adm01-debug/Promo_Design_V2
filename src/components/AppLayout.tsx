@@ -240,7 +240,7 @@ const AppLayout = () => {
             id="main-content"
             data-sidebar={collapsed ? "collapsed" : "open"}
             tabIndex={-1}
-            className="flex-1 min-w-0 ml-[var(--app-sidebar)] duration-200 transition-[margin] outline-none"
+            className="flex-1 min-w-0 md:ml-[var(--app-sidebar)] duration-200 transition-[margin] outline-none w-full md:w-[calc(100%-var(--app-sidebar))]"
           >
             <Breadcrumbs />
 

@@ -6,17 +6,20 @@ test.use({ viewport: { width: 1366, height: 768 } });
 test("diag", async ({ context, page }) => {
   await installSupabaseMock(context);
   await page.goto("/dam/preview", { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(5000);
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(6000);
   const info = await page.evaluate(() => {
-    const out: any[] = [];
-    for (const el of Array.from(document.querySelectorAll("*"))) {
-      const r = el.getBoundingClientRect();
-      if (r.width > 1400 && out.length < 12)
-        out.push({ w: Math.round(r.width), tag: el.tagName, cls: el.className.toString().slice(0, 90) });
-    }
-    return { out, scroll: document.documentElement.scrollWidth, inner: window.innerWidth };
+    const main = document.querySelector("main")!;
+    const sb = document.querySelector('[aria-label="Barra lateral principal"]');
+    const el = (q: string) => { const n = document.querySelector(q); if (!n) return null;
+      const r = n.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width) }; };
+    const cs = getComputedStyle(main);
+    return {
+      main: el("main"), aside: el("aside"), nav: el("nav"), sidebar: el('[aria-label="Barra lateral principal"]'),
+      sidebarStyles: sb ? { pos: getComputedStyle(sb).position, w: getComputedStyle(sb).width, tr: getComputedStyle(sb).transform, ml: getComputedStyle(sb).marginLeft } : null,
+      mainStyles: { ml: cs.marginLeft, w: cs.width, flex: cs.flex },
+      rootVars: { sb: getComputedStyle(document.documentElement).getPropertyValue("--app-sidebar") },
+      classes: sb?.className.slice(0, 200),
+    };
   });
   console.log(JSON.stringify(info, null, 1));
   expect(true).toBe(true);

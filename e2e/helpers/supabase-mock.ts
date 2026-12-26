@@ -46,6 +46,20 @@ const MEMBERSHIPS = [
 ];
 
 const TABELAS: Record<string, Record<string, unknown>> = {
+  dam_assets: {
+    id: "00000000-0000-4000-8000-0000000000c1",
+    organization_id: ORG_ID,
+    name: "Logo principal",
+    file_name: "logo-principal.png",
+    display_title: "Logo principal",
+    description: "Ativo de exemplo",
+    asset_type: "logo",
+    mime_type: "image/png",
+    file_size: 2048,
+    storage_path: "org/logo-principal.png",
+    created_at: new Date(2025, 0, 2).toISOString(),
+    updated_at: new Date(2025, 0, 2).toISOString(),
+  },
   products: { id: "00000000-0000-4000-8000-0000000000a1", name: "Produto de exemplo" },
   clients: { id: "00000000-0000-4000-8000-0000000000b1", name: "Cliente de exemplo" },
   service_orders: { id: "00000000-0000-4000-8000-0000000000c1", code: "OS-0001" },
