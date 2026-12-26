@@ -253,7 +253,8 @@ const DesignReference = () => {
             <Badge
               key={s}
               variant="outline"
-              aria-label={s} data-selo={s}
+              aria-label={s}
+              data-selo={s}
               className="border-transparent"
               style={{
                 background: `hsl(var(--${s}) / 0.15)`,

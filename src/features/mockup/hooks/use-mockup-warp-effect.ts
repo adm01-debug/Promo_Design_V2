@@ -99,7 +99,9 @@ export function useMockupWarpEffect({
             return null;
           });
           setIsWarping(false);
-          toast.error("Não foi possível aplicar a deformação. Simplifique a escala e tente novamente.");
+          toast.error(
+            "Não foi possível aplicar a deformação. Simplifique a escala e tente novamente.",
+          );
         }
       }
     };

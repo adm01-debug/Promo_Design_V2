@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import MiniSparkline from "@/components/MiniSparkline";
+import { useCountUp } from "@/hooks/use-count-up";
 import { cn } from "@/lib/utils";
 
 export type StatCardTone = "default" | "success" | "warning" | "destructive";
@@ -11,6 +12,14 @@ const TONE: Record<StatCardTone, string> = {
   success: "text-success",
   warning: "text-warning",
   destructive: "text-destructive",
+};
+
+/** Só números inteiros escritos como texto são contados; o resto aparece como veio. */
+const comoNumero = (v: React.ReactNode): number | null => {
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  if (typeof v !== "string") return null;
+  const limpo = v.trim();
+  return /^\d{1,9}$/.test(limpo) ? Number(limpo) : null;
 };
 
 const ICON_TONE: Record<StatCardTone, string> = {
@@ -52,7 +61,9 @@ export const StatCard = ({
   className?: string;
 }) => {
   const empty = value === null || value === undefined || value === "";
-  const shown = empty ? "\u2014" : value;
+  const alvoContagem = empty ? null : comoNumero(value);
+  const contado = useCountUp(alvoContagem ?? 0);
+  const shown = empty ? "\u2014" : alvoContagem === null ? value : contado;
   const tip = empty ? undefined : (hint ?? change);
   const number = cn(
     "text-2xl leading-[30px] font-semibold tabular-nums",

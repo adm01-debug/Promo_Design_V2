@@ -10,10 +10,7 @@ interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
   ({ className, containerClassName, ...props }, ref) => (
     <div
-      className={cn(
-        "relative w-full overflow-auto max-h-[calc(100dvh-12rem)]",
-        containerClassName,
-      )}
+      className={cn("relative w-full overflow-auto max-h-[calc(100dvh-12rem)]", containerClassName)}
     >
       <table ref={ref} className={cn("w-full caption-bottom text-sm", className)} {...props} />
     </div>
