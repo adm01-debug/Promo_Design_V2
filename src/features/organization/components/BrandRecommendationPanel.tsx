@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Sparkles, TrendingUp, Users, Target, Download } from "lucide-react";
+import { Sparkles, TrendingUp, Users, Target } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { downloadCsv } from "@/features/audit/lib/audit-csv";
@@ -106,18 +106,6 @@ export function BrandRecommendationPanel() {
                 </Button>
               ))}
             </div>
-            <Button
-              type="button"
-              size="xs"
-              variant="outline"
-
-              onClick={handleExportCsv}
-              disabled={daily.length === 0}
-              aria-label="Exportar CSV das aplicações por dia"
-            >
-              <Download className=" h-4.5 w-4.5" />
-              CSV
-            </Button>
             <Badge variant="outline" className="text-caption font-mono">
               {data?.window_days ?? days}d
             </Badge>

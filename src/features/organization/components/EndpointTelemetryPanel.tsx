@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Activity,
-  Download,
   ShieldCheck,
   ShieldAlert,
   TrendingUp,
@@ -159,15 +158,6 @@ export function EndpointTelemetryPanel() {
               {p}d
             </Button>
           ))}
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={handleExportCsv}
-            disabled={endpoints.length === 0}
-            aria-label="Exportar telemetria em CSV"
-          >
-            <Download className="h-4 w-4 shrink-0" />
-          </Button>
         </div>
       </CardHeader>
 

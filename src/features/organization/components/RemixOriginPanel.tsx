@@ -10,7 +10,6 @@ import {
   Legend,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
@@ -19,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Clapperboard, Download } from "lucide-react";
+import { Clapperboard } from "lucide-react";
 import { downloadCsv } from "@/features/audit/lib/audit-csv";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useRemixOriginTimeseries } from "@/features/video/hooks/use-remix-origin-timeseries";
@@ -89,16 +88,6 @@ export function RemixOriginPanel() {
               ))}
             </SelectContent>
           </Select>
-          <Button
-            size="xs"
-            variant="outline"
-
-            onClick={handleExportCsv}
-            disabled={!popularity || popularity.items.length === 0}
-          >
-            <Download className=" h-4.5 w-4.5" aria-hidden="true" />
-            CSV
-          </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">

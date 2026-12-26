@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Activity, RefreshCcw, Download } from "lucide-react";
+import { Activity, RefreshCcw } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
@@ -135,15 +135,6 @@ export function MaintenanceDurationPanel() {
               <SelectItem value="90">Últimos 90 dias</SelectItem>
             </SelectContent>
           </Select>
-          <Button
-            variant="outline"
-            size="xs"
-            onClick={exportCsv}
-            className="gap-2"
-            title="Exporta até 1000 execuções recentes"
-          >
-            <Download className="h-4 w-4 shrink-0" /> CSV
-          </Button>
           <Button
             variant="ghost"
             size="icon"

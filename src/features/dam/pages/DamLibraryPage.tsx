@@ -161,11 +161,8 @@ export default function DamLibraryPage() {
           onOpenReset={() => setResetOpen(true)}
           quickPreview={quickPreview}
           assets={assets}
-          clients={clients}
-          total={total}
           ocrFilteredOut={0}
           debouncedSearch={debouncedSearch}
-          organizationId={currentOrgId}
         />
 
         <div className="flex flex-wrap gap-3 items-center">
