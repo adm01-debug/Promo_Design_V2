@@ -182,6 +182,8 @@ jobs:
         image: supabase/postgres:17.6.1.171
         env:
           POSTGRES_PASSWORD: postgres
+          # o entrypoint da imagem le POSTGRES_DB para o banco inicial
+          POSTGRES_DB: migval
         ports:
           - 5432:5432
         # pg_cron e pg_net precisam nascer em shared_preload_libraries (so
@@ -201,11 +203,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Criar banco de validacao
-        run: |
-          docker exec ${{ job.services.postgres.id }} \
-            createdb -U supabase_admin -h /var/run/postgresql migval
 
       - name: Aplicar stub da plataforma + todas as migrations
         run: |
