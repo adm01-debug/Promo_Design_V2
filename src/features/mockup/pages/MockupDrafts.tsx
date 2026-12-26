@@ -64,9 +64,7 @@ const MockupDrafts = () => {
     <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
-<PageTitle>
-            Rascunhos
-          </PageTitle>
+          <PageTitle>Rascunhos</PageTitle>
           <p className="text-sm text-muted-foreground">
             {isError && drafts.length === 0
               ? "—"

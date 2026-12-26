@@ -83,108 +83,108 @@ function DiagnosticsPanel() {
           clear();
         }}
       />
-    <section className="bg-card rounded-xl border border-border p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div className="flex items-center gap-2">
-          <Bug className="w-4 h-4 text-primary" />
-          <h2 className="text-section font-semibold text-foreground">Diagnóstico</h2>
-          <Badge variant="secondary" className="text-xs">
-            {entries.length}
-          </Badge>
+      <section className="bg-card rounded-xl border border-border p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <Bug className="w-4 h-4 text-primary" />
+            <h2 className="text-section font-semibold text-foreground">Diagnóstico</h2>
+            <Badge variant="secondary" className="text-xs">
+              {entries.length}
+            </Badge>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                ErrorLogger.error("Erro de teste manual", new Error("fake-error-diagnostico"), {
+                  source: "DiagnosticsPanel",
+                });
+                refresh();
+              }}
+              className="text-xs text-warning"
+            >
+              🧪 Testar
+            </Button>
+            <Button variant="ghost" size="sm" onClick={refresh} className="text-xs">
+              Atualizar
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={exportJson}
+              disabled={entries.length === 0}
+              className="text-xs"
+            >
+              <Download className="w-4 h-4 " /> JSON
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setConfirmarLimpeza(true)}
+              disabled={entries.length === 0}
+              className="text-xs text-destructive"
+            >
+              <Trash2 className="w-4 h-4 " /> Limpar
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              ErrorLogger.error("Erro de teste manual", new Error("fake-error-diagnostico"), {
-                source: "DiagnosticsPanel",
-              });
-              refresh();
-            }}
-            className="text-xs text-warning"
-          >
-            🧪 Testar
-          </Button>
-          <Button variant="ghost" size="sm" onClick={refresh} className="text-xs">
-            Atualizar
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={exportJson}
-            disabled={entries.length === 0}
-            className="text-xs"
-          >
-            <Download className="w-4 h-4 " /> JSON
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setConfirmarLimpeza(true)}
-            disabled={entries.length === 0}
-            className="text-xs text-destructive"
-          >
-            <Trash2 className="w-4 h-4 " /> Limpar
-          </Button>
-        </div>
-      </div>
 
-      {entries.length === 0 ? (
-        <p className="text-xs text-muted-foreground text-center py-6">
-          Nenhum erro capturado — tudo funcionando! 🎉
-        </p>
-      ) : (
-        <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
-          {[...entries].reverse().map((e, i) => {
-            const key = `${e.timestamp}-${i}`;
-            const isOpen = expanded === key;
-            return (
-              <Button
-                key={key}
-                variant="outline"
-                onClick={() => setExpanded(isOpen ? null : key)}
-                aria-expanded={isOpen}
-                className="h-auto w-full justify-start p-3 text-left font-normal"
-              >
-                <div className="flex items-center gap-2">
-                  <Badge className={`text-caption uppercase ${levelColor[e.level] ?? ""}`}>
-                    {e.level}
-                  </Badge>
-                  <span className="text-xs text-foreground truncate w-0 flex-1">{e.message}</span>
-                  <span className="text-caption text-muted-foreground whitespace-nowrap">
-                    {new Date(e.timestamp).toLocaleTimeString("pt-BR")}
-                  </span>
-                  {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-muted-foreground" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-muted-foreground" />
-                  )}
-                </div>
-                {isOpen && (
-                  <div className="mt-2 space-y-1 text-caption text-muted-foreground">
-                    <p>
-                      <strong className="text-foreground">URL:</strong> {e.url}
-                    </p>
-                    {e.context && (
-                      <p>
-                        <strong className="text-foreground">Contexto:</strong>{" "}
-                        {JSON.stringify(e.context)}
-                      </p>
-                    )}
-                    {e.stack && (
-                      <pre className="mt-1 p-2 rounded bg-muted text-caption overflow-x-auto whitespace-pre-wrap break-all">
-                        {e.stack}
-                      </pre>
+        {entries.length === 0 ? (
+          <p className="text-xs text-muted-foreground text-center py-6">
+            Nenhum erro capturado — tudo funcionando! 🎉
+          </p>
+        ) : (
+          <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
+            {[...entries].reverse().map((e, i) => {
+              const key = `${e.timestamp}-${i}`;
+              const isOpen = expanded === key;
+              return (
+                <Button
+                  key={key}
+                  variant="outline"
+                  onClick={() => setExpanded(isOpen ? null : key)}
+                  aria-expanded={isOpen}
+                  className="h-auto w-full justify-start p-3 text-left font-normal"
+                >
+                  <div className="flex items-center gap-2">
+                    <Badge className={`text-caption uppercase ${levelColor[e.level] ?? ""}`}>
+                      {e.level}
+                    </Badge>
+                    <span className="text-xs text-foreground truncate w-0 flex-1">{e.message}</span>
+                    <span className="text-caption text-muted-foreground whitespace-nowrap">
+                      {new Date(e.timestamp).toLocaleTimeString("pt-BR")}
+                    </span>
+                    {isOpen ? (
+                      <ChevronUp className="w-4 h-4 text-muted-foreground" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-muted-foreground" />
                     )}
                   </div>
-                )}
-              </Button>
-            );
-          })}
-        </div>
-      )}
-    </section>
+                  {isOpen && (
+                    <div className="mt-2 space-y-1 text-caption text-muted-foreground">
+                      <p>
+                        <strong className="text-foreground">URL:</strong> {e.url}
+                      </p>
+                      {e.context && (
+                        <p>
+                          <strong className="text-foreground">Contexto:</strong>{" "}
+                          {JSON.stringify(e.context)}
+                        </p>
+                      )}
+                      {e.stack && (
+                        <pre className="mt-1 p-2 rounded bg-muted text-caption overflow-x-auto whitespace-pre-wrap break-all">
+                          {e.stack}
+                        </pre>
+                      )}
+                    </div>
+                  )}
+                </Button>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </>
   );
 }
@@ -376,10 +376,7 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction
-                variant="destructive"
-                onClick={() => unenroll.mutate()}
-              >
+              <AlertDialogAction variant="destructive" onClick={() => unenroll.mutate()}>
                 Desativar
               </AlertDialogAction>
             </AlertDialogFooter>
@@ -397,9 +394,7 @@ const Settings = () => {
   return (
     <div className="bg-background">
       <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-6 py-4">
-<PageTitle>
-          Configurações
-        </PageTitle>
+        <PageTitle>Configurações</PageTitle>
         <p className="text-xs text-muted-foreground">Preferências do Promo Design</p>
       </div>
 
