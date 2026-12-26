@@ -407,7 +407,7 @@ const Settings = () => {
 
   return (
     <div className="bg-background">
-      <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-6 py-4">
+      <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-sm border-b border-border px-6 py-4">
         <PageTitle>Configurações</PageTitle>
         <p className="text-xs text-muted-foreground">Preferências do Promo Design</p>
       </div>

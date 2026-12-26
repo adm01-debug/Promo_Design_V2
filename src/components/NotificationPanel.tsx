@@ -325,7 +325,7 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
                     size="xs"
                     onClick={() => void fetchNextPage()}
                     disabled={isFetchingNextPage}
-                    className="inline-flex items-center gap-2 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
+                    className="inline-flex items-center gap-2 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
                     aria-label="Carregar mais notificações"
                   >
                     {isFetchingNextPage ? (

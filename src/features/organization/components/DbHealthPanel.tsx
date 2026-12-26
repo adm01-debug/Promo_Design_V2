@@ -166,6 +166,8 @@ export function DbHealthPanel() {
               <div
                 className={`text-sm font-mono font-semibold mt-0.5 ${h.deadlocks > 0 ? "text-warning" : ""}`}
               >
+                {h.deadlocks > 0 && <AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden />}
+                <span className="sr-only">{h.deadlocks > 0 ? "Fora do limite: " : ""}</span>
                 {h.deadlocks.toLocaleString("pt-BR")}
               </div>
               <div className="text-caption text-muted-foreground mt-0.5">acumulado desde boot</div>
@@ -178,6 +180,10 @@ export function DbHealthPanel() {
               <div
                 className={`text-sm font-mono font-semibold mt-0.5 ${rollbackPct > 5 ? "text-warning" : ""}`}
               >
+                {rollbackPct > 5 && (
+                  <AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden />
+                )}
+                <span className="sr-only">{rollbackPct > 5 ? "Fora do limite: " : ""}</span>
                 {h.xact_rollback.toLocaleString("pt-BR")}
               </div>
               <div className="text-caption text-muted-foreground mt-0.5">

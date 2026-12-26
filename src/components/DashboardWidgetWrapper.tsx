@@ -41,7 +41,7 @@ const DashboardWidgetWrapper = ({ id, children, isEditing }: DashboardWidgetWrap
       )}
       <div
         className={`transition-[transform,opacity] ${
-          isEditing ? "ring-1 ring-dashed ring-border rounded-xl pl-6 hover:ring-primary/30" : ""
+          isEditing ? "border border-dashed border-border rounded-xl pl-6 hover:border-primary/30" : ""
         } ${isDragging ? "opacity-50 scale-[0.98]" : ""}`}
       >
         {children}

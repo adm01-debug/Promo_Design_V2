@@ -37,7 +37,7 @@ const AuthLeftPanel = () => (
     <div className="absolute inset-0 pointer-events-none">
       <div className="absolute top-1/4 -left-20 w-96 h-96 rounded-full bg-primary/5 blur-[120px]" />
       <div className="absolute bottom-1/4 right-0 w-72 h-72 rounded-full bg-secondary/5 blur-[100px]" />
-      <div className="absolute top-2/3 left-1/3 w-64 h-64 rounded-full bg-accent/3 blur-[100px]" />
+      <div className="absolute top-2/3 left-1/3 w-64 h-64 rounded-full bg-accent/5 blur-[100px]" />
     </div>
     <motion.div
       initial={{ opacity: 0, y: -10 }}
