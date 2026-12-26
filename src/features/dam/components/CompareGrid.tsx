@@ -277,7 +277,7 @@ export function CompareGrid({ assets, onRemove }: Props) {
           ⌫ remove
         </span>
         <Button variant="ghost" size="xs" onClick={reset} className="gap-1">
-          <RotateCcw className="w-4.5 h-4.5" /> Reset
+          <RotateCcw className="w-4.5 h-4.5" /> Restaurar zoom
         </Button>
         <Button
           variant={mode === "fit" ? "default" : "ghost"}

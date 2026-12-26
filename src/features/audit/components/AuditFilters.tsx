@@ -254,7 +254,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
         </div>
 
         <CollapsibleContent className="flex flex-wrap gap-2 pt-2">
-          {/* Record ID search */}
+          {/* Busca por ID do registro */}
           <Input
             id="audit-record-id-input"
             aria-label="ID do registro"

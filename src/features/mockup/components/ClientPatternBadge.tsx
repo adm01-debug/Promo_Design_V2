@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { DesignRecommendation } from "@/features/mockup/hooks/use-client-design-recommendation";
 import { formatNumberBr } from "@/lib/format";
+import { blendModeLabel } from "@/features/mockup/hooks/use-mockup-editor-types";
 
 export interface ClientPatternBadgeProps {
   recommendation: DesignRecommendation | undefined;
@@ -48,13 +49,13 @@ export function ClientPatternBadge({
       <ul className="space-y-0.5 text-caption text-muted-foreground">
         {recommendation.placement && (
           <li>
-            Placement: {formatNumberBr(recommendation.placement.x * 100)}% ×{" "}
+            Posição: {formatNumberBr(recommendation.placement.x * 100)}% ×{" "}
             {formatNumberBr(recommendation.placement.y * 100)}% · escala{" "}
             {formatNumberBr(recommendation.placement.scale, 2)}
           </li>
         )}
         {recommendation.suggestedBlendMode && (
-          <li>Blend preferido: {recommendation.suggestedBlendMode}</li>
+          <li>Mistura sugerida: {blendModeLabel(recommendation.suggestedBlendMode)}</li>
         )}
         {recommendation.suggestedSurfaceType && (
           <li>Superfície comum: {recommendation.suggestedSurfaceType}</li>

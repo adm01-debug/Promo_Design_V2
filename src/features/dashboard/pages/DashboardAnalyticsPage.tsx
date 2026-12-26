@@ -79,7 +79,7 @@ const DashboardAnalyticsPage = () => {
       label: "Custo total do mês",
       value: currency(data.totalCost),
       suffix: "",
-      hint: "Soma de cost_estimate",
+      hint: "custo estimado acumulado",
       icon: Coins,
     },
     {
@@ -90,10 +90,10 @@ const DashboardAnalyticsPage = () => {
       icon: Zap,
     },
     {
-      label: "Tokens (in/out)",
+      label: "Tokens (entrada/saída)",
       value: compact(data.totalTokensIn + data.totalTokensOut),
       suffix: "",
-      hint: `${compact(data.totalTokensIn)} in · ${compact(data.totalTokensOut)} out`,
+      hint: `${compact(data.totalTokensIn)} entrada · ${compact(data.totalTokensOut)} saída`,
       icon: Layers,
     },
     {
@@ -163,7 +163,7 @@ const DashboardAnalyticsPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>Top features</CardTitle>
+            <CardTitle>Recursos mais usados</CardTitle>
             <CardDescription>Maior custo acumulado no mês.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">

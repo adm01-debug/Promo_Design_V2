@@ -180,6 +180,7 @@ const VideoCinema = () => {
                 presetLabel: selectedPreset.label,
                 lighting,
                 lightingLabel: ls?.label || lighting,
+                lightingNome: ls?.nome,
                 letterbox,
                 grain,
                 filters: { temperature, contrast, saturation, brightness, vignette },
@@ -422,7 +423,7 @@ const VideoCinema = () => {
                     <span className="text-lg">{setup.emoji}</span>
                     <div className="min-w-0">
                       <span className="text-caption font-semibold text-foreground line-clamp-2">
-                        {setup.label}
+                        {setup.nome ?? setup.label}
                       </span>
                       <span
                         className="text-caption text-muted-foreground block line-clamp-2"

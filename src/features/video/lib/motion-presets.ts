@@ -223,7 +223,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   // ── Ambiente ──────────────────────────────────────────────
   {
     id: "golden-hour",
-    label: "Golden Hour",
+    label: "Hora dourada",
     description: "Luz quente de fim de tarde",
     group: "ambiente",
     icon: Sun,

@@ -4,6 +4,14 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ScanText, Eraser } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 
+const OCR_STATUS_LABEL: Record<string, string> = {
+  none: "não extraído",
+  pending: "processando",
+  processing: "processando",
+  done: "extraído",
+  failed: "falhou",
+};
+
 interface Props {
   ocrText: string | null;
   ocrStatus: string;
@@ -52,9 +60,9 @@ export function AssetDetailOcrSection({
                   ? "destructive"
                   : "secondary"
             }
-            className="text-caption capitalize"
+            className="text-caption"
           >
-            {ocrStatus === "none" ? "não extraído" : ocrStatus}
+            {OCR_STATUS_LABEL[ocrStatus] ?? ocrStatus}
           </Badge>
         </div>
         {canEdit && (

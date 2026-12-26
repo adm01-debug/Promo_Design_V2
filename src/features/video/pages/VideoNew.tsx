@@ -475,7 +475,7 @@ const VideoNew = () => {
                 {cinema.presetLabel}
               </span>
               <span className="px-2 .5 rounded-full bg-accent/10 text-foreground font-medium">
-                {cinema.lightingLabel}
+                {cinema.lightingNome ?? cinema.lightingLabel}
               </span>
               {cinema.letterbox && (
                 <span className="text-caption text-muted-foreground">Letterbox</span>
@@ -883,7 +883,7 @@ const VideoNew = () => {
                     </div>
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-floating">
                       <span className="text-muted-foreground bg-surface-1/80 px-2 .5 rounded">
-                        {creationMode === "template" ? selectedTemplateMeta?.name : "IA Gen"}
+                        {creationMode === "template" ? selectedTemplateMeta?.name : "Gerado por IA"}
                       </span>
                       <span className="text-primary bg-surface-1/80 px-2 .5 rounded">PREVIEW</span>
                     </div>
