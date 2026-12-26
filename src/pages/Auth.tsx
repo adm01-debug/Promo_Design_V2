@@ -194,7 +194,7 @@ const Auth = () => {
                               type="button"
                               variant="link"
                               onClick={() => setMode("forgot")}
-                              className="h-auto p-0 text-xs"
+                              className="h-auto p-0 text-sm min-h-6 py-1 -my-1"
                             >
                               Esqueceu a senha?
                             </Button>
@@ -215,7 +215,7 @@ const Auth = () => {
                               setFormError("");
                             }}
                             onBlur={() => setTouched((t) => ({ ...t, password: true }))}
-                            className={`pl-10 pr-10 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${passwordError ? "border-destructive" : ""}`}
+                            className={`pl-10 pr-12 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${passwordError ? "border-destructive" : ""}`}
                             required
                             minLength={10}
                             autoComplete="current-password"
@@ -229,7 +229,7 @@ const Auth = () => {
                             size="icon-sm"
                             onClick={() => setShowPassword(!showPassword)}
                             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                            className="absolute inset-y-0 right-0 my-auto flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground"
                           >
                             {showPassword ? (
                               <EyeOff className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -257,7 +257,7 @@ const Auth = () => {
                       <div className="flex-1">
                         <Label
                           htmlFor="remember-device"
-                          className="text-sm font-normal leading-tight cursor-pointer"
+                          className="text-sm font-normal leading-tight cursor-pointer py-2"
                         >
                           Lembrar neste dispositivo
                         </Label>
