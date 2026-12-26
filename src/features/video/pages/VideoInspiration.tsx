@@ -41,6 +41,7 @@ import {
 import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
 import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const CATEGORIES: (InspirationCategory | "all")[] = [
   "all",
@@ -155,11 +156,16 @@ const isSortMode = (value: unknown): value is SortMode =>
 const isClientPref = (value: unknown): value is string | null =>
   value === null || typeof value === "string";
 
+const FILTROS_DA_INSPIRACAO = { q: "", cat: "all" };
+
 const VideoInspiration = () => {
   const navigate = useNavigate();
   const { currentOrgId } = useOrganizations();
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<InspirationCategory | "all">("all");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_INSPIRACAO);
+  const search = filtros.q;
+  const category = (filtros.cat || "all") as InspirationCategory | "all";
+  const setSearch = (v: string) => mudarFiltros({ q: v });
+  const setCategory = (v: InspirationCategory | "all") => mudarFiltros({ cat: v });
   const [sort, setSort] = usePersistedPreference<SortMode>(
     "video.inspiration.sort",
     "curated",

@@ -18,13 +18,20 @@ import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const PAGE_SIZE = 24;
 
+const FILTROS_DA_LIXEIRA = { q: "", page: "1" };
+
 export default function DamTrashPage() {
   const { currentOrgId, can } = useOrganizations();
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_LIXEIRA);
+  const search = filtros.q;
+  const page = Math.max(1, Number(filtros.page) || 1);
+  // Mudar a busca volta para a primeira pagina
+  const setSearch = (v: string) => mudarFiltros({ q: v, page: "1" });
+  const setPage = (p: number) => mudarFiltros({ page: String(p) });
   const askConfirm = useConfirm();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [detail, setDetail] = useState<Asset | null>(null);

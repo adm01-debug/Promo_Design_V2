@@ -21,6 +21,7 @@ import { mensagemErro } from "@/lib/mensagem-erro";
 import { Skeleton } from "@/components/ui/skeleton";
 import ErrorState from "@/components/ErrorState";
 import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const TRAIT_OPTIONS = [
   "Sorridente",
@@ -57,6 +58,8 @@ const OUTFIT_OPTIONS = [
   "Uniforme de marca",
 ];
 
+const FILTROS_DE_PERSONAGENS = { q: "" };
+
 const CharacterStudio = () => {
   const navigate = useNavigate();
   const {
@@ -70,7 +73,9 @@ const CharacterStudio = () => {
   } = useCharacterProfiles();
   const [selectedChar, setSelectedChar] = useState<CharacterProfile | null>(null);
   const [isCreating, setIsCreating] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_PERSONAGENS);
+  const searchTerm = filtros.q;
+  const setSearchTerm = (v: string) => mudarFiltros({ q: v });
   const [aExcluir, setAExcluir] = useState<string | null>(null);
   const personagemAlvo = characters.find((c) => c.id === aExcluir);
   const [newName, setNewName] = useState("");
