@@ -71,10 +71,7 @@ function diffFilters(a: SavedFiltersPayload, b: SavedFiltersPayload): string[] {
 export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const { currentOrgId } = useOrganizations();
   const { user } = useAuth();
-  const { items, isLoading, create, update, remove } = useSavedSearches(
-    currentOrgId,
-    user?.id ?? null,
-  );
+  const { items, isLoading, create, update } = useSavedSearches(currentOrgId, user?.id ?? null);
 
   const [saveOpen, setSaveOpen] = useState(false);
   const [name, setName] = useState("");

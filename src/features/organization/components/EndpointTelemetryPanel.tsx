@@ -13,7 +13,6 @@ import {
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
-import { downloadCsv } from "@/features/audit/lib/audit-csv";
 import { usePersistedPreference } from "@/hooks/use-persisted-preference";
 import {
   useEndpointTelemetry,
@@ -89,6 +88,7 @@ export function EndpointTelemetryPanel() {
   const { data, isLoading } = useEndpointTelemetry(days);
   const { comparison } = useEndpointTelemetryComparison(days);
 
+  /* Exportação de lista sai da tela (regra do dono). Função preservada para uso interno.
   function handleExportCsv() {
     const rows = data?.endpoints ?? [];
     const csv = [
@@ -111,6 +111,7 @@ export function EndpointTelemetryPanel() {
     downloadCsv(`telemetria-endpoints-${days}d.csv`, csv);
   }
 
+  */
   if (isLoading) {
     return (
       <Card>

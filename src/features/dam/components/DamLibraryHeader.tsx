@@ -44,7 +44,7 @@ export function DamLibraryHeader({
   quickPreview,
   assets,
   debouncedSearch,
-}: Props {
+}: Props) {
   const {
     state,
     setSort,

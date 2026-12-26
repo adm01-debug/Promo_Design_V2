@@ -13,7 +13,6 @@ import {
 import { Sparkles, TrendingUp, Users, Target } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { downloadCsv } from "@/features/audit/lib/audit-csv";
 import { useBrandRecommendationStats } from "../hooks/use-brand-recommendation-stats";
 import { useClients } from "@/features/clients/hooks/use-clients";
 import { useOrganizations } from "@/hooks/use-organization";
@@ -37,6 +36,7 @@ export function BrandRecommendationPanel() {
     clientId === "__all__" ? null : clientId,
   );
 
+  /* Exportação de lista sai da tela (regra do dono). Função preservada para uso interno.
   function handleExportCsv() {
     const rows = data?.daily ?? [];
     const header = "Dia,Aplicacoes,ConfiancaMedia";
@@ -47,6 +47,7 @@ export function BrandRecommendationPanel() {
     downloadCsv(`recomendacoes-marca-${days}d.csv`, csv);
   }
 
+  */
   if (isLoading) {
     return (
       <Card>

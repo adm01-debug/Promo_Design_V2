@@ -52,8 +52,6 @@ import {
   getNextStatuses,
   type OsStatus,
   type StoredServiceOrder,
-  generateBatchPdf,
-  getLogoDataUrl,
 } from "@/features/service-orders";
 import { toast } from "sonner";
 import { formatDateBr, formatNumberBr } from "@/lib/format";

@@ -19,25 +19,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Clapperboard } from "lucide-react";
-import { downloadCsv } from "@/features/audit/lib/audit-csv";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useRemixOriginTimeseries } from "@/features/video/hooks/use-remix-origin-timeseries";
-import { useRemixPopularity } from "@/features/video/hooks/use-remix-popularity";
 import { chartLegend, chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const PERIODS = [7, 30, 90] as const;
-
-/** Escapa campos para CSV (RFC 4180) — nomes de receita podem conter vírgula. */
-const csvCell = (value: string | number): string => {
-  const text = String(value);
-  return /[",\n]/.test(text) ? `"${text.split('"').join('""')}"` : text;
-};
 
 export function RemixOriginPanel() {
   const { currentOrgId } = useOrganizations();
   const [days, setDays] = useState<number>(30);
   const { data, isLoading } = useRemixOriginTimeseries(currentOrgId ?? null, days);
-  const { data: popularity } = useRemixPopularity(currentOrgId ?? null, days);
 
   const chartData = useMemo(
     () =>
@@ -50,6 +41,7 @@ export function RemixOriginPanel() {
     [data],
   );
 
+  /* Exportação de lista sai da tela (regra do dono). Função preservada para uso interno.
   function handleExportCsv() {
     const header = "Receita,Remixes,UsuariosUnicos,Feed,Sugestao,Link,UltimoUso";
     const rows = (popularity?.items ?? []).map((item) =>
@@ -66,6 +58,7 @@ export function RemixOriginPanel() {
     downloadCsv(`remixes-por-origem-${days}d.csv`, [header, ...rows].join("\n"));
   }
 
+  */
   const totals = data?.totals;
 
   return (
