@@ -3,6 +3,7 @@ import { Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";
 import { MOCKUP_TEMPLATES } from "@/features/mockup/hooks/use-mockup-editor";
+import { SHAPE_LABEL } from "../lib/shape-labels";
 
 interface MockupAreaStepProps {
   selectedProduct: DbProduct;
@@ -132,7 +133,7 @@ const MockupAreaStep = ({
               />
               <h3 className="text-sm font-semibold text-foreground">{area.location_name}</h3>
               <p className="text-xs text-muted-foreground mt-1">
-                {area.max_width}×{area.max_height}cm · {area.shape}
+                {area.max_width}×{area.max_height}cm · {SHAPE_LABEL[area.shape] ?? area.shape}
                 {area.is_curved && " · Curvo"}
               </p>
               {area.tecnica_nome && (

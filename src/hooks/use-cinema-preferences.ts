@@ -5,6 +5,8 @@ export interface CinemaPreferences {
   presetLabel: string;
   lighting: string;
   lightingLabel: string;
+  /** Nome em português da luz, exibido na tela; `lightingLabel` vai para o prompt. */
+  lightingNome?: string;
   letterbox: boolean;
   grain: boolean;
   filters: {

@@ -49,6 +49,7 @@ import { useAuditExport } from "../hooks/use-audit-export";
 import { Spinner } from "@/components/ui/spinner";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { actionLabel, tableLabel } from "../lib/audit-labels";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -380,9 +381,13 @@ const AuditLogPage = () => {
                       </TableCell>
                       <TableCell className="font-mono text-xs">{userLabel(e.user_id)}</TableCell>
                       <TableCell>
-                        <Badge variant={ACTION_VARIANT[e.action]}>{e.action}</Badge>
+                        <Badge variant={ACTION_VARIANT[e.action]} title={e.action}>
+                          {actionLabel(e.action)}
+                        </Badge>
                       </TableCell>
-                      <TableCell className="font-mono text-xs">{e.table_name}</TableCell>
+                      <TableCell className="text-xs" title={e.table_name}>
+                        {tableLabel(e.table_name)}
+                      </TableCell>
                       <TableCell>
                         {e.record_id ? (
                           <Button

@@ -22,6 +22,7 @@ import {
 import type { AuditAction } from "../hooks/use-audit-log";
 import { cn } from "@/lib/utils";
 import { FilterChip } from "@/components/FilterChip";
+import { actionLabel, tableLabel } from "../lib/audit-labels";
 
 export interface AuditFilterState {
   from?: Date;
@@ -176,7 +177,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
                   checked={state.actions.includes(a)}
                   onCheckedChange={() => toggleAction(a)}
                 >
-                  {a}
+                  {actionLabel(a)}
                 </DropdownMenuCheckboxItem>
               ))}
             </DropdownMenuContent>
@@ -195,8 +196,8 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
             <SelectContent>
               <SelectItem value={SENTINEL_ALL}>Todas as tabelas</SelectItem>
               {tables.map((t) => (
-                <SelectItem key={t} value={t} className="font-mono text-xs">
-                  {t}
+                <SelectItem key={t} value={t} className="text-xs" title={t}>
+                  {tableLabel(t)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -253,7 +254,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
         </div>
 
         <CollapsibleContent className="flex flex-wrap gap-2 pt-2">
-          {/* Record ID search */}
+          {/* Busca por ID do registro */}
           <Input
             id="audit-record-id-input"
             aria-label="ID do registro"
@@ -286,16 +287,16 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
             value={state.ipQuery}
             onChange={(e) => onChange({ ...state, ipQuery: e.target.value })}
             className="h-9 w-[220px]"
-            aria-label="IP address contém"
+            aria-label="Endereço IP contém"
           />
 
           {/* User agent */}
           <Input
-            placeholder="User agent (ex: Chrome)"
+            placeholder="Navegador (ex: Chrome)"
             value={state.userAgentQuery}
             onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
             className="h-9 w-[220px]"
-            aria-label="User agent contém"
+            aria-label="Navegador contém"
           />
         </CollapsibleContent>
       </Collapsible>
@@ -325,15 +326,15 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
             >{`Até: ${format(state.to, "dd/MM/yyyy")}`}</FilterChip>
           )}
           {state.actions.map((a) => (
-            <FilterChip onRemove={() => toggleAction(a)} removeLabel={`Remover ${a}`}>
-              {a}
+            <FilterChip onRemove={() => toggleAction(a)} removeLabel={`Remover ${actionLabel(a)}`}>
+              {actionLabel(a)}
             </FilterChip>
           ))}
           {state.tableName && (
             <FilterChip
               onRemove={() => onChange({ ...state, tableName: undefined })}
               removeLabel={"Remover filtro aplicado"}
-            >{`Tabela: ${state.tableName}`}</FilterChip>
+            >{`Tabela: ${tableLabel(state.tableName)}`}</FilterChip>
           )}
           {state.userId && (
             <FilterChip

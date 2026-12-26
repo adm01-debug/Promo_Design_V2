@@ -32,6 +32,7 @@ import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { SHAPE_LABEL } from "../lib/shape-labels";
 
 interface MockupRightPanelProps {
   selectedProduct: DbProduct;
@@ -336,7 +337,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           Aparência
         </h2>
         <div className="space-y-3">
-          <FormField id="mockup-blend-mode" label="Blend Mode">
+          <FormField id="mockup-blend-mode" label="Modo de mistura">
             <div id="mockup-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <Button
@@ -505,7 +506,8 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <div className="mt-2 bg-muted rounded-md p-2 text-xs">
           <span className="text-muted-foreground block text-caption">Formato</span>
           <span className="text-foreground ">
-            {selectedArea.shape} {selectedArea.is_curved ? "(curvo)" : ""}
+            {SHAPE_LABEL[selectedArea.shape] ?? selectedArea.shape}{" "}
+            {selectedArea.is_curved ? "(curvo)" : ""}
           </span>
         </div>
       </div>
@@ -517,13 +519,13 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         </h2>
         <div className="space-y-1 text-caption text-muted-foreground">
           <div className="flex justify-between">
-            <span>Undo / Redo</span>
+            <span>Desfazer / Refazer</span>
             <span className="font-mono">
               {tecla}+Z / {tecla}+Y
             </span>
           </div>
           <div className="flex justify-between">
-            <span>Grid</span>
+            <span>Grade</span>
             <span className="font-mono">G</span>
           </div>
           <div className="flex justify-between">
@@ -536,7 +538,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
           </div>
           <div className="flex justify-between">
             <span>Excluir logo</span>
-            <span className="font-mono">Del</span>
+            <span className="font-mono">Delete</span>
           </div>
         </div>
       </div>
