@@ -1,8 +1,8 @@
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigationType, useNavigate } from "react-router-dom";
 import AppSidebar from "./AppSidebar";
 
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useRef } from "react";
 import { Menu } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import Breadcrumbs from "./Breadcrumbs";
@@ -14,6 +14,11 @@ import OnboardingTour from "./OnboardingTour";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useServiceOrderRealtime } from "@/features/service-orders";
+import { montarTrilha } from "./nav-items";
+import { usePageTitle } from "@/hooks/use-page-title";
+
+// Telas que batizam a aba sozinhas, com o registro aberto
+const TELAS_COM_TITULO_PROPRIO = [/^\/mockup\/service-order$/, /^\/clients\/[^/]+\/brand(\/history)?$/];
 
 const AppLayout = () => {
   useServiceOrderRealtime();
@@ -32,6 +37,52 @@ const AppLayout = () => {
   const navigate = useNavigate();
   const touchStartRef = useRef<number | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navType = useNavigationType();
+  const rolagemRef = useRef(new Map<string, number>());
+  const chaveSaindoRef = useRef(location.key);
+  const primeiraMontagemRef = useRef(true);
+
+  // Tela nova abre no topo e leva o foco ao conteudo; voltar do navegador devolve a rolagem
+  useLayoutEffect(() => {
+    const chaveQueSai = chaveSaindoRef.current;
+    const anterior = rolagemRef.current.get(chaveQueSai);
+    chaveSaindoRef.current = location.key;
+
+    let cancelado = false;
+    let quadro = 0;
+
+    if (navType !== "POP") {
+      window.scrollTo(0, 0);
+    } else if (anterior !== undefined) {
+      // A pagina ainda carrega: repete o pedido por ate 1s, ate a altura permitir
+      const inicio = performance.now();
+      const tentar = () => {
+        if (cancelado) return;
+        window.scrollTo(0, anterior);
+        if (Math.abs(window.scrollY - anterior) <= 1 || performance.now() - inicio > 1000) return;
+        quadro = requestAnimationFrame(tentar);
+      };
+      tentar();
+    }
+
+    if (primeiraMontagemRef.current) {
+      primeiraMontagemRef.current = false;
+    } else {
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    }
+
+    return () => {
+      cancelado = true;
+      cancelAnimationFrame(quadro);
+      rolagemRef.current.set(chaveQueSai, window.scrollY);
+    };
+    // So a troca de tela rola e move o foco; mudar o filtro do endereco nao
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  const trilha = montarTrilha(location.pathname);
+  const tituloSozinho = TELAS_COM_TITULO_PROPRIO.some((r) => r.test(location.pathname));
+  usePageTitle(tituloSozinho ? null : (trilha[trilha.length - 1]?.rotulo ?? null));
 
   // Trocar de tela fecha o menu do celular; a busca da URL conta: tocar num alerta já em /audit só muda ela
   useEffect(() => setMobileOpen(false), [location.pathname, location.search]);
@@ -144,7 +195,7 @@ const AppLayout = () => {
             </SheetContent>
           </Sheet>
 
-          <main id="main-content" className="flex-1 min-w-0 pt-14">
+          <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 pt-14 outline-none">
             <AnimatePresence mode="wait">
               <motion.div
                 key={location.pathname}
@@ -164,7 +215,8 @@ const AppLayout = () => {
           <main
             id="main-content"
             data-sidebar={collapsed ? "collapsed" : "open"}
-            className="flex-1 min-w-0 ml-[var(--app-sidebar)] duration-200 transition-[margin]"
+            tabIndex={-1}
+            className="flex-1 min-w-0 ml-[var(--app-sidebar)] duration-200 transition-[margin] outline-none"
           >
             <Breadcrumbs />
 
