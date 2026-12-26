@@ -439,7 +439,7 @@ export default function DamPreviewPage() {
           total={assets.length}
           isLoading={isLoading}
         />
-        <main className="flex-1 min-w-0 relative flex flex-col bg-muted/20 overflow-hidden">
+        <section aria-label="Pré-visualização do arquivo" className="flex-1 min-w-0 relative flex flex-col bg-muted/20 overflow-hidden">
           {compareMode ? (
             <>
               <CompareTopBar
@@ -486,7 +486,7 @@ export default function DamPreviewPage() {
             activeIndex={activeIndex}
             onSelect={(idx: number) => selectAssetAt(idx, { pushHistory: true })}
           />
-        </main>
+        </section>
       </div>
 
       {detailAsset && (

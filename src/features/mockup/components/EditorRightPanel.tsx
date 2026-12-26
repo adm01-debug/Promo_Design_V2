@@ -205,12 +205,12 @@ const EditorRightPanel = () => {
     >
       {/* Product info */}
       <section className="p-4 border-b border-border" aria-labelledby="product-info-title">
-        <h3
+        <h2
           id="product-info-title"
           className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Produto
-        </h3>
+        </h2>
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-lg bg-muted border border-border flex items-center justify-center p-1 shrink-0">
             <img
@@ -248,9 +248,9 @@ const EditorRightPanel = () => {
         className="p-4 border-b border-border space-y-3"
         aria-labelledby="pattern-recommendation-title"
       >
-        <h3 id="pattern-recommendation-title" className="sr-only">
+        <h2 id="pattern-recommendation-title" className="sr-only">
           Cliente e recomendação de padrão de design
-        </h3>
+        </h2>
         <ClientSelector
           organizationId={currentOrgId}
           value={selectedClientId}
@@ -267,24 +267,24 @@ const EditorRightPanel = () => {
       {/* Aderência à identidade da marca (só quando há guidelines do cliente) */}
       {adherence && (
         <section className="p-4 border-b border-border" aria-labelledby="brand-adherence-title">
-          <h3
+          <h2
             id="brand-adherence-title"
             className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
           >
             Aderência à marca
-          </h3>
+          </h2>
           <BrandAdherenceGauge result={adherence} />
         </section>
       )}
 
       {/* Logo */}
       <section className="p-4 border-b border-border" aria-labelledby="logo-section-title">
-        <h3
+        <h2
           id="logo-section-title"
           className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Logo
-        </h3>
+        </h2>
         <input
           ref={fileInputRef}
           type="file"
@@ -548,12 +548,12 @@ const EditorRightPanel = () => {
 
       {/* Appearance */}
       <section className="p-4 border-b border-border" aria-labelledby="appearance-section-title">
-        <h3
+        <h2
           id="appearance-section-title"
           className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Aparência
-        </h3>
+        </h2>
         <div className="space-y-3">
           <FormField id="editor-blend-mode" label="Blend Mode">
             <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
@@ -628,12 +628,12 @@ const EditorRightPanel = () => {
       {/* Auto-Fit & Surface */}
       <section className="p-4 border-b border-border" aria-labelledby="autofit-section-title">
         <div className="flex items-center justify-between mb-3">
-          <h3
+          <h2
             id="autofit-section-title"
             className="text-caption text-muted-foreground uppercase tracking-wider"
           >
             Auto-Fit
-          </h3>
+          </h2>
           <Button
             variant="outline"
             size="xs"
@@ -665,12 +665,12 @@ const EditorRightPanel = () => {
 
       {/* Position */}
       <section className="p-4 border-b border-border" aria-labelledby="position-section-title">
-        <h3
+        <h2
           id="position-section-title"
           className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Posição — {currentViewLabel}
-        </h3>
+        </h2>
         <div className="space-y-3">
           <div>
             <FormField id="editor-escala" label="Escala">
@@ -709,12 +709,12 @@ const EditorRightPanel = () => {
 
       {/* Per-view approval */}
       <section className="p-4 border-b border-border" aria-labelledby="approval-section-title">
-        <h3
+        <h2
           id="approval-section-title"
           className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Aprovação por Vista
-        </h3>
+        </h2>
         <div className="space-y-2">
           {views.map((view) => (
             <Button

@@ -105,9 +105,9 @@ const VideoHistory = () => {
             label="Total de vídeos"
           />
           <div className="rounded-lg border border-border bg-card px-3 py-2 flex items-center gap-4">
-            <h3 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
+            <h2 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
               <TrendingUp className="w-4.5 h-4.5 text-primary" /> Últimos 7 dias
-            </h3>
+            </h2>
             {videos.length === 0 ? (
               <p className="text-caption text-muted-foreground">Sem dados</p>
             ) : (
@@ -124,9 +124,9 @@ const VideoHistory = () => {
             )}
           </div>
           <div className="rounded-lg border border-border bg-card px-3 py-2 flex items-center gap-4">
-            <h3 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
+            <h2 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
               <Film className="w-4.5 h-4.5 text-primary" /> Por Formato
-            </h3>
+            </h2>
             {pieData.length > 0 ? (
               <>
                 <div className="h-10 w-10 shrink-0">
@@ -260,7 +260,7 @@ const VideoHistory = () => {
                   </Button>
                 </div>
                 <div className="p-4">
-                  <h3 className="text-sm font-semibold text-foreground line-clamp-2">
+                  <h2 className="text-sm font-semibold text-foreground line-clamp-2">
                     <button
                       type="button"
                       onClick={() => void openVideo(video.video_url)}
@@ -269,7 +269,7 @@ const VideoHistory = () => {
                     >
                       {video.name}
                     </button>
-                  </h3>
+                  </h2>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">
                     <span className="bg-surface-2 px-2 .5 rounded border border-border">
                       {video.aspect_ratio}
