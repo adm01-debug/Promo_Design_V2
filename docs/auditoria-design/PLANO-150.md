@@ -2509,21 +2509,21 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - I94 · Descrever as imagens geradas — **feito**
 - I95 · Abrir a imagem pronta a partir da fila — **feito**
 - I100 · Dizer se a lista de estilos do sistema está aberta — **feito**
-- B22 · Separar cor e texto de conexão lenta e sem conexão
-- B23 · Mostrar o tour só depois de fechar as boas-vindas
-- B24 · Mostrar a descrição inteira dos módulos nas boas-vindas
-- B34 · Fazer a Prévia rápida funcionar ao passar o mouse
-- B55 · Tirar o botão de cima da versão nos cartões da coleção
-- B57 · Remover o título repetido na coleção aberta
-- B68 · Manter Salvar à vista no guia da marca
-- B71 · Impedir que a amostra de cor encolha
-- B74 · Encerrar a espera quando o link da marca falha
-- B75 · Tirar a promessa de revogar o link da marca
-- B98 · Deixar uma só forma de abrir o evento
-- B100 · Dizer em palavras os atalhos da Auditoria
-- B101 · Ligar "a partir dos filtros" só quando houver filtro
-- B102 · Explicar quando não há regras de alerta
-- B103 · Compactar o cartão de regra de alerta
+- B22 · Separar cor e texto de conexão lenta e sem conexão — **feito**
+- B23 · Mostrar o tour só depois de fechar as boas-vindas — **feito**
+- B24 · Mostrar a descrição inteira dos módulos nas boas-vindas — **feito**
+- B34 · Fazer a Prévia rápida funcionar ao passar o mouse — **feito**
+- B55 · Tirar o botão de cima da versão nos cartões da coleção — **feito**
+- B57 · Remover o título repetido na coleção aberta — **feito**
+- B68 · Manter Salvar à vista no guia da marca — **feito**
+- B71 · Impedir que a amostra de cor encolha — **feito**
+- B74 · Encerrar a espera quando o link da marca falha — **feito**
+- B75 · Tirar a promessa de revogar o link da marca — **feito**
+- B98 · Deixar uma só forma de abrir o evento — **feito**
+- B100 · Dizer em palavras os atalhos da Auditoria — **feito**
+- B101 · Ligar "a partir dos filtros" só quando houver filtro — **feito**
+- B102 · Explicar quando não há regras de alerta — **feito**
+- B103 · Compactar o cartão de regra de alerta — **feito**
 - T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up — **feito**: corpo em `text-sm`
 - T28 · Abrir a entrelinha de parágrafos de 12px — **feito**
 - T33 · Padronizar os seletores de 28px — **feito**
