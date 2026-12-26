@@ -38,6 +38,7 @@ import { AssetThumbnail } from "../components/AssetThumbnail";
 import { AssetPicker } from "..";
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { BrandApplicationPreview } from "../components/BrandApplicationPreview";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { RuleChips } from "../components/RuleChips";
 import { generateBrandKitPdf } from "../lib/brand-kit-pdf";
 import { getAssetSignedUrl } from "../lib/asset-urls";
@@ -249,6 +250,7 @@ export default function BrandGuidelinesPage() {
   const { assets } = useAssets(currentOrgId, { clientId, assetType: "logo" });
 
   const client = clients.find((c) => c.id === clientId) ?? null;
+  usePageTitle(client ? `Guia da marca: ${client.name}` : clientId ? null : "Guia da marca");
 
   const [primary, setPrimary] = useState<ColorEntry[]>([]);
   const [secondary, setSecondary] = useState<ColorEntry[]>([]);
