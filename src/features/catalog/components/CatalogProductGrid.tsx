@@ -1,20 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Package, Palette, Trash2, Edit3, ToggleLeft, ToggleRight } from "lucide-react";
+import { Package, Palette, Edit3, ToggleLeft, ToggleRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { Badge } from "@/components/ui/badge";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 import type { CatalogProduct } from "@/features/catalog";
 import ProgressiveImage from "@/components/ProgressiveImage";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -29,7 +18,6 @@ interface CatalogProductGridProps {
   onClearFilters: () => void;
   onOpenNew: () => void;
   onEdit: (p: CatalogProduct) => void;
-  onDelete: (id: string) => void;
   onToggleActive: (p: CatalogProduct) => void;
 }
 
@@ -43,7 +31,6 @@ const CatalogProductGrid = ({
   onClearFilters,
   onOpenNew,
   onEdit,
-  onDelete,
   onToggleActive,
 }: CatalogProductGridProps) => {
   if (isLoading) {
@@ -156,32 +143,6 @@ const CatalogProductGrid = ({
                   >
                     <Edit3 className="w-4.5 h-4.5" />
                   </Button>
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                        aria-label={`Excluir ${p.name}`}
-                      >
-                        <Trash2 className="w-4.5 h-4.5" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Excluir o produto "{p.name}"?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          "{p.name}" será removido permanentemente do catálogo.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                        <AlertDialogAction variant="destructive" onClick={() => onDelete(p.id)}>
-                          variant="destructive" Excluir
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
                 </div>
               </div>
             </div>

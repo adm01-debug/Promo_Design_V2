@@ -10,7 +10,6 @@ import {
   Copy,
   Archive,
   ArchiveRestore,
-  Trash2,
   GitBranch,
   Star,
   Pencil,
@@ -21,7 +20,6 @@ import {
 } from "lucide-react";
 import { useAssets, type Asset } from "../hooks/use-assets";
 import { toast } from "sonner";
-import { useConfirm } from "@/components/ConfirmDialog";
 import { formatBytes } from "@/lib/format";
 import { useOrganizations } from "@/hooks/use-organization";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -49,9 +47,8 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
   const { pathname } = useLocation();
   const isOnPreviewPage = pathname === "/dam/preview";
   const { currentOrgId, can } = useOrganizations();
-  const { archive, restore, remove, update, assets } = useAssets(currentOrgId);
+  const { archive, restore, update, assets } = useAssets(currentOrgId);
   const { isFavorite, toggleFavorite } = useAssetFavorites(currentOrgId);
-  const askConfirm = useConfirm();
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   const [collectionDialogOpen, setCollectionDialogOpen] = useState(false);
 
@@ -309,27 +306,6 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                 >
                   <ArchiveRestore className="w-4 h-4 " />
                   Restaurar
-                </Button>
-              )}
-              {can(["owner", "admin"]) && (
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={async () => {
-                    const ok = await askConfirm({
-                      title: "Excluir definitivamente este asset?",
-                      description: "O arquivo sai do storage. Esta ação não pode ser desfeita.",
-                      confirmLabel: "Excluir",
-                    });
-                    if (!ok) return;
-                    await remove.mutateAsync(asset);
-                    toast.success("Asset excluído");
-                    onClose();
-                  }}
-                  disabled={remove.isPending}
-                >
-                  <Trash2 className="w-4 h-4 " />
-                  Excluir
                 </Button>
               )}
             </div>

@@ -27,7 +27,8 @@ import {
   Users,
   Plus,
   Pencil,
-  Trash2,
+  Archive,
+  RotateCcw,
   Palette,
   FileDown,
   ContactRound,
@@ -47,7 +48,6 @@ import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOv
 import ClientContactsDialog from "../components/ClientContactsDialog";
 import { maskPhoneInput } from "@/lib/format";
 import { SearchField } from "@/components/SearchField";
-import { useConfirm } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
@@ -62,7 +62,7 @@ const FILTROS_DE_CLIENTES = { q: "" };
 
 const ClientsPage = () => {
   const { currentOrgId, can } = useOrganizations();
-  const { clients, addClient, updateClient, deleteClient, isLoading, isError, refetch } =
+  const { clients, addClient, updateClient, isLoading, isError, refetch } =
     useClients(currentOrgId);
   const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_CLIENTES);
   const search = filtros.q;
@@ -202,24 +202,19 @@ const ClientsPage = () => {
       toast.success(editingId ? "Cliente atualizado" : "Cliente criado");
       setOpen(false);
     } catch (err) {
-      toast.error(mensagemErro(err, "exportar os clientes"));
+      toast.error(mensagemErro(err, "salvar o cliente"));
     }
   };
 
-  const askConfirm = useConfirm();
-  const handleDelete = async (id: string) => {
-    const alvo = clients.find((c) => c.id === id);
-    const ok = await askConfirm({
-      title: `Excluir o cliente ${alvo?.name ?? "sem nome"}?`,
-      description: "Esta ação não pode ser desfeita.",
-      confirmLabel: "Excluir",
-    });
-    if (!ok) return;
+  const handleToggleActive = async (client: Client) => {
     try {
-      await deleteClient.mutateAsync(id);
-      toast.success("Cliente excluído");
+      await updateClient.mutateAsync({
+        id: client.id,
+        patch: { is_active: !client.is_active },
+      });
+      toast.success(client.is_active ? "Cliente arquivado" : "Cliente reativado");
     } catch (err) {
-      toast.error(mensagemErro(err, "remover o cliente"));
+      toast.error(mensagemErro(err, "alterar o status do cliente"));
     }
   };
 
@@ -370,11 +365,16 @@ const ClientsPage = () => {
                         {canDelete && (
                           <>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem
-                              className="text-destructive"
-                              onClick={() => handleDelete(c.id)}
-                            >
-                              <Trash2 className="h-4 w-4 " /> Excluir
+                            <DropdownMenuItem onClick={() => handleToggleActive(c)}>
+                              {c.is_active ? (
+                                <>
+                                  <Archive className="h-4 w-4 " /> Arquivar
+                                </>
+                              ) : (
+                                <>
+                                  <RotateCcw className="h-4 w-4 " /> Reativar
+                                </>
+                              )}
                             </DropdownMenuItem>
                           </>
                         )}

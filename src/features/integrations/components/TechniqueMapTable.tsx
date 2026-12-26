@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { ListTree, Pencil, Trash2 } from "lucide-react";
+import { ListTree, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -19,7 +19,6 @@ interface TechniqueMapTableProps {
   /** Chave que esta sendo salva ou excluida, para desabilitar a linha. */
   busyTechnique?: string | null;
   onEdit?: (entry: TechniqueMapEntry) => void;
-  onDelete?: (entry: TechniqueMapEntry) => void;
 }
 
 /**
@@ -32,7 +31,6 @@ export function TechniqueMapTable({
   canManage = false,
   busyTechnique = null,
   onEdit,
-  onDelete,
 }: TechniqueMapTableProps) {
   if (entries.length === 0) {
     return (
@@ -83,17 +81,6 @@ export function TechniqueMapTable({
                     >
                       <Pencil className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span className="ml-2">Editar</span>
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      disabled={busy}
-                      onClick={() => onDelete?.(entry)}
-                      aria-label={`Excluir mapeamento da técnica ${entry.promo_technique}`}
-                    >
-                      <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="ml-2">Excluir</span>
                     </Button>
                   </div>
                 </TableCell>
