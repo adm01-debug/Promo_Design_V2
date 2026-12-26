@@ -30,8 +30,11 @@ type EventFilter = OsWebhookEventName | "all";
  * ERP_WEBHOOK_SECRET não existirem, por isso o alerta de fila parada.
  */
 export function OsWebhookQueueTab() {
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [eventFilter, setEventFilter] = useState<EventFilter>("all");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_FILA_OS);
+  const statusFilter = (filtros.situacao || "all") as StatusFilter;
+  const eventFilter = (filtros.evento || "all") as EventFilter;
+  const setStatusFilter = (value: StatusFilter) => mudarFiltros({ situacao: value });
+  const setEventFilter = (value: EventFilter) => mudarFiltros({ evento: value });
 
   const { data, isLoading, isError, refetch, isFetching } = useOsWebhookQueue({
     status: statusFilter,

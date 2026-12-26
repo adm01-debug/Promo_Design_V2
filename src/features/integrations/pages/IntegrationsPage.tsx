@@ -4,6 +4,7 @@ import { IntegrationQueueTab } from "../components/IntegrationQueueTab";
 import { OsWebhookQueueTab } from "../components/OsWebhookQueueTab";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 /**
  * Painel das filas de integracao. As duas filas nasceram trancadas no banco
@@ -11,7 +12,12 @@ import PageContainer from "../../../components/PageContainer";
  * invisivel: os_webhook_queue respondia por ERP e integration_queue responde
  * por Promo Champions, Fast Gravações e Promo Supply.
  */
+const FILTROS_DE_INTEGRACOES = { aba: "erp", situacao: "", evento: "", destino: "" };
+
 const IntegrationsPage = () => {
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_INTEGRACOES);
+  // Ao trocar de aba os filtros das filas saem: cada fila tem os seus
+  const mudarAba = (aba: string) => mudarFiltros({ aba, situacao: "", evento: "", destino: "" });
   return (
     <PageContainer variant="largo">
       <header>
@@ -24,7 +30,7 @@ const IntegrationsPage = () => {
         </p>
       </header>
 
-      <Tabs defaultValue="erp" className="space-y-4">
+      <Tabs value={filtros.aba || "erp"} onValueChange={mudarAba} className="space-y-4">
         <TabsList>
           <TabsTrigger value="erp">ERP (ordens de serviço)</TabsTrigger>
           <TabsTrigger value="sistemas">Champions, Supply e Fast Gravações</TabsTrigger>
