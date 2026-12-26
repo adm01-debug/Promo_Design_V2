@@ -53,13 +53,28 @@ código/mensagem/campos é o mesmo, dentro de `error`.
 - **Entrada**: `x-contract-version` no header, senão `contract_version` no corpo,
   senão `v1` — portanto nenhum emissor atual quebra. Versão fora de `v1`/`v2`
   recusa com 422 e `fields[0].field = "contract_version"`.
-- **Saída** (`os-webhook-dispatcher`, `integration-dispatcher`): todo POST leva
-  `X-Contract-Version: v1`. **O corpo assinado não mudou** — a assinatura HMAC
-  cobre o corpo, não os headers, então receptor de v1 recebe exatamente o mesmo
-  JSON de antes. Há teste provando mesmo corpo + mesma assinatura.
+- **Saída** (`os-webhook-dispatcher`, `integration-dispatcher`): a versão
+  entregue é escolhida por variável de ambiente —
+  `OS_WEBHOOK_CONTRACT_VERSION` e `INTEGRATION_CONTRACT_VERSION` —, e valor
+  ausente, vazio ou desconhecido cai em **v1**. Nada muda em produção enquanto
+  ninguém ligar a chave.
+  - **v1 (padrão)**: `X-Contract-Version: v1` e **corpo assinado byte a byte o
+    de sempre**. Os testes que fixam o payload de cada destino (FG, Champions,
+    Supply, ERP da OS) continuam passando sem alteração — é essa a prova.
+  - **v2 (opt-in)**: mesmo payload, mais `contract_version: "v2"` declarado **em
+    banda**, dentro da assinatura HMAC, para o receptor que não quer depender do
+    header (proxy que descarta header não impede a leitura da versão). **Nenhum
+    campo de negócio muda entre v1 e v2**: receptor que ignora chave
+    desconhecida lê o mesmo payload. Testes provam, por destino, que o corpo v2
+    menos `contract_version` é igual ao v1 e que a assinatura cobre o campo novo.
+  - Ligar v2 em um destino não afeta os outros: a versão entra pelo contexto do
+    adapter (`AdapterContext.contractVersion`), não por estado global.
 - **Descontinuação**: `DEPRECATED_VERSIONS` (hoje vazio) emite `Deprecation: true`
   e `Sunset: <data>` na resposta sem recusar a chamada, para o emissor ver o prazo
   antes do corte. O mecanismo está testado; nenhuma versão foi descontinuada ainda.
+  Na saída não há header de descontinuação: `Deprecation`/`Sunset` são headers de
+  resposta (RFC 8594) e não fazem sentido em um POST nosso — quem avisa o
+  receptor de que o v1 vai sair é o canal de integração, não o payload.
 - `eventos-inbox` já tinha versionamento próprio pelo kit promo-tarefas
   (`PROMO_EVENTOS_ENVELOPE = v1 | v2`) e continua como está.
 

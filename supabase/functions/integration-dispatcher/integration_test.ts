@@ -493,3 +493,67 @@ Deno.test("Supply: X-Contract-Version fora do corpo assinado", async () => {
     `sha256=${await signBody(calls[0].body, "sekrit")}`,
   );
 });
+
+// ── v2 de saida: mesma carga, versao declarada dentro da assinatura ─────────
+// O interruptor e INTEGRATION_CONTRACT_VERSION (padrao v1). Em v1 o corpo e
+// byte a byte o de hoje — e quem garante isso sao os testes acima, que
+// continuam passando sem mudanca.
+
+function ctxV2(fetchImpl: typeof fetch): AdapterContext {
+  return { fetchImpl, config: CONFIG, contractVersion: "v2" };
+}
+
+Deno.test("v2: FG declara a versao no corpo assinado, sem perder nenhum campo", async () => {
+  const v1 = captureFetch(201);
+  await deliverToFastGravacoes(osEvent(), ctx(v1.fetchImpl));
+  const v2 = captureFetch(201);
+  const r = await deliverToFastGravacoes(osEvent(), ctxV2(v2.fetchImpl));
+
+  assertEquals(r.outcome, "delivered");
+  assertEquals(v2.calls[0].headers["X-Contract-Version"], "v2");
+
+  const corpoV1 = JSON.parse(v1.calls[0].body);
+  const corpoV2 = JSON.parse(v2.calls[0].body);
+  assertEquals(corpoV2.contract_version, "v2");
+  // Nada de negocio muda: o v2 e o v1 mais a declaracao da versao.
+  delete corpoV2.contract_version;
+  assertEquals(corpoV2, corpoV1);
+});
+
+Deno.test("v2: Champions declara a versao e a assinatura cobre o campo novo", async () => {
+  const v2 = captureFetch(200);
+  const r = await deliverToChampions(designEvent(), ctxV2(v2.fetchImpl));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(v2.calls[0].headers["X-Contract-Version"], "v2");
+  assertEquals(JSON.parse(v2.calls[0].body).contract_version, "v2");
+  // A assinatura e do corpo COM o campo: receptor que confere HMAC nao recusa.
+  const esperada = await signBody(v2.calls[0].body, CONFIG.secret);
+  assertEquals(v2.calls[0].headers["x-webhook-signature"], `sha256=${esperada}`);
+});
+
+Deno.test("v2: Supply declara a versao e a assinatura cobre o campo novo", async () => {
+  const v2 = captureFetch(200);
+  const r = await deliverToSupply(osEvent(), ctxV2(v2.fetchImpl));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(v2.calls[0].headers["X-Contract-Version"], "v2");
+  assertEquals(JSON.parse(v2.calls[0].body).contract_version, "v2");
+  const esperada = await signBody(v2.calls[0].body, CONFIG.secret);
+  assertEquals(v2.calls[0].headers["x-webhook-signature"], `sha256=${esperada}`);
+});
+
+Deno.test("v2: a assinatura do v1 continua valendo para o corpo do v1", async () => {
+  // Compatibilidade retroativa: ligar o v2 em um destino nao muda o outro.
+  const v1 = captureFetch(200);
+  await deliverToSupply(osEvent(), ctx(v1.fetchImpl));
+  assertEquals(v1.calls[0].headers["X-Contract-Version"], "v1");
+  assertEquals(JSON.parse(v1.calls[0].body).contract_version, undefined);
+  const esperada = await signBody(v1.calls[0].body, CONFIG.secret);
+  assertEquals(v1.calls[0].headers["x-webhook-signature"], `sha256=${esperada}`);
+});
+
+Deno.test("v2: contexto sem versao cai no v1 (destino nao configurado nao muda)", async () => {
+  const semVersao = captureFetch(201);
+  await deliverToFastGravacoes(osEvent(), { fetchImpl: semVersao.fetchImpl, config: CONFIG });
+  assertEquals(semVersao.calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
+  assertEquals(semVersao.calls[0].body.includes("contract_version"), false);
+});

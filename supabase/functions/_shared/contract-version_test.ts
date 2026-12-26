@@ -5,7 +5,9 @@ import {
   DEFAULT_CONTRACT_VERSION,
   isContractVersion,
   OUTBOUND_CONTRACT_VERSION,
+  outboundBody,
   resolveContractVersion,
+  resolveOutboundVersion,
 } from "./contract-version.ts";
 import { UNSUPPORTED_CONTRACT_VERSION, VALIDATION_STATUS } from "./validation.ts";
 
@@ -90,4 +92,28 @@ Deno.test("versao fora da lista de descontinuacao nao ganha Sunset", () => {
 Deno.test("entrega de saida declara a versao do corpo que assina", () => {
   assertEquals(OUTBOUND_CONTRACT_VERSION, "v1");
   assert(isContractVersion(OUTBOUND_CONTRACT_VERSION));
+});
+
+Deno.test("saida v1: corpo identico ao de hoje, sem campo novo", () => {
+  const carga = { event: "os.closed", os_id: "1" };
+  const corpo = outboundBody(carga, "v1");
+  assertEquals(JSON.stringify(corpo), JSON.stringify(carga));
+  assertEquals("contract_version" in corpo, false);
+});
+
+Deno.test("saida v2: acrescenta contract_version no fim, sem mexer no resto", () => {
+  const carga = { event: "os.closed", os_id: "1" };
+  const corpo = outboundBody(carga, "v2") as Record<string, unknown>;
+  assertEquals(Object.keys(corpo), ["event", "os_id", "contract_version"]);
+  assertEquals(corpo.contract_version, "v2");
+  // Nao muta a carga original (o mesmo evento pode ir para dois destinos).
+  assertEquals("contract_version" in carga, false);
+});
+
+Deno.test("saida: versao vinda do ambiente cai no padrao quando nao reconhecida", () => {
+  assertEquals(resolveOutboundVersion(undefined), OUTBOUND_CONTRACT_VERSION);
+  assertEquals(resolveOutboundVersion(null), OUTBOUND_CONTRACT_VERSION);
+  assertEquals(resolveOutboundVersion("v9"), OUTBOUND_CONTRACT_VERSION);
+  assertEquals(resolveOutboundVersion("v2"), "v2");
+  assertEquals(resolveOutboundVersion("v1"), "v1");
 });

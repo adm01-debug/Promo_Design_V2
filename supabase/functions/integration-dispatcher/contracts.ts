@@ -7,6 +7,7 @@
  * deixa a divergencia com os repos de destino visivel em um unico lugar.
  */
 import { z } from "https://esm.sh/zod@3.23.8";
+import type { ContractVersion } from "../_shared/contract-version.ts";
 
 export const DESTINATIONS = ["champions", "fast_gravacoes", "supply"] as const;
 export type Destination = (typeof DESTINATIONS)[number];
@@ -50,6 +51,11 @@ export interface AdapterContext {
   fetchImpl: typeof fetch;
   /** Config do destino (URL + credencial), resolvida do env da function. */
   config: DestinationConfig;
+  /**
+   * Versao do contrato de saida. Ausente = v1 (padrao): corpo byte a byte o de
+   * hoje. v2 declara `contract_version` dentro do corpo assinado.
+   */
+  contractVersion?: ContractVersion;
 }
 
 export interface DestinationConfig {

@@ -6,7 +6,11 @@
 
 import { z } from "https://esm.sh/zod@3.23.8";
 import { CircuitBreaker } from "../_shared/circuit-breaker.ts";
-import { OUTBOUND_CONTRACT_VERSION } from "../_shared/contract-version.ts";
+import {
+  type ContractVersion,
+  OUTBOUND_CONTRACT_VERSION,
+  outboundBody,
+} from "../_shared/contract-version.ts";
 
 export interface QueuedOsEvent {
   event_id: string;
@@ -102,15 +106,21 @@ export async function deliverEvent(
   secret: string,
   fetchImpl: typeof fetch = fetch,
   breaker: CircuitBreaker = new CircuitBreaker(ERP_BREAKER_OPTIONS),
+  version: ContractVersion = OUTBOUND_CONTRACT_VERSION,
 ): Promise<boolean> {
   breaker.assertCanRequest();
-  const body = JSON.stringify({
-    event_id: event.event_id,
-    event: event.event,
-    os_id: event.os_id,
-    payload: event.payload,
-    attempts: event.attempts,
-  });
+  const body = JSON.stringify(
+    outboundBody(
+      {
+        event_id: event.event_id,
+        event: event.event,
+        os_id: event.os_id,
+        payload: event.payload,
+        attempts: event.attempts,
+      },
+      version,
+    ),
+  );
 
   const signature = await signBody(body, secret);
   const controller = new AbortController();
@@ -122,9 +132,9 @@ export async function deliverEvent(
         "Content-Type": "application/json",
         "X-Webhook-Signature": `sha256=${signature}`,
         "X-Webhook-Event-Id": event.event_id,
-        // Declara a versao do contrato. O CORPO nao muda: a assinatura HMAC
-        // cobre o corpo, nao os headers, entao receptor de v1 segue igual.
-        "X-Contract-Version": OUTBOUND_CONTRACT_VERSION,
+        // Declara a versao entregue. Em v1 (padrao) o corpo e byte a byte o
+        // de sempre; so a v2 acrescenta `contract_version` dentro da assinatura.
+        "X-Contract-Version": version,
       },
       body,
       signal: controller.signal,

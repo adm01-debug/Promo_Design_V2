@@ -29,6 +29,7 @@ import {
   QueuedOsEventSchema,
 } from "./lib.ts";
 import { parseValue } from "../_shared/validation.ts";
+import { resolveOutboundVersion } from "../_shared/contract-version.ts";
 
 const BATCH_LIMIT = 25;
 
@@ -144,7 +145,16 @@ serve(async (req) => {
     }
     const ev = parsedRow.data;
     try {
-      const ok = await deliverEvent(ev, url, secret, fetch, breaker);
+      // OS_WEBHOOK_CONTRACT_VERSION: v1 (padrao, corpo inalterado) | v2
+      // (declara `contract_version` dentro do corpo assinado).
+      const ok = await deliverEvent(
+        ev,
+        url,
+        secret,
+        fetch,
+        breaker,
+        resolveOutboundVersion(Deno.env.get("OS_WEBHOOK_CONTRACT_VERSION")),
+      );
       if (ok) {
         await admin.rpc("mark_os_webhook_delivered", { _event_id: ev.event_id });
         delivered += 1;

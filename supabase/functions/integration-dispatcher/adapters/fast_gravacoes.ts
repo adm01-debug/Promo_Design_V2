@@ -23,7 +23,7 @@
  *     destino>` (env FAST_GRAVACOES_ANON_KEY) e, se o gateway ainda barrar,
  *     devolve 'skipped' com a instrucao exata em vez de retry infinito.
  */
-import { OUTBOUND_CONTRACT_VERSION } from "../../_shared/contract-version.ts";
+import { OUTBOUND_CONTRACT_VERSION, outboundBody } from "../../_shared/contract-version.ts";
 import type { AdapterContext, AdapterResult, OsPayload, QueuedEvent } from "../contracts.ts";
 import { cleanText, positiveNumber, postJson, toIsoDate } from "../lib.ts";
 
@@ -55,31 +55,37 @@ export async function deliverToFastGravacoes(
     return { outcome: "skipped", reason: "os_number/product_name ausentes" };
   }
 
-  const body = JSON.stringify({
-    order_number: osNumber,
-    client: cleanText(p.client_company) ?? cleanText(p.client_name) ?? "Cliente",
-    product,
-    quantity,
-    technique_id: techniqueId,
-    priority: "high",
-    scheduled_date: toIsoDate(p.delivery_date),
-    // Chave de idempotencia: o erp-api devolve o job existente em vez de
-    // duplicar quando o Promo Design reenvia o mesmo evento.
-    external_ref: ev.entity_id,
-    notes: [
-      cleanText(p.product_sku) ? `SKU ${cleanText(p.product_sku)}` : null,
-      cleanText(p.product_material) ? `Material ${cleanText(p.product_material)}` : null,
-      cleanText(p.observations),
-      `Promo Design ${ev.event}`,
-    ]
-      .filter(Boolean)
-      .join(" | "),
-  });
+  const version = ctx.contractVersion ?? OUTBOUND_CONTRACT_VERSION;
+  const body = JSON.stringify(
+    outboundBody(
+      {
+        order_number: osNumber,
+        client: cleanText(p.client_company) ?? cleanText(p.client_name) ?? "Cliente",
+        product,
+        quantity,
+        technique_id: techniqueId,
+        priority: "high",
+        scheduled_date: toIsoDate(p.delivery_date),
+        // Chave de idempotencia: o erp-api devolve o job existente em vez de
+        // duplicar quando o Promo Design reenvia o mesmo evento.
+        external_ref: ev.entity_id,
+        notes: [
+          cleanText(p.product_sku) ? `SKU ${cleanText(p.product_sku)}` : null,
+          cleanText(p.product_material) ? `Material ${cleanText(p.product_material)}` : null,
+          cleanText(p.observations),
+          `Promo Design ${ev.event}`,
+        ]
+          .filter(Boolean)
+          .join(" | "),
+      },
+      version,
+    ),
+  );
 
   const headers: Record<string, string> = {
     "x-api-key": ctx.config.secret,
     // O corpo nao muda: so declara qual contrato o Promo Design esta falando.
-    "X-Contract-Version": OUTBOUND_CONTRACT_VERSION,
+    "X-Contract-Version": version,
   };
   // O `erp-api` roda com verify_jwt = true: o gateway do projeto deles recusa
   // qualquer chamada sem `Authorization: Bearer <jwt>` valido, mesmo com

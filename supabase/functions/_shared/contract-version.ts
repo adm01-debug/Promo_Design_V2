@@ -111,3 +111,32 @@ export function contractVersionHeaders(
   }
   return headers;
 }
+
+/**
+ * Versao do contrato de SAIDA, lida de variavel de ambiente. Valor ausente,
+ * vazio ou desconhecido cai no padrao (v1): nenhum destino em producao muda de
+ * comportamento sem alguem ligar a chave de proposito.
+ */
+export function resolveOutboundVersion(valor: string | undefined | null): ContractVersion {
+  const raw = valor?.trim();
+  return isContractVersion(raw) ? raw : OUTBOUND_CONTRACT_VERSION;
+}
+
+/**
+ * Corpo a assinar, na versao pedida.
+ *
+ * - v1: exatamente o mesmo objeto de hoje (mesmos bytes, mesma assinatura HMAC).
+ * - v2: o mesmo corpo com `contract_version` declarado EM BANDA, dentro da
+ *   assinatura, para o receptor que prefere nao depender do header (proxy que
+ *   descarta header nao quebra a leitura da versao).
+ *
+ * Nenhum campo de negocio muda entre v1 e v2: o que a v2 acrescenta e a
+ * declaracao da versao, entao o receptor de v1 que ignora chave desconhecida
+ * continua lendo o payload igual.
+ */
+export function outboundBody<T extends Record<string, unknown>>(
+  payload: T,
+  version: ContractVersion,
+): T | (T & { contract_version: ContractVersion }) {
+  return version === "v2" ? { ...payload, contract_version: version } : payload;
+}

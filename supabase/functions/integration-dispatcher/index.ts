@@ -18,6 +18,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPreflight } from "../_shared/cors.ts";
+import { resolveOutboundVersion } from "../_shared/contract-version.ts";
 import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
 import { parseValue } from "../_shared/validation.ts";
 import {
@@ -67,7 +68,13 @@ async function deliverOne(
   if (!config.url || !config.secret) {
     return { outcome: "retry", reason: `destino ${ev.destination} sem configuracao` };
   }
-  const ctx = { fetchImpl, config };
+  // INTEGRATION_CONTRACT_VERSION: v1 (padrao, corpo inalterado) | v2 (declara
+  // `contract_version` dentro do corpo assinado de cada destino).
+  const ctx = {
+    fetchImpl,
+    config,
+    contractVersion: resolveOutboundVersion(Deno.env.get("INTEGRATION_CONTRACT_VERSION")),
+  };
   switch (ev.destination) {
     case "champions":
       return await deliverToChampions(ev, ctx);

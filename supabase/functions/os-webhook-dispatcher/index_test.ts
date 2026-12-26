@@ -23,7 +23,7 @@ import {
   VALIDATION_FAILED,
   VALIDATION_STATUS,
 } from "../_shared/validation.ts";
-import { OUTBOUND_CONTRACT_VERSION } from "../_shared/contract-version.ts";
+import { OUTBOUND_CONTRACT_VERSION, resolveOutboundVersion } from "../_shared/contract-version.ts";
 
 const EVENT: QueuedOsEvent = {
   event_id: "11111111-1111-4111-8111-111111111111",
@@ -320,4 +320,74 @@ Deno.test("deliverEvent manda X-Contract-Version sem mudar o corpo nem a assinat
   assertEquals(c.headers["X-Webhook-Signature"], `sha256=${assinaturaEsperada}`);
   assertEquals(c.headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
   assertEquals(c.headers["X-Contract-Version"], "v1");
+});
+
+// ── v2 de saida (OS_WEBHOOK_CONTRACT_VERSION) ──────────────────────────────
+
+function capturaFetch() {
+  const calls: Array<{ body: string; headers: Record<string, string> }> = [];
+  const fn = async (_url: unknown, init?: RequestInit) => {
+    calls.push({
+      body: String(init?.body ?? ""),
+      headers: (init?.headers ?? {}) as Record<string, string>,
+    });
+    return new Response("{}", { status: 200 });
+  };
+  return { calls, fetchImpl: fn as unknown as typeof fetch };
+}
+
+Deno.test("v2: declara contract_version dentro do corpo assinado", async () => {
+  const v2 = capturaFetch();
+  const ok = await deliverEvent(
+    EVENT,
+    "https://erp.example/hook",
+    "sekrit",
+    v2.fetchImpl,
+    new CircuitBreaker(ERP_BREAKER_OPTIONS),
+    "v2",
+  );
+  assertEquals(ok, true);
+  assertEquals(v2.calls[0].headers["X-Contract-Version"], "v2");
+
+  const corpo = JSON.parse(v2.calls[0].body);
+  assertEquals(corpo.contract_version, "v2");
+  // Nenhum campo de negocio muda entre v1 e v2.
+  delete corpo.contract_version;
+  assertEquals(corpo, {
+    event_id: EVENT.event_id,
+    event: EVENT.event,
+    os_id: EVENT.os_id,
+    payload: EVENT.payload,
+    attempts: EVENT.attempts,
+  });
+  // A assinatura cobre o corpo com o campo novo.
+  assertEquals(
+    v2.calls[0].headers["X-Webhook-Signature"],
+    `sha256=${await signBody(v2.calls[0].body, "sekrit")}`,
+  );
+});
+
+Deno.test("v2: sem o parametro, a entrega continua v1 byte a byte", async () => {
+  const padrao = capturaFetch();
+  await deliverEvent(EVENT, "https://erp.example/hook", "sekrit", padrao.fetchImpl);
+  const corpoV1 = JSON.stringify({
+    event_id: EVENT.event_id,
+    event: EVENT.event,
+    os_id: EVENT.os_id,
+    payload: EVENT.payload,
+    attempts: EVENT.attempts,
+  });
+  assertEquals(padrao.calls[0].body, corpoV1);
+  assertEquals(padrao.calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
+  assertEquals(padrao.calls[0].body.includes("contract_version"), false);
+});
+
+Deno.test("v2: variavel de ambiente ausente, vazia ou desconhecida cai no v1", () => {
+  assertEquals(resolveOutboundVersion(undefined), "v1");
+  assertEquals(resolveOutboundVersion(""), "v1");
+  assertEquals(resolveOutboundVersion("  "), "v1");
+  assertEquals(resolveOutboundVersion("v9"), "v1");
+  assertEquals(resolveOutboundVersion("V2"), "v1");
+  assertEquals(resolveOutboundVersion("v2"), "v2");
+  assertEquals(resolveOutboundVersion(" v2 "), "v2");
 });
