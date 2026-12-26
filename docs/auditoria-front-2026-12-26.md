@@ -8,11 +8,11 @@ Data: 26/12/2026 · Branch auditada: `claude_05/charming-euler-3h5zlk` (base `ma
 
 ## Por onde começar
 
-| # | O quê | Por quê |
-| --- | --- | --- |
-| 1 | OS sem organização (`use-service-orders.ts:264`) | É a entidade central da operação; pelas migrações, criar OS está recusado pelo banco. Antes de corrigir, consultar `pg_policies` e contar linhas com organização nula em produção. |
-| 2 | 2FA tranca o usuário (`AuthContext.tsx:47`) | Quem liga a verificação em 2 etapas perde o acesso e só volta pelo suporte. |
-| 3 | Os 12 "altos" | Cada um quebra uma funcionalidade inteira (filtros do DAM, favoritos, rascunho do editor, ações em lote da OS) ou avisa sucesso quando falhou. |
+| #   | O quê                                            | Por quê                                                                                                                                                                            |
+| --- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | OS sem organização (`use-service-orders.ts:264`) | É a entidade central da operação; pelas migrações, criar OS está recusado pelo banco. Antes de corrigir, consultar `pg_policies` e contar linhas com organização nula em produção. |
+| 2   | 2FA tranca o usuário (`AuthContext.tsx:47`)      | Quem liga a verificação em 2 etapas perde o acesso e só volta pelo suporte.                                                                                                        |
+| 3   | Os 12 "altos"                                    | Cada um quebra uma funcionalidade inteira (filtros do DAM, favoritos, rascunho do editor, ações em lote da OS) ou avisa sucesso quando falhou.                                     |
 
 ---
 
@@ -367,7 +367,7 @@ migração 20261204100000:85 (UPDATE por dono): `WITH CHECK ((auth.uid() = user_
   - Correção: Trocar o host nos dois arquivos para o domínio de produção (ou remover o sitemap e a linha Sitemap do robots.txt, já que o app não precisa de indexação).
 - **Rotas públicas por token não têm noindex (robots libera tudo, sem X-Robots-Tag)** — `public/robots.txt:15-16`
   - Efeito: Se um cliente colar o link de aprovação num grupo ou fórum público, a URL pode ser coletada enquanto o link ainda está válido, e alguém que não é o cliente poderia responder no lugar dele. Depois de respondido ou vencido, o link não serve mais.
-  - Correção: (1) Em public/robots.txt, antes do Allow: / do User-agent: *, acrescentar Disallow: /mockup/approve/ e Disallow: /brand/public/. (2) Em vercel.json, no array headers, acrescentar X-Robots-Tag: noindex, nofollow, noarchive para /mockup/approve/(.*) e /brand/public/(.*) — Disallow sozinho não remove do índice uma URL descoberta por outro caminho.
+  - Correção: (1) Em public/robots.txt, antes do Allow: / do User-agent: _, acrescentar Disallow: /mockup/approve/ e Disallow: /brand/public/. (2) Em vercel.json, no array headers, acrescentar X-Robots-Tag: noindex, nofollow, noarchive para /mockup/approve/(._) e /brand/public/(.*) — Disallow sozinho não remove do índice uma URL descoberta por outro caminho.
 - **Título da aba é o mesmo em todas as telas do sistema** — `index.html:24`
   - Efeito: Quem trabalha com várias abas abertas (comparar mockups, acompanhar ordens de serviço) precisa clicar aba por aba para achar a tela certa, e favoritos/histórico ficam todos com o mesmo nome.
   - Correção: Um efeito único em AppLayout mapeando location.pathname para rótulo (os rótulos já existem no guard("...") de src/App.tsx), ou um hook usePageTitle chamado por página. Não precisa de biblioteca nova.
@@ -397,6 +397,7 @@ migração 20261204100000:85 (UPDATE por dono): `WITH CHECK ((auth.uid() = user_
   - Correção: `<h3 className="font-semibold text-sm truncate" title={p.name}>{p.name}</h3>`
 
 ---
+
 ## Riscos identificados
 
 1. **Risco de dado órfão (OS).** Se em produção houver alguma policy de INSERT por dono fora das migrações, já existem Ordens de Serviço gravadas sem organização. Antes de qualquer migração de backfill é preciso contar essas linhas e decidir a qual organização cada uma pertence — atribuir em massa é mudança de dado, não de código.

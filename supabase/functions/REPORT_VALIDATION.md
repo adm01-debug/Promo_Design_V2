@@ -79,8 +79,24 @@ código/mensagem/campos é o mesmo, dentro de `error`.
 | `mockup-approval`        | `CreateSchema` / `DecideSchema` + token                 | —               | roteia pelo `action` e reprova citando os campos do ramo certo                                                                                                                                                              |
 | `os-webhook-dispatcher`  | `QueuedOsEventSchema` (linha do RPC)                    | **sim** (saída) | antes só `as QueuedOsEvent[]`                                                                                                                                                                                               |
 | `video-generate`         | `BodySchema` (union por `action`)                       | —               | corrige `error` objeto → string legível                                                                                                                                                                                     |
-| `eventos-inbox`          | kit promo-tarefas (`EnvelopeSchema` + modo de contrato) | v1/v2 do kit    | não tocado: cópia travada por hash (`.promo-tarefas.lock`)                                                                                                                                                                  |
-| `eventos-despachante`    | não recebe payload (só `x-cron-secret`)                 | —               | não tocado pelo mesmo motivo                                                                                                                                                                                                |
+| `eventos-inbox`          | kit promo-tarefas (`EnvelopeSchema` + modo de contrato) | v1/v2 do kit    | não tocado: a pasta inteira é destino vendorizado (`.promo-tarefas.lock`). O teste de contrato mora na raiz, em `eventos-inbox-contrato_test.ts`                                                                            |
+| `eventos-despachante`    | não recebe payload (só `x-cron-secret`)                 | —               | nada a validar: o corpo é ignorado, e `eventos-despachante-contrato_test.ts` (na raiz) fixa isso                                                                                                                            |
+
+### Divergência conhecida do 422 (`eventos-inbox`)
+
+O webhook público da malha **não** usa o envelope desta página. Falha de schema
+ali devolve **400** com `{ "erro": "<codigo>" }` (`evento_id_invalido`,
+`tipo_invalido`, `dados_invalidos`, `ids_invalidos`, `ocorrido_em_invalido`,
+`json_invalido`), porque quem valida é o kit `promo-tarefas`, que é cópia
+travada por hash e compartilhada com outros projetos. Alinhar com o 422
+exigiria mexer no kit e mudaria a resposta para os emissores externos
+(Champions, Gifts, Design, Estoki) — **decisão de dono, não feita aqui**. O
+comportamento atual está fixado em `eventos-inbox-contrato_test.ts` (na raiz de
+`supabase/functions/`, porque a pasta da function é destino vendorizado e não
+aceita arquivo novo): payload
+válido, campo ausente, tipo incorreto, valor vazio, data inválida, nome de id
+fora do contrato, corpo não-JSON, assinatura inválida, e os dois modos de
+envelope (v1 padrão / v2 cobrando correlação).
 
 ## 4. Casos cobertos pelos testes de contrato
 
@@ -93,6 +109,26 @@ Cada function tem `*_test.ts` (sufixo que o CI executa: `find supabase/functions
 5. corpo não-JSON → 400 `INVALID_JSON`, `field: "body"`;
 6. o corpo de erro tem exatamente `error`, `code`, `message`, `fields`, `requestId`,
    com `error === message` e ambos string.
+
+Isso não depende de revisão manual: o teste
+`inventario: todo endpoint cobre campo ausente, tipo incorreto e valor vazio`
+(em `contratos_inventario_test.ts`) varre os `*_test.ts` de cada pasta e reprova
+a que não exercitar as três classes. Única exceção aceita,
+`eventos-despachante`, porque não tem payload — e ela precisa estar também em
+`VALIDACAO_EXTERNA`, com motivo escrito. Para as pastas vendorizadas o guarda
+também lê os testes da raiz (`<pasta>-contrato_test.ts`).
+
+### Descontinuação de versão (compatibilidade retroativa)
+
+O interruptor é um só: `DEPRECATED_VERSIONS` em `_shared/contract-version.ts`
+(hoje `{}`). Toda resposta do `external-db-bridge` passa por
+`contractVersionHeaders`, então marcar `{ v1: "<data ISO>" }` ali faz o endpoint
+responder com `Deprecation: true` e `Sunset: <data>` (RFC 8594) **sem mudar
+status nem corpo**. Fixado em `external-db-bridge/contract_version_test.ts`:
+emissor v1 continua aceito com os avisos no cabeçalho; o corpo é idêntico ao de
+antes; quem já migrou para v2 não recebe aviso; emissor sem header continua
+caindo no v1 em vez de ser empurrado para o v2; e data de sunset já vencida
+ainda é atendida (avisa, não bloqueia).
 
 ## 5. Limites conhecidos
 

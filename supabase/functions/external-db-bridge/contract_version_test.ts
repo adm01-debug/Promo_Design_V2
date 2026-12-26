@@ -240,3 +240,85 @@ Deno.test(
     assertEquals(validateRequestShape(parsed), "ACTION_NOT_ALLOWED");
   },
 );
+
+// --- Descontinuação de versão: v1 em sunset continua atendido --------------
+// Simula o único interruptor do sistema (DEPRECATED_VERSIONS em
+// _shared/contract-version.ts, hoje vazio): todas as respostas do bridge
+// passam por contractVersionHeaders, então marcar v1 aqui é o que acontece em
+// produção no dia em que o v1 entrar em descontinuação.
+const EM_DESCONTINUACAO = { v1: "2027-06-30T00:00:00Z" } as const;
+
+Deno.test(
+  "descontinuacao: emissor v1 continua aceito, com Deprecation e Sunset no cabecalho",
+  () => {
+    const req = new Request("https://x/external-db-bridge", {
+      method: "POST",
+      headers: { [CONTRACT_VERSION_HEADER]: "v1" },
+    });
+    const resolved = resolveContractVersion(req, "req-dep", VALID_PAYLOAD);
+    // A versão em descontinuação NÃO vira recusa: o emissor de hoje segue passando.
+    assertEquals(resolved, { ok: true, version: "v1", source: "header" });
+    assertEquals(BridgeRequestSchema.safeParse(VALID_PAYLOAD).success, true);
+
+    const headers = contractVersionHeaders("v1", EM_DESCONTINUACAO);
+    assertEquals(headers["X-Contract-Version"], "v1");
+    assertEquals(headers.Deprecation, "true");
+    assertEquals(headers.Sunset, new Date("2027-06-30T00:00:00Z").toUTCString());
+  },
+);
+
+Deno.test("descontinuacao: o corpo da resposta v1 nao muda (so o cabecalho avisa)", () => {
+  const corpo = {
+    success: true as const,
+    action: "sync_order" as const,
+    table: "service_orders" as const,
+    data: [{ id: "1" }],
+    metadata: { execution_time_ms: 12 },
+  };
+  assertEquals(BridgeResponseSchema.safeParse(corpo).success, true);
+  // Mesmo corpo com e sem descontinuação: o aviso vive só nos headers.
+  const semAviso = contractVersionHeaders("v1");
+  const comAviso = contractVersionHeaders("v1", EM_DESCONTINUACAO);
+  assertEquals(semAviso["X-Contract-Version"], comAviso["X-Contract-Version"]);
+  assertEquals(semAviso.Deprecation, undefined);
+  assertEquals(comAviso.Deprecation, "true");
+});
+
+Deno.test("descontinuacao: quem ja migrou para v2 nao recebe aviso nenhum", () => {
+  const req = new Request("https://x/external-db-bridge", {
+    method: "POST",
+    headers: { [CONTRACT_VERSION_HEADER]: "v2" },
+  });
+  assertEquals(resolveContractVersion(req, "req-v2", VALID_PAYLOAD), {
+    ok: true,
+    version: "v2",
+    source: "header",
+  });
+  const headers = contractVersionHeaders("v2", EM_DESCONTINUACAO);
+  assertEquals(headers.Deprecation, undefined);
+  assertEquals(headers.Sunset, undefined);
+});
+
+Deno.test(
+  "descontinuacao: emissor sem header continua caindo no v1 (nao e empurrado para o v2)",
+  () => {
+    const req = new Request("https://x/external-db-bridge", { method: "POST" });
+    const resolved = resolveContractVersion(req, "req-sem-header", VALID_PAYLOAD);
+    assertEquals(resolved, { ok: true, version: "v1", source: "default" });
+    assertEquals(contractVersionHeaders("v1", EM_DESCONTINUACAO).Deprecation, "true");
+  },
+);
+
+Deno.test("descontinuacao: data de sunset ja vencida ainda assim e atendida", () => {
+  // Compatibilidade retroativa de verdade: passar do Sunset avisa, nao bloqueia.
+  const vencida = { v1: "2020-01-01T00:00:00Z" } as const;
+  const req = new Request("https://x/external-db-bridge", {
+    method: "POST",
+    headers: { [CONTRACT_VERSION_HEADER]: "v1" },
+  });
+  assertEquals(resolveContractVersion(req, "req-vencida", VALID_PAYLOAD).ok, true);
+  assertEquals(
+    contractVersionHeaders("v1", vencida).Sunset,
+    new Date("2020-01-01T00:00:00Z").toUTCString(),
+  );
+});

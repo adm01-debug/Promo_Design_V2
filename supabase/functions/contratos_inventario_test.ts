@@ -163,3 +163,69 @@ Deno.test("inventario: nenhum teste alcanca import `npm:` (quebra o CI)", async 
       `Mova o schema para lib.ts/contract.ts e importe de la.`,
   );
 });
+
+/**
+ * Functions sem payload de entrada: os tres casos de contrato nao se aplicam.
+ * Precisa estar em VALIDACAO_EXTERNA tambem (com o motivo).
+ */
+const SEM_PAYLOAD = ["eventos-despachante"];
+
+/** Os tres casos que todo endpoint com payload precisa cobrir. */
+const CASOS_DE_CONTRATO: Array<{ nome: string; marca: RegExp }> = [
+  { nome: "campo ausente", marca: /ausente|obrigatori|missing|required/i },
+  {
+    nome: "tipo incorreto",
+    marca: /tipo incorreto|invalid_type|nao e objeto|non-object|tipo errado/i,
+  },
+  { nome: "valor vazio", marca: /vazi|too_small|empty|em branco/i },
+];
+
+Deno.test(
+  "inventario: todo endpoint cobre campo ausente, tipo incorreto e valor vazio",
+  async () => {
+    // Evidencia duravel do pedido: nao basta ter schema, o teste da function
+    // precisa exercitar as tres classes de payload invalido. Varre o texto dos
+    // *_test.ts da pasta (nomes de teste e asserts).
+    const faltando: string[] = [];
+    for (const pasta of await pastasDeFunction()) {
+      if (SEM_PAYLOAD.includes(pasta)) continue;
+      let texto = "";
+      for (const arquivo of (await arquivosTs(pasta)).filter((a) => a.endsWith("_test.ts"))) {
+        texto += await Deno.readTextFile(`${ROOT}${pasta}/${arquivo}`);
+      }
+      // Pastas vendorizadas (.promo-tarefas.lock) nao aceitam arquivo novo: o
+      // teste de contrato delas mora na raiz, como `<pasta>-contrato_test.ts`.
+      for await (const entry of Deno.readDir(ROOT)) {
+        if (!entry.isFile || !entry.name.endsWith("_test.ts")) continue;
+        if (!entry.name.startsWith(`${pasta}-`)) continue;
+        texto += await Deno.readTextFile(`${ROOT}${entry.name}`);
+      }
+      for (const caso of CASOS_DE_CONTRATO) {
+        if (!caso.marca.test(texto)) faltando.push(`${pasta}: ${caso.nome}`);
+      }
+    }
+    assertEquals(
+      faltando,
+      [],
+      `endpoint(s) sem caso de contrato: ${faltando.join("; ")}. ` +
+        `Cada function precisa de teste para campo ausente, tipo incorreto e valor vazio.`,
+    );
+  },
+);
+
+Deno.test("inventario: `SEM_PAYLOAD` so vale para excecao documentada", async () => {
+  const pastas = await pastasDeFunction();
+  for (const pasta of SEM_PAYLOAD) {
+    assertEquals(
+      pastas.includes(pasta),
+      true,
+      `SEM_PAYLOAD aponta para pasta inexistente: ${pasta}`,
+    );
+    assertEquals(
+      pasta in VALIDACAO_EXTERNA,
+      true,
+      `${pasta} precisa de motivo em VALIDACAO_EXTERNA`,
+    );
+  }
+  assertEquals(SEM_PAYLOAD.length <= 1, true, "lista SEM_PAYLOAD cresceu");
+});
