@@ -50,8 +50,16 @@ function psql(sql, { transacao }) {
     return spawnSync(
       "docker",
       [
-        "exec", "-i", container,
-        "psql", "-U", usuario, "-d", banco, "-h", "/var/run/postgresql",
+        "exec",
+        "-i",
+        container,
+        "psql",
+        "-U",
+        usuario,
+        "-d",
+        banco,
+        "-h",
+        "/var/run/postgresql",
         ...parametros,
       ],
       { input: sql, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
@@ -72,7 +80,9 @@ if (stubR.status !== 0) {
   process.exit(1);
 }
 
-const arquivos = readdirSync(DIR).filter((f) => f.endsWith(".sql")).sort();
+const arquivos = readdirSync(DIR)
+  .filter((f) => f.endsWith(".sql"))
+  .sort();
 let ok = 0;
 const falhas = [];
 
