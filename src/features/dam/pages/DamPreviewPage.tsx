@@ -72,6 +72,7 @@ export function peekLastPreviewAssetRaw(): { id: string | null; expired: boolean
 }
 
 export default function DamPreviewPage() {
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const { currentOrgId } = useOrganizations();
   const { clients } = useClients(currentOrgId);
   const filters = useDamFilters();
