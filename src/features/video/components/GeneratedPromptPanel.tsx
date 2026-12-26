@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, RotateCcw, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 
 export interface GeneratedPromptPanelProps {
   /** Prompt derivado das seleções atuais. */
@@ -33,47 +34,47 @@ export function GeneratedPromptPanel({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground">
-          <Wand2 className="h-3.5 w-3.5 text-primary" aria-hidden />
+        <p className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
+          <Wand2 className="h-4.5 w-4.5 text-primary" aria-hidden />
           Prompt gerado
         </p>
         <div className="flex items-center gap-1">
           {isEdited && (
             <Button
-              size="sm"
+              size="xs"
               variant="ghost"
-              className="h-7 gap-1 px-2 text-[10px]"
+              className="gap-2"
               onClick={() => onOverrideChange(null)}
             >
-              <RotateCcw className="h-3 w-3" aria-hidden />
+              <RotateCcw className="h-4 w-4 shrink-0" aria-hidden />
               Restaurar
             </Button>
           )}
           <Button
-            size="sm"
+            size="xs"
             variant="ghost"
-            className="h-7 gap-1 px-2 text-[10px]"
+            className="gap-2"
             onClick={handleCopy}
             aria-label="Copiar prompt"
           >
             {copied ? (
-              <Check className="h-3 w-3" aria-hidden />
+              <Check className="h-4 w-4 shrink-0" aria-hidden />
             ) : (
-              <Copy className="h-3 w-3" aria-hidden />
+              <Copy className="h-4 w-4 shrink-0" aria-hidden />
             )}
             {copied ? "Copiado" : "Copiar"}
           </Button>
         </div>
       </div>
 
-      <textarea
+      <Textarea
         value={value}
         onChange={(e) => onOverrideChange(e.target.value)}
         aria-label="Prompt final de geração de vídeo"
-        className="h-32 w-full resize-none rounded-lg border border-border bg-surface-2 p-3 font-mono text-[11px] leading-relaxed text-foreground focus:border-primary focus:outline-none"
+        className="h-32 resize-none "
       />
 
-      <p className="text-[10px] text-muted-foreground">
+      <p className="text-caption leading-[18px] text-muted-foreground">
         {isEdited
           ? "Prompt editado manualmente — as seleções acima não o atualizam mais."
           : "Atualizado automaticamente conforme suas escolhas. Edite para assumir o controle."}

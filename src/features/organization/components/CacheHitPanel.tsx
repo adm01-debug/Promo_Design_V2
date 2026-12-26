@@ -2,7 +2,16 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Zap, AlertTriangle } from "lucide-react";
+import { Zap, AlertTriangle } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 interface CacheTableRow {
   table_name: string;
@@ -36,7 +45,7 @@ function ratioBadge(value: number | null, goodThreshold = 99, warnThreshold = 95
 }
 
 export function CacheHitPanel() {
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "cache_hit"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<CacheHitResponse>(
@@ -55,35 +64,34 @@ export function CacheHitPanel() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-semibold flex items-center gap-2">
-          <Zap className="h-4 w-4" /> Cache Hit Ratio & uso de índices
-          {isFetching && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
+        <CardTitle className="font-semibold flex items-center gap-2">
+          <Zap className="h-4 w-4 shrink-0" /> Aproveitamento de cache & uso de índices
         </CardTitle>
       </CardHeader>
       <CardContent>
         {isLoading ? (
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <Spinner size="md" className="text-muted-foreground" />
           </div>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 mb-4">
               <div className="rounded-md border p-3">
-                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <p className="text-caption uppercase tracking-wide text-muted-foreground">
                   Heap cache global
                 </p>
                 <div className="mt-1 flex items-center gap-2">
                   {ratioBadge(result?.heap_hit_ratio ?? null)}
-                  <span className="text-[11px] text-muted-foreground">alvo ≥ 99%</span>
+                  <span className="text-caption text-muted-foreground">alvo ≥ 99%</span>
                 </div>
               </div>
               <div className="rounded-md border p-3">
-                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <p className="text-caption uppercase tracking-wide text-muted-foreground">
                   Índice cache global
                 </p>
                 <div className="mt-1 flex items-center gap-2">
                   {ratioBadge(result?.idx_hit_ratio ?? null)}
-                  <span className="text-[11px] text-muted-foreground">alvo ≥ 99%</span>
+                  <span className="text-caption text-muted-foreground">alvo ≥ 99%</span>
                 </div>
               </div>
             </div>
@@ -92,40 +100,50 @@ export function CacheHitPanel() {
               <p className="text-sm text-muted-foreground py-4">Sem atividade registrada.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b text-left text-muted-foreground">
-                      <th className="py-2 pr-3 font-medium">Tabela</th>
-                      <th className="py-2 pr-3 font-medium text-right">Seq scans</th>
-                      <th className="py-2 pr-3 font-medium text-right">Idx scans</th>
-                      <th className="py-2 pr-3 font-medium text-right">Uso de índice</th>
-                      <th className="py-2 pr-3 font-medium text-right">Heap hit</th>
-                      <th className="py-2 pr-3 font-medium text-right">Live tuples</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table className="text-xs" containerClassName="max-h-none">
+                  <TableHeader>
+                    <TableRow className="border-b text-left text-muted-foreground">
+                      <TableHead className="py-2 pr-3 font-medium">Tabela</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Seq scans</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Idx scans</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">
+                        Uso de índice
+                      </TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Heap hit</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">
+                        Live tuples
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {tables.map((t) => (
-                      <tr key={t.table_name} className="border-b last:border-none">
-                        <td className="py-2 pr-3 font-mono flex items-center gap-1">
+                      <TableRow key={t.table_name} className="border-b last:border-none">
+                        <TableCell className="py-2 pr-3 font-mono flex items-center gap-1">
                           {t.status === "warning" && (
-                            <AlertTriangle className="h-3 w-3 text-amber-500" />
+                            <AlertTriangle className="h-4 w-4 text-warning" />
                           )}
                           {t.table_name}
-                        </td>
-                        <td className="py-2 pr-3 text-right">{nf.format(t.seq_scans)}</td>
-                        <td className="py-2 pr-3 text-right">{nf.format(t.idx_scans)}</td>
-                        <td className="py-2 pr-3 text-right">
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
+                          {nf.format(t.seq_scans)}
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
+                          {nf.format(t.idx_scans)}
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
                           {ratioBadge(t.index_use_ratio, 80, 50)}
-                        </td>
-                        <td className="py-2 pr-3 text-right">{ratioBadge(t.heap_hit_ratio)}</td>
-                        <td className="py-2 pr-3 text-right text-muted-foreground">
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right">
+                          {ratioBadge(t.heap_hit_ratio)}
+                        </TableCell>
+                        <TableCell className="py-2 pr-3 text-right text-muted-foreground">
                           {nf.format(t.live_tuples)}
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
-                <p className="mt-3 text-[11px] text-muted-foreground">
+                  </TableBody>
+                </Table>
+                <p className="mt-3 text-caption text-muted-foreground">
                   Tabelas com muitos <em>seq scans</em> e baixa taxa de uso de índice em conjuntos
                   &gt;10k linhas indicam índices ausentes ou seletividade baixa.
                 </p>

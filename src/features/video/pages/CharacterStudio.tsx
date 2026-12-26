@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Plus, Trash2, Copy, Camera, Palette, Search, Heart, Video } from "lucide-react";
+import { User, Plus, Trash2, Copy, Camera, Palette, Heart, Video } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -15,6 +15,13 @@ import {
   STORAGE_KEY_ID,
   buildCharacterDescription,
 } from "@/features/video/lib/selected-character";
+import { SearchField } from "@/components/SearchField";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { Skeleton } from "@/components/ui/skeleton";
+import ErrorState from "@/components/ErrorState";
+import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const TRAIT_OPTIONS = [
   "Sorridente",
@@ -51,53 +58,26 @@ const OUTFIT_OPTIONS = [
   "Uniforme de marca",
 ];
 
-const DEMO_CHARACTERS: CharacterProfile[] = [
-  {
-    id: "char-1",
-    name: "Ana — Embaixadora Premium",
-    avatar: "👩‍💼",
-    style: "professional",
-    traits: ["Confiante", "Sorridente", "Líder"],
-    outfits: ["Blazer escuro", "Camisa social"],
-    poses: ["Segurando produto", "Apontando para produto"],
-    createdAt: new Date().toISOString(),
-    favorite: true,
-  },
-  {
-    id: "char-2",
-    name: "Lucas — Lifestyle Casual",
-    avatar: "🧑",
-    style: "casual",
-    traits: ["Amigável", "Jovem", "Criativo"],
-    outfits: ["Camiseta branca", "Jaqueta jeans"],
-    poses: ["Usando produto", "Selfie com produto"],
-    createdAt: new Date().toISOString(),
-    favorite: false,
-  },
-  {
-    id: "char-3",
-    name: "Equipe Fit",
-    avatar: "🏋️",
-    style: "sporty",
-    traits: ["Atlético", "Jovem", "Aventureiro"],
-    outfits: ["Regata", "Moletom cinza"],
-    poses: ["Usando produto", "Grupo usando produto"],
-    createdAt: new Date().toISOString(),
-    favorite: false,
-  },
-];
+const FILTROS_DE_PERSONAGENS = { q: "" };
 
 const CharacterStudio = () => {
   const navigate = useNavigate();
   const {
     characters,
+    isLoading: charactersLoading,
+    isError: charactersError,
+    refetch: refetchCharacters,
     add: addCharacter,
     remove: removeCharacter,
     toggleFavorite,
-  } = useCharacterProfiles(DEMO_CHARACTERS);
+  } = useCharacterProfiles();
   const [selectedChar, setSelectedChar] = useState<CharacterProfile | null>(null);
   const [isCreating, setIsCreating] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_PERSONAGENS);
+  const searchTerm = filtros.q;
+  const setSearchTerm = (v: string) => mudarFiltros({ q: v });
+  const [aExcluir, setAExcluir] = useState<string | null>(null);
+  const personagemAlvo = characters.find((c) => c.id === aExcluir);
   const [newName, setNewName] = useState("");
   const [newStyle, setNewStyle] = useState("professional");
   const [newTraits, setNewTraits] = useState<string[]>([]);
@@ -134,7 +114,7 @@ const CharacterStudio = () => {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(char.avatar, size / 2, size * 0.42);
+      ctx.fillText(char.name.slice(0, 1).toUpperCase(), size / 2, size * 0.42);
 
       ctx.font = `bold ${Math.round(size * 0.05)}px sans-serif`;
       ctx.fillText(char.name, size / 2, size * 0.78);
@@ -149,13 +129,16 @@ const CharacterStudio = () => {
       URL.revokeObjectURL(url);
       toast.success("Foto do personagem exportada");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível gerar a foto");
+      toast.error(mensagemErro(err, "gerar a foto"));
     }
   };
 
   const filteredChars = characters.filter((c) =>
     c.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
+  const atual = isCreating
+    ? null
+    : (characters.find((c) => c.id === selectedChar?.id) ?? filteredChars[0] ?? null);
   const deleteChar = (id: string) => {
     removeCharacter(id);
     if (selectedChar?.id === id) setSelectedChar(null);
@@ -168,11 +151,10 @@ const CharacterStudio = () => {
       toast.error("Dê um nome ao personagem");
       return;
     }
-    const style = CHARACTER_STYLES.find((s) => s.id === newStyle);
     const newChar: CharacterProfile = {
       id: `char-${Date.now()}`,
       name: newName,
-      avatar: style?.emoji || "👤",
+      avatar: "",
       style: newStyle,
       traits: newTraits,
       outfits: newOutfits,
@@ -191,40 +173,53 @@ const CharacterStudio = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col">
-      <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 shrink-0">
-        <div className="flex items-center gap-3">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
+      <ConfirmDialog
+        open={!!aExcluir}
+        onOpenChange={(aberto) => {
+          if (!aberto) setAExcluir(null);
+        }}
+        title={
+          personagemAlvo
+            ? `Excluir o personagem "${personagemAlvo.name}"?`
+            : "Excluir o personagem?"
+        }
+        description="Não dá para desfazer."
+        confirmLabel="Excluir"
+        variant="destructive"
+        onConfirm={() => {
+          if (aExcluir) deleteChar(aExcluir);
+          setAExcluir(null);
+        }}
+      />
+      <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3">
           <User className="w-5 h-5 text-primary" />
-          <h1 className="text-sm font-semibold text-foreground">Character Studio</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-primary/10 px-2 py-0.5 rounded">
-            Soul ID
-          </span>
+          <PageTitle>Character Studio</PageTitle>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-muted-foreground">
-            {characters.length} personagens
-          </span>
-          <Button size="sm" className="text-xs gap-1.5 h-8" onClick={() => setIsCreating(true)}>
-            <Plus className="w-3.5 h-3.5" /> Novo Personagem
+          {!charactersLoading && !charactersError && (
+            <span className="text-caption text-muted-foreground">
+              {characters.length} {characters.length === 1 ? "personagem" : "personagens"}
+            </span>
+          )}
+          <Button size="xs" className="gap-2" onClick={() => setIsCreating(true)}>
+            <Plus className="w-4.5 h-4.5" /> Novo Personagem
           </Button>
         </div>
       </div>
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         {/* Left: Character List */}
-        <div className="w-[320px] bg-card border-r border-border flex flex-col">
+        <div className="w-full shrink-0 max-h-80 bg-card border-b border-border flex flex-col md:w-[320px] md:max-h-none md:border-b-0 md:border-r">
           <div className="p-3 border-b border-border">
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Buscar personagens..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 rounded-lg bg-muted border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
-              />
-            </div>
+            <SearchField
+              value={searchTerm}
+              onValueChange={(v) => setSearchTerm(v)}
+              label="Buscar"
+              placeholder="Buscar personagens…"
+            />
           </div>
-          <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
+          <div className="flex-1 overflow-y-auto p-2 space-y-2">
             {filteredChars.map((char) => (
               <motion.div
                 key={char.id}
@@ -234,15 +229,26 @@ const CharacterStudio = () => {
                   setSelectedChar(char);
                   setIsCreating(false);
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedChar(char);
+                    setIsCreating(false);
+                  }
+                }}
                 role="button"
                 tabIndex={0}
-                className={`w-full rounded-xl border-2 p-3 text-left transition-all cursor-pointer ${selectedChar?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
+                aria-label={`Abrir personagem ${char.name}`}
+                className={`w-full rounded-lg border p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${atual?.id === char.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
               >
                 <div className="flex items-start gap-3">
-                  <div className="text-3xl">{char.avatar}</div>
+                  <User aria-hidden className="h-6 w-6 shrink-0 text-muted-foreground" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-foreground truncate">
+                      <span
+                        className="text-xs font-semibold text-foreground line-clamp-2"
+                        title={char.name}
+                      >
                         {char.name}
                       </span>
                       <span
@@ -262,18 +268,18 @@ const CharacterStudio = () => {
                         className="inline-flex p-0.5 cursor-pointer"
                       >
                         <Heart
-                          className={`w-3.5 h-3.5 ${char.favorite ? "fill-red-500 text-red-500" : "text-muted-foreground"}`}
+                          className={`w-4.5 h-4.5 ${char.favorite ? "fill-accent text-accent" : "text-muted-foreground"}`}
                         />
                       </span>
                     </div>
-                    <span className="text-[10px] text-primary font-mono">
+                    <span className="text-caption text-primary ">
                       {CHARACTER_STYLES.find((s) => s.id === char.style)?.label}
                     </span>
-                    <div className="flex gap-1 mt-1.5 flex-wrap">
+                    <div className="flex gap-1 mt-2 flex-wrap">
                       {char.traits.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="text-[8px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground"
+                          className="px-2 .5 rounded-full bg-muted text-muted-foreground"
                         >
                           {t}
                         </span>
@@ -287,7 +293,7 @@ const CharacterStudio = () => {
         </div>
 
         {/* Center: Detail / Creator */}
-        <div className="flex-1 flex flex-col overflow-y-auto">
+        <div className="flex-none flex flex-col overflow-y-auto md:flex-1">
           <AnimatePresence mode="wait">
             {isCreating ? (
               <CharacterCreator
@@ -310,9 +316,9 @@ const CharacterStudio = () => {
                 outfitOptions={OUTFIT_OPTIONS}
                 poseOptions={POSE_OPTIONS}
               />
-            ) : selectedChar ? (
+            ) : atual ? (
               <motion.div
-                key={selectedChar.id}
+                key={atual.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -320,20 +326,17 @@ const CharacterStudio = () => {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-20 h-20 rounded-2xl bg-muted border-2 border-border flex items-center justify-center text-5xl">
-                      {selectedChar.avatar}
+                    <div className="w-16 h-16 rounded-lg bg-muted border-2 border-border flex items-center justify-center text-muted-foreground">
+                      <User aria-hidden className="h-8 w-8" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-foreground">{selectedChar.name}</h2>
-                      <span className="text-xs text-primary font-mono">
-                        {CHARACTER_STYLES.find((s) => s.id === selectedChar.style)?.label}
+                      <h2 className="text-section font-semibold text-foreground">{atual.name}</h2>
+                      <span className="text-xs text-primary ">
+                        {CHARACTER_STYLES.find((s) => s.id === atual.style)?.label}
                       </span>
-                      <div className="flex gap-1.5 mt-2 flex-wrap">
-                        {selectedChar.traits.map((t) => (
-                          <span
-                            key={t}
-                            className="text-[9px] px-2 py-0.5 rounded-full bg-primary/10 text-primary"
-                          >
+                      <div className="flex gap-2 mt-2 flex-wrap">
+                        {atual.traits.map((t) => (
+                          <span key={t} className="px-2 .5 rounded-full bg-primary/10 text-primary">
                             {t}
                           </span>
                         ))}
@@ -343,60 +346,71 @@ const CharacterStudio = () => {
                   <div className="flex gap-1">
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-8 text-xs gap-1"
+                      size="xs"
+                      className="gap-1"
                       onClick={() => {
-                        navigator.clipboard.writeText(generatePrompt(selectedChar));
+                        navigator.clipboard.writeText(generatePrompt(atual));
                         toast.success("Prompt do personagem copiado!");
                       }}
                     >
-                      <Copy className="w-3.5 h-3.5" /> Prompt
+                      <Copy className="w-4.5 h-4.5" /> Prompt
                     </Button>
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-8 text-xs text-destructive gap-1"
-                      onClick={() => deleteChar(selectedChar.id)}
+                      size="xs"
+                      className="text-destructive gap-1"
+                      onClick={() => setAExcluir(atual.id)}
+                      aria-label="Excluir personagem"
+                      title="Excluir personagem"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4.5 h-4.5" />
                     </Button>
                   </div>
                 </div>
                 <div className="rounded-xl border border-border bg-muted p-4">
-                  <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+                  <p
+                    id="estudio-prompt-gerado-automatica"
+                    className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                  >
                     Prompt Gerado Automaticamente
-                  </label>
-                  <p className="text-xs text-foreground leading-relaxed font-mono">
-                    {generatePrompt(selectedChar)}
+                  </p>
+                  <p className="text-xs text-foreground leading-relaxed ">
+                    {generatePrompt(atual)}
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+                    <p
+                      id="estudio-figurinos"
+                      className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                    >
                       Figurinos
-                    </label>
+                    </p>
                     <div className="space-y-1">
-                      {selectedChar.outfits.map((o) => (
+                      {atual.outfits.map((o) => (
                         <div
                           key={o}
                           className="flex items-center gap-2 text-xs text-foreground bg-muted rounded-lg px-3 py-2"
                         >
-                          <Palette className="w-3 h-3 text-primary" /> {o}
+                          <Palette className="w-4 h-4 text-primary" /> {o}
                         </div>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+                    <p
+                      id="estudio-poses-com-produto"
+                      className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+                    >
                       Poses com Produto
-                    </label>
+                    </p>
                     <div className="space-y-1">
-                      {selectedChar.poses.map((p) => (
+                      {atual.poses.map((p) => (
                         <div
                           key={p}
                           className="flex items-center gap-2 text-xs text-foreground bg-muted rounded-lg px-3 py-2"
                         >
-                          <Camera className="w-3 h-3 text-primary" /> {p}
+                          <Camera className="w-4 h-4 text-primary" /> {p}
                         </div>
                       ))}
                     </div>
@@ -406,35 +420,49 @@ const CharacterStudio = () => {
                   <Button
                     variant="outline"
                     className="gap-2 text-xs"
-                    onClick={() => void handleGeneratePhoto(selectedChar)}
+                    onClick={() => void handleGeneratePhoto(atual)}
                   >
-                    <Camera className="w-4 h-4" /> Gerar Foto
+                    <Camera className="w-4 h-4 shrink-0" /> Gerar ficha
                   </Button>
-                  <Button
-                    className="gap-2 text-xs bg-gradient-to-r from-primary to-secondary text-white border-none"
-                    onClick={() => handleUseInVideo(selectedChar)}
-                  >
-                    <Video className="w-4 h-4" /> Usar no Vídeo
+                  <Button className="gap-2 text-xs" onClick={() => handleUseInVideo(atual)}>
+                    <Video className="w-4 h-4 shrink-0" /> Usar no Vídeo
                   </Button>
                 </div>
               </motion.div>
-            ) : (
+            ) : charactersLoading ? (
+              <div className="space-y-3" aria-busy="true">
+                {Array.from({ length: 6 }, (_, i) => (
+                  <Skeleton key={i} className="h-20 rounded-lg" />
+                ))}
+              </div>
+            ) : charactersError ? (
+              <ErrorState
+                title="Não foi possível carregar os personagens"
+                onRetry={() => void refetchCharacters()}
+              />
+            ) : characters.length === 0 ? (
               <motion.div
                 key="empty"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex-1 flex flex-col items-center justify-center text-center p-8"
+                className="flex-1 flex flex-col items-center justify-center text-center p"
               >
                 <User className="w-16 h-16 text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">Character Studio</h3>
+                <h2 className="text-section font-semibold text-foreground mb-2">
+                  Nenhum personagem ainda
+                </h2>
                 <p className="text-sm text-muted-foreground max-w-md mb-6">
                   Crie personagens consistentes que interagem com seus produtos em diferentes
                   cenários.
                 </p>
                 <Button onClick={() => setIsCreating(true)} className="gap-2">
-                  <Plus className="w-4 h-4" /> Criar Primeiro Personagem
+                  <Plus className="w-4 h-4 shrink-0" /> Criar Primeiro Personagem
                 </Button>
               </motion.div>
+            ) : (
+              <p key="sem-resultado" className="m-auto text-sm text-muted-foreground">
+                Nenhum personagem com esse nome.
+              </p>
             )}
           </AnimatePresence>
         </div>

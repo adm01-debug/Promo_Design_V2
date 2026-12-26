@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { motion, AnimatePresence } from "framer-motion";
-import { Layers, Mail, Lock, Loader2, Eye, EyeOff, Shield, Sparkles } from "lucide-react";
-
-import { useToast } from "@/hooks/use-toast";
+import { Layers, Mail, Lock, Eye, EyeOff, Shield } from "lucide-react";
+import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 import { useAuth } from "@/hooks/use-auth";
 import { Navigate, useNavigate } from "react-router-dom";
 import AuthLeftPanel from "@/components/AuthLeftPanel";
@@ -17,10 +17,14 @@ import {
   isRememberDeviceEnabled,
   setRememberDevice,
 } from "@/integrations/supabase/session-storage";
+import LoadingScreen from "@/components/LoadingScreen";
+import { Spinner } from "@/components/ui/spinner";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 type AuthMode = "login" | "forgot";
 
 const Auth = () => {
+  usePageTitle("Entrar");
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const [mode, setMode] = useState<AuthMode | "mfa">("login");
@@ -33,8 +37,9 @@ const Auth = () => {
     setRememberDevice(checked);
   };
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState("");
   const [touched, setTouched] = useState<{ email?: boolean; password?: boolean }>({});
-  const { toast } = useToast();
+  const [sentTo, setSentTo] = useState("");
 
   const emailError = useMemo(() => {
     if (!touched.email || !email) return "";
@@ -45,7 +50,7 @@ const Auth = () => {
     return password.length < 10 ? "Mínimo de 10 caracteres" : "";
   }, [password, touched.password, mode]);
 
-  if (authLoading) return null;
+  if (authLoading) return <LoadingScreen fullScreen />;
   if (user) return <Navigate to="/" replace />;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -57,11 +62,7 @@ const Auth = () => {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast({
-          title: "E-mail enviado",
-          description: "Verifique sua caixa de entrada para redefinir a senha.",
-        });
-        setMode("login");
+        setSentTo(email);
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -72,11 +73,7 @@ const Auth = () => {
         }
       }
     } catch (error: unknown) {
-      toast({
-        title: "Erro",
-        description: error instanceof Error ? error.message : "Ocorreu um erro. Tente novamente.",
-        variant: "destructive",
-      });
+      setFormError(mensagemErroLogin(error, mode));
     } finally {
       setLoading(false);
     }
@@ -94,10 +91,10 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex" role="main">
+    <main className="min-h-screen bg-background flex">
       <a
         href="#auth-form"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-tour focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring"
       >
         Pular para o formulário
       </a>
@@ -107,20 +104,20 @@ const Auth = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md space-y-8"
+          className="w-full max-w-md space-y"
         >
           <div className="flex lg:hidden items-center justify-center gap-3 mb-4">
             <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
               <Layers className="w-6 h-6 text-primary-foreground" aria-hidden="true" />
             </div>
-            <span className="text-xl font-display font-bold text-foreground">Promo Design</span>
+            <span className="text-xl font-display font-semibold text-foreground">Promo Design</span>
           </div>
 
           <div>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            <h1 className="text-2xl sm:text-3xl font-display font-semibold text-foreground">
               {headingText[mode]}
             </h1>
-            <p className="text-sm text-foreground/60 mt-1" id="auth-description">
+            <p className="text-sm text-foreground mt-1" id="auth-description">
               {subtitleText[mode]}
             </p>
           </div>
@@ -145,12 +142,13 @@ const Auth = () => {
                 <form
                   id="auth-form"
                   onSubmit={handleSubmit}
-                  className="space-y-5"
+                  className="space-y-4"
                   aria-describedby="auth-description"
                   aria-label={headingText[mode]}
+                  hidden={!!sentTo}
                 >
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">E-mail</Label>
                     <div className="relative">
                       <Mail
                         className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"
@@ -161,9 +159,12 @@ const Auth = () => {
                         type="email"
                         placeholder="seu@email.com"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          setFormError("");
+                        }}
                         onBlur={() => setTouched((t) => ({ ...t, email: true }))}
-                        className={`pl-10 h-12 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${emailError ? "border-destructive" : ""}`}
+                        className={`pl-10 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${emailError ? "border-destructive" : ""}`}
                         required
                         autoComplete="email"
                         aria-required="true"
@@ -189,13 +190,14 @@ const Auth = () => {
                         <div className="flex items-center justify-between">
                           <Label htmlFor="password">Senha</Label>
                           {mode === "login" && (
-                            <button
+                            <Button
                               type="button"
+                              variant="link"
                               onClick={() => setMode("forgot")}
-                              className="text-xs text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+                              className="h-auto p-0 text-sm min-h-6 py-1 -my-1"
                             >
                               Esqueceu a senha?
-                            </button>
+                            </Button>
                           )}
                         </div>
                         <div className="relative">
@@ -208,9 +210,12 @@ const Auth = () => {
                             type={showPassword ? "text" : "password"}
                             placeholder="••••••••"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e) => {
+                              setPassword(e.target.value);
+                              setFormError("");
+                            }}
                             onBlur={() => setTouched((t) => ({ ...t, password: true }))}
-                            className={`pl-10 pr-10 h-12 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${passwordError ? "border-destructive" : ""}`}
+                            className={`pl-10 pr-12 h-11 bg-surface-1 border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${passwordError ? "border-destructive" : ""}`}
                             required
                             minLength={10}
                             autoComplete="current-password"
@@ -218,18 +223,20 @@ const Auth = () => {
                             aria-invalid={!!passwordError}
                             aria-describedby={passwordError ? "password-error" : undefined}
                           />
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon-sm"
                             onClick={() => setShowPassword(!showPassword)}
                             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                            className="absolute inset-y-0 right-0 my-auto flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground"
                           >
                             {showPassword ? (
-                              <EyeOff className="w-4 h-4" aria-hidden="true" />
+                              <EyeOff className="w-4 h-4 shrink-0" aria-hidden="true" />
                             ) : (
-                              <Eye className="w-4 h-4" aria-hidden="true" />
+                              <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
                             )}
-                          </button>
+                          </Button>
                         </div>
                         {passwordError && (
                           <p id="password-error" className="text-xs text-destructive mt-1">
@@ -250,7 +257,7 @@ const Auth = () => {
                       <div className="flex-1">
                         <Label
                           htmlFor="remember-device"
-                          className="text-sm font-normal leading-tight cursor-pointer"
+                          className="text-sm font-normal leading-tight cursor-pointer py-2"
                         >
                           Lembrar neste dispositivo
                         </Label>
@@ -260,17 +267,21 @@ const Auth = () => {
                       </div>
                     </div>
                   )}
+                  {formError && (
+                    <p role="alert" className="text-body text-destructive">
+                      {formError}
+                    </p>
+                  )}
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-12 text-base font-semibold bg-gradient-primary text-primary-foreground shadow-lg hover:shadow-primary/25 transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="w-full h-11 text-base font-semibold bg-gradient-primary text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     aria-busy={loading}
                   >
                     {loading ? (
-                      <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+                      <Spinner size="md" />
                     ) : (
                       <>
-                        <Sparkles className="w-4 h-4 mr-2" aria-hidden="true" />
                         {mode === "login" && "Entrar"}
                         {mode === "forgot" && "Enviar link"}
                       </>
@@ -278,9 +289,29 @@ const Auth = () => {
                   </Button>
                 </form>
 
+                {sentTo && (
+                  <div className="space-y-4">
+                    <p role="status" className="text-body">
+                      Enviamos um link para {sentTo}. Confira também a caixa de spam.
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full h-11"
+                      onClick={() => {
+                        setSentTo("");
+                        setMode("login");
+                        setPassword("");
+                      }}
+                    >
+                      Voltar ao login
+                    </Button>
+                  </div>
+                )}
+
                 {mode !== "forgot" && (
                   <>
-                    <div className="relative mt-6" role="separator">
+                    <div className="relative mt-4" role="separator">
                       <div className="absolute inset-0 flex items-center">
                         <span className="w-full border-t border-border" />
                       </div>
@@ -290,25 +321,20 @@ const Auth = () => {
                         </span>
                       </div>
                     </div>
-                    <div className="space-y-3 mt-6" role="group" aria-label="Login social">
+                    <div className="space-y-3 mt-4" role="group" aria-label="Login social">
                       <Button
                         type="button"
                         variant="outline"
-                        className="w-full h-12 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="w-full h-11 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         aria-label="Entrar com Google"
                         onClick={async () => {
                           const { error } = await lovable.auth.signInWithOAuth("google", {
                             redirect_uri: window.location.origin,
                           });
-                          if (error)
-                            toast({
-                              title: "Erro",
-                              description: String(error),
-                              variant: "destructive",
-                            });
+                          if (error) toast.error("Erro", { description: String(error) });
                         }}
                       >
-                        <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg className="w-5 h-5 " viewBox="0 0 24 24" aria-hidden="true">
                           <path
                             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
                             fill="#4285F4"
@@ -331,22 +357,17 @@ const Auth = () => {
                       <Button
                         type="button"
                         variant="outline"
-                        className="w-full h-12 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="w-full h-11 border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         aria-label="Entrar com Apple"
                         onClick={async () => {
                           const { error } = await lovable.auth.signInWithOAuth("apple", {
                             redirect_uri: window.location.origin,
                           });
-                          if (error)
-                            toast({
-                              title: "Erro",
-                              description: String(error),
-                              variant: "destructive",
-                            });
+                          if (error) toast.error("Erro", { description: String(error) });
                         }}
                       >
                         <svg
-                          className="w-5 h-5 mr-2"
+                          className="w-5 h-5 "
                           viewBox="0 0 24 24"
                           fill="currentColor"
                           aria-hidden="true"
@@ -369,23 +390,44 @@ const Auth = () => {
               </p>
             )}
             {mode === "forgot" && (
-              <button
+              <Button
+                type="button"
+                variant="link"
                 onClick={() => setMode("login")}
-                className="text-primary hover:underline font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+                className="h-auto p-0 text-xs font-medium"
               >
                 Voltar ao login
-              </button>
+              </Button>
             )}
           </div>
 
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground pt-2 mt-4">
-            <Shield className="w-3.5 h-3.5" aria-hidden="true" />
+            <Shield className="w-4.5 h-4.5" aria-hidden="true" />
             <span>Conexão segura · Dados criptografados</span>
           </div>
         </motion.div>
       </div>
-    </div>
+    </main>
   );
 };
 
 export default Auth;
+
+const MENSAGEM_ENTRADA: Record<string, string> = {
+  invalid_credentials: "E-mail ou senha incorretos.",
+  email_not_confirmed: "Confirme seu e-mail antes de entrar.",
+  over_request_rate_limit: "Muitas tentativas. Aguarde um minuto.",
+};
+
+function mensagemErroLogin(error: unknown, modo: AuthMode | "mfa"): string {
+  const padrao =
+    modo === "forgot"
+      ? "Não foi possível enviar o link. Tente novamente."
+      : "Não foi possível entrar. Tente novamente.";
+  const codigo = (error as { code?: string } | null)?.code;
+  if (codigo && MENSAGEM_ENTRADA[codigo]) return MENSAGEM_ENTRADA[codigo];
+  if (error instanceof Error && /failed to fetch|networkerror/i.test(error.message)) {
+    return mensagemErro(error, "entrar");
+  }
+  return padrao;
+}

@@ -30,13 +30,21 @@ const TYPES: { value: AssetType; label: string }[] = [
 
 interface Props {
   filters: UseDamFiltersReturn;
+  idPrefix?: string;
   clients: Client[];
   assets: Asset[];
   total: number;
   isLoading: boolean;
 }
 
-export function PreviewSidebar({ filters, clients, assets, total, isLoading }: Props) {
+export function PreviewSidebar({
+  filters,
+  idPrefix = "",
+  clients,
+  assets,
+  total,
+  isLoading,
+}: Props) {
   const {
     state,
     setSearch,
@@ -52,26 +60,31 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
   const availableTags = Array.from(new Set(assets.flatMap((a) => a.tags))).sort();
 
   return (
-    <aside className="w-72 shrink-0 border-r border-border bg-card/40 flex flex-col">
+    <aside className="hidden md:flex w-72 shrink-0 border-r border-border bg-card/40 flex-col">
       <div className="p-4 space-y-4 overflow-y-auto flex-1">
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Buscar</Label>
+          <Label htmlFor={`${idPrefix}filtro-buscar`} className="text-xs text-muted-foreground">
+            Buscar
+          </Label>
           <Input
-            placeholder="Nome, descrição, tag..."
+            id={`${idPrefix}filtro-buscar`}
+            placeholder="Nome, descrição, tag…"
             value={state.search}
             onChange={(e) => setSearch(e.target.value)}
             className="h-9"
           />
           {state.search.trim().length > 0 && state.search.trim().length < MIN_SEARCH_LENGTH && (
-            <p className="text-[11px] text-muted-foreground pt-0.5">
+            <p className="text-caption text-muted-foreground pt-0.5">
               Digite ao menos {MIN_SEARCH_LENGTH} caracteres para buscar
             </p>
           )}
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Tipo</Label>
-          <div className="flex flex-wrap gap-1.5">
+          <Label htmlFor={`${idPrefix}filtro-tipo`} className="text-xs text-muted-foreground">
+            Tipo
+          </Label>
+          <div className="flex flex-wrap gap-2">
             {TYPES.map((t) => {
               const active = state.assetTypes.includes(t.value);
               return (
@@ -97,12 +110,14 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Cliente</Label>
+          <Label htmlFor={`${idPrefix}filtro-cliente`} className="text-xs text-muted-foreground">
+            Cliente
+          </Label>
           <Select
             value={state.clientId}
             onValueChange={(v) => setClientId(v as typeof state.clientId)}
           >
-            <SelectTrigger className="h-9">
+            <SelectTrigger className="h-9" id={`${idPrefix}filtro-cliente`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -118,9 +133,11 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Ordenação</Label>
+          <Label htmlFor={`${idPrefix}filtro-ordena-o`} className="text-xs text-muted-foreground">
+            Ordenação
+          </Label>
           <Select value={state.sort} onValueChange={(v) => setSort(v as typeof state.sort)}>
-            <SelectTrigger className="h-9">
+            <SelectTrigger className="h-9" id={`${idPrefix}filtro-ordena-o`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -137,8 +154,11 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
 
         {availableTags.length > 0 && (
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Tags</Label>
+            <Label htmlFor={`${idPrefix}filtro-tags`} className="text-xs text-muted-foreground">
+              Tags
+            </Label>
             <TagFilter
+              aria-labelledby="filtro-tags"
               availableTags={availableTags}
               selected={state.tags}
               onChange={setTags}
@@ -150,11 +170,11 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
 
         <div className="flex items-center gap-2 pt-2">
           <Switch
-            id="preview-archived"
+            id={`${idPrefix}preview-archived`}
             checked={state.includeArchived}
             onCheckedChange={setIncludeArchived}
           />
-          <Label htmlFor="preview-archived" className="text-xs cursor-pointer">
+          <Label htmlFor={`${idPrefix}preview-archived`} className="text-xs cursor-pointer">
             Incluir arquivados
           </Label>
         </div>
@@ -162,11 +182,9 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
 
       <div className="border-t border-border p-3 space-y-2">
         <div className="text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
-          <span>
-            {isLoading ? "Carregando..." : `${total} ${total === 1 ? "asset" : "assets"}`}
-          </span>
+          <span>{isLoading ? "Carregando…" : `${total} ${total === 1 ? "asset" : "assets"}`}</span>
           {state.sort === "relevance" && state.search.trim().length >= MIN_SEARCH_LENGTH && (
-            <Badge variant="secondary" className="text-[10px] py-0 px-1.5 font-normal">
+            <Badge variant="secondary" className="px-2 font-normal">
               por relevância
             </Badge>
           )}

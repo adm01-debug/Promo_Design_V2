@@ -265,7 +265,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
     onSuccess: () => qc.invalidateQueries({ queryKey: ["assets", organizationId] }),
   });
 
-  const purgeMany = useMutation({
+  const purgeMany = useMutation<number, Error, string[], unknown>({
     mutationFn: async (ids: string[]) => {
       const { data, error } = await supabase
         .from("assets")
@@ -293,7 +293,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
       if (deleteError) throw deleteError;
       return targets.length;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["assets", organizationId] }),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["assets", organizationId] }),
   });
 
   return {
@@ -306,6 +306,8 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
       : 1,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
+    isError: query.isError,
+    refetch: query.refetch,
     create,
     update,
     archive,

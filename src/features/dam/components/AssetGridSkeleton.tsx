@@ -42,14 +42,14 @@ export function AssetGridSkeleton({
       </div>
     ) : (
       <div
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+        className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
         data-testid="asset-grid-skeleton-grid"
       >
         {Array.from({ length: safeCount }).map((_, i) => (
           <div key={i} className="space-y-2">
-            <Skeleton className="aspect-square w-full" />
-            <Skeleton className="h-3 w-2/3" />
-            <Skeleton className="h-3 w-1/3" />
+            <Skeleton className="aspect-[4/3] w-full" />
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-1/3" />
           </div>
         ))}
       </div>
@@ -63,7 +63,7 @@ export function AssetGridSkeleton({
       data-testid="asset-grid-skeleton"
       className={cn(
         overlay
-          ? "absolute inset-0 z-10 bg-background/60 backdrop-blur-sm pointer-events-none animate-in fade-in duration-150"
+          ? "absolute inset-0 z-base bg-background/60 backdrop-blur-sm pointer-events-none animate-in fade-in duration-150"
           : "w-full",
         className,
       )}

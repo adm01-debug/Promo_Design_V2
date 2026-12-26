@@ -8,10 +8,11 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Loader2, ImageOff } from "lucide-react";
+import { ImageOff } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { getAssetSignedUrl, useAssetVersions, type Asset } from "../hooks/use-assets";
+import { Spinner } from "@/components/ui/spinner";
 
 interface QuickVersionCompareDialogProps {
   asset: Asset | null;
@@ -44,11 +45,11 @@ function VersionPane({ asset, label }: { asset: Asset | null; label: string }) {
   return (
     <div className="flex flex-col gap-2 min-w-0">
       <div className="flex items-center justify-between gap-2">
-        <Badge variant="outline" className="text-[10px]">
+        <Badge variant="outline" className="text-caption">
           {label}
         </Badge>
         {asset && (
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             v{asset.version} ·{" "}
             {formatDistanceToNow(new Date(asset.created_at), { addSuffix: true, locale: ptBR })}
           </span>
@@ -72,7 +73,7 @@ function VersionPane({ asset, label }: { asset: Asset | null; label: string }) {
         )}
       </div>
       {asset && (
-        <p className="text-[11px] text-muted-foreground truncate" title={asset.name}>
+        <p className="text-caption text-muted-foreground truncate" title={asset.name}>
           {asset.name}
         </p>
       )}
@@ -104,7 +105,7 @@ export function QuickVersionCompareDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Comparar versões</DialogTitle>
           <DialogDescription>
@@ -114,7 +115,7 @@ export function QuickVersionCompareDialog({
 
         {versionsQuery.isLoading ? (
           <div className="flex items-center justify-center gap-2 py-12 text-muted-foreground text-sm">
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Spinner size="sm" />
             Carregando versões…
           </div>
         ) : (

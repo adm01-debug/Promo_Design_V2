@@ -1,38 +1,59 @@
 import { useState } from "react";
+import { plural } from "@/lib/plural";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { toast } from "sonner";
-import { Trash2, ArchiveRestore, Loader2 } from "lucide-react";
+import { Trash2, ArchiveRestore } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useAssets, MIN_SEARCH_LENGTH, type Asset } from "../hooks/use-assets";
 import { AssetCard } from "../components/AssetCard";
-import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
+import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const PAGE_SIZE = 24;
 
+const FILTROS_DA_LIXEIRA = { q: "", page: "1" };
+
 export default function DamTrashPage() {
   const { currentOrgId, can } = useOrganizations();
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_LIXEIRA);
+  const search = filtros.q;
+  const page = Math.max(1, Number(filtros.page) || 1);
+  // Mudar a busca volta para a primeira pagina
+  const setSearch = (v: string) => mudarFiltros({ q: v, page: "1" });
+  const setPage = (p: number) => mudarFiltros({ page: String(p) });
+  const askConfirm = useConfirm();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [detail, setDetail] = useState<Asset | null>(null);
   const debouncedSearch = useDebounce(search, 300);
 
-  const { assets, total, totalPages, isLoading, isFetching, restoreMany, purgeMany } = useAssets(
-    currentOrgId || "",
-    {
-      archivedOnly: true,
-      includeArchived: true,
-      search: debouncedSearch.trim() || undefined,
-      page,
-      pageSize: PAGE_SIZE,
-    },
-  );
+  const {
+    assets,
+    total,
+    totalPages,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+    restoreMany,
+    purgeMany,
+  } = useAssets(currentOrgId || "", {
+    archivedOnly: true,
+    includeArchived: true,
+    search: debouncedSearch.trim() || undefined,
+    page,
+    pageSize: PAGE_SIZE,
+  });
 
   if (!currentOrgId)
     return (
@@ -61,26 +82,28 @@ export default function DamTrashPage() {
   const handleRestoreSelected = async () => {
     try {
       await restoreMany.mutateAsync(Array.from(selectedIds));
-      toast.success(`${selectedIds.size} asset(s) restaurado(s)`);
+      toast.success(plural(selectedIds.size, "arquivo restaurado", "arquivos restaurados"));
       setSelectedIds(new Set());
     } catch {
-      toast.error("Falha ao restaurar. Tente novamente.");
+      toast.error("Não foi possível restaurar. Tente novamente.");
     }
   };
 
   const handlePurgeSelected = async () => {
     const count = selectedIds.size;
-    const confirmed = window.confirm(
-      `Excluir definitivamente ${count} asset(s)? Os arquivos serão removidos do storage. Isso não pode ser desfeito.`,
-    );
+    const confirmed = await askConfirm({
+      title: `Excluir definitivamente ${plural(count, "arquivo", "arquivos")}?`,
+      description: "Os arquivos serão removidos do storage. Isso não pode ser desfeito.",
+      confirmLabel: "Excluir",
+    });
     if (!confirmed) return;
 
     try {
-      const purged = await purgeMany.mutateAsync(Array.from(selectedIds));
-      toast.success(`${purged} asset(s) excluído(s) definitivamente`);
+      await purgeMany.mutateAsync(Array.from(selectedIds));
+      toast.success("Arquivos excluídos definitivamente");
       setSelectedIds(new Set());
     } catch {
-      toast.error("Falha ao excluir definitivamente. Tente novamente.");
+      toast.error("Não foi possível excluir. Tente novamente.");
     }
   };
 
@@ -89,82 +112,100 @@ export default function DamTrashPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
+          <PageTitle>
             <Trash2 className="w-6 h-6" />
-            Lixeira de Assets
-          </h1>
+            Lixeira
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             Assets arquivados aguardando restauração ou exclusão definitiva
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Badge variant="secondary">{total} arquivado(s)</Badge>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!hasSelection}
-            onClick={() => setSelectedIds(new Set())}
-          >
-            Limpar seleção ({selectedIds.size})
-          </Button>
-          <Button
-            size="sm"
-            disabled={!hasSelection || !canDelete || restoreMany.isPending}
-            onClick={handleRestoreSelected}
-          >
-            {restoreMany.isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-            ) : (
-              <ArchiveRestore className="w-4 h-4 mr-2" />
-            )}
-            Restaurar selecionados
-          </Button>
-          <Button
-            variant="destructive"
-            size="sm"
-            disabled={!hasSelection || !canDelete || purgeMany.isPending}
-            onClick={handlePurgeSelected}
-          >
-            {purgeMany.isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-            ) : (
-              <Trash2 className="w-4 h-4 mr-2" />
-            )}
-            Excluir definitivamente
-          </Button>
-        </div>
+        <Badge variant="secondary" className="whitespace-nowrap">
+          {total} {total === 1 ? "arquivo" : "arquivos"}
+        </Badge>
       </header>
 
       <div className="flex-1 min-w-[240px] max-w-md">
-        <Input
-          placeholder="Buscar na lixeira..."
+        <SearchField
           value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
+          onValueChange={(v) => {
+            setSearch(v);
             setPage(1);
           }}
+          label="Buscar na lixeira"
+          placeholder="Buscar na lixeira…"
+          size="sm"
         />
       </div>
 
       {isLoading && !isFetching ? (
-        <AssetGridSkeleton viewMode="grid" count={PAGE_SIZE} />
+        <div
+          className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando arquivos</span>
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-square rounded-lg" />
+          ))}
+        </div>
+      ) : isError && assets.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar os arquivos"
+          onRetry={() => void refetch()}
+        />
       ) : assets.length === 0 ? (
-        <Card className="p-12 text-center text-muted-foreground">
-          {searchDetails ? "Nenhum asset arquivado corresponde à busca" : "A lixeira está vazia"}
-        </Card>
+        searchDetails ? (
+          <EmptyState
+            icon={Trash2}
+            title="Nenhum arquivo na lixeira com essa busca"
+            actionLabel="Limpar filtros"
+            onAction={() => {
+              setSearch("");
+              setPage(1);
+            }}
+          />
+        ) : (
+          <EmptyState icon={Trash2} title="A lixeira está vazia" />
+        )
       ) : (
         <>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 min-h-9 text-sm text-muted-foreground">
             <Checkbox
               checked={allSelected}
               onCheckedChange={toggleAll}
               aria-label="Selecionar todos os arquivados da página"
             />
             <span>Selecionar página ({assets.length})</span>
+            {hasSelection && (
+              <div className="ml-auto flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" onClick={() => setSelectedIds(new Set())}>
+                  Limpar seleção ({selectedIds.size})
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={!canDelete || restoreMany.isPending}
+                  onClick={handleRestoreSelected}
+                >
+                  <ArchiveRestore className="w-4 h-4 " />
+                  Restaurar selecionados
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  disabled={!canDelete || purgeMany.isPending}
+                  onClick={handlePurgeSelected}
+                >
+                  <Trash2 className="w-4 h-4 " />
+                  Excluir definitivamente
+                </Button>
+              </div>
+            )}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
             {assets.map((a) => (
               <div key={a.id} className="relative group">
                 {canDelete && (
@@ -172,37 +213,29 @@ export default function DamTrashPage() {
                     checked={selectedIds.has(a.id)}
                     onCheckedChange={() => toggleOne(a.id)}
                     aria-label={`Selecionar ${a.name}`}
-                    className="absolute top-2 left-2 z-10 bg-background/80"
+                    className="absolute top-2 left-2 z-base h-5 w-5 bg-background"
                   />
                 )}
-                <AssetCard asset={a} onClick={() => setDetail(a)} />
+                <AssetCard
+                  asset={a}
+                  onClick={() => setDetail(a)}
+                  badgeClassName={canDelete ? "left-9" : undefined}
+                />
               </div>
             ))}
           </div>
         </>
       )}
 
-      {totalPages > 1 && (
-        <div className="flex justify-center gap-2 pt-6">
-          <Button
-            variant="outline"
-            disabled={page <= 1 || isFetching}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-          >
-            Anterior
-          </Button>
-          <span className="flex items-center text-sm text-muted-foreground">
-            Página {page} de {totalPages}
-          </span>
-          <Button
-            variant="outline"
-            disabled={page >= totalPages || isFetching}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            Próxima
-          </Button>
-        </div>
-      )}
+      <ResultsPagination
+        className="justify-center pt-6"
+        page={page}
+        pageSize={PAGE_SIZE}
+        total={total}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        itemNoun="arquivo"
+      />
 
       {detail && (
         <AssetDetailDrawer

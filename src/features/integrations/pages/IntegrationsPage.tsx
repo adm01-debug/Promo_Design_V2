@@ -2,30 +2,38 @@ import { PlugZap } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IntegrationQueueTab } from "../components/IntegrationQueueTab";
 import { OsWebhookQueueTab } from "../components/OsWebhookQueueTab";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 /**
  * Painel das filas de integracao. As duas filas nasceram trancadas no banco
  * (RLS sem policy e sem grant para authenticated), o que deixava evento preso
  * invisivel: os_webhook_queue respondia por ERP e integration_queue responde
- * por Promo Champions, Fast Gravacoes e Promo Supply.
+ * por Promo Champions, Fast Gravações e Promo Supply.
  */
+const FILTROS_DE_INTEGRACOES = { aba: "erp", situacao: "", evento: "", destino: "" };
+
 const IntegrationsPage = () => {
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_INTEGRACOES);
+  // Ao trocar de aba os filtros das filas saem: cada fila tem os seus
+  const mudarAba = (aba: string) => mudarFiltros({ aba, situacao: "", evento: "", destino: "" });
   return (
-    <div className="container mx-auto space-y-6 py-6">
+    <PageContainer variant="largo">
       <header>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <PlugZap className="h-6 w-6" aria-hidden="true" />
-          Integracoes
-        </h1>
+        <PageTitle>
+          <PlugZap className="w-5 h-5" aria-hidden="true" />
+          Integrações
+        </PageTitle>
         <p className="text-sm text-muted-foreground">
           Filas de eventos que saem do Promo Design. Atualizam automaticamente a cada 30 segundos.
         </p>
       </header>
 
-      <Tabs defaultValue="erp" className="space-y-6">
+      <Tabs value={filtros.aba || "erp"} onValueChange={mudarAba} className="space-y-4">
         <TabsList>
-          <TabsTrigger value="erp">ERP (ordens de servico)</TabsTrigger>
-          <TabsTrigger value="sistemas">Champions, Supply e Fast Gravacoes</TabsTrigger>
+          <TabsTrigger value="erp">ERP (ordens de serviço)</TabsTrigger>
+          <TabsTrigger value="sistemas">Champions, Supply e Fast Gravações</TabsTrigger>
         </TabsList>
         <TabsContent value="erp">
           <OsWebhookQueueTab />
@@ -34,7 +42,7 @@ const IntegrationsPage = () => {
           <IntegrationQueueTab />
         </TabsContent>
       </Tabs>
-    </div>
+    </PageContainer>
   );
 };
 

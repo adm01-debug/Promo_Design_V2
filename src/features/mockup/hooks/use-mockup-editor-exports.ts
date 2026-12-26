@@ -18,7 +18,6 @@ type ExportFormat = "png" | "jpeg" | "webp";
 type ViewDef = {
   id: string;
   label: string;
-  icon: string;
   areaPercent: { x: number; y: number; w: number; h: number };
   bgRotation?: number;
 };
@@ -119,7 +118,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
           views,
           watermarkOptions: watermarkConfig,
         };
-        toast.loading(`Renderizando multi-vistas (${1200 * exportScale}px)...`, {
+        toast.loading(`Renderizando multi-vistas (${1200 * exportScale}px)…`, {
           id: exportToast,
         });
         await exportMockupImage(options);
@@ -127,9 +126,12 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
       } catch (error) {
         console.error("Export error:", error);
         ErrorLogger.error("Mockup export failed", error, { format, productName, productSku });
-        toast.error("Falha na exportação. Tente reduzir a escala ou qualidade.", {
-          id: exportToast,
-        });
+        toast.error(
+          "Não foi possível exportar. Reduza a escala ou a qualidade e tente novamente.",
+          {
+            id: exportToast,
+          },
+        );
       } finally {
         setIsExporting(false);
       }
@@ -162,7 +164,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
 
   const handleExportPdf = useCallback(async () => {
     setIsExporting(true);
-    const pdfToast = toast.loading("Gerando PDF de Aprovação...");
+    const pdfToast = toast.loading("Gerando PDF de Aprovação…");
     try {
       await exportMockupPdf({
         productImage,
@@ -192,7 +194,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
     } catch (error) {
       ErrorLogger.error("Mockup PDF export failed", error, { productName, productSku });
       console.error("PDF export error:", error);
-      toast.error("Erro ao processar o PDF. Verifique se a logo foi carregada corretamente.", {
+      toast.error("Não foi possível gerar o PDF. Confira se a logo foi carregada corretamente.", {
         id: pdfToast,
       });
     } finally {
@@ -270,7 +272,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
 
   const handleOpenServiceOrder = useCallback(async () => {
     setIsExporting(true);
-    const loadingToast = toast.loading("Preparando dados para Ordem de Serviço...");
+    const loadingToast = toast.loading("Preparando dados para Ordem de Serviço…");
     try {
       const canvas = await renderMultiViewCanvas({
         productImage,
@@ -322,7 +324,9 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
       toast.success("Pronto!", { id: loadingToast });
     } catch (error) {
       console.error("Failed to generate mockup preview:", error);
-      toast.error("Erro ao gerar preview. Continuando sem imagem...", { id: loadingToast });
+      toast.error("Não foi possível gerar a pré-visualização. Seguindo sem imagem.", {
+        id: loadingToast,
+      });
       navigate("/mockup/service-order", {
         state: {
           prefill: {

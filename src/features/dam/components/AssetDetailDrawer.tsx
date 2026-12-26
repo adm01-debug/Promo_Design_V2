@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -11,7 +12,6 @@ import {
   ArchiveRestore,
   Trash2,
   GitBranch,
-  Loader2,
   Star,
   Pencil,
   Check,
@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { useAssets, type Asset } from "../hooks/use-assets";
 import { toast } from "sonner";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { formatBytes } from "@/lib/format";
 import { useOrganizations } from "@/hooks/use-organization";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { AssetVersionHistory } from "./AssetVersionHistory";
@@ -49,6 +51,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
   const { currentOrgId, can } = useOrganizations();
   const { archive, restore, remove, update, assets } = useAssets(currentOrgId);
   const { isFavorite, toggleFavorite } = useAssetFavorites(currentOrgId);
+  const askConfirm = useConfirm();
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   const [collectionDialogOpen, setCollectionDialogOpen] = useState(false);
 
@@ -71,22 +74,23 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
   if (!asset) return null;
 
   const isImage = (asset.mime_type ?? "").startsWith("image/");
-  const sizeKb = asset.file_size ? (asset.file_size / 1024).toFixed(1) : "—";
   const canEdit = can(["owner", "admin", "designer"]);
 
   return (
     <Sheet open={!!asset} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="w-full sm:max-w-xl overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="truncate flex items-center gap-2">
-            <span className="truncate">{asset.name}</span>
-            <Badge variant="secondary" className="shrink-0 text-[10px]">
+          <SheetTitle className="flex items-center gap-2 pr-10">
+            <span className="truncate" title={asset.name}>
+              {asset.name}
+            </span>
+            <Badge variant="secondary" className="shrink-0 text-caption">
               v{asset.version}
             </Badge>
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 w-7 p-0 shrink-0 ml-auto"
+              size="xs"
+              className="p-0 shrink-0 ml-auto"
               aria-pressed={isFavorite(asset.id)}
               aria-label={isFavorite(asset.id) ? "Desfavoritar (F)" : "Favoritar (F)"}
               onClick={() => {
@@ -111,8 +115,29 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
 
           <TabsContent value="details" className="space-y-4 mt-4">
             {isImage && url && (
-              <div className="bg-muted rounded-lg overflow-hidden flex items-center justify-center max-h-96">
-                <img src={url} alt={asset.name} className="max-w-full max-h-96 object-contain" />
+              <div className="bg-muted rounded-lg overflow-hidden flex items-center justify-center max-h-72">
+                <img src={url} alt={asset.name} className="max-w-full max-h-72 object-contain" />
+              </div>
+            )}
+
+            {(url || !isOnPreviewPage) && (
+              <div className="flex flex-wrap gap-2">
+                {url && (
+                  <Button size="sm" asChild>
+                    <a href={url} download={asset.name}>
+                      <Download className="w-4 h-4 " />
+                      Baixar
+                    </a>
+                  </Button>
+                )}
+                {!isOnPreviewPage && (
+                  <Button variant="outline" size="sm" asChild>
+                    <Link to={`/dam/preview?asset=${asset.id}`} onClick={onClose}>
+                      <Eye className="w-4 h-4 " />
+                      Abrir na pré-visualização
+                    </Link>
+                  </Button>
+                )}
               </div>
             )}
 
@@ -120,7 +145,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
               <div>
                 <div className="text-xs text-muted-foreground">Tipo</div>
                 <Badge variant="secondary" className="capitalize">
-                  {asset.asset_type}
+                  {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
                 </Badge>
               </div>
               <div>
@@ -135,24 +160,24 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
               </div>
               <div>
                 <div className="text-xs text-muted-foreground">Tamanho</div>
-                <div>{sizeKb} KB</div>
+                <div>{formatBytes(asset.file_size)}</div>
               </div>
             </div>
 
             {(asset.tags.length > 0 || canEdit) && (
               <div>
-                <div className="mb-1.5 flex items-center justify-between gap-2">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <div className="text-xs text-muted-foreground">Tags</div>
                   <div className="flex items-center gap-2">
                     {editingTags && <TagCounter count={tagsDraft.length} max={20} />}
                     {canEdit && !editingTags && (
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-6 px-2 text-xs"
+                        size="xs"
+
                         onClick={() => setEditingTags(true)}
                       >
-                        <Pencil className="w-3 h-3 mr-1" /> Editar
+                        <Pencil className="w-4 h-4 " /> Editar
                       </Button>
                     )}
                   </div>
@@ -168,24 +193,20 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     <div className="flex items-center justify-end gap-2">
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7"
+                        size="xs"
+
                         disabled={savingTags}
                         onClick={() => setEditingTags(false)}
                       >
-                        <X className="w-3.5 h-3.5 mr-1" /> Cancelar
+                        <X className="w-4.5 h-4.5 " /> Cancelar
                       </Button>
                       <Button
-                        size="sm"
-                        className="h-7"
+                        size="xs"
+
                         disabled={savingTags || !!tagError}
                         onClick={handleSaveTags}
                       >
-                        {savingTags ? (
-                          <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />
-                        ) : (
-                          <Check className="w-3.5 h-3.5 mr-1" />
-                        )}
+                        <Check className="w-4.5 h-4.5 " />
                         Salvar
                       </Button>
                     </div>
@@ -214,7 +235,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                         className="w-10 h-10 rounded border border-border"
                         style={{ backgroundColor: c }}
                       />
-                      <span className="text-[10px] font-mono">{c}</span>
+                      <span className="text-caption font-mono">{c}</span>
                     </div>
                   ))}
                 </div>
@@ -246,33 +267,17 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
             <Separator />
 
             <div className="flex flex-wrap gap-2">
-              {!isOnPreviewPage && (
-                <Button variant="outline" size="sm" asChild>
-                  <Link to={`/dam/preview?asset=${asset.id}`} onClick={onClose}>
-                    <Eye className="w-4 h-4 mr-2" />
-                    Abrir no Preview
-                  </Link>
-                </Button>
-              )}
-              {url && (
-                <Button variant="outline" size="sm" asChild>
-                  <a href={url} download={asset.name}>
-                    <Download className="w-4 h-4 mr-2" />
-                    Baixar
-                  </a>
-                </Button>
-              )}
               <Button variant="outline" size="sm" onClick={handleCopyUrl} disabled={!url}>
-                <Copy className="w-4 h-4 mr-2" />
+                <Copy className="w-4 h-4 " />
                 Copiar URL
               </Button>
               <Button variant="outline" size="sm" onClick={() => setCollectionDialogOpen(true)}>
-                <FolderPlus className="w-4 h-4 mr-2" />
+                <FolderPlus className="w-4 h-4 " />
                 Adicionar à coleção
               </Button>
               {canEdit && (
                 <Button variant="outline" size="sm" onClick={() => setVersionDialogOpen(true)}>
-                  <GitBranch className="w-4 h-4 mr-2" />
+                  <GitBranch className="w-4 h-4 " />
                   Nova versão
                 </Button>
               )}
@@ -285,8 +290,9 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     toast.success("Asset arquivado");
                     onClose();
                   }}
+                  disabled={archive.isPending}
                 >
-                  <Archive className="w-4 h-4 mr-2" />
+                  <Archive className="w-4 h-4 " />
                   Arquivar
                 </Button>
               )}
@@ -301,7 +307,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                   }}
                   disabled={restore.isPending}
                 >
-                  <ArchiveRestore className="w-4 h-4 mr-2" />
+                  <ArchiveRestore className="w-4 h-4 " />
                   Restaurar
                 </Button>
               )}
@@ -310,13 +316,19 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                   variant="destructive"
                   size="sm"
                   onClick={async () => {
-                    if (!confirm("Excluir definitivamente este asset?")) return;
+                    const ok = await askConfirm({
+                      title: "Excluir definitivamente este asset?",
+                      description: "O arquivo sai do storage. Esta ação não pode ser desfeita.",
+                      confirmLabel: "Excluir",
+                    });
+                    if (!ok) return;
                     await remove.mutateAsync(asset);
                     toast.success("Asset excluído");
                     onClose();
                   }}
+                  disabled={remove.isPending}
                 >
-                  <Trash2 className="w-4 h-4 mr-2" />
+                  <Trash2 className="w-4 h-4 " />
                   Excluir
                 </Button>
               )}

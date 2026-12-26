@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { cn } from "@/lib/utils";
 
 // Inline the function to test (Dashboard's formatRelativeDate is not exported)
 function formatRelativeDate(dateStr: string): string {
@@ -39,6 +40,16 @@ describe("formatRelativeDate", () => {
     const oldDate = new Date("2024-01-15").toISOString();
     const result = formatRelativeDate(oldDate);
     expect(result).toMatch(/\d{2}\/\d{2}\/\d{4}/);
+  });
+});
+
+describe("cn com os papéis de texto", () => {
+  it("mantém o tamanho ao juntar com uma cor de texto", () => {
+    expect(cn("text-caption", "text-muted-foreground")).toBe("text-caption text-muted-foreground");
+  });
+
+  it("troca um tamanho pelo outro", () => {
+    expect(cn("text-sm", "text-title")).toBe("text-title");
   });
 });
 

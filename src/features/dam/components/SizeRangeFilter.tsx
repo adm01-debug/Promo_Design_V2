@@ -12,9 +12,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Badge } from "@/components/ui/badge";
 
 import { type CustomSizeRange, type SizeUnit } from "../lib/dam-constants";
+import { formatBytes } from "@/lib/format";
 export { type CustomSizeRange };
 
 const numberSchema = z
@@ -28,13 +28,6 @@ function unitToBytes(value: string, unit: SizeUnit): number | null {
   if (!Number.isFinite(n) || n < 0) return null;
   const factor = unit === "KB" ? 1024 : 1024 * 1024;
   return Math.round(n * factor);
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes % 1024 === 0 ? 0 : 1)} KB`;
-  const mb = bytes / (1024 * 1024);
-  return `${mb.toFixed(mb % 1 === 0 ? 0 : 1)} MB`;
 }
 
 /** Builds a short label like "1–5 MB" / "≥ 500 KB" / "≤ 2 MB". */
@@ -83,11 +76,11 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
     const minParsed = numberSchema.safeParse(minRaw);
     const maxParsed = numberSchema.safeParse(maxRaw);
     if (!minParsed.success) {
-      setError(minParsed.error.issues[0]?.message ?? "Valor mínimo inválido");
+      setError("Valor mínimo inválido. Use apenas números.");
       return;
     }
     if (!maxParsed.success) {
-      setError(maxParsed.error.issues[0]?.message ?? "Valor máximo inválido");
+      setError("Valor máximo inválido. Use apenas números.");
       return;
     }
     const minBytes = unitToBytes(minRaw, unit);
@@ -128,14 +121,9 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
             value ? `Tamanho personalizado: ${activeLabel}` : "Definir tamanho personalizado"
           }
         >
-          <HardDrive className="w-3.5 h-3.5 mr-1.5" />
+          <HardDrive className="w-4.5 h-4.5 " />
           {value ? (
-            <span className="flex items-center gap-1.5">
-              <span className="text-xs">{activeLabel}</span>
-              <Badge variant="secondary" className="h-4 px-1 text-[10px]">
-                custom
-              </Badge>
-            </span>
+            <span className="text-xs">{activeLabel}</span>
           ) : (
             <span className="text-xs">Personalizado…</span>
           )}
@@ -148,12 +136,12 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
             {value && (
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-6 px-2 text-xs"
+                size="xs"
+
                 onClick={clear}
                 aria-label="Limpar filtro de tamanho"
               >
-                <X className="w-3 h-3 mr-1" />
+                <X className="w-4 h-4 " />
                 Limpar
               </Button>
             )}
@@ -193,7 +181,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
           </div>
 
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Unidade</Label>
+            <p className="text-xs text-muted-foreground">Unidade</p>
             <Select value={unit} onValueChange={(v) => setUnit(v as SizeUnit)}>
               <SelectTrigger className="h-9" aria-label="Unidade de medida">
                 <SelectValue />
@@ -220,7 +208,7 @@ export function SizeRangeFilter({ value, onChange, className }: Props) {
             </Button>
           </div>
 
-          <p className="text-[10px] text-muted-foreground leading-snug pt-1">
+          <p className="text-caption leading-[18px] text-muted-foreground pt-1">
             Deixe um campo vazio para criar um limite aberto (ex.: somente máximo = "menor que").
           </p>
         </div>

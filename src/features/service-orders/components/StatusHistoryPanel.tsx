@@ -14,6 +14,12 @@ function statusBadgeClass(status: string): string {
   return config ? `${config.color} ${config.bg}` : "text-muted-foreground bg-muted/40";
 }
 
+function StatusIcon({ status }: { status: string | null }) {
+  const Icon = status ? STATUS_CONFIG[status as OsStatus]?.icon : undefined;
+  if (!Icon) return null;
+  return <Icon className=" h-4 w-4 shrink-0" aria-hidden="true" />;
+}
+
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 }
@@ -33,7 +39,7 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
 
       {isLoading && (
         <p role="status" className="text-xs text-muted-foreground">
-          Carregando histórico...
+          Carregando histórico…
         </p>
       )}
 
@@ -58,14 +64,15 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
                 aria-hidden="true"
               />
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`rounded px-1.5 py-0.5 font-medium ${
+                    className={`inline-flex items-center rounded px-2 py-0.5 font-medium ${
                       entry.old_status
                         ? statusBadgeClass(entry.old_status)
                         : "text-muted-foreground bg-muted/40"
                     }`}
                   >
+                    <StatusIcon status={entry.old_status} />
                     {statusLabel(entry.old_status)}
                   </span>
                   <span className="text-muted-foreground" aria-hidden="true">
@@ -73,15 +80,16 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
                   </span>
                   <span className="sr-only">para</span>
                   <span
-                    className={`rounded px-1.5 py-0.5 font-medium ${statusBadgeClass(entry.new_status)}`}
+                    className={`inline-flex items-center rounded px-2 py-0.5 font-medium ${statusBadgeClass(entry.new_status)}`}
                   >
+                    <StatusIcon status={entry.new_status} />
                     {statusLabel(entry.new_status)}
                   </span>
                 </div>
                 <p className="flex items-center gap-1 text-muted-foreground">
                   <time dateTime={entry.changed_at}>{formatDate(entry.changed_at)}</time>
                   <span aria-hidden="true">·</span>
-                  <UserRound className="h-3 w-3" aria-hidden="true" />
+                  <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {user?.id === entry.user_id ? "Você" : "Outro usuário"}
                 </p>
               </div>

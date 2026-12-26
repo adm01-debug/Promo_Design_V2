@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { ErroAviso } from "@/lib/mensagem-erro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
@@ -36,11 +37,12 @@ export function useMagicUpJobs() {
     isLoading,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey,
     enabled: !!currentOrgId,
     // Polling: a fila é processada na edge function fora do navegador.
-    refetchInterval: 3000,
+    refetchInterval: (query) => (query.state.status === "error" ? false : 3000),
     queryFn: async () => {
       if (!currentOrgId) return [];
       const { data, error } = await supabase.functions.invoke<{ jobs: MagicUpJob[] }>(
@@ -48,7 +50,7 @@ export function useMagicUpJobs() {
         { body: { action: "list", organizationId: currentOrgId } },
       );
       if (error)
-        throw new Error(await edgeErrorMessage(error, "Falha ao carregar a fila de jobs."));
+        throw new ErroAviso(await edgeErrorMessage(error, "Falha ao carregar a fila de jobs."));
       return data?.jobs ?? [];
     },
   });
@@ -77,13 +79,13 @@ export function useMagicUpJobs() {
           },
         },
       );
-      if (error) throw new Error(await edgeErrorMessage(error, "Falha ao enfileirar o lote."));
+      if (error) throw new ErroAviso(await edgeErrorMessage(error, "Falha ao enfileirar o lote."));
       return data?.jobs ?? [];
     },
     onSuccess: (created) => {
       queryClient.setQueryData<MagicUpJob[]>(queryKey, (old = []) => [...created, ...old]);
       toast.success(
-        `Batch enfileirado com ${created.length} ${created.length === 1 ? "job" : "jobs"}`,
+        `${created.length === 1 ? "1 imagem na fila" : `${created.length} imagens na fila`}`,
       );
     },
     onError: (err) => {
@@ -97,15 +99,27 @@ export function useMagicUpJobs() {
       const { data, error } = await supabase.functions.invoke("magic-up-jobs", {
         body: { action: "cancel", jobId },
       });
-      if (error) throw new Error(await edgeErrorMessage(error, "Falha ao cancelar o job."));
+      if (error) throw new ErroAviso(await edgeErrorMessage(error, "Falha ao cancelar o job."));
       return data;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
+    onSuccess: () => {
+      toast.success("Geração cancelada");
+      return queryClient.invalidateQueries({ queryKey });
+    },
     onError: (err) => {
       const message = err instanceof Error ? err.message : "Falha ao cancelar o job";
       toast.error(message);
     },
   });
 
-  return { jobs, isLoading, isError, error, styleLabels, enqueueBatch, cancelJob };
+  return {
+    jobs,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    styleLabels,
+    enqueueBatch,
+    cancelJob,
+  };
 }

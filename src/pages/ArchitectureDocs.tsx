@@ -1,34 +1,29 @@
 import architectureMd from "../../ARCHITECTURE.md?raw";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import { BookOpen, ChevronLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { BookOpen } from "lucide-react";
+import { PageHeader, PageTitle } from "../components/PageHeader";
+import PageContainer from "../components/PageContainer";
 
-const ArchitectureDocs = () => {
-  const navigate = useNavigate();
+const ArchitectureDocs = () => (
+  <PageContainer variant="leitura">
+    <PageHeader
+      className="mb-2"
+      icon={BookOpen}
+      title={<PageTitle>Documentação</PageTitle>}
+      description="Arquitetura técnica, fluxo de dados e contratos de integração."
+    />
 
-  return (
-    <div className="flex flex-col h-screen bg-background">
-      <header className="h-16 border-b flex items-center px-6 gap-4 shrink-0">
-        <Button variant="ghost" size="icon" aria-label="Voltar" onClick={() => navigate(-1)}>
-          <ChevronLeft className="w-5 h-5" />
-        </Button>
-        <div className="flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-primary" />
-          <h1 className="font-semibold text-lg tracking-tight">Arquitetura do Sistema</h1>
-        </div>
-      </header>
+    <p className="text-body">
+      <Link to="/docs/padrao" className="text-primary underline-offset-4 hover:underline">
+        Ver o padrão visual
+      </Link>
+    </p>
 
-      <ScrollArea className="flex-1">
-        <div className="max-w-4xl mx-auto py-12 px-6">
-          <article className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:tracking-tight prose-a:text-primary prose-code:text-primary prose-pre:bg-muted prose-pre:border">
-            <ReactMarkdown>{architectureMd}</ReactMarkdown>
-          </article>
-        </div>
-      </ScrollArea>
-    </div>
-  );
-};
+    <article className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:tracking-tight prose-headings:font-semibold prose-h2:text-lg prose-h3:text-base prose-a:text-primary prose-code:text-primary prose-code:before:content-none prose-code:after:content-none prose-p:max-w-prose prose-li:max-w-prose prose-pre:bg-muted prose-pre:border">
+      <ReactMarkdown components={{ h1: () => null }}>{architectureMd}</ReactMarkdown>
+    </article>
+  </PageContainer>
+);
 
 export default ArchitectureDocs;

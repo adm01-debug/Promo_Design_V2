@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
+import { ErroAviso, mensagemErro } from "@/lib/mensagem-erro";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
 import { toast } from "sonner";
+import { useConfirm } from "@/components/ConfirmDialog";
 import type { Asset } from "../hooks/use-assets";
 
 export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
@@ -47,7 +49,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
         headers: { "X-Request-Id": requestId },
       });
       if (error) {
-        throw new Error(await edgeErrorMessage(error, "Falha ao extrair texto desta imagem."));
+        throw new ErroAviso(await edgeErrorMessage(error, "Falha ao extrair texto desta imagem."));
       }
       const result = data as {
         ok?: boolean;
@@ -76,17 +78,24 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       } else {
         toast.info("Nenhum texto detectado na imagem");
       }
-    } catch (e) {
+    } catch (err) {
       setOcrStatus("failed");
-      toast.error(e instanceof Error ? e.message : "Falha ao extrair texto");
+      toast.error(mensagemErro(err, "extrair o texto"));
     } finally {
       setOcrLoading(false);
     }
   };
 
+  const askConfirm = useConfirm();
   const clearOcr = async () => {
     if (!asset) return;
-    if (!confirm("Limpar o texto OCR deste asset? Você pode reprocessar depois.")) return;
+    const ok = await askConfirm({
+      title: "Limpar o texto OCR deste asset?",
+      description: "Você pode reprocessar depois.",
+      confirmLabel: "Limpar",
+      variant: "default",
+    });
+    if (!ok) return;
     setOcrClearing(true);
     try {
       const { error } = await supabase
@@ -98,8 +107,8 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       setOcrStatus("none");
       setOcrOpen(false);
       toast.success("OCR removido");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Falha ao limpar OCR");
+    } catch (err) {
+      toast.error(mensagemErro(err, "limpar o OCR"));
     } finally {
       setOcrClearing(false);
     }

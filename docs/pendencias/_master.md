@@ -158,8 +158,12 @@ Medicao que encerra a pergunta "sobrou trabalho de outro agente em branch ou PR?
 
 ## Bloqueios do dono
 
-1. `OPENROUTER_API_KEY` ausente na edge `mockup-ai`: sem ela o Magic Up responde HTTP 503 e nunca
-   gera arte (`supabase/functions/_shared/ai.ts:34`).
+1. ~~`OPENROUTER_API_KEY` ausente~~ — **resolvido**: os dois secrets de IA (`OPENROUTER_API_KEY` e
+   `DEEPSEEK_API_KEY`, 64 caracteres cada) existem no projeto `fygxlswpkjtjpcefjfty` desde 21/12 e foram
+   remedidos por API em 22/12 (17 secrets no total). A conclusao anterior de "bloqueio do dono" veio de
+   um grep pelo prefixo `sk-or-v1-`, que a chave cadastrada nao usa. O que falta e a prova ponta a ponta
+   (uma geracao real com sessao de usuario; a sonda sem token para no 401 antes da checagem da chave).
+   Issue #233 fechada.
 2. Rotacionar a `service_role` do projeto `fygxlswpkjtjpcefjfty`, exposta em chat.
 3. ~~Aprovar as tres migrations de RLS de 14/12~~ — **integradas em 2026-12-14**: #320 (`a9aee762`),
    #321 (`075e502e`) e #324 (`cbcfd342`). Verificado em producao no mesmo dia: `has_any_role`,
@@ -377,12 +381,12 @@ para tras":
 - **Advisors:** security 26 (20 `definer` ja explicados, 3 helpers de `anon` por desenho, 2 RLS sem
   policy e HIBP) e performance 80 (`unused_index`, todos ja classificados como intencionais ou
   operacionais).
-- **Secrets do projeto:** 15, e **`OPENROUTER_API_KEY` continua ausente** — reconfirmado por API
-  nesta data. A chave tambem nao existe em nenhum arquivo de credencial do dono: `grep -ri
-"openrouter"` e `grep -rho "sk-or-v1-..."` sobre os 25 arquivos de `projetos/.00 - Credenciais`
-  devolvem zero. A geracao de IA segue bloqueada por acao do dono (criar a chave na conta
-  OpenRouter), nao por codigo: as 5 funcoes devolvem 503 com payload explicativo
-  (`supabase/functions/_shared/ai.ts:34`).
+- **Secrets do projeto:** 17 (remedido em 22/12), **com os dois de IA**: `OPENROUTER_API_KEY` e
+  `DEEPSEEK_API_KEY`, 64 caracteres cada. A afirmacao anterior ("`OPENROUTER_API_KEY` continua ausente")
+  estava errada: o grep de auditoria procurava `openrouter`/`sk-or-v1-` nos 25 arquivos de credenciais,
+  mas a chave do OpenRouter cadastrada no projeto nao tem esse prefixo e a do DeepSeek comeca com `sk-`.
+  Nenhuma das 5 funcoes de IA esta bloqueada por credencial; falta apenas exercitar uma geracao real com
+  sessao de usuario (sonda sem token devolve 401 antes da checagem da chave).
 - **ESLint 10 na `main`** desde #317 (`8e421266`): `eslint` 9.39.5 -> 10.17.0 e `@eslint/js`
   9.39.5 -> 10.0.1 no mesmo commit. Verificado com `npm ci` limpo no worktree e no CI do PR
   (`Lint (ESLint)` = `SUCCESS` com v10), mais `tsc --noEmit`, `prettier --check` e 913 testes
@@ -457,6 +461,6 @@ do Bitrix, IA no DeepSeek).
     `dependabot/npm_and_yarn/radix-ui/react-hover-card-1.3.0` (#356): os bumps estao no `package.json`
     da `main` (`^5.0.9`, `^1.3.7`, `^1.3.0`).
     Nenhuma tem trabalho exclusivo; a exclusao das refs remotas fica a criterio do dono.
-- **PRs abertas:** zero. **Issues abertas:** #233 (`OPENROUTER_API_KEY`), #264 (rotacao da
-  `service_role`) e #360 (incidente de infraestrutura: `fygxlswkpjtjpcefjfty.supabase.co` em NXDOMAIN
-  desde 21/12 ~15:55 UTC; nada no repositorio resolve).
+- **PRs abertas:** #364 (smoke do host publico no deploy + esta varredura). **Issues abertas:** #264
+  (rotacao da `service_role`). A #233 foi fechada em 22/12: os secrets de IA existem no projeto. A #360
+  tambem foi fechada (o diagnostico estava errado; o host responde — ver a secao de 22/12 acima).

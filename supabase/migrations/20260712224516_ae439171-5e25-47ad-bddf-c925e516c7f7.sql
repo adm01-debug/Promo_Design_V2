@@ -22,6 +22,29 @@
 DROP TRIGGER IF EXISTS trg_audit_alert_notify ON public.audit_log;
 
 -- 2) Drop the existing (empty) audit_log table.
+--
+--    GUARD: este DROP nao e idempotente e NAO pode rodar contra um banco que
+--    ja tenha auditoria. Medido em 2026-12-26: a tabela e recriada em seguida
+--    (linha ~29) e o indice do ledger registra so o carimbo, entao um
+--    `supabase db push --include-all` que reencontre este arquivo apaga a
+--    trilha inteira antes de recriar a casca vazia. Em banco novo ele e
+--    inofensivo (IF EXISTS); a trava abaixo garante que ele so dispare vazio,
+--    preservando a semantica de bootstrap sem depender de ninguem lembrar.
+DO $guarda$
+DECLARE
+  v_linhas bigint;
+BEGIN
+  IF to_regclass('public.audit_log') IS NOT NULL THEN
+    EXECUTE 'SELECT count(*) FROM public.audit_log' INTO v_linhas;
+    IF v_linhas > 0 THEN
+      RAISE EXCEPTION
+        'abortado: public.audit_log tem % registro(s); este bootstrap so pode recriar a tabela vazia (ver GUARD em 20260712224516)',
+        v_linhas;
+    END IF;
+  END IF;
+END
+$guarda$;
+
 DROP TABLE IF EXISTS public.audit_log CASCADE;
 
 -- 3) Create the new partitioned parent. Partition key must appear in PK,

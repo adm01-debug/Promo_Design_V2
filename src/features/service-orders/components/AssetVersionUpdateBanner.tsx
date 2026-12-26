@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { RefreshCw, Sparkles, Loader2 } from "lucide-react";
+import { RefreshCw, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useLatestAssetVersion, downloadAssetAsFile } from "@/features/dam";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Props {
   currentAssetId: string | null;
@@ -29,7 +30,7 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
       await onUpdate(file, latest.id);
       toast.success(`Arte atualizada para v${latest.version}`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Falha ao atualizar arte");
+      toast.error(mensagemErro(err, "atualizar a arte"));
     } finally {
       setLoading(false);
     }
@@ -41,30 +42,26 @@ const AssetVersionUpdateBanner = ({ currentAssetId, onUpdate }: Props) => {
   });
 
   return (
-    <div className="col-span-2 flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10">
+    <div className="md:col-span-2 flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3">
+      <div className="flex h-9w-9 shrink-0 items-center justify-center rounded-full bg-primary/10">
         <Sparkles className="h-4 w-4 text-primary" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">
           Nova versão disponível: <span className="font-mono text-primary">v{latest.version}</span>
         </p>
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           Subida {relative} por {shortId(latest.created_by)}
         </p>
       </div>
       <Button
         size="sm"
         variant="default"
-        className="gap-1.5"
+        className="gap-2"
         onClick={handleClick}
         disabled={loading}
       >
-        {loading ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-        ) : (
-          <RefreshCw className="h-3.5 w-3.5" />
-        )}
+        <RefreshCw className="h-4.5 w-4.5" />
         Atualizar arte
       </Button>
     </div>

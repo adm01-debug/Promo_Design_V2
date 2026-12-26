@@ -1,7 +1,15 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, Search, Wand2, Clock, Film, Flame, Link2, Target } from "lucide-react";
+import { Sparkles, Wand2, Clock, Film, Flame, Link2, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import EmptyState from "@/components/EmptyState";
 import {
   INSPIRATION_RECIPES,
   INSPIRATION_CATEGORY_LABELS,
@@ -30,6 +38,11 @@ import {
   indexAffinityById,
   type RecipeAffinity,
 } from "@/features/video/lib/recipe-affinity";
+import { FilterChip } from "@/components/FilterChip";
+import { SearchField } from "@/components/SearchField";
+import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
+import { plural } from "@/lib/plural";
 
 const CATEGORIES: (InspirationCategory | "all")[] = [
   "all",
@@ -60,53 +73,53 @@ const RecipeCard = ({
     <article className="flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors">
       <div className="p-4 flex-1 flex flex-col gap-3">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="text-sm font-display font-semibold text-foreground">{recipe.title}</h2>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <h2 className="text-section font-semibold text-foreground">{recipe.title}</h2>
+          <div className="flex items-center gap-2 shrink-0">
             {affinity && affinity.score > 0 && (
               <span
-                className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-primary/15 text-primary font-medium"
+                className="inline-flex items-center gap-1 px-2 .5 rounded bg-primary/15 text-primary font-medium"
                 title={`Afinidade com o cliente: ${affinity.reasons.join("; ")}`}
               >
-                <Target className="w-3 h-3" aria-hidden="true" />
+                <Target className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {Math.round(affinity.score * 100)}%
               </span>
             )}
             {popularity && popularity.remixes > 0 && (
               <span
-                className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-accent/15 text-accent-foreground font-medium"
-                title={`${popularity.remixes} remix(es) por ${popularity.uniqueUsers} usuário(s) — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
+                className="inline-flex items-center gap-1 px-2 .5 rounded bg-accent/15 text-foreground font-medium"
+                title={`${plural(popularity.remixes, "remix", "remixes")} por ${plural(popularity.uniqueUsers, "usuário", "usuários")} — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
               >
-                <Flame className="w-3 h-3" aria-hidden="true" />
+                <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {popularity.remixes}
               </span>
             )}
 
-            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-surface-2 border border-border text-muted-foreground">
+            <span className="uppercase px-2 .5 rounded bg-surface-2 border border-border text-muted-foreground">
               {recipe.aspectRatio}
             </span>
           </div>
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">{recipe.description}</p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {presets.map((preset) =>
             preset ? (
               <span
                 key={preset.id}
-                className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
+                className="inline-flex items-center gap-1 px-2 .5 rounded-full bg-primary/10 text-primary font-medium"
               >
-                <preset.icon className="w-3 h-3" aria-hidden="true" />
+                <preset.icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {preset.label}
               </span>
             ) : null,
           )}
         </div>
-        <div className="mt-auto flex items-center gap-3 text-[10px] text-muted-foreground font-mono uppercase">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 text-caption text-muted-foreground uppercase">
           <span className="inline-flex items-center gap-1">
-            <Film className="w-3 h-3" aria-hidden="true" />
+            <Film className="w-4 h-4 shrink-0" aria-hidden="true" />
             {styleLabel(recipe.videoStyle)}
           </span>
           <span className="inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" aria-hidden="true" />
+            <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
             {recipe.durationSeconds}s
           </span>
           <span>{INSPIRATION_CATEGORY_LABELS[recipe.category]}</span>
@@ -115,11 +128,11 @@ const RecipeCard = ({
       <div className="p-3 border-t border-border bg-surface-1 flex gap-2">
         <Button
           size="sm"
-          className="w-full text-xs gap-1.5 bg-gradient-primary text-primary-foreground"
+          className="w-full text-xs gap-2"
           onClick={() => onRemix(recipe)}
           aria-label={`Remixar receita ${recipe.title}`}
         >
-          <Wand2 className="w-3.5 h-3.5" aria-hidden="true" /> Remixar no Studio
+          <Wand2 className="w-4.5 h-4.5" aria-hidden="true" /> Usar esta receita
         </Button>
         <Button
           size="sm"
@@ -129,7 +142,7 @@ const RecipeCard = ({
           aria-label={`Copiar link da receita ${recipe.title}`}
           title="Copiar link compartilhável"
         >
-          <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+          <Link2 className="w-4.5 h-4.5" aria-hidden="true" />
         </Button>
       </div>
     </article>
@@ -144,11 +157,16 @@ const isSortMode = (value: unknown): value is SortMode =>
 const isClientPref = (value: unknown): value is string | null =>
   value === null || typeof value === "string";
 
+const FILTROS_DA_INSPIRACAO = { q: "", cat: "all" };
+
 const VideoInspiration = () => {
   const navigate = useNavigate();
   const { currentOrgId } = useOrganizations();
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<InspirationCategory | "all">("all");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_INSPIRACAO);
+  const search = filtros.q;
+  const category = (filtros.cat || "all") as InspirationCategory | "all";
+  const setSearch = (v: string) => mudarFiltros({ q: v });
+  const setCategory = (v: InspirationCategory | "all") => mudarFiltros({ cat: v });
   const [sort, setSort] = usePersistedPreference<SortMode>(
     "video.inspiration.sort",
     "curated",
@@ -220,16 +238,13 @@ const VideoInspiration = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col">
-      <div className="h-12 bg-surface-1 border-b border-border flex items-center gap-3 px-4 shrink-0">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
+      <div className="h-12 bg-surface-1 border-b border-border flex items-center gap-3 px-4 md:px-6 shrink-0">
         <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
-        <h1 className="text-sm font-display font-semibold text-foreground">Feed de Inspiração</h1>
-        <span className="text-xs text-muted-foreground">
-          {recipes.length} receita{recipes.length === 1 ? "" : "s"}
-        </span>
+        <PageTitle>Inspiração</PageTitle>
         {popularity && (
           <span
-            className="ml-auto text-[10px] font-mono uppercase text-muted-foreground"
+            className="ml-auto text-caption uppercase text-muted-foreground"
             title={`Remixes nos últimos ${popularity.windowDays} dias, por origem`}
           >
             feed {popularity.byOrigin.feed} · sugestão {popularity.byOrigin.clientSuggestion} · link{" "}
@@ -239,84 +254,71 @@ const VideoInspiration = () => {
       </div>
 
       <div className="p-4 border-b border-border shrink-0 flex flex-col gap-3 md:flex-row md:items-center">
-        <div className="relative flex-1">
-          <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por estilo, técnica ou tag..."
-            aria-label="Buscar receitas de inspiração"
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:border-primary"
-          />
-        </div>
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoria">
+        <SearchField
+          value={search}
+          onValueChange={setSearch}
+          label="Buscar receitas de inspiração"
+          placeholder="Buscar por estilo, técnica ou tag…"
+          className="w-full md:flex-1 md:min-w-[240px]"
+        />
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
           {CATEGORIES.map((value) => (
-            <button
-              key={value}
-              onClick={() => setCategory(value)}
-              aria-pressed={category === value}
-              className={`text-[11px] px-2.5 py-1.5 rounded-md border transition-colors ${
-                category === value
-                  ? "bg-primary/20 border-primary/40 text-primary font-medium"
-                  : "bg-surface-2 border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
+            <FilterChip key={value} active={category === value} onClick={() => setCategory(value)}>
               {value === "all" ? "Todas" : INSPIRATION_CATEGORY_LABELS[value]}
-            </button>
+            </FilterChip>
           ))}
         </div>
-        <select
-          value={clientId ?? ""}
-          onChange={(e) => setClientId(e.target.value || null)}
-          aria-label="Cliente para sugestões personalizadas"
-          className="text-[11px] px-2.5 py-1.5 rounded-md border border-border bg-surface-2 text-muted-foreground focus:outline-none focus-visible:border-primary max-w-[200px]"
+        <Select
+          value={clientId ?? "todos"}
+          onValueChange={(v) => setClientId(v === "todos" ? null : v)}
         >
-          <option value="">Todos os clientes</option>
-          {clients.map((client) => (
-            <option key={client.id} value={client.id}>
-              {client.name}
-            </option>
-          ))}
-        </select>
-        <div className="flex gap-1.5" role="group" aria-label="Ordenação do feed">
+          <SelectTrigger
+            className="w-full md:w-[200px]"
+            aria-label="Cliente para sugestões personalizadas"
+          >
+            <SelectValue placeholder="Todos os clientes" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todos">Todos os clientes</SelectItem>
+            {clients.map((client) => (
+              <SelectItem key={client.id} value={client.id}>
+                {client.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <div className="flex gap-2" role="group" aria-label="Ordenação do feed">
           {(["curated", "popular", "client"] as const).map((value) => (
-            <button
-              key={value}
-              onClick={() => setSort(value)}
-              aria-pressed={sort === value}
-              className={`text-[11px] px-2.5 py-1.5 rounded-md border transition-colors ${
-                sort === value
-                  ? "bg-accent/20 border-accent/40 text-accent-foreground font-medium"
-                  : "bg-surface-2 border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
+            <FilterChip key={value} active={sort === value} onClick={() => setSort(value)}>
               {value === "curated"
                 ? "Curadoria"
                 : value === "popular"
                   ? "Mais usadas"
                   : "Para o cliente"}
-            </button>
+            </FilterChip>
           ))}
         </div>
       </div>
       {sort === "client" && (
-        <p className="px-4 pb-3 text-[11px] text-muted-foreground shrink-0">
+        <p className="px-4 pb-3 text-caption text-muted-foreground shrink-0">
           {recommendation && recommendation.confidence > 0
-            ? `Sugestões baseadas em ${recommendation.sampleSize} peça(s) (${recommendation.source === "client" ? "padrão do cliente" : "padrão da organização"}).`
+            ? `Sugestões baseadas em ${plural(recommendation.sampleSize, "peça", "peças")} (${recommendation.source === "client" ? "padrão do cliente" : "padrão da organização"}).`
             : "Ainda não há padrão histórico suficiente — exibindo a ordem curada."}
         </p>
       )}
 
       <div className="flex-1 overflow-auto p-4">
         {recipes.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <Sparkles className="w-10 h-10 text-muted-foreground mb-2" aria-hidden="true" />
-            <p className="text-sm text-muted-foreground">Nenhuma receita encontrada</p>
-          </div>
+          <EmptyState
+            icon={Sparkles}
+            title="Nenhuma receita encontrada"
+            description="Tente outra busca ou categoria."
+            actionLabel="Limpar filtros"
+            onAction={() => {
+              setSearch("");
+              setCategory("all");
+            }}
+          />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
             {recipes.map((recipe) => (

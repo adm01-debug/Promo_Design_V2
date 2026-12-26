@@ -22,35 +22,35 @@ export const GRADING_PRESETS: GradingPreset[] = [
   },
   {
     id: "moody-blue",
-    label: "Moody Blue",
+    label: "Azul sombrio",
     desc: "Tons azulados, dramático e introspectivo",
     colors: ["#1B3A5C", "#4A7FB5", "#0D1B2A"],
     filters: { temperature: 30, contrast: 65, saturation: 40, brightness: 42, vignette: 55 },
   },
   {
     id: "golden-hour",
-    label: "Golden Hour",
+    label: "Hora dourada",
     desc: "Luz dourada do pôr do sol, quente e acolhedor",
     colors: ["#F4A261", "#E9C46A", "#264653"],
     filters: { temperature: 75, contrast: 55, saturation: 65, brightness: 58, vignette: 25 },
   },
   {
     id: "noir",
-    label: "Film Noir",
+    label: "Noir",
     desc: "Alto contraste, preto e branco dramático",
     colors: ["#1A1A1A", "#808080", "#F5F5F5"],
     filters: { temperature: 50, contrast: 85, saturation: 0, brightness: 45, vignette: 70 },
   },
   {
     id: "vintage-film",
-    label: "Vintage Film",
+    label: "Filme vintage",
     desc: "Estética de filme analógico dos anos 70",
     colors: ["#C9ADA7", "#9A8C98", "#4A4E69"],
     filters: { temperature: 60, contrast: 50, saturation: 35, brightness: 52, vignette: 35 },
   },
   {
     id: "neon-nights",
-    label: "Neon Nights",
+    label: "Noites neon",
     desc: "Cyberpunk — neons vibrantes em escuridão",
     colors: ["#FF006E", "#8338EC", "#0A0A1A"],
     filters: { temperature: 45, contrast: 75, saturation: 80, brightness: 38, vignette: 60 },
@@ -85,13 +85,29 @@ export const GRADING_PRESETS: GradingPreset[] = [
   },
 ];
 
-export type LightingSetup = { id: string; label: string; emoji: string; desc: string };
+export type LightingSetup = {
+  id: string;
+  label: string;
+  /** Nome em português usado na tela; `label` vai para o prompt em inglês. */
+  nome?: string;
+  desc: string;
+};
 
 export const LIGHTING_SETUPS: LightingSetup[] = [
-  { id: "three-point", label: "Three-Point", emoji: "💡", desc: "Key, fill e backlight clássico" },
-  { id: "rembrandt", label: "Rembrandt", emoji: "🎨", desc: "Triângulo de luz na bochecha" },
-  { id: "silhouette", label: "Silhueta", emoji: "🌑", desc: "Backlight forte, sujeito escuro" },
-  { id: "rim", label: "Rim Light", emoji: "✨", desc: "Contorno brilhante nas bordas" },
-  { id: "natural", label: "Luz Natural", emoji: "☀️", desc: "Janela lateral, suave e difusa" },
-  { id: "dramatic", label: "Dramática", emoji: "🔦", desc: "Alto contraste, sombras pesadas" },
+  {
+    id: "three-point",
+    label: "Three-Point",
+    nome: "Três pontos",
+    desc: "Key, fill e backlight clássico",
+  },
+  { id: "rembrandt", label: "Rembrandt", desc: "Triângulo de luz na bochecha" },
+  { id: "silhouette", label: "Silhueta", desc: "Backlight forte, sujeito escuro" },
+  {
+    id: "rim",
+    label: "Rim Light",
+    nome: "Contraluz",
+    desc: "Contorno brilhante nas bordas",
+  },
+  { id: "natural", label: "Luz Natural", desc: "Janela lateral, suave e difusa" },
+  { id: "dramatic", label: "Dramática", desc: "Alto contraste, sombras pesadas" },
 ];

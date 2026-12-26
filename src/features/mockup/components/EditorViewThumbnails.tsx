@@ -1,9 +1,9 @@
 import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ViewDef {
   id: string;
   label: string;
-  icon: string;
   areaPercent: { x: number; y: number; w: number; h: number };
   bgRotation?: number;
 }
@@ -28,12 +28,11 @@ const EditorViewThumbnails = ({
     aria-label="Seletor de vistas do produto"
   >
     {views.map((view) => (
-      <button
-        key={view.id}
+      <Button
         onClick={() => setActiveView(view.id)}
         aria-label={`Mudar para vista ${view.label}`}
         aria-pressed={activeView === view.id}
-        className={`relative rounded-lg border-2 p-1 transition-all text-center ${
+        className={`relative rounded-lg border p-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-center ${
           activeView === view.id
             ? "border-primary bg-primary/10"
             : "border-border hover:border-primary/40"
@@ -60,13 +59,13 @@ const EditorViewThumbnails = ({
             }}
           />
           {approvedViews.has(view.id) && (
-            <div className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-green-500 flex items-center justify-center">
-              <Check className="w-2.5 h-2.5 text-white" />
+            <div className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-success flex items-center justify-center">
+              <Check className="w-4 h-4 text-white" />
             </div>
           )}
         </div>
-        <span className="text-[9px] font-medium text-foreground mt-1 block">{view.label}</span>
-      </button>
+        <span className="text-caption font-medium text-foreground mt-1 block">{view.label}</span>
+      </Button>
     ))}
   </nav>
 );

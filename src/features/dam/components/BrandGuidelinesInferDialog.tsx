@@ -12,11 +12,12 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, Sparkles, Wand2, ArrowRight } from "lucide-react";
+import { Sparkles, Wand2, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { normalizeHex, isValidHex } from "../lib/color-contrast";
 import type { InferredGuidelines } from "../hooks/use-brand-guidelines-infer";
 import type { ColorEntry, FontEntry } from "../hooks/use-brand-guidelines";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface BrandGuidelinesInferDialogProps {
   open: boolean;
@@ -48,7 +49,7 @@ function ColorSwatch({ hex, name }: { hex: string; name?: string }) {
       />
       <div className="min-w-0 flex-1">
         {name && <div className="text-xs font-medium truncate">{name}</div>}
-        <div className="text-[10px] font-mono uppercase text-muted-foreground">{hex}</div>
+        <div className="text-caption font-mono uppercase text-muted-foreground">{hex}</div>
       </div>
     </div>
   );
@@ -119,7 +120,7 @@ export function BrandGuidelinesInferDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
+      <DialogContent size="lg" className="flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" />
@@ -138,14 +139,14 @@ export function BrandGuidelinesInferDialog({
 
         {loading && !proposal && (
           <div className="flex-1 flex flex-col items-center justify-center py-16 gap-3 text-muted-foreground">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <Spinner size="lg" className="text-primary" />
             <div className="text-sm">Analisando assets do cliente com IA…</div>
             <div className="text-xs">Isso pode levar alguns segundos.</div>
           </div>
         )}
 
         {proposal && (
-          <ScrollArea className="flex-1 pr-2 -mr-2">
+          <ScrollArea className="flex-1 pr-2.5 -mr-2.5">
             <div className="space-y-6">
               {/* Cores primárias */}
               <DiffSection
@@ -169,7 +170,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.primary_colors.map((c, i) => (
                       <label
                         key={i}
-                        className="flex items-center gap-3 p-1.5 rounded hover:bg-muted/50 cursor-pointer"
+                        className="flex items-center gap-3 p-2 rounded hover:bg-muted/50 cursor-pointer"
                       >
                         <Checkbox
                           checked={selection.primary_colors[i] ?? false}
@@ -207,7 +208,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.secondary_colors.map((c, i) => (
                       <label
                         key={i}
-                        className="flex items-center gap-3 p-1.5 rounded hover:bg-muted/50 cursor-pointer"
+                        className="flex items-center gap-3 p-2 rounded hover:bg-muted/50 cursor-pointer"
                       >
                         <Checkbox
                           checked={selection.secondary_colors[i] ?? false}
@@ -250,7 +251,7 @@ export function BrandGuidelinesInferDialog({
                     {proposal.fonts.map((f, i) => (
                       <label
                         key={i}
-                        className="flex items-start gap-3 p-1.5 rounded hover:bg-muted/50 cursor-pointer"
+                        className="flex items-start gap-3 p-2 rounded hover:bg-muted/50 cursor-pointer"
                       >
                         <Checkbox
                           checked={selection.fonts[i] ?? false}
@@ -266,7 +267,7 @@ export function BrandGuidelinesInferDialog({
                           </span>
                           {f.usage && <span className="text-muted-foreground">{f.usage}</span>}
                           {f.source && (
-                            <span className="text-[10px] text-muted-foreground/80">{f.source}</span>
+                            <span className="text-caption text-muted-foreground">{f.source}</span>
                           )}
                         </div>
                       </label>
@@ -280,7 +281,7 @@ export function BrandGuidelinesInferDialog({
 
               {/* Do */}
               <DiffSection
-                title="Regras ✓ Do"
+                title="Regras a fazer"
                 sectionKey="do_rules"
                 selection={selection}
                 onToggle={toggle}
@@ -293,14 +294,14 @@ export function BrandGuidelinesInferDialog({
                     {proposal.do_rules.map((r, i) => (
                       <label
                         key={i}
-                        className="flex items-start gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-xs"
+                        className="flex items-start gap-2 p-2 rounded hover:bg-muted/50 cursor-pointer text-xs"
                       >
                         <Checkbox
                           checked={selection.do_rules[i] ?? false}
                           onCheckedChange={() => toggle("do_rules", i)}
                           className="mt-0.5"
                         />
-                        <span className="text-success">✓ {r}</span>
+                        <span className="text-success">{r}</span>
                       </label>
                     ))}
                     {proposal.do_rules.length === 0 && <Empty />}
@@ -312,7 +313,7 @@ export function BrandGuidelinesInferDialog({
 
               {/* Don't */}
               <DiffSection
-                title="Regras ✗ Don't"
+                title="Regras a evitar"
                 sectionKey="dont_rules"
                 selection={selection}
                 onToggle={toggle}
@@ -325,14 +326,14 @@ export function BrandGuidelinesInferDialog({
                     {proposal.dont_rules.map((r, i) => (
                       <label
                         key={i}
-                        className="flex items-start gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-xs"
+                        className="flex items-start gap-2 p-2 rounded hover:bg-muted/50 cursor-pointer text-xs"
                       >
                         <Checkbox
                           checked={selection.dont_rules[i] ?? false}
                           onCheckedChange={() => toggle("dont_rules", i)}
                           className="mt-0.5"
                         />
-                        <span className="text-destructive">✗ {r}</span>
+                        <span className="text-destructive">{r}</span>
                       </label>
                     ))}
                     {proposal.dont_rules.length === 0 && <Empty />}
@@ -358,17 +359,13 @@ export function BrandGuidelinesInferDialog({
             </Button>
             {onRegenerate && (
               <Button variant="outline" onClick={onRegenerate} disabled={loading}>
-                {loading ? (
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                ) : (
-                  <Wand2 className="w-4 h-4 mr-2" />
-                )}
+                <Wand2 className="w-4 h-4 " />
                 Gerar novamente
               </Button>
             )}
             <Button onClick={handleApply} disabled={!proposal || totalSelected === 0 || loading}>
               Aplicar seleção
-              <ArrowRight className="w-4 h-4 ml-2" />
+              <ArrowRight className="w-4 h-4 " />
             </Button>
           </div>
         </DialogFooter>
@@ -404,15 +401,15 @@ function DiffSection({
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <h4 className="text-sm font-semibold">{title}</h4>
-          <Badge variant="secondary" className="text-[10px]">
+          <Badge variant="secondary" className="text-caption">
             {selectedCount}/{proposalCount}
           </Badge>
         </div>
         {proposalCount > 0 && (
           <Button
             variant="ghost"
-            size="sm"
-            className="h-6 text-[11px]"
+            size="xs"
+
             onClick={() => onSelectAll(sectionKey, !allSelected)}
           >
             {allSelected ? "Desmarcar todos" : "Marcar todos"}
@@ -421,14 +418,14 @@ function DiffSection({
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="rounded-md border border-border/60 bg-muted/20 p-3">
-          <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-2">
+          <div className="text-caption uppercase tracking-wide text-muted-foreground mb-2">
             Atual ({currentCount})
           </div>
           {currentRender}
         </div>
         <div className="rounded-md border border-primary/40 bg-primary/5 p-3">
-          <div className="text-[10px] uppercase tracking-wide text-primary mb-2 flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> Proposta ({proposalCount})
+          <div className="text-caption uppercase tracking-wide text-primary mb-2 flex items-center gap-1">
+            <Sparkles className="w-4 h-4 shrink-0" /> Proposta ({proposalCount})
           </div>
           {proposalRender}
         </div>
@@ -443,7 +440,7 @@ function RuleList({ rules, tone }: { rules: string[]; tone: "success" | "destruc
     <ul className="space-y-0.5 text-xs">
       {rules.map((r, i) => (
         <li key={i} className={tone === "success" ? "text-success" : "text-destructive"}>
-          {tone === "success" ? "✓" : "✗"} {r}
+          {r}
         </li>
       ))}
     </ul>
@@ -451,5 +448,5 @@ function RuleList({ rules, tone }: { rules: string[]; tone: "success" | "destruc
 }
 
 function Empty() {
-  return <div className="text-[11px] text-muted-foreground italic">Nada cadastrado.</div>;
+  return <div className="text-caption text-muted-foreground italic">Nada cadastrado.</div>;
 }

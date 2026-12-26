@@ -4,6 +4,7 @@ import { typedRpc } from "../lib/typed-rpc";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { StatCard } from "@/components/StatCard";
 import {
   Select,
   SelectContent,
@@ -11,17 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Activity,
-  AlertOctagon,
-  Bell,
-  Loader2,
-  RefreshCcw,
-  ShieldAlert,
-  Clock,
-} from "lucide-react";
+import { Activity, AlertOctagon, Bell, RefreshCcw, ShieldAlert, Clock } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 interface MaintenanceError {
   id: string;
@@ -68,14 +62,14 @@ const EVENT_LABELS: Record<string, string> = {
 };
 
 const EVENT_TONE: Record<string, string> = {
-  audit_alert: "bg-amber-500/15 text-amber-500 border-amber-500/30",
-  replication_slot_alert: "bg-orange-500/15 text-orange-500 border-orange-500/30",
+  audit_alert: "bg-warning/15 text-warning border-warning/30",
+  replication_slot_alert: "bg-warning/15 text-warning border-warning/30",
   maintenance_failure: "bg-destructive/15 text-destructive border-destructive/30",
   maintenance_failure_critical: "bg-destructive/25 text-destructive border-destructive/40",
-  slo_regression: "bg-purple-500/15 text-purple-500 border-purple-500/30",
-  lock_alert: "bg-red-500/15 text-red-500 border-red-500/30",
-  connection_saturation_alert: "bg-cyan-500/15 text-cyan-500 border-cyan-500/30",
-  idle_in_txn_alert: "bg-yellow-500/15 text-yellow-500 border-yellow-500/30",
+  slo_regression: "bg-destructive/15 text-destructive border-destructive/30",
+  lock_alert: "bg-destructive/15 text-destructive border-destructive/30",
+  connection_saturation_alert: "bg-warning/15 text-warning border-warning/30",
+  idle_in_txn_alert: "bg-warning/15 text-warning border-warning/30",
 };
 
 const WINDOW_OPTIONS = [
@@ -118,7 +112,7 @@ export function RecentIncidentsPanel() {
             />
           </div>
           <div>
-            <h3 className="text-base font-semibold">Incidentes recentes</h3>
+            <h3 className="text-section font-semibold">Incidentes recentes</h3>
             <p className="text-xs text-muted-foreground">
               Consolidação de falhas de manutenção e alertas ativos na janela selecionada.
             </p>
@@ -127,7 +121,7 @@ export function RecentIncidentsPanel() {
 
         <div className="flex items-center gap-2">
           <Select value={windowMin} onValueChange={setWindowMin}>
-            <SelectTrigger className="w-[180px] h-9">
+            <SelectTrigger className="w-[180px] h-9" aria-label="Período">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -138,49 +132,47 @@ export function RecentIncidentsPanel() {
               ))}
             </SelectContent>
           </Select>
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
-            {isFetching ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <RefreshCcw className="h-4 w-4" />
-            )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            disabled={isFetching}
+            aria-label="Atualizar"
+            title="Atualizar"
+          >
+            <RefreshCcw className="h-4 w-4 shrink-0" />
           </Button>
         </div>
       </div>
 
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground py-8 justify-center">
-          <Loader2 className="h-4 w-4 animate-spin" /> Carregando incidentes...
+          <Spinner size="sm" /> Carregando incidentes…
         </div>
       ) : error ? (
         <div className="text-sm text-destructive">Erro ao carregar: {(error as Error).message}</div>
       ) : (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <StatTile
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <StatCard
               icon={Activity}
               label="Total"
               value={totalIncidents}
-              tone={isCritical ? "critical" : "ok"}
+              tone={isCritical ? "destructive" : "success"}
             />
-            <StatTile
+            <StatCard
               icon={AlertOctagon}
               label="Falhas manut."
               value={data?.maintenance_error_count ?? 0}
-              tone={(data?.maintenance_error_count ?? 0) > 0 ? "critical" : "ok"}
+              tone={(data?.maintenance_error_count ?? 0) > 0 ? "destructive" : "success"}
             />
-            <StatTile
+            <StatCard
               icon={Bell}
               label="Alertas"
               value={data?.alert_count ?? 0}
-              tone={(data?.alert_count ?? 0) > 0 ? "warning" : "ok"}
+              tone={(data?.alert_count ?? 0) > 0 ? "warning" : "success"}
             />
-            <StatTile
-              icon={Clock}
-              label="Janela"
-              value={`${data?.window_minutes ?? minutes}min`}
-              tone="neutral"
-            />
+            <StatCard icon={Clock} label="Janela" value={`${data?.window_minutes ?? minutes}min`} />
           </div>
 
           {Object.keys(data?.counts_by_type ?? {}).length > 0 && (
@@ -198,15 +190,15 @@ export function RecentIncidentsPanel() {
               <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Falhas de manutenção
               </h4>
-              <div className="space-y-1.5 max-h-64 overflow-y-auto">
+              <div className="space-y-2 max-h-64 overflow-y-auto">
                 {(data?.maintenance_errors ?? []).map((row) => (
                   <div
                     key={row.id}
-                    className="flex items-start justify-between gap-3 p-2.5 rounded-md border border-destructive/20 bg-destructive/5"
+                    className="flex items-start justify-between gap-3 p-2 rounded-md border border-destructive/20 bg-destructive/5"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-caption">
                           {row.source}
                         </Badge>
                         <span className="text-xs text-muted-foreground">
@@ -217,13 +209,13 @@ export function RecentIncidentsPanel() {
                         </span>
                       </div>
                       {row.error_message && (
-                        <p className="text-xs text-foreground/90 mt-1 line-clamp-2 font-mono">
+                        <p className="text-xs text-foreground mt-1 line-clamp-2 font-mono">
                           {row.error_message}
                         </p>
                       )}
                     </div>
                     {row.duration_ms != null && (
-                      <span className="text-[11px] text-muted-foreground whitespace-nowrap">
+                      <span className="text-caption text-muted-foreground whitespace-nowrap">
                         {row.duration_ms}ms
                       </span>
                     )}
@@ -238,21 +230,26 @@ export function RecentIncidentsPanel() {
               <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Alertas ({data?.alerts.length ?? 0})
               </h4>
-              <div className="space-y-1.5 max-h-64 overflow-y-auto">
+              <div className="space-y-2 max-h-64 overflow-y-auto">
                 {(data?.alerts ?? []).map((row) => (
                   <div
                     key={row.id}
-                    className="flex items-start justify-between gap-3 p-2.5 rounded-md border bg-card/50"
+                    className="flex items-start justify-between gap-3 p-2 rounded-md border bg-card/50"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <Badge
                           variant="outline"
-                          className={`text-[10px] ${EVENT_TONE[row.event_type] ?? ""}`}
+                          className={`text-caption ${EVENT_TONE[row.event_type] ?? ""}`}
                         >
                           {EVENT_LABELS[row.event_type] ?? row.event_type}
                         </Badge>
-                        {!row.read && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                        {!row.read && (
+                          <>
+                            <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
+                            <span className="sr-only">Não lido</span>
+                          </>
+                        )}
                         <span className="text-xs text-muted-foreground">
                           {formatDistanceToNow(parseISO(row.created_at), {
                             addSuffix: true,
@@ -261,12 +258,14 @@ export function RecentIncidentsPanel() {
                         </span>
                       </div>
                       {row.product_name && (
-                        <p className="text-xs text-foreground/90 mt-1 line-clamp-1">
+                        <p
+                          className={`mt-1 line-clamp-1 text-xs text-foreground ${row.read ? "" : "font-semibold"}`}
+                        >
                           {row.product_name}
                         </p>
                       )}
                       {row.new_status && (
-                        <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
+                        <p className="text-caption text-muted-foreground mt-0.5 line-clamp-1">
                           {row.new_status}
                         </p>
                       )}
@@ -279,42 +278,11 @@ export function RecentIncidentsPanel() {
 
           {totalIncidents === 0 && (
             <div className="text-center py-8 text-sm text-muted-foreground">
-              ✓ Nenhum incidente registrado nos últimos {data?.window_minutes ?? minutes} minutos.
+              Nenhum incidente registrado nos últimos {data?.window_minutes ?? minutes} minutos.
             </div>
           )}
         </>
       )}
     </Card>
-  );
-}
-
-function StatTile({
-  icon: Icon,
-  label,
-  value,
-  tone,
-}: {
-  icon: typeof Activity;
-  label: string;
-  value: number | string;
-  tone: "ok" | "warning" | "critical" | "neutral";
-}) {
-  const toneClass =
-    tone === "critical"
-      ? "text-destructive bg-destructive/10 border-destructive/30"
-      : tone === "warning"
-        ? "text-amber-500 bg-amber-500/10 border-amber-500/30"
-        : tone === "ok"
-          ? "text-emerald-500 bg-emerald-500/10 border-emerald-500/30"
-          : "text-muted-foreground bg-muted/40 border-border";
-
-  return (
-    <div className={`p-3 rounded-lg border ${toneClass}`}>
-      <div className="flex items-center gap-2 text-[11px] uppercase tracking-wide opacity-80">
-        <Icon className="h-3.5 w-3.5" />
-        {label}
-      </div>
-      <div className="text-2xl font-semibold mt-1">{value}</div>
-    </div>
   );
 }

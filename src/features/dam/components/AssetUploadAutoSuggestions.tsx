@@ -1,7 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { TagCounter } from "@/components/ui/tag-counter";
-import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 
 interface Props {
@@ -23,33 +21,36 @@ export function AssetUploadAutoSuggestions({
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+          <p className="text-caption font-medium text-muted-foreground uppercase tracking-wider">
             Sugestões automáticas
-          </Label>
-          <TagCounter count={suggestions.length} max={12} className="h-3.5 px-1 text-[9px]" />
+          </p>
+          <TagCounter count={suggestions.length} max={12} className="px-2" />
         </div>
         <Button
           type="button"
           variant="ghost"
-          size="sm"
-          className="h-6 px-2 text-[10px] text-primary hover:text-primary hover:bg-primary/5"
+          size="xs"
+          className="text-primary hover:text-primary hover:bg-primary/5"
           onClick={onAddAll}
           disabled={remainingSlots <= 0}
         >
-          <Plus className="w-3 h-3 mr-1" />
+          <Plus className="w-4 h-4 shrink-0" />
           Adicionar todas
         </Button>
       </div>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {suggestions.map((t) => (
-          <Badge
-            key={t}
+          <Button
             variant="outline"
-            className="cursor-pointer hover:bg-primary/5 hover:border-primary/30 transition-colors py-0.5 text-[10px] font-normal"
+            size="xs"
+            key={t}
+            type="button"
             onClick={() => onAddTag(t)}
+            aria-label={`Adicionar tag ${t}`}
+            className="rounded-md border border-border px-2 .5 font-normal text-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t}
-          </Badge>
+          </Button>
         ))}
       </div>
     </div>

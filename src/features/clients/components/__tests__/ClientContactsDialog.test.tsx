@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import ClientContactsDialog from "../ClientContactsDialog";
 import type { Client } from "../../hooks/use-clients";
+import { ConfirmProvider } from "@/components/ConfirmDialog";
 
 // A tabela client_contacts existe no banco desde o inicio, mas nunca teve tela.
 // Estes testes cobrem os estados da tela nova: vazio, lista, criacao e erro.
@@ -19,7 +20,16 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
+vi.mock("sonner", () => {
+  const toast = Object.assign(vi.fn(), {
+    success: vi.fn(),
+    error: vi.fn(),
+    warning: vi.fn(),
+    info: vi.fn(),
+  });
+  mocks.toast.mockImplementation(toast);
+  return { toast, Toaster: () => null };
+});
 
 vi.mock("../../hooks/use-client-contacts", () => ({
   useClientContacts: () => ({
@@ -47,12 +57,15 @@ beforeAll(() => {
 
 const renderDialog = (canEdit = true) =>
   render(
-    <ClientContactsDialog
-      client={client}
-      organizationId="org-1"
-      canEdit={canEdit}
-      onOpenChange={vi.fn()}
-    />,
+    <ConfirmProvider>
+      <ClientContactsDialog
+        client={client}
+        organizationId="org-1"
+        canEdit={canEdit}
+        onOpenChange={vi.fn()}
+      />
+      ,
+    </ConfirmProvider>,
   );
 
 describe("ClientContactsDialog", () => {

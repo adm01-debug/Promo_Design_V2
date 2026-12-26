@@ -35,9 +35,13 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, LineChart, TrendingUp, TrendingDown, Minus, RefreshCcw, X } from "lucide-react";
+import { LineChart, TrendingUp, TrendingDown, Minus, RefreshCcw, X } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
+import { Label } from "@/components/ui/label";
+import { plural } from "@/lib/plural";
 
 interface SnapshotRow {
   id: string;
@@ -59,13 +63,6 @@ interface SnapshotsResponse {
 }
 
 const ALL_TABLES = "__all__";
-
-function formatBytes(bytes: number): string {
-  if (!bytes) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
-}
 
 function toIsoOrUndef(v: string): string | undefined {
   if (!v) return undefined;
@@ -154,15 +151,15 @@ export function SnapshotHistoryDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-1.5 h-7 text-xs">
-          <LineChart className="h-3 w-3" />
+        <Button variant="outline" size="xs" className="gap-2">
+          <LineChart className="h-4 w-4 shrink-0" />
           Ver histórico completo
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col">
+      <DialogContent size="lg" className="flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <LineChart className="h-4 w-4" /> Histórico de snapshots de crescimento
+            <LineChart className="h-4 w-4 shrink-0" /> Histórico de snapshots de crescimento
           </DialogTitle>
           <DialogDescription>
             Inspecione tamanhos, linhas e deltas por período. Deltas são calculados contra o
@@ -173,7 +170,12 @@ export function SnapshotHistoryDialog() {
         {/* Filters */}
         <div className="flex flex-wrap items-end gap-3 pb-3 border-b">
           <div className="space-y-1">
-            <label className="text-[10px] uppercase text-muted-foreground font-mono">Tabela</label>
+            <Label
+              htmlFor="historico-tabela"
+              className="text-caption uppercase text-muted-foreground font-mono"
+            >
+              Tabela
+            </Label>
             <Select
               value={tableFilter}
               onValueChange={(v) => {
@@ -181,7 +183,7 @@ export function SnapshotHistoryDialog() {
                 setPage(1);
               }}
             >
-              <SelectTrigger className="w-[220px] h-8 text-xs">
+              <SelectTrigger className="w-[220px] h-9" id="historico-tabela">
                 <SelectValue placeholder="Todas as tabelas" />
               </SelectTrigger>
               <SelectContent>
@@ -196,45 +198,52 @@ export function SnapshotHistoryDialog() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] uppercase text-muted-foreground font-mono">De</label>
+            <Label
+              htmlFor="historico-de"
+              className="text-caption uppercase text-muted-foreground font-mono"
+            >
+              De
+            </Label>
             <Input
+              aria-label="Data inicial"
               type="date"
               value={fromDate}
               onChange={(e) => {
                 setFromDate(e.target.value);
                 setPage(1);
               }}
-              className="w-[150px] h-8 text-xs"
+              className="w-[150px] h-9"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] uppercase text-muted-foreground font-mono">Até</label>
+            <Label
+              htmlFor="historico-at"
+              className="text-caption uppercase text-muted-foreground font-mono"
+            >
+              Até
+            </Label>
             <Input
+              aria-label="Data final"
               type="date"
               value={toDate}
               onChange={(e) => {
                 setToDate(e.target.value);
                 setPage(1);
               }}
-              className="w-[150px] h-8 text-xs"
+              className="w-[150px] h-9"
             />
           </div>
 
           {hasFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={resetFilters}
-              className="h-8 gap-1.5 text-xs"
-            >
-              <X className="h-3 w-3" /> Limpar
+            <Button variant="ghost" size="xs" onClick={resetFilters} className="gap-2">
+              <X className="h-4 w-4 shrink-0" /> Limpar
             </Button>
           )}
 
           <div className="ml-auto flex items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-[10px]">
-              {total.toLocaleString("pt-BR")} registro(s)
+            <Badge variant="secondary" className="font-mono text-caption">
+              {plural(total, "registro", "registros")}
             </Badge>
             <Button
               variant="ghost"
@@ -243,9 +252,9 @@ export function SnapshotHistoryDialog() {
               disabled={query.isFetching}
               title="Recarregar"
               aria-label="Recarregar histórico de snapshots"
-              className="h-8 w-8"
+              className="h-8 w"
             >
-              <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+              <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
             </Button>
           </div>
         </div>
@@ -254,7 +263,7 @@ export function SnapshotHistoryDialog() {
         <div className="flex-1 overflow-auto">
           {query.isLoading ? (
             <div className="flex items-center gap-2 text-muted-foreground text-sm py-10 justify-center">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando snapshots…
+              <Spinner size="sm" /> Carregando snapshots…
             </div>
           ) : query.isError ? (
             <p className="text-sm text-destructive py-6 text-center">
@@ -265,16 +274,18 @@ export function SnapshotHistoryDialog() {
               Nenhum snapshot encontrado para os filtros atuais.
             </p>
           ) : (
-            <Table>
+            <Table containerClassName="max-h-none overflow-visible">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="text-[10px] uppercase">Capturado em</TableHead>
-                  <TableHead className="text-[10px] uppercase">Tabela</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Total</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Tabela</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Índices</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Linhas</TableHead>
-                  <TableHead className="text-[10px] uppercase text-right">Δ vs. anterior</TableHead>
+                  <TableHead className="text-caption uppercase">Capturado em</TableHead>
+                  <TableHead className="text-caption uppercase">Tabela</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Total</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Tabela</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Índices</TableHead>
+                  <TableHead className="text-caption uppercase text-right">Linhas</TableHead>
+                  <TableHead className="text-caption uppercase text-right">
+                    Δ vs. anterior
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -292,9 +303,9 @@ export function SnapshotHistoryDialog() {
                   const color = !hasDelta
                     ? "text-muted-foreground"
                     : positive
-                      ? "text-amber-500"
+                      ? "text-warning"
                       : negative
-                        ? "text-emerald-500"
+                        ? "text-success"
                         : "text-muted-foreground";
                   return (
                     <TableRow key={r.id}>
@@ -318,7 +329,7 @@ export function SnapshotHistoryDialog() {
                         <span
                           className={`inline-flex items-center gap-1 font-mono text-xs ${color}`}
                         >
-                          <Icon className="h-3 w-3" />
+                          <Icon className="h-4 w-4 shrink-0" />
                           {!hasDelta
                             ? "—"
                             : `${positive ? "+" : ""}${formatBytes(Math.abs(r.delta ?? 0))}${
@@ -342,48 +353,31 @@ export function SnapshotHistoryDialog() {
             <Pagination>
               <PaginationContent>
                 <PaginationItem>
-                  <PaginationPrevious
-                    onClick={(e) => {
-                      e.preventDefault();
-                      goToPage(page - 1);
-                    }}
-                    className={page <= 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
-                  />
+                  <PaginationPrevious disabled={page <= 1} onClick={() => goToPage(page - 1)} />
                 </PaginationItem>
                 {paginationWindow[0] > 1 && (
                   <PaginationItem>
-                    <PaginationLink onClick={() => goToPage(1)} className="cursor-pointer">
-                      1
-                    </PaginationLink>
+                    <PaginationLink onClick={() => goToPage(1)}>1</PaginationLink>
                   </PaginationItem>
                 )}
                 {paginationWindow.map((p) => (
                   <PaginationItem key={p}>
-                    <PaginationLink
-                      isActive={p === page}
-                      onClick={() => goToPage(p)}
-                      className="cursor-pointer"
-                    >
+                    <PaginationLink isActive={p === page} onClick={() => goToPage(p)}>
                       {p}
                     </PaginationLink>
                   </PaginationItem>
                 ))}
                 {paginationWindow[paginationWindow.length - 1] < totalPages && (
                   <PaginationItem>
-                    <PaginationLink onClick={() => goToPage(totalPages)} className="cursor-pointer">
+                    <PaginationLink onClick={() => goToPage(totalPages)}>
                       {totalPages}
                     </PaginationLink>
                   </PaginationItem>
                 )}
                 <PaginationItem>
                   <PaginationNext
-                    onClick={(e) => {
-                      e.preventDefault();
-                      goToPage(page + 1);
-                    }}
-                    className={
-                      page >= totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"
-                    }
+                    disabled={page >= totalPages}
+                    onClick={() => goToPage(page + 1)}
                   />
                 </PaginationItem>
               </PaginationContent>

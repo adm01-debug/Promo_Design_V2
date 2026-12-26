@@ -1,8 +1,7 @@
-import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Clock3, Loader2, RefreshCw, Send } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock3, RefreshCw, Send } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -11,6 +10,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import ErrorState from "@/components/ErrorState";
+import { StatCard } from "@/components/StatCard";
 import { OsWebhookQueueTable } from "./OsWebhookQueueTable";
 import {
   useOsWebhookQueue,
@@ -18,20 +19,26 @@ import {
   type OsWebhookStatus,
 } from "../hooks/use-os-webhook-queue";
 import { useRequeueOsWebhook } from "../hooks/use-requeue-os-webhook";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 type StatusFilter = OsWebhookStatus | "all";
 type EventFilter = OsWebhookEventName | "all";
 
+const FILTROS_DA_FILA_OS = { situacao: "all", evento: "all" };
+
 /**
  * Fila de webhooks das ordens de servico para o ERP (os_webhook_queue). O
  * os-webhook-dispatcher roda em self-disable enquanto ERP_WEBHOOK_URL e
- * ERP_WEBHOOK_SECRET nao existirem, por isso o alerta de fila parada.
+ * ERP_WEBHOOK_SECRET não existirem, por isso o alerta de fila parada.
  */
 export function OsWebhookQueueTab() {
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [eventFilter, setEventFilter] = useState<EventFilter>("all");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_FILA_OS);
+  const statusFilter = (filtros.situacao || "all") as StatusFilter;
+  const eventFilter = (filtros.evento || "all") as EventFilter;
+  const setStatusFilter = (value: StatusFilter) => mudarFiltros({ situacao: value });
+  const setEventFilter = (value: EventFilter) => mudarFiltros({ evento: value });
 
-  const { data, isLoading, isError, error, refetch, isFetching } = useOsWebhookQueue({
+  const { data, isLoading, isError, refetch, isFetching } = useOsWebhookQueue({
     status: statusFilter,
     event: eventFilter,
   });
@@ -47,39 +54,43 @@ export function OsWebhookQueueTab() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {stuck > 0 && (
         <Alert variant="destructive">
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-          <AlertTitle>A fila nao esta sendo enviada</AlertTitle>
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertTitle>A fila não está sendo enviada</AlertTitle>
           <AlertDescription>
             {stuck === 1
-              ? "1 evento esta pendente ha mais de 15 minutos e o envio ja deveria ter acontecido."
-              : `${stuck} eventos estao pendentes ha mais de 15 minutos e o envio ja deveria ter acontecido.`}{" "}
-            Verifique a configuracao de ERP_WEBHOOK_URL e ERP_WEBHOOK_SECRET na edge function
-            os-webhook-dispatcher.
+              ? "1 evento está pendente há mais de 15 minutos e o envio já deveria ter acontecido."
+              : `${stuck} eventos estão pendentes há mais de 15 minutos e o envio já deveria ter acontecido.`}{" "}
+            Avise o administrador: o envio está parado.
           </AlertDescription>
+          <details className="mt-2 text-caption">
+            <summary>Detalhe técnico</summary>
+            <p className="mt-1 break-words font-mono">
+              ERP_WEBHOOK_URL, ERP_WEBHOOK_SECRET (edge function os-webhook-dispatcher)
+            </p>
+          </details>
         </Alert>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {summary.map((item) => (
-          <Card key={item.label}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{item.label}</CardTitle>
-              <item.icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{item.value}</p>
-            </CardContent>
-          </Card>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {summary.map((item, i) => (
+          <StatCard
+            key={item.label}
+            index={i}
+            icon={item.icon}
+            value={isLoading ? "—" : isError ? "—" : item.value}
+            label={item.label}
+            inline
+          />
         ))}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-sm font-medium" htmlFor="filtro-situacao">
-            Situacao
+            Situação
           </label>
           <Select
             value={statusFilter}
@@ -112,38 +123,30 @@ export function OsWebhookQueueTab() {
               <SelectItem value="os.created">OS criada</SelectItem>
               <SelectItem value="os.updated">OS alterada</SelectItem>
               <SelectItem value="os.status_changed">Status alterado</SelectItem>
-              <SelectItem value="os.deleted">OS excluida</SelectItem>
+              <SelectItem value="os.deleted">OS excluída</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <Button type="button" variant="outline" onClick={() => refetch()} disabled={isFetching}>
-          {isFetching ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
-          )}
+          <RefreshCw className=" h-4 w-4" aria-hidden="true" />
           Atualizar
         </Button>
       </div>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="p-0">
           {isLoading ? (
-            <div className="space-y-3" aria-busy="true" aria-live="polite">
+            <div className="space-y-3 p-4" aria-busy="true" aria-live="polite">
               <span className="sr-only">Carregando a fila de integracao</span>
               <Skeleton className="h-8 w-full" />
               <Skeleton className="h-8 w-full" />
               <Skeleton className="h-8 w-full" />
             </div>
           ) : isError ? (
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-              <AlertTitle>Nao foi possivel carregar a fila</AlertTitle>
-              <AlertDescription>
-                {error instanceof Error ? error.message : "Erro desconhecido ao consultar a fila."}
-              </AlertDescription>
-            </Alert>
+            <div className="p-4">
+              <ErrorState title="Não foi possível carregar a fila" onRetry={() => void refetch()} />
+            </div>
           ) : (
             <OsWebhookQueueTable
               events={events}

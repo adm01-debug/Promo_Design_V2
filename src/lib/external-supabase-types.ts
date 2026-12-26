@@ -188,6 +188,30 @@ export type ExternalProductTechniqueRow = {
   prazo_dias_uteis: number | null;
 };
 
+/**
+ * `v_products_public`: o produto publicado pela origem, inclusive o que **não tem
+ * variação ativa** (sem variação, `product_variants` não devolve nada e o produto
+ * ficava invisível aqui). Também é a única fonte do nome real do produto, já que
+ * `products` só libera `id` para a chave anônima.
+ *
+ * O GRANT é por coluna: `select("*")` devolve 42501 e coluna fora da lista devolve
+ * 400. Por isso a lista aqui é fechada e espelha `PUBLIC_PRODUCT_COLUMNS`.
+ */
+export type ExternalPublicProductRow = {
+  id: string;
+  name: string;
+  description: string | null;
+  short_description: string | null;
+  slug: string | null;
+  category_id: string | null;
+  brand: string | null;
+  primary_image_url: string | null;
+  primary_image_fallback_url: string | null;
+  set_image_url: string | null;
+  og_image_url: string | null;
+  images: string[] | null;
+};
+
 /** Colunas que o app lê de `product_variants` (ver `VARIANT_COLUMNS`). */
 export type ExternalVariantListing = Pick<
   ExternalProductVariantRow,
@@ -213,6 +237,7 @@ export type ExternalDatabase = {
     };
     Views: {
       v_personalization_techniques_public: ReadOnlyTable<ExternalPersonalizationTechniqueRow>;
+      v_products_public: ReadOnlyTable<ExternalPublicProductRow>;
       v_site_product_techniques: ReadOnlyTable<ExternalProductTechniqueRow>;
     };
     Functions: { [_ in never]: never };

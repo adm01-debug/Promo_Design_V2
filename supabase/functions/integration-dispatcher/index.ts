@@ -18,12 +18,15 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPreflight } from "../_shared/cors.ts";
+import { resolveOutboundVersion } from "../_shared/contract-version.ts";
 import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
+import { parseValue } from "../_shared/validation.ts";
 import {
   DESTINATIONS,
   type Destination,
   type DestinationConfig,
   type QueuedEvent,
+  QueuedEventSchema,
 } from "./contracts.ts";
 import { deliverToChampions } from "./adapters/champions.ts";
 import { deliverToFastGravacoes } from "./adapters/fast_gravacoes.ts";
@@ -65,7 +68,13 @@ async function deliverOne(
   if (!config.url || !config.secret) {
     return { outcome: "retry", reason: `destino ${ev.destination} sem configuracao` };
   }
-  const ctx = { fetchImpl, config };
+  // INTEGRATION_CONTRACT_VERSION: v1 (padrao, corpo inalterado) | v2 (declara
+  // `contract_version` dentro do corpo assinado de cada destino).
+  const ctx = {
+    fetchImpl,
+    config,
+    contractVersion: resolveOutboundVersion(Deno.env.get("INTEGRATION_CONTRACT_VERSION")),
+  };
   switch (ev.destination) {
     case "champions":
       return await deliverToChampions(ev, ctx);
@@ -116,7 +125,29 @@ serve(async (req) => {
       continue;
     }
 
-    for (const ev of (events ?? []) as QueuedEvent[]) {
+    for (const row of (events ?? []) as unknown[]) {
+      // Linha torta nao derruba o lote: marca so ela como failed, com os campos
+      // reprovados no motivo, e segue para a proxima.
+      const parsed = parseValue(row, QueuedEventSchema, requestId);
+      if (!parsed.ok) {
+        const rawId = (row as { event_id?: unknown } | null)?.event_id;
+        const reason = `linha invalida da fila: ${parsed.body.message}`;
+        log.error(`[${typeof rawId === "string" ? rawId : "sem event_id"}] ${reason}`);
+        // Sem event_id utilizavel nao da para enderecar a linha no banco; o
+        // backoff do proprio dequeue a devolve, e o log fica como evidencia.
+        if (typeof rawId === "string" && rawId !== "") {
+          // Fora de try, uma falha aqui (PostgREST fora do ar) derrubava o
+          // `serve` e os destinos seguintes do lote junto.
+          try {
+            await admin.rpc("mark_integration_failed", { _event_id: rawId, _error: reason });
+          } catch (err) {
+            log.error(`[${rawId}] falha ao marcar linha invalida: ${String(err)}`);
+          }
+        }
+        summary[destination].failed += 1;
+        continue;
+      }
+      const ev = parsed.data;
       try {
         const result = await deliverOne(ev, fetch);
         if (result.outcome === "delivered") {

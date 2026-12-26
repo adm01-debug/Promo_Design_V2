@@ -1,6 +1,6 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ResultsPagination } from "@/components/ResultsPagination";
-import { LayoutGrid, List, Search, Image as ImageIcon, Check } from "lucide-react";
+import { LayoutGrid, List, Image as ImageIcon, Check } from "lucide-react";
 import { useAssets, MIN_SEARCH_LENGTH, type Asset, type AssetType } from "../hooks/use-assets";
 import { AssetCard } from "./AssetCard";
 import { AssetThumbnail } from "./AssetThumbnail";
@@ -20,9 +20,10 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { useClients } from "@/features/clients/hooks/use-clients";
 import { useDebounce } from "@/hooks/use-debounce";
 import { cn } from "@/lib/utils";
+import { SearchField } from "@/components/SearchField";
 
 /**
- * AssetPicker — modal reutilizável para escolher um (ou vários) asset(s) do DAM.
+ * AssetPicker — modal reutilizável para escolher um ou vários ativos do DAM.
  *
  * Props principais:
  * - `clientId` pré-seleciona o filtro de cliente (não trava — use `lockClient` para isso).
@@ -208,7 +209,7 @@ export function AssetPicker(props: AssetPickerProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl max-h-[85vh] flex flex-col gap-4">
+      <DialogContent size="lg" className="flex flex-col gap-4">
         <DialogHeader>
           <div className="flex items-center justify-between gap-4">
             <DialogTitle>{title ?? "Selecionar da biblioteca"}</DialogTitle>
@@ -227,23 +228,22 @@ export function AssetPicker(props: AssetPickerProps) {
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 items-center">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder="Buscar por nome ou descrição..."
+          <div className="flex-1 min-w-[220px]">
+            <SearchField
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9"
+              onValueChange={setSearch}
+              label="Buscar"
+              placeholder="Buscar por nome ou descrição…"
               autoFocus
             />
             {search.trim().length > 0 && search.trim().length < MIN_SEARCH_LENGTH && (
-              <p className="text-[11px] text-muted-foreground pt-0.5 pl-1">
+              <p className="text-caption text-muted-foreground pt-0.5 pl-1">
                 Digite ao menos {MIN_SEARCH_LENGTH} caracteres para buscar
               </p>
             )}
           </div>
           <Select value={assetType} onValueChange={(v) => setAssetType(v as AssetType | "all")}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-[160px]" aria-label="Filtrar por tipo">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -256,7 +256,7 @@ export function AssetPicker(props: AssetPickerProps) {
           </Select>
           {!lockClient && (
             <Select value={activeClientId} onValueChange={setActiveClientId}>
-              <SelectTrigger className="w-[200px]">
+              <SelectTrigger className="w-[200px]" aria-label="Filtrar por cliente">
                 <SelectValue placeholder="Cliente" />
               </SelectTrigger>
               <SelectContent>
@@ -275,16 +275,20 @@ export function AssetPicker(props: AssetPickerProps) {
               size="sm"
               className="rounded-none h-9"
               onClick={() => setView("grid")}
+              aria-label="Ver em grade"
+              title="Ver em grade"
             >
-              <LayoutGrid className="w-4 h-4" />
+              <LayoutGrid className="w-4 h-4 shrink-0" />
             </Button>
             <Button
               variant={view === "list" ? "secondary" : "ghost"}
               size="sm"
               className="rounded-none h-9"
               onClick={() => setView("list")}
+              aria-label="Ver em lista"
+              title="Ver em lista"
             >
-              <List className="w-4 h-4" />
+              <List className="w-4 h-4 shrink-0" />
             </Button>
           </div>
         </div>
@@ -323,7 +327,7 @@ export function AssetPicker(props: AssetPickerProps) {
                             : "bg-background/80 border-border",
                         )}
                       >
-                        {isSelected && <Check className="w-4 h-4" />}
+                        {isSelected && <Check className="w-4 h-4 shrink-0" />}
                       </div>
                     )}
                   </div>
@@ -339,15 +343,15 @@ export function AssetPicker(props: AssetPickerProps) {
                     key={a.id}
                     onClick={() => handlePick(a)}
                     className={cn(
-                      "flex items-center gap-3 p-2 rounded-md hover:bg-accent text-left transition-colors",
-                      isSelected && "bg-accent",
+                      "flex items-center gap-3 p-2 rounded-md hover:bg-muted text-left transition-colors",
+                      isSelected && "bg-primary/10",
                     )}
                   >
                     <AssetThumbnail asset={a} className="w-12 h-12 rounded-md shrink-0" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium truncate">{a.name}</p>
                       <p className="text-xs text-muted-foreground truncate">
-                        {a.asset_type} · v{a.version}
+                        {ASSET_TYPE_LABEL[a.asset_type] ?? a.asset_type} · v{a.version}
                         {a.tags?.length ? ` · ${a.tags.join(", ")}` : ""}
                       </p>
                     </div>
@@ -360,7 +364,7 @@ export function AssetPicker(props: AssetPickerProps) {
                             : "border-border",
                         )}
                       >
-                        {isSelected && <Check className="w-3 h-3" />}
+                        {isSelected && <Check className="w-4 h-4 shrink-0" />}
                       </div>
                     )}
                   </button>

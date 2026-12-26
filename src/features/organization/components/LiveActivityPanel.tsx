@@ -5,6 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -15,8 +23,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Loader2, Activity, Lock, AlertTriangle, Ban, Skull } from "lucide-react";
+import { Activity, Lock, AlertTriangle, Ban, Skull } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface ActivityRow {
   pid: number;
@@ -63,7 +73,7 @@ export function LiveActivityPanel() {
   const qc = useQueryClient();
   const [killing, setKilling] = useState<number | null>(null);
 
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["admin-maintenance", "live_activity"],
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke<LiveActivityResponse>(
@@ -109,12 +119,11 @@ export function LiveActivityPanel() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-semibold flex items-center gap-2">
-          <Activity className="h-4 w-4" /> Atividade em tempo real
-          {isFetching && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
+        <CardTitle className="font-semibold flex items-center gap-2">
+          <Activity className="h-4 w-4 shrink-0" /> Atividade em tempo real
         </CardTitle>
         <div className="flex items-center gap-2">
-          <span className="text-[11px] text-muted-foreground">atualiza a cada 5s</span>
+          <span className="text-caption text-muted-foreground">atualiza a cada 5s</span>
           <Button
             size="sm"
             variant="outline"
@@ -130,7 +139,7 @@ export function LiveActivityPanel() {
                   toast.success("Nenhum lock acima de 30s no momento");
                 } else {
                   toast.warning(
-                    `${r?.locks_found} lock(s) detectado(s); ${r?.alerts_created ?? 0} alerta(s) criado(s)`,
+                    `${plural(r?.locks_found ?? 0, "lock detectado", "locks detectados")}; ${plural(r?.alerts_created ?? 0, "alerta criado", "alertas criados")}`,
                   );
                 }
               } catch (err) {
@@ -140,14 +149,14 @@ export function LiveActivityPanel() {
               }
             }}
           >
-            <Lock className="h-3 w-3 mr-1" /> Verificar locks &gt; 30s
+            <Lock className="h-4 w-4 " /> Verificar locks &gt; 30s
           </Button>
         </div>
       </CardHeader>
       <CardContent>
         {isLoading ? (
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <Spinner size="md" className="text-muted-foreground" />
           </div>
         ) : (
           <>
@@ -167,13 +176,14 @@ export function LiveActivityPanel() {
             {locks.length > 0 && (
               <div className="mb-4 rounded-md border border-destructive/40 bg-destructive/5 p-3">
                 <p className="flex items-center gap-2 text-xs font-semibold text-destructive mb-2">
-                  <Lock className="h-3.5 w-3.5" /> {locks.length} sessão(ões) bloqueada(s)
+                  <Lock className="h-4.5 w-4.5" />{" "}
+                  {plural(locks.length, "sessão bloqueada", "sessões bloqueadas")}
                 </p>
                 <div className="space-y-2">
                   {locks.map((l) => (
                     <div
                       key={`${l.blocked_pid}-${l.blocking_pid}`}
-                      className="text-[11px] font-mono"
+                      className="text-caption font-mono"
                     >
                       <div>
                         <span className="text-destructive">PID {l.blocked_pid}</span> aguarda{" "}
@@ -194,42 +204,40 @@ export function LiveActivityPanel() {
               <p className="text-sm text-muted-foreground py-4">Nenhuma query ativa no momento.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b text-left text-muted-foreground">
-                      <th className="py-2 pr-3 font-medium">PID</th>
-                      <th className="py-2 pr-3 font-medium">Estado</th>
-                      <th className="py-2 pr-3 font-medium">Duração</th>
-                      <th className="py-2 pr-3 font-medium">Wait</th>
-                      <th className="py-2 pr-3 font-medium">Query</th>
-                      <th className="py-2 pr-3 font-medium text-right">Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table className="text-xs" containerClassName="max-h-none">
+                  <TableHeader>
+                    <TableRow className="border-b text-left text-muted-foreground">
+                      <TableHead className="py-2 pr-3 font-medium">PID</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Estado</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Duração</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Wait</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium">Query</TableHead>
+                      <TableHead className="py-2 pr-3 font-medium text-right">Ações</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {activity.map((a) => {
                       const long = (a.duration_ms ?? 0) >= 60_000;
                       const isKilling = killing === a.pid;
                       return (
-                        <tr key={a.pid} className="border-b last:border-none align-top">
-                          <td className="py-2 pr-3 font-mono">{a.pid}</td>
-                          <td className="py-2 pr-3">
+                        <TableRow key={a.pid} className="border-b last:border-none align-top">
+                          <TableCell className="py-2 pr-3 font-mono">{a.pid}</TableCell>
+                          <TableCell className="py-2 pr-3">
                             <Badge variant={a.state === "active" ? "default" : "secondary"}>
                               {a.state}
                             </Badge>
-                          </td>
-                          <td className="py-2 pr-3 font-mono">
-                            {long && (
-                              <AlertTriangle className="inline h-3 w-3 text-amber-500 mr-1" />
-                            )}
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 font-mono">
+                            {long && <AlertTriangle className="inline h-4 w-4 text-warning " />}
                             {formatDuration(a.duration_ms)}
-                          </td>
-                          <td className="py-2 pr-3 text-muted-foreground">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 text-muted-foreground">
                             {a.wait_event ? `${a.wait_event_type}:${a.wait_event}` : "—"}
-                          </td>
-                          <td className="py-2 pr-3 font-mono text-[11px] max-w-md truncate">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 font-mono text-caption max-w-md truncate">
                             {a.query}
-                          </td>
-                          <td className="py-2 pr-3 text-right whitespace-nowrap">
+                          </TableCell>
+                          <TableCell className="py-2 pr-3 text-right whitespace-nowrap">
                             <div className="flex justify-end gap-1">
                               <Button
                                 size="sm"
@@ -238,11 +246,7 @@ export function LiveActivityPanel() {
                                 onClick={() => killBackend(a.pid, "cancel")}
                                 title="Cancelar query (pg_cancel_backend)"
                               >
-                                {isKilling ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                ) : (
-                                  <Ban className="h-3 w-3" />
-                                )}
+                                <Ban className="h-4 w-4 shrink-0" />
                               </Button>
                               <AlertDialog>
                                 <AlertDialogTrigger asChild>
@@ -250,9 +254,10 @@ export function LiveActivityPanel() {
                                     size="sm"
                                     variant="destructive"
                                     disabled={isKilling}
-                                    title="Terminar sessão (pg_terminate_backend)"
+                                    aria-label="Encerrar sessão"
+                                    title="Encerrar sessão"
                                   >
-                                    <Skull className="h-3 w-3" />
+                                    <Skull className="h-4 w-4 shrink-0" />
                                   </Button>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
@@ -276,12 +281,12 @@ export function LiveActivityPanel() {
                                 </AlertDialogContent>
                               </AlertDialog>
                             </div>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       );
                     })}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             )}
           </>

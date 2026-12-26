@@ -24,7 +24,8 @@ export interface OrderEditViolation {
 }
 
 /** Erro tipado lançado pela guarda — permite `catch` discriminado na UI. */
-export class OrderEditError extends Error {
+import { ErroAviso } from "@/lib/mensagem-erro";
+export class OrderEditError extends ErroAviso {
   public readonly code = ERR_ORDER_EDIT;
   public readonly status: OsStatus;
   public readonly fields: string[];

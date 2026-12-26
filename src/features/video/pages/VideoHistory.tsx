@@ -1,28 +1,32 @@
 import { motion } from "framer-motion";
-import {
-  Video,
-  Search,
-  Clock,
-  Download,
-  Eye,
-  Play,
-  TrendingUp,
-  Film,
-  Trash2,
-  Loader2,
-} from "lucide-react";
+import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useState } from "react";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useVideos } from "../hooks/use-videos";
 import { downloadUrl } from "@/lib/utils";
 import { resolveVideoUrl } from "../lib/video-url";
-import { format } from "date-fns";
+import { format, isSameDay, subDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { SearchField } from "@/components/SearchField";
+import { CHART_COLORS } from "@/lib/chart-colors";
+import { StatCard } from "@/components/StatCard";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { PageHeader, PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
+
+const FILTRO_DE_BUSCA_VIDEOHISTORY = { q: "" };
 
 const VideoHistory = () => {
-  const [search, setSearch] = useState("");
-  const { videos, isLoading, deleteVideo } = useVideos({ search });
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_VIDEOHISTORY);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
+  const [aExcluir, setAExcluir] = useState<string | null>(null);
+  const { videos, isLoading, isError, refetch, deleteVideo } = useVideos({ search });
 
   // videos.video_url pode ser um caminho no bucket privado: resolve sob demanda
   // em vez de a cada render, porque a assinatura é uma chamada de rede.
@@ -48,167 +52,231 @@ const VideoHistory = () => {
   };
 
   const pieData = Object.entries(stats.byFormat).map(([name, value]) => ({ name, value }));
-  const COLORS = [
-    "hsl(var(--primary))",
-    "hsl(var(--secondary))",
-    "hsl(var(--accent))",
-    "hsl(var(--muted))",
-  ];
+
+  const dias = Array.from({ length: 7 }, (_, i) => {
+    const d = subDays(new Date(), 6 - i);
+    return {
+      rotulo: format(d, "dd/MM"),
+      n: videos.filter((v) => isSameDay(new Date(v.created_at), d)).length,
+    };
+  });
+  const maxDia = Math.max(1, ...dias.map((d) => d.n));
+
+  const videoExcluir = videos.find((v) => v.id === aExcluir);
 
   return (
-    <div className="p-6 max-w-6xl">
+    <PageContainer variant="largo">
+      <ConfirmDialog
+        open={!!aExcluir}
+        onOpenChange={(aberto) => {
+          if (!aberto) setAExcluir(null);
+        }}
+        title={videoExcluir ? `Excluir o vídeo "${videoExcluir.name}"?` : "Excluir o vídeo?"}
+        description="Não dá para desfazer."
+        confirmLabel="Excluir"
+        variant="destructive"
+        loading={deleteVideo.isPending}
+        onConfirm={() => {
+          if (aExcluir) deleteVideo.mutate(aExcluir, { onSuccess: () => setAExcluir(null) });
+        }}
+      />
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-display font-bold text-foreground mb-1">
-          Histórico de <span className="text-gradient-primary">Vídeos</span>
-        </h1>
-        <p className="text-sm text-muted-foreground mb-6">
-          Vídeos publicitários gerados anteriormente
-        </p>
+        <PageHeader
+          className="mb-6"
+          title={<PageTitle>Histórico</PageTitle>}
+          description="Vídeos publicitários gerados anteriormente"
+          actions={
+            <SearchField
+              value={search}
+              onValueChange={(v) => setSearch(v)}
+              label="Buscar"
+              placeholder="Buscar vídeos…"
+              className="w-full sm:w-72"
+            />
+          }
+        />
 
         {/* Analytics Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="rounded-xl border border-border bg-card p-4 flex flex-col justify-center">
-            <p className="text-2xl font-bold text-foreground">{stats.total}</p>
-            <p className="text-xs text-muted-foreground">Total de Vídeos</p>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4 mb-4">
+          <StatCard
+            inline
+            index={0}
+            value={isLoading ? <Skeleton className="h-8 w-12" /> : stats.total}
+            label="Total de vídeos"
+          />
+          <div className="rounded-lg border border-border bg-card px-3 py-2 flex items-center gap-4">
+            <h2 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
+              <TrendingUp className="w-4.5 h-4.5 text-primary" /> Últimos 7 dias
+            </h2>
+            {videos.length === 0 ? (
+              <p className="text-caption text-muted-foreground">Sem dados</p>
+            ) : (
+              <div className="h-10 flex-1 flex items-end gap-1">
+                {dias.map((d) => (
+                  <div
+                    key={d.rotulo}
+                    className="flex-1 bg-primary/40 rounded-t-sm hover:bg-primary/60 transition-colors"
+                    style={{ height: `${Math.max(4, (d.n / maxDia) * 100)}%` }}
+                    title={`${d.rotulo}: ${d.n}`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-primary" /> Atividade
-            </h3>
-            <div className="h-[80px] flex items-end gap-1">
-              {/* Simple dummy bar chart for activity since we don't have daily counts yet */}
-              {[30, 45, 25, 60, 40, 55, 35].map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 bg-primary/20 rounded-t-sm hover:bg-primary/40 transition-colors"
-                  style={{ height: `${h}%` }}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2 flex items-center gap-1.5">
-              <Film className="w-3.5 h-3.5 text-primary" /> Por Formato
-            </h3>
-            <div className="h-[80px]">
-              {pieData.length > 0 ? (
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={pieData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={20}
-                      outerRadius={35}
-                      dataKey="value"
-                      stroke="none"
-                    >
-                      {pieData.map((_, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-              ) : (
-                <div className="flex items-center justify-center h-full text-[10px] text-muted-foreground">
-                  Sem dados
+          <div className="rounded-lg border border-border bg-card px-3 py-2 flex items-center gap-4">
+            <h2 className="text-section font-semibold text-muted-foreground uppercase flex items-center gap-2 shrink-0">
+              <Film className="w-4.5 h-4.5 text-primary" /> Por Formato
+            </h2>
+            {pieData.length > 0 ? (
+              <>
+                <div className="h-10 w-10 shrink-0">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={pieData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={10}
+                        outerRadius={18}
+                        dataKey="value"
+                        stroke="none"
+                      >
+                        {pieData.map((_, index) => (
+                          <Cell
+                            key={`cell-${index}`}
+                            fill={CHART_COLORS[index % CHART_COLORS.length]}
+                          />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
                 </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex gap-3 mb-6">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Buscar vídeos..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-1 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-all"
-            />
+                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  {pieData.map((fatia, index) => (
+                    <li key={fatia.name} className="flex items-center gap-1">
+                      <span
+                        className="h-2 w-2 rounded-full shrink-0"
+                        style={{ background: CHART_COLORS[index % CHART_COLORS.length] }}
+                      />
+                      {fatia.name} · {fatia.value}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="text-caption text-muted-foreground">Sem dados</p>
+            )}
           </div>
         </div>
 
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
-            <p className="text-sm text-muted-foreground">Buscando seu histórico...</p>
-          </div>
-        ) : videos.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-border rounded-2xl"
+          <div
+            className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
+            role="status"
+            aria-busy="true"
           >
-            <div className="w-16 h-16 rounded-2xl bg-surface-2 border border-border flex items-center justify-center mb-4">
-              <Video className="w-8 h-8 text-muted-foreground" />
-            </div>
-            <h3 className="font-display font-semibold text-foreground mb-1">Nenhum vídeo gerado</h3>
-            <p className="text-sm text-muted-foreground">
-              Crie seu primeiro vídeo publicitário no Video Studio
-            </p>
-          </motion.div>
+            <span className="sr-only">Carregando</span>
+            {Array.from({ length: 8 }).map((_, i) => (
+              <Skeleton key={i} className="aspect-video rounded-lg" />
+            ))}
+          </div>
+        ) : isError ? (
+          <ErrorState
+            size="page"
+            title="Não foi possível carregar os vídeos"
+            onRetry={() => void refetch()}
+          />
+        ) : videos.length === 0 ? (
+          <div className="rounded-lg border-2 border-dashed border-border">
+            {search ? (
+              <EmptyState
+                icon={Video}
+                title="Nenhum vídeo com essa busca"
+                actionLabel="Limpar filtros"
+                onAction={() => setSearch("")}
+              />
+            ) : (
+              <EmptyState
+                icon={Video}
+                title="Nenhum vídeo gerado"
+                description="Os vídeos publicitários que você criar aparecem aqui."
+                actionLabel="Criar vídeo"
+                actionPath="/video/new"
+              />
+            )}
+          </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
             {videos.map((video, i: number) => (
               <motion.div
                 key={video.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="group rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-all cursor-pointer shadow-sm hover:shadow-md"
+                className="group relative rounded-xl border border-border bg-card overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-card hover:border-primary/40 hover:shadow-elevated"
               >
                 <div className="aspect-video bg-surface-2 relative flex items-center justify-center overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => void openVideo(video.video_url)}
+                    aria-label={`Abrir ${video.name}`}
+                    className="absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  />
                   {video.thumbnail_url ? (
                     <img
                       src={video.thumbnail_url}
                       alt={video.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                     />
                   ) : (
                     <Play className="w-10 h-10 text-muted-foreground" />
                   )}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/10 [@media(hover:none)]:opacity-100">
                     <Button
                       variant="secondary"
-                      size="sm"
-                      className="h-8 text-xs gap-1"
+                      size="xs"
+                      className="pointer-events-auto gap-1"
                       onClick={() => void openVideo(video.video_url)}
                     >
-                      <Eye className="w-3 h-3" /> Ver
+                      <Eye className="w-4 h-4 shrink-0" /> Ver
                     </Button>
                     <Button
                       variant="secondary"
-                      size="sm"
-                      className="h-8 text-xs gap-1"
+                      size="xs"
+                      className="pointer-events-auto gap-1"
                       onClick={() => void downloadVideo(video.video_url, `${video.name}.mp4`)}
                     >
-                      <Download className="w-3 h-3" /> Baixar
+                      <Download className="w-4 h-4 shrink-0" /> Baixar
                     </Button>
                   </div>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      deleteVideo.mutate(video.id);
-                    }}
-                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/20 text-white opacity-0 group-hover:opacity-100 hover:bg-destructive transition-all"
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={() => setAExcluir(video.id)}
+                    aria-label={`Apagar ${video.name}`}
+                    className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-2 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                    <Trash2 className="w-4.5 h-4.5" />
+                  </Button>
                 </div>
-                <div className="p-3">
-                  <h3 className="text-sm font-display font-semibold text-foreground truncate">
-                    {video.name}
-                  </h3>
+                <div className="p-4">
+                  <h2 className="text-sm font-semibold text-foreground line-clamp-2">
+                    <button
+                      type="button"
+                      onClick={() => void openVideo(video.video_url)}
+                      title={video.name}
+                      className="text-left after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                    >
+                      {video.name}
+                    </button>
+                  </h2>
                   <div className="flex items-center gap-2 mt-1 text-muted-foreground">
-                    <span className="text-[10px] font-mono bg-surface-2 px-1.5 py-0.5 rounded border border-border">
+                    <span className="bg-surface-2 px-2 .5 rounded border border-border">
                       {video.aspect_ratio}
                     </span>
-                    <span className="text-[10px]">·</span>
-                    <span className="flex items-center gap-1 text-[10px]">
-                      <Clock className="w-2.5 h-2.5" />{" "}
+                    <span className="text-caption">·</span>
+                    <span className="flex items-center gap-1 text-caption">
+                      <Clock className="w-4 h-4 shrink-0" />{" "}
                       {format(new Date(video.created_at), "dd MMM yyyy", { locale: ptBR })}
                     </span>
                   </div>
@@ -218,7 +286,7 @@ const VideoHistory = () => {
           </div>
         )}
       </motion.div>
-    </div>
+    </PageContainer>
   );
 };
 

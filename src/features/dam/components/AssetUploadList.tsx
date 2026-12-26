@@ -2,10 +2,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FileImage, FileType, Loader2, X, Layers } from "lucide-react";
+import { FileImage, FileType, X, Layers } from "lucide-react";
 import type { FileEntry } from "../hooks/use-asset-upload-entries";
 import { UPLOAD_PHASE_LABELS } from "../hooks/use-asset-upload";
 import { formatPagesString } from "../lib/pdf-pages";
+import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface Props {
   entries: FileEntry[];
@@ -35,20 +38,20 @@ export function AssetUploadList({
     <div className="space-y-4">
       {eligiblePdfs.length >= 2 && (
         <div className="flex items-center justify-between gap-2 px-1">
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             {eligiblePdfs.length} PDFs no lote
           </span>
           <Button
             type="button"
             variant="outline"
-            size="sm"
-            className="h-7 text-xs"
+            size="xs"
+
             onClick={onResetAllPdfs}
             disabled={needsReset === 0}
             title={
               needsReset === 0
                 ? "Todos os PDFs já usam a página 1"
-                : `Usar página 1 em ${needsReset} PDF(s)`
+                : `Usar página 1 em ${plural(needsReset, "PDF", "PDFs")}`
             }
           >
             Usar página 1 em todos
@@ -62,12 +65,12 @@ export function AssetUploadList({
               <img src={e.preview} alt="" className="w-10 h-10 rounded object-cover bg-muted" />
             ) : e.previewLoading ? (
               <div className="w-10 h-10 rounded bg-muted flex items-center justify-center">
-                <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
+                <Spinner size="sm" className="text-muted-foreground" />
               </div>
             ) : e.kind === "ai" || e.kind === "psd" ? (
               <div className="w-10 h-10 rounded bg-muted flex flex-col items-center justify-center">
                 <FileType className="w-4 h-4 text-muted-foreground" />
-                <span className="text-[8px] font-bold text-muted-foreground uppercase mt-0.5">
+                <span className="text-caption font-semibold text-muted-foreground uppercase mt-0.5">
                   {e.kind}
                 </span>
               </div>
@@ -81,20 +84,20 @@ export function AssetUploadList({
               <div className="text-sm truncate flex items-center gap-2">
                 {e.file.name}
                 {e.status === "done" && (
-                  <Badge variant="secondary" className="text-[10px]">
+                  <Badge variant="secondary" className="text-caption">
                     ok
                   </Badge>
                 )}
                 {e.status === "error" && (
-                  <Badge variant="destructive" className="text-[10px]">
+                  <Badge variant="destructive" className="text-caption">
                     erro
                   </Badge>
                 )}
               </div>
               <div className="text-xs text-muted-foreground">
-                {(e.file.size / 1024).toFixed(1)} KB
+                {formatBytes(e.file.size)}
                 {e.status === "uploading" && e.phase && (
-                  <span className="ml-1.5 text-[11px]">{UPLOAD_PHASE_LABELS[e.phase]}</span>
+                  <span className="ml-2 text-caption">{UPLOAD_PHASE_LABELS[e.phase]}</span>
                 )}
               </div>
 
@@ -112,7 +115,7 @@ export function AssetUploadList({
                   }
                 >
                   <div
-                    className="h-full bg-primary transition-all"
+                    className="h-full bg-primary transition-[width]"
                     style={{ width: `${Math.min(100, Math.max(0, e.progress))}%` }}
                   />
                 </div>
@@ -120,9 +123,9 @@ export function AssetUploadList({
 
               {e.kind === "pdf" && e.status !== "done" && e.status !== "uploading" && (
                 <div className="mt-1 space-y-0.5">
-                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-                    <Label htmlFor={`pdf-page-${e.id}`} className="m-0 text-[11px]">
-                      Thumb:
+                  <div className="flex items-center gap-2 text-caption text-muted-foreground">
+                    <Label htmlFor={`pdf-page-${e.id}`} className="m-0 text-caption">
+                      Página da miniatura:
                     </Label>
                     <Input
                       id={`pdf-page-${e.id}`}
@@ -131,28 +134,28 @@ export function AssetUploadList({
                       max={e.pdfPageCount || 9999}
                       value={e.pdfPage || ""}
                       onChange={(evt) => onChangePdfPage(e.id, parseInt(evt.target.value))}
-                      className="h-5 w-12 text-[10px] px-1"
+                      className="h-9 w-14 px-2 text-caption"
                     />
                     {e.pdfPageCount && <span>de {e.pdfPageCount}</span>}
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-5 px-1.5 text-[10px] text-primary"
+                      size="xs"
+                      className="text-primary"
                       onClick={() => onOpenPdfSelector(e.id)}
                     >
-                      <Layers className="w-3 h-3 mr-1" />
+                      <Layers className="w-4 h-4 shrink-0" />
                       {e.pdfPages && e.pdfPages.length > 1
                         ? `${e.pdfPages.length} selecionadas`
-                        : "Selecionar..."}
+                        : "Selecionar…"}
                     </Button>
                   </div>
                   {e.pdfPages && e.pdfPages.length > 1 && (
-                    <div className="text-[9px] text-muted-foreground truncate italic">
+                    <div className="text-caption text-muted-foreground truncate italic">
                       Páginas: {formatPagesString(e.pdfPages)}
                     </div>
                   )}
                   {e.pdfPageError && (
-                    <div className="text-[9px] text-destructive">{e.pdfPageError}</div>
+                    <div className="text-caption text-destructive">{e.pdfPageError}</div>
                   )}
                 </div>
               )}
@@ -161,13 +164,13 @@ export function AssetUploadList({
             {e.status !== "uploading" && e.status !== "done" && (
               <Button
                 variant="ghost"
-                size="icon"
-                className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                size="icon-sm"
+                className="text-muted-foreground hover:text-destructive"
                 aria-label="Remover arquivo"
                 onClick={() => onRemove(e.id)}
                 disabled={isUploading}
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 shrink-0" />
               </Button>
             )}
           </li>

@@ -11,7 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Gauge, Loader2, RefreshCcw } from "lucide-react";
+import { Gauge, RefreshCcw } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SloRow {
   source: string;
@@ -42,8 +43,8 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 
 const STATUS_META: Record<SloRow["status"], { label: string; className: string }> = {
-  ok: { label: "OK", className: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30" },
-  warning: { label: "Atenção", className: "bg-amber-500/15 text-amber-500 border-amber-500/30" },
+  ok: { label: "OK", className: "bg-success/15 text-success border-success/30" },
+  warning: { label: "Atenção", className: "bg-warning/15 text-warning border-warning/30" },
   critical: {
     label: "Crítico",
     className: "bg-destructive/15 text-destructive border-destructive/30",
@@ -90,17 +91,17 @@ export function SloBaselinePanel() {
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
+        <h3 className="text-section font-semibold flex items-center gap-2">
           <Gauge className="h-4 w-4 text-muted-foreground" /> SLO — regressão de p95
           {anyCritical && (
-            <Badge variant="destructive" className="text-[10px] h-4 px-1">
+            <Badge variant="destructive" className="px-2">
               Regressão detectada
             </Badge>
           )}
         </h3>
         <div className="flex items-center gap-2">
           <Select value={String(baselineDays)} onValueChange={(v) => setBaselineDays(Number(v))}>
-            <SelectTrigger className="w-[140px] h-7 text-xs">
+            <SelectTrigger className="w-[140px] h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -110,7 +111,7 @@ export function SloBaselinePanel() {
             </SelectContent>
           </Select>
           <Select value={String(threshold)} onValueChange={(v) => setThreshold(Number(v))}>
-            <SelectTrigger className="w-[110px] h-7 text-xs">
+            <SelectTrigger className="w-[110px] h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -125,22 +126,22 @@ export function SloBaselinePanel() {
             onClick={() => query.refetch()}
             disabled={query.isFetching}
             title="Atualizar"
-            className="h-7 w-7"
+            className="h-8 w-8"
             aria-label="Atualizar linha de base do SLO"
           >
-            <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+            <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </div>
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-caption text-muted-foreground">
         Compara o p95 dos últimos 7 dias com o baseline histórico. Regressão &ge; {threshold}×
         dispara alerta crítico.
       </p>
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Calculando baseline…
+          <Spinner size="sm" /> Calculando baseline…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar baseline de SLO.</p>
@@ -151,48 +152,42 @@ export function SloBaselinePanel() {
           {rows.map((r) => {
             const meta = STATUS_META[r.status];
             return (
-              <Card key={r.source} className="p-3 space-y-2">
+              <Card key={r.source} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono truncate">
-                    {SOURCE_LABELS[r.source] ?? r.source}
-                  </span>
-                  <Badge variant="outline" className={`text-[10px] h-4 px-1 ${meta.className}`}>
+                  <span className="text-xs truncate">{SOURCE_LABELS[r.source] ?? r.source}</span>
+                  <Badge variant="outline" className={`px-2 ${meta.className}`}>
                     {meta.label}
                   </Badge>
                 </div>
                 <div className="grid grid-cols-3 gap-1 text-center">
                   <div className="p-1 rounded bg-muted/40">
-                    <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                    <div className="text-caption uppercase text-muted-foreground font-mono">
                       baseline p95
                     </div>
-                    <div className="text-[11px] font-mono font-medium">
-                      {fmtMs(r.baseline_p95_ms)}
-                    </div>
-                    <div className="text-[9px] text-muted-foreground font-mono">
+                    <div className="text-caption font-medium">{fmtMs(r.baseline_p95_ms)}</div>
+                    <div className="text-caption text-muted-foreground font-mono">
                       n={r.baseline_samples}
                     </div>
                   </div>
                   <div className="p-1 rounded bg-muted/40">
-                    <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                    <div className="text-caption uppercase text-muted-foreground font-mono">
                       recente p95
                     </div>
-                    <div className="text-[11px] font-mono font-medium">
-                      {fmtMs(r.recent_p95_ms)}
-                    </div>
-                    <div className="text-[9px] text-muted-foreground font-mono">
+                    <div className="text-caption font-medium">{fmtMs(r.recent_p95_ms)}</div>
+                    <div className="text-caption text-muted-foreground font-mono">
                       n={r.recent_samples}
                     </div>
                   </div>
                   <div className="p-1 rounded bg-muted/40">
-                    <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                    <div className="text-caption uppercase text-muted-foreground font-mono">
                       razão
                     </div>
                     <div
-                      className={`text-[11px] font-mono font-medium ${
+                      className={`text-caption font-medium ${
                         r.status === "critical"
                           ? "text-destructive"
                           : r.status === "warning"
-                            ? "text-amber-500"
+                            ? "text-warning"
                             : ""
                       }`}
                     >

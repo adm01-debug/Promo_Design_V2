@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { AssetThumbnail } from "./AssetThumbnail";
@@ -13,6 +14,7 @@ interface AssetCardProps {
   onHoverEnd?: () => void;
   isQuickActive?: boolean;
   onRestore?: (asset: Asset) => void;
+  badgeClassName?: string;
 }
 
 export function AssetCard({
@@ -22,24 +24,40 @@ export function AssetCard({
   onHoverEnd,
   isQuickActive,
   onRestore,
+  badgeClassName,
 }: AssetCardProps) {
   return (
     <Card
       role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      aria-label={onClick ? `Abrir ${asset.name}` : undefined}
       data-asset-id={asset.id}
       onClick={onClick}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
       onMouseEnter={onHover}
       onMouseLeave={onHoverEnd}
       className={cn(
-        "overflow-hidden cursor-pointer hover:shadow-elegant transition-all group",
+        "overflow-hidden cursor-pointer hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] group",
         isQuickActive && "ring-2 ring-primary ring-offset-2 ring-offset-background",
         asset.is_archived && "opacity-75",
       )}
     >
-      <div className="relative aspect-square bg-muted">
+      <div className="relative aspect-[4/3] bg-muted">
         <AssetThumbnail asset={asset} className="w-full h-full" />
-        <Badge variant="secondary" className="absolute top-2 left-2 capitalize">
-          {asset.asset_type}
+        <Badge
+          variant="secondary"
+          className={cn("absolute top-2 left-2 capitalize", badgeClassName)}
+        >
+          {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
         </Badge>
         {asset.version > 1 && (
           <Badge variant="outline" className="absolute top-2 right-2 bg-background/80">
@@ -49,49 +67,49 @@ export function AssetCard({
         {asset.is_archived && (
           <Badge
             variant="outline"
-            className="absolute bottom-2 right-2 gap-1 px-1.5 py-0 text-[10px] bg-background/80 backdrop-blur-sm"
+            className="absolute bottom-2 right-2 gap-1 px-2 .5 bg-background/80 backdrop-blur-sm"
             title="Asset arquivado"
           >
-            <Archive className="w-3 h-3" />
+            <Archive className="w-4 h-4 shrink-0" />
             Arquivado
           </Badge>
         )}
         {asset.ocr_match && (
           <Badge
             variant="default"
-            className="absolute bottom-2 left-2 gap-1 px-1.5 py-0 text-[10px] bg-primary/90 backdrop-blur-sm"
+            className="absolute bottom-2 left-2 gap-1 px-2 .5 bg-primary/90 backdrop-blur-sm"
             title="Encontrado pelo texto interno (OCR)"
           >
-            <ScanText className="w-3 h-3" />
+            <ScanText className="w-4 h-4 shrink-0" />
             OCR
           </Badge>
         )}
         {onRestore && asset.is_archived && (
-          <div className="absolute inset-x-2 top-2 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="absolute inset-x-2 bottom-2 flex justify-end opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
             <Button
-              size="sm"
+              size="xs"
               variant="secondary"
-              className="h-7 gap-1 text-xs shadow-md"
+              className="gap-1 shadow-card"
               onClick={(e) => {
                 e.stopPropagation();
                 onRestore(asset);
               }}
               title="Restaurar asset"
             >
-              <ArchiveRestore className="w-3.5 h-3.5" />
+              <ArchiveRestore className="w-4.5 h-4.5" />
               Restaurar
             </Button>
           </div>
         )}
       </div>
-      <div className="p-3 space-y-2">
+      <div className="p-4 space-y-2">
         <div className="font-medium text-sm truncate" title={asset.name}>
           {asset.name}
         </div>
         {asset.tags.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {asset.tags.slice(0, 3).map((t) => (
-              <Badge key={t} variant="outline" className="text-[10px] px-1.5 py-0">
+              <Badge key={t} variant="outline" className="px-2 .5">
                 {t}
               </Badge>
             ))}

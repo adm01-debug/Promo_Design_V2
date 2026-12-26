@@ -106,6 +106,7 @@ export function useMagicUpStyles() {
     isLoading: list.isLoading,
     isError: list.isError,
     error: list.error,
+    refetch: list.refetch,
     create,
     update,
     remove,

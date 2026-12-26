@@ -7,7 +7,8 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Download, Printer, Loader2, X } from "lucide-react";
+import { Download, Printer, X } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface PdfPreviewDialogProps {
   open: boolean;
@@ -58,20 +59,20 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl w-[95vw] h-[90vh] flex flex-col p-0 gap-0">
+      <DialogContent size="lg" className="h-[85vh] flex flex-col p-0 gap-0">
         <DialogHeader className="px-6 py-4 border-b border-border shrink-0">
           <div className="flex items-center justify-between gap-2 pr-8">
             <DialogTitle className="text-sm font-display truncate">
-              Preview do PDF — {fileName}
+              Pré-visualização do PDF: {fileName}
             </DialogTitle>
             <div className="flex items-center gap-1">
               {ZOOM_LEVELS.map((level) => (
                 <Button
                   key={level}
                   type="button"
-                  size="sm"
+                  size="xs"
                   variant={zoom === level ? "default" : "outline"}
-                  className="h-7 px-2 text-xs"
+
                   onClick={() => {
                     setZoom(level);
                     setIframeLoading(true);
@@ -82,17 +83,16 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
               ))}
             </div>
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1">
-            Pressione <kbd className="px-1 py-0.5 rounded bg-muted text-[10px] font-mono">ESC</kbd>{" "}
-            para fechar
+          <p className="text-caption text-muted-foreground mt-1">
+            Pressione <kbd className=".5 rounded bg-muted font-mono">ESC</kbd> para fechar
           </p>
         </DialogHeader>
 
         <div className="flex-1 min-h-0 bg-muted/30 relative">
           {iframeLoading && pdfUrl && (
-            <div className="absolute inset-0 flex items-center justify-center z-10 bg-background/60">
+            <div className="absolute inset-0 flex items-center justify-center z-base bg-background/60">
               <div className="flex flex-col items-center gap-2">
-                <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                <Spinner size="lg" className="text-primary" />
                 <span className="text-xs text-muted-foreground">Carregando PDF…</span>
               </div>
             </div>
@@ -102,12 +102,12 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
               key={zoom}
               src={`${pdfUrl}#toolbar=0&navpanes=0&zoom=${zoom}`}
               className="w-full h-full border-0"
-              title="PDF Preview"
+              title="Prévia do PDF"
               onLoad={() => setIframeLoading(false)}
             />
           ) : (
             <div className="flex items-center justify-center h-full">
-              <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+              <Spinner size="lg" className="text-muted-foreground" />
             </div>
           )}
         </div>
@@ -119,13 +119,13 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
             className="gap-2 mr-auto"
             onClick={() => onOpenChange(false)}
           >
-            <X className="w-3.5 h-3.5" /> Fechar
+            <X className="w-4.5 h-4.5" /> Fechar
           </Button>
           <Button variant="outline" size="sm" className="gap-2" onClick={handlePrint}>
-            <Printer className="w-3.5 h-3.5" /> Imprimir
+            <Printer className="w-4.5 h-4.5" /> Imprimir
           </Button>
           <Button size="sm" className="gap-2" onClick={handleDownload}>
-            <Download className="w-3.5 h-3.5" /> Baixar PDF
+            <Download className="w-4.5 h-4.5" /> Baixar PDF
           </Button>
         </DialogFooter>
       </DialogContent>

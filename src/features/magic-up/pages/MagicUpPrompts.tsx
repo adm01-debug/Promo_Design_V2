@@ -1,55 +1,47 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  Search,
-  Plus,
-  Copy,
-  Wand2,
-  Pencil,
-  Trash2,
-  Loader2,
-  AlertCircle,
-  Check,
-  X,
-  BookOpen,
-} from "lucide-react";
+import { Plus, Copy, Wand2, Pencil, Trash2, Check, X, BookOpen } from "lucide-react";
+import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorLogger } from "@/lib/error-logger";
 import { SAMPLE_PROMPTS, PROMPT_CATEGORIES } from "@/features/magic-up";
 import {
   useMagicUpPrompts,
   type MagicUpPrompt,
 } from "@/features/magic-up/hooks/use-magic-up-prompts";
+import { FilterChip } from "@/components/FilterChip";
+import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
 
+const FILTROS_DE_PROMPTS = { q: "", cat: "Todos" };
+
 const MagicUpPrompts = () => {
   const navigate = useNavigate();
-  const { prompts, isLoading, isError, error, create, update, remove } = useMagicUpPrompts();
+  const { prompts, isLoading, isError, refetch, create, update, remove } = useMagicUpPrompts();
 
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("Todos");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_PROMPTS);
+  const search = filtros.q;
+  const category = filtros.cat;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
+  const setCategory = (v: string) => mudarFiltros({ cat: v });
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<MagicUpPrompt | null>(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [confirmDelete, setConfirmDelete] = useState<MagicUpPrompt | null>(null);
-  const deleteCancelRef = useRef<HTMLButtonElement | null>(null);
   const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  useEffect(() => {
-    if (!confirmDelete) return;
-    deleteCancelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setConfirmDelete(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [confirmDelete]);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const closeDelete = () => {
     setConfirmDelete(null);
@@ -108,6 +100,15 @@ const MagicUpPrompts = () => {
       tags: p.tags.join(", "),
     });
     setShowForm(true);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+      formRef.current
+        ?.querySelector<HTMLElement>("input:not([disabled]),textarea")
+        ?.focus({ preventScroll: true });
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -155,19 +156,19 @@ const MagicUpPrompts = () => {
   const saving = create.isPending || update.isPending;
 
   return (
-    <div className="p-6">
+    <PageContainer variant="largo">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-display font-bold text-foreground">Banco de Prompts</h1>
+          <PageTitle>Banco de Prompts</PageTitle>
           <p className="text-sm text-muted-foreground">
             Templates da organização + {SAMPLE_PROMPTS.length} de fábrica para geração de imagens
-            {isLoading ? " • carregando os da organização..." : ""}
+            {isLoading ? " • carregando os da organização…" : ""}
           </p>
         </div>
         <Button
-          variant={showForm ? "ghost" : "outline"}
+          variant={showForm ? "ghost" : "default"}
           size="sm"
-          className="gap-1.5"
+          className="gap-2"
           onClick={() => {
             if (showForm) {
               resetForm();
@@ -177,36 +178,37 @@ const MagicUpPrompts = () => {
             }
           }}
         >
-          {showForm ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-          {showForm ? "Cancelar" : "Novo Prompt"}
+          {showForm ? <X className="w-4.5 h-4.5" /> : <Plus className="w-4.5 h-4.5" />}
+          {showForm ? "Cancelar" : "Novo prompt"}
         </Button>
       </div>
 
       {showForm && (
         <form
+          ref={formRef}
           onSubmit={handleSubmit}
-          className="rounded-xl border border-border bg-card p-4 space-y-3 max-w-2xl mb-6"
+          className="rounded-xl border border-border bg-card p-4 space-y-3 mb-6"
         >
-          <h2 className="text-xs font-semibold text-foreground">
+          <h2 className="text-section font-semibold text-foreground">
             {editing ? `Editando "${editing.title}"` : "Novo prompt da organização"}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1fr_180px_1fr]">
+            <div className="space-y-2">
               <Label htmlFor="prompt-title">Título</Label>
               <Input
                 id="prompt-title"
-                placeholder="ex.: Kit Corporativo em Escritório"
+                placeholder="Ex.: Kit Corporativo em Escritório"
                 maxLength={80}
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="prompt-category">Categoria</Label>
               <Input
                 id="prompt-category"
                 list="prompt-category-options"
-                placeholder="ex.: Brindes"
+                placeholder="Ex.: Brindes"
                 maxLength={40}
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -217,8 +219,17 @@ const MagicUpPrompts = () => {
                 ))}
               </datalist>
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="prompt-tags">Tags (separadas por vírgula, até 5)</Label>
+              <Input
+                id="prompt-tags"
+                placeholder="Ex.: brindes, kit, corporativo"
+                value={form.tags}
+                onChange={(e) => setForm({ ...form, tags: e.target.value })}
+              />
+            </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="prompt-body">
               Prompt (em inglês — instrução para o gerador de imagem)
             </Label>
@@ -226,32 +237,23 @@ const MagicUpPrompts = () => {
               id="prompt-body"
               rows={3}
               maxLength={2000}
-              placeholder="ex.: {product} on a clean studio surface, soft diffused light, {logo} printed, {technique} finish"
+              placeholder="Ex.: {product} on a clean studio surface, soft diffused light, {logo} printed, {technique} finish"
               value={form.prompt}
               onChange={(e) => setForm({ ...form, prompt: e.target.value })}
             />
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-caption leading-[18px] text-muted-foreground">
               Use {"{product}"}, {"{logo}"} e {"{technique}"} como marcadores preenchidos na
               geração.
             </p>
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="prompt-tags">Tags (separadas por vírgula, até 5)</Label>
-            <Input
-              id="prompt-tags"
-              placeholder="ex.: brindes, kit, corporativo"
-              value={form.tags}
-              onChange={(e) => setForm({ ...form, tags: e.target.value })}
-            />
-          </div>
-          <Button type="submit" size="sm" className="gap-1.5" disabled={!formReady || saving}>
-            {saving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : editing ? (
-              <Check className="w-3.5 h-3.5" />
-            ) : (
-              <Plus className="w-3.5 h-3.5" />
-            )}
+          <Button
+            loading={saving}
+            type="submit"
+            size="sm"
+            className="gap-2"
+            disabled={!formReady || saving}
+          >
+            {editing ? <Check className="w-4.5 h-4.5" /> : <Plus className="w-4.5 h-4.5" />}
             {editing ? "Salvar alterações" : "Criar prompt"}
           </Button>
         </form>
@@ -259,65 +261,61 @@ const MagicUpPrompts = () => {
 
       {/* Search */}
       <div className="flex gap-3 mb-4">
-        <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Buscar prompts..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
-          />
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar prompts…"
+          className="flex-1"
+        />
       </div>
 
       {/* Categories */}
       <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-        <button
-          onClick={() => setCategory("Todos")}
-          className={`px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
-            category === "Todos"
-              ? "bg-primary/20 text-primary border border-primary/40"
-              : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground"
-          }`}
-        >
+        <FilterChip active={category === "Todos"} onClick={() => setCategory("Todos")}>
           Todos
-        </button>
+        </FilterChip>
         {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
-              category === cat
-                ? "bg-primary/20 text-primary border border-primary/40"
-                : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground"
-            }`}
-          >
+          <FilterChip key={cat} active={category === cat} onClick={() => setCategory(cat)}>
             {cat}
-          </button>
+          </FilterChip>
         ))}
       </div>
 
       {isError && (
-        <div className="mb-4 flex items-center gap-2 text-xs text-destructive" role="alert">
-          <AlertCircle className="w-4 h-4" />
-          {error instanceof Error
-            ? error.message
-            : "Não foi possível carregar os prompts da organização."}{" "}
-          Os templates de fábrica continuam disponíveis.
+        <div className="mb-4">
+          <ErrorState
+            title="Não foi possível carregar os prompts da organização"
+            description="Os modelos de fábrica continuam disponíveis."
+            onRetry={() => void refetch()}
+          />
         </div>
       )}
 
-      {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-center gap-2">
-          <BookOpen className="w-8 h-8 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">Nenhum prompt encontrado.</p>
-          <p className="text-xs text-muted-foreground">
-            {term || category !== "Todos"
-              ? "Ajuste a busca ou a categoria."
-              : "Crie o primeiro prompt da sua organização acima."}
-          </p>
+      {isLoading && prompts.length === 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" role="status" aria-busy="true">
+          <span className="sr-only">Carregando</span>
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-36 rounded-lg" />
+          ))}
         </div>
+      ) : filtered.length === 0 ? (
+        <EmptyState
+          icon={BookOpen}
+          title="Nenhum prompt encontrado"
+          description="Ajuste a busca ou a categoria, ou crie um prompt da sua organização."
+          actionLabel={showForm ? undefined : "Novo prompt"}
+          onAction={() => {
+            setShowForm(true);
+            // O botão some ao abrir o formulário: leva o foco para o primeiro campo.
+            requestAnimationFrame(() => document.getElementById("prompt-title")?.focus());
+          }}
+          secondaryLabel="Limpar filtros"
+          onSecondary={() => {
+            setSearch("");
+            setCategory("Todos");
+          }}
+        />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {filtered.map((p, i) => (
@@ -330,27 +328,31 @@ const MagicUpPrompts = () => {
             >
               <div className="flex items-start justify-between mb-2 gap-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] font-mono uppercase text-primary bg-primary/10 px-2 py-0.5 rounded">
+                  <span className="uppercase text-primary bg-primary/10 px-2 .5 rounded">
                     {p.category}
                   </span>
-                  <h3 className="text-sm font-semibold text-foreground mt-2 truncate">{p.title}</h3>
+                  <h2
+                    className="text-sm font-semibold text-foreground mt-2 line-clamp-2"
+                    title={p.title}
+                  >
+                    {p.title}
+                  </h2>
                 </div>
                 {p.isCustom && (
                   <div className="flex gap-1 shrink-0">
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
+                      size="icon-sm"
                       title="Editar"
                       onClick={() => startEdit(p as MagicUpPrompt)}
                     >
-                      <Pencil className="w-3.5 h-3.5" />
+                      <Pencil className="w-4.5 h-4.5" />
                       <span className="sr-only">Editar {p.title}</span>
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 text-red-500 hover:text-red-600 hover:bg-red-500/10"
+                      size="icon-sm"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       title="Excluir"
                       ref={(node) => {
                         if (node) deleteTriggerRefs.current.set(p.id, node);
@@ -358,42 +360,40 @@ const MagicUpPrompts = () => {
                       }}
                       onClick={() => setConfirmDelete(p as MagicUpPrompt)}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4.5 h-4.5" />
                       <span className="sr-only">Excluir {p.title}</span>
                     </Button>
                   </div>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground mb-3 font-mono leading-relaxed line-clamp-3">
+              <p className="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-3">
                 {p.prompt}
               </p>
               <div className="flex gap-2 mt-auto">
                 <Button
-                  size="sm"
-                  className="h-7 text-xs gap-1 bg-gradient-primary text-primary-foreground"
+                  size="xs"
+                  variant="outline"
+                  className="gap-1"
                   onClick={() => applyPrompt(p.prompt)}
                 >
-                  <Wand2 className="w-3 h-3" /> Usar
+                  <Wand2 className="w-4 h-4 shrink-0" /> Usar
                 </Button>
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="h-7 text-xs gap-1"
+                  size="xs"
+                  className="gap-1"
                   onClick={() => {
                     void navigator.clipboard.writeText(p.prompt);
                     toast.success("Prompt copiado");
                   }}
                 >
-                  <Copy className="w-3 h-3" /> Copiar
+                  <Copy className="w-4 h-4 shrink-0" /> Copiar
                 </Button>
               </div>
               {p.tags.length > 0 && (
                 <div className="flex gap-1 mt-3 flex-wrap">
                   {p.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] px-1.5 py-0.5 rounded bg-surface-2 text-muted-foreground"
-                    >
+                    <span key={tag} className="px-2 .5 rounded bg-surface-2 text-muted-foreground">
                       #{tag}
                     </span>
                   ))}
@@ -404,49 +404,19 @@ const MagicUpPrompts = () => {
         </div>
       )}
 
-      {confirmDelete && (
-        <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-prompt-delete-title"
-          aria-describedby="confirm-prompt-delete-desc"
-        >
-          <div className="rounded-xl border border-border bg-card p-5 max-w-sm w-full shadow-lg">
-            <div className="flex items-start gap-3 mb-3">
-              <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-              <div>
-                <h3
-                  id="confirm-prompt-delete-title"
-                  className="text-sm font-semibold text-foreground"
-                >
-                  Excluir prompt?
-                </h3>
-                <p id="confirm-prompt-delete-desc" className="text-xs text-muted-foreground mt-1">
-                  "{confirmDelete.title}" será removido do banco de prompts da organização. Gerações
-                  já feitas permanecem no histórico.
-                </p>
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" size="sm" ref={deleteCancelRef} onClick={closeDelete}>
-                Cancelar
-              </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                className="gap-1.5"
-                onClick={handleDelete}
-                disabled={remove.isPending}
-              >
-                {remove.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                Excluir
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) closeDelete();
+        }}
+        variant="destructive"
+        title={confirmDelete ? "Excluir o prompt “{confirmDelete.title}”?" : "Excluir prompt?"}
+        description="Gerações já feitas permanecem no histórico."
+        confirmLabel="Excluir"
+        onConfirm={() => void handleDelete()}
+        loading={remove.isPending}
+      />
+    </PageContainer>
   );
 };
 

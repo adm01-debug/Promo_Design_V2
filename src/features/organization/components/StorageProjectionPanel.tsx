@@ -2,19 +2,14 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
-import { Rocket, Loader2, AlertTriangle } from "lucide-react";
+import { Rocket, AlertTriangle } from "lucide-react";
+import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SizeHistoryRow {
   table_name: string;
   captured_at: string;
   total_bytes: number;
-}
-
-function formatBytes(bytes: number): string {
-  if (!bytes || !isFinite(bytes)) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(Math.abs(bytes)) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
 async function fetchHistory(): Promise<SizeHistoryRow[]> {
@@ -107,17 +102,17 @@ export function StorageProjectionPanel() {
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
+        <h3 className="text-section font-semibold flex items-center gap-2">
           <Rocket className="h-4 w-4 text-muted-foreground" /> Projeção linear de armazenamento
         </h3>
-        <span className="text-[10px] text-muted-foreground font-mono">
+        <span className="text-caption text-muted-foreground font-mono">
           Regressão linear · histórico de 90 dias
         </span>
       </div>
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Calculando projeções…
+          <Spinner size="sm" /> Calculando projeções…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar projeção.</p>
@@ -126,7 +121,7 @@ export function StorageProjectionPanel() {
           Snapshots insuficientes (mínimo 3 por tabela). Capture manualmente para acelerar.
         </p>
       ) : (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {projections.slice(0, 8).map((p) => {
             const growing = p.slopeBytesPerDay > 0;
             const alertClose = p.daysTo1GB !== null && p.daysTo1GB < 90;
@@ -135,17 +130,17 @@ export function StorageProjectionPanel() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="font-mono text-muted-foreground truncate">{p.table}</span>
-                    <Badge variant="outline" className="text-[9px] h-4 px-1 shrink-0">
+                    <Badge variant="outline" className="shrink-0">
                       {p.samples} snapshots
                     </Badge>
                     {alertClose && (
-                      <Badge variant="destructive" className="text-[9px] h-4 px-1 shrink-0 gap-0.5">
-                        <AlertTriangle className="h-2.5 w-2.5" /> 1GB em{" "}
+                      <Badge variant="destructive" className="shrink-0 gap-0.5">
+                        <AlertTriangle className="h-4 w-4 shrink-0" /> 1GB em{" "}
                         {Math.round(p.daysTo1GB ?? 0)}d
                       </Badge>
                     )}
                   </div>
-                  <span className={`font-mono ${growing ? "text-amber-500" : "text-emerald-500"}`}>
+                  <span className={`font-mono ${growing ? "text-warning" : "text-success"}`}>
                     {growing ? "+" : ""}
                     {formatBytes(p.slopeBytesPerDay)}/dia
                   </span>
@@ -157,10 +152,10 @@ export function StorageProjectionPanel() {
                     { label: "+90d", value: p.in90d },
                   ].map((m) => (
                     <div key={m.label} className="p-1 rounded bg-muted/40 text-center">
-                      <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                      <div className="text-caption uppercase text-muted-foreground font-mono">
                         {m.label}
                       </div>
-                      <div className="text-[10px] font-mono font-medium">
+                      <div className="text-caption font-mono font-medium">
                         {formatBytes(m.value)}
                       </div>
                     </div>

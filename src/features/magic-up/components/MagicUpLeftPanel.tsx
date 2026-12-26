@@ -6,14 +6,14 @@ import PromptGenerator from "@/features/magic-up/components/PromptGenerator";
 import InspirationGallery from "@/features/magic-up/components/InspirationGallery";
 
 const STYLE_OPTIONS = [
-  { id: "premium", label: "Premium", emoji: "✨" },
-  { id: "flatlay", label: "Flat Lay", emoji: "📐" },
-  { id: "lifestyle", label: "Lifestyle", emoji: "🌿" },
-  { id: "corporate", label: "Corporativo", emoji: "🏢" },
-  { id: "ecommerce", label: "E-commerce", emoji: "🛒" },
-  { id: "social", label: "Redes Sociais", emoji: "📱" },
-  { id: "outdoor", label: "Outdoor", emoji: "🌅" },
-  { id: "minimal", label: "Minimalista", emoji: "◻️" },
+  { id: "premium", label: "Premium" },
+  { id: "flatlay", label: "Flat Lay" },
+  { id: "lifestyle", label: "Lifestyle" },
+  { id: "corporate", label: "Corporativo" },
+  { id: "ecommerce", label: "E-commerce" },
+  { id: "social", label: "Redes Sociais" },
+  { id: "outdoor", label: "Outdoor" },
+  { id: "minimal", label: "Minimalista" },
 ];
 
 interface MagicUpLeftPanelProps {
@@ -31,7 +31,7 @@ interface MagicUpLeftPanelProps {
   applySmartPrompt: () => void;
   setPrompt: (p: string) => void;
   onOpenProductPicker: () => void;
-  customStyles?: { id: string; label: string; emoji: string; prompt: string }[];
+  customStyles?: { id: string; label: string; prompt: string }[];
 }
 
 const MagicUpLeftPanel = ({
@@ -46,9 +46,9 @@ const MagicUpLeftPanel = ({
   onOpenProductPicker,
   customStyles = [],
 }: MagicUpLeftPanelProps) => (
-  <div className="w-72 bg-surface-1 border-r border-border flex flex-col overflow-hidden shrink-0">
+  <div className="w-full shrink-0 bg-surface-1 border-b border-border flex flex-col overflow-y-auto md:w-72 md:border-b-0 md:border-r">
     <div className="p-3 border-b border-border">
-      <h2 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2">
+      <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
         Produto de Referência
       </h2>
       {selectedProduct ? (
@@ -65,37 +65,39 @@ const MagicUpLeftPanel = ({
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-foreground truncate">{selectedProduct.name}</p>
-            <p className="text-[10px] text-muted-foreground">{selectedProduct.sku}</p>
+            <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Remover produto"
             onClick={() => {
               setSelectedProduct(null);
-              setPrompt("");
             }}
-            className="p-1 rounded text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground"
           >
-            <X className="w-3.5 h-3.5" />
-          </button>
+            <X className="w-4.5 h-4.5" aria-hidden="true" />
+          </Button>
         </div>
       ) : (
         <Button
           variant="outline"
           size="sm"
-          className="w-full text-xs gap-1.5"
+          className="w-full text-xs gap-2"
           onClick={onOpenProductPicker}
         >
-          <Package className="w-3.5 h-3.5" /> Selecionar Produto
+          <Package className="w-4.5 h-4.5" /> Selecionar Produto
         </Button>
       )}
     </div>
 
     {selectedProduct && (
       <div className="p-3 border-b border-border">
-        <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2">
+        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
           Cores do Produto
         </h3>
         {colorVariants.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {colorVariants.map((v) => (
               <div
                 key={v.id}
@@ -110,52 +112,58 @@ const MagicUpLeftPanel = ({
             {selectedProduct.colors.map((c, i) => (
               <span
                 key={i}
-                className="text-[10px] px-2 py-0.5 rounded bg-surface-2 border border-border text-foreground"
+                className="px-2 .5 rounded bg-surface-2 border border-border text-foreground"
               >
                 {c}
               </span>
             ))}
           </div>
         ) : (
-          <p className="text-[10px] text-muted-foreground">Sem cores definidas</p>
+          <p className="text-caption text-muted-foreground">Sem cores definidas</p>
         )}
       </div>
     )}
 
     <div className="p-3 border-b border-border">
-      <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-2">
+      <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
         Estilo Visual
       </h3>
-      <div className="grid grid-cols-2 gap-1.5">
+      <div className="grid grid-cols-2 gap-2">
         {[...STYLE_OPTIONS, ...customStyles].map((style) =>
           "prompt" in style && style.prompt ? (
-            <button
+            <Button
+              variant="outline"
+              size="xs"
               key={style.id}
               onClick={() => {
                 setSelectedStyle(style.id);
                 if (selectedProduct) setPrompt(String(style.prompt));
               }}
               title={String(style.prompt)}
-              className={`px-2 py-1.5 rounded-md text-xs text-left transition-all ${
+              aria-pressed={selectedStyle === style.id}
+              className={`h-8 justify-start rounded-md bg-surface-2 text-left text-xs ${
                 selectedStyle === style.id
-                  ? "bg-primary/20 text-primary border border-primary/40"
-                  : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {style.emoji} {style.label}
-            </button>
+              {style.label}
+            </Button>
           ) : (
-            <button
+            <Button
+              variant="outline"
+              size="xs"
               key={style.id}
               onClick={() => setSelectedStyle(style.id)}
-              className={`px-2 py-1.5 rounded-md text-xs text-left transition-all ${
+              aria-pressed={selectedStyle === style.id}
+              className={`h-8 justify-start rounded-md bg-surface-2 text-left text-xs ${
                 selectedStyle === style.id
-                  ? "bg-primary/20 text-primary border border-primary/40"
-                  : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {style.emoji} {style.label}
-            </button>
+              {style.label}
+            </Button>
           ),
         )}
       </div>
@@ -164,28 +172,28 @@ const MagicUpLeftPanel = ({
     {selectedProduct && smartPrompt && (
       <div className="p-3 border-b border-border">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+          <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
             Prompt Inteligente
           </h3>
           <Button
             variant="ghost"
-            size="sm"
-            className="h-6 text-[10px] gap-1 text-primary"
+            size="xs"
+            className="gap-2 text-primary"
             onClick={applySmartPrompt}
           >
-            <Wand2 className="w-3 h-3" /> Usar
+            <Wand2 className="w-4 h-4 shrink-0" /> Usar
           </Button>
         </div>
-        <p className="text-[10px] text-muted-foreground leading-relaxed font-mono bg-surface-2 rounded-lg p-2 border border-border">
+        <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2 border border-border">
           {smartPrompt}
         </p>
       </div>
     )}
 
-    <div className="p-3 flex-1 overflow-auto">
-      <div className="flex items-center gap-1.5 mb-3">
-        <Target className="w-3.5 h-3.5 text-primary" />
-        <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+    <div className="p-3">
+      <div className="flex items-center gap-2 mb-3">
+        <Target className="w-4.5 h-4.5 text-primary" />
+        <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
           Gerador de Campanha
         </h3>
       </div>
@@ -197,10 +205,10 @@ const MagicUpLeftPanel = ({
 
     {selectedProduct && (
       <div className="p-3 border-t border-border mt-auto">
-        <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-1">
+        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-1">
           Detalhes
         </h3>
-        <div className="space-y-1 text-[10px]">
+        <div className="space-y-1 text-caption">
           {selectedProduct.brand && (
             <p className="text-muted-foreground">
               Marca: <span className="text-foreground">{selectedProduct.brand}</span>
@@ -208,8 +216,7 @@ const MagicUpLeftPanel = ({
           )}
           {selectedProduct.engraving_type && (
             <p className="text-muted-foreground">
-              Gravação:{" "}
-              <span className="text-primary font-mono">{selectedProduct.engraving_type}</span>
+              Gravação: <span className="text-primary ">{selectedProduct.engraving_type}</span>
             </p>
           )}
           {selectedProduct.shape_type && (

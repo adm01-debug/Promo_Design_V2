@@ -11,6 +11,7 @@
  * deduplicado no destino, sem que o `design.updated` do mesmo design seja descartado como
  * duplicata do `design.created` (a tabela de dedupe do CRM tem UNIQUE so em correlation_key).
  */
+import { OUTBOUND_CONTRACT_VERSION, outboundBody } from "../../_shared/contract-version.ts";
 import type { AdapterContext, AdapterResult, DesignPayload, QueuedEvent } from "../contracts.ts";
 import { cleanText, postJson, signBody } from "../lib.ts";
 
@@ -31,20 +32,26 @@ export async function deliverToChampions(
 
   const correlationKey = `${designId}:${ev.event}`;
 
-  const body = JSON.stringify({
-    event: ev.event,
-    correlation_key: correlationKey,
-    payload: {
-      design_id: designId,
-      name,
-      product_name: cleanText(p.product_name) ?? null,
-      product_sku: cleanText(p.product_sku) ?? null,
-      thumbnail_url: cleanText(p.thumbnail_url) ?? null,
-      seller_email: cleanText(p.owner_email) ?? null,
-      updated_at: p.updated_at ?? null,
-      source: "promo_design",
-    },
-  });
+  const version = ctx.contractVersion ?? OUTBOUND_CONTRACT_VERSION;
+  const body = JSON.stringify(
+    outboundBody(
+      {
+        event: ev.event,
+        correlation_key: correlationKey,
+        payload: {
+          design_id: designId,
+          name,
+          product_name: cleanText(p.product_name) ?? null,
+          product_sku: cleanText(p.product_sku) ?? null,
+          thumbnail_url: cleanText(p.thumbnail_url) ?? null,
+          seller_email: cleanText(p.owner_email) ?? null,
+          updated_at: p.updated_at ?? null,
+          source: "promo_design",
+        },
+      },
+      version,
+    ),
+  );
 
   const signature = await signBody(body, ctx.config.secret);
   const res = await postJson(
@@ -54,6 +61,8 @@ export async function deliverToChampions(
       "x-webhook-signature": `sha256=${signature}`,
       "x-webhook-event": ev.event,
       "x-correlation-key": correlationKey,
+      // O corpo nao muda: a assinatura HMAC cobre o body, nao o header.
+      "X-Contract-Version": version,
     },
     ctx.fetchImpl,
   );

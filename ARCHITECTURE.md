@@ -4,14 +4,12 @@ Este documento descreve a arquitetura técnica, o fluxo de dados e os contratos 
 
 ## 1. Stack
 
-| Camada             | Tecnologia                                                               |
-| ------------------ | ------------------------------------------------------------------------ |
-| Front-end          | React 18 + TypeScript 5.8 + Vite 8                                       |
-| Roteamento         | `react-router-dom` 7                                                     |
-| UI                 | Tailwind CSS 3.4 + shadcn/ui + framer-motion                             |
-| Estado de servidor | `@tanstack/react-query` 5                                                |
-| Back-end           | Supabase (Postgres + Auth + Storage + Realtime + Edge Functions em Deno) |
-| Deploy do front    | Vercel (SPA)                                                             |
+- **Front-end:** React 18 + TypeScript 5.8 + Vite 8
+- **Roteamento:** `react-router-dom` 7
+- **UI:** Tailwind CSS 3.4 + shadcn/ui + framer-motion
+- **Estado de servidor:** `@tanstack/react-query` 5
+- **Back-end:** Supabase (Postgres + Auth + Storage + Realtime + Edge Functions em Deno)
+- **Deploy do front:** Vercel (SPA)
 
 ## 2. Fluxo de dados
 
@@ -35,36 +33,32 @@ Papéis (`app_role`): `owner`, `admin` e `viewer` (enum vivo nas migrations; `ma
 
 ## 4. Funcionalidades (front)
 
-| Feature           | Pasta                         | Responsabilidade                                                             |
-| ----------------- | ----------------------------- | ---------------------------------------------------------------------------- |
-| Dashboard         | `src/features/dashboard`      | Métricas, widgets e visão do dia.                                            |
-| Catálogo          | `src/features/catalog`        | Produtos, categorias, imagens com placeholder progressivo.                   |
-| Clientes          | `src/features/clients`        | Cadastro de clientes e vínculo com assets/OS.                                |
-| DAM               | `src/features/dam`            | Biblioteca de ativos com versões, coleções, lixeira, brand guidelines e OCR. |
-| Mockup            | `src/features/mockup`         | Editor de mockup, templates, aprovação pública e comparador.                 |
-| Ordens de serviço | `src/features/service-orders` | Ciclo de vida da OS, arte, PDF e webhooks.                                   |
-| Magic Up          | `src/features/magic-up`       | Jobs de IA assíncronos (upscale, remoção de fundo, estilos).                 |
-| Vídeo             | `src/features/video`          | Geração e listagem de vídeos promocionais.                                   |
-| Integrações       | `src/features/integrations`   | Fila de integração, reprocessamento e diagnóstico.                           |
-| Organização       | `src/features/organization`   | Membros, convites, política de IA e de MFA.                                  |
-| Auditoria         | `src/features/audit`          | Leitura do audit log com filtros salvos.                                     |
+- **Dashboard** (`src/features/dashboard`): Métricas, widgets e visão do dia.
+- **Catálogo** (`src/features/catalog`): Produtos, categorias, imagens com placeholder progressivo.
+- **Clientes** (`src/features/clients`): Cadastro de clientes e vínculo com assets/OS.
+- **DAM** (`src/features/dam`): Biblioteca de ativos com versões, coleções, lixeira, brand guidelines e OCR.
+- **Mockup** (`src/features/mockup`): Editor de mockup, templates, aprovação pública e comparador.
+- **Ordens de serviço** (`src/features/service-orders`): Ciclo de vida da OS, arte, PDF e webhooks.
+- **Magic Up** (`src/features/magic-up`): Jobs de IA assíncronos (upscale, remoção de fundo, estilos).
+- **Vídeo** (`src/features/video`): Geração e listagem de vídeos promocionais.
+- **Integrações** (`src/features/integrations`): Fila de integração, reprocessamento e diagnóstico.
+- **Organização** (`src/features/organization`): Membros, convites, política de IA e de MFA.
+- **Auditoria** (`src/features/audit`): Leitura do audit log com filtros salvos.
 
 ## 5. Edge Functions
 
-| Function                 | Papel                                                       | Auth                 |
-| ------------------------ | ----------------------------------------------------------- | -------------------- |
-| `mockup-ai`              | Remoção de fundo e sugestão de posicionamento da gravação.  | JWT + rate limit     |
-| `asset-ocr`              | Extração de texto de imagens para busca.                    | JWT + rate limit     |
-| `brand-guidelines-infer` | Infere cores e fontes a partir de um site/arquivo de marca. | JWT                  |
-| `brand-share`            | Entrega o guia de marca por token público.                  | token                |
-| `mockup-approval`        | Aprovação de mockup por token público.                      | token                |
-| `magic-up-jobs`          | Cria e processa jobs de IA.                                 | JWT                  |
-| `video-generate`         | Geração de vídeo promocional.                               | JWT                  |
-| `integration-dispatcher` | Entrega eventos para ERPs configurados.                     | `ERP_WEBHOOK_SECRET` |
-| `os-webhook-dispatcher`  | Notifica sistemas externos sobre mudança de OS.             | `ERP_WEBHOOK_SECRET` |
-| `admin-maintenance`      | Rotinas administrativas (retenção, limpeza).                | service role / cron  |
-| `cleanup-expired-data`   | Expurgo de dados vencidos.                                  | service role / cron  |
-| `external-db-bridge`     | Leitura/escrita tipada em banco externo (contrato + teste). | JWT (RLS do usuário) |
+- **`mockup-ai`**: Remoção de fundo e sugestão de posicionamento da gravação. — JWT + rate limit
+- **`asset-ocr`**: Extração de texto de imagens para busca. — JWT + rate limit
+- **`brand-guidelines-infer`**: Infere cores e fontes a partir de um site/arquivo de marca. — JWT
+- **`brand-share`**: Entrega o guia de marca por token público. — token
+- **`mockup-approval`**: Aprovação de mockup por token público. — token
+- **`magic-up-jobs`**: Cria e processa jobs de IA. — JWT
+- **`video-generate`**: Geração de vídeo promocional. — JWT
+- **`integration-dispatcher`**: Entrega eventos para ERPs configurados. — `ERP_WEBHOOK_SECRET`
+- **`os-webhook-dispatcher`**: Notifica sistemas externos sobre mudança de OS. — `ERP_WEBHOOK_SECRET`
+- **`admin-maintenance`**: Rotinas administrativas (retenção, limpeza). — service role / cron
+- **`cleanup-expired-data`**: Expurgo de dados vencidos. — service role / cron
+- **`external-db-bridge`**: Leitura/escrita tipada em banco externo (contrato + teste). — JWT (RLS do usuário)
 
 Todas usam o helper `_shared/cors.ts` (allowlist de origens). `asset-ocr`, `magic-up-jobs`, `mockup-ai`,
 `video-generate` e `external-db-bridge` devolvem `X-Request-Id` para rastreio; as demais registram o id apenas
@@ -153,17 +147,20 @@ if (error) throw error;
 Bridge para sistemas externos (ERP/banco legado) com ações e tabelas fechadas em enum. Fonte única:
 `supabase/functions/external-db-bridge/contract.ts` (importado pela function e pelo teste de contrato).
 
-| Ação              | Tabelas aceitas                | Exige `params.data` | Exige `params.id` |
-| ----------------- | ------------------------------ | ------------------- | ----------------- |
-| `sync_order`      | `service_orders`               | sim                 | não               |
-| `fetch_inventory` | `catalog_products`             | não                 | não               |
-| `update_status`   | `service_orders`, `audit_logs` | sim                 | sim               |
+- **Ação** (`Tabelas aceitas`): Exige `params.data`
+- **Ação** (`Tabelas aceitas`): Exige `params.data`
+- **Ação** (`Tabelas aceitas`): Exige `params.data`
 
 Requisição: `POST` com `Authorization: Bearer <JWT>` e `{ action, table, params: { id?, filter?, data? } }`.
 Resposta de sucesso: `{ success: true, action, table, data, metadata: { execution_time_ms } }`.
-Resposta de erro: `{ success: false, error: { code, message } }`, com `code` em
-`INVALID_PAYLOAD`, `ACTION_NOT_ALLOWED`, `NOT_FOUND`, `UNAUTHORIZED`, `INTERNAL`. Combinação ação × tabela
-fora da tabela acima devolve `ACTION_NOT_ALLOWED` antes de tocar o banco.
+Resposta de erro: `{ success: false, error: { code, message, fields? } }`, com `code` em
+`INVALID_PAYLOAD`, `ACTION_NOT_ALLOWED`, `NOT_FOUND`, `UNAUTHORIZED`, `INTERNAL`, e `fields`
+(`[{ field, code, message }]`) presente quando dá para apontar o campo. Status: **422** para payload
+fora do schema ou campo obrigatório faltando, **400** só para corpo que nem JSON é e para
+`ACTION_NOT_ALLOWED` (regra de negócio, não falha de payload), 401/404/500 como antes. Versão de
+contrato: `x-contract-version` no header ou `contract_version` no corpo (padrão `v1`); versão fora de
+`v1`/`v2` devolve 422 com `fields[0].field = "contract_version"`, e toda resposta ecoa
+`X-Contract-Version`.
 
 ## 14. Tratamento de erro
 

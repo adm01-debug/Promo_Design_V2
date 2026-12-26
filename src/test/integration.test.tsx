@@ -156,7 +156,7 @@ describe("EmptyState", () => {
 describe("LoadingScreen", () => {
   it("renders loading text", () => {
     render(<LoadingScreen />);
-    expect(screen.getByText("Carregando...")).toBeInTheDocument();
+    expect(screen.getByText("Carregando…")).toBeInTheDocument();
   });
 });
 

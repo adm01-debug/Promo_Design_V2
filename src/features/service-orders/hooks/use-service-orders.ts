@@ -1,9 +1,11 @@
 import { useCallback, useMemo } from "react";
+import { CheckCircle2, type LucideIcon } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 import { checkOrderEdit, OrderEditError, type OrderEditViolation } from "../lib/order-edit-guard";
+import { ErroAviso } from "@/lib/mensagem-erro";
 
 /**
  * Telemetria de conformidade: registra tentativas bloqueadas pela guarda de edição.
@@ -175,7 +177,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, isFetching, refetch } = useQuery({
     queryKey: [
       "service-orders",
       user?.id,
@@ -237,7 +239,8 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
       const from = (page - 1) * pageSize;
       const to = from + pageSize - 1;
       const { data: rows, error, count } = await buildQuery().range(from, to);
-      if (error) throw error;
+      // PGRST103: página além do fim (link antigo com ?page=). É lista sem resultado, não falha.
+      if (error && error.code !== "PGRST103") throw error;
       return {
         orders: (rows ?? []).map(rowToOrder),
         total: count ?? 0,
@@ -375,9 +378,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
 
       if (error) throw error;
       if (!data || data.length === 0) {
-        throw new Error(
-          "Conflito de concorrência: A ordem de serviço foi alterada por outro usuário. Por favor, recarregue a página.",
-        );
+        throw new ErroAviso("Esta OS foi alterada por outra pessoa. Recarregue a página.");
       }
     },
     onSuccess: invalidate,
@@ -415,21 +416,21 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
   );
 
   const updateStatus = useCallback(
-    (id: string, newStatus: OsStatus) => {
+    async (id: string, newStatus: OsStatus) => {
       const order = orders.find((o) => o.id === id);
       if (order && !canTransition(order.status, newStatus)) {
-        throw new Error(
-          `Transição inválida: ${STATUS_CONFIG[order.status].label} → ${STATUS_CONFIG[newStatus].label}`,
+        throw new ErroAviso(
+          `Não é possível mudar de ${STATUS_CONFIG[order.status].label} para ${STATUS_CONFIG[newStatus].label}.`,
         );
       }
-      updateOrder(id, { status: newStatus });
+      await updateOrder(id, { status: newStatus });
     },
     [updateOrder, orders],
   );
 
   const deleteOrder = useCallback(
-    (id: string) => {
-      deleteMutation.mutate(id);
+    async (id: string) => {
+      await deleteMutation.mutateAsync(id);
     },
     [deleteMutation],
   );
@@ -441,6 +442,9 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
     total,
     totalPages,
     isLoading,
+    isError,
+    isFetching,
+    refetch,
     addOrder,
     updateOrder,
     updateStatus,
@@ -450,40 +454,24 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
 }
 
 // ─── Status State Machine ──────────────────────────────────
-export const STATUS_CONFIG: Record<OsStatus, { label: string; color: string; bg: string }> = {
-  aberta: {
-    label: "Aberta",
-    color: "text-[hsl(var(--status-aberta))]",
-    bg: "bg-[hsl(var(--status-aberta-bg)/0.15)]",
-  },
-  aprovada: {
-    label: "Aprovada",
-    color: "text-[hsl(var(--status-aprovada))]",
-    bg: "bg-[hsl(var(--status-aprovada-bg)/0.15)]",
-  },
+export const STATUS_CONFIG: Record<
+  OsStatus,
+  { label: string; color: string; bg: string; icon?: LucideIcon }
+> = {
+  aberta: { label: "Aberta", color: "text-status-aberta", bg: "bg-status-aberta/15" },
+  aprovada: { label: "Aprovada", color: "text-status-aprovada", bg: "bg-status-aprovada/15" },
   em_producao: {
     label: "Em Produção",
-    color: "text-[hsl(var(--status-producao))]",
-    bg: "bg-[hsl(var(--status-producao-bg)/0.15)]",
+    color: "text-status-producao",
+    bg: "bg-status-producao/15",
   },
-  pronta: {
-    label: "Pronta",
-    color: "text-[hsl(var(--status-pronta))]",
-    bg: "bg-[hsl(var(--status-pronta-bg)/0.15)]",
-  },
-  entregue: {
-    label: "Entregue",
-    color: "text-[hsl(var(--status-entregue))]",
-    bg: "bg-[hsl(var(--status-entregue-bg)/0.15)]",
-  },
+  pronta: { label: "Pronta", color: "text-status-pronta", bg: "bg-status-pronta/15" },
+  entregue: { label: "Entregue", color: "text-status-entregue", bg: "bg-status-entregue/15" },
   concluida: {
     label: "Concluída",
-    color: "text-[hsl(var(--status-concluida))]",
-    bg: "bg-[hsl(var(--status-concluida-bg)/0.15)]",
+    color: "text-status-concluida",
+    bg: "bg-status-concluida/15",
+    icon: CheckCircle2,
   },
-  cancelada: {
-    label: "Cancelada",
-    color: "text-[hsl(var(--status-cancelada))]",
-    bg: "bg-[hsl(var(--status-cancelada-bg)/0.15)]",
-  },
+  cancelada: { label: "Cancelada", color: "text-status-cancelada", bg: "bg-status-cancelada/15" },
 };

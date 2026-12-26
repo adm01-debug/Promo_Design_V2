@@ -1,14 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  Camera,
-  HardDrive,
-  Loader2,
-  Minus,
-  TrendingDown,
-  TrendingUp,
-  AlertCircle,
-} from "lucide-react";
+import { Camera, HardDrive, Minus, TrendingDown, TrendingUp, AlertCircle } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -20,6 +12,8 @@ import MiniSparkline from "@/components/MiniSparkline";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SnapshotHistoryDialog } from "./SnapshotHistoryDialog";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface SizeHistoryRow {
   table_name: string;
@@ -81,7 +75,7 @@ export function MaintenanceStorageSection() {
       qc.invalidateQueries({ queryKey: ["maintenance-table-sizes"] });
       qc.invalidateQueries({ queryKey: ["maintenance-size-history", 90] });
     },
-    onError: (e: Error) => toast.error(`Falha no snapshot: ${e.message}`),
+    onError: (err) => toast.error(mensagemErro(err, "gerar o snapshot")),
   });
 
   const tables = sizesQuery.data?.tables ?? [];
@@ -112,8 +106,8 @@ export function MaintenanceStorageSection() {
   return (
     <>
       {staleSnapshotSince && (
-        <Alert variant="destructive" className="border-amber-500/40 bg-amber-500/5 text-foreground">
-          <AlertCircle className="h-4 w-4 text-amber-500" />
+        <Alert variant="destructive" className="border-warning/40 bg-warning/5 text-foreground">
+          <AlertCircle className="h-4 w-4 text-warning" />
           <AlertTitle className="text-sm">Snapshot desatualizado</AlertTitle>
           <AlertDescription className="text-xs">
             Último snapshot capturado há{" "}
@@ -125,7 +119,7 @@ export function MaintenanceStorageSection() {
 
       <div className="space-y-3 pt-4 border-t">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold flex items-center gap-2">
+          <h3 className="text-section font-semibold flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-muted-foreground" /> Crescimento (últimos 7 dias)
           </h3>
           <div className="flex items-center gap-2">
@@ -135,21 +129,17 @@ export function MaintenanceStorageSection() {
               size="sm"
               onClick={() => snapshotMutation.mutate()}
               disabled={snapshotMutation.isPending}
-              className="gap-1.5 h-7 text-xs"
+              className="gap-2 h-8 text-xs"
               title="Captura um snapshot manual do tamanho atual"
             >
-              {snapshotMutation.isPending ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
-              ) : (
-                <Camera className="h-3 w-3" />
-              )}
+              <Camera className="h-4 w-4 shrink-0" />
               Capturar snapshot
             </Button>
           </div>
         </div>
         {growthQuery.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Calculando delta…
+            <Spinner size="sm" /> Calculando delta…
           </div>
         ) : growth.length === 0 ? (
           <p className="text-xs text-muted-foreground">
@@ -157,7 +147,7 @@ export function MaintenanceStorageSection() {
             métricas.
           </p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {growth.map((g) => {
               const hasBaseline = g.delta_bytes !== null && g.previous_bytes !== null;
               const positive = (g.delta_bytes ?? 0) > 0;
@@ -172,9 +162,9 @@ export function MaintenanceStorageSection() {
               const color = !hasBaseline
                 ? "text-muted-foreground"
                 : positive
-                  ? "text-amber-500"
+                  ? "text-warning"
                   : negative
-                    ? "text-emerald-500"
+                    ? "text-success"
                     : "text-muted-foreground";
               return (
                 <div
@@ -184,7 +174,7 @@ export function MaintenanceStorageSection() {
                   <span className="font-mono text-muted-foreground truncate">{g.table}</span>
                   <div className="flex items-center gap-2 font-mono">
                     <span className="text-muted-foreground">{formatBytes(g.current_bytes)}</span>
-                    <Icon className={`h-3 w-3 ${color}`} />
+                    <Icon className={`h-4 w-4 ${color}`} />
                     <span className={`${color} min-w-[70px] text-right`}>
                       {!hasBaseline
                         ? "—"
@@ -200,19 +190,19 @@ export function MaintenanceStorageSection() {
 
       <div className="space-y-3 pt-4 border-t">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold flex items-center gap-2">
+          <h3 className="text-section font-semibold flex items-center gap-2">
             <HardDrive className="h-4 w-4 text-muted-foreground" /> Uso em disco por tabela
           </h3>
-          <span className="text-[10px] text-muted-foreground">Sparkline: evolução em 90 dias</span>
+          <span className="text-caption text-muted-foreground">Sparkline: evolução em 90 dias</span>
         </div>
         {sizesQuery.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Medindo tabelas…
+            <Spinner size="sm" /> Medindo tabelas…
           </div>
         ) : tables.length === 0 ? (
           <p className="text-xs text-muted-foreground">Sem dados disponíveis.</p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {tables.map((t) => {
               const pct = maxBytes > 0 ? (t.total_bytes / maxBytes) * 100 : 0;
               const series = sizeSeriesByTable.get(t.table) ?? [];
@@ -225,23 +215,23 @@ export function MaintenanceStorageSection() {
                         <MiniSparkline data={series} width={72} height={18} />
                       ) : (
                         <span
-                          className="text-[10px] text-muted-foreground/60"
+                          className="text-caption text-muted-foreground"
                           title="Aguardando snapshots (mínimo 2 pontos)"
                         >
                           —
                         </span>
                       )}
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-caption text-muted-foreground">
                         ~{t.row_estimate.toLocaleString("pt-BR")} linhas
                       </span>
-                      <Badge variant="outline" className="font-mono text-[10px]">
+                      <Badge variant="outline" className="font-mono text-caption">
                         {formatBytes(t.total_bytes)}
                       </Badge>
                     </span>
                   </div>
                   <div className="h-1.5 bg-muted rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-primary/70 transition-all"
+                      className="h-full bg-primary/70 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

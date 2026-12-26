@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
+import { StatCard, type StatCardTone } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +15,6 @@ import {
   AlertOctagon,
   CheckCircle2,
   Cpu,
-  Loader2,
   RefreshCcw,
   ShieldAlert,
   Sparkles,
@@ -23,6 +23,7 @@ import {
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useLastHourOverview, type LastHourOverviewPayload } from "../hooks/use-last-hour-overview";
+import { Spinner } from "@/components/ui/spinner";
 
 const WINDOW_OPTIONS = [
   { value: "15", label: "Últimos 15 min" },
@@ -41,47 +42,6 @@ const EVENT_LABELS: Record<string, string> = {
   connection_saturation_alert: "Conexões",
   idle_in_txn_alert: "Idle in txn",
 };
-
-interface StatCardProps {
-  icon: React.ReactNode;
-  label: string;
-  value: number | string;
-  tone: "ok" | "warn" | "error" | "info";
-  hint?: string;
-}
-
-const TONE_CLASS: Record<StatCardProps["tone"], string> = {
-  ok: "border-emerald-500/30 bg-emerald-500/5",
-  warn: "border-amber-500/30 bg-amber-500/5",
-  error: "border-destructive/40 bg-destructive/5",
-  info: "border-primary/30 bg-primary/5",
-};
-
-const TONE_ICON: Record<StatCardProps["tone"], string> = {
-  ok: "text-emerald-500",
-  warn: "text-amber-500",
-  error: "text-destructive",
-  info: "text-primary",
-};
-
-function StatCard({ icon, label, value, tone, hint }: StatCardProps) {
-  return (
-    <Card className={`p-4 border ${TONE_CLASS[tone]} transition-colors`}>
-      <div className="flex items-start justify-between gap-2">
-        <div className="space-y-1 min-w-0">
-          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono">
-            {label}
-          </p>
-          <p className="text-2xl font-bold tabular-nums">{value}</p>
-          {hint && <p className="text-[10px] text-muted-foreground truncate">{hint}</p>}
-        </div>
-        <div className={`shrink-0 ${TONE_ICON[tone]}`} aria-hidden>
-          {icon}
-        </div>
-      </div>
-    </Card>
-  );
-}
 
 function summarizeTopEntry(map: Record<string, number>): string | undefined {
   const entries = Object.entries(map);
@@ -117,9 +77,9 @@ export function LastHourOverviewPanel() {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
           <Activity className="h-4 w-4 text-primary shrink-0" />
-          <h2 className="text-sm font-semibold truncate">Visão consolidada</h2>
+          <h2 className="text-section font-semibold truncate">Visão consolidada</h2>
           {payload && (
-            <Badge variant="outline" className="font-mono text-[10px]">
+            <Badge variant="outline" className="font-mono text-caption">
               atualizado{" "}
               {formatDistanceToNow(parseISO(payload.captured_at), {
                 locale: ptBR,
@@ -130,7 +90,7 @@ export function LastHourOverviewPanel() {
         </div>
         <div className="flex items-center gap-2">
           <Select value={String(minutes)} onValueChange={(v) => setMinutes(Number(v))}>
-            <SelectTrigger className="h-8 w-40 text-xs">
+            <SelectTrigger className="h-9 w-40" aria-label="Período">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -146,41 +106,37 @@ export function LastHourOverviewPanel() {
             size="sm"
             onClick={() => refetch()}
             disabled={isFetching}
-            className="h-8 gap-1.5"
+            className="h-8 gap-2"
           >
-            {isFetching ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <RefreshCcw className="h-3.5 w-3.5" />
-            )}
+            <RefreshCcw className="h-4.5 w-4.5" />
             Atualizar
           </Button>
         </div>
       </div>
 
       {isForbidden && (
-        <div className="flex items-center gap-2 p-3 rounded-md border border-amber-500/30 bg-amber-500/5 text-xs text-amber-600 dark:text-amber-400">
-          <ShieldAlert className="h-4 w-4" />
+        <div className="flex items-center gap-2 p-3 rounded-md border border-warning/30 bg-warning/5 text-xs text-warning">
+          <ShieldAlert className="h-4 w-4 shrink-0" />
           Você não tem permissão para visualizar métricas consolidadas desta organização.
         </div>
       )}
 
       {!isForbidden && errorMessage && (
         <div className="flex items-center gap-2 p-3 rounded-md border border-destructive/30 bg-destructive/5 text-xs text-destructive">
-          <AlertOctagon className="h-4 w-4" />
+          <AlertOctagon className="h-4 w-4 shrink-0" />
           Falha ao carregar visão consolidada: {errorMessage}
         </div>
       )}
 
       {isLoading && !payload && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-8 justify-center">
-          <Loader2 className="h-4 w-4 animate-spin" /> Consolidando sinais…
+          <Spinner size="sm" /> Consolidando sinais…
         </div>
       )}
 
       {payload && !hasIncidents && !errorMessage && (
-        <div className="flex items-center gap-2 p-3 rounded-md border border-emerald-500/30 bg-emerald-500/5 text-xs text-emerald-600 dark:text-emerald-400">
-          <CheckCircle2 className="h-4 w-4" />
+        <div className="flex items-center gap-2 p-3 rounded-md border border-success/30 bg-success/5 text-xs text-success">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           Nenhum incidente registrado nos últimos {payload.window_minutes} minutos.
         </div>
       )}
@@ -188,32 +144,36 @@ export function LastHourOverviewPanel() {
       {payload && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <StatCard
-            icon={<Wrench className="h-5 w-5" />}
+            icon={Wrench}
             label="Erros de manutenção"
             value={totals?.maintenance_errors ?? 0}
             tone={
               (totals?.maintenance_errors ?? 0) === 0
-                ? "ok"
+                ? "success"
                 : (totals?.maintenance_errors ?? 0) > 3
-                  ? "error"
-                  : "warn"
+                  ? "destructive"
+                  : "warning"
             }
             hint={topMaintSource ?? "Nenhuma falha"}
           />
           <StatCard
-            icon={<ShieldAlert className="h-5 w-5" />}
+            icon={ShieldAlert}
             label="Alertas do sistema"
             value={totals?.alerts ?? 0}
             tone={
-              (totals?.alerts ?? 0) === 0 ? "ok" : (totals?.alerts ?? 0) > 10 ? "error" : "warn"
+              (totals?.alerts ?? 0) === 0
+                ? "success"
+                : (totals?.alerts ?? 0) > 10
+                  ? "destructive"
+                  : "warning"
             }
             hint={topAlert ?? "Sem alertas"}
           />
           <StatCard
-            icon={<Sparkles className="h-5 w-5" />}
+            icon={Sparkles}
             label="Requisições de IA"
             value={payload.ai_usage.requests}
-            tone="info"
+            tone={"default" satisfies StatCardTone}
             hint={
               topFeature
                 ? `${topFeature.feature_name} × ${topFeature.requests}`
@@ -221,10 +181,10 @@ export function LastHourOverviewPanel() {
             }
           />
           <StatCard
-            icon={<Cpu className="h-5 w-5" />}
+            icon={Cpu}
             label="Custo estimado (USD)"
             value={payload.ai_usage.total_cost.toFixed(4)}
-            tone={payload.ai_usage.total_cost > 1 ? "warn" : "info"}
+            tone={payload.ai_usage.total_cost > 1 ? "warning" : "default"}
             hint={`${payload.ai_usage.tokens_in + payload.ai_usage.tokens_out} tokens`}
           />
         </div>

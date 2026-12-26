@@ -11,24 +11,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  AlertTriangle,
-  Loader2,
-  Mail,
-  Pencil,
-  Phone,
-  Plus,
-  Star,
-  Trash2,
-  UserRound,
-} from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { AlertTriangle, Mail, Pencil, Phone, Plus, Star, Trash2, UserRound } from "lucide-react";
+import { toast } from "sonner";
 import {
   useClientContacts,
   type ClientContact,
   type ClientContactInput,
 } from "../hooks/use-client-contacts";
 import type { Client } from "../hooks/use-clients";
+import { maskPhoneInput } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const emptyDraft: ClientContactInput = {
   name: "",
@@ -66,8 +60,8 @@ const ClientContactsDialog = ({
     setPrimary,
     deleteContact,
   } = useClientContacts(client?.id ?? null, organizationId);
-  const { toast } = useToast();
   const [draft, setDraft] = useState<ClientContactInput>(emptyDraft);
+  const askConfirm = useConfirm();
   const [editingId, setEditingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -95,42 +89,47 @@ const ClientContactsDialog = ({
 
   const handleSubmit = async () => {
     if (!draft.name.trim()) {
-      toast({ title: "Nome obrigatório", variant: "destructive" });
+      toast.error("Nome obrigatório");
       return;
     }
     try {
       if (editingId) await updateContact.mutateAsync({ id: editingId, patch: draft });
       else await addContact.mutateAsync(draft);
-      toast({ title: editingId ? "Contato atualizado" : "Contato adicionado" });
+      toast.success(editingId ? "Contato atualizado" : "Contato adicionado");
       resetDraft();
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar o contato"));
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Excluir este contato?")) return;
+    const ok = await askConfirm({
+      title: "Excluir este contato?",
+      description: "Esta ação não pode ser desfeita.",
+      confirmLabel: "Excluir",
+    });
+    if (!ok) return;
     try {
       await deleteContact.mutateAsync(id);
       if (editingId === id) resetDraft();
-      toast({ title: "Contato excluído" });
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.success("Contato excluído");
+    } catch (err) {
+      toast.error(mensagemErro(err, "alterar o contato"));
     }
   };
 
   const handleSetPrimary = async (id: string) => {
     try {
       await setPrimary.mutateAsync(id);
-      toast({ title: "Contato principal atualizado" });
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.success("Contato principal atualizado");
+    } catch (err) {
+      toast.error(mensagemErro(err, "remover o contato"));
     }
   };
 
   return (
     <Dialog open={!!client} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Contatos — {client?.name}</DialogTitle>
           <DialogDescription>
@@ -140,80 +139,9 @@ const ClientContactsDialog = ({
         </DialogHeader>
 
         <div className="space-y-4">
-          {canEdit && (
-            <form
-              className="space-y-3 rounded-md border border-border bg-surface-1 p-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void handleSubmit();
-              }}
-            >
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <Label htmlFor="contact-name">Nome *</Label>
-                  <Input
-                    id="contact-name"
-                    value={draft.name}
-                    onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="contact-role">Cargo</Label>
-                  <Input
-                    id="contact-role"
-                    value={draft.role ?? ""}
-                    onChange={(e) => setDraft({ ...draft, role: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="contact-email">E-mail</Label>
-                  <Input
-                    id="contact-email"
-                    type="email"
-                    value={draft.email ?? ""}
-                    onChange={(e) => setDraft({ ...draft, email: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="contact-phone">Telefone</Label>
-                  <Input
-                    id="contact-phone"
-                    value={draft.phone ?? ""}
-                    onChange={(e) => setDraft({ ...draft, phone: e.target.value })}
-                  />
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  id="contact-primary"
-                  checked={!!draft.is_primary}
-                  onCheckedChange={(value) => setDraft({ ...draft, is_primary: value === true })}
-                />
-                <Label htmlFor="contact-primary" className="cursor-pointer">
-                  Contato principal
-                </Label>
-              </div>
-              <div className="flex justify-end gap-2">
-                {editingId && (
-                  <Button type="button" variant="outline" size="sm" onClick={resetDraft}>
-                    Cancelar edição
-                  </Button>
-                )}
-                <Button type="submit" size="sm" disabled={saving}>
-                  {saving ? (
-                    <Loader2 className="mr-1 h-4 w-4 animate-spin" />
-                  ) : (
-                    <Plus className="mr-1 h-4 w-4" />
-                  )}
-                  {editingId ? "Salvar contato" : "Adicionar contato"}
-                </Button>
-              </div>
-            </form>
-          )}
-
           {isLoading ? (
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando contatos…
+              <Spinner size="sm" /> Carregando contatos…
             </p>
           ) : isError ? (
             <div
@@ -236,7 +164,7 @@ const ClientContactsDialog = ({
           ) : (
             <div className="space-y-2">
               {contacts.map((contact) => (
-                <div key={contact.id} className="rounded-md border border-border bg-card p-3">
+                <div key={contact.id} className="rounded-md border border-border bg-card p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -250,13 +178,13 @@ const ClientContactsDialog = ({
                         <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted-foreground">
                           {contact.email && (
                             <span className="inline-flex items-center gap-1">
-                              <Mail className="h-3 w-3" />
+                              <Mail className="h-4 w-4 shrink-0" />
                               {contact.email}
                             </span>
                           )}
                           {contact.phone && (
                             <span className="inline-flex items-center gap-1">
-                              <Phone className="h-3 w-3" />
+                              <Phone className="h-4 w-4 shrink-0" />
                               {contact.phone}
                             </span>
                           )}
@@ -273,7 +201,7 @@ const ClientContactsDialog = ({
                             disabled={setPrimary.isPending}
                             onClick={() => void handleSetPrimary(contact.id)}
                           >
-                            <Star className="h-3.5 w-3.5" />
+                            <Star className="h-4.5 w-4.5" />
                           </Button>
                         )}
                         <Button
@@ -282,7 +210,7 @@ const ClientContactsDialog = ({
                           aria-label={`Editar ${contact.name}`}
                           onClick={() => startEdit(contact)}
                         >
-                          <Pencil className="h-3.5 w-3.5" />
+                          <Pencil className="h-4.5 w-4.5" />
                         </Button>
                         <Button
                           variant="ghost"
@@ -291,7 +219,7 @@ const ClientContactsDialog = ({
                           disabled={deleteContact.isPending}
                           onClick={() => void handleDelete(contact.id)}
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4.5 w-4.5" />
                         </Button>
                       </div>
                     )}
@@ -300,6 +228,84 @@ const ClientContactsDialog = ({
               ))}
             </div>
           )}
+          <details className="rounded-md border border-border bg-card" open={editingId !== null}>
+            <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-foreground">
+              {editingId ? "Editar contato" : "Adicionar contato"}
+            </summary>
+            <div className="border-t border-border p-3">
+              {canEdit && (
+                <form
+                  className="space-y-4 rounded-md border border-border bg-surface-1 p-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleSubmit();
+                  }}
+                >
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-name">Nome *</Label>
+                      <Input
+                        id="contact-name"
+                        value={draft.name}
+                        onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-role">Cargo</Label>
+                      <Input
+                        id="contact-role"
+                        value={draft.role ?? ""}
+                        onChange={(e) => setDraft({ ...draft, role: e.target.value })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-email">E-mail</Label>
+                      <Input
+                        id="contact-email"
+                        type="email"
+                        value={draft.email ?? ""}
+                        onChange={(e) => setDraft({ ...draft, email: e.target.value })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-phone">Telefone</Label>
+                      <Input
+                        id="contact-phone"
+                        inputMode="tel"
+                        value={draft.phone ?? ""}
+                        onChange={(e) =>
+                          setDraft({ ...draft, phone: maskPhoneInput(e.target.value) })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="contact-primary"
+                      checked={!!draft.is_primary}
+                      onCheckedChange={(value) =>
+                        setDraft({ ...draft, is_primary: value === true })
+                      }
+                    />
+                    <Label htmlFor="contact-primary" className="cursor-pointer">
+                      Contato principal
+                    </Label>
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    {editingId && (
+                      <Button type="button" variant="outline" size="sm" onClick={resetDraft}>
+                        Cancelar edição
+                      </Button>
+                    )}
+                    <Button type="submit" size="sm" disabled={saving}>
+                      <Plus className=" h-4 w-4" />
+                      {editingId ? "Salvar contato" : "Adicionar contato"}
+                    </Button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </details>
         </div>
       </DialogContent>
     </Dialog>

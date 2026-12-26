@@ -1,0 +1,1078 @@
+{
+  "_nota": "Lista fechada das migrations deste repositorio. aplicada_em=null significa 'ainda nao confirmada no banco'; o script check-migrations.mjs confere que nenhuma migration nova ficou fora daqui e que nenhuma registrada mudou de conteudo.",
+  "confirm_project_ref": "fygxlswpkjtjpcefjfty",
+  "migrations_dir": ".",
+  "config_toml": "../config.toml",
+  "migrations": [
+    {
+      "arquivo": "20260317181517_9712c083-b95c-4691-918d-642b758df950.sql",
+      "aplicada_em": null,
+      "sha256": "5e5106bd9120713f07069a6b82828b601516ab23070580a80c84f1d995721b7d"
+    },
+    {
+      "arquivo": "20260317181830_272ffdba-4c8d-420e-9e4c-eb6ec3aba621.sql",
+      "aplicada_em": null,
+      "sha256": "01fe3ce4d5ea7b8c33ec0cd3ff18c26b92427d3e7a6b16386826b7d26d7e0d81"
+    },
+    {
+      "arquivo": "20260317184743_63eb9d4b-bf17-4fa6-93a9-98f1adf575eb.sql",
+      "aplicada_em": null,
+      "sha256": "8eac8622635d6dc62a534671c465db675d5c3735a22e63afcbc00d1faa03e87b"
+    },
+    {
+      "arquivo": "20260317195331_64ba6e14-cd2e-41fe-92dd-ef23beff7d85.sql",
+      "aplicada_em": null,
+      "sha256": "697467d7bcbc96f292dd90a2d6b62de480c30f0a153fc44489f901c2468f053d"
+    },
+    {
+      "arquivo": "20260317195853_2283323c-a89a-4a41-995a-cf5ee2d18909.sql",
+      "aplicada_em": null,
+      "sha256": "c78f96b7d815bc6a2835e95ba5cb2b0d7966fe1b915a626f9c004cc56007e8d3"
+    },
+    {
+      "arquivo": "20260323232431_0b7ad303-2f5c-420c-9fe7-e55c727b3220.sql",
+      "aplicada_em": null,
+      "sha256": "3a5b365cce204a80f0d3a67b9dd3e85313e5fb848b660930c715e9d3b46c4139"
+    },
+    {
+      "arquivo": "20260403175205_3343ea33-25c8-46c6-a83c-0b16133de1b8.sql",
+      "aplicada_em": null,
+      "sha256": "0e26142e80fca7dc83d3ed7609fa48e17828a3104b787176c47cd68968a8d00f"
+    },
+    {
+      "arquivo": "20260403175226_a6d151ee-4299-43bf-9c60-9adbe864bfd3.sql",
+      "aplicada_em": null,
+      "sha256": "cd85ce023e116a0510dbb71192bc8ccbffd2cbb5c1df8f876cfc9ab486ff3cf4"
+    },
+    {
+      "arquivo": "20260403181933_0b8fc6c8-5761-4e5e-83a9-95ca034d983d.sql",
+      "aplicada_em": null,
+      "sha256": "38d588793ef13ce8fca99c5e984741d0b5a29dab7cfa3d6c89076705b094aef4"
+    },
+    {
+      "arquivo": "20260403184444_90d83dd6-46bf-4009-9b2b-418adbb5fa57.sql",
+      "aplicada_em": null,
+      "sha256": "0e26142e80fca7dc83d3ed7609fa48e17828a3104b787176c47cd68968a8d00f"
+    },
+    {
+      "arquivo": "20260403184532_bf74d0ce-d473-494b-a47c-481fbc4d9728.sql",
+      "aplicada_em": null,
+      "sha256": "87d858f755e453244a4cd25a719c18a15f3eab5c3e5c0f08e5a017ba724872d2"
+    },
+    {
+      "arquivo": "20260403184607_c8b5297b-6c36-445d-b787-ae8f35212b4a.sql",
+      "aplicada_em": null,
+      "sha256": "383edf7e6b5b851959ff7181763b0343001925c23005a412ca8939f2869d7c71"
+    },
+    {
+      "arquivo": "20260403184640_eebf1d69-02fd-4a07-9307-edeaacd0964f.sql",
+      "aplicada_em": null,
+      "sha256": "4f0683c6b90c790641dfadc5b96f8668a8e3f42b5b09f0960701f969084a6c79"
+    },
+    {
+      "arquivo": "20260403190021_e0ed83d4-7167-4d48-80a2-c1fc43082c67.sql",
+      "aplicada_em": null,
+      "sha256": "37712a63a00562e3871420bc76bdbea0bfe91cc6720af473a910fd315944340c"
+    },
+    {
+      "arquivo": "20260403190050_ae036561-600a-46f0-a291-35f85d07406d.sql",
+      "aplicada_em": null,
+      "sha256": "6e79043d4e7c379498258cea1bf14432d87c162b812c0fb6591c07b9e2555602"
+    },
+    {
+      "arquivo": "20260403191429_f73fb818-250d-4968-a70f-114908c7f3ad.sql",
+      "aplicada_em": null,
+      "sha256": "e9c3a4413e265e1beb8036854863464b0eb06151ff3df9fcd0bbdf10237a8c74"
+    },
+    {
+      "arquivo": "20260404152857_e0e9c057-4477-4a89-8a5e-b05046de792c.sql",
+      "aplicada_em": null,
+      "sha256": "22cf420c43075359d5042c26e499bb7ae0607e199b135b342de6a07ce450ed45"
+    },
+    {
+      "arquivo": "20260404152928_ec6d61bf-9571-417b-9f1f-0d1f5930475b.sql",
+      "aplicada_em": null,
+      "sha256": "ddb7d8b8c2e9e024f4d0970672e3e6453d9924e17d426a6915cc4e3c9ba97660"
+    },
+    {
+      "arquivo": "20260404153644_e64c9f54-15e3-43cd-85b9-7ff25e3f1c0c.sql",
+      "aplicada_em": null,
+      "sha256": "69d19b8ee351bc27027f58616895088fe45af265ac28d1e650e44e068c27c47b"
+    },
+    {
+      "arquivo": "20260404154744_a2822cb3-dec7-4dfd-915b-c7d5b3e4b547.sql",
+      "aplicada_em": null,
+      "sha256": "5c4d7a6261c9fc8d89812fe0b782136c873774deb07b048cf2c7ea2325d2530f"
+    },
+    {
+      "arquivo": "20260404164737_dcbf8e81-2cd8-4661-8cb6-e7a746c71925.sql",
+      "aplicada_em": null,
+      "sha256": "c0f890da68b46fc9ccde3f07786de482fba4db85f6feb4fb56a5876efc1a2a43"
+    },
+    {
+      "arquivo": "20260421115646_f5768d15-3e3e-4fb6-a257-d6b7ca08b392.sql",
+      "aplicada_em": null,
+      "sha256": "087b385a123379752028f6a5391a1274416b85257be14b857ec1dda913ce983f"
+    },
+    {
+      "arquivo": "20260421120321_7afab7c2-b329-4237-bdb5-924a3847b955.sql",
+      "aplicada_em": null,
+      "sha256": "9aa1a93795dd74be8d8440b4c1ab07a89e4d130f405aec33d192dfb21a69dc45"
+    },
+    {
+      "arquivo": "20260421123226_58c328b0-333a-4129-bd36-56f848b731c3.sql",
+      "aplicada_em": null,
+      "sha256": "1f47706cc5a27c93028143e14489215aa8ed82d3c23f92cb2304710d61328533"
+    },
+    {
+      "arquivo": "20260421123743_6431ea94-1c11-4c70-ad6b-af5196b372e9.sql",
+      "aplicada_em": null,
+      "sha256": "8a9ac5fe97185ae4a088ee077381fc44ea88e4e67c4ddeea784ad8ff1c02640c"
+    },
+    {
+      "arquivo": "20260421125327_a6294aa8-2f50-4ccf-9011-07e9e26b06a8.sql",
+      "aplicada_em": null,
+      "sha256": "2668e164c52b2adddb03755a695b3aaa02888c885c8eef2efbd75eac984bbbe9"
+    },
+    {
+      "arquivo": "20260421144958_b5b3f673-2628-402d-af77-ad992aa43fe1.sql",
+      "aplicada_em": null,
+      "sha256": "427f3941e2103a8ebada3f6b4e03cfc25f9755607c4cb6debc1064337c7c56b2"
+    },
+    {
+      "arquivo": "20260421163859_d0d1fabc-f2af-4fdd-8a87-29eeab580861.sql",
+      "aplicada_em": null,
+      "sha256": "ad73c3f5115c1beb72573f26f8a74a6d63d51d8c7e5774ec31ee9b4c0e9f0fd9"
+    },
+    {
+      "arquivo": "20260421164843_ce7d02c3-a3d0-4f7d-84cf-7a06a6d26d8c.sql",
+      "aplicada_em": null,
+      "sha256": "02706cf3b1d45980cae60ef3a97002f7b592ad513bebb9bc9ea4f7a69b716548"
+    },
+    {
+      "arquivo": "20260421173333_230e8218-bb38-437f-ab27-42c7f8f0e36a.sql",
+      "aplicada_em": null,
+      "sha256": "1cb4a458311646cbc181e0edc5440181cecab7ea7f45eb785d5e0fbbd8344a29"
+    },
+    {
+      "arquivo": "20260421200301_a45ec739-dc90-4879-9825-8d364968eb3a.sql",
+      "aplicada_em": null,
+      "sha256": "3e3ade56156d418293613df47f57af3bfa967770bf3a09a6daa45ee2274ea977"
+    },
+    {
+      "arquivo": "20260421200805_957b29a4-ac6b-4f87-a533-d75bcb476d8e.sql",
+      "aplicada_em": null,
+      "sha256": "9c516cc3c8d2472212d08dced05560bb8f8f1539e11e26e99a7352c9ba44c7f4"
+    },
+    {
+      "arquivo": "20260422162746_d53ab1e5-ba7f-446e-8d09-b4eabc8ac5f9.sql",
+      "aplicada_em": null,
+      "sha256": "e0163971a41cdff70f23e261b1924aedeaf9764fa31204a929a2fd408bf29d32"
+    },
+    {
+      "arquivo": "20260422190854_cfc2d688-f3d7-4566-ae8b-853de1373791.sql",
+      "aplicada_em": null,
+      "sha256": "5c903352c21f59ed71326bfbad1f6d545a5de1e070cc6d5dc254267c007e78f4"
+    },
+    {
+      "arquivo": "20260422191132_b007ecb4-32c6-4d56-8d8f-e4946a2b366c.sql",
+      "aplicada_em": null,
+      "sha256": "c7844dbdbf403287e0a91d78bfa230539267e67cfa38328f317650c194d1425a"
+    },
+    {
+      "arquivo": "20260513140249_43f0bec7-fcb7-4cd1-a92b-3d677e28ec68.sql",
+      "aplicada_em": null,
+      "sha256": "68c933997930c0ce5747676c3c22f5ba9fb029ec50bb3a9727c2e308f08be6bf"
+    },
+    {
+      "arquivo": "20260513140311_84da9403-18bf-466b-ab39-4a4fa0cb61d0.sql",
+      "aplicada_em": null,
+      "sha256": "1ddd026ce1846ed3c15e8eeb4db47246f0ef6da4a3c40c8456ba4dd55e5e45df"
+    },
+    {
+      "arquivo": "20260513142920_4e69621e-243c-4631-a448-5637c7dd61d8.sql",
+      "aplicada_em": null,
+      "sha256": "805c6558dfe4e80aa53d9df5f7a742c7a2c7f74b06a2bd5df0ad31ecc2b07553"
+    },
+    {
+      "arquivo": "20260513143016_5ca1af29-6fd1-483c-9181-93ccd6ba7e91.sql",
+      "aplicada_em": null,
+      "sha256": "6ed510cc3041625e9a4bb0863ab0ef305696a02862434ab7218092df812f557e"
+    },
+    {
+      "arquivo": "20260513143045_896e9d7c-d862-41e3-8200-12d391b6d336.sql",
+      "aplicada_em": null,
+      "sha256": "768831e641ac539d2d3f522a92b3e6ed34245029183047e6d95407903ab180df"
+    },
+    {
+      "arquivo": "20260513143104_f827298f-c1d1-4340-beb5-d132428822f7.sql",
+      "aplicada_em": null,
+      "sha256": "1a442d414a32e38e7d8e21f06acc144651dece7677abfa78bfe3bfe2ba5e4b42"
+    },
+    {
+      "arquivo": "20260513164202_97b0f1c1-aac4-4731-b70f-4761e5d6cfe8.sql",
+      "aplicada_em": null,
+      "sha256": "b53d4235cc73b49dddfd1b0ab699cafbadfa6405e5a361bc69156853d68abc84"
+    },
+    {
+      "arquivo": "20260513164408_889e4c92-1a16-4033-9123-2883cb0af52e.sql",
+      "aplicada_em": null,
+      "sha256": "9406599d7cf6a690e5ad37b5d2869ef5895a6f945cb1673707dc7395da427dad"
+    },
+    {
+      "arquivo": "20260513164759_a5a1a9e3-fee6-46df-a310-917c3cfa0489.sql",
+      "aplicada_em": null,
+      "sha256": "bbd465d8b6f690dbaab7dc635c90c4db035a38d19c8fd12e1b8d656ea20813d1"
+    },
+    {
+      "arquivo": "20260513165119_6d0b8ab1-5540-4c40-b448-3a60095edc53.sql",
+      "aplicada_em": null,
+      "sha256": "e2655606c003b7aa098b7ced3a59174a99d60e606998cd86305e5aa03b1aeb22"
+    },
+    {
+      "arquivo": "20260513165316_3439a554-a885-44fd-ae5f-d4f1b12337c6.sql",
+      "aplicada_em": null,
+      "sha256": "ee717e1b3259a45cea591beef6c2a523db8d0a766c9aa2e7d74bfc9021eb03eb"
+    },
+    {
+      "arquivo": "20260513165753_835cf272-7643-4277-90b5-4291dbe7a9b9.sql",
+      "aplicada_em": null,
+      "sha256": "464124d91700f4cd400c8a98477bdb64c9dce1f8183484eee7aca7ba068165c3"
+    },
+    {
+      "arquivo": "20260513180155_5040659a-c8d7-491f-b526-bf7d307d3d18.sql",
+      "aplicada_em": null,
+      "sha256": "3b492d2d5ea2086d2bb0ffea82015f28b72912303af66bf4c42ac641429664e2"
+    },
+    {
+      "arquivo": "20260513182851_2bf1520b-366a-4c74-903e-f5870d297954.sql",
+      "aplicada_em": null,
+      "sha256": "3c217e3ae02432afc52bc18539497f9e5eeff071d1cd108252b127c12bccd615"
+    },
+    {
+      "arquivo": "20260513182901_facfe8c7-2c3c-45e0-b26a-a15d6c62cc54.sql",
+      "aplicada_em": null,
+      "sha256": "1cccaa482f2cb9cc634c640c21f1a8164e0e30c333d17a9d33e28295fee79b02"
+    },
+    {
+      "arquivo": "20260513184438_39508a12-553a-44fe-83a0-04d2d25e13fb.sql",
+      "aplicada_em": null,
+      "sha256": "12c3ccd48271e978a94b0099a14c44819caf35b06cb1d095a4c50c1c6cde21a1"
+    },
+    {
+      "arquivo": "20260513184451_b4d3964b-4831-498d-9625-df8b57f9e0db.sql",
+      "aplicada_em": null,
+      "sha256": "2d3c6052b0e664c1fdfaf87c81c51c6976028f47ac20eadc707af13bff6bd874"
+    },
+    {
+      "arquivo": "20260522142901_d271a410-5d04-454b-9c51-551c2e565056.sql",
+      "aplicada_em": null,
+      "sha256": "c663ce5c18eb5a36de8943fb05a63665ddc81cff07b9c71da7a34b07b8887470"
+    },
+    {
+      "arquivo": "20260522142927_c6082665-a0dc-45c0-a098-fd656302ca8f.sql",
+      "aplicada_em": null,
+      "sha256": "ce7aaaa7940c3b4e53a5e044f94278a58082e217699b6863f1f18341fdf199f3"
+    },
+    {
+      "arquivo": "20260522151655_972d5ea9-eebc-4493-bac5-d8de069ca168.sql",
+      "aplicada_em": null,
+      "sha256": "6c12602c0d6ce964d453ef53806437bd32149fd5149c3c3dbba582daf27a67cb"
+    },
+    {
+      "arquivo": "20260522192332_dae33ab1-7531-4d12-8303-bbd4fe65e9a0.sql",
+      "aplicada_em": null,
+      "sha256": "46d1d3727b6e09c805ecd63cc6668b31b48329fec17c75270a58f2721c72d133"
+    },
+    {
+      "arquivo": "20260522192422_979235c5-ddf7-456e-8806-9bea9ae72df0.sql",
+      "aplicada_em": null,
+      "sha256": "87ad09e55ac58313acf4eaccd618faf2744e00782f48eb01aa78102412050fa3"
+    },
+    {
+      "arquivo": "20260529192608_a055ebd2-07bf-4b08-88c7-0e6b751fc03e.sql",
+      "aplicada_em": null,
+      "sha256": "f5325f97adb828de34adf5b008a506060cc74e1293704be72ac1c677b69d337d"
+    },
+    {
+      "arquivo": "20260529192714_cbf15c66-952c-4eb6-96c0-be213b0f3d10.sql",
+      "aplicada_em": null,
+      "sha256": "5a51c00b6bf19a279b80dadb448f087236c84f62c24613c81830f63eb75db5f8"
+    },
+    {
+      "arquivo": "20260531123221_cd584641-4f0d-40c1-87b3-3f0c23753d46.sql",
+      "aplicada_em": null,
+      "sha256": "58159b61edfa51e118557ecb48f8868a50f062f7508a51f5f3abc93b8d6dd7a7"
+    },
+    {
+      "arquivo": "20260711182347_d610431b-9f2b-4d58-be46-58ffd18a3156.sql",
+      "aplicada_em": null,
+      "sha256": "fc3c0b3bb592514151fb6a7d34bea56ef8e8c298726b4f50d38007749fadafbf"
+    },
+    {
+      "arquivo": "20260711182439_7702940b-1922-4191-b459-c9fd43a5c75b.sql",
+      "aplicada_em": null,
+      "sha256": "20cde28dde23be9e3de53f72a3f97b6ee4b0a9cd7ae4c3979e295dd32cad4e04"
+    },
+    {
+      "arquivo": "20260711183241_3c27a342-38bb-456c-8760-001c6a7aab5c.sql",
+      "aplicada_em": null,
+      "sha256": "eb1b62955fcf4a93d2ac943fd6d05f7593531ebb2a85448821dd6f5cccc3bbce"
+    },
+    {
+      "arquivo": "20260711183840_282fa58a-3bf9-4680-84ac-54b4462a8fd0.sql",
+      "aplicada_em": null,
+      "sha256": "e81d8b4c233af9bfd74a11b4e0a01b5ce028834f03cc72ffd732804cee76dcd3"
+    },
+    {
+      "arquivo": "20260711184054_1f6220a9-cb28-4c3c-92c1-a10c0df74d7b.sql",
+      "aplicada_em": null,
+      "sha256": "acc7a0dfe3a1c665ac4accc26acfebe17bee9dbed20d37b05e1065e38d7176c4"
+    },
+    {
+      "arquivo": "20260711184952_43620a99-9215-4d3d-a3ec-cbe7c3b3ac7a.sql",
+      "aplicada_em": null,
+      "sha256": "8c325aa6095fa8f275550a9379ab8de7c3b87a966170d7c0bdb9f03efbd04605"
+    },
+    {
+      "arquivo": "20260711192410_0e5ab63d-6016-406e-9188-6e015060845d.sql",
+      "aplicada_em": null,
+      "sha256": "48473d94115daeff21fafc30b979dd289aa5d91f0e39c0ea624e9f4c2b8e243e"
+    },
+    {
+      "arquivo": "20260711192616_c4a7442b-5cc5-4e13-bb8b-c7e94e4c0610.sql",
+      "aplicada_em": null,
+      "sha256": "a5c7b2ae922082b2168cc67022ba0d7d529c7df4c90aa07d45e72a76ad2ec1c0"
+    },
+    {
+      "arquivo": "20260711192944_9e6d9544-30b5-41b1-9e3d-9fba697e44da.sql",
+      "aplicada_em": null,
+      "sha256": "189067c7897f5810a3313370c3eb541791628c328e9c681d06d001abce2db123"
+    },
+    {
+      "arquivo": "20260711194549_9248e90d-eaad-4831-a335-4159577df723.sql",
+      "aplicada_em": null,
+      "sha256": "ce246e42d3976c19a147241ea0357d764f2993d920f53e49a69e246dbed710b4"
+    },
+    {
+      "arquivo": "20260711194659_b34f8de4-b860-4a98-a573-186b7609f612.sql",
+      "aplicada_em": null,
+      "sha256": "c8dd4ae2cd3e2490ddd3b9752e0d50f545da4325a03aba77447a4e2fc4a1bdb9"
+    },
+    {
+      "arquivo": "20260712110220_1e5388c4-bf83-47ac-bf8f-d1ea97398e42.sql",
+      "aplicada_em": null,
+      "sha256": "3d03198ef9bbf0d56cf77b558a8222ec608b512c20c57c74f444b3cabca85954"
+    },
+    {
+      "arquivo": "20260712111004_03878cfc-8ee5-4e88-adad-6505b5085b81.sql",
+      "aplicada_em": null,
+      "sha256": "25c7b7df2ace0145f37a1295c960eb067f0ce9dac4ad8dc3ad5139fc2db71fbc"
+    },
+    {
+      "arquivo": "20260712111017_addb2ed3-05f9-4313-93ed-9f7d9292ab8d.sql",
+      "aplicada_em": null,
+      "sha256": "f95d358290d593459c99a05a54811ad141edd1ba104a0149326acf3be60dfc24"
+    },
+    {
+      "arquivo": "20260712112610_81b7a848-2b37-4a0f-8cae-3115b8ef249d.sql",
+      "aplicada_em": null,
+      "sha256": "46c66457757d4f9ffbbd8c027473f3562a6e257d0a51e7d730bc3928f1493ec9"
+    },
+    {
+      "arquivo": "20260712115341_7be7ce5f-a61a-4d10-a261-b9d745574b0f.sql",
+      "aplicada_em": null,
+      "sha256": "61f032948a94ea7c563ed6d1aae56576cab961bad384408b2f2ce36aae291002"
+    },
+    {
+      "arquivo": "20260712115357_eb84ea38-bbbe-4e33-b3dd-3166b08d7b7d.sql",
+      "aplicada_em": null,
+      "sha256": "73f7e04fb98070f515fbf071bd6931ac9898552f4827f5dadd7267d47bd46331"
+    },
+    {
+      "arquivo": "20260712115537_4e6f5d1b-f5d0-43e6-b28f-fdc0c91bc66c.sql",
+      "aplicada_em": null,
+      "sha256": "c760e549fd6a7bbfd0f36aba6bc679484b2834eb3aef58df967151f48ac431e7"
+    },
+    {
+      "arquivo": "20260712115600_ff759d9f-7784-418e-82f5-0722cb015269.sql",
+      "aplicada_em": null,
+      "sha256": "1e9ad656edf1c9ef410a55f0d9d367b139f43bb310317850c523e583af12db19"
+    },
+    {
+      "arquivo": "20260712161214_728dd89f-e129-4b09-a983-744f61979be4.sql",
+      "aplicada_em": null,
+      "sha256": "a43f934181d40e035d93469c922f28613c5fafdd92d425e8549533e7156e347c"
+    },
+    {
+      "arquivo": "20260712184046_43e8487f-2c8a-4e7d-b1cc-afd7c4360a58.sql",
+      "aplicada_em": null,
+      "sha256": "4eaeaa3ee6915a3bdb09090c253da3c68e2dbd5bd5b403fb9a7914ca6658f18e"
+    },
+    {
+      "arquivo": "20260712193647_45d24e8c-c1b3-4d77-b29e-268d99e3b7ac.sql",
+      "aplicada_em": null,
+      "sha256": "af625bc700405d0a2e05deaf8c6d54613a52b4f3f1753c925c32140c1b476b58"
+    },
+    {
+      "arquivo": "20260712194546_f6ed316c-a5a7-4a3c-a3cc-ec4e761ce423.sql",
+      "aplicada_em": null,
+      "sha256": "d3f280960fd22cc109de03dcce4e10c48f077a39422e732eb4b2e9a14e783d45"
+    },
+    {
+      "arquivo": "20260712194748_fa54c3e8-98e3-4a29-a1ad-f9138270c1d4.sql",
+      "aplicada_em": null,
+      "sha256": "5374fb121d1fedd3ab5724e3b162861aeab46c1eb7743890b95957b39a4ed838"
+    },
+    {
+      "arquivo": "20260712195206_0aab9118-3d68-4d02-9d77-def7e098be3f.sql",
+      "aplicada_em": null,
+      "sha256": "f0cc94e8ad8fa209d3af39f8df3987206f034852139c857aeea4b4da080ddac9"
+    },
+    {
+      "arquivo": "20260712195856_e4f4dba8-d2e0-402c-aad6-91f3471a7e6f.sql",
+      "aplicada_em": null,
+      "sha256": "5f9d998994b7a4854264446bc3b2df159c65098162a2c92f8692505130a2e2ea"
+    },
+    {
+      "arquivo": "20260712200039_c2a7db61-b3f6-4275-acf5-25975de16fc4.sql",
+      "aplicada_em": null,
+      "sha256": "c051480c753867a94a060fbbaaf3b70003c945ed35fde2f105e5d8a5bd0e1f24"
+    },
+    {
+      "arquivo": "20260712200243_62c5ef18-aa8e-4f27-ac07-03ccae595caa.sql",
+      "aplicada_em": null,
+      "sha256": "2b636c8ebc84f196d1b301168b2176721bd284ce92764aa3396e104aea050668"
+    },
+    {
+      "arquivo": "20260712202144_2d637205-7c79-4c34-9bee-906db55205ae.sql",
+      "aplicada_em": null,
+      "sha256": "4c1d68304dc0e5b620139a1e0f3c9742d18d49da89b6dfbd95500378c6be1107"
+    },
+    {
+      "arquivo": "20260712202334_c945b6f1-abbf-41b8-abed-848f44ca5454.sql",
+      "aplicada_em": null,
+      "sha256": "2d16d1b206bb813269db2291b8e8afc1b24a620328a46d17b0caa938f3304e1b"
+    },
+    {
+      "arquivo": "20260712202527_2b027dff-17a7-44dc-99c9-b091c20a16da.sql",
+      "aplicada_em": null,
+      "sha256": "be7085f6e10724ec11ecbb09e6ce5b173eeecd3f108276b6fbeed5efd96dbbf6"
+    },
+    {
+      "arquivo": "20260712202554_48a986a6-011d-4fa8-a535-e0ce883be9cf.sql",
+      "aplicada_em": null,
+      "sha256": "4d91a855d4ac5b1c5329a0693b8262d004807d62e828b58937fc7a0fcebbb3cd"
+    },
+    {
+      "arquivo": "20260712202753_a3c62eb8-5b73-45be-af97-6eee81e837eb.sql",
+      "aplicada_em": null,
+      "sha256": "3e4e585534bbb8d4cc575856c214626aae2b90c0f96446a4dfccfc24f6b21fd7"
+    },
+    {
+      "arquivo": "20260712202944_48f06459-5a24-4fc4-8ab0-9dd44f57fa76.sql",
+      "aplicada_em": null,
+      "sha256": "63af63bd650444fa817efcc610b48e4b3926176386acc6c5932273b1230b4039"
+    },
+    {
+      "arquivo": "20260712203129_d922dc42-d0c3-4cc8-9dd8-f7ae6d6c0169.sql",
+      "aplicada_em": null,
+      "sha256": "0a568153aa7cd0717fd7b6c11f3ced39c56e7fa0a086122fee33004792e15aa8"
+    },
+    {
+      "arquivo": "20260712203311_ee79af67-c498-40a7-8a07-e336bc156709.sql",
+      "aplicada_em": null,
+      "sha256": "8385be489b4117190b904f95ec6bfed49169c46500d8c115d9ba1d93d1fc3891"
+    },
+    {
+      "arquivo": "20260712203457_40cf26c0-2f39-46cd-9456-97542efc410e.sql",
+      "aplicada_em": null,
+      "sha256": "8f3bf5d88697be8a4fd475fbd9f30ffb5cb18834a2436caabaf6eb371ce54640"
+    },
+    {
+      "arquivo": "20260712203649_5cc6b1fb-3000-4c56-be6a-4ac5111b3e00.sql",
+      "aplicada_em": null,
+      "sha256": "f63100cde4262522ec22281a34799fdec58d40a96f31a218b6d69a589402316d"
+    },
+    {
+      "arquivo": "20260712205905_a7c44fa9-0cfe-4418-98ac-e6d40b838485.sql",
+      "aplicada_em": null,
+      "sha256": "24a7e72b85532324bc9849762f4de78ad87cd0053983aafa4feb0ef94719f482"
+    },
+    {
+      "arquivo": "20260712205925_a4870dea-1192-48df-9cd9-a85d78b96ab8.sql",
+      "aplicada_em": null,
+      "sha256": "4b761adf90523846fce6084f5636ef9fe7958c3ddd5cc853b3ef65ac6c1ae47a"
+    },
+    {
+      "arquivo": "20260712212200_38edd556-72fe-45f8-9049-3850e4397c8a.sql",
+      "aplicada_em": null,
+      "sha256": "6f7a436fc78bcea8f72f47cc6301e79c5a2bafcfa72800308f7339016153b206"
+    },
+    {
+      "arquivo": "20260712212339_acf75fa7-5bef-4002-9efd-02f010d6071b.sql",
+      "aplicada_em": null,
+      "sha256": "f0e97718f61a299eb3df021340b63dd3254feff0f618150f23744f5e753e0a53"
+    },
+    {
+      "arquivo": "20260712212433_5823001f-3346-44fd-a7f3-079679790a4d.sql",
+      "aplicada_em": null,
+      "sha256": "37a1928bc7a35a78efdb1c579b003be38545059b46fb1f3ce874d4a54b697db1"
+    },
+    {
+      "arquivo": "20260712212612_a5433c5d-f3e4-4d9a-abe1-36dc09209527.sql",
+      "aplicada_em": null,
+      "sha256": "c46349e7b8b574d41ee38cd2f3f09b8c2ea8f15eddbba886156e267d73a6fe7f"
+    },
+    {
+      "arquivo": "20260712212808_fd822b62-68e6-47c5-92d0-312774ee85ba.sql",
+      "aplicada_em": null,
+      "sha256": "047ae0cbdc5f199ce2b1c23a9ee8f62b8f7acf8ada3914289731dfe12ca8fed0"
+    },
+    {
+      "arquivo": "20260712214450_047d7355-4096-4749-9eae-bfb7df1d6cd8.sql",
+      "aplicada_em": null,
+      "sha256": "fdcebf9f5a91d569a890f6dddc4746358ae32a78f9bb1f656ffb356762216fa2"
+    },
+    {
+      "arquivo": "20260712215949_8fdfcd42-3bbe-4582-887e-ce4615cfdfbc.sql",
+      "aplicada_em": null,
+      "sha256": "26a59e3458d881bed9f06273efcf4dd0f43de284801fc12b77b2c02bea5b308c"
+    },
+    {
+      "arquivo": "20260712220122_9d44de5d-a2e6-4309-a01c-4d87549550ed.sql",
+      "aplicada_em": null,
+      "sha256": "0d3b9f083b95c38a846af13f0bd51ba277fd4dc5c1ff5b2864fb89ec11887dc7"
+    },
+    {
+      "arquivo": "20260712220331_da191fa8-5a6d-4fc3-ae73-ffb54fa9ee28.sql",
+      "aplicada_em": null,
+      "sha256": "a2529a23de9ded69584162395e1a7874cc8765166198636831b89b339994ee4f"
+    },
+    {
+      "arquivo": "20260712220544_e10bc63e-68fc-48b3-8987-872c6492ca4b.sql",
+      "aplicada_em": null,
+      "sha256": "ce37b3d6567c68fc9f84f4c1db9755ec6e3882c0db8395bfeefe90aa91c4d7d9"
+    },
+    {
+      "arquivo": "20260712220623_5a974809-f184-464a-bcb2-878c18c294c4.sql",
+      "aplicada_em": null,
+      "sha256": "f812528e52b5ee2340d952f0f5d3de17853a1457af7cf3082228ba86621b6af5"
+    },
+    {
+      "arquivo": "20260712220723_9d3c1be7-6e0f-4c3a-81cb-f6fbf8db7f43.sql",
+      "aplicada_em": null,
+      "sha256": "0580af6c6be17cef33baa73cdbad384b8dc7d4337e39f98442ee4382298c758d"
+    },
+    {
+      "arquivo": "20260712220825_1a675962-0f9d-4a88-8a3b-c0c011ac38c3.sql",
+      "aplicada_em": null,
+      "sha256": "bb555a35f8816761b7432039b474e43a46179c4ae75812ab095fa94143fcf223"
+    },
+    {
+      "arquivo": "20260712220953_f796607e-3c40-4c02-a1b9-7d0a87671575.sql",
+      "aplicada_em": null,
+      "sha256": "68cf8a2621e618237da4420bf20346a51126a8e13ea9c772dcd8cf863af4488d"
+    },
+    {
+      "arquivo": "20260712222750_75de830f-67bb-4d36-8ff2-08d972ebc8f8.sql",
+      "aplicada_em": null,
+      "sha256": "919ec4c2f1eb7cde8d287c42c63d8501d454184c3ace43e8779acd6eb4e299ae"
+    },
+    {
+      "arquivo": "20260712222837_81dbc9b3-016c-4099-8462-5e8732474833.sql",
+      "aplicada_em": null,
+      "sha256": "4c17f9649957a886680b41a0ad7baaad51f6a048a33845ceda2ac9c90c3fe06d"
+    },
+    {
+      "arquivo": "20260712222914_7b9ef3a0-5854-47d3-b41d-2b0c82f58a29.sql",
+      "aplicada_em": null,
+      "sha256": "257e88e277b2da9a4f3bc163e737ec10ddecb0a02d9bda59b67082a0f4aedae2"
+    },
+    {
+      "arquivo": "20260712222929_451f0588-9856-4fe9-82eb-78a3abae148b.sql",
+      "aplicada_em": null,
+      "sha256": "48ff9a409340c94b6bf35c17c46568b310f8b1c9f44110be78f1b1feb3d2fa91"
+    },
+    {
+      "arquivo": "20260712224516_ae439171-5e25-47ad-bddf-c925e516c7f7.sql",
+      "aplicada_em": null,
+      "sha256": "3a7769620223d822d40efc8ca54760f44eb3eec48b2a214e50b11f9f91f70689"
+    },
+    {
+      "arquivo": "20260712224556_bd9a85ef-113f-4f41-b49b-1f46b80967a5.sql",
+      "aplicada_em": null,
+      "sha256": "1b0f1557d0532c26a133efba0f7cbfdfdfa4186896c6862f34f0ebc7a8c64094"
+    },
+    {
+      "arquivo": "20260712235229_ca014f4e-ac66-4133-8513-59937665018d.sql",
+      "aplicada_em": null,
+      "sha256": "feb767b4948ca65fdf798de59a18c8efd200b376a7ac0975587970190b6f62b7"
+    },
+    {
+      "arquivo": "20260713105512_95057098-2d45-4f6d-98fc-f09b068e2a73.sql",
+      "aplicada_em": null,
+      "sha256": "b7a8f19c70a979e7f28099aa4b3adcd80bddf18b2d4e4bc3e1b64f9147d0cbbc"
+    },
+    {
+      "arquivo": "20260713105647_a0d7148e-e0d9-4976-852f-494f12014c93.sql",
+      "aplicada_em": null,
+      "sha256": "c26322944c3909c9318ef92da19e00af0a9f9763e060b06dcc16c1c6d19ff59a"
+    },
+    {
+      "arquivo": "20260713105825_7bd83ef6-59c4-4324-bd0c-2f3c6974c924.sql",
+      "aplicada_em": null,
+      "sha256": "2dc4e56468cba30295c4bfc43562bce78b6312f093de16aafdb0fb450db954b4"
+    },
+    {
+      "arquivo": "20260713105926_e1ba7d9c-e998-489c-a2e3-c3c81d7fbf23.sql",
+      "aplicada_em": null,
+      "sha256": "9c7beef0c1bc51b0db519cb3b722fc1521abc01207a7bc7413246c169881294a"
+    },
+    {
+      "arquivo": "20260715194933_03feb061-6397-40ce-b40d-22e9c7f5c416.sql",
+      "aplicada_em": null,
+      "sha256": "73a642a9c700c0ec204a774d740b7674b886e3f2360fed11299b801988580a35"
+    },
+    {
+      "arquivo": "20260717133831_aabe4be8-ce9b-47f7-b1a8-50ba14e73ad0.sql",
+      "aplicada_em": null,
+      "sha256": "ffe6c4370cf5de8ae45029b1933ee58e7fcbce2de16a97d74db9723abc003023"
+    },
+    {
+      "arquivo": "20260722195924_42835bf0-58bc-4f70-9a6c-2c901d743693.sql",
+      "aplicada_em": null,
+      "sha256": "d045cc8a81e6ac38b2eb0b4c56503b67159450e6fdf91ab0a55bc2281615d3f6"
+    },
+    {
+      "arquivo": "20260723101211_99c8eb5c-0d40-4a33-a0bd-51b32fee0424.sql",
+      "aplicada_em": null,
+      "sha256": "bd4e4f911c274cd19399f7c443e93f836ad38f8ef5ac6c9e49a7668e5929bc7e"
+    },
+    {
+      "arquivo": "20260723130529_4705fa0e-c550-4e75-97ce-ec8fa25c1816.sql",
+      "aplicada_em": null,
+      "sha256": "fb9a2911a4e5fecea0a157329a5c4549e019295bfa384d1416920733f20973ce"
+    },
+    {
+      "arquivo": "20260723132359_7a26a900-cff7-45f0-a125-e90d497d8ebf.sql",
+      "aplicada_em": null,
+      "sha256": "7c5a8e869b260a15af41bfc8a08478d30c7f1394229e0f99e4317ef197934260"
+    },
+    {
+      "arquivo": "20260723132414_1a8e1eeb-8535-4723-8b3e-6e473d6f4b85.sql",
+      "aplicada_em": null,
+      "sha256": "b02cf62a881d82aff8a50e31da831270dd1bb568e4472e0e3810885a24dcff7a"
+    },
+    {
+      "arquivo": "20260723132552_b06b9f75-c7f0-45f3-b7c4-56dce8f823d4.sql",
+      "aplicada_em": null,
+      "sha256": "ca3afc6c59796a2ec1bdc43b1d64588cd128a4a5d980dbcab42cdb97f4af7147"
+    },
+    {
+      "arquivo": "20260723162840_a8f7484f-9e97-4c6f-8d8a-445926384fc1.sql",
+      "aplicada_em": null,
+      "sha256": "2ea69cabb1471a060e8fbcf53a0fcd6c24d11608fd402cfe5ee539dcbf9665cb"
+    },
+    {
+      "arquivo": "20260723163010_9448de8b-cee0-41a3-8275-c9dad22baeb5.sql",
+      "aplicada_em": null,
+      "sha256": "567a5c528b117360b8620ab529b63660b27e0281f7aef6065bbd7c61d2a52da1"
+    },
+    {
+      "arquivo": "20260723164823_a21a3250-b314-44f1-9dd2-df5728da00f9.sql",
+      "aplicada_em": null,
+      "sha256": "72914274b88de0e7d4116d19adc6e48229c0fa0d4afcf0713859a8d9657741ef"
+    },
+    {
+      "arquivo": "20260726170049_057ccb56-b36e-43ad-be7d-b003b4ff1cda.sql",
+      "aplicada_em": null,
+      "sha256": "bcc168ab6b9fd6abeb1cb2ee2d19732786f6f6984d9beb84a512116b1bd41989"
+    },
+    {
+      "arquivo": "20260726170117_0ea2a58e-de0b-4037-b48c-e1d69e267c6e.sql",
+      "aplicada_em": null,
+      "sha256": "21cd243f39ec2883ebc245d123d617d76da72907d73fbcc622efc8419f1dd93e"
+    },
+    {
+      "arquivo": "20260726170136_cbcfb9ce-a796-44a4-843e-e58004b94493.sql",
+      "aplicada_em": null,
+      "sha256": "969966d42f263dbdf3a78402b4c5fe6049092f9a625ecb9d3f1b139c47e409ee"
+    },
+    {
+      "arquivo": "20260726184856_f9ed5c0a-2fac-4043-a172-efa12e994b88.sql",
+      "aplicada_em": null,
+      "sha256": "dcb22dd74ac9517a755da5540f48924b48b438d6e30641b7142719f366c7b215"
+    },
+    {
+      "arquivo": "20260726185211_0717f4d9-1499-48ff-9347-b78884bc96a2.sql",
+      "aplicada_em": null,
+      "sha256": "cf236030e6abcfcfe0d0bbc8dd4eddfd423995711e89767936ab9418affb8bf8"
+    },
+    {
+      "arquivo": "20260726190019_e5bf752c-653e-4c7b-ac32-3a93dca0497b.sql",
+      "aplicada_em": null,
+      "sha256": "fb350a737bb042209c95bf68ee182de2ac6dae4a9e15d7be1884977de0da0621"
+    },
+    {
+      "arquivo": "20260726190110_8c9441d2-2b5b-4839-81d7-5fd46d011a56.sql",
+      "aplicada_em": null,
+      "sha256": "3ce4ce1f74737764bab7544d01a222f3531446eeaefc4361b4a51b51e23ec911"
+    },
+    {
+      "arquivo": "20260727131027_fd890bac-e38e-4adc-ac51-e720843a2251.sql",
+      "aplicada_em": null,
+      "sha256": "681775b9d33cb19efd5b2bbe770b6cbe8c196cd057be19acc0aedcfd434d7dfd"
+    },
+    {
+      "arquivo": "20260727142416_3a22eca4-4013-4f57-9af0-c3f51e2882fb.sql",
+      "aplicada_em": null,
+      "sha256": "d8e04b8063ffa06c2628da96a2fd9dd3a07da6ae9f4bae0b0e86894239576f0d"
+    },
+    {
+      "arquivo": "20260816120104_4e603ae2-f783-4512-8f99-c542511d6b36.sql",
+      "aplicada_em": null,
+      "sha256": "a0edeb4bb74ec42ceaea1372169a6e50add8b15f423707cc7e774080633cfbbc"
+    },
+    {
+      "arquivo": "20260816120126_665d4c96-834b-42ec-ab55-76ff792ca08f.sql",
+      "aplicada_em": null,
+      "sha256": "203a6d5726b148e2bf13e7940706bc6d5d773bee25f1e274325bbb0b04abe448"
+    },
+    {
+      "arquivo": "20260825010000_fix_rls_recursion_audit_and_cron.sql",
+      "aplicada_em": null,
+      "sha256": "e327dc640b50f37f256dd9864a1ce4a9b927140b9705df9aa9e30b144f7e62de"
+    },
+    {
+      "arquivo": "20261121095000_os_erp_webhooks.sql",
+      "aplicada_em": null,
+      "sha256": "94b92f68bbf98c3fade253debaf471ce53c7b0bbbef5dc7f61e06c7d3f628fd9"
+    },
+    {
+      "arquivo": "20261121110000_approval_tokens.sql",
+      "aplicada_em": null,
+      "sha256": "162d69656121a3a3f4225ab00d48eab3236732202f53a750dc0376c2767c8d1f"
+    },
+    {
+      "arquivo": "20261121114500_brand_guidelines_history.sql",
+      "aplicada_em": null,
+      "sha256": "bf757a7b183f33aac16dd51f24108ebcedb42ad2ac57c9f76b8d0750fe23e568"
+    },
+    {
+      "arquivo": "20261121115000_brand_share_tokens.sql",
+      "aplicada_em": null,
+      "sha256": "4b5b2101806510694898bdd84ababfd42717af2f5c3b687acd32ed1637dc5df4"
+    },
+    {
+      "arquivo": "20261121120000_dam_collections.sql",
+      "aplicada_em": null,
+      "sha256": "f915f931dad1ee6f7b40d3fc4a8385dab16d7a5682beea38f0b663f24630beed"
+    },
+    {
+      "arquivo": "20261121123500_magic_up_styles.sql",
+      "aplicada_em": null,
+      "sha256": "36781e7b12fdc1223a06a2bb9be999cd4dfb514234e1b37939e4e54b6ba263ea"
+    },
+    {
+      "arquivo": "20261121200000_magic_up_jobs.sql",
+      "aplicada_em": null,
+      "sha256": "9b31e89eb239734ff34be108b521728d8810466726989b63594d5d04b2d9e1be"
+    },
+    {
+      "arquivo": "20261122150000_cron_retencao_dados.sql",
+      "aplicada_em": null,
+      "sha256": "85ae4ec543968648028a02c3b671580467564607f770257681ff1f9cc263edfd"
+    },
+    {
+      "arquivo": "20261122160000_check_rls_enabled.sql",
+      "aplicada_em": null,
+      "sha256": "55b87afb777993c73580e4f926bb55340516dfd230d9d9aad913a16210c482a8"
+    },
+    {
+      "arquivo": "20261123100000_fix_log_generic_change.sql",
+      "aplicada_em": null,
+      "sha256": "a71b23c618f7ce0e4d6dfdb55980160737dad9930aaf14c8d8f9b0652c638319"
+    },
+    {
+      "arquivo": "20261123100500_fix_service_orders_lock_version.sql",
+      "aplicada_em": null,
+      "sha256": "103b3042f70c369f11918ab83094df4e316c397abaabe2e991af8d337abb8abe"
+    },
+    {
+      "arquivo": "20261123130000_os_webhook_vault_config.sql",
+      "aplicada_em": null,
+      "sha256": "07ee23fcded1d6a9a9c40dffe8a268143932ec580c2cc8673d9fe096e9ef4759"
+    },
+    {
+      "arquivo": "20261123135800_idx_fk_sem_index.sql",
+      "aplicada_em": null,
+      "sha256": "89c8b58e252f1faf9e9e7e759649fae582c84e9172fdee06db07b68ed1f71c3c"
+    },
+    {
+      "arquivo": "20261124111500_integracao_os_so_fast_gravacoes.sql",
+      "aplicada_em": null,
+      "sha256": "0d69a9dccf5f719495d00e7e92576caeca5e39e6b2411d89ab926c66bdbd8e90"
+    },
+    {
+      "arquivo": "20261124120000_videos_storage_bucket.sql",
+      "aplicada_em": null,
+      "sha256": "24274b43ecfc2a7f859a872c770c912ba930fd7718e1e3af333da76e1735feb7"
+    },
+    {
+      "arquivo": "20261124160000_fix_cron_slo_check_contexto.sql",
+      "aplicada_em": null,
+      "sha256": "f1d68e7f3b6f41c91b2091176d03797f1d6d5090244fe818c6479722044165a9"
+    },
+    {
+      "arquivo": "20261124170000_fix_audit_log_partition_policy.sql",
+      "aplicada_em": null,
+      "sha256": "f6aa1de6e981075353f03793ec99d45980003ad4237b7205f6881f221576b503"
+    },
+    {
+      "arquivo": "20261125120000_integration_multi_destino.sql",
+      "aplicada_em": null,
+      "sha256": "b1c80393983b0a04b3d826ef5e6e4302971e547402e115fa8f71cf1c555456f1"
+    },
+    {
+      "arquivo": "20261125180000_fix_fg_technique_map_ids.sql",
+      "aplicada_em": null,
+      "sha256": "c85c8853fc6318abf81066b2e4c37df7cfc33a29a618a4c0515239a7b95f4e59"
+    },
+    {
+      "arquivo": "20261126180000_captura_user_belongs_to_org.sql",
+      "aplicada_em": null,
+      "sha256": "36dae9978b3fcd4563403e3e05b4ff8553c2ef85ac83a4f518802b086d1cfc16"
+    },
+    {
+      "arquivo": "20261126183500_fix_ambiguidade_search_assets_e_hardening.sql",
+      "aplicada_em": null,
+      "sha256": "0a78754fae88a7a629a6db3e87e0cb392bf13c4b39d763ad6525a6b95d2ca1e5"
+    },
+    {
+      "arquivo": "20261126190000_revoke_anon_helpers_definer.sql",
+      "aplicada_em": null,
+      "sha256": "a52d43b003957933d759ccadffef45743770eb33a889bcf83c871d0af6f610be"
+    },
+    {
+      "arquivo": "20261126203000_fix_cancel_magic_up_job_autorizacao.sql",
+      "aplicada_em": null,
+      "sha256": "04daa0358b04dc0541c299a51f682d0ea1f11b498098ddf811495edfea4d514c"
+    },
+    {
+      "arquivo": "20261126211000_audit_log_visivel_e_autor_correto.sql",
+      "aplicada_em": null,
+      "sha256": "2b4cf85dc41bae8827972d8e87810a34866f357a27f40cd66c77242c5955d26a"
+    },
+    {
+      "arquivo": "20261126230000_fila_webhooks_visivel_e_requeue.sql",
+      "aplicada_em": null,
+      "sha256": "ee77d59abc746088168cfed199350ba9b60955aaf983e1bf6100dae848e4a5da"
+    },
+    {
+      "arquivo": "20261127010000_fila_integracao_visivel.sql",
+      "aplicada_em": null,
+      "sha256": "a0a053bd57c58f900706d7d64946821ca6522ac9a7d4ff2725ea8563987b1f0f"
+    },
+    {
+      "arquivo": "20261127020000_mapa_tecnicas_editavel.sql",
+      "aplicada_em": null,
+      "sha256": "dcc3465f8d7b301a0a0278f63a6d741fe95f5bd7c891c999fc134b216764e99f"
+    },
+    {
+      "arquivo": "20261127193000_hardening_rls_filas_e_status_transitions.sql",
+      "aplicada_em": null,
+      "sha256": "9b2c9c16ad6570b887e65cc29db0077c588be7820a4f9fdcafe606733540ed22"
+    },
+    {
+      "arquivo": "20261128140000_revoke_has_role_texto_e_trigger_definer.sql",
+      "aplicada_em": null,
+      "sha256": "9e839ad2035d5e8279be5cf41ab1509357e3fabd73c34ccdb871cb44a2b3f59f"
+    },
+    {
+      "arquivo": "20261128200000_fix_advisors_anon_e_search_path.sql",
+      "aplicada_em": null,
+      "sha256": "f9eaf1e7816146a268762cc8788a4ab3082a2b2d6bf2a51a4f9d290b51159b38"
+    },
+    {
+      "arquivo": "20261203150000_magic_up_jobs_para_historico.sql",
+      "aplicada_em": null,
+      "sha256": "dfaaddb68542201ed4d8ec0a9b455ed9bd730228a43af0fc16274b354f38a870"
+    },
+    {
+      "arquivo": "20261203160000_os_integracao_so_fast_gravacoes.sql",
+      "aplicada_em": null,
+      "sha256": "9ad5fbe7216f66307f020239519a860bc2136ae2abcddf0acdf565ce9a7a68dc"
+    },
+    {
+      "arquivo": "20261203180000_notifications_event_type_index.sql",
+      "aplicada_em": null,
+      "sha256": "6ac6186db1b17fd36e9123356d36fba6f9191ff5491614300cc1057185cdb2db"
+    },
+    {
+      "arquivo": "20261203213000_record_audit_event.sql",
+      "aplicada_em": null,
+      "sha256": "6813a30b0cfcf7ce8c5a6c97bfdd75a2dff56795e36b54433ad6b64f09dcc126"
+    },
+    {
+      "arquivo": "20261203220000_cron_deslocar_minutos.sql",
+      "aplicada_em": null,
+      "sha256": "30723fd8c5789a75a70e33a8022d09c4c538d7b5c4d31c5dc38f6b82709af6d6"
+    },
+    {
+      "arquivo": "20261203230000_snapshot_retencao_30_dias.sql",
+      "aplicada_em": null,
+      "sha256": "82b70f92379b874e0083b37513f24e8a50ab34d9b43ad1ecfae6805b51fffb4e"
+    },
+    {
+      "arquivo": "20261203235959_auditoria_tabelas_conteudo.sql",
+      "aplicada_em": null,
+      "sha256": "7caaa0373b2c0ab3088a2bd05c5ed690bf167024799178b8d8fee50a45953390"
+    },
+    {
+      "arquivo": "20261204020000_revoke_trigger_functions_execute.sql",
+      "aplicada_em": null,
+      "sha256": "2372bc47953e7646edc1c93343aa6519476bd4fcf80bb28951b135b7a2590b62"
+    },
+    {
+      "arquivo": "20261204100000_mfa_obrigatorio_por_papel.sql",
+      "aplicada_em": null,
+      "sha256": "2d0860186408f6c0956fe51a17cdff76de190f1e120beb2dd01b1a609cff1a59"
+    },
+    {
+      "arquivo": "20261204120000_index_bloat_real_pgstattuple.sql",
+      "aplicada_em": null,
+      "sha256": "5abda66370eedda2fafa33d953f83eea20939b31f15ac89ff858c3fb7b75f73e"
+    },
+    {
+      "arquivo": "20261204140000_revoke_trigger_functions_invoker.sql",
+      "aplicada_em": null,
+      "sha256": "5749bdb54aca836610f6609f1294ea7fcb53f1d0aa70675bfea8a64eef2221b3"
+    },
+    {
+      "arquivo": "20261204150000_revoke_integration_helper_execute.sql",
+      "aplicada_em": null,
+      "sha256": "c1ef569e7c150665398222cbfc5a546d6d911c5528204a98b797e5b2549dd053"
+    },
+    {
+      "arquivo": "20261204160000_character_profiles.sql",
+      "aplicada_em": null,
+      "sha256": "a4db8ac46b7edca71b8d99d31b587c99d27c50b30cce5b276431b05f18ba7e1e"
+    },
+    {
+      "arquivo": "20261204170000_drop_export_public_schema.sql",
+      "aplicada_em": null,
+      "sha256": "c38664262206e9b913601561862d39db0573f19e45c0922dcf77d4d1bc7e177d"
+    },
+    {
+      "arquivo": "20261204180000_magic_up_prompts.sql",
+      "aplicada_em": null,
+      "sha256": "ac8736021b718d319590c4a0fa850bbc3fe3970cf8d84def25cc1e47cde4c703"
+    },
+    {
+      "arquivo": "20261206210000_mapa_tecnicas_fast_1a1.sql",
+      "aplicada_em": null,
+      "sha256": "0623a52598c7e486b3cf3dd1b898f8f07d905db77bcc01325dcc3610a096c5f0"
+    },
+    {
+      "arquivo": "20261206210500_mapa_tecnicas_fast_especificas.sql",
+      "aplicada_em": null,
+      "sha256": "ad602ab3c54d4493df63625be76ca5586727f918a83f87cc9a114cc3b42dd0ea"
+    },
+    {
+      "arquivo": "20261208192200_mapa_tecnicas_catalogo_vision360.sql",
+      "aplicada_em": null,
+      "sha256": "12a84879084959419c8373f4524b862ed9512ccb71e66a0fc101144adfeabacf"
+    },
+    {
+      "arquivo": "20261208210000_mapa_tecnicas_sem_destino.sql",
+      "aplicada_em": null,
+      "sha256": "bf78ac530e184d7f656259e2e366f912ef9307aa2826ffcd889456af91449b90"
+    },
+    {
+      "arquivo": "20261212120000_rls_initplan_auth_uid.sql",
+      "aplicada_em": null,
+      "sha256": "89794d56e5680947a707e1ac93647deff635224e9776fe0346437187ecf22834"
+    },
+    {
+      "arquivo": "20261212121000_idx_character_profiles_created_by.sql",
+      "aplicada_em": null,
+      "sha256": "97bcad5ceef114e14a35bf164493f80b29addbbd98339df00837c2fd178e3163"
+    },
+    {
+      "arquivo": "20261212122000_drop_policies_permissivas_duplicadas.sql",
+      "aplicada_em": null,
+      "sha256": "08b915c28194fa90347440b001287f9dcf487f26b06ace2609055e4bee37dd9d"
+    },
+    {
+      "arquivo": "20261212130000_consolidar_auditoria_record_audit_event.sql",
+      "aplicada_em": null,
+      "sha256": "7d501a65fcde0a29bce883157f91d48446ba5a86612769021808bb800d8a89d1"
+    },
+    {
+      "arquivo": "20261212140000_funde_policies_sobrepostas_multiple_permissive.sql",
+      "aplicada_em": null,
+      "sha256": "cae0c2726d9baf98088c450df1384224f6364555576255a1f8ab92f273d886f6"
+    },
+    {
+      "arquivo": "20261212150000_grant_execute_helpers_rls_anon.sql",
+      "aplicada_em": null,
+      "sha256": "fca5c998e80a2c4cb669ea5641eb378b917cbb5fdd9fc08a5d07de254209db66"
+    },
+    {
+      "arquivo": "20261212160000_hardening_definer_nao_expostos.sql",
+      "aplicada_em": null,
+      "sha256": "77db593c632be908d68ac8dceb64ab67a03b5451147dbffdd877f6116b903d40"
+    },
+    {
+      "arquivo": "20261212170000_cobertura_auditoria_tabelas_restantes.sql",
+      "aplicada_em": null,
+      "sha256": "e2a29810656f1ffc36685bbe07938c65a14b36f767df29ea6c819b446cf98480"
+    },
+    {
+      "arquivo": "20261212201000_requeue_autorizacao_antes_do_lookup.sql",
+      "aplicada_em": null,
+      "sha256": "d765a5eacd60a89d0f74cc91ef4c09c39b8c40546678342b7507957643b2a772"
+    },
+    {
+      "arquivo": "20261212220000_with_check_explicito_em_update.sql",
+      "aplicada_em": null,
+      "sha256": "18c04645d56975b3422f7c787d6df8c5de681c1630942778744d1bae12f62233"
+    },
+    {
+      "arquivo": "20261214100000_revoke_anon_dos_helpers_de_rls.sql",
+      "aplicada_em": null,
+      "sha256": "051d4c03e125ced2f0d542c99680ed5354dfa6e7b9dc14c6d27372fc89ae593a"
+    },
+    {
+      "arquivo": "20261214110000_fix_deny_direct_partition_access_restrictive.sql",
+      "aplicada_em": null,
+      "sha256": "bc6bc5100168f9ceb3433b0e817b40f412545af455cfa2c414b52de703c80e29"
+    },
+    {
+      "arquivo": "20261214120000_revoke_user_belongs_to_org_de_authenticated.sql",
+      "aplicada_em": null,
+      "sha256": "2ea30d72249b64fe6cb6d75cf1a862aa1a9712345933fd92b57c9f56888bb314"
+    },
+    {
+      "arquivo": "20261215160000_auditoria_guardada_para_sempre.sql",
+      "aplicada_em": null,
+      "sha256": "f0d805cba89124553ff08f469dec243ce54b2d9e2489c5f5d0dd74aca59a397d"
+    },
+    {
+      "arquivo": "20261224100000_barramento_de_eventos.sql",
+      "aplicada_em": null,
+      "sha256": "e72a0bd78182589dfc25a0dbab1c0efa51708a2c223e8ce51ac2580df9da541d"
+    },
+    {
+      "arquivo": "20261225100000_barramento_kit_eventos_0201.sql",
+      "aplicada_em": null,
+      "sha256": "4ce4d58ff1a4cdef8e47ef867f016856c9de56bb3bb853ad73449bd805422b21"
+    },
+    {
+      "arquivo": "20261226010000_pausa_rotinas_de_expurgo.sql",
+      "aplicada_em": null,
+      "sha256": "2bcabb1345e8f07e9c4aea1fee64ae78870706e3d7f525b0b532830038f061be"
+    }
+  ]
+}

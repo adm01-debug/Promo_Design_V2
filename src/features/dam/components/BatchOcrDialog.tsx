@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ErroAviso } from "@/lib/mensagem-erro";
 import {
   Dialog,
   DialogContent,
@@ -12,11 +13,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Progress } from "@/components/ui/progress";
-import { Loader2, ScanText, Check, X as XIcon, AlertCircle, MinusCircle } from "lucide-react";
+import { ScanText, Check, X as XIcon, AlertCircle, MinusCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Asset } from "../hooks/use-assets";
 import { cn } from "@/lib/utils";
 import { edgeErrorMessage } from "@/lib/functions-client";
+import { Spinner } from "@/components/ui/spinner";
 
 interface BatchOcrDialogProps {
   open: boolean;
@@ -44,17 +46,17 @@ function isOcrSupported(asset: Asset): boolean {
 function StatusIcon({ status }: { status: LogEntry["status"] }) {
   switch (status) {
     case "pending":
-      return <MinusCircle className="w-3.5 h-3.5 text-muted-foreground" />;
+      return <MinusCircle className="w-4.5 h-4.5 text-muted-foreground" />;
     case "running":
-      return <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />;
+      return <Spinner size="sm" className=".5 .5 text-primary" />;
     case "ok":
-      return <Check className="w-3.5 h-3.5 text-emerald-500" />;
+      return <Check className="w-4.5 h-4.5 text-success" />;
     case "empty":
-      return <MinusCircle className="w-3.5 h-3.5 text-muted-foreground" />;
+      return <MinusCircle className="w-4.5 h-4.5 text-muted-foreground" />;
     case "skipped":
-      return <AlertCircle className="w-3.5 h-3.5 text-amber-500" />;
+      return <AlertCircle className="w-4.5 h-4.5 text-warning" />;
     case "failed":
-      return <XIcon className="w-3.5 h-3.5 text-destructive" />;
+      return <XIcon className="w-4.5 h-4.5 text-destructive" />;
   }
 }
 
@@ -153,7 +155,7 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
         });
         const durationMs = Math.round(performance.now() - startedAt);
         if (error) {
-          throw new Error(await edgeErrorMessage(error, "Falha ao processar o OCR."));
+          throw new ErroAviso(await edgeErrorMessage(error, "Falha ao processar o OCR."));
         }
         const result = data as {
           ok?: boolean;
@@ -213,10 +215,10 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
 
   return (
     <Dialog open={open} onOpenChange={(v) => (!running ? onOpenChange(v) : undefined)}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ScanText className="w-4 h-4" /> Reprocessar OCR em lote
+            <ScanText className="w-4 h-4 shrink-0" /> Reprocessar OCR em lote
           </DialogTitle>
           <DialogDescription>
             Selecione assets visíveis na biblioteca e execute a extração de texto um a um, com
@@ -270,10 +272,10 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                   <li
                     key={a.id}
                     className={cn(
-                      "flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs",
+                      "flex items-center gap-2 rounded-md border px-2 py-1 text-xs",
                       log?.status === "running" && "border-primary/50 bg-primary/5",
                       log?.status === "failed" && "border-destructive/40 bg-destructive/5",
-                      log?.status === "ok" && "border-emerald-500/40 bg-emerald-500/5",
+                      log?.status === "ok" && "border-success/40 bg-success/5",
                     )}
                   >
                     <Checkbox
@@ -286,23 +288,23 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
                       <div className="truncate font-medium" title={a.name}>
                         {a.name}
                       </div>
-                      <div className="text-[10px] text-muted-foreground truncate">
+                      <div className="text-caption text-muted-foreground truncate">
                         {a.mime_type ?? "—"} · status: {a.ocr_status ?? "none"}
                       </div>
                     </div>
                     {log && (
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
                         <StatusIcon status={log.status} />
                         {log.message && (
                           <span
-                            className="text-[10px] text-muted-foreground max-w-[160px] truncate"
+                            className="text-caption text-muted-foreground max-w-[160px] truncate"
                             title={log.message}
                           >
                             {log.message}
                           </span>
                         )}
                         {log.durationMs !== undefined && (
-                          <Badge variant="outline" className="text-[9px] px-1 py-0">
+                          <Badge variant="outline" className="px-2">
                             {log.durationMs}ms
                           </Badge>
                         )}
@@ -316,17 +318,17 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
         </ScrollArea>
 
         {(running || logEntries.length > 0) && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Progress value={progressPct} />
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-caption text-muted-foreground">
               <span>
                 {doneCount}/{totalToRun} concluídos · {progressPct}%
               </span>
               <span className="flex flex-wrap gap-2">
-                {summary.ok ? <span className="text-emerald-500">{summary.ok} ok</span> : null}
+                {summary.ok ? <span className="text-success">{summary.ok} ok</span> : null}
                 {summary.empty ? <span>{summary.empty} sem texto</span> : null}
                 {summary.skipped ? (
-                  <span className="text-amber-500">{summary.skipped} ignorados</span>
+                  <span className="text-warning">{summary.skipped} ignorados</span>
                 ) : null}
                 {summary.failed ? (
                   <span className="text-destructive">{summary.failed} falhas</span>
@@ -346,17 +348,8 @@ export function BatchOcrDialog({ open, onOpenChange, assets }: BatchOcrDialogPro
               Fechar
             </Button>
           )}
-          <Button onClick={startBatch} disabled={running || totalToRun === 0}>
-            {running ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Processando…
-              </>
-            ) : (
-              <>
-                <ScanText className="w-4 h-4 mr-2" /> Processar{" "}
-                {totalToRun > 0 ? `(${totalToRun})` : ""}
-              </>
-            )}
+          <Button loading={running} onClick={startBatch} disabled={running || totalToRun === 0}>
+            <ScanText className="w-4 h-4" /> Processar {totalToRun > 0 ? `(${totalToRun})` : ""}
           </Button>
         </DialogFooter>
       </DialogContent>

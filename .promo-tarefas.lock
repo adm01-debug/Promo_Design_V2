@@ -1,0 +1,63 @@
+{
+  "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
+  "versao": "0.22.0",
+  "commit": "dc293975ac2172aa8a94d0993c6ad3a48485cc5e",
+  "pastas": {
+    "edge/_shared/promo-tarefas": {
+      "destino": "supabase/functions/_shared/promo-tarefas",
+      "hash": "9113eae8953b73e3d5ac9e625c6f5525b19cca941def0a8c319ae209cea62266",
+      "arquivos": {
+        "api.ts": "3580c8b752bf56c98e890f7dfb6ca99a841453c6e58f829a7dbb72880f46ada5",
+        "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
+        "assinatura.ts": "b83c1e995b5b7e4c4c607013da70661b404e15dca3755db47c4e9acad4a4d1a2",
+        "banco.ts": "48b02f930ae17c045f7ffb61827479d75969634cae2c4f9a01bcfede1dbf361c",
+        "bancoSupabase.ts": "2fc59cb3bac3298bd811e05e8cada5df14e4451b0e63d61ac6475931f16477a0",
+        "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
+        "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
+        "contrato.endpoints.test.ts": "bb16ec301d11cacc62c224c424ee2ee96bec6a562f0d7498fd2ab6c75908c255",
+        "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
+        "contrato.test.ts": "7ea4a6d87a324a042c31b02fc53fd3ecd206385b7c85871e9421bbfee0775781",
+        "contrato.ts": "bb2284bf7d80e8fcfc09470c6f247949e7bc0f33d5c7c1ef1ae3ba3872d4b312",
+        "contratos.gerado.ts": "2b62b3afc84753c8ed22d935f843bf48a754f1699549b24007ea017220fd09ba",
+        "despachante-cron.test.ts": "8378ee55af43f21ff3bb9ac916294ec80285aee2c443fc2c6bb77340403d60f8",
+        "despachante-segredo-destino.test.ts": "3c46b068ba3ad076a6796f868671815fbcfe6510078d255f95bfdc0bb0494f3a",
+        "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
+        "envelope.ts": "a07076ca9aa19d942471083471dfd2f100d6df990b5fa6b72de9ea469bf48b88",
+        "eventos.ts": "6aa9e00ece37a96d0623afd26b6470ad3d47fe1b2ea8ea7d96189d2b034861e2",
+        "horasUteis.test.ts": "894400c89602e31f29e708faf4d883d783e773b7a4588d168b595544546298d0",
+        "horasUteis.ts": "4cb79050c5a8d0f88942cf801432e53375bbda79b8d1d343749bd5cd23d994a5",
+        "http.ts": "2e8cc4abb3aac7050d1d8d56ec8b68b66b72ba4f71e17c9c2f8ad808900fe766",
+        "inbox.ts": "7fd5eacaf97b948e51be872427dc05857626a37dad1fd69e410d0998e2afcbaa",
+        "recebedor.dialeto.test.ts": "76585ee5ace22ebd41ad83440b4d8c2c4279902b34ec7b45dd42742e1b0b0868",
+        "registrador.test.ts": "dd9cedc3b48292f0b9bcc3e0bc61fc5195d908c22bc9bb53ceb65f345da26de7",
+        "validacao.ts": "5065bdcdee7dd3c02361aeadfd8e88498600b3410f70b480268003af68c800d8",
+        "versionamento.test.ts": "b724c8c63f9072803bcfa0ea0a0c7affab9dac1dcd0d4db74c628df0c0343f9b",
+        "versionamento.ts": "e8ff7bc6aa1cc7bf85cf88e496d43b4bbe49dde71b6278a54ebd9f211886f270"
+      }
+    },
+    "edge/eventos-inbox": {
+      "destino": "supabase/functions/eventos-inbox",
+      "hash": "2248eaa07f245528c919a50fc4c436ee2b9cb120914f18d39684dda4d2f53710",
+      "arquivos": {
+        "index.ts": "63659efdefab38e29e6ccd0618fea79d21ea00a794275634433489bf8c7cc8fa"
+      }
+    },
+    "edge/eventos-despachante": {
+      "destino": "supabase/functions/eventos-despachante",
+      "hash": "b6798a3ec802282bbdd6a3292cca382ee577b7a7764c61f551128aa9d76137b4",
+      "arquivos": {
+        "index.ts": "04d6800c1af40196b48e0312d4aa92d1ff1ceec0f48443dcf1308183b30bc363"
+      }
+    },
+    "sql": {
+      "destino": "supabase/promo-tarefas",
+      "hash": "49a84efc789ebad2772927ab666d4544b6d8d761107bfc647079d3b042f0a9bb",
+      "arquivos": {
+        "modelo_chaves_mestras.sql": "570d3b0b5b7eb859dd02c9f1ffbba5b45fc5461227b6da109231db16f451e988",
+        "promo_acessos_modelo.sql": "889e91463074b08d80ae76ecd72644e047400e56b2521b81f44930daf6efd2d8",
+        "promo_eventos_modelo.sql": "3dedb7e5065baf7b0dccd769eb5d8053d24aee8ecb193c6295f8169acb7a285f",
+        "promo_tarefas_modelo.sql": "b22cfac2a4de67595e7f7250555f5fa42604b63bb7af36d95f80cbea523a5e7a"
+      }
+    }
+  }
+}

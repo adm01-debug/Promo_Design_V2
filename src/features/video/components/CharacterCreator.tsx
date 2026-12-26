@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { FilterChip } from "@/components/FilterChip";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface CharacterCreatorProps {
   newName: string;
@@ -18,7 +21,7 @@ interface CharacterCreatorProps {
   setConsistency: (n: number) => void;
   onCancel: () => void;
   onCreate: () => void;
-  styles: { id: string; label: string; emoji: string; desc: string }[];
+  styles: { id: string; label: string; desc: string }[];
   traitOptions: string[];
   outfitOptions: string[];
   poseOptions: string[];
@@ -56,104 +59,140 @@ const CharacterCreator = ({
     className="p-6 max-w-3xl mx-auto w-full space-y-6"
   >
     <div>
-      <h2 className="text-lg font-bold text-foreground mb-1">Criar Novo Personagem</h2>
+      <h2 className="text-section font-semibold text-foreground mb-1">Criar Novo Personagem</h2>
       <p className="text-xs text-muted-foreground">
         Defina a identidade visual do personagem que aparecerá com seus produtos
       </p>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <Label
+        htmlFor="personagem-nome-do-personagem"
+        className="text-caption text-muted-foreground uppercase tracking-wider block mb-2"
+      >
         Nome do Personagem
-      </label>
-      <input
+      </Label>
+      <Input
+        id="personagem-nome-do-personagem"
         type="text"
-        placeholder="Ex: Ana — Embaixadora Premium"
+        placeholder="Ex.: Ana — Embaixadora Premium"
         value={newName}
         onChange={(e) => setNewName(e.target.value)}
-        className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
       />
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-estilo-visual"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Estilo Visual
-      </label>
-      <div className="grid grid-cols-3 gap-2">
+      </p>
+      <div
+        className="grid grid-cols-2 sm:grid-cols-3 gap-2"
+        role="group"
+        aria-labelledby="personagem-estilo-visual"
+      >
         {styles.map((style) => (
-          <button
+          <Button
+            variant="outline"
+            aria-pressed={newStyle === style.id}
             key={style.id}
             onClick={() => setNewStyle(style.id)}
-            className={`rounded-xl border-2 p-3 text-left transition-all ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+            className={`rounded-lg border p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
           >
-            <div className="text-2xl mb-1">{style.emoji}</div>
+            <div className="text-muted-foreground mb-1">
+              <UserRound aria-hidden className="h-6 w-6" />
+            </div>
             <div className="text-xs font-semibold text-foreground">{style.label}</div>
-            <div className="text-[10px] text-muted-foreground">{style.desc}</div>
-          </button>
+            <div className="text-caption text-muted-foreground">{style.desc}</div>
+          </Button>
         ))}
       </div>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-tra-os-de-personalidade"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Traços de Personalidade
-      </label>
-      <div className="flex gap-1.5 flex-wrap">
+      </p>
+      <div
+        className="flex gap-2 flex-wrap"
+        role="group"
+        aria-labelledby="personagem-tra-os-de-personalidade"
+      >
         {traitOptions.map((trait) => (
-          <button
+          <FilterChip
             key={trait}
+            active={newTraits.includes(trait)}
             onClick={() => toggleItem(newTraits, trait, setNewTraits)}
-            className={`px-3 py-1.5 rounded-full text-[10px] border transition-all ${newTraits.includes(trait) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {trait}
-          </button>
+          </FilterChip>
         ))}
       </div>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-figurinos"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Figurinos
-      </label>
-      <div className="flex gap-1.5 flex-wrap">
+      </p>
+      <div className="flex gap-2 flex-wrap" role="group" aria-labelledby="personagem-figurinos">
         {outfitOptions.map((outfit) => (
-          <button
+          <FilterChip
             key={outfit}
+            active={newOutfits.includes(outfit)}
             onClick={() => toggleItem(newOutfits, outfit, setNewOutfits)}
-            className={`px-3 py-1.5 rounded-full text-[10px] border transition-all ${newOutfits.includes(outfit) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {outfit}
-          </button>
+          </FilterChip>
         ))}
       </div>
     </div>
     <div>
-      <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
+      <p
+        id="personagem-poses-com-produto"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
+      >
         Poses com Produto
-      </label>
-      <div className="flex gap-1.5 flex-wrap">
+      </p>
+      <div
+        className="flex gap-2 flex-wrap"
+        role="group"
+        aria-labelledby="personagem-poses-com-produto"
+      >
         {poseOptions.map((pose) => (
-          <button
+          <FilterChip
             key={pose}
+            active={newPoses.includes(pose)}
             onClick={() => toggleItem(newPoses, pose, setNewPoses)}
-            className={`px-3 py-1.5 rounded-full text-[10px] border transition-all ${newPoses.includes(pose) ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border hover:border-primary/30"}`}
           >
             {pose}
-          </button>
+          </FilterChip>
         ))}
       </div>
     </div>
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+        <span
+          id="personagem-consist-ncia-do-personag"
+          className="text-caption text-muted-foreground uppercase tracking-wider"
+        >
           Consistência do Personagem
-        </label>
-        <span className="text-[10px] font-mono text-primary">{consistency}%</span>
+        </span>
+        <span className="text-caption text-primary">{consistency}%</span>
       </div>
       <Slider
+        aria-label="Consistência do personagem"
+        aria-labelledby="personagem-consist-ncia-do-personag"
         value={[consistency]}
         onValueChange={([v]) => setConsistency(v)}
         min={50}
         max={100}
         step={5}
       />
-      <p className="text-[9px] text-muted-foreground mt-1">
+      <p className="text-caption text-muted-foreground mt-1">
         Quanto maior, mais parecido o personagem será entre diferentes gerações
       </p>
     </div>
@@ -162,7 +201,7 @@ const CharacterCreator = ({
         Cancelar
       </Button>
       <Button onClick={onCreate} className="flex-1 gap-2">
-        <Sparkles className="w-4 h-4" /> Criar Personagem
+        <Sparkles className="w-4 h-4 shrink-0" /> Criar Personagem
       </Button>
     </div>
   </motion.div>

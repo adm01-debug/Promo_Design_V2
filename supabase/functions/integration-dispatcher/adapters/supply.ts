@@ -17,6 +17,7 @@
  *  - Nao existe coluna `vendedor`: o CRM de vendedor e o Promo Champions. Aqui
  *    o que importa e qual material comprar e para quando.
  */
+import { OUTBOUND_CONTRACT_VERSION, outboundBody } from "../../_shared/contract-version.ts";
 import type { AdapterContext, AdapterResult, OsPayload, QueuedEvent } from "../contracts.ts";
 import { cleanText, positiveNumber, postJson, signBody, toIsoDate } from "../lib.ts";
 
@@ -35,28 +36,34 @@ export async function deliverToSupply(
   const quantidade = positiveNumber(p.quantity);
   if (!quantidade) return { outcome: "skipped", reason: "quantity ausente ou nao positiva" };
 
-  const body = JSON.stringify({
-    event: ev.event,
-    correlation_key: osNumber,
-    payload: {
-      os_id: p.os_id,
-      os_number: osNumber,
-      produto,
-      produto_sku: cleanText(p.product_sku) ?? null,
-      quantidade,
-      unidade: "un",
-      tecnica: cleanText(p.technique) ?? null,
-      material: cleanText(p.product_material) ?? null,
-      empresa: cleanText(p.client_company) ?? cleanText(p.client_name) ?? null,
-      prazo_entrega: toIsoDate(p.delivery_date) ?? null,
-      observacoes: cleanText(p.observations) ?? null,
-      // Usado pelo receptor para resolver tenant_id (service_role nao dispara
-      // fill_tenant_id_from_profile). Nao cria usuario nem vendedor: e so o
-      // dono da OS, quando conhecido.
-      solicitante_email: cleanText(p.owner_email) ?? cleanText(p.client_email) ?? null,
-      source: "promo_design",
-    },
-  });
+  const version = ctx.contractVersion ?? OUTBOUND_CONTRACT_VERSION;
+  const body = JSON.stringify(
+    outboundBody(
+      {
+        event: ev.event,
+        correlation_key: osNumber,
+        payload: {
+          os_id: p.os_id,
+          os_number: osNumber,
+          produto,
+          produto_sku: cleanText(p.product_sku) ?? null,
+          quantidade,
+          unidade: "un",
+          tecnica: cleanText(p.technique) ?? null,
+          material: cleanText(p.product_material) ?? null,
+          empresa: cleanText(p.client_company) ?? cleanText(p.client_name) ?? null,
+          prazo_entrega: toIsoDate(p.delivery_date) ?? null,
+          observacoes: cleanText(p.observations) ?? null,
+          // Usado pelo receptor para resolver tenant_id (service_role nao dispara
+          // fill_tenant_id_from_profile). Nao cria usuario nem vendedor: e so o
+          // dono da OS, quando conhecido.
+          solicitante_email: cleanText(p.owner_email) ?? cleanText(p.client_email) ?? null,
+          source: "promo_design",
+        },
+      },
+      version,
+    ),
+  );
 
   const signature = await signBody(body, ctx.config.secret);
   const res = await postJson(
@@ -66,6 +73,8 @@ export async function deliverToSupply(
       "x-webhook-signature": `sha256=${signature}`,
       "x-webhook-event": ev.event,
       "x-correlation-key": osNumber,
+      // O corpo nao muda: a assinatura HMAC cobre o body, nao o header.
+      "X-Contract-Version": version,
     },
     ctx.fetchImpl,
   );

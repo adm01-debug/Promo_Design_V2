@@ -7,10 +7,10 @@ Ultima revisao do estado de producao: 2026-11-23 (Management API, projeto `fygxl
 
 Dois bloqueios continuam abertos, e ambos dependem de acao que so o dono pode tomar:
 
-- [DONO] Secret `OPENROUTER_API_KEY` na Edge Function `mockup-ai`. Sem ela a funcao responde
-  **HTTP 503** via `aiNotConfiguredPayload()` (`supabase/functions/_shared/ai.ts:34`), lida em
-  `supabase/functions/mockup-ai/index.ts:83-86`, e o Magic Up nunca gera imagem. Este e o unico
-  item que impede a geracao real de arte.
+- [RESOLVIDO 22/12] Secret `OPENROUTER_API_KEY` — **existe no projeto** (`fygxlswpkjtjpcefjfty`, 17
+  secrets, incluindo `OPENROUTER_API_KEY` e `DEEPSEEK_API_KEY`, 64 caracteres cada; remedido por API).
+  A conclusao anterior ("bloqueio do dono") vinha de um grep por `sk-or-v1-`, prefixo que a chave nao
+  usa. A issue #233 foi fechada. Falta so exercitar uma geracao real com sessao de usuario.
 - [DONO] Rotacionar a service_role do projeto. O access token e a `SUPABASE_SECRET_KEY` foram
   expostos no chat; o token da controle total do projeto.
 

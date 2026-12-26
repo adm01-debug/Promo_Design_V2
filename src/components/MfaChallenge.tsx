@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
-import { Shield, Loader2, ArrowLeft } from "lucide-react";
+import { toast } from "sonner";
+import { Shield, ArrowLeft } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { ErrorLogger } from "@/lib/error-logger";
 
 interface MfaChallengeProps {
   onSuccess: () => void;
@@ -14,7 +15,6 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { toast } = useToast();
 
   const handleVerify = async () => {
     if (code.length < 6) return;
@@ -28,7 +28,9 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
 
       const totpFactor = factors.data.totp.find((f) => f.status === "verified");
       if (!totpFactor) {
-        throw new Error("Nenhum fator MFA verificado encontrado.");
+        setError("Não encontramos um autenticador nesta conta.");
+        setLoading(false);
+        return;
       }
 
       const challenge = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
@@ -40,16 +42,18 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         code,
       });
 
-      if (verify.error) throw verify.error;
+      if (verify.error) {
+        toast.error("Código incorreto. Confira no aplicativo e tente novamente.");
+        setError("Código incorreto. Confira no aplicativo e tente novamente.");
+        setCode("");
+        return;
+      }
 
-      toast({
-        title: "Sucesso",
-        description: "Autenticação MFA concluída.",
-      });
+      toast.success("Acesso confirmado.");
       onSuccess();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Erro desconhecido";
-      setError(message || "Código inválido. Tente novamente.");
+      ErrorLogger.error("Falha ao verificar o código do autenticador", err);
+      setError("Não foi possível verificar o código. Tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -68,9 +72,8 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
           <Shield className="w-6 h-6 text-primary" />
         </div>
-        <h2 className="text-xl font-bold">Verificação de Segurança</h2>
         <p className="text-sm text-muted-foreground">
-          Sua conta possui MFA ativado. Insira o código de 6 dígitos do seu aplicativo autenticador.
+          Digite o código de 6 dígitos do seu aplicativo autenticador.
         </p>
       </div>
 
@@ -89,7 +92,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
         </div>
 
         {error && (
-          <p className="text-xs text-destructive text-center font-medium animate-in fade-in slide-in-from-top-1">
+          <p role="alert" className="text-body text-destructive text-center">
             {error}
           </p>
         )}
@@ -100,7 +103,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
             disabled={loading || code.length < 6}
             className="w-full bg-gradient-primary"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : "Verificar Código"}
+            Verificar código
           </Button>
           {onCancel && (
             <Button
@@ -109,7 +112,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
               disabled={loading}
               className="w-full text-xs"
             >
-              <ArrowLeft className="w-3 h-3 mr-2" /> Voltar ao login
+              <ArrowLeft className="w-4 h-4 " /> Voltar ao login
             </Button>
           )}
         </div>

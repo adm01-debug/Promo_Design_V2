@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Toggle } from "@/components/ui/toggle";
-import { Archive, ArchiveRestore, LayoutGrid, List, Loader2, ChevronDown } from "lucide-react";
+import { Archive, ArchiveRestore, LayoutGrid, List, ChevronDown, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useClients } from "@/features/clients/hooks/use-clients";
@@ -25,7 +26,6 @@ import { BatchOcrDialog } from "../components/BatchOcrDialog";
 import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { useDamFilters } from "../hooks/use-dam-filters";
 import { useDamLibraryResults } from "../hooks/use-dam-library-results";
-import { JumpToPage } from "../components/JumpToPage";
 import { formatCustomSizeLabel } from "../components/SizeRangeFilter";
 import { DamLibraryHeader } from "../components/DamLibraryHeader";
 import {
@@ -44,6 +44,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { FilterChip } from "@/components/FilterChip";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function DamLibraryPage() {
   const { currentOrgId, can } = useOrganizations();
@@ -72,6 +74,8 @@ export default function DamLibraryPage() {
     tags,
     tagsMode,
     includeArchived,
+    archivedOnly,
+    ocrOnly,
     sort,
     page,
     pageSize,
@@ -94,6 +98,8 @@ export default function DamLibraryPage() {
     isLoading,
     isFetching,
     isPaginating,
+    isError,
+    refetch,
     restore,
     displayedAssets,
     hasMore,
@@ -116,7 +122,7 @@ export default function DamLibraryPage() {
       await restore.mutateAsync(asset.id);
       toast.success(`"${asset.name}" restaurado`);
     } catch {
-      toast.error("Falha ao restaurar");
+      toast.error("Não foi possível restaurar o arquivo. Tente novamente.");
     }
   };
 
@@ -127,98 +133,119 @@ export default function DamLibraryPage() {
       </div>
     );
 
+  const canUpload = can(["owner", "admin", "designer"]);
+  // "Arquivados" fica de fora: ele amplia a lista em vez de restringir.
+  const hasFilters =
+    debouncedSearch.trim().length >= MIN_SEARCH_LENGTH ||
+    assetTypes.length > 0 ||
+    clientId !== "all" ||
+    tags.length > 0 ||
+    archivedOnly ||
+    ocrOnly ||
+    sizeRange !== "all" ||
+    updatedRange !== "all" ||
+    customSize?.minBytes != null ||
+    customSize?.maxBytes != null;
+
   const sortLabel = SORT_OPTIONS.find((o) => o.value === sort)?.label;
 
   return (
     <div className="p-6 space-y-6">
-      <DamLibraryHeader
-        filters={filters}
-        canUpload={can(["owner", "admin", "designer"])}
-        onOpenUpload={() => setUploadOpen(true)}
-        onOpenActivity={() => setActivityOpen(true)}
-        onOpenBatchOcr={() => setBatchOcrOpen(true)}
-        onOpenReset={() => setResetOpen(true)}
-        quickPreview={quickPreview}
-        assets={assets}
-        clients={clients}
-        total={total}
-        ocrFilteredOut={0}
-        debouncedSearch={debouncedSearch}
-        organizationId={currentOrgId}
-      />
-
-      <div className="flex flex-wrap gap-3 items-center">
-        <div className="flex-1 min-w-[240px]">
-          <Input
-            placeholder="Buscar por nome ou conteúdo..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <div className="flex items-center gap-2">
-          <Toggle
-            pressed={includeArchived}
-            onPressedChange={setIncludeArchived}
-            size="sm"
-            variant="outline"
-          >
-            {includeArchived ? (
-              <ArchiveRestore className="w-4 h-4 mr-2" />
-            ) : (
-              <Archive className="w-4 h-4 mr-2" />
-            )}
-            Arquivados
-          </Toggle>
-          <ToggleGroup
-            type="single"
-            value={viewMode}
-            onValueChange={(v) => v && setViewMode(v as "grid" | "list")}
-            size="sm"
-          >
-            <ToggleGroupItem value="grid">
-              <LayoutGrid className="w-4 h-4" />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="list">
-              <List className="w-4 h-4" />
-            </ToggleGroupItem>
-          </ToggleGroup>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        {TYPES.map((t) => {
-          const active =
-            t.value === "all" ? assetTypes.length === 0 : assetTypes.includes(t.value as AssetType);
-          return (
-            <Badge
-              key={t.value}
-              variant={active ? "default" : "outline"}
-              className="cursor-pointer"
-              onClick={() =>
-                setAssetTypes(
-                  t.value === "all"
-                    ? []
-                    : assetTypes.includes(t.value as AssetType)
-                      ? assetTypes.filter((x) => x !== t.value)
-                      : [...assetTypes, t.value as AssetType],
-                )
-              }
-            >
-              {t.label}
-            </Badge>
-          );
-        })}
-      </div>
-
-      {availableTags.length > 0 && (
-        <TagFilter
-          availableTags={availableTags}
-          selected={tags}
-          onChange={setTags}
-          mode={tagsMode}
-          onModeChange={setTagsMode}
+      <div className="space-y-3">
+        <DamLibraryHeader
+          filters={filters}
+          canUpload={can(["owner", "admin", "designer"])}
+          onOpenUpload={() => setUploadOpen(true)}
+          onOpenActivity={() => setActivityOpen(true)}
+          onOpenBatchOcr={() => setBatchOcrOpen(true)}
+          onOpenReset={() => setResetOpen(true)}
+          quickPreview={quickPreview}
+          assets={assets}
+          clients={clients}
+          total={total}
+          ocrFilteredOut={0}
+          debouncedSearch={debouncedSearch}
+          organizationId={currentOrgId}
         />
-      )}
+
+        <div className="flex flex-wrap gap-3 items-center">
+          <div className="flex-1 min-w-[240px]">
+            <Input
+              aria-label="Buscar arquivo"
+              placeholder="Buscar por nome ou conteúdo…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <Toggle
+              pressed={includeArchived}
+              onPressedChange={setIncludeArchived}
+              size="sm"
+              variant="outline"
+            >
+              {includeArchived ? (
+                <ArchiveRestore className="w-4 h-4 " />
+              ) : (
+                <Archive className="w-4 h-4 " />
+              )}
+              Arquivados
+            </Toggle>
+            <ToggleGroup
+              type="single"
+              value={viewMode}
+              onValueChange={(v) => v && setViewMode(v as "grid" | "list")}
+              size="sm"
+            >
+              <ToggleGroupItem value="grid" aria-label="Ver em grade" title="Ver em grade">
+                <LayoutGrid className="w-4 h-4 shrink-0" />
+              </ToggleGroupItem>
+              <ToggleGroupItem value="list" aria-label="Ver em lista" title="Ver em lista">
+                <List className="w-4 h-4 shrink-0" />
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Filtrar por tipo"
+          className="flex flex-wrap items-center gap-2"
+        >
+          {TYPES.map((t) => {
+            const active =
+              t.value === "all"
+                ? assetTypes.length === 0
+                : assetTypes.includes(t.value as AssetType);
+            return (
+              <FilterChip
+                key={t.value}
+                active={active}
+                onClick={() =>
+                  setAssetTypes(
+                    t.value === "all"
+                      ? []
+                      : assetTypes.includes(t.value as AssetType)
+                        ? assetTypes.filter((x) => x !== t.value)
+                        : [...assetTypes, t.value as AssetType],
+                  )
+                }
+              >
+                {t.label}
+              </FilterChip>
+            );
+          })}
+          {availableTags.length > 0 && (
+            <TagFilter
+              availableTags={availableTags}
+              selected={tags}
+              onChange={setTags}
+              mode={tagsMode}
+              onModeChange={setTagsMode}
+            />
+          )}
+        </div>
+      </div>
 
       <ActiveFiltersBar
         search={
@@ -257,14 +284,35 @@ export default function DamLibraryPage() {
 
       {(isLoading && displayedAssets.length === 0) || isPaginating ? (
         <AssetGridSkeleton viewMode={viewMode} count={pageSize} />
+      ) : isError && displayedAssets.length === 0 ? (
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar os arquivos"
+          onRetry={() => void refetch()}
+        />
       ) : displayedAssets.length === 0 ? (
-        <Card className="p-12 text-center text-muted-foreground">Nenhum asset encontrado</Card>
+        hasFilters ? (
+          <EmptyState
+            icon={Images}
+            title="Nenhum arquivo com esses filtros"
+            actionLabel="Limpar filtros"
+            onAction={resetFilters}
+          />
+        ) : (
+          <EmptyState
+            icon={Images}
+            title="A biblioteca está vazia"
+            description={canUpload ? "Envie a primeira arte, logo ou foto." : undefined}
+            actionLabel={canUpload ? "Enviar arquivo" : undefined}
+            onAction={() => setUploadOpen(true)}
+          />
+        )
       ) : (
         <div className={quickPreview.enabled ? "flex gap-4 items-start" : undefined}>
           <div className="flex-1 min-w-0 relative">
             {isFetching && !isLoading && !isPaginating && (
-              <div className="absolute inset-0 bg-background/50 z-10 flex items-center justify-center rounded-lg">
-                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+              <div className="absolute inset-0 bg-background/50 z-base flex items-center justify-center rounded-lg">
+                <Spinner size="lg" className="text-primary" />
               </div>
             )}
             {viewMode === "list" ? (
@@ -276,9 +324,15 @@ export default function DamLibraryPage() {
                 showSize={showSizeColumn}
               />
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
                 {displayedAssets.map((a) => (
-                  <AssetCard key={a.id} asset={a} onClick={() => setSelected(a)} />
+                  <AssetCard
+                    key={a.id}
+                    asset={a}
+                    onClick={() => setSelected(a)}
+                    onHover={() => quickPreview.setHoverAsset(a)}
+                    onHoverEnd={() => quickPreview.setHoverAsset(null)}
+                  />
                 ))}
               </div>
             )}
@@ -312,21 +366,15 @@ export default function DamLibraryPage() {
             onPageChange={setPage}
             pageSizeOptions={[24, 48, 96]}
             onPageSizeChange={setPageSize}
+            itemNoun="arquivo"
           />
-          <div className="w-full flex justify-end">
-            <JumpToPage currentPage={page} totalPages={totalPages} onJump={setPage} />
-          </div>
         </div>
       )}
 
       {hasMore && (
         <div className="flex justify-center pt-6">
           <Button variant="outline" onClick={() => setPage((p) => p + 1)} disabled={isFetching}>
-            {isFetching ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-            ) : (
-              <ChevronDown className="w-4 h-4 mr-2" />
-            )}
+            <ChevronDown className="w-4 h-4 " />
             Carregar mais
           </Button>
         </div>

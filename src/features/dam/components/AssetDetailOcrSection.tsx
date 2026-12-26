@@ -1,7 +1,16 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ScanText, Loader2, Eraser } from "lucide-react";
+import { ScanText, Eraser } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
+
+const OCR_STATUS_LABEL: Record<string, string> = {
+  none: "não extraído",
+  pending: "processando",
+  processing: "processando",
+  done: "extraído",
+  failed: "falhou",
+};
 
 interface Props {
   ocrText: string | null;
@@ -41,7 +50,7 @@ export function AssetDetailOcrSection({
     <div className="space-y-2 rounded-lg border border-border p-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-medium">
-          <ScanText className="w-4 h-4" />
+          <ScanText className="w-4 h-4 shrink-0" />
           Texto na imagem (OCR)
           <Badge
             variant={
@@ -51,9 +60,9 @@ export function AssetDetailOcrSection({
                   ? "destructive"
                   : "secondary"
             }
-            className="text-[10px] capitalize"
+            className="text-caption"
           >
-            {ocrStatus === "none" ? "não extraído" : ocrStatus}
+            {OCR_STATUS_LABEL[ocrStatus] ?? ocrStatus}
           </Badge>
         </div>
         {canEdit && (
@@ -67,11 +76,7 @@ export function AssetDetailOcrSection({
                 title="Limpar OCR (texto e status)"
                 aria-label="Limpar OCR"
               >
-                {ocrClearing ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Eraser className="w-4 h-4" />
-                )}
+                <Eraser className="w-4 h-4 shrink-0" />
               </Button>
             )}
             <Button
@@ -81,9 +86,9 @@ export function AssetDetailOcrSection({
               disabled={ocrLoading || ocrStatus === "pending" || ocrClearing}
             >
               {ocrLoading || ocrStatus === "pending" ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Spinner size="sm" />
               ) : (
-                <ScanText className="w-4 h-4 mr-2" />
+                <ScanText className="w-4 h-4 " />
               )}
               {ocrButtonLabel}
             </Button>
@@ -97,7 +102,7 @@ export function AssetDetailOcrSection({
           )}
           <Collapsible open={ocrOpen} onOpenChange={onOpenChange}>
             <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="sm" className="h-7 text-xs px-2">
+              <Button variant="ghost" size="xs">
                 {ocrOpen ? "Ocultar" : "Mostrar"} texto extraído ({ocrText.length} caracteres)
               </Button>
             </CollapsibleTrigger>
@@ -168,7 +173,7 @@ export function OcrSnippet({ text, query }: { text: string; query: string }) {
     (start > 0 ? "… " : "") + text.slice(start, end) + (end < text.length ? " …" : "");
   return (
     <div className="rounded bg-primary/5 border border-primary/20 p-2 text-xs leading-relaxed">
-      <div className="text-[10px] uppercase tracking-wide text-primary/80 mb-1">
+      <div className="text-caption uppercase tracking-wide text-primary mb-1">
         Trecho com correspondência
       </div>
       <div className="whitespace-pre-wrap break-words">{highlightTokens(snippet, query)}</div>

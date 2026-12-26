@@ -103,7 +103,10 @@ const OnboardingTour = () => {
 
     // Scroll target into view if needed
     if (rect.top < 0 || rect.bottom > window.innerHeight) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center",
+      });
     }
   }, [step, isActive, nextStep]);
 
@@ -142,7 +145,7 @@ const OnboardingTour = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[9998]"
+        className="fixed inset-0 z-tour"
         onClick={skipTour}
         style={{
           background: `radial-gradient(
@@ -157,14 +160,13 @@ const OnboardingTour = () => {
       {/* Spotlight ring */}
       <motion.div
         layoutId="tour-spotlight"
-        className="fixed z-[9998] rounded-xl border-2 border-primary/50 pointer-events-none"
+        className="fixed z-tour rounded-xl border-2 border-primary/50 pointer-events-none"
         style={{
           top: targetRect.top - 8,
           left: targetRect.left - 8,
           width: targetRect.width + 16,
           height: targetRect.height + 16,
         }}
-        transition={{ type: "spring", damping: 25, stiffness: 300 }}
       >
         <div className="absolute inset-0 rounded-xl animate-pulse-glow bg-primary/5" />
       </motion.div>
@@ -181,8 +183,7 @@ const OnboardingTour = () => {
           }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ type: "spring", damping: 25, stiffness: 350 }}
-          className="fixed z-[9999] bg-card border border-border rounded-xl shadow-elevated p-0 overflow-hidden"
+          className="fixed z-tour bg-card border border-border rounded-xl shadow-elevated p-0 overflow-hidden"
           style={{
             top: pos.top,
             left: pos.left,
@@ -207,25 +208,21 @@ const OnboardingTour = () => {
             {/* Header */}
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                  <MapPin className="w-3.5 h-3.5 text-primary" />
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                  <MapPin className="w-4.5 h-4.5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-display font-bold text-foreground leading-tight">
+                  <h3 className="text-section font-semibold text-foreground leading-tight">
                     {step.title}
                   </h3>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-caption leading-[18px] text-muted-foreground">
                     Passo {currentStep + 1} de {totalSteps}
                   </p>
                 </div>
               </div>
-              <button
-                onClick={skipTour}
-                className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                aria-label="Fechar tour"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <Button variant="ghost" size="icon-sm" onClick={skipTour} aria-label="Fechar tour">
+                <X className="w-4 h-4 shrink-0" />
+              </Button>
             </div>
 
             {/* Description */}
@@ -235,34 +232,35 @@ const OnboardingTour = () => {
 
             {/* Actions */}
             <div className="flex items-center justify-between pl-9">
-              <button
+              <Button
+                variant="link"
                 onClick={skipTour}
-                className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                className="h-auto p-0 text-xs text-muted-foreground"
               >
                 Pular tour
-              </button>
+              </Button>
 
               <div className="flex items-center gap-2">
                 {!isFirst && (
-                  <Button variant="ghost" size="sm" onClick={prevStep} className="h-8 px-2 text-xs">
-                    <ArrowLeft className="w-3.5 h-3.5 mr-1" />
+                  <Button variant="ghost" size="xs" onClick={prevStep}>
+                    <ArrowLeft className="w-4.5 h-4.5 " />
                     Anterior
                   </Button>
                 )}
                 <Button
-                  size="sm"
+                  size="xs"
                   onClick={nextStep}
-                  className="h-8 px-3 text-xs bg-gradient-primary text-primary-foreground hover:opacity-90"
+                  className="bg-gradient-primary text-primary-foreground hover:opacity-90"
                 >
                   {isLast ? (
                     <>
-                      <Sparkles className="w-3.5 h-3.5 mr-1" />
+                      <Sparkles className="w-4.5 h-4.5 " />
                       Concluir
                     </>
                   ) : (
                     <>
                       Próximo
-                      <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                      <ArrowRight className="w-4.5 h-4.5 " />
                     </>
                   )}
                 </Button>
@@ -270,11 +268,11 @@ const OnboardingTour = () => {
             </div>
 
             {/* Step dots */}
-            <div className="flex items-center justify-center gap-1.5 mt-3 pt-3 border-t border-border">
+            <div className="flex items-center justify-center gap-2 mt-3 pt-3 border-t border-border">
               {Array.from({ length: totalSteps }).map((_, i) => (
                 <div
                   key={i}
-                  className={`w-1.5 h-1.5 rounded-full transition-all ${
+                  className={`w-1.5 h-1.5 rounded-full transition-colors ${
                     i === currentStep
                       ? "w-4 bg-primary"
                       : i < currentStep

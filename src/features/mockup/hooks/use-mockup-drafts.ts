@@ -45,7 +45,12 @@ export function useMockupDrafts() {
   const qc = useQueryClient();
   const key = ["mockup-drafts", user?.id, currentOrgId];
 
-  const { data: drafts = [], isLoading } = useQuery({
+  const {
+    data: drafts = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: key,
     queryFn: async () => {
       if (!user) return [];
@@ -177,6 +182,8 @@ export function useMockupDrafts() {
   return {
     drafts,
     isLoading,
+    isError,
+    refetch,
     saveDraft,
     deleteDraft,
     setTemplate,

@@ -34,9 +34,9 @@ export function ClientSelector({
     <div className={className}>
       <label
         htmlFor="mockup-editor-client-selector"
-        className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider mb-1.5 flex items-center gap-1"
+        className="text-caption text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1"
       >
-        <Users className="h-3 w-3" aria-hidden="true" />
+        <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
         Cliente
       </label>
       <Select
@@ -46,14 +46,14 @@ export function ClientSelector({
       >
         <SelectTrigger
           id="mockup-editor-client-selector"
-          className="h-8 text-xs"
+          className="h-9"
           aria-label="Selecionar cliente para recomendações"
         >
           <SelectValue placeholder={isLoading ? "Carregando…" : "Sem cliente"} />
         </SelectTrigger>
         <SelectContent>
           <SelectItem value={NONE_VALUE} className="text-xs">
-            Sem cliente (usar padrão da organização)
+            Padrão da organização
           </SelectItem>
           {clients.map((c) => (
             <SelectItem key={c.id} value={c.id} className="text-xs">
@@ -63,7 +63,7 @@ export function ClientSelector({
           ))}
         </SelectContent>
       </Select>
-      <p className="text-[10px] text-muted-foreground/70 mt-1">
+      <p className="text-caption leading-[18px] text-muted-foreground mt-1">
         Determina qual padrão histórico é recomendado.
       </p>
     </div>

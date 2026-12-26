@@ -5,6 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -16,10 +24,12 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, Wrench, AlertCircle, Play, Zap } from "lucide-react";
+import { Wrench, AlertCircle, Play, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface VacuumItem {
   schema: string;
@@ -85,8 +95,8 @@ export function VacuumHealthPanel() {
       const dur = data?.result?.duration_ms;
       toast.success(`VACUUM ${mode} em ${table} concluído${dur ? ` (${dur}ms)` : ""}`);
       qc.invalidateQueries({ queryKey: ["admin-maintenance", "vacuum_health"] });
-    } catch (e) {
-      toast.error(`Falha em VACUUM ${mode}: ${(e as Error).message}`);
+    } catch (err) {
+      toast.error(mensagemErro(err, "rodar a manutenção do banco"));
     } finally {
       setRunning(null);
     }
@@ -100,8 +110,8 @@ export function VacuumHealthPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Wrench className="h-4 w-4" />
-          Saúde de vacuum/analyze
+          <Wrench className="h-4 w-4 shrink-0" />
+          Saúde da limpeza automática do banco
           {items.length > 0 && (
             <>
               <Badge variant="destructive" className="ml-2">
@@ -115,13 +125,13 @@ export function VacuumHealthPanel() {
       <CardContent>
         {query.isLoading && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando saúde do autovacuum…
+            <Spinner size="sm" /> Carregando saúde da limpeza automática…
           </div>
         )}
 
         {query.isError && (
           <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
+            <AlertCircle className="h-4 w-4 shrink-0" />
             <AlertTitle>Falha ao carregar</AlertTitle>
             <AlertDescription>
               {(query.error as Error)?.message ?? "Erro desconhecido"}
@@ -131,39 +141,43 @@ export function VacuumHealthPanel() {
 
         {items.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead className="text-muted-foreground">
-                <tr className="text-left border-b">
-                  <th className="py-2 pr-3">Tabela</th>
-                  <th className="py-2 pr-3">Tamanho</th>
-                  <th className="py-2 pr-3">Vivos / Mortos</th>
-                  <th className="py-2 pr-3">% mortos</th>
-                  <th className="py-2 pr-3">Último vacuum</th>
-                  <th className="py-2 pr-3">Último analyze</th>
-                  <th className="py-2 pr-3">Status</th>
-                  <th className="py-2 pr-3">Ações</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table className="text-xs" containerClassName="max-h-none">
+              <TableHeader>
+                <TableRow className="text-left border-b">
+                  <TableHead className="py-2 pr-3">Tabela</TableHead>
+                  <TableHead className="py-2 pr-3">Tamanho</TableHead>
+                  <TableHead className="py-2 pr-3">Vivos / Mortos</TableHead>
+                  <TableHead className="py-2 pr-3">% mortos</TableHead>
+                  <TableHead className="py-2 pr-3">Último vacuum</TableHead>
+                  <TableHead className="py-2 pr-3">Último analyze</TableHead>
+                  <TableHead className="py-2 pr-3">Status</TableHead>
+                  <TableHead className="py-2 pr-3">Ações</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {items.slice(0, 20).map((i) => {
                   const busy = running?.startsWith(`${i.table_name}:`);
                   return (
-                    <tr key={i.table_name} className="border-b last:border-0">
-                      <td className="py-2 pr-3 font-mono">{i.table_name}</td>
-                      <td className="py-2 pr-3">{i.total_pretty}</td>
-                      <td className="py-2 pr-3">
+                    <TableRow key={i.table_name} className="border-b last:border-0">
+                      <TableCell className="py-2 pr-3 font-mono">{i.table_name}</TableCell>
+                      <TableCell className="py-2 pr-3">{i.total_pretty}</TableCell>
+                      <TableCell className="py-2 pr-3">
                         {i.live_tuples.toLocaleString("pt-BR")} /{" "}
                         <span className={i.dead_tuples > 1000 ? "text-destructive" : ""}>
                           {i.dead_tuples.toLocaleString("pt-BR")}
                         </span>
-                      </td>
-                      <td className="py-2 pr-3">{i.dead_ratio}%</td>
-                      <td className="py-2 pr-3">{fmtDate(i.last_autovacuum ?? i.last_vacuum)}</td>
-                      <td className="py-2 pr-3">{fmtDate(i.last_autoanalyze ?? i.last_analyze)}</td>
-                      <td className="py-2 pr-3">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">{i.dead_ratio}%</TableCell>
+                      <TableCell className="py-2 pr-3">
+                        {fmtDate(i.last_autovacuum ?? i.last_vacuum)}
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">
+                        {fmtDate(i.last_autoanalyze ?? i.last_analyze)}
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">
                         <Badge variant={statusVariant(i.status)}>{i.status}</Badge>
-                      </td>
-                      <td className="py-2 pr-3">
+                      </TableCell>
+                      <TableCell className="py-2 pr-3">
                         <div className="flex items-center gap-1">
                           <Button
                             size="sm"
@@ -173,9 +187,9 @@ export function VacuumHealthPanel() {
                             title="VACUUM padrão"
                           >
                             {busy && running === `${i.table_name}:standard` ? (
-                              <Loader2 className="h-3 w-3 animate-spin" />
+                              <Spinner size="sm" />
                             ) : (
-                              <Play className="h-3 w-3" />
+                              <Play className="h-4 w-4 shrink-0" />
                             )}
                           </Button>
                           <Button
@@ -193,9 +207,10 @@ export function VacuumHealthPanel() {
                                 size="sm"
                                 variant="destructive"
                                 disabled={busy}
+                                aria-label={`VACUUM FULL em ${i.table_name}`}
                                 title="VACUUM FULL (bloqueia a tabela)"
                               >
-                                <Zap className="h-3 w-3" />
+                                <Zap className="h-4 w-4 shrink-0" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
@@ -209,19 +224,22 @@ export function VacuumHealthPanel() {
                               </AlertDialogHeader>
                               <AlertDialogFooter>
                                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                <AlertDialogAction onClick={() => runVacuum(i.table_name, "full")}>
+                                <AlertDialogAction
+                                  variant="destructive"
+                                  onClick={() => runVacuum(i.table_name, "full")}
+                                >
                                   Executar VACUUM FULL
                                 </AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>
                           </AlertDialog>
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         )}
       </CardContent>

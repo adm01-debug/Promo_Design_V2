@@ -10,6 +10,7 @@ import {
 import { clampPages } from "../lib/pdf-pages";
 import { usePdfPageMemory } from "./use-pdf-page-memory";
 import type { UploadPhase } from "./use-asset-upload";
+import { plural } from "@/lib/plural";
 
 export interface FileEntry {
   id: string;
@@ -57,7 +58,7 @@ export function useAssetUploadEntries(isVersionMode: boolean, maxFiles: number, 
       }
       const slotsLeft = (isVersionMode ? 1 : maxFiles) - entries.length;
       if (slotsLeft <= 0) {
-        toast.error(`Máximo de ${isVersionMode ? 1 : maxFiles} arquivo(s)`);
+        toast.error(`Máximo de ${plural(isVersionMode ? 1 : maxFiles, "arquivo", "arquivos")}`);
         return;
       }
 

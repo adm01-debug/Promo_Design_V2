@@ -122,6 +122,16 @@ jobs:
           echo "Running Deno tests: ${test_files[*]}"
           deno test --allow-net --allow-env --allow-read "${test_files[@]}"
 
+      # O ledger e a lista fechada das migrations: pega arquivo novo que
+      # ninguem registrou, carimbo impossivel ou no futuro (o que faz o
+      # `db push` pular a migration), corpo vazio e migration ja aplicada
+      # que teve o conteudo reescrito. A data do commit vai explicita porque
+      # o checkout da CI nao tem historico git para o script consultar.
+      - name: Migrations
+        id: migrations
+        continue-on-error: true
+        run: node scripts/check-migrations.mjs --ledger supabase/migrations/ledger.json --data-commit "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
       - name: Resumo dos gates
         if: always()
         run: |
@@ -132,6 +142,7 @@ jobs:
           echo "build     : ${{ steps.build.outcome }}"
           echo "deno      : ${{ steps.deno.outcome }}"
           echo "orfaos    : ${{ steps.orfaos.outcome }}"
+          echo "migrations: ${{ steps.migrations.outcome }}"
           failed=0
           for outcome in \
             "${{ steps.typecheck.outcome }}" \
@@ -140,7 +151,8 @@ jobs:
             "${{ steps.test.outcome }}" \
             "${{ steps.build.outcome }}" \
             "${{ steps.deno.outcome }}" \
-            "${{ steps.orfaos.outcome }}"; do
+            "${{ steps.orfaos.outcome }}" \
+            "${{ steps.migrations.outcome }}"; do
             [ "$outcome" = "success" ] || failed=1
           done
           if [ "$failed" -ne 0 ]; then

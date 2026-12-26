@@ -4,7 +4,6 @@ import {
   Download,
   FileSpreadsheet,
   FileText,
-  Loader2,
   Database,
   AlertTriangle,
   Settings2,
@@ -54,6 +53,7 @@ import {
   MAX_EXPORT_ROWS,
 } from "../lib/fetch-all-filtered-assets";
 import { format } from "date-fns";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface Props {
   assets: Asset[];
@@ -254,8 +254,8 @@ export function LibraryExportMenu({
         columns: pdfCols,
       });
       toast.success(`PDF exportado (${count} assets)`);
-    } catch (e) {
-      toast.error(`Falha ao gerar PDF: ${e instanceof Error ? e.message : "erro"}`);
+    } catch (err) {
+      toast.error(mensagemErro(err, "gerar o PDF"));
     } finally {
       setBusy(false);
     }
@@ -327,8 +327,8 @@ export function LibraryExportMenu({
         ? `Exportação parcial: ${all.length.toLocaleString("pt-BR")} de ${totalReported.toLocaleString("pt-BR")} (limite ${MAX_EXPORT_ROWS.toLocaleString("pt-BR")}).`
         : `Exportados ${all.length.toLocaleString("pt-BR")} assets.`;
       toast.success(msg, { id: toastId });
-    } catch (e) {
-      toast.error(`Falha ao exportar: ${e instanceof Error ? e.message : "erro"}`, { id: toastId });
+    } catch (err) {
+      toast.error(mensagemErro(err, "exportar a biblioteca"));
     } finally {
       setBusy(false);
       setProgress(null);
@@ -384,7 +384,7 @@ export function LibraryExportMenu({
         <Button
           variant="outline"
           size="sm"
-          className="gap-1.5 mr-1"
+          className="gap-2 mr-1"
           disabled={busy}
           onClick={() => {
             void repeatExport(history[0]);
@@ -392,14 +392,14 @@ export function LibraryExportMenu({
           title={`Repetir: ${history[0].label} (${formatRelative(history[0].at)})`}
           aria-label={`Repetir última exportação: ${history[0].label}`}
         >
-          <Repeat2 className="w-4 h-4" />
+          <Repeat2 className="w-4 h-4 shrink-0" />
           Repetir {history[0].kind.toUpperCase()}
         </Button>
       )}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm" className="gap-1.5" disabled={busy}>
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+          <Button variant="outline" size="sm" className="gap-2" disabled={busy} loading={busy}>
+            <Download className="w-4 h-4 shrink-0" />
             {busy && progress
               ? `Exportando ${progress.loaded.toLocaleString("pt-BR")}/${progress.total.toLocaleString("pt-BR")}`
               : "Exportar"}
@@ -408,8 +408,8 @@ export function LibraryExportMenu({
         <DropdownMenuContent align="end" className="w-72">
           {history.length > 0 && (
             <>
-              <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
-                <History className="w-3 h-3" />
+              <DropdownMenuLabel className="text-xs flex items-center gap-2">
+                <History className="w-4 h-4 shrink-0" />
                 Histórico recente
               </DropdownMenuLabel>
               {history.map((h) => (
@@ -421,15 +421,15 @@ export function LibraryExportMenu({
                   disabled={busy}
                   title={`Repetir ${h.label}`}
                 >
-                  <Repeat2 className="w-4 h-4" />
+                  <Repeat2 className="w-4 h-4 shrink-0" />
                   <span className="flex-1 truncate">{h.label}</span>
-                  <span className="text-[10px] text-muted-foreground tabular-nums">
+                  <span className="text-caption text-muted-foreground tabular-nums">
                     {formatRelative(h.at)}
                   </span>
                 </DropdownMenuItem>
               ))}
               <DropdownMenuItem onClick={clearHistory} className="text-xs text-muted-foreground">
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-4.5 h-4.5" />
                 Limpar histórico
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -437,18 +437,18 @@ export function LibraryExportMenu({
           )}
           <DropdownMenuLabel className="text-xs">Página atual</DropdownMenuLabel>
           <DropdownMenuItem onClick={handleCsv} disabled={disabled || busy}>
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span className="flex-1">CSV (planilha)</span>
             <span className="text-xs text-muted-foreground">{count}</span>
           </DropdownMenuItem>
           <DropdownMenuItem onClick={handlePdf} disabled={disabled || busy}>
-            <FileText className="w-4 h-4" />
+            <FileText className="w-4 h-4 shrink-0" />
             <span className="flex-1">PDF (relatório)</span>
             <span className="text-xs text-muted-foreground">{count}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
-            <Settings2 className="w-3 h-3" />
+          <DropdownMenuLabel className="text-xs flex items-center gap-2">
+            <Settings2 className="w-4 h-4 shrink-0" />
             Colunas
           </DropdownMenuLabel>
           <DropdownMenuItem
@@ -457,9 +457,9 @@ export function LibraryExportMenu({
               setCsvDialogOpen(true);
             }}
           >
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span className="flex-1">Colunas do CSV</span>
-            <span className="text-[10px] text-muted-foreground tabular-nums">
+            <span className="text-caption text-muted-foreground tabular-nums">
               {csvCols.length}/{csvAllIds.length}
             </span>
           </DropdownMenuItem>
@@ -469,34 +469,34 @@ export function LibraryExportMenu({
               setPdfDialogOpen(true);
             }}
           >
-            <FileText className="w-4 h-4" />
+            <FileText className="w-4 h-4 shrink-0" />
             <span className="flex-1">Colunas do PDF</span>
-            <span className="text-[10px] text-muted-foreground tabular-nums">
+            <span className="text-caption text-muted-foreground tabular-nums">
               {pdfCols.length}/{pdfAllIds.length}
             </span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
-            <Database className="w-3 h-3" />
+          <DropdownMenuLabel className="text-xs flex items-center gap-2">
+            <Database className="w-4 h-4 shrink-0" />
             Todos os filtrados
           </DropdownMenuLabel>
           <DropdownMenuItem onClick={() => triggerAllExport("csv")} disabled={allDisabled || busy}>
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span className="flex-1">CSV — todos</span>
             <span className="text-xs text-muted-foreground">{total.toLocaleString("pt-BR")}</span>
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => triggerAllExport("pdf")} disabled={allDisabled || busy}>
-            <FileText className="w-4 h-4" />
+            <FileText className="w-4 h-4 shrink-0" />
             <span className="flex-1">PDF — todos</span>
             <span className="text-xs text-muted-foreground">{total.toLocaleString("pt-BR")}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <div className="px-2 py-1.5 text-[11px] text-muted-foreground space-y-1">
+          <div className="px-2 py-1 text-caption text-muted-foreground space-y-1">
             <div>"Página atual" exporta apenas o que está visível.</div>
             <div>"Todos os filtrados" busca todas as páginas.</div>
             {willTruncate && (
-              <div className="flex items-start gap-1 text-amber-600 dark:text-amber-500">
-                <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+              <div className="flex items-start gap-1 text-warning">
+                <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>
                   Limite de {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} linhas — refine os filtros
                   para incluir tudo.
@@ -550,7 +550,7 @@ export function LibraryExportMenu({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-500" />
+              <AlertTriangle className="w-4 h-4 text-warning" />
               Exportar {Math.min(total, MAX_EXPORT_ROWS).toLocaleString("pt-BR")} assets em{" "}
               {confirmAll?.kind.toUpperCase()}?
             </AlertDialogTitle>
@@ -565,7 +565,7 @@ export function LibraryExportMenu({
                   arquivo. Mantenha esta aba aberta até concluir.
                 </p>
                 {willTruncate && (
-                  <p className="text-amber-600 dark:text-amber-500">
+                  <p className="text-warning">
                     Aviso: o resultado tem mais de {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} linhas.
                     Apenas as primeiras {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} serão incluídas
                     (ordenadas: mais recentes primeiro). Refine os filtros para uma exportação

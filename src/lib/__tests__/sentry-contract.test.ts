@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
 import * as Sentry from "@sentry/react";
+import { opcoesDePrivacidade } from "@/lib/sentryPrivacidade";
 
 // Guarda de compatibilidade do SDK de observabilidade: os simbolos que
 // `src/main.tsx` e `src/lib/error-logger.ts` usam precisam existir e se
@@ -11,9 +12,8 @@ describe("@sentry/react contrato de runtime", () => {
 
   it("expõe as integrações usadas no Sentry.init do app", () => {
     expect(typeof Sentry.browserTracingIntegration).toBe("function");
-    expect(typeof Sentry.replayIntegration).toBe("function");
-    const integrations = [Sentry.browserTracingIntegration(), Sentry.replayIntegration()];
-    expect(integrations).toHaveLength(2);
+    const integrations = [Sentry.browserTracingIntegration()];
+    expect(integrations).toHaveLength(1);
     for (const integration of integrations) {
       expect(integration).toBeTruthy();
       expect(typeof integration.name).toBe("string");
@@ -24,11 +24,10 @@ describe("@sentry/react contrato de runtime", () => {
   it("inicializa com as opções do app e aceita captura de exceção", () => {
     Sentry.init({
       dsn: "https://public@o0.ingest.sentry.io/1",
-      integrations: [Sentry.browserTracingIntegration(), Sentry.replayIntegration()],
+      integrations: [Sentry.browserTracingIntegration()],
       tracesSampleRate: 1.0,
-      replaysSessionSampleRate: 0.1,
-      replaysOnErrorSampleRate: 1.0,
       environment: "test",
+      ...opcoesDePrivacidade(),
     });
 
     const client = Sentry.getClient();
@@ -47,5 +46,49 @@ describe("@sentry/react contrato de runtime", () => {
     expect(typeof Sentry.captureException).toBe("function");
     expect(() => Sentry.setTag("teste", "sentry-v11")).not.toThrow();
     expect(() => Sentry.captureException(new Error("x"))).not.toThrow();
+  });
+
+  it("o que chega ao transporte não leva dado de pessoa nem gravação de tela", async () => {
+    const enviados: string[] = [];
+    window.history.pushState({}, "", "/mockup/approve/tokendolink123?q=maria");
+    Sentry.init({
+      dsn: "https://public@o0.ingest.sentry.io/1",
+      integrations: [Sentry.browserTracingIntegration()],
+      tracesSampleRate: 1.0,
+      environment: "test",
+      ...opcoesDePrivacidade(),
+      transport: () => ({
+        send: async (envelope) => {
+          enviados.push(JSON.stringify(envelope));
+          return {};
+        },
+        flush: async () => true,
+      }),
+    });
+    Sentry.setUser({ id: "u1", email: "ana@cliente.com.br" });
+    console.log("cadastro de Maria Silva");
+    await fetch("data:text/plain,ok?nome=maria").catch(() => undefined);
+    Sentry.startSpan({ name: "GET /rest/v1/t?nome=maria", op: "http.client" }, () => undefined);
+    Sentry.captureException(new Error("falha de ana@cliente.com.br cpf 123.456.789-09"), {
+      extra: { url: window.location.href, token: "segredo-do-convite" },
+    });
+    Sentry.getActiveSpan()?.end();
+    await Sentry.flush(2000);
+
+    const tudo = enviados.join("\n");
+    expect(tudo).toContain("falha de [email] cpf [cpf]");
+    expect(tudo).toContain('"type":"span"');
+    for (const proibido of [
+      "ana@cliente.com.br",
+      "123.456.789-09",
+      "maria",
+      "Maria",
+      "tokendolink123",
+      "segredo-do-convite",
+      "replay_event",
+      "user.email",
+    ]) {
+      expect(tudo).not.toContain(proibido);
+    }
   });
 });

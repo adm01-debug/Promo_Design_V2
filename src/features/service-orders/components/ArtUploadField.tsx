@@ -1,9 +1,9 @@
 import { useRef } from "react";
-import { Upload, X, FileImage, Loader2, Library } from "lucide-react";
+import { Upload, X, FileImage, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { UPLOAD_TOO_LARGE_MESSAGE, exceedsUploadLimit } from "@/lib/upload-limits";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ArtUploadFieldProps {
   artFile: string;
@@ -55,23 +55,19 @@ const ArtUploadField = ({
   };
 
   return (
-    <div className="col-span-2">
+    <div className="md:col-span-2">
       <div className="flex items-center justify-between mb-2">
-        <Label className="text-xs text-muted-foreground">Arquivo da Arte</Label>
+        <p className="text-xs text-muted-foreground">Arquivo da Arte</p>
         {onPickFromDam && !artFileDataUrl && !artFile && (
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-7 text-xs gap-1.5"
-            onClick={onPickFromDam}
-          >
-            <Library className="w-3 h-3" /> Escolher do DAM
+          <Button variant="outline" size="xs" className="gap-2" onClick={onPickFromDam}>
+            <Library className="w-4 h-4 shrink-0" /> Escolher da biblioteca
           </Button>
         )}
       </div>
       <input
         ref={inputRef}
         type="file"
+        aria-label="Enviar arquivo de arte"
         accept="image/*,.ai,.pdf,.svg,.eps,.cdr"
         className="hidden"
         onChange={handleFileChange}
@@ -88,10 +84,10 @@ const ArtUploadField = ({
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-foreground truncate">{artFile}</p>
-              <p className="text-[10px] text-muted-foreground mt-1">
+              <p className="text-caption text-muted-foreground mt-1">
                 {showPreview
                   ? "Preview da arte carregada"
-                  : "Arte no Storage (preview indisponível)"}
+                  : "Arte guardada (pré-visualização indisponível)"}
               </p>
               <div className="flex gap-2 mt-3">
                 <Button
@@ -100,7 +96,7 @@ const ArtUploadField = ({
                   className="text-xs gap-1"
                   onClick={() => inputRef.current?.click()}
                 >
-                  <Upload className="w-3 h-3" /> Trocar
+                  <Upload className="w-4 h-4 shrink-0" /> Trocar
                 </Button>
                 <Button
                   variant="ghost"
@@ -108,7 +104,7 @@ const ArtUploadField = ({
                   className="text-xs gap-1 text-destructive"
                   onClick={onRemove}
                 >
-                  <X className="w-3 h-3" /> Remover
+                  <X className="w-4 h-4 shrink-0" /> Remover
                 </Button>
               </div>
             </div>
@@ -116,10 +112,10 @@ const ArtUploadField = ({
         </div>
       ) : artFile ? (
         <div className="rounded-lg border border-border bg-muted/30 p-3 flex items-center gap-3">
-          <FileImage className="w-8 h-8 text-muted-foreground shrink-0" />
+          <FileImage className="h-5 w-5 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-foreground truncate">{artFile}</p>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-caption text-muted-foreground">
               Arquivo sem preview (formato não-imagem)
             </p>
           </div>
@@ -129,25 +125,37 @@ const ArtUploadField = ({
             className="text-xs gap-1 text-destructive"
             onClick={onRemove}
           >
-            <X className="w-3 h-3" /> Remover
+            <X className="w-4 h-4 shrink-0" /> Remover
           </Button>
         </div>
       ) : uploading ? (
         <div className="rounded-lg border-2 border-dashed border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 text-primary animate-spin mb-2" />
-          <p className="text-sm text-muted-foreground">Enviando arte para a nuvem...</p>
+          <Spinner size="lg" className="text-primary mb-2" />
+          <p className="text-sm text-muted-foreground">Enviando arte para a nuvem…</p>
         </div>
       ) : (
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Escolher arte (Enter ou Espaço abre o seletor de arquivos)"
           onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
-          className="rounded-lg border-2 border-dashed border-border hover:border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center cursor-pointer transition-colors group"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              inputRef.current?.click();
+            }
+          }}
+          className="rounded-lg border-2 border-dashed border-border hover:border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center cursor-pointer transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <Upload className="w-8 h-8 text-muted-foreground/40 group-hover:text-primary/60 transition-colors mb-2" />
-          <p className="text-sm text-muted-foreground">Arraste a arte ou clique para selecionar</p>
-          <p className="text-[10px] text-muted-foreground/60 mt-1">
-            PNG, JPG, SVG, AI, PDF, EPS — upload na nuvem ☁️
+          <Upload className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors mb-2" />
+          <p className="text-sm text-muted-foreground">Arraste a arte ou selecione um arquivo</p>
+          <p className="text-caption leading-[18px] text-muted-foreground mt-1">
+            PNG, JPG, SVG, AI, PDF, EPS — envio direto para a nuvem
+          </p>
+          <p className="text-caption text-muted-foreground mt-2">
+            Pelo teclado: Tab até esta área e Enter — abre o seletor de arquivos.
           </p>
         </div>
       )}

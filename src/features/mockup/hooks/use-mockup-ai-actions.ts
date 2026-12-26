@@ -92,7 +92,7 @@ export function useMockupAIActions(opts: UseMockupAIActionsOptions) {
         toast.success("Fundo removido com IA!");
       }
     } catch (e: unknown) {
-      toast.error(await edgeErrorMessage(e, "Erro ao remover fundo. Tente novamente."));
+      toast.error(await edgeErrorMessage(e, "Não foi possível remover o fundo. Tente novamente."));
     } finally {
       setIsRemovingBg(false);
       if (abortControllerRef.current === controller) abortControllerRef.current = null;
@@ -149,7 +149,7 @@ export function useMockupAIActions(opts: UseMockupAIActionsOptions) {
 
       toast.info("Sugestão de IA recebida. Revise antes de aplicar.");
     } catch (e: unknown) {
-      toast.error(await edgeErrorMessage(e, "Erro na sugestão de IA. Tente novamente."));
+      toast.error(await edgeErrorMessage(e, "Não foi possível gerar a sugestão. Tente novamente."));
     } finally {
       setIsSuggestingPlacement(false);
       if (abortControllerRef.current === controller) abortControllerRef.current = null;

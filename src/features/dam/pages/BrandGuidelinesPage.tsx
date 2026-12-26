@@ -6,31 +6,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  ArrowLeft,
   Plus,
   Trash2,
   Save,
   Sparkles,
   Download,
   Copy,
-  Loader2,
   History as HistoryIcon,
   Share2,
+  Check,
+  X,
 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronDown } from "lucide-react";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { useOrganizations } from "@/hooks/use-organization";
+import ErrorState from "@/components/ErrorState";
 import { useClients } from "@/features/clients/hooks/use-clients";
 import { useBrandGuidelines, type ColorEntry, type FontEntry } from "../hooks/use-brand-guidelines";
 import { createBrandShareLink } from "../lib/brand-share";
@@ -46,6 +38,7 @@ import { AssetThumbnail } from "../components/AssetThumbnail";
 import { AssetPicker } from "..";
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { BrandApplicationPreview } from "../components/BrandApplicationPreview";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { RuleChips } from "../components/RuleChips";
 import { generateBrandKitPdf } from "../lib/brand-kit-pdf";
 import { getAssetSignedUrl } from "../lib/asset-urls";
@@ -65,6 +58,9 @@ import {
   useMarkInferHistoryApplied,
   type InferHistoryRow,
 } from "../hooks/use-brand-guidelines-infer";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
+import { plural } from "@/lib/plural";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -81,8 +77,8 @@ function FontLivePreview({ name }: { name: string }) {
         Aa Bb Cc 0123 — {debounced}
       </span>
       {notFound && (
-        <span className="text-[10px] px-1.5 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/30">
-          ⚠ Fonte não encontrada no Google Fonts
+        <span className="px-2 .5 rounded bg-destructive/10 text-destructive border border-destructive/30">
+          Fonte não encontrada no Google Fonts
         </span>
       )}
     </div>
@@ -126,7 +122,7 @@ function ColorList({
     <TooltipProvider delayDuration={150}>
       <Card className="p-4">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold">{title}</h3>
+          <h2 className="font-semibold">{title}</h2>
           {editable && (
             <Button
               size="sm"
@@ -134,7 +130,7 @@ function ColorList({
               onClick={() => setList([...list, { name: "", hex: "#000000" }])}
               aria-label={`Adicionar cor em ${title}`}
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 shrink-0" />
             </Button>
           )}
         </div>
@@ -143,90 +139,92 @@ function ColorList({
             const valid = isValidHex(c.hex);
             const safeHex = valid ? c.hex : "#000000";
             const w = wcagBoth(safeHex);
-            const variant =
-              w.vsWhite === "FAIL" ? "destructive" : w.vsWhite === "AAA" ? "default" : "secondary";
             return (
-              <div key={i} className="flex items-center gap-2">
-                <input
-                  type="color"
-                  value={safeHex}
-                  disabled={!editable}
-                  aria-label={`Selecionar cor ${c.name || c.hex.toUpperCase()}`}
-                  onChange={(e) => {
-                    const next = [...list];
-                    next[i] = { ...c, hex: e.target.value.toUpperCase() };
-                    setList(next);
-                  }}
-                  className="w-10 h-10 rounded border border-border cursor-pointer"
-                />
-                <Input
-                  value={c.name}
-                  disabled={!editable}
-                  aria-label={`Nome da cor ${i + 1} em ${title}`}
-                  placeholder="Nome (ex: Marca primária)"
-                  onChange={(e) => {
-                    const next = [...list];
-                    next[i] = { ...c, name: e.target.value };
-                    setList(next);
-                  }}
-                />
-                <Input
-                  value={c.hex}
-                  disabled={!editable}
-                  aria-invalid={!valid}
-                  aria-label={`HEX da cor ${c.name || `#${i + 1}`} em ${title}`}
-                  className={cn(
-                    "w-28 font-mono uppercase",
-                    !valid && "border-destructive focus-visible:ring-destructive",
-                  )}
-                  placeholder="#RRGGBB"
-                  maxLength={7}
-                  onChange={(e) => updateHex(i, e.target.value)}
-                  onBlur={() => commitHex(i)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      commitHex(i);
-                    }
-                  }}
-                />
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Badge
-                      variant={variant}
-                      className="font-mono text-[9px] px-1.5 py-0 cursor-help shrink-0"
-                    >
-                      {valid ? w.vsWhite : "—"}
-                    </Badge>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    {valid
-                      ? `Contraste vs branco ${w.ratioWhite.toFixed(2)}:1 · vs preto ${w.ratioBlack.toFixed(2)}:1`
-                      : "HEX inválido — corrija para ver o contraste"}
-                  </TooltipContent>
-                </Tooltip>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  type="button"
-                  onClick={() => copyHex(c.hex)}
-                  title={`Copiar ${c.hex.toUpperCase()}`}
-                  aria-label={`Copiar HEX ${c.hex.toUpperCase()}${c.name ? ` (${c.name})` : ""}`}
-                >
-                  <Copy className="w-4 h-4" />
-                </Button>
-                {editable && (
+              <div key={i} className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={safeHex}
+                    disabled={!editable}
+                    aria-label={`Selecionar cor ${c.name || c.hex.toUpperCase()}`}
+                    onChange={(e) => {
+                      const next = [...list];
+                      next[i] = { ...c, hex: e.target.value.toUpperCase() };
+                      setList(next);
+                    }}
+                    className="w-10 h-10 rounded border border-border cursor-pointer shrink-0"
+                  />
+                  <Input
+                    value={c.name}
+                    disabled={!editable}
+                    aria-label={`Nome da cor ${i + 1} em ${title}`}
+                    placeholder="Nome (ex: Marca primária)"
+                    onChange={(e) => {
+                      const next = [...list];
+                      next[i] = { ...c, name: e.target.value };
+                      setList(next);
+                    }}
+                  />
+                  <Input
+                    value={c.hex}
+                    disabled={!editable}
+                    aria-invalid={!valid}
+                    aria-label={`HEX da cor ${c.name || `#${i + 1}`} em ${title}`}
+                    className={cn(
+                      "w-28 font-mono uppercase",
+                      !valid && "border-destructive focus-visible:ring-destructive",
+                    )}
+                    placeholder="#RRGGBB"
+                    maxLength={7}
+                    onChange={(e) => updateHex(i, e.target.value)}
+                    onBlur={() => commitHex(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        commitHex(i);
+                      }
+                    }}
+                  />
                   <Button
                     size="icon"
                     variant="ghost"
                     type="button"
-                    onClick={() => setList(list.filter((_, idx) => idx !== i))}
-                    aria-label={`Remover cor ${c.name || c.hex.toUpperCase()}`}
-                    title="Remover cor"
+                    onClick={() => copyHex(c.hex)}
+                    title={`Copiar ${c.hex.toUpperCase()}`}
+                    aria-label={`Copiar HEX ${c.hex.toUpperCase()}${c.name ? ` (${c.name})` : ""}`}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Copy className="w-4 h-4 shrink-0" />
                   </Button>
-                )}
+                  {editable && (
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      type="button"
+                      onClick={() => setList(list.filter((_, idx) => idx !== i))}
+                      aria-label={`Remover cor ${c.name || c.hex.toUpperCase()}`}
+                      title="Remover cor"
+                    >
+                      <Trash2 className="w-4 h-4 shrink-0" />
+                    </Button>
+                  )}
+                </div>
+                <p className="flex items-center gap-1 pl-12 text-xs text-muted-foreground">
+                  {valid ? (
+                    w.ratioWhite >= 4.5 ? (
+                      <>
+                        <Check className="w-4 h-4 text-success-text" aria-hidden="true" />
+                        Texto branco: lê bem
+                      </>
+                    ) : (
+                      <>
+                        <X className="w-4 h-4 text-destructive" aria-hidden="true" />
+                        Texto branco: não lê
+                      </>
+                    )
+                  ) : (
+                    <>Cor inválida</>
+                  )}
+                </p>
               </div>
             );
           })}
@@ -243,10 +241,17 @@ export default function BrandGuidelinesPage() {
   const { clientId } = useParams<{ clientId: string }>();
   const { currentOrgId, can } = useOrganizations();
   const { clients } = useClients(currentOrgId);
-  const { guidelines, isLoading, upsert } = useBrandGuidelines(currentOrgId, clientId ?? null);
+  const {
+    guidelines,
+    isLoading,
+    upsert,
+    isError: guidelinesError,
+    refetch: refetchGuidelines,
+  } = useBrandGuidelines(currentOrgId, clientId ?? null);
   const { assets } = useAssets(currentOrgId, { clientId, assetType: "logo" });
 
   const client = clients.find((c) => c.id === clientId) ?? null;
+  usePageTitle(client ? `Guia da marca: ${client.name}` : clientId ? null : "Guia da marca");
 
   const [primary, setPrimary] = useState<ColorEntry[]>([]);
   const [secondary, setSecondary] = useState<ColorEntry[]>([]);
@@ -370,6 +375,25 @@ export default function BrandGuidelinesPage() {
     setNotes(guidelines.notes ?? "");
   }, [guidelines]);
 
+  // Mesma conversão do useEffect acima: compara o que está na tela com o que está salvo.
+  // Sem guia salva, guidelines é null e a comparação é com os valores vazios iniciais.
+  const alterado =
+    !isLoading &&
+    JSON.stringify({ primary, secondary, fonts, doRules, dontRules, logoId, notes }) !==
+      JSON.stringify({
+        primary: guidelines?.primary_colors ?? [],
+        secondary: guidelines?.secondary_colors ?? [],
+        fonts: guidelines?.fonts ?? [],
+        doRules: (guidelines?.do_rules ?? []).join("\n"),
+        dontRules: (guidelines?.dont_rules ?? []).join("\n"),
+        logoId: guidelines?.logo_asset_id ?? null,
+        notes: guidelines?.notes ?? "",
+      });
+  const { dialogo: dialogoSaida } = useUnsavedGuard({
+    alterado,
+    titulo: "Sair sem salvar o guia da marca?",
+  });
+
   const editable = can(["owner", "admin", "designer"]);
   const logoAsset = assets.find((a) => a.id === logoId) ?? null;
 
@@ -381,7 +405,9 @@ export default function BrandGuidelinesPage() {
     const dropped =
       primary.length - cleanPrimary.length + (secondary.length - cleanSecondary.length);
     if (dropped > 0) {
-      toast.warning(`${dropped} cor(es) com HEX inválido foram ignoradas`);
+      toast.warning(
+        `${plural(dropped, "cor com HEX inválido foi ignorada", "cores com HEX inválido foram ignoradas")}`,
+      );
     }
     setPrimary(cleanPrimary);
     setSecondary(cleanSecondary);
@@ -413,6 +439,7 @@ export default function BrandGuidelinesPage() {
       const { url } = await createBrandShareLink(guidelines, currentOrgId);
       setShareLink(url);
     } catch (err) {
+      setShareOpen(false);
       const msg = err instanceof Error ? err.message : "Erro ao criar link de compartilhamento";
       toast.error(msg);
     } finally {
@@ -446,7 +473,7 @@ export default function BrandGuidelinesPage() {
 
   const handleExportPdf = async () => {
     setIsExporting(true);
-    const tId = toast.loading("Gerando PDF...");
+    const tId = toast.loading("Gerando PDF…");
     try {
       let logoDataUrl: string | null = null;
       if (logoAsset) {
@@ -480,7 +507,7 @@ export default function BrandGuidelinesPage() {
       toast.success("Brand kit exportado", { id: tId });
     } catch (err) {
       console.error(err);
-      toast.error("Falha ao gerar PDF", { id: tId });
+      toast.error("Não foi possível gerar o PDF. Tente novamente.", { id: tId });
     } finally {
       setIsExporting(false);
     }
@@ -492,386 +519,391 @@ export default function BrandGuidelinesPage() {
     );
   }
 
+  if (guidelinesError) {
+    return (
+      <div className="p-6 space-y-6 max-w-4xl mx-auto">
+        <ErrorState
+          size="page"
+          title="N\u00e3o foi poss\u00edvel carregar o guia da marca"
+          onRetry={() => void refetchGuidelines()}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="p-6 space-y-6 max-w-4xl mx-auto">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link to="/clients">Clientes</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{client?.name ?? "Cliente"}</BreadcrumbPage>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Brand Guidelines</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      <div className="flex items-center justify-between">
-        <div>
-          <Button variant="ghost" size="sm" asChild className="mb-2">
-            <Link to="/clients">
-              <ArrowLeft className="w-4 h-4 mr-1" /> Clientes
-            </Link>
-          </Button>
-          <h1 className="text-2xl font-bold">Brand Guidelines</h1>
-          <p className="text-sm text-muted-foreground">
-            Identidade visual {client?.name ? `de ${client.name}` : "do cliente"}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          {editable && (
-            <Button variant="outline" onClick={runInfer} disabled={infer.isPending}>
-              {infer.isPending ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : (
-                <Sparkles className="w-4 h-4 mr-2" />
-              )}
-              Sugerir com IA
-            </Button>
-          )}
-          <Button variant="outline" onClick={handleExportPdf} disabled={isExporting}>
-            {isExporting ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-            ) : (
-              <Download className="w-4 h-4 mr-2" />
-            )}
-            Exportar PDF
-          </Button>
-          <Button variant="ghost" size="sm" asChild>
-            <Link to={`/clients/${clientId}/brand/history`}>
-              <HistoryIcon className="w-4 h-4 mr-1" /> Histórico
-            </Link>
-          </Button>
-          {editable && (
-            <Button variant="outline" onClick={handleShare} disabled={!guidelines || isSharing}>
-              {isSharing ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : (
-                <Share2 className="w-4 h-4 mr-2" />
-              )}
-              Compartilhar
-            </Button>
-          )}
-          {editable && (
-            <Button onClick={handleSave} disabled={upsert.isPending || isLoading}>
-              <Save className="w-4 h-4 mr-2" /> Salvar
-            </Button>
-          )}
-        </div>
-      </div>
-
-      {!isLoading && !guidelines && (
-        <Card className="p-6 border-dashed text-center text-muted-foreground">
-          <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary" />
-          <p className="text-sm">
-            Nenhuma brand guideline salva ainda. Preencha os campos abaixo e clique em
-            <span className="font-semibold"> Salvar</span> para criar.
-          </p>
-        </Card>
-      )}
-
-      <Card className="p-4">
-        <h3 className="font-semibold mb-3">Logo principal</h3>
-        {logoAsset ? (
-          <div className="flex items-center gap-4">
-            <AssetThumbnail asset={logoAsset} className="w-24 h-24 rounded border border-border" />
-            <div className="flex-1">
-              <div className="font-medium">{logoAsset.name}</div>
-              <div className="text-xs text-muted-foreground">v{logoAsset.version}</div>
-            </div>
+    <>
+      <div className="p-6 space-y-6 max-w-4xl mx-auto">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-title font-semibold">Guia da marca</h1>
+            <p className="text-sm text-muted-foreground">
+              Identidade visual {client?.name ? `de ${client.name}` : "do cliente"}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             {editable && (
-              <>
-                <Button variant="outline" size="sm" onClick={() => setPickerOpen(true)}>
-                  Trocar
-                </Button>
-                <Button variant="ghost" size="sm" onClick={() => setLogoId(null)}>
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </>
+              <Button variant="outline" onClick={runInfer} disabled={infer.isPending}>
+                <Sparkles className="w-4 h-4 " />
+                Sugerir com IA
+              </Button>
+            )}
+            <Button variant="outline" onClick={handleExportPdf} disabled={isExporting}>
+              <Download className="w-4 h-4 " />
+              Exportar PDF
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link to={`/clients/${clientId}/brand/history`}>
+                <HistoryIcon className="w-4 h-4 " /> Histórico
+              </Link>
+            </Button>
+            {editable && (
+              <Button variant="outline" onClick={handleShare} disabled={!guidelines || isSharing}>
+                <Share2 className="w-4 h-4 " />
+                Compartilhar
+              </Button>
+            )}
+            {alterado && <span className="text-caption text-warning">Alterações não salvas</span>}
+            {editable && (
+              <Button onClick={handleSave} disabled={upsert.isPending || isLoading}>
+                <Save className="w-4 h-4 " /> Salvar
+              </Button>
             )}
           </div>
-        ) : (
-          editable && (
-            <Button variant="outline" onClick={() => setPickerOpen(true)}>
-              <Plus className="w-4 h-4 mr-2" /> Selecionar logo da biblioteca
-            </Button>
-          )
-        )}
-      </Card>
-
-      <ColorList title="Cores primárias" list={primary} setList={setPrimary} editable={editable} />
-      <ColorList
-        title="Cores secundárias"
-        list={secondary}
-        setList={setSecondary}
-        editable={editable}
-      />
-
-      <Card className="p-4">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold">Fontes</h3>
-          {editable && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setFonts([...fonts, { name: "", usage: "", source: "" }])}
-            >
-              <Plus className="w-4 h-4" />
-            </Button>
-          )}
         </div>
-        <div className="space-y-2">
-          {fonts.map((f, i) => (
-            <div key={i} className="space-y-1.5">
-              <div className="grid grid-cols-12 gap-2 items-center">
-                <Input
-                  className="col-span-4"
-                  placeholder="Nome (ex: Playfair Display)"
-                  value={f.name}
-                  disabled={!editable}
-                  onChange={(e) => {
-                    const next = [...fonts];
-                    next[i] = { ...f, name: e.target.value };
-                    setFonts(next);
-                  }}
-                />
-                <Input
-                  className="col-span-3"
-                  placeholder="Uso (ex: Títulos)"
-                  value={f.usage ?? ""}
-                  disabled={!editable}
-                  onChange={(e) => {
-                    const next = [...fonts];
-                    next[i] = { ...f, usage: e.target.value };
-                    setFonts(next);
-                  }}
-                />
-                <Input
-                  className="col-span-4"
-                  placeholder="Fonte/link"
-                  value={f.source ?? ""}
-                  disabled={!editable}
-                  onChange={(e) => {
-                    const next = [...fonts];
-                    next[i] = { ...f, source: e.target.value };
-                    setFonts(next);
-                  }}
-                />
-                {editable && (
-                  <Button
-                    className="col-span-1"
-                    size="icon"
-                    variant="ghost"
-                    aria-label={`Remover fonte ${f.name}`}
-                    onClick={() => setFonts(fonts.filter((_, idx) => idx !== i))}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
-                )}
-              </div>
-              <FontLivePreview name={f.name} />
-            </div>
-          ))}
-          {fonts.length === 0 && (
-            <div className="text-xs text-muted-foreground">Nenhuma fonte adicionada.</div>
-          )}
-        </div>
-      </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <Label className="text-success font-semibold">✓ Do</Label>
-            <span className="text-xs text-muted-foreground">({doList.length})</span>
+        {isLoading ? (
+          <div className="space-y-4" role="status" aria-busy="true">
+            <span className="sr-only">Carregando guia da marca</span>
+            <Skeleton className="h-8 w-64" />
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Skeleton key={i} className="h-32 rounded-lg" />
+            ))}
           </div>
-          <RuleChips
-            items={doList}
-            variant="do"
-            editable={editable}
-            onRemove={removeDo}
-            onAdd={editable ? addDo : undefined}
-          />
-          {editable && (
-            <Collapsible>
-              <CollapsibleTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
-                >
-                  <ChevronDown className="w-3 h-3 mr-1" />
-                  Editar em massa (texto)
-                </Button>
-              </CollapsibleTrigger>
-              <CollapsibleContent className="space-y-2 pt-2">
-                <Textarea
-                  value={doRules}
-                  onChange={(e) => setDoRules(e.target.value)}
-                  rows={6}
-                  placeholder="Use sempre o logo em fundo branco..."
-                />
-                <p className="text-[11px] text-muted-foreground">
-                  Uma regra por linha. As mudanças são aplicadas automaticamente.
-                </p>
-              </CollapsibleContent>
-            </Collapsible>
-          )}
-        </Card>
-        <Card className="p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <Label className="text-destructive font-semibold">✗ Don't</Label>
-            <span className="text-xs text-muted-foreground">({dontList.length})</span>
-          </div>
-          <RuleChips
-            items={dontList}
-            variant="dont"
-            editable={editable}
-            onRemove={removeDont}
-            onAdd={editable ? addDont : undefined}
-          />
-          {editable && (
-            <Collapsible>
-              <CollapsibleTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-xs h-7 px-2 -ml-2 text-muted-foreground"
-                >
-                  <ChevronDown className="w-3 h-3 mr-1" />
-                  Editar em massa (texto)
-                </Button>
-              </CollapsibleTrigger>
-              <CollapsibleContent className="space-y-2 pt-2">
-                <Textarea
-                  value={dontRules}
-                  onChange={(e) => setDontRules(e.target.value)}
-                  rows={6}
-                  placeholder="Não distorça o logo..."
-                />
-                <p className="text-[11px] text-muted-foreground">
-                  Uma regra por linha. As mudanças são aplicadas automaticamente.
-                </p>
-              </CollapsibleContent>
-            </Collapsible>
-          )}
-        </Card>
-      </div>
+        ) : !guidelines ? (
+          <Card className="p-6 border-dashed text-center text-muted-foreground">
+            <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary" />
+            <p className="text-sm">
+              Nenhuma brand guideline salva ainda. Preencha os campos abaixo e clique em
+              <span className="font-semibold"> Salvar</span> para criar.
+            </p>
+          </Card>
+        ) : null}
 
-      <Card className="p-4">
-        <Label>Notas adicionais</Label>
-        <Textarea
-          value={notes}
-          disabled={!editable}
-          onChange={(e) => setNotes(e.target.value)}
-          rows={3}
-          className="mt-2"
-        />
-      </Card>
-
-      <AssetPicker
-        open={pickerOpen}
-        onOpenChange={setPickerOpen}
-        clientId={clientId}
-        defaultAssetType="logo"
-        lockClient
-        onSelect={(a: Asset) => setLogoId(a.id)}
-      />
-
-      <BrandGuidelinesInferDialog
-        open={inferOpen}
-        onOpenChange={setInferOpen}
-        loading={infer.isPending}
-        proposal={proposal}
-        assetsUsed={assetsUsed}
-        current={{
-          primary_colors: primary,
-          secondary_colors: secondary,
-          fonts,
-          do_rules: doList,
-          dont_rules: dontList,
-        }}
-        onApply={applyProposal}
-        onRegenerate={runInfer}
-      />
-
-      <Dialog open={shareOpen} onOpenChange={setShareOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Compartilhar marca</DialogTitle>
-            <DialogDescription>
-              Qualquer pessoa com o link pode visualizar a marca publicamente. Você pode revogar o
-              acesso a qualquer momento.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-3 py-3">
-            <Label htmlFor="share-link">Link público</Label>
-            <div className="flex gap-2">
-              <Input
-                id="share-link"
-                readOnly
-                value={shareLink ?? "Gerando link…"}
-                aria-label="Link público da marca"
+        <Card className="p-4">
+          <h2 className="font-semibold mb-3">Logo principal</h2>
+          {logoAsset ? (
+            <div className="flex items-center gap-4">
+              <AssetThumbnail
+                asset={logoAsset}
+                className="w-24 h-24 rounded border border-border"
               />
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={() => {
-                  if (!shareLink) return;
-                  void navigator.clipboard.writeText(shareLink);
-                  toast.success("Link copiado");
-                }}
-                disabled={!shareLink}
-                aria-label="Copiar link"
-              >
-                <Copy className="h-4 w-4" />
-              </Button>
+              <div className="flex-1">
+                <div className="font-medium">{logoAsset.name}</div>
+                <div className="text-xs text-muted-foreground">v{logoAsset.version}</div>
+              </div>
+              {editable && (
+                <>
+                  <Button variant="outline" size="sm" onClick={() => setPickerOpen(true)}>
+                    Trocar
+                  </Button>
+                  <Button
+                    aria-label="Remover logo"
+                    title="Remover logo"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setLogoId(null)}
+                  >
+                    <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </Button>
+                </>
+              )}
             </div>
-          </div>
-        </DialogContent>
-      </Dialog>
+          ) : (
+            editable && (
+              <Button variant="outline" onClick={() => setPickerOpen(true)}>
+                <Plus className="w-4 h-4 " /> Selecionar logo da biblioteca
+              </Button>
+            )
+          )}
+        </Card>
 
-      <div className="pt-4">
-        <BrandGuidelinesInferHistoryPanel
-          clientId={clientId ?? null}
-          onReview={handleReviewHistory}
+        <ColorList
+          title="Cores primárias"
+          list={primary}
+          setList={setPrimary}
+          editable={editable}
         />
-      </div>
+        <ColorList
+          title="Cores secundárias"
+          list={secondary}
+          setList={setSecondary}
+          editable={editable}
+        />
 
-      <div className="pt-4">
-        <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-primary" /> Brand Preview
-        </h2>
-        <Tabs defaultValue="card">
-          <TabsList>
-            <TabsTrigger value="card">Card de marca</TabsTrigger>
-            <TabsTrigger value="application">Aplicação completa</TabsTrigger>
-          </TabsList>
-          <TabsContent value="card" className="mt-4">
-            <BrandPreviewCard
-              clientName={client?.name ?? "Cliente"}
-              primary={primary}
-              secondary={secondary}
-              fonts={fonts}
-              logo={logoAsset}
+        <Card className="p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="font-semibold">Fontes</h2>
+            {editable && (
+              <Button
+                aria-label="Adicionar fonte"
+                title="Adicionar fonte"
+                size="sm"
+                variant="ghost"
+                onClick={() => setFonts([...fonts, { name: "", usage: "", source: "" }])}
+              >
+                <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
+            )}
+          </div>
+          <div className="space-y-2">
+            {fonts.map((f, i) => (
+              <div key={i} className="space-y-2">
+                <div className="grid grid-cols-12 gap-2 items-center">
+                  <Input
+                    className="col-span-12 sm:col-span-4"
+                    aria-label={`Nome da fonte ${i + 1}`}
+                    placeholder="Nome (ex: Playfair Display)"
+                    value={f.name}
+                    disabled={!editable}
+                    onChange={(e) => {
+                      const next = [...fonts];
+                      next[i] = { ...f, name: e.target.value };
+                      setFonts(next);
+                    }}
+                  />
+                  <Input
+                    className="col-span-12 sm:col-span-3"
+                    aria-label={`Uso da fonte ${i + 1}`}
+                    placeholder="Uso (ex: Títulos)"
+                    value={f.usage ?? ""}
+                    disabled={!editable}
+                    onChange={(e) => {
+                      const next = [...fonts];
+                      next[i] = { ...f, usage: e.target.value };
+                      setFonts(next);
+                    }}
+                  />
+                  <Input
+                    className="col-span-12 sm:col-span-4"
+                    aria-label={`Link da fonte ${i + 1}`}
+                    placeholder="Fonte/link"
+                    value={f.source ?? ""}
+                    disabled={!editable}
+                    onChange={(e) => {
+                      const next = [...fonts];
+                      next[i] = { ...f, source: e.target.value };
+                      setFonts(next);
+                    }}
+                  />
+                  {editable && (
+                    <Button
+                      className="col-span-12 sm:col-span-1"
+                      size="icon"
+                      variant="ghost"
+                      aria-label={`Remover fonte ${f.name}`}
+                      onClick={() => setFonts(fonts.filter((_, idx) => idx !== i))}
+                    >
+                      <Trash2 className="w-4 h-4 shrink-0" />
+                    </Button>
+                  )}
+                </div>
+                <FontLivePreview name={f.name} />
+              </div>
+            ))}
+            {fonts.length === 0 && (
+              <div className="text-xs text-muted-foreground">Nenhuma fonte adicionada.</div>
+            )}
+          </div>
+        </Card>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Card className="p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-success font-semibold">A fazer</p>
+              <span className="text-xs text-muted-foreground">({doList.length})</span>
+            </div>
+            <RuleChips
+              items={doList}
+              variant="do"
+              editable={editable}
+              onRemove={removeDo}
+              onAdd={editable ? addDo : undefined}
             />
-          </TabsContent>
-          <TabsContent value="application" className="mt-4">
-            <BrandApplicationPreview
-              clientName={client?.name ?? "Cliente"}
-              primary={primary}
-              secondary={secondary}
-              fonts={fonts}
-              logo={logoAsset}
+            {editable && (
+              <Collapsible>
+                <CollapsibleTrigger asChild>
+                  <Button variant="ghost" size="xs" className="-ml-2 text-muted-foreground">
+                    <ChevronDown className="w-4 h-4 " />
+                    Editar em massa (texto)
+                  </Button>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="space-y-2 pt-2">
+                  <Textarea
+                    aria-label="O que fazer com a marca"
+                    value={doRules}
+                    onChange={(e) => setDoRules(e.target.value)}
+                    rows={6}
+                    placeholder="Use sempre o logo em fundo branco…"
+                  />
+                  <p className="text-caption text-muted-foreground">
+                    Uma regra por linha. As mudanças são aplicadas automaticamente.
+                  </p>
+                </CollapsibleContent>
+              </Collapsible>
+            )}
+          </Card>
+          <Card className="p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-destructive font-semibold">A evitar</p>
+              <span className="text-xs text-muted-foreground">({dontList.length})</span>
+            </div>
+            <RuleChips
+              items={dontList}
+              variant="dont"
+              editable={editable}
+              onRemove={removeDont}
+              onAdd={editable ? addDont : undefined}
             />
-          </TabsContent>
-        </Tabs>
+            {editable && (
+              <Collapsible>
+                <CollapsibleTrigger asChild>
+                  <Button variant="ghost" size="xs" className="-ml-2 text-muted-foreground">
+                    <ChevronDown className="w-4 h-4 " />
+                    Editar em massa (texto)
+                  </Button>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="space-y-2 pt-2">
+                  <Textarea
+                    aria-label="O que evitar com a marca"
+                    value={dontRules}
+                    onChange={(e) => setDontRules(e.target.value)}
+                    rows={6}
+                    placeholder="Não distorça o logo…"
+                  />
+                  <p className="text-caption text-muted-foreground">
+                    Uma regra por linha. As mudanças são aplicadas automaticamente.
+                  </p>
+                </CollapsibleContent>
+              </Collapsible>
+            )}
+          </Card>
+        </div>
+
+        <Card className="p-4">
+          <Label htmlFor="diretrizes-notas">Notas adicionais</Label>
+          <Textarea
+            id="diretrizes-notas"
+            value={notes}
+            disabled={!editable}
+            onChange={(e) => setNotes(e.target.value)}
+            rows={3}
+            className="mt-2"
+          />
+        </Card>
+
+        <AssetPicker
+          open={pickerOpen}
+          onOpenChange={setPickerOpen}
+          clientId={clientId}
+          defaultAssetType="logo"
+          lockClient
+          onSelect={(a: Asset) => setLogoId(a.id)}
+        />
+
+        <BrandGuidelinesInferDialog
+          open={inferOpen}
+          onOpenChange={setInferOpen}
+          loading={infer.isPending}
+          proposal={proposal}
+          assetsUsed={assetsUsed}
+          current={{
+            primary_colors: primary,
+            secondary_colors: secondary,
+            fonts,
+            do_rules: doList,
+            dont_rules: dontList,
+          }}
+          onApply={applyProposal}
+          onRegenerate={runInfer}
+        />
+
+        <Dialog open={shareOpen} onOpenChange={setShareOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Compartilhar marca</DialogTitle>
+              <DialogDescription>
+                Qualquer pessoa com o link pode visualizar a marca publicamente. Trate o link como
+                público e não o compartilhe fora do combinado com o cliente.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-3 py-3">
+              <Label htmlFor="share-link">Link público</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="share-link"
+                  readOnly
+                  value={
+                    shareLink ?? (isSharing ? "Gerando link…" : "Não foi possível gerar o link")
+                  }
+                  aria-label="Link público da marca"
+                />
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => {
+                    if (!shareLink) return;
+                    void navigator.clipboard.writeText(shareLink);
+                    toast.success("Link copiado");
+                  }}
+                  disabled={!shareLink}
+                  aria-label="Copiar link"
+                >
+                  <Copy className="h-4 w-4 shrink-0" />
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        <div className="pt-4">
+          <BrandGuidelinesInferHistoryPanel
+            clientId={clientId ?? null}
+            onReview={handleReviewHistory}
+          />
+        </div>
+
+        <div className="pt-4">
+          <h3 className="text-section font-semibold mb-3 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-primary" /> Aplicação visual da identidade
+          </h3>
+          <Tabs defaultValue="card">
+            <TabsList>
+              <TabsTrigger value="card">Card de marca</TabsTrigger>
+              <TabsTrigger value="application">Aplicação completa</TabsTrigger>
+            </TabsList>
+            <TabsContent value="card" className="mt-4">
+              <BrandPreviewCard
+                clientName={client?.name ?? "Cliente"}
+                primary={primary}
+                secondary={secondary}
+                fonts={fonts}
+                logo={logoAsset}
+              />
+            </TabsContent>
+            <TabsContent value="application" className="mt-4">
+              <BrandApplicationPreview
+                clientName={client?.name ?? "Cliente"}
+                primary={primary}
+                secondary={secondary}
+                fonts={fonts}
+                logo={logoAsset}
+              />
+            </TabsContent>
+          </Tabs>
+        </div>
       </div>
-    </div>
+      {dialogoSaida}
+    </>
   );
 }

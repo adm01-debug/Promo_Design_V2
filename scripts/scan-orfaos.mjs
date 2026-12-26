@@ -249,17 +249,8 @@ console.log(out.orphansUsedOnlyByTests.join("\n"));
 const ORFAOS_PERMITIDOS = [
   // Primitivos do shadcn vendorizados pelo template (commit 732c726a) e
   // gerenciados por components.json: o CLI do shadcn os reinstala.
-  "src/components/ui/accordion.tsx",
-  "src/components/ui/aspect-ratio.tsx",
-  "src/components/ui/avatar.tsx",
-  "src/components/ui/carousel.tsx",
   "src/components/ui/chart.tsx",
-  "src/components/ui/drawer.tsx",
   "src/components/ui/form.tsx",
-  "src/components/ui/hover-card.tsx",
-  "src/components/ui/menubar.tsx",
-  "src/components/ui/navigation-menu.tsx",
-  "src/components/ui/radio-group.tsx",
   // Barrel publico de feature, exigido por docs/adr/0003-feature-folders.md:19.
   // Re-export em index nao conta como uso, entao barrel sem consumidor e esperado.
   "src/features/audit/index.ts",

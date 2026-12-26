@@ -16,10 +16,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Loader2, RefreshCcw, Skull, Timer, AlertTriangle } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
+import { RefreshCcw, Skull, Timer, AlertTriangle } from "lucide-react";
+import { toast } from "sonner";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { Label } from "@/components/ui/label";
 
 interface Txn {
   pid: number;
@@ -86,18 +89,16 @@ export function LongRunningTxnsPanel() {
       });
       if (err) throw err;
       const okRes = res;
-      toast({
-        title: okRes?.ok ? "Backend encerrado" : "Falha ao encerrar",
-        description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s`,
-      });
+      (okRes?.ok ? toast.success : toast.error)(
+        okRes?.ok ? "Backend encerrado" : "Falha ao encerrar",
+        {
+          description: `PID ${pid} (${okRes?.user ?? "?"}) — ${okRes?.elapsed_seconds ?? 0}s`,
+        },
+      );
       setReason("");
       await refetch();
-    } catch (e) {
-      toast({
-        title: "Erro ao encerrar",
-        description: e instanceof Error ? e.message : String(e),
-        variant: "destructive",
-      });
+    } catch (err) {
+      toast.error(mensagemErro(err, "encerrar a consulta"));
     } finally {
       setTerminatingPid(null);
     }
@@ -114,7 +115,7 @@ export function LongRunningTxnsPanel() {
             <Timer className={`h-5 w-5 ${critical > 0 ? "text-destructive" : "text-primary"}`} />
           </div>
           <div>
-            <h3 className="text-base font-semibold">Transações longas</h3>
+            <h3 className="text-section font-semibold">Transações longas</h3>
             <p className="text-xs text-muted-foreground">
               Backends ativos há mais de {minSeconds}s. Encerramento manual disponível para
               transações não-sistêmicas.
@@ -126,6 +127,7 @@ export function LongRunningTxnsPanel() {
           <div className="flex items-center gap-1 text-xs">
             <span className="text-muted-foreground">Limite (s):</span>
             <Input
+              aria-label="Limite em segundos"
               type="number"
               min={5}
               max={3600}
@@ -136,12 +138,15 @@ export function LongRunningTxnsPanel() {
               className="w-20 h-9"
             />
           </div>
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
-            {isFetching ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <RefreshCcw className="h-4 w-4" />
-            )}
+          <Button
+            aria-label="Atualizar"
+            title="Atualizar"
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            disabled={isFetching}
+          >
+            <RefreshCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Button>
         </div>
       </div>
@@ -157,7 +162,7 @@ export function LongRunningTxnsPanel() {
           </Badge>
         )}
         {warning > 0 && (
-          <Badge variant="outline" className="bg-amber-500/15 text-amber-500 border-amber-500/30">
+          <Badge variant="outline" className="bg-warning/15 text-warning border-warning/30">
             Aviso: {warning}
           </Badge>
         )}
@@ -165,51 +170,51 @@ export function LongRunningTxnsPanel() {
 
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground py-8 justify-center">
-          <Loader2 className="h-4 w-4 animate-spin" /> Carregando...
+          <Spinner size="sm" /> Carregando…
         </div>
       ) : error ? (
         <div className="text-sm text-destructive">Erro: {(error as Error).message}</div>
       ) : (data?.transactions.length ?? 0) === 0 ? (
         <div className="text-center py-8 text-sm text-muted-foreground">
-          ✓ Nenhuma transação longa (limite de {minSeconds}s).
+          Nenhuma transação longa (limite de {minSeconds}s).
         </div>
       ) : (
         <div className="space-y-2 max-h-[500px] overflow-y-auto">
           {(data?.transactions ?? []).map((t) => (
             <div
               key={t.pid}
-              className={`p-3 rounded-md border ${
+              className={`p-4 rounded-md border ${
                 t.status === "critical"
                   ? "border-destructive/30 bg-destructive/5"
                   : t.status === "warning"
-                    ? "border-amber-500/30 bg-amber-500/5"
+                    ? "border-warning/30 bg-warning/5"
                     : "border-border bg-card/50"
               }`}
             >
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Badge variant="outline" className="font-mono text-[10px]">
+                    <Badge variant="outline" className="font-mono text-caption">
                       PID {t.pid}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-caption">
                       {t.user_name}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-caption">
                       {t.state}
                     </Badge>
                     {t.wait_event && (
-                      <Badge variant="outline" className="text-[10px] bg-muted">
+                      <Badge variant="outline" className="text-caption bg-muted">
                         {t.wait_event_type}:{t.wait_event}
                       </Badge>
                     )}
                     {t.is_system && (
-                      <Badge variant="outline" className="text-[10px] bg-muted-foreground/10">
+                      <Badge variant="outline" className="text-caption bg-muted-foreground/10">
                         sistema
                       </Badge>
                     )}
                     <span className="text-xs font-semibold">{formatDuration(t.duration_ms)}</span>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-caption text-muted-foreground">
                       iniciado{" "}
                       {formatDistanceToNow(parseISO(t.xact_start ?? t.query_start), {
                         addSuffix: true,
@@ -217,7 +222,7 @@ export function LongRunningTxnsPanel() {
                       })}
                     </span>
                   </div>
-                  <pre className="text-[11px] font-mono text-foreground/80 mt-2 line-clamp-3 whitespace-pre-wrap break-all">
+                  <pre className="text-caption font-mono text-foreground mt-2 line-clamp-3 whitespace-pre-wrap break-all">
                     {t.query}
                   </pre>
                 </div>
@@ -228,15 +233,14 @@ export function LongRunningTxnsPanel() {
                       variant="destructive"
                       size="sm"
                       disabled={t.is_system || terminatingPid === t.pid}
+                      aria-label={
+                        t.is_system ? "Backend de sistema: proteção ativa" : "Encerrar backend"
+                      }
                       title={
                         t.is_system ? "Backend de sistema — proteção ativa" : "Encerrar backend"
                       }
                     >
-                      {terminatingPid === t.pid ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <Skull className="h-3.5 w-3.5" />
-                      )}
+                      <Skull className="h-4.5 w-4.5" />
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
@@ -256,10 +260,11 @@ export function LongRunningTxnsPanel() {
                             {t.query}
                           </div>
                           <div>
-                            <label className="text-xs text-muted-foreground">
+                            <Label htmlFor="txn-motivo" className="text-xs text-muted-foreground">
                               Motivo (opcional, gravado em auditoria):
-                            </label>
+                            </Label>
                             <Input
+                              id="txn-motivo"
                               value={reason}
                               onChange={(e) => setReason(e.target.value)}
                               placeholder="Ex.: lock bloqueando produção"
@@ -273,7 +278,7 @@ export function LongRunningTxnsPanel() {
                       <AlertDialogCancel>Cancelar</AlertDialogCancel>
                       <AlertDialogAction
                         onClick={() => handleTerminate(t.pid)}
-                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        variant="destructive"
                       >
                         Encerrar
                       </AlertDialogAction>

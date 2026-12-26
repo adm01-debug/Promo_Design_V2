@@ -1,43 +1,63 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { useCinemaStore } from "@/hooks/use-cinema-preferences";
 import {
-  Film,
-  Sun,
-  Moon,
+  Check,
   Contrast,
-  Droplets,
-  Thermometer,
-  SlidersHorizontal,
-  RotateCcw,
   Download,
-  Sparkles,
+  Droplets,
   Eye,
+  Film,
+  Moon,
   Package,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+  Sun,
+  Thermometer,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import {
   GRADING_PRESETS,
   LIGHTING_SETUPS,
   type GradingPreset,
 } from "@/features/video/components/CinemaConstants";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { PageTitle } from "../../../components/PageHeader";
 
 const VideoCinema = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const volta = (location.state as { volta?: string } | null)?.volta;
   const setCinemaPrefs = useCinemaStore((s) => s.setPreferences);
-  const [selectedPreset, setSelectedPreset] = useState<GradingPreset>(GRADING_PRESETS[0]);
-  const [lighting, setLighting] = useState("three-point");
-  const [temperature, setTemperature] = useState(selectedPreset.filters.temperature);
-  const [contrast, setContrast] = useState(selectedPreset.filters.contrast);
-  const [saturation, setSaturation] = useState(selectedPreset.filters.saturation);
-  const [brightness, setBrightness] = useState(selectedPreset.filters.brightness);
-  const [vignette, setVignette] = useState(selectedPreset.filters.vignette);
-  const [letterbox, setLetterbox] = useState(true);
-  const [grain, setGrain] = useState(true);
+  // Reabrir a tela devolve o que já foi escolhido, em vez de zerar.
+  const salvo = useCinemaStore((s) => s.preferences);
+  const [selectedPreset, setSelectedPreset] = useState<GradingPreset>(
+    GRADING_PRESETS.find((p) => p.id === salvo?.presetId) ?? GRADING_PRESETS[0],
+  );
+  const [lighting, setLighting] = useState(salvo?.lighting ?? "three-point");
+  const [temperature, setTemperature] = useState(
+    salvo?.filters.temperature ?? selectedPreset.filters.temperature,
+  );
+  const [contrast, setContrast] = useState(
+    salvo?.filters.contrast ?? selectedPreset.filters.contrast,
+  );
+  const [saturation, setSaturation] = useState(
+    salvo?.filters.saturation ?? selectedPreset.filters.saturation,
+  );
+  const [brightness, setBrightness] = useState(
+    salvo?.filters.brightness ?? selectedPreset.filters.brightness,
+  );
+  const [vignette, setVignette] = useState(
+    salvo?.filters.vignette ?? selectedPreset.filters.vignette,
+  );
+  const [letterbox, setLetterbox] = useState(salvo?.letterbox ?? true);
+  const [grain, setGrain] = useState(salvo?.grain ?? true);
   const [selectedProductIdx, setSelectedProductIdx] = useState(0);
 
   const { data: productsData } = useProducts({ page: 0, pageSize: 8, onlyWithImages: true });
@@ -52,7 +72,12 @@ const VideoCinema = () => {
     setBrightness(preset.filters.brightness);
     setVignette(preset.filters.vignette);
   };
-  const resetAll = () => applyPreset(GRADING_PRESETS[0]);
+  const resetAll = () => {
+    applyPreset(GRADING_PRESETS[0]);
+    setLighting("three-point");
+    setLetterbox(true);
+    setGrain(true);
+  };
 
   const tempHue = ((temperature - 50) * 0.6).toFixed(1);
   const filterStyle = {
@@ -124,35 +149,30 @@ const VideoCinema = () => {
       URL.revokeObjectURL(url);
       toast.success("Frame exportado em PNG");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível exportar o frame");
+      toast.error(mensagemErro(err, "exportar o quadro"));
     }
   };
 
   return (
-    <div className="h-screen flex flex-col">
-      <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 shrink-0">
-        <div className="flex items-center gap-3">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
+      <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Film className="w-4 h-4 text-primary" />
-          <h1 className="text-sm font-semibold text-foreground">Cinema Mode</h1>
-          <span className="text-[10px] font-mono text-muted-foreground bg-muted px-2 py-0.5 rounded border border-border">
-            Color Grading & Iluminação
+          <PageTitle>Cinema Mode</PageTitle>
+          <span className="text-muted-foreground bg-muted lg:px-2 lg:.5 leading-[14px] lg:leading-4 rounded border border-border">
+            Correção de cor e iluminação
           </span>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" className="text-xs gap-1" onClick={resetAll}>
-            <RotateCcw className="w-3 h-3" /> Reset
+            <RotateCcw className="w-4 h-4 shrink-0" /> Restaurar ajustes
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="text-xs gap-1.5"
-            onClick={handleExportFrame}
-          >
-            <Download className="w-3.5 h-3.5" /> Exportar
+          <Button variant="outline" size="sm" className="text-xs gap-2" onClick={handleExportFrame}>
+            <Download className="w-4.5 h-4.5" /> Exportar
           </Button>
           <Button
             size="sm"
-            className="text-xs gap-1.5"
+            className="text-xs gap-2"
             onClick={() => {
               const ls = LIGHTING_SETUPS.find((l) => l.id === lighting);
               setCinemaPrefs({
@@ -160,28 +180,24 @@ const VideoCinema = () => {
                 presetLabel: selectedPreset.label,
                 lighting,
                 lightingLabel: ls?.label || lighting,
+                lightingNome: ls?.nome,
                 letterbox,
                 grain,
                 filters: { temperature, contrast, saturation, brightness, vignette },
               });
-              navigate("/video/new");
+              // Volta ao mesmo passo e produto de onde veio o Editar.
+              navigate(`/video/new${volta ?? ""}`);
             }}
           >
-            <Sparkles className="w-3.5 h-3.5" /> Aplicar ao Vídeo
+            <Sparkles className="w-4.5 h-4.5" /> Aplicar ao Vídeo
           </Button>
         </div>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         {/* Preview */}
-        <div className="flex-1 bg-black flex items-center justify-center relative overflow-hidden">
-          {letterbox && (
-            <>
-              <div className="absolute top-0 left-0 right-0 h-[12%] bg-black z-20" />
-              <div className="absolute bottom-0 left-0 right-0 h-[12%] bg-black z-20" />
-            </>
-          )}
-          <div className="relative w-full max-w-4xl aspect-video mx-auto">
+        <div className="flex-none min-h-[240px] bg-black flex items-center justify-center relative overflow-hidden isolate md:flex-1">
+          <div className="relative w-full max-w-[calc((100dvh-14rem)*1.778)] aspect-video mx-auto">
             <div className="absolute inset-0 rounded-sm overflow-hidden" style={filterStyle}>
               <div
                 className="w-full h-full relative"
@@ -190,12 +206,12 @@ const VideoCinema = () => {
                 }}
               >
                 {selectedProduct ? (
-                  <div className="absolute inset-0 flex items-center justify-center z-10">
+                  <div className="absolute inset-0 flex items-center justify-center z-base">
                     <motion.img
                       key={`${selectedProduct.id}-${selectedPreset.id}`}
                       src={getProductImageUrl(selectedProduct)}
                       alt={selectedProduct.name}
-                      className="max-w-[60%] max-h-[70%] object-contain drop-shadow-2xl"
+                      className="max-w-[60%] max-h-[70%] object-contain drop-shadow-elevated"
                       initial={{ opacity: 0, scale: 0.85 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.6 }}
@@ -206,7 +222,7 @@ const VideoCinema = () => {
                   </div>
                 ) : (
                   <div className="flex items-center justify-center h-full">
-                    <div className="text-center z-10">
+                    <div className="text-center z-base">
                       <motion.div
                         key={selectedPreset.id}
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -214,50 +230,48 @@ const VideoCinema = () => {
                         transition={{ duration: 0.5 }}
                       >
                         <Film className="w-16 h-16 text-white/40 mx-auto mb-4" />
-                        <h2 className="text-2xl font-bold text-white/90 mb-1">
+                        <p className="text-section font-semibold text-white/90 mb-1">
                           {selectedPreset.label}
-                        </h2>
-                        <p className="text-sm text-white/50 font-mono">Preview cinematográfico</p>
+                        </p>
+                        <p className="text-sm text-white/50 ">Preview cinematográfico</p>
                       </motion.div>
                     </div>
                   </div>
                 )}
               </div>
             </div>
-            <div className="absolute inset-0 pointer-events-none z-10" style={vignetteStyle} />
+            <div className="absolute inset-0 pointer-events-none z-base" style={vignetteStyle} />
             {grain && (
               <div
-                className="absolute inset-0 pointer-events-none z-10 opacity-[0.08] mix-blend-overlay"
+                className="absolute inset-0 pointer-events-none z-base opacity-[0.08] mix-blend-overlay"
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
                 }}
               />
             )}
-            <div className="absolute bottom-4 left-4 z-20 flex items-center gap-3">
-              <span className="text-[10px] font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
-                2.39:1 Anamorphic
-              </span>
-              <span className="text-[10px] font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
-                24fps
-              </span>
-              <span className="text-[10px] font-mono text-white/50 bg-black/50 px-2 py-1 rounded">
-                LOG → {selectedPreset.label}
-              </span>
+            {letterbox && (
+              <>
+                <div className="absolute top-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-base" />
+                <div className="absolute bottom-0 left-0 right-0 h-[12.8%] bg-black pointer-events-none z-base" />
+              </>
+            )}
+            <div className="absolute bottom-4 left-4 z-sticky flex items-center gap-3">
               {selectedProduct && (
-                <span className="text-[10px] font-mono text-white/70 bg-black/50 px-2 py-1 rounded">
+                <span className="rounded bg-black/70 px-2 py-1 text-xs text-white">
                   {selectedProduct.name}
                 </span>
               )}
             </div>
           </div>
           {products.length > 0 && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl">
-              <Package className="w-3 h-3 text-white/50 shrink-0" />
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-floating flex items-center gap-2 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl">
+              <Package className="w-4 h-4 text-white/50 shrink-0" />
               {products.slice(0, 6).map((p, i) => (
                 <button
                   key={p.id}
                   onClick={() => setSelectedProductIdx(i)}
-                  className={`w-10 h-10 rounded-lg border-2 overflow-hidden transition-all ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
+                  aria-pressed={selectedProductIdx === i}
+                  className={`w-10 h-10 rounded-lg border overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
                 >
                   <img
                     src={getProductImageUrl(p)}
@@ -267,6 +281,9 @@ const VideoCinema = () => {
                       (e.target as HTMLImageElement).src = "/placeholder.svg";
                     }}
                   />
+                  {selectedProductIdx === i && (
+                    <Check className="w-3 h-3 text-primary" aria-hidden="true" />
+                  )}
                 </button>
               ))}
             </div>
@@ -274,21 +291,23 @@ const VideoCinema = () => {
         </div>
 
         {/* Right Panel */}
-        <div className="w-[340px] border-l border-border overflow-y-auto shrink-0 bg-card">
+        <div className="w-full border-t border-border overflow-y-auto shrink-0 bg-card md:w-[340px] md:border-l md:border-t-0">
           <div className="p-4 space-y-6">
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
-                  Color Grading
-                </h3>
+              <div className="flex items-center gap-2 mb-3">
+                <Sparkles className="w-4.5 h-4.5 text-primary" />
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
+                  Correção de cor
+                </h2>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {GRADING_PRESETS.map((preset) => (
-                  <button
+                  <Button
+                    variant="outline"
+                    aria-pressed={selectedPreset.id === preset.id}
                     key={preset.id}
                     onClick={() => applyPreset(preset)}
-                    className={`p-3 rounded-xl border-2 text-left transition-all ${selectedPreset.id === preset.id ? "border-primary bg-primary/10 shadow-lg shadow-primary/10" : "border-border hover:border-primary/40"}`}
+                    className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedPreset.id === preset.id ? "border-primary bg-primary/10 " : "border-border hover:border-primary/40"}`}
                   >
                     <div className="flex gap-1 mb-2">
                       {preset.colors.map((c, i) => (
@@ -302,20 +321,20 @@ const VideoCinema = () => {
                     <span className="text-xs font-semibold text-foreground block">
                       {preset.label}
                     </span>
-                    <span className="text-[8px] text-muted-foreground leading-tight block mt-0.5">
+                    <span className="text-caption text-muted-foreground leading-tight block mt-0.5">
                       {preset.desc}
                     </span>
-                  </button>
+                  </Button>
                 ))}
               </div>
             </section>
 
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+              <div className="flex items-center gap-2 mb-3">
+                <SlidersHorizontal className="w-4.5 h-4.5 text-primary" />
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Ajustes Manuais
-                </h3>
+                </h2>
               </div>
               <div className="space-y-4">
                 {[
@@ -361,14 +380,15 @@ const VideoCinema = () => {
                   },
                 ].map((ctrl) => (
                   <div key={ctrl.label}>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="flex items-center gap-1.5">
-                        <ctrl.icon className="w-3 h-3 text-muted-foreground" />
-                        <span className="text-[10px] font-mono text-foreground">{ctrl.label}</span>
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <ctrl.icon className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-caption text-foreground">{ctrl.label}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-primary">{ctrl.value}</span>
+                      <span className="text-caption text-primary">{ctrl.value}</span>
                     </div>
                     <Slider
+                      aria-label={ctrl.label}
                       value={[ctrl.value]}
                       onValueChange={(v) => ctrl.onChange(v[0])}
                       min={0}
@@ -377,8 +397,8 @@ const VideoCinema = () => {
                       className="w-full"
                     />
                     <div className="flex justify-between mt-0.5">
-                      <span className="text-[8px] text-muted-foreground">{ctrl.leftLabel}</span>
-                      <span className="text-[8px] text-muted-foreground">{ctrl.rightLabel}</span>
+                      <span className="text-caption text-muted-foreground">{ctrl.leftLabel}</span>
+                      <span className="text-caption text-muted-foreground">{ctrl.rightLabel}</span>
                     </div>
                   </div>
                 ))}
@@ -386,25 +406,28 @@ const VideoCinema = () => {
             </section>
 
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
-                <Sun className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+              <div className="flex items-center gap-2 mb-3">
+                <Sun className="w-4.5 h-4.5 text-primary" />
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Iluminação
-                </h3>
+                </h2>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {LIGHTING_SETUPS.map((setup) => (
                   <button
                     key={setup.id}
                     onClick={() => setLighting(setup.id)}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg border-2 text-left transition-all ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+                    aria-pressed={lighting === setup.id}
+                    className={`flex items-center gap-2 p-2 rounded-lg border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                   >
-                    <span className="text-lg">{setup.emoji}</span>
                     <div className="min-w-0">
-                      <span className="text-[10px] font-semibold text-foreground block truncate">
-                        {setup.label}
+                      <span className="text-caption font-semibold text-foreground line-clamp-2">
+                        {setup.nome ?? setup.label}
                       </span>
-                      <span className="text-[8px] text-muted-foreground block truncate">
+                      <span
+                        className="text-caption text-muted-foreground block line-clamp-2"
+                        title={setup.desc}
+                      >
                         {setup.desc}
                       </span>
                     </div>
@@ -414,46 +437,40 @@ const VideoCinema = () => {
             </section>
 
             <section>
-              <div className="flex items-center gap-1.5 mb-3">
-                <Eye className="w-3.5 h-3.5 text-primary" />
-                <h3 className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+              <div className="flex items-center gap-2 mb-3">
+                <Eye className="w-4.5 h-4.5 text-primary" />
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Efeitos
-                </h3>
+                </h2>
               </div>
               <div className="space-y-2">
-                <label className="flex items-center justify-between p-2.5 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
+                <label className="flex items-center justify-between p-2 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
                   <div>
                     <span className="text-xs font-semibold text-foreground">
                       Letterbox (2.39:1)
                     </span>
-                    <span className="text-[9px] text-muted-foreground block">
+                    <span className="text-caption text-muted-foreground block">
                       Barras cinematográficas
                     </span>
                   </div>
-                  <input
-                    type="checkbox"
+                  <Switch
                     checked={letterbox}
-                    onChange={(e) => setLetterbox(e.target.checked)}
-                    className="w-4 h-4 rounded border-border accent-primary"
+                    onCheckedChange={setLetterbox}
+                    aria-label="Letterbox 2.39:1"
                   />
                 </label>
-                <label className="flex items-center justify-between p-2.5 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
+                <label className="flex items-center justify-between p-2 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
                   <div>
-                    <span className="text-xs font-semibold text-foreground">Film Grain</span>
-                    <span className="text-[9px] text-muted-foreground block">
+                    <span className="text-xs font-semibold text-foreground">Granulado</span>
+                    <span className="text-caption text-muted-foreground block">
                       Textura analógica sutil
                     </span>
                   </div>
-                  <input
-                    type="checkbox"
-                    checked={grain}
-                    onChange={(e) => setGrain(e.target.checked)}
-                    className="w-4 h-4 rounded border-border accent-primary"
-                  />
+                  <Switch checked={grain} onCheckedChange={setGrain} aria-label="Granulado" />
                 </label>
               </div>
             </section>
-            <p className="text-[10px] text-muted-foreground text-center pb-4">
+            <p className="text-caption leading-[18px] text-muted-foreground text-center pb-4">
               Aplique este preset ao gerar seu vídeo no Video Studio
             </p>
           </div>

@@ -5,6 +5,15 @@
 import { assertEquals, assertStrictEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 import {
+  INVALID_JSON,
+  INVALID_JSON_STATUS,
+  VALIDATION_FAILED,
+  VALIDATION_STATUS,
+  parseJsonBody,
+} from "../_shared/validation.ts";
+
+import {
+  BodySchema,
   buildVideoRequest,
   describeTerminalError,
   mapProviderStatus,
@@ -136,4 +145,142 @@ Deno.test("videoStoragePath usa organização/video.mp4 no bucket privado", () =
     ),
     "11111111-1111-1111-1111-111111111111/22222222-2222-2222-2222-222222222222.mp4",
   );
+});
+
+// -- contrato do payload -----------------------------------------------
+// Erro de validacao devolve o envelope unico de _shared/validation.ts: 422
+// VALIDATION_FAILED com `fields`, 400 INVALID_JSON quando o corpo nem JSON e.
+// Antes o index.ts mandava `{ error: parsed.error.flatten() }` — objeto, que
+// src/lib/functions-client.ts descarta por so aceitar `error` string.
+
+const REQUEST_ID = "req-video-generate-test";
+const ORG_ID = "11111111-1111-1111-1111-111111111111";
+const VIDEO_ID = "22222222-2222-2222-2222-222222222222";
+
+function postRequest(body: string): Request {
+  return new Request("http://localhost/video-generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+  });
+}
+
+function parse(payload: unknown) {
+  return parseJsonBody(postRequest(JSON.stringify(payload)), BodySchema, REQUEST_ID);
+}
+
+const validEnqueue = {
+  action: "enqueue",
+  organizationId: ORG_ID,
+  name: "Vídeo do produto",
+  prompt: "product rotating on a white pedestal",
+  aspectRatio: "9:16",
+  duration: 5,
+};
+
+Deno.test("BodySchema aceita um enqueue valido", async () => {
+  const parsed = await parse(validEnqueue);
+  assertEquals(parsed.ok, true);
+  if (!parsed.ok) return;
+  assertEquals(parsed.data.action, "enqueue");
+  // motionPresets tem default([]) — o handler insere o array sem checar.
+  assertEquals(parsed.data.action === "enqueue" ? parsed.data.motionPresets : null, []);
+});
+
+Deno.test("BodySchema aceita status e cancel por videoId", async () => {
+  for (const action of ["status", "cancel"]) {
+    const parsed = await parse({ action, videoId: VIDEO_ID });
+    assertEquals(parsed.ok, true);
+  }
+});
+
+Deno.test("campo obrigatorio ausente -> 422 VALIDATION_FAILED citando o campo", async () => {
+  const { prompt: _omitido, ...semPrompt } = validEnqueue;
+  const parsed = await parse(semPrompt);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, VALIDATION_STATUS);
+  assertEquals(parsed.status, 422);
+  assertEquals(parsed.body.code, VALIDATION_FAILED);
+  assertEquals(parsed.body.fields.map((f) => f.field).includes("prompt"), true);
+});
+
+Deno.test("tipo incorreto -> 422 invalid_type no campo certo", async () => {
+  const parsed = await parse({ ...validEnqueue, name: 42 });
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 422);
+  const campo = parsed.body.fields.find((f) => f.field === "name");
+  assertEquals(campo?.code, "invalid_type");
+});
+
+Deno.test("valores vazios -> 422 too_small (string em branco e prompt curto)", async () => {
+  // name vira "" depois do trim; prompt tem min(10).
+  const parsed = await parse({ ...validEnqueue, name: "   ", prompt: "curto" });
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 422);
+  assertEquals(parsed.body.fields.find((f) => f.field === "name")?.code, "too_small");
+  assertEquals(parsed.body.fields.find((f) => f.field === "prompt")?.code, "too_small");
+});
+
+Deno.test("motionPresets com item vazio -> 422 too_small no indice", async () => {
+  const parsed = await parse({ ...validEnqueue, motionPresets: ["  "] });
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.body.fields[0].field, "motionPresets.0");
+  assertEquals(parsed.body.fields[0].code, "too_small");
+});
+
+Deno.test("discriminador errado -> 422 apontando action", async () => {
+  // action fora de enqueue/status/cancel: o discriminatedUnion reprova em `action`.
+  const parsed = await parse({ action: "explodir", videoId: VIDEO_ID });
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 422);
+  assertEquals(parsed.body.code, VALIDATION_FAILED);
+  assertEquals(parsed.body.fields[0].field, "action");
+});
+
+Deno.test("characterRef invalido -> 422 com o caminho aninhado completo", async () => {
+  const parsed = await parse({
+    ...validEnqueue,
+    characterRef: { label: "Mascote", avatar: 7 },
+  });
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, 422);
+  // `fields` precisa trazer o caminho inteiro, nao so "characterRef".
+  const campo = parsed.body.fields.find((f) => f.field === "characterRef.avatar");
+  assertEquals(campo?.code, "invalid_type");
+});
+
+Deno.test("corpo que nao e JSON -> 400 INVALID_JSON no campo body", async () => {
+  const parsed = await parseJsonBody(postRequest("<nao-e-json>"), BodySchema, REQUEST_ID);
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(parsed.status, INVALID_JSON_STATUS);
+  assertEquals(parsed.status, 400);
+  assertEquals(parsed.body.code, INVALID_JSON);
+  assertEquals(
+    parsed.body.fields.map((f) => f.field),
+    ["body"],
+  );
+});
+
+Deno.test("corpo de erro tem exatamente as chaves do contrato e `error` string", async () => {
+  const parsed = await parse({ action: "status", videoId: "nao-e-uuid" });
+  assertEquals(parsed.ok, false);
+  if (parsed.ok) return;
+  assertEquals(Object.keys(parsed.body).sort(), [
+    "code",
+    "error",
+    "fields",
+    "message",
+    "requestId",
+  ]);
+  assertEquals(typeof parsed.body.error, "string");
+  // o front so mostra `body.error` quando e string: tem que espelhar `message`.
+  assertEquals(parsed.body.error, parsed.body.message);
+  assertEquals(parsed.body.requestId, REQUEST_ID);
 });

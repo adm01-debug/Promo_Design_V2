@@ -32,7 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useAuth } from "@/hooks/use-auth";
 import {
@@ -44,6 +44,8 @@ import {
   SAVED_FILTERS_VERSION,
   migrateSavedFilters,
 } from "../hooks/use-saved-searches";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 interface Props {
   currentFilters: SavedFiltersPayload;
@@ -81,7 +83,6 @@ function diffFilters(a: SavedFiltersPayload, b: SavedFiltersPayload): string[] {
 export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const { currentOrgId } = useOrganizations();
   const { user } = useAuth();
-  const { toast } = useToast();
   const { items, isLoading, create, update, remove } = useSavedSearches(
     currentOrgId,
     user?.id ?? null,
@@ -113,13 +114,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast({ title: "Filtros exportados", description: "JSON baixado com sucesso." });
-    } catch (e) {
-      toast({
-        title: "Erro ao exportar",
-        description: (e as Error).message,
-        variant: "destructive",
-      });
+      toast.success("Filtros exportados", { description: "JSON baixado com sucesso." });
+    } catch (err) {
+      toast.error(mensagemErro(err, "exportar as buscas"));
     }
   };
 
@@ -130,13 +127,9 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       const raw = json?.filters ?? json;
       const parsed = migrateSavedFilters(raw);
       onApply(parsed);
-      toast({ title: "Filtros importados", description: "Snapshot aplicado." });
-    } catch (e) {
-      toast({
-        title: "Arquivo inválido",
-        description: (e as Error).message ?? "JSON não corresponde ao formato esperado.",
-        variant: "destructive",
-      });
+      toast.success("Filtros importados", { description: "Snapshot aplicado." });
+    } catch {
+      toast.error("Não foi possível ler o arquivo. Confira se é um arquivo de filtros salvo.");
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
@@ -166,36 +159,26 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const handleSave = async () => {
     const trimmed = name.trim();
     if (trimmed.length < 2) {
-      toast({
-        title: "Nome muito curto",
-        description: "Use pelo menos 2 caracteres.",
-        variant: "destructive",
-      });
+      toast.error("Nome muito curto", { description: "Use pelo menos 2 caracteres." });
       return;
     }
     if (items.length >= SAVED_SEARCH_LIMIT) {
-      toast({
-        title: "Limite atingido",
+      toast.error("Limite atingido", {
         description: `Máximo de ${SAVED_SEARCH_LIMIT} filtros salvos.`,
-        variant: "destructive",
       });
       return;
     }
     if (items.some((s) => s.name.toLowerCase() === trimmed.toLowerCase())) {
-      toast({
-        title: "Nome duplicado",
-        description: "Já existe um filtro com esse nome.",
-        variant: "destructive",
-      });
+      toast.error("Nome duplicado", { description: "Já existe um filtro com esse nome." });
       return;
     }
     try {
       await create.mutateAsync({ name: trimmed, filters: currentFilters });
-      toast({ title: "Filtros salvos", description: `"${trimmed}" foi adicionado.` });
+      toast.success("Filtros salvos", { description: `"${trimmed}" foi adicionado.` });
       setName("");
       setSaveOpen(false);
-    } catch (e) {
-      toast({ title: "Erro ao salvar", description: (e as Error).message, variant: "destructive" });
+    } catch (err) {
+      toast.error(mensagemErro(err, "ler o arquivo"));
     }
   };
 
@@ -203,31 +186,29 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     const trimmed = renameValue.trim();
     if (trimmed.length < 2) return;
     if (items.some((s) => s.id !== id && s.name.toLowerCase() === trimmed.toLowerCase())) {
-      toast({ title: "Nome duplicado", variant: "destructive" });
+      toast.error("Nome duplicado");
       return;
     }
     try {
       await update.mutateAsync({ id, patch: { name: trimmed } });
-      toast({ title: "Renomeado" });
+      toast.success("Renomeado");
       setRenameId(null);
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar a busca"));
     }
   };
 
   const handleTogglePin = async (s: SavedSearch) => {
     if (!s.is_pinned && pinnedCount >= PINNED_LIMIT) {
-      toast({
-        title: "Limite de fixados",
+      toast.error("Limite de fixados", {
         description: `Máximo de ${PINNED_LIMIT} filtros fixados.`,
-        variant: "destructive",
       });
       return;
     }
     try {
       await update.mutateAsync({ id: s.id, patch: { is_pinned: !s.is_pinned } });
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar a busca"));
     }
   };
 
@@ -255,8 +236,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
           },
         },
       });
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+    } catch (err) {
+      toast.error(mensagemErro(err, "remover a busca"));
     }
   };
 
@@ -271,19 +252,19 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       <TooltipProvider delayDuration={150}>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="default" aria-label="Filtros salvos">
-              <Bookmark className="w-4 h-4 mr-2" />
+            <Button variant="outline" size="sm" aria-label="Filtros salvos">
+              <Bookmark className="w-4 h-4 " />
               Filtros salvos
               {activeId && (
-                <Badge variant="secondary" className="ml-2 text-[10px] px-1.5 py-0">
+                <Badge variant="secondary" className="ml-2 px-2 ">
                   Ativo
                 </Badge>
               )}
               {!activeId && partialMatch && (
                 <Badge
                   variant="outline"
-                  className="ml-2 text-[10px] px-1.5 py-0 border-warning/40 text-warning"
-                  title={`Quase: ${partialMatch.diffs.length} diferença(s)`}
+                  className="ml-2 px-2 border-warning/40 text-warning"
+                  title={`Quase: ${plural(partialMatch.diffs.length, "diferença", "diferenças")}`}
                 >
                   ~{partialMatch.diffs.length}
                 </Badge>
@@ -293,11 +274,11 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
           <DropdownMenuContent align="end" className="w-80">
             <DropdownMenuLabel>Filtros salvos</DropdownMenuLabel>
             <DropdownMenuItem onSelect={() => setSaveOpen(true)} className="cursor-pointer">
-              <Plus className="w-4 h-4 mr-2" />
+              <Plus className="w-4 h-4 " />
               Salvar filtros atuais…
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={handleExportFilters} className="cursor-pointer">
-              <Download className="w-4 h-4 mr-2" />
+              <Download className="w-4 h-4 " />
               Exportar filtros (JSON)
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -307,7 +288,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
               }}
               className="cursor-pointer"
             >
-              <Upload className="w-4 h-4 mr-2" />
+              <Upload className="w-4 h-4 " />
               Importar filtros (JSON)…
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -330,37 +311,39 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                   {isRenaming ? (
                     <div className="flex items-center gap-1 px-1 py-1">
                       <Input
+                        aria-label="Novo nome da busca"
                         value={renameValue}
                         onChange={(e) => setRenameValue(e.target.value)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter") handleRename(s.id);
                           if (e.key === "Escape") setRenameId(null);
                         }}
-                        className="h-7 text-xs"
+                        className="h-9"
                         autoFocus
                         maxLength={80}
                       />
                       <Button
-                        size="icon"
+                        size="icon-sm"
                         variant="ghost"
-                        className="h-7 w-7"
                         onClick={() => handleRename(s.id)}
                         aria-label="Confirmar"
                       >
-                        <Check className="w-3.5 h-3.5" />
+                        <Check className="w-4.5 h-4.5" />
                       </Button>
                     </div>
                   ) : (
                     <div className="flex items-center gap-1 group">
-                      <button
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         type="button"
                         onClick={() => onApply(s.filters)}
-                        className="flex-1 flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent text-left min-w-0"
+                        className="flex-1 flex items-center gap-2 px-2 py-1 text-sm rounded-sm hover:bg-accent text-left min-w-0"
                       >
-                        {s.is_pinned && <Pin className="w-3 h-3 text-muted-foreground shrink-0" />}
+                        {s.is_pinned && <Pin className="w-4 h-4 text-muted-foreground shrink-0" />}
                         <span className="truncate flex-1">{s.name}</span>
                         {isActive && (
-                          <Badge variant="secondary" className="text-[10px] px-1 py-0 shrink-0">
+                          <Badge variant="secondary" className="shrink-0">
                             Ativo
                           </Badge>
                         )}
@@ -369,8 +352,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                             <TooltipTrigger asChild>
                               <Badge
                                 variant="outline"
-                                className="text-[10px] px-1 py-0 shrink-0 border-warning/40 text-warning"
-                                aria-label={`${diffs.length} diferença(s)`}
+                                className="shrink-0 border-warning/40 text-warning"
+                                aria-label={plural(diffs.length, "diferença", "diferenças")}
                               >
                                 ~{diffs.length}
                               </Badge>
@@ -380,26 +363,24 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                             </TooltipContent>
                           </Tooltip>
                         )}
-                      </button>
-                      <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
+                      </Button>
+                      <div className="flex opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
                         <Button
-                          size="icon"
+                          size="icon-sm"
                           variant="ghost"
-                          className="h-7 w-7"
                           onClick={() => handleTogglePin(s)}
                           aria-label={s.is_pinned ? "Desafixar" : "Fixar"}
                           title={s.is_pinned ? "Desafixar" : "Fixar"}
                         >
                           {s.is_pinned ? (
-                            <PinOff className="w-3.5 h-3.5" />
+                            <PinOff className="w-4.5 h-4.5" />
                           ) : (
-                            <Pin className="w-3.5 h-3.5" />
+                            <Pin className="w-4.5 h-4.5" />
                           )}
                         </Button>
                         <Button
-                          size="icon"
+                          size="icon-sm"
                           variant="ghost"
-                          className="h-7 w-7"
                           onClick={() => {
                             setRenameId(s.id);
                             setRenameValue(s.name);
@@ -407,17 +388,17 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           aria-label="Renomear"
                           title="Renomear"
                         >
-                          <Pencil className="w-3.5 h-3.5" />
+                          <Pencil className="w-4.5 h-4.5" />
                         </Button>
                         <Button
-                          size="icon"
+                          size="icon-sm"
                           variant="ghost"
-                          className="h-7 w-7 text-destructive"
+                          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                           onClick={() => setConfirmDeleteId(s.id)}
                           aria-label="Excluir"
                           title="Excluir"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-4.5 h-4.5" />
                         </Button>
                       </div>
                     </div>
@@ -441,7 +422,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
       />
 
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent size="sm">
           <DialogHeader>
             <DialogTitle>Salvar filtros atuais</DialogTitle>
             <DialogDescription>
@@ -449,6 +430,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
             </DialogDescription>
           </DialogHeader>
           <Input
+            aria-label="Nome da busca"
             placeholder="Ex.: Logos do cliente Acme"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -493,7 +475,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
               onClick={() => {
                 if (confirmDeleteId) handleDelete(confirmDeleteId);
               }}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               disabled={remove.isPending}
             >
               Excluir

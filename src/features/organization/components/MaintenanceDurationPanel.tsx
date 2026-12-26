@@ -10,8 +10,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Activity, Loader2, RefreshCcw, Download } from "lucide-react";
+import { Activity, RefreshCcw, Download } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 type SourceKey = "cron" | "manual" | "snapshot_cron" | "snapshot_manual";
 
@@ -111,20 +113,20 @@ export function MaintenanceDurationPanel() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       toast.success(`${rows.length} execuções exportadas`);
-    } catch (e) {
-      toast.error(`Falha ao exportar CSV: ${(e as Error).message}`);
+    } catch (err) {
+      toast.error(mensagemErro(err, "exportar o CSV"));
     }
   };
 
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
+        <h3 className="text-section font-semibold flex items-center gap-2">
           <Activity className="h-4 w-4 text-muted-foreground" /> Latência de manutenção (percentis)
         </h3>
         <div className="flex items-center gap-2">
           <Select value={String(daysBack)} onValueChange={(v) => setDaysBack(Number(v))}>
-            <SelectTrigger className="w-[130px] h-7 text-xs">
+            <SelectTrigger className="w-[130px] h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -135,12 +137,12 @@ export function MaintenanceDurationPanel() {
           </Select>
           <Button
             variant="outline"
-            size="sm"
+            size="xs"
             onClick={exportCsv}
-            className="h-7 gap-1.5 text-xs"
+            className="gap-2"
             title="Exporta até 1000 execuções recentes"
           >
-            <Download className="h-3 w-3" /> CSV
+            <Download className="h-4 w-4 shrink-0" /> CSV
           </Button>
           <Button
             variant="ghost"
@@ -148,17 +150,17 @@ export function MaintenanceDurationPanel() {
             onClick={() => query.refetch()}
             disabled={query.isFetching}
             title="Atualizar"
-            className="h-7 w-7"
+            className="h-8 w-8"
             aria-label="Atualizar duração de manutenções"
           >
-            <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+            <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </div>
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Calculando percentis…
+          <Spinner size="sm" /> Calculando percentis…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar estatísticas de latência.</p>
@@ -167,15 +169,15 @@ export function MaintenanceDurationPanel() {
           {sources.map((src) => {
             const s = data.stats[src];
             return (
-              <Card key={src} className="p-3 space-y-2">
+              <Card key={src} className="p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono">{SOURCE_LABELS[src]}</span>
-                  <span className="text-[10px] text-muted-foreground font-mono">
+                  <span className="text-caption text-muted-foreground font-mono">
                     {s?.count ?? 0} execuções
                   </span>
                 </div>
                 {!s || s.count === 0 ? (
-                  <p className="text-[10px] text-muted-foreground">Sem dados no período.</p>
+                  <p className="text-caption text-muted-foreground">Sem dados no período.</p>
                 ) : (
                   <div className="grid grid-cols-5 gap-1 text-center">
                     {[
@@ -186,10 +188,10 @@ export function MaintenanceDurationPanel() {
                       { label: "max", value: s.max },
                     ].map((m) => (
                       <div key={m.label} className="p-1 rounded bg-muted/40">
-                        <div className="text-[9px] uppercase text-muted-foreground font-mono">
+                        <div className="text-caption uppercase text-muted-foreground font-mono">
                           {m.label}
                         </div>
-                        <div className="text-[11px] font-mono font-medium">{fmtMs(m.value)}</div>
+                        <div className="text-caption font-mono font-medium">{fmtMs(m.value)}</div>
                       </div>
                     ))}
                   </div>

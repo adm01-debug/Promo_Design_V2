@@ -234,21 +234,24 @@ export function AssetAuditTrail({ asset }: Props) {
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="mt-4 border-t pt-3">
       <CollapsibleTrigger asChild>
-        <button
+        <Button
+          variant="ghost"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
           type="button"
-          className="w-full flex items-center justify-between text-sm font-medium hover:text-foreground/80 transition-colors"
+          className="w-full flex items-center justify-between text-sm font-medium hover:text-muted-foreground transition-colors"
         >
           <span className="flex items-center gap-2">
-            <History className="w-4 h-4" />
+            <History className="w-4 h-4 shrink-0" />
             Histórico de auditoria
             {entries.length > 0 && (
-              <Badge variant="secondary" className="text-[10px]">
+              <Badge variant="secondary" className="text-caption">
                 {entries.length}
               </Badge>
             )}
           </span>
           <ChevronDown className={cn("w-4 h-4 transition-transform", open && "rotate-180")} />
-        </button>
+        </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="mt-3 space-y-2">
         {isLoading ? (
@@ -272,37 +275,40 @@ export function AssetAuditTrail({ asset }: Props) {
               className="justify-start flex-wrap gap-1"
               size="sm"
             >
-              <ToggleGroupItem value="ALL" className="h-7 px-2 text-xs gap-1">
+              <ToggleGroupItem value="ALL" className="h-9 px-2 text-xs gap-1">
                 Todos
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {entries.length}
                 </Badge>
               </ToggleGroupItem>
-              <ToggleGroupItem value="INSERT" className="h-7 px-2 text-xs gap-1">
-                <Plus className="w-3 h-3" />
+              <ToggleGroupItem value="INSERT" className="h-9 px-2 text-xs gap-1">
+                <Plus className="w-4 h-4 shrink-0" />
                 Criados
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.INSERT}
                 </Badge>
               </ToggleGroupItem>
-              <ToggleGroupItem value="UPDATE" className="h-7 px-2 text-xs gap-1">
-                <Pencil className="w-3 h-3" />
+              <ToggleGroupItem value="UPDATE" className="h-9 px-2 text-xs gap-1">
+                <Pencil className="w-4 h-4 shrink-0" />
                 Atualizados
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.UPDATE}
                 </Badge>
               </ToggleGroupItem>
-              <ToggleGroupItem value="DELETE" className="h-7 px-2 text-xs gap-1">
-                <Trash2 className="w-3 h-3" />
+              <ToggleGroupItem value="DELETE" className="h-9 px-2 text-xs gap-1">
+                <Trash2 className="w-4 h-4 shrink-0" />
                 Removidos
-                <Badge variant="secondary" className="text-[10px] ml-0.5">
+                <Badge variant="secondary" className="text-caption ml-0.5">
                   {counts.DELETE}
                 </Badge>
               </ToggleGroupItem>
             </ToggleGroup>
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <Select value={userFilter} onValueChange={setUserFilter}>
-                <SelectTrigger className="h-7 px-2 text-xs w-auto min-w-[140px]">
+                <SelectTrigger
+                  className="h-9 px-2 w-auto min-w-[140px]"
+                  aria-label="Filtrar por usuário"
+                >
                   <SelectValue placeholder="Usuário" />
                 </SelectTrigger>
                 <SelectContent>
@@ -319,10 +325,10 @@ export function AssetAuditTrail({ asset }: Props) {
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" className="h-7 px-2 text-xs gap-1">
+                  <Button variant="outline" size="xs" className="gap-1">
                     Campo
                     {fieldFilter.length > 0 && (
-                      <Badge variant="secondary" className="text-[10px] ml-0.5">
+                      <Badge variant="secondary" className="text-caption ml-0.5">
                         {fieldFilter.length}
                       </Badge>
                     )}
@@ -346,27 +352,22 @@ export function AssetAuditTrail({ asset }: Props) {
 
               <Button
                 variant="outline"
-                size="sm"
-                className="h-7 px-2 text-xs gap-1"
+                size="xs"
+                className="gap-1"
                 onClick={() => setSortDir((d) => (d === "desc" ? "asc" : "desc"))}
                 title={sortDir === "desc" ? "Mais recentes primeiro" : "Mais antigos primeiro"}
               >
                 {sortDir === "desc" ? (
-                  <ArrowDownWideNarrow className="w-3 h-3" />
+                  <ArrowDownWideNarrow className="w-4 h-4 shrink-0" />
                 ) : (
-                  <ArrowUpWideNarrow className="w-3 h-3" />
+                  <ArrowUpWideNarrow className="w-4 h-4 shrink-0" />
                 )}
                 Data
               </Button>
 
               {hasExtraFilters && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-7 px-2 text-xs gap-1"
-                  onClick={clearExtra}
-                >
-                  <X className="w-3 h-3" />
+                <Button variant="ghost" size="xs" className="gap-1" onClick={clearExtra}>
+                  <X className="w-4 h-4 shrink-0" />
                   Limpar
                 </Button>
               )}
@@ -385,16 +386,16 @@ export function AssetAuditTrail({ asset }: Props) {
                   return (
                     <li
                       key={e.id}
-                      className="rounded-md border border-border p-2.5 space-y-2 bg-card/50"
+                      className="rounded-md border border-border p-2 space-y-2 bg-card/50"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
-                          <Badge variant={meta.variant} className="text-[10px] gap-1">
-                            <Icon className="w-3 h-3" />
+                          <Badge variant={meta.variant} className="text-caption gap-1">
+                            <Icon className="w-4 h-4 shrink-0" />
                             {meta.label}
                           </Badge>
                           {e.version !== null && (
-                            <Badge variant="outline" className="text-[10px]">
+                            <Badge variant="outline" className="text-caption">
                               v{e.version}
                             </Badge>
                           )}
@@ -409,8 +410,8 @@ export function AssetAuditTrail({ asset }: Props) {
                           <div className="flex items-center gap-0.5 shrink-0">
                             <Button
                               variant="ghost"
-                              size="sm"
-                              className="h-7 px-2 text-xs"
+                              size="xs"
+
                               onClick={() => openDiff(e)}
                               disabled={!canCompare}
                               title={
@@ -419,19 +420,18 @@ export function AssetAuditTrail({ asset }: Props) {
                                   : "Sem versão anterior para comparar"
                               }
                             >
-                              <GitCompare className="w-3 h-3 mr-1" />
+                              <GitCompare className="w-4 h-4 " />
                               Comparar com anterior
                             </Button>
                             {canCompare && (
                               <Button
                                 variant="ghost"
-                                size="icon"
-                                className="h-7 w-7"
+                                size="icon-sm"
                                 onClick={() => copyDeepLink(e)}
                                 title="Copiar link direto deste diff"
                                 aria-label="Copiar link direto deste diff"
                               >
-                                <Link2 className="w-3 h-3" />
+                                <Link2 className="w-4 h-4 shrink-0" />
                               </Button>
                             )}
                           </div>
@@ -450,7 +450,7 @@ export function AssetAuditTrail({ asset }: Props) {
                                   <TooltipTrigger asChild>
                                     <Badge
                                       variant="outline"
-                                      className="text-[10px] border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10 cursor-help"
+                                      className="text-caption border-warning/40 text-warning bg-warning/10 cursor-help"
                                       tabIndex={0}
                                     >
                                       {FIELD_LABELS[f]}
@@ -461,23 +461,23 @@ export function AssetAuditTrail({ asset }: Props) {
                                     align="start"
                                     className="max-w-md p-0 overflow-hidden"
                                   >
-                                    <div className="px-3 py-2 border-b bg-muted/40 text-[11px] font-medium capitalize">
+                                    <div className="px-3 py-2 border-b bg-muted/40 text-caption font-medium capitalize">
                                       {FIELD_LABELS[f]}
                                     </div>
                                     <div className="grid grid-cols-1 gap-2 p-3 text-xs">
                                       <div>
-                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">
+                                        <div className="text-caption uppercase tracking-wide text-muted-foreground mb-1">
                                           Antes
                                         </div>
-                                        <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-snug max-h-32 overflow-auto rounded bg-destructive/10 text-destructive p-2">
+                                        <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-snug max-h-32 overflow-auto rounded bg-destructive/10 text-destructive p-2">
                                           {oldStr}
                                         </pre>
                                       </div>
                                       <div>
-                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">
+                                        <div className="text-caption uppercase tracking-wide text-muted-foreground mb-1">
                                           Depois
                                         </div>
-                                        <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-snug max-h-32 overflow-auto rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 p-2">
+                                        <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-snug max-h-32 overflow-auto rounded bg-success/10 text-success p-2">
                                           {newStr}
                                         </pre>
                                       </div>
@@ -490,7 +490,7 @@ export function AssetAuditTrail({ asset }: Props) {
                         </div>
                       )}
                       {e.action === "UPDATE" && e.changed_fields.length === 0 && (
-                        <div className="text-[11px] text-muted-foreground italic">
+                        <div className="text-caption text-muted-foreground italic">
                           Sem mudanças nos campos rastreados
                         </div>
                       )}
@@ -502,12 +502,12 @@ export function AssetAuditTrail({ asset }: Props) {
             {hasMore && (
               <div
                 ref={sentinelRef}
-                className="pt-2 flex flex-col items-center gap-1 text-[11px] text-muted-foreground"
+                className="pt-2 flex flex-col items-center gap-1 text-caption text-muted-foreground"
               >
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="h-7 px-3 text-xs"
+                  size="xs"
+
                   onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 >
                   Carregar mais ({filteredEntries.length - visibleEntries.length} restantes)
@@ -515,7 +515,7 @@ export function AssetAuditTrail({ asset }: Props) {
               </div>
             )}
             {!hasMore && filteredEntries.length > PAGE_SIZE && (
-              <div className="pt-1 text-center text-[11px] text-muted-foreground">
+              <div className="pt-1 text-center text-caption text-muted-foreground">
                 Mostrando todos os {filteredEntries.length} registros
               </div>
             )}

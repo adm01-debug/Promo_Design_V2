@@ -4,3 +4,15 @@ node_modules
 supabase/migrations
 src/integrations/supabase/types.ts
 src/integrations/supabase/client.ts
+
+# Copia do kit promo-tarefas: fica identica a origem.
+supabase/functions/_shared/promo-tarefas
+supabase/functions/eventos-inbox
+supabase/functions/eventos-despachante
+
+# Checagem da copia do kit promo-tarefas: vem pronta do kit, nao se formata aqui.
+scripts/check-promo-tarefas.mjs
+scripts/check-migrations.mjs
+
+# Cache da ferramenta impeccable (gerado em tempo de execucao).
+.impeccable

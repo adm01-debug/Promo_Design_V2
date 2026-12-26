@@ -9,7 +9,7 @@ import {
   RotateCcw,
   Building2,
   Check,
-  Loader2,
+  LayoutDashboard,
 } from "lucide-react";
 import {
   DndContext,
@@ -29,12 +29,15 @@ import { useMagicUpHistory } from "@/features/magic-up";
 import { useMockupDrafts } from "@/features/mockup";
 import { useAuth } from "@/hooks/use-auth";
 import DashboardWidgetWrapper from "@/components/DashboardWidgetWrapper";
+import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { useWidgetLayout, type WidgetId } from "@/hooks/use-widget-layout";
 import { useOrganizationInvites } from "@/features/organization/hooks/use-invites";
 import heroMockup from "@/assets/hero-mockup.jpg";
 import mockupCard from "@/assets/mockup-card.jpg";
 import mockupSocial from "@/assets/mockup-social.jpg";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   getGreeting,
@@ -45,18 +48,38 @@ import {
   WIDGET_RENDERERS,
   type WidgetProps,
 } from "@/features/dashboard";
+import { PageTitle } from "../components/PageHeader";
+import PageContainer from "../components/PageContainer";
 
 const Dashboard = () => {
   const { user } = useAuth();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [gridColumns, setGridColumns] = useState<ColumnCount>(getDefaultColumns);
   const [isEditing, setIsEditing] = useState(false);
-  const { orders, isLoading: ordersLoading } = useServiceOrders({ fetchAll: true });
-  const { items: magicUpItems } = useMagicUpHistory();
-  const { drafts, isLoading: draftsLoading } = useMockupDrafts();
+  const {
+    orders,
+    isLoading: ordersLoading,
+    isError: ordersError,
+    refetch: refetchOrders,
+  } = useServiceOrders({ fetchAll: true });
+  const {
+    items: magicUpItems,
+    isLoading: magicUpLoading,
+    isError: magicUpError,
+    refetch: refetchMagicUp,
+  } = useMagicUpHistory();
+  const {
+    drafts,
+    isLoading: draftsLoading,
+    isError: draftsError,
+    refetch: refetchDrafts,
+  } = useMockupDrafts();
+  const [retrying, setRetrying] = useState(false);
   const { widgetOrder, hiddenWidgets, updateOrder, resetOrder, isDefault } = useWidgetLayout();
   const { invites, acceptInvite } = useOrganizationInvites(null);
   const { hasNoOrg: noOrg } = useOrganizations();
+
+  const visibleWidgets = widgetOrder.filter((widgetId) => !hiddenWidgets.includes(widgetId));
 
   const userEmail = user?.email;
 
@@ -98,6 +121,31 @@ const Dashboard = () => {
     [orders, drafts, magicUpItems],
   );
 
+  // Erro só conta quando não há dado guardado; ao refazer, a consulta volta a "carregando".
+  const ordersFailed = ordersError && orders.length === 0;
+  const draftsFailed = draftsError && drafts.length === 0;
+  const magicUpFailed = magicUpError && magicUpItems.length === 0;
+  const hasError = retrying || ordersFailed || draftsFailed || magicUpFailed;
+  const ordersMissing = ordersFailed || ordersLoading;
+  const draftsMissing = draftsFailed || draftsLoading;
+  const magicUpMissing = magicUpFailed || magicUpLoading;
+
+  const retryFailed = async () => {
+    setRetrying(true);
+    await Promise.all([
+      ordersFailed && refetchOrders(),
+      draftsFailed && refetchDrafts(),
+      magicUpFailed && refetchMagicUp(),
+    ]);
+    setRetrying(false);
+  };
+
+  const pecas = (q: unknown) => {
+    const n = parseInt(String(q)) || 0;
+    if (n === 0) return "";
+    return ` \u00b7 ${n.toLocaleString("pt-BR")} ${n === 1 ? "pe\u00e7a" : "pe\u00e7as"}`;
+  };
+
   const stats = useMemo(() => {
     const abertas = orders.filter((o) => o.status === "aberta").length;
     const producao = orders.filter((o) => o.status === "em_producao").length;
@@ -108,38 +156,44 @@ const Dashboard = () => {
     const weeklyIa = weeklyData.map((w) => w.ia);
     return [
       {
-        label: "Ordens de Serviço",
-        value: orders.length,
+        label: "OS abertas",
+        value: ordersMissing ? null : abertas,
         icon: ClipboardList,
-        change: `${abertas} abertas`,
+        change: `${orders.length} no total`,
         sparkData: weeklyOs,
+        to: "/mockup/service-orders?status=aberta",
       },
       {
         label: "Em Produção",
-        value: producao,
+        value: ordersMissing ? null : producao,
         icon: Clock,
         change: `${concluidas} concluídas`,
-        sparkData: weeklyOs,
+        to: "/mockup/service-orders?status=em_producao",
       },
       {
         label: "Imagens IA",
-        value: magicUpItems.length,
+        value: magicUpMissing ? null : magicUpItems.length,
         icon: Sparkles,
         change: `${magicUpItems.filter((i) => i.favorite).length} favoritas`,
         sparkData: weeklyIa,
+        to: "/magicup/history",
       },
       {
         label: "Rascunhos",
-        value: draftCount,
+        value: draftsMissing ? null : draftCount,
         icon: FolderOpen,
         change: draftCount > 0 ? `${draftCount} salvos` : "Sem rascunhos",
         sparkData: weeklyMockups,
+        to: "/mockup/drafts",
       },
     ];
-  }, [orders, magicUpItems, drafts, weeklyData]);
+  }, [orders, magicUpItems, drafts, weeklyData, ordersMissing, magicUpMissing, draftsMissing]);
 
-  const isLoading = ordersLoading || draftsLoading;
   const hasActivity = weeklyData.some((w) => w.os + w.mockups + w.ia > 0);
+  // Ao tentar de novo os blocos ficam no lugar, com traço no que falta. As imagens só seguram
+  // a tela quando, sem elas, ela pareceria vazia.
+  const isLoading =
+    !retrying && (ordersLoading || draftsLoading || (magicUpLoading && !hasActivity));
 
   const recentProjects = useMemo(() => {
     type RecentItem = {
@@ -147,7 +201,7 @@ const Dashboard = () => {
       category: string;
       thumbnail: string;
       lastEdited: string;
-      views: number;
+      views?: number;
       path?: string;
       _sortDate: string;
     };
@@ -158,7 +212,6 @@ const Dashboard = () => {
         category: "Mockup",
         thumbnail: d.thumbnailUrl || heroMockup,
         lastEdited: formatRelativeDate(d.updatedAt),
-        views: 0,
         path: `/mockup/new?draft=${d.id}`,
         _sortDate: d.updatedAt,
       });
@@ -168,8 +221,7 @@ const Dashboard = () => {
         title: `OS ${o.osNumber} — ${o.productName}`,
         category: o.technique,
         thumbnail: o.mockupImageUrl || mockupCard,
-        lastEdited: formatRelativeDate(o.updatedAt),
-        views: parseInt(String(o.quantity)) || 0,
+        lastEdited: `${formatRelativeDate(o.updatedAt)}${pecas(o.quantity)}`,
         path: `/mockup/service-order?edit=${o.id}`,
         _sortDate: o.updatedAt,
       });
@@ -180,14 +232,13 @@ const Dashboard = () => {
         category: "Magic Up",
         thumbnail: m.imageUrl || mockupSocial,
         lastEdited: formatRelativeDate(m.createdAt),
-        views: 0,
         path: `/magicup/history`,
         _sortDate: m.createdAt,
       });
     });
     items.sort((a, b) => new Date(b._sortDate).getTime() - new Date(a._sortDate).getTime());
-    return items.slice(0, 6);
-  }, [drafts, orders, magicUpItems]);
+    return items.slice(0, gridColumns === 5 ? 10 : gridColumns * 2);
+  }, [drafts, orders, magicUpItems, gridColumns]);
 
   const heatmapData = useMemo(
     () =>
@@ -202,6 +253,7 @@ const Dashboard = () => {
   const widgetProps: WidgetProps = {
     stats,
     isLoading,
+    hasError,
     weeklyData,
     hasActivity,
     heatmapData,
@@ -213,15 +265,17 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-6xl">
+    <PageContainer variant="largo">
       {noOrg && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="mb-8 p-8 rounded-2xl border-2 border-dashed border-primary/20 bg-primary/5 flex flex-col items-center text-center"
+          className="mb-8 p-8 rounded-lg border-2 border-dashed border-primary/20 bg-primary/5 flex flex-col items-center text-center"
         >
           <Building2 className="h-12 w-12 text-primary mb-4 opacity-50" />
-          <h2 className="text-xl font-bold mb-2">Você ainda não faz parte de uma Organização</h2>
+          <h2 className="text-section font-semibold mb-2">
+            Você ainda não faz parte de uma Organização
+          </h2>
           <p className="text-muted-foreground max-w-md mb-6">
             Para começar a criar e gerenciar seus projetos, você precisa criar uma organização ou
             ser convidado para uma existente.
@@ -263,15 +317,11 @@ const Dashboard = () => {
                   <div className="flex items-center gap-2 w-full sm:w-auto">
                     <Button
                       size="sm"
-                      className="flex-1 sm:flex-none gap-1.5"
+                      className="flex-1 sm:flex-none gap-2"
                       onClick={() => acceptInvite.mutate(inv.token)}
                       disabled={acceptInvite.isPending}
                     >
-                      {acceptInvite.isPending ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <Check className="h-3.5 w-3.5" />
-                      )}
+                      <Check className="h-4.5 w-4.5" />
                       Aceitar Convite
                     </Button>
                   </div>
@@ -279,7 +329,7 @@ const Dashboard = () => {
               ))}
             </div>
           )}
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex flex-wrap items-center gap-1.5">
+          <PageTitle>
             <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               {greeting}
               {firstName ? "," : "!"}
@@ -298,11 +348,11 @@ const Dashboard = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="text-muted-foreground font-normal text-base sm:text-lg"
+              className="sr-only"
             >
-              👋
+              Olá
             </motion.span>
-          </h1>
+          </PageTitle>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Sistema de Criação para o Time de Artes
           </p>
@@ -318,7 +368,7 @@ const Dashboard = () => {
                   className="text-muted-foreground hover:text-foreground"
                   aria-label="Restaurar layout padrão"
                 >
-                  <RotateCcw className="w-4 h-4" />
+                  <RotateCcw className="w-4 h-4 shrink-0" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Restaurar layout padrão</TooltipContent>
@@ -334,7 +384,7 @@ const Dashboard = () => {
                 className={isEditing ? "bg-primary text-primary-foreground" : ""}
                 data-tour="customize"
               >
-                <Settings2 className="w-4 h-4 mr-1.5" />
+                <Settings2 className="w-4 h-4 " />
                 <span className="text-xs hidden sm:inline">
                   {isEditing ? "Concluir" : "Personalizar"}
                 </span>
@@ -355,7 +405,7 @@ const Dashboard = () => {
             exit={{ opacity: 0, height: 0 }}
             className="mb-4 overflow-hidden"
           >
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary/10 border border-primary/20 text-xs text-primary">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 text-xs text-primary">
               <Settings2 className="w-4 h-4 shrink-0" />
               <span>
                 Arraste os widgets pelas alças <strong>⠿</strong> para reorganizar o dashboard
@@ -365,26 +415,43 @@ const Dashboard = () => {
         )}
       </AnimatePresence>
 
+      {hasError && (
+        <Card className="mb-6 sm:mb-8">
+          <ErrorState
+            title="Alguns dados não carregaram"
+            onRetry={() => void retryFailed()}
+            retrying={retrying}
+          />
+        </Card>
+      )}
+
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={widgetOrder} strategy={verticalListSortingStrategy}>
           <div className="space-y-0">
-            {widgetOrder
-              .filter((widgetId) => !hiddenWidgets.includes(widgetId))
-              .map((widgetId) => (
-                <DashboardWidgetWrapper key={widgetId} id={widgetId} isEditing={isEditing}>
-                  {WIDGET_RENDERERS[widgetId] ? (
-                    WIDGET_RENDERERS[widgetId](widgetProps)
-                  ) : (
-                    <div className="p-4 border border-dashed rounded-xl text-muted-foreground text-xs italic">
-                      Widget "{widgetId}" não encontrado ou desabilitado.
-                    </div>
-                  )}
-                </DashboardWidgetWrapper>
-              ))}
+            {visibleWidgets.length === 0 && (
+              <EmptyState
+                icon={LayoutDashboard}
+                title="Nenhum widget visível"
+                description="Todos os blocos do dashboard estão ocultos."
+                actionLabel="Escolher widgets"
+                actionPath="/dashboard/widgets"
+              />
+            )}
+            {visibleWidgets.map((widgetId) => (
+              <DashboardWidgetWrapper key={widgetId} id={widgetId} isEditing={isEditing}>
+                {WIDGET_RENDERERS[widgetId] ? (
+                  WIDGET_RENDERERS[widgetId](widgetProps)
+                ) : (
+                  <div className="p-4 border border-dashed rounded-xl text-muted-foreground text-xs italic">
+                    Widget "{widgetId}" não encontrado ou desabilitado.
+                  </div>
+                )}
+              </DashboardWidgetWrapper>
+            ))}
           </div>
         </SortableContext>
       </DndContext>
-    </div>
+    </PageContainer>
   );
 };
 

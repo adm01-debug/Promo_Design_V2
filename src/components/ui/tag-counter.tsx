@@ -28,7 +28,7 @@ export function TagCounter({ count, max = 20, warnAt, className }: TagCounterPro
   return (
     <span
       className={cn(
-        "text-[11px] tabular-nums font-mono transition-colors",
+        "text-caption tabular-nums font-mono transition-colors",
         atLimit
           ? "text-destructive font-semibold"
           : nearLimit

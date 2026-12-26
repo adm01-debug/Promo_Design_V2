@@ -108,6 +108,15 @@ export const UPDATED_RANGE_OPTIONS: UpdatedRangeOption[] = [
   { value: "90d", label: "Últimos 90 dias", hours: 24 * 90 },
 ];
 
+export const ASSET_TYPE_LABEL: Record<AssetType, string> = {
+  logo: "Logo",
+  art: "Arte",
+  photo: "Foto",
+  mockup: "Mockup",
+  document: "Documento",
+  other: "Outro",
+};
+
 export const VALID_ASSET_TYPES: AssetType[] = [
   "logo",
   "art",

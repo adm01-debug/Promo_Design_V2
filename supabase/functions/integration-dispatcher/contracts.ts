@@ -6,6 +6,8 @@
  * sistema aceita. Manter os contratos aqui (e nao espalhados nos adapters)
  * deixa a divergencia com os repos de destino visivel em um unico lugar.
  */
+import { z } from "https://esm.sh/zod@3.23.8";
+import type { ContractVersion } from "../_shared/contract-version.ts";
 
 export const DESTINATIONS = ["champions", "fast_gravacoes", "supply"] as const;
 export type Destination = (typeof DESTINATIONS)[number];
@@ -20,6 +22,23 @@ export interface QueuedEvent {
   attempts: number;
 }
 
+/**
+ * Espelho em zod da interface acima. A linha de `dequeue_integration_events` e
+ * dado de banco, nao contrato garantido: antes o index.ts fazia
+ * `as QueuedEvent[]` e uma linha torta (destino novo que o codigo nao conhece,
+ * `payload` nulo, `attempts` ausente) so estourava la dentro do adapter — ou
+ * passava batido e virava POST com `undefined` no corpo.
+ */
+export const QueuedEventSchema = z.object({
+  event_id: z.string().uuid(),
+  entity: z.enum(["service_order", "design"]),
+  entity_id: z.string().uuid(),
+  event: z.string().min(1),
+  destination: z.enum(DESTINATIONS),
+  payload: z.record(z.unknown()),
+  attempts: z.number().int().gte(0),
+});
+
 /** O que um adapter devolve para o dispatcher. */
 export interface AdapterResult {
   /** delivered = aceito pelo destino; skipped = nao se aplica; retry = falhou */
@@ -32,6 +51,11 @@ export interface AdapterContext {
   fetchImpl: typeof fetch;
   /** Config do destino (URL + credencial), resolvida do env da function. */
   config: DestinationConfig;
+  /**
+   * Versao do contrato de saida. Ausente = v1 (padrao): corpo byte a byte o de
+   * hoje. v2 declara `contract_version` dentro do corpo assinado.
+   */
+  contractVersion?: ContractVersion;
 }
 
 export interface DestinationConfig {

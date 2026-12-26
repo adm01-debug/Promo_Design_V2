@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import type { AuditFilterState } from "../components/AuditFilters";
 
 export function useAuditShortcuts({
@@ -13,8 +13,6 @@ export function useAuditShortcuts({
   setFilters: (s: AuditFilterState) => void;
   setAlertsOpen: (open: boolean) => void;
 }) {
-  const { toast } = useToast();
-
   useEffect(() => {
     let pendingG = false;
     let pendingGTimer: number | undefined;
@@ -47,7 +45,7 @@ export function useAuditShortcuts({
             tableName: undefined,
             userId: undefined,
           });
-          toast({ title: "Filtros limpos" });
+          toast("Filtros limpos");
         }
         return;
       }
@@ -55,11 +53,18 @@ export function useAuditShortcuts({
       if (editable) return;
 
       if (e.key === "/") {
-        const input = document.getElementById("audit-record-id-input") as HTMLInputElement | null;
-        if (input) {
-          e.preventDefault();
-          input.focus();
-          input.select();
+        e.preventDefault();
+        const focar = () => {
+          const input = document.getElementById("audit-record-id-input") as HTMLInputElement | null;
+          input?.focus();
+          input?.select();
+        };
+        if (document.getElementById("audit-record-id-input")) {
+          focar();
+        } else {
+          const abrir = document.getElementById("audit-more-filters") as HTMLButtonElement | null;
+          abrir?.click();
+          requestAnimationFrame(focar);
         }
         return;
       }
@@ -87,5 +92,5 @@ export function useAuditShortcuts({
       window.removeEventListener("keydown", handler);
       window.clearTimeout(pendingGTimer);
     };
-  }, [hasAnyFilter, currentOrgId, setFilters, setAlertsOpen, toast]);
+  }, [hasAnyFilter, currentOrgId, setFilters, setAlertsOpen]);
 }

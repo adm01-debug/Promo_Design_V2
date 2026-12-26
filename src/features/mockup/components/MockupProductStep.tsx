@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
-import { Search, Loader2, Package, ChevronLeft, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Package } from "lucide-react";
+import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
+import { SearchField } from "@/components/SearchField";
+import { ResultsPagination } from "@/components/ResultsPagination";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface MockupProductStepProps {
   search: string;
@@ -11,7 +15,11 @@ interface MockupProductStepProps {
   setPage: (fn: (p: number) => number) => void;
   products: DbProduct[];
   totalPages: number;
+  total: number;
+  pageSize: number;
   productsLoading: boolean;
+  productsError?: boolean;
+  onRetry?: () => void;
   selectedProductId: string | null;
   onSelect: (product: DbProduct) => void;
 }
@@ -23,7 +31,11 @@ const MockupProductStep = ({
   setPage,
   products,
   totalPages,
+  total,
+  pageSize,
   productsLoading,
+  productsError,
+  onRetry,
   selectedProductId,
   onSelect,
 }: MockupProductStepProps) => (
@@ -35,38 +47,39 @@ const MockupProductStep = ({
     className="flex-1 flex flex-col overflow-hidden"
   >
     <div className="p-4 border-b border-border shrink-0">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <input
-          type="text"
-          placeholder="Buscar produto por nome ou SKU... (6.100+ produtos)"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(() => 0);
-          }}
-          className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-muted border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
-        />
-      </div>
+      <SearchField
+        value={search}
+        onValueChange={(v) => {
+          setSearch(v);
+          setPage(() => 0);
+        }}
+        label="Buscar"
+        placeholder="Buscar produto por nome ou SKU…"
+      />
     </div>
     <div className="flex-1 overflow-auto p-4">
       {productsLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 text-primary animate-spin" />
-          <span className="ml-2 text-sm text-muted-foreground">Carregando produtos...</span>
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+          role="status"
+          aria-busy="true"
+        >
+          <span className="sr-only">Carregando</span>
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-square rounded-lg" />
+          ))}
         </div>
+      ) : productsError ? (
+        <ErrorState title="Não foi possível carregar os produtos" onRetry={onRetry} />
       ) : products.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20">
-          <Package className="w-10 h-10 text-muted-foreground mb-2" />
-          <p className="text-sm text-muted-foreground">Nenhum produto encontrado</p>
-          {search ? (
-            <p className="mt-1 text-xs text-muted-foreground">Tente outro nome ou SKU.</p>
-          ) : (
-            <p className="mt-1 max-w-xs text-center text-xs text-muted-foreground">
-              O catálogo de produtos está indisponível agora. Tente novamente em instantes.
-            </p>
-          )}
-        </div>
+        <EmptyState
+          size="compact"
+          icon={Package}
+          title={search ? "Nenhum produto encontrado" : "Nenhum produto no catálogo"}
+          description={search ? "Tente outro nome ou SKU." : undefined}
+          actionLabel={search ? "Limpar filtros" : undefined}
+          onAction={search ? () => setSearch("") : undefined}
+        />
       ) : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
@@ -74,7 +87,7 @@ const MockupProductStep = ({
               <button
                 key={product.id}
                 onClick={() => onSelect(product)}
-                className={`group rounded-lg border transition-all overflow-hidden text-left ${
+                className={`group rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left ${
                   selectedProductId === product.id
                     ? "border-primary ring-2 ring-primary/20"
                     : "border-border hover:border-primary/40"
@@ -91,43 +104,34 @@ const MockupProductStep = ({
                     }}
                   />
                   {product.allows_personalization && (
-                    <span className="absolute top-1 right-1 text-[8px] bg-primary/20 text-primary px-1.5 py-0.5 rounded font-mono">
-                      PERS
+                    <span className="absolute top-1 right-1 text-xs bg-background/90 text-foreground border border-border px-2 py-0.5 rounded-md font-medium">
+                      Personalizável
                     </span>
                   )}
                 </div>
                 <div className="p-2 bg-card">
-                  <h3 className="text-xs font-semibold text-foreground truncate">{product.name}</h3>
-                  <p className="text-[10px] text-muted-foreground truncate">{product.sku}</p>
+                  <h2
+                    className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
+                    title={product.name}
+                  >
+                    {product.name}
+                  </h2>
+                  <p className="text-caption text-muted-foreground truncate" title={product.sku}>
+                    {product.sku}
+                  </p>
                 </div>
               </button>
             ))}
           </div>
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-4 pt-4 border-t border-border">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={page === 0}
-                onClick={() => setPage((p) => p - 1)}
-                className="text-xs"
-              >
-                <ChevronLeft className="w-3 h-3" /> Anterior
-              </Button>
-              <span className="text-xs text-muted-foreground font-mono">
-                {page + 1} / {totalPages}
-              </span>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={page >= totalPages - 1}
-                onClick={() => setPage((p) => p + 1)}
-                className="text-xs"
-              >
-                Próximo <ChevronDown className="w-3 h-3 rotate-[-90deg]" />
-              </Button>
-            </div>
-          )}
+          <ResultsPagination
+            className="justify-center mt-4 pt-4 border-t border-border"
+            page={page + 1}
+            pageSize={pageSize}
+            total={total}
+            totalPages={totalPages}
+            onPageChange={(p) => setPage(() => p - 1)}
+            itemNoun="produto"
+          />
         </>
       )}
     </div>

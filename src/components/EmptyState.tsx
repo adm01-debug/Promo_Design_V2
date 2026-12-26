@@ -2,14 +2,44 @@ import { motion } from "framer-motion";
 import { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
   icon: LucideIcon;
   title: string;
-  description: string;
+  description?: string;
   actionLabel?: string;
   actionPath?: string;
+  onAction?: () => void;
+  secondaryLabel?: string;
+  secondaryPath?: string;
+  onSecondary?: () => void;
+  /** `page` para telas inteiras; `compact` para painéis e janelas. */
+  size?: "page" | "compact";
 }
+
+/** Botão do estado vazio: vira link quando há caminho e botão quando há ação. */
+const renderAction = (
+  label?: string,
+  path?: string,
+  onClick?: () => void,
+  variant: "default" | "outline" = "default",
+) => {
+  if (!label) return null;
+  if (path)
+    return (
+      <Button asChild variant={variant}>
+        <Link to={path}>{label}</Link>
+      </Button>
+    );
+  if (onClick)
+    return (
+      <Button type="button" variant={variant} onClick={onClick}>
+        {label}
+      </Button>
+    );
+  return null;
+};
 
 const EmptyState = ({
   icon: Icon,
@@ -17,29 +47,41 @@ const EmptyState = ({
   description,
   actionLabel,
   actionPath,
-}: EmptyStateProps) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    className="flex flex-col items-center justify-center py-16 px-4 text-center"
-    role="status"
-    aria-label={title}
-  >
+  onAction,
+  secondaryLabel,
+  secondaryPath,
+  onSecondary,
+  size = "page",
+}: EmptyStateProps) => {
+  const primary = renderAction(actionLabel, actionPath, onAction);
+  const secondary = renderAction(secondaryLabel, secondaryPath, onSecondary, "outline");
+
+  return (
     <motion.div
-      animate={{ y: [0, -6, 0] }}
-      transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-      className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-5"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className={cn(
+        "flex flex-col items-center justify-center px-4 text-center",
+        size === "compact" ? "py-8" : "py-16",
+      )}
+      role="status"
+      aria-label={title}
     >
-      <Icon className="w-8 h-8 text-muted-foreground" />
+      <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-muted">
+        <Icon className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
+      </div>
+      <h2 className="max-w-full break-words text-section font-semibold text-foreground">{title}</h2>
+      {description && (
+        <p className="mt-1 max-w-prose text-sm text-muted-foreground">{description}</p>
+      )}
+      {(primary || secondary) && (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          {primary}
+          {secondary}
+        </div>
+      )}
     </motion.div>
-    <h3 className="font-display font-bold text-lg text-foreground mb-1">{title}</h3>
-    <p className="text-sm text-muted-foreground max-w-xs mb-6">{description}</p>
-    {actionLabel && actionPath && (
-      <Link to={actionPath}>
-        <Button className="bg-gradient-primary text-primary-foreground">{actionLabel}</Button>
-      </Link>
-    )}
-  </motion.div>
-);
+  );
+};
 
 export default EmptyState;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bell, Plus, Trash2, Loader2 } from "lucide-react";
+import { Bell, Plus, Trash2 } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   useAuditAlertRules,
   useDeleteAuditAlertRule,
@@ -19,6 +19,10 @@ import {
 } from "../hooks/use-audit-alerts";
 import { AuditAlertRuleForm } from "./AuditAlertRuleForm";
 import type { AuditFilterState } from "./AuditFilters";
+import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 interface Props {
   open: boolean;
@@ -39,12 +43,19 @@ export function AuditAlertsManager({
   members,
   prefill,
 }: Props) {
-  const { toast } = useToast();
   const { data: rules = [], isLoading } = useAuditAlertRules(organizationId);
   const update = useUpdateAuditAlertRule();
   const remove = useDeleteAuditAlertRule();
   const [formOpen, setFormOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
+  // Só anuncia "a partir dos filtros" quando há filtro de verdade — `prefill` pode vir como
+  // `{}` e o estado padrão (página 1, sem aba) também ocupa espaço.
+  const aplicarFiltros = Object.entries(prefill ?? {}).some(([k, v]) => {
+    if (v === undefined || v === null || v === "") return false;
+    if (Array.isArray(v)) return v.length > 0;
+    return !(k === "page" && String(v) === "1");
+  });
   const ownRules = rules.filter((r) => r.user_id === currentUserId);
   const teamRules = rules.filter((r) => r.user_id !== currentUserId);
 
@@ -52,29 +63,37 @@ export function AuditAlertsManager({
     try {
       await update.mutateAsync({ id: rule.id, patch: { is_active: value } });
     } catch (err) {
-      toast({
-        title: "Erro ao alterar regra",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error(mensagemErro(err, "alterar a regra"));
     }
   };
 
   const handleDelete = async (id: string) => {
+    setConfirmDelete(null);
     try {
       await remove.mutateAsync(id);
-      toast({ title: "Regra removida" });
+      toast.success("Regra removida");
     } catch (err) {
-      toast({
-        title: "Erro ao remover",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error(mensagemErro(err, "remover a regra"));
     }
   };
 
   return (
     <>
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmDelete(null);
+        }}
+        title={`Excluir a regra ${rules.find((r) => r.id === confirmDelete)?.name ?? ""}?`}
+        confirmLabel="Excluir"
+        variant="destructive"
+        loading={remove.isPending}
+        onConfirm={() => {
+          const alvo = confirmDelete;
+          setConfirmDelete(null);
+          if (alvo) void handleDelete(alvo);
+        }}
+      />
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent
           className="w-full sm:max-w-md overflow-y-auto"
@@ -96,14 +115,22 @@ export function AuditAlertsManager({
               className="w-full"
               data-testid="audit-alerts-new-rule"
             >
-              <Plus className="h-4 w-4" />
-              Nova regra{" "}
-              {prefill && Object.keys(prefill).length > 0 ? "(a partir dos filtros)" : ""}
+              <Plus className="h-4 w-4 shrink-0" />
+              Nova regra{aplicarFiltros ? " (a partir dos filtros)" : ""}
             </Button>
 
             {isLoading ? (
               <div className="py-8 text-center text-muted-foreground">
-                <Loader2 className="h-5 w-5 animate-spin mx-auto" />
+                <Spinner size="md" className="mx-auto" />
+              </div>
+            ) : rules.length === 0 ? (
+              <div className="py-8 text-center space-y-1">
+                <Bell className="w-8 h-8 mx-auto text-muted-foreground" />
+                <p className="text-sm font-medium">Nenhuma regra criada ainda</p>
+                <p className="text-xs text-muted-foreground">
+                  Cada regra avisa você ou a equipe quando um evento escolhido acontecer. Comece por
+                  "Nova regra".
+                </p>
               </div>
             ) : (
               <>
@@ -112,7 +139,7 @@ export function AuditAlertsManager({
                   rules={ownRules}
                   isOwner
                   onToggle={handleToggle}
-                  onDelete={handleDelete}
+                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
                 <RuleSection
@@ -120,7 +147,7 @@ export function AuditAlertsManager({
                   rules={teamRules}
                   isOwner={false}
                   onToggle={handleToggle}
-                  onDelete={handleDelete}
+                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
               </>
@@ -159,7 +186,7 @@ function RuleSection({
   if (rules.length === 0) return null;
   return (
     <div className="space-y-2">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h3 className="text-section font-semibold uppercase tracking-wide text-muted-foreground">
         {title}
       </h3>
       <div className="space-y-2">
@@ -167,56 +194,58 @@ function RuleSection({
           <div
             key={r.id}
             data-testid={`audit-alert-rule-${r.id}`}
-            className="rounded-lg border bg-card p-3 space-y-2"
+            className="rounded-lg border bg-card p-3 space-y-1.5"
           >
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-medium leading-snug flex-1">{r.name}</p>
-              {isOwner && (
-                <Switch
-                  checked={r.is_active}
-                  onCheckedChange={(v) => onToggle(r, v)}
-                  disabled={pendingUpdate}
-                  data-testid={`audit-alert-rule-toggle-${r.id}`}
-                  aria-label={`Ativar regra ${r.name}`}
-                />
-              )}
+              <div className="flex items-center gap-1 shrink-0">
+                {isOwner && (
+                  <Switch
+                    checked={r.is_active}
+                    onCheckedChange={(v) => onToggle(r, v)}
+                    disabled={pendingUpdate}
+                    data-testid={`audit-alert-rule-toggle-${r.id}`}
+                    aria-label={`Ativar regra ${r.name}`}
+                  />
+                )}
+                {isOwner && (
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    onClick={() => onDelete(r.id)}
+                    data-testid={`audit-alert-rule-delete-${r.id}`}
+                    aria-label={`Excluir regra ${r.name}`}
+                    title="Excluir regra"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
             </div>
             <div className="flex flex-wrap gap-1">
               {(r.actions.length === 0 ? ["qualquer ação"] : r.actions).map((a) => (
-                <Badge key={a} variant="secondary" className="text-[10px]">
+                <Badge key={a} variant="secondary" className="text-caption">
                   {a}
                 </Badge>
               ))}
               {r.table_names.map((t) => (
-                <Badge key={t} variant="outline" className="text-[10px]">
+                <Badge key={t} variant="outline" className="text-caption">
                   {t}
                 </Badge>
               ))}
               {r.value_key && (
-                <Badge variant="outline" className="text-[10px]">
+                <Badge variant="outline" className="text-caption">
                   {r.value_key} ⊃ {r.value_query}
                 </Badge>
               )}
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-caption">
                 {r.recipients_mode === "organization"
-                  ? "👥 toda a organização"
+                  ? "toda a organização"
                   : r.recipients_mode === "users"
-                    ? `👥 ${r.recipient_user_ids?.length ?? 0} usuário(s)`
-                    : "👤 apenas dono"}
+                    ? `${plural(r.recipient_user_ids?.length ?? 0, "usuário", "usuários")}`
+                    : "apenas dono"}
               </Badge>
             </div>
-            {isOwner && (
-              <div className="flex justify-end">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => onDelete(r.id)}
-                  data-testid={`audit-alert-rule-delete-${r.id}`}
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </Button>
-              </div>
-            )}
           </div>
         ))}
       </div>

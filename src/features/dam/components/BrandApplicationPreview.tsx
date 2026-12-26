@@ -33,11 +33,11 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
         >
           <div className="flex items-center gap-3">
             {logo ? (
-              <div className="w-9 h-9 rounded bg-white/15 overflow-hidden">
+              <div className="w-9 h-9rounded bg-white/15 overflow-hidden">
                 <AssetThumbnail asset={logo} className="w-full h-full" />
               </div>
             ) : (
-              <div className="w-9 h-9 rounded bg-white/15 flex items-center justify-center font-bold">
+              <div className="w-9 h-9rounded bg-white/15 flex items-center justify-center font-semibold">
                 {clientName.charAt(0).toUpperCase()}
               </div>
             )}
@@ -46,7 +46,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
                 fontFamily: `"${heading}", sans-serif`,
                 visibility: allReady ? "visible" : "hidden",
               }}
-              className="font-bold text-lg"
+              className="font-semibold text-lg"
             >
               {clientName}
             </span>
@@ -62,7 +62,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
           </nav>
           <button
             type="button"
-            className="px-3 py-1.5 rounded text-xs font-medium"
+            className="px-3 py-1 rounded text-xs font-medium"
             style={{
               backgroundColor: c2,
               color: bestTextColor(c2),
@@ -81,7 +81,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
               fontFamily: `"${heading}", sans-serif`,
               visibility: allReady ? "visible" : "hidden",
             }}
-            className="text-3xl font-bold mb-2"
+            className="text-3xl font-semibold mb-2"
           >
             Sua marca em ação
           </h2>
@@ -98,7 +98,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
             className="aspect-square rounded-md mb-3"
             style={{ background: `linear-gradient(135deg, ${c1}, ${c3})` }}
           />
-          <div style={{ fontFamily: `"${heading}", sans-serif` }} className="font-bold text-sm">
+          <div style={{ fontFamily: `"${heading}", sans-serif` }} className="font-semibold text-sm">
             Produto Premium
           </div>
           <div
@@ -120,7 +120,10 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
           style={{ backgroundColor: c2, color: bestTextColor(c2) }}
         >
           <div>
-            <div style={{ fontFamily: `"${heading}", sans-serif` }} className="font-bold text-lg">
+            <div
+              style={{ fontFamily: `"${heading}", sans-serif` }}
+              className="font-semibold text-lg"
+            >
               Promoção
             </div>
             <div
@@ -145,7 +148,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
         <Card className="p-4 bg-card border-2" style={{ borderColor: c1 }}>
           <div
             style={{ fontFamily: `"${heading}", sans-serif`, color: c1 }}
-            className="font-bold text-lg"
+            className="font-semibold text-lg"
           >
             Outline style
           </div>
@@ -155,7 +158,7 @@ export function BrandApplicationPreview({ clientName, primary, secondary, fonts,
           >
             Borda na cor primária, conteúdo neutro
           </div>
-          <div className="flex gap-1.5 mt-3">
+          <div className="flex gap-2 mt-3">
             {[c1, c2, c3].map((c, i) => (
               <div key={i} className="w-6 h-6 rounded-full" style={{ backgroundColor: c }} />
             ))}

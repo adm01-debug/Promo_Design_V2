@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { StoredServiceOrder, OsStatus } from "../hooks/use-service-orders";
+import { formatDateBr } from "@/lib/format";
 
 const GREEN: [number, number, number] = [34, 139, 34];
 const DARK: [number, number, number] = [15, 15, 20];
@@ -81,7 +82,7 @@ function drawCover(
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
   doc.text(
-    `Gerado em ${new Date().toLocaleDateString("pt-BR")} • ${orders.length} OS(s)`,
+    `Gerado em ${new Date().toLocaleDateString("pt-BR")} • ${orders.length} ${orders.length === 1 ? "OS" : "OSs"}`,
     logoDataUrl ? 42 : 12,
     30,
   );
@@ -113,7 +114,7 @@ function drawCover(
       o.technique,
       o.quantity,
       STATUS_LABEL[o.status],
-      o.deliveryDate || "—",
+      formatDateBr(o.deliveryDate),
     ]),
     theme: "striped",
     headStyles: { fillColor: GREEN, textColor: 255, fontSize: 9 },
@@ -168,7 +169,7 @@ async function drawOrderPage(doc: jsPDF, order: StoredServiceOrder, onMockupFetc
         order.areaName || "—",
         order.areaWidth && order.areaHeight ? `${order.areaWidth} × ${order.areaHeight} cm` : "—",
         order.quantity,
-        order.deliveryDate || "—",
+        formatDateBr(order.deliveryDate),
       ],
     ],
     theme: "grid",
@@ -210,7 +211,11 @@ export async function generateBatchPdf(
   filters: BatchPdfFilters,
   logoDataUrl?: string,
   onProgress?: BatchPdfProgressCallback,
+  signal?: AbortSignal,
 ): Promise<jsPDF> {
+  const abortar = () => {
+    if (signal?.aborted) throw new DOMException("PDF cancelado", "AbortError");
+  };
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
   onProgress?.({ stage: "Montando capa", current: 0, total: orders.length, percent: 2 });
@@ -219,6 +224,7 @@ export async function generateBatchPdf(
 
   const total = orders.length;
   for (let i = 0; i < total; i++) {
+    abortar();
     const order = orders[i];
     const basePercent = 5 + (i / Math.max(1, total)) * 90;
     onProgress?.({
@@ -246,6 +252,7 @@ export async function generateBatchPdf(
   // Footer em todas as páginas
   const totalPages = doc.getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
+    abortar();
     doc.setPage(i);
     drawFooter(doc, i, totalPages);
   }

@@ -24,6 +24,7 @@ import { downloadCsv } from "@/features/audit/lib/audit-csv";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useRemixOriginTimeseries } from "@/features/video/hooks/use-remix-origin-timeseries";
 import { useRemixPopularity } from "@/features/video/hooks/use-remix-popularity";
+import { chartLegend, chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const PERIODS = [7, 30, 90] as const;
 
@@ -71,13 +72,13 @@ export function RemixOriginPanel() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <Clapperboard className="h-4 w-4 text-primary" aria-hidden="true" />
           Remixes de vídeo por origem
         </CardTitle>
         <div className="flex items-center gap-2">
           <Select value={String(days)} onValueChange={(value) => setDays(Number(value))}>
-            <SelectTrigger className="h-8 w-[110px] text-xs" aria-label="Período">
+            <SelectTrigger className="h-9 w-[110px]" aria-label="Período">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -89,13 +90,13 @@ export function RemixOriginPanel() {
             </SelectContent>
           </Select>
           <Button
-            size="sm"
+            size="xs"
             variant="outline"
-            className="h-8 text-xs"
+
             onClick={handleExportCsv}
             disabled={!popularity || popularity.items.length === 0}
           >
-            <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+            <Download className=" h-4.5 w-4.5" aria-hidden="true" />
             CSV
           </Button>
         </div>
@@ -112,8 +113,8 @@ export function RemixOriginPanel() {
                 { label: "Sugestão", value: totals?.clientSuggestion ?? 0 },
                 { label: "Link", value: totals?.deepLink ?? 0 },
               ].map((kpi) => (
-                <div key={kpi.label} className="rounded-lg border border-border bg-card p-3">
-                  <p className="text-[11px] uppercase text-muted-foreground">{kpi.label}</p>
+                <div key={kpi.label} className="rounded-lg border border-border bg-card p-4">
+                  <p className="text-caption uppercase text-muted-foreground">{kpi.label}</p>
                   <p className="font-mono text-lg text-foreground">{kpi.value}</p>
                 </div>
               ))}
@@ -124,17 +125,10 @@ export function RemixOriginPanel() {
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                    <XAxis dataKey="day" tick={{ fontSize: 11 }} stroke="currentColor" />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="currentColor" />
-                    <Tooltip
-                      contentStyle={{
-                        background: "hsl(var(--card))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: 8,
-                        fontSize: 12,
-                      }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <XAxis dataKey="day" tick={chartTick} />
+                    <YAxis allowDecimals={false} tick={chartTick} />
+                    <Tooltip {...chartTooltip} />
+                    <Legend wrapperStyle={chartLegend} />
                     <Area
                       type="monotone"
                       dataKey="Feed"

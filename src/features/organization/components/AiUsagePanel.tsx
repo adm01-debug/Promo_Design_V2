@@ -1,8 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/StatCard";
 import { Sparkles, Zap, Coins, AlertTriangle } from "lucide-react";
 import { useAiUsage } from "../hooks/use-ai-usage";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface Props {
   organizationId: string | null | undefined;
@@ -31,13 +33,13 @@ export function AiUsagePanel({ organizationId }: Props) {
     return (
       <Card aria-busy="true" aria-label="Carregando dados de uso de IA">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
             Uso de IA — mês corrente
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="h-24 animate-pulse rounded-md bg-muted/50" />
+          <Skeleton className="h-24 w-full" />
         </CardContent>
       </Card>
     );
@@ -47,7 +49,7 @@ export function AiUsagePanel({ organizationId }: Props) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-destructive" aria-hidden="true" />
             Uso de IA indisponível
           </CardTitle>
@@ -70,54 +72,40 @@ export function AiUsagePanel({ organizationId }: Props) {
     <Card>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
             Uso de IA — mês corrente
           </CardTitle>
           {isCritical && (
             <Badge variant="destructive" className="gap-1">
-              <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+              <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
               Cota quase esgotada
             </Badge>
           )}
           {isWarning && (
-            <Badge variant="secondary" className="gap-1 border-amber-500/40 text-amber-500">
+            <Badge variant="secondary" className="gap-1 border-warning/40 text-warning">
               Atenção
             </Badge>
           )}
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-muted-foreground font-mono">
-              <Coins className="w-3 h-3" aria-hidden="true" /> Gasto
-            </div>
-            <div className="mt-1 text-lg font-bold font-display text-foreground tabular-nums">
-              {currency(data.totalCost)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-muted-foreground font-mono">
-              <Zap className="w-3 h-3" aria-hidden="true" /> Chamadas
-            </div>
-            <div className="mt-1 text-lg font-bold font-display text-foreground tabular-nums">
-              {compact(data.totalCalls)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-3">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-muted-foreground font-mono">
-              Tokens (in / out)
-            </div>
-            <div className="mt-1 text-sm font-semibold text-foreground tabular-nums">
-              {compact(data.totalTokensIn)} <span className="text-muted-foreground">/</span>{" "}
-              {compact(data.totalTokensOut)}
-            </div>
-          </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <StatCard icon={Coins} label="Gasto" value={currency(data.totalCost)} />
+          <StatCard icon={Zap} label="Chamadas" value={compact(data.totalCalls)} />
+          <StatCard
+            label="Tokens (in / out)"
+            value={
+              <>
+                {compact(data.totalTokensIn)} <span className="text-muted-foreground">/</span>{" "}
+                {compact(data.totalTokensOut)}
+              </>
+            }
+          />
         </div>
 
         {data.quota > 0 && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Cota mensal</span>
               <span className="font-mono tabular-nums">
@@ -129,11 +117,7 @@ export function AiUsagePanel({ organizationId }: Props) {
               value={data.quotaUsedPct}
               aria-label={`Cota mensal de IA: ${data.quotaUsedPct.toFixed(1)} por cento utilizada`}
               className={
-                isCritical
-                  ? "[&>div]:bg-destructive"
-                  : isWarning
-                    ? "[&>div]:bg-amber-500"
-                    : undefined
+                isCritical ? "[&>div]:bg-destructive" : isWarning ? "[&>div]:bg-warning" : undefined
               }
             />
           </div>
@@ -141,10 +125,10 @@ export function AiUsagePanel({ organizationId }: Props) {
 
         {data.byFeature.length > 0 && (
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono mb-2">
-              Top features
+            <div className="text-caption uppercase tracking-wider text-muted-foreground font-mono mb-2">
+              Recursos mais usados
             </div>
-            <ul className="space-y-1.5">
+            <ul className="space-y-2">
               {data.byFeature.slice(0, 5).map((f) => (
                 <li key={f.feature} className="flex items-center justify-between text-xs">
                   <span className="text-foreground truncate">{f.feature}</span>
