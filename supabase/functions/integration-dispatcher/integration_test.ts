@@ -8,14 +8,7 @@ import {
   type QueuedEvent,
   QueuedEventSchema,
 } from "./contracts.ts";
-import {
-  INVALID_JSON,
-  INVALID_JSON_STATUS,
-  parseJsonBody,
-  parseValue,
-  VALIDATION_FAILED,
-  VALIDATION_STATUS,
-} from "../_shared/validation.ts";
+import { parseValue, VALIDATION_FAILED, VALIDATION_STATUS } from "../_shared/validation.ts";
 import { OUTBOUND_CONTRACT_VERSION } from "../_shared/contract-version.ts";
 import { cleanText, positiveNumber, postJson, signBody, toIsoDate } from "./lib.ts";
 import { deliverToChampions } from "./adapters/champions.ts";
@@ -409,15 +402,18 @@ Deno.test("fila: destino desconhecido reprova em vez de virar POST as cegas", ()
   assertEquals(parsed.body.fields[0].code, "invalid_enum_value");
 });
 
-Deno.test("fila: corpo que nao e JSON vira 400 INVALID_JSON no campo body", async () => {
-  const req = new Request("https://x.example", { method: "POST", body: "{nao json" });
-  const parsed = await parseJsonBody(req, QueuedEventSchema, RID);
-  assertEquals(parsed.ok, false);
-  if (parsed.ok) return;
-  assertEquals(parsed.status, INVALID_JSON_STATUS);
-  assertEquals(parsed.body.code, INVALID_JSON);
-  assertEquals(parsed.body.fields.length, 1);
-  assertEquals(parsed.body.fields[0].field, "body");
+// Como o os-webhook-dispatcher, este endpoint NAO le o corpo: a carga vem do
+// RPC da fila. O teste antigo chamava `parseJsonBody` a mao e sugeria um
+// contrato de payload que o endpoint nao tem.
+Deno.test("o handler nao le o corpo da requisicao (a carga vem da fila)", async () => {
+  const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  for (const leitura of ["req.json(", "req.text(", "parseJsonBody(", "req.formData("]) {
+    assertEquals(
+      src.includes(leitura),
+      false,
+      `index.ts passou a ler o corpo (${leitura}): o contrato de payload precisa de teste proprio`,
+    );
+  }
 });
 
 Deno.test("fila: corpo de erro tem exatamente as 5 chaves e error === message", () => {
@@ -556,4 +552,15 @@ Deno.test("v2: contexto sem versao cai no v1 (destino nao configurado nao muda)"
   await deliverToFastGravacoes(osEvent(), { fetchImpl: semVersao.fetchImpl, config: CONFIG });
   assertEquals(semVersao.calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
   assertEquals(semVersao.calls[0].body.includes("contract_version"), false);
+});
+
+Deno.test("marcar linha invalida e protegido: falha no banco nao derruba o lote", async () => {
+  const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  const trecho = src.slice(src.indexOf("linha invalida da fila"));
+  const ate = trecho.slice(0, trecho.indexOf("summary[destination].failed"));
+  assertEquals(
+    /try\s*\{[\s\S]*?mark_integration_failed[\s\S]*?\}\s*catch/.test(ate),
+    true,
+    "mark_integration_failed sem try/catch derruba o serve e os destinos seguintes",
+  );
 });

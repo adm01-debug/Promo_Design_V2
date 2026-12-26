@@ -211,3 +211,47 @@ ainda é atendida (avisa, não bloqueia).
   `TS2345` **pré-existentes** em `annotateBlocked` (tipagem do client do
   supabase-js), idênticos no `HEAD` anterior. O CI roda `deno test`, não
   `deno check`, então não bloqueia.
+
+## 6. Correções após revisão adversarial (pós-merge da #392)
+
+Uma revisão por agentes independentes releu o diff `2c9d37b..5845e97` e
+confirmou regressões que a #392 introduziu. Corrigidas aqui:
+
+| O que quebrou                                                                                                                                                                                | Onde                                          | Correção                                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `{ action: "decide", token, status }` passou a responder 422 (antes 200, decisão gravada): o roteamento olhava a **presença** da chave `action`, e o `CreateSchema` exige `action: "create"` | `mockup-approval/lib.ts`                      | `isCreatePayload` só aceita `action === "create"`                                                                                                      |
+| `{"audit_retention_days": "365"}` passou a responder 422; o `Number()` antigo aceitava                                                                                                       | `cleanup-expired-data/index.ts`               | `z.preprocess` converte texto numérico. **Não** usamos `z.coerce`: ele transforma `NaN` em número e o erro sairia `too_small` em vez de `invalid_type` |
+| Versão de contrato desconhecida saía como `INVALID_PAYLOAD`: o emissor não distinguia "corpo errado" de "versão errada"                                                                      | `external-db-bridge/contract.ts` + `index.ts` | código próprio `UNSUPPORTED_CONTRACT_VERSION` em `BRIDGE_ERROR_CODES`                                                                                  |
+| `readContractError` tratava **qualquer** corpo com `code` string como recusa de validação — um 503 `AI_NOT_CONFIGURED` virava "campo inválido"                                               | `_shared/validation.ts`                       | exige também a **lista** de campos (`fields`/`campos`); sem ela devolve `null`                                                                         |
+| Prazo de descontinuação mal escrito virava `Sunset: Invalid Date`                                                                                                                            | `_shared/contract-version.ts`                 | data inválida sai sem o `Sunset`, mantendo o `Deprecation`                                                                                             |
+| Corpo ausente no `magic-up-jobs` dava 400 `INVALID_JSON` em vez de 422 apontando o campo                                                                                                     | `magic-up-jobs/index.ts`                      | passou a usar `parseJsonBody` como os demais                                                                                                           |
+| `mark_integration_failed` fora de `try`: PostgREST fora do ar derrubava o `serve` e os destinos seguintes do lote                                                                            | `integration-dispatcher/index.ts`             | `try/catch` com log                                                                                                                                    |
+
+Furos nos próprios testes, também corrigidos:
+
+- **A guarda dos 3 casos casava com comentário.** `contratos_inventario_test.ts`
+  varria o texto bruto do arquivo: um cabeçalho "cobre campo ausente, tipo
+  incorreto e valor vazio" bastava, mesmo sem nenhuma asserção. Agora tira
+  comentários e imports antes de casar (`semComentarios`). Provado: apagar os
+  testes do `admin-maintenance` e deixar só o comentário faz a guarda acusar os
+  três casos.
+- **A guarda de sincronia do `eventos-inbox` não cobria
+  `PROMO_EVENTOS_ENVELOPE_SUNSET`** — justamente a variável que a #392 passou a
+  usar. Incluída.
+- **`mockup-ai` e `magic-up-jobs` redeclaravam os schemas no teste**, então
+  afrouxar o schema de produção não quebrava nada. Os schemas foram para
+  `lib.ts` (padrão já usado em `brand-guidelines-infer` e `video-generate`) e o
+  teste importa de lá. Provado: trocar `z.string().min(10)` por `z.string()` no
+  `lib.ts` quebra o teste.
+- **Dois testes diziam que os dispatchers recusam corpo não-JSON.** Eles não
+  leem corpo nenhum — a carga vem do RPC da fila. Trocados por uma guarda que
+  falha se `index.ts` passar a ler o corpo sem teste de payload.
+- **O 502 `AI_CONTRACT_MISMATCH` do `brand-guidelines-infer` não tinha teste**
+  e o teste vizinho sugeria 422 para proposta reprovada. Agora há teste do
+  caminho real, e o comentário diz que o 422 ali é do helper genérico.
+
+Avaliado e **não** alterado:
+
+- A chave `details` (`error.flatten()`) sumiu do corpo de erro em 4 endpoints.
+  Nada no front lê `body.details` (`grep -rn "\.details\b" src/` não retorna
+  nada) e `fields` carrega a mesma informação. Reintroduzir seria churn.

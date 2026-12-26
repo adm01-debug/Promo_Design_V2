@@ -217,3 +217,20 @@ Deno.test("cleanup-expired-data: corpo de erro tem exatamente as chaves do contr
   assertEquals(parsed.body.error, parsed.body.message);
   assertEquals(parsed.body.requestId, REQUEST_ID);
 });
+
+// --- Regressao: numero em texto, que o Number() antigo aceitava --------------
+
+Deno.test("numero em texto continua aceito (compatibilidade com o Number() antigo)", () => {
+  const r = BodySchema.safeParse({ audit_retention_days: "365" });
+  assertEquals(r.success, true);
+  if (!r.success) return;
+  assertEquals(r.data.audit_retention_days, 365);
+  // E os defaults seguem valendo para o que nao veio.
+  assertEquals(r.data.notifications_read_retention_days, 90);
+  assertEquals(r.data.status_audit_retention_days, 365);
+});
+
+Deno.test("texto que nao e numero continua reprovando (era NaN no RPC)", () => {
+  const r = BodySchema.safeParse({ audit_retention_days: "abc" });
+  assertEquals(r.success, false);
+});

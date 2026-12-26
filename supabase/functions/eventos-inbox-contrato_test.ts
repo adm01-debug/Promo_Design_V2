@@ -280,6 +280,7 @@ Deno.test("eventos-inbox: o index.ts le as mesmas variaveis que este teste monta
     "PROMO_EVENTOS_WEBHOOK_SECRETS",
     "PROMO_EVENTOS_CONTRATO",
     "PROMO_EVENTOS_ENVELOPE",
+    "PROMO_EVENTOS_ENVELOPE_SUNSET",
     "PROMO_EVENTOS_ASSINATURA",
   ]) {
     assertEquals(src.includes(nome), true, `index.ts nao le mais ${nome}`);

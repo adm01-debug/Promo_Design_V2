@@ -16,6 +16,9 @@ export const BRIDGE_TABLES = ["catalog_products", "service_orders", "audit_logs"
 
 export const BRIDGE_ERROR_CODES = [
   "INVALID_PAYLOAD",
+  // Versao de contrato que o bridge nao atende. Separado de INVALID_PAYLOAD
+  // para o emissor distinguir "corpo errado" de "versao errada" pelo codigo.
+  "UNSUPPORTED_CONTRACT_VERSION",
   "ACTION_NOT_ALLOWED",
   "NOT_FOUND",
   "UNAUTHORIZED",
@@ -89,13 +92,14 @@ export interface BridgeFailure {
 export function bridgeInvalidPayload(
   message: string,
   fields: readonly ContractFieldError[],
+  code: BridgeErrorCode = "INVALID_PAYLOAD",
 ): BridgeFailure {
   return {
     status: VALIDATION_STATUS,
     body: {
       success: false,
-      error: { code: "INVALID_PAYLOAD", message, fields: [...fields] },
-      code: "INVALID_PAYLOAD",
+      error: { code, message, fields: [...fields] },
+      code,
       message,
       fields: [...fields],
     },

@@ -7,6 +7,7 @@ import {
   INVALID_JSON_STATUS,
   parseJsonBody,
   parseValue,
+  readContractError,
   summarize,
   validationError,
   VALIDATION_FAILED,
@@ -168,4 +169,26 @@ Deno.test("validationError mantem code e status coerentes", () => {
   const body = validationError(parsed.error, RID);
   assertEquals(body.code, VALIDATION_FAILED);
   assert(body.fields.length > 0);
+});
+
+// --- readContractError: so recusa de validacao, nada mais -------------------
+
+Deno.test("readContractError ignora erro que nao e de validacao (sem lista de campos)", () => {
+  // Um 503 de servico nao configurado tambem carrega `code`. Antes bastava isso
+  // para o leitor devolver uma "recusa de validacao" e o chamador culpar o
+  // payload do usuario por uma falha de configuracao do servidor.
+  assertEquals(readContractError({ error: "IA indisponível", code: "AI_NOT_CONFIGURED" }), null);
+  assertEquals(readContractError({ code: "INTERNAL", message: "falha" }), null);
+  assertEquals(readContractError({ codigo: "ERRO_INTERNO", mensagem: "falha" }), null);
+
+  // Com a lista (mesmo vazia) e recusa de validacao e o leitor responde.
+  const lido = readContractError({
+    error: "Parâmetros inválidos",
+    code: VALIDATION_FAILED,
+    message: "Parâmetros inválidos",
+    fields: [{ field: "client_id", code: "invalid_type", message: "esperado uuid" }],
+  });
+  assertEquals(lido?.code, VALIDATION_FAILED);
+  assertEquals(lido?.fields[0].field, "client_id");
+  assertEquals(readContractError({ code: VALIDATION_FAILED, fields: [] })?.fields, []);
 });

@@ -136,7 +136,13 @@ serve(async (req) => {
         // Sem event_id utilizavel nao da para enderecar a linha no banco; o
         // backoff do proprio dequeue a devolve, e o log fica como evidencia.
         if (typeof rawId === "string" && rawId !== "") {
-          await admin.rpc("mark_integration_failed", { _event_id: rawId, _error: reason });
+          // Fora de try, uma falha aqui (PostgREST fora do ar) derrubava o
+          // `serve` e os destinos seguintes do lote junto.
+          try {
+            await admin.rpc("mark_integration_failed", { _event_id: rawId, _error: reason });
+          } catch (err) {
+            log.error(`[${rawId}] falha ao marcar linha invalida: ${String(err)}`);
+          }
         }
         summary[destination].failed += 1;
         continue;

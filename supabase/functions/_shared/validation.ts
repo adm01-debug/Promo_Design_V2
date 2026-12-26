@@ -163,16 +163,21 @@ export interface ReadContractError {
  *    kit `promo-tarefas` (copia travada por hash, `.promo-tarefas.lock`): as
  *    mesmas chaves em PT-BR, 1 para 1.
  *
- * Devolve null para corpo que nao e recusa de validacao.
+ * Devolve null para corpo que nao e recusa de validacao. O que distingue: alem
+ * do codigo, a LISTA de campos. Sem ela o corpo e outro tipo de erro (um 500,
+ * um 503 de servico nao configurado) que tambem carrega `code`, e tratar isso
+ * como recusa de validacao faria o chamador culpar o payload do usuario.
  */
 export function readContractError(body: unknown): ReadContractError | null {
   if (!body || typeof body !== "object") return null;
   const b = body as Record<string, unknown>;
   const code = typeof b.code === "string" ? b.code : typeof b.codigo === "string" ? b.codigo : null;
   if (!code) return null;
+  const lista = Array.isArray(b.fields) ? b.fields : Array.isArray(b.campos) ? b.campos : null;
+  if (lista === null) return null;
   const message =
     typeof b.message === "string" ? b.message : typeof b.mensagem === "string" ? b.mensagem : code;
-  const brutos = Array.isArray(b.fields) ? b.fields : Array.isArray(b.campos) ? b.campos : [];
+  const brutos = lista;
   const fields = brutos.flatMap((item): ContractFieldError[] => {
     if (!item || typeof item !== "object") return [];
     const f = item as Record<string, unknown>;

@@ -52,7 +52,16 @@ export function tokenValidationError(requestId: string): ContractErrorBody {
  * decisao. Agora o `action` manda, e cada ramo reprova citando os campos certos.
  */
 export function isCreatePayload(body: unknown): boolean {
-  return typeof body === "object" && body !== null && "action" in body;
+  // So `action: "create"` vai para o ramo de criacao. Checar a mera PRESENCA da
+  // chave mandava para la qualquer corpo com `action` (ex.: um cliente antigo
+  // que manda `{ action: "decide", token, status }`), e o CreateSchema, que
+  // exige `action: z.literal("create")`, respondia 422 — enquanto antes o
+  // DecideSchema aceitava o mesmo corpo e registrava a decisao.
+  return (
+    typeof body === "object" &&
+    body !== null &&
+    (body as Record<string, unknown>).action === "create"
+  );
 }
 
 export function parseJwtSub(jwt: string): string | null {

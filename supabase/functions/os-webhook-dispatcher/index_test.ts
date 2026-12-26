@@ -15,14 +15,7 @@ import {
   signBody,
   type QueuedOsEvent,
 } from "./lib.ts";
-import {
-  INVALID_JSON,
-  INVALID_JSON_STATUS,
-  parseJsonBody,
-  parseValue,
-  VALIDATION_FAILED,
-  VALIDATION_STATUS,
-} from "../_shared/validation.ts";
+import { parseValue, VALIDATION_FAILED, VALIDATION_STATUS } from "../_shared/validation.ts";
 import { OUTBOUND_CONTRACT_VERSION, resolveOutboundVersion } from "../_shared/contract-version.ts";
 
 const EVENT: QueuedOsEvent = {
@@ -261,18 +254,19 @@ Deno.test("linha com dois campos quebrados nomeia ambos (motivo do mark_os_webho
   assertEquals(nomes.includes("event"), true);
 });
 
-Deno.test("corpo que nao e JSON -> 400 INVALID_JSON com field body", async () => {
-  const req = new Request("https://edge.example/os-webhook-dispatcher", {
-    method: "POST",
-    body: "nao sou json {{{",
-  });
-  const parsed = await parseJsonBody(req, QueuedOsEventSchema, "req-7");
-  if (parsed.ok) throw new Error("corpo nao-JSON deveria reprovar");
-  assertEquals(parsed.status, INVALID_JSON_STATUS);
-  assertEquals(parsed.status, 400);
-  assertEquals(parsed.body.code, INVALID_JSON);
-  assertEquals(parsed.body.fields.length, 1);
-  assertEquals(parsed.body.fields[0].field, "body");
+// Este endpoint NAO le o corpo da requisicao: a carga vem do RPC da fila e a
+// autenticacao e o header do cron. O teste antigo aqui montava um Request com
+// corpo quebrado e chamava `parseJsonBody` a mao, o que dava a impressao de que
+// o endpoint recusa corpo malformado — ele simplesmente ignora o corpo.
+Deno.test("o handler nao le o corpo da requisicao (a carga vem da fila)", async () => {
+  const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  for (const leitura of ["req.json(", "req.text(", "parseJsonBody(", "req.formData("]) {
+    assertEquals(
+      src.includes(leitura),
+      false,
+      `index.ts passou a ler o corpo (${leitura}): o contrato de payload precisa de teste proprio`,
+    );
+  }
 });
 
 Deno.test(
