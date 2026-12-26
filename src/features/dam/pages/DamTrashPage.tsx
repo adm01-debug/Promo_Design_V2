@@ -142,7 +142,7 @@ export default function DamTrashPage() {
 
       {isLoading && !isFetching ? (
         <div
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+          className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
           role="status"
           aria-busy="true"
         >
@@ -205,7 +205,7 @@ export default function DamTrashPage() {
               </div>
             )}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
             {assets.map((a) => (
               <div key={a.id} className="relative group">
                 {canDelete && (
