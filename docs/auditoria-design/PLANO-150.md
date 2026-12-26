@@ -2309,7 +2309,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812 com toque emulado: na aprovação do cliente e na lista de OS nenhum botão tem menos de 44 px de altura; em /magicup/prompts, /magicup/history e /magicup/generate no máximo 10% dos controles ficam abaixo de 44 px. Em 1366x768 com mouse: nenhum controle tem menos de 24 px nas 45 rotas e os botões têm a mesma altura de antes. Nenhuma tela ganha rolagem lateral em 375 px. Comando: `rg -l 'coarse:min-h-11' src/components/ui | wc -l` devolve hoje `0` e deve devolver `6`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E059, E061, E062, E073
-- Status: [ ]
+- Status: [x]
 
 <a id="e141"></a>
 

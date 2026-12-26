@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 import tailwindcssAnimate from "tailwindcss-animate";
 import typography from "@tailwindcss/typography";
 
@@ -150,8 +151,7 @@ export default {
         },
       },
       backgroundImage: {
-        "hover-veil":
-          "linear-gradient(hsl(0 0% 0% / 0.08), hsl(0 0% 0% / 0.08))",
+        "hover-veil": "linear-gradient(hsl(0 0% 0% / 0.08), hsl(0 0% 0% / 0.08))",
       },
       textColor: {
         primary: { DEFAULT: "hsl(var(--primary-text))" },
@@ -194,5 +194,9 @@ export default {
       },
     },
   },
-  plugins: [tailwindcssAnimate, typography],
+  plugins: [
+    tailwindcssAnimate,
+    typography,
+    plugin(({ addVariant }) => addVariant("coarse", "@media (pointer: coarse)")),
+  ],
 } satisfies Config;

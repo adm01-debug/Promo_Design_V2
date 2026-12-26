@@ -72,7 +72,7 @@ const ServiceOrderTopBar = ({
                 variant="ghost"
                 size="icon-sm"
                 onClick={handleCopyOs}
-                className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
+                className="inline-flex min-h-6 min-w-6 items-center justify-center coarse:min-h-11 coarse:min-w-11 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
                 aria-label={copied ? "Número da OS copiado" : "Copiar número da OS"}
               >
                 {copied ? (

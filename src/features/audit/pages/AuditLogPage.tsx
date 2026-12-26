@@ -390,7 +390,7 @@ const AuditLogPage = () => {
                             size="xs"
                             aria-label="Copiar ID do registro"
                             onClick={() => e.record_id && copyId(e.record_id)}
-                            className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                            className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex min-h-6 items-center gap-1 coarse:min-h-11"
                             title="Copiar ID"
                           >
                             {e.record_id.slice(0, 8)}… <Copy className="h-4 w-4 shrink-0" />
