@@ -2293,7 +2293,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812, em /magicup/generate, /video/new (passo 2), /video/photodump, /video/cinema e /video/characters: nenhum elemento passa de x = 375, a área da prévia tem 300 px de largura ou mais e altura maior que 0 e o botão da barra do topo termina até x = 359. Cada cartão de produto tem 150 px ou mais. Em /dam/preview, Filtros abre a gaveta. Em 1366x768 as telas ficam iguais às de hoje. Comando: `rg -n '"w-(\[3[0-9]0px\]|72) ' src/features/magic-up src/features/video/pages | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E001, E002, E016, E068, E138
-- Status: [ ]
+- Status: [x]
 
 <a id="e140"></a>
 
