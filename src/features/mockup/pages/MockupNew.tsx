@@ -15,6 +15,7 @@ import MockupProductStep from "@/features/mockup/components/MockupProductStep";
 import MockupAreaStep from "@/features/mockup/components/MockupAreaStep";
 import MockupCanvas from "@/features/mockup/components/MockupCanvas";
 import MockupRightPanel from "@/features/mockup/components/MockupRightPanel";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const FILTRO_DE_BUSCA_MOCKUPNEW = { q: "" };
 

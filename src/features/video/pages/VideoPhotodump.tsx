@@ -22,6 +22,7 @@ import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const SCENARIOS = [
   {

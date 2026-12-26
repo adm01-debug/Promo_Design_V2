@@ -3,7 +3,7 @@ import { History, Eye, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { useMockupDrafts } from "../hooks/use-mockup-drafts";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -12,6 +12,7 @@ import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const FILTRO_DE_BUSCA_MOCKUPHISTORY = { q: "" };
 

@@ -12,6 +12,7 @@ import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SearchField } from "@/components/SearchField";
 import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const FILTRO_DE_BUSCA_MAGICUPFAVORITES = { q: "" };
 

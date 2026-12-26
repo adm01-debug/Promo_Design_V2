@@ -23,6 +23,7 @@ import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 /** Templates de mockup salvos — reuso de configurações/arte pronta. */
 const FILTRO_DE_BUSCA_MOCKUPTEMPLATES = { q: "" };
