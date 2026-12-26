@@ -127,6 +127,7 @@ export function LongRunningTxnsPanel() {
           <div className="flex items-center gap-1 text-xs">
             <span className="text-muted-foreground">Limite (s):</span>
             <Input
+              aria-label="Limite em segundos"
               type="number"
               min={5}
               max={3600}

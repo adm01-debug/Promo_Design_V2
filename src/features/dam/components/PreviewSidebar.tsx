@@ -59,6 +59,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
             Buscar
           </Label>
           <Input
+            id="filtro-buscar"
             placeholder="Nome, descrição, tag..."
             value={state.search}
             onChange={(e) => (setSearch(e.target.value))}

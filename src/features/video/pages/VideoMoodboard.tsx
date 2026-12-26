@@ -344,6 +344,7 @@ const VideoMoodboard = () => {
             <div className="flex gap-2 mb-3">
               <Input
                 type="text"
+                aria-label="Nova palavra-chave"
                 value={newKeyword}
                 onChange={(e) => setNewKeyword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addKeyword()}

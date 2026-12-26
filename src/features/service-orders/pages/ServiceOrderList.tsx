@@ -416,6 +416,7 @@ const ServiceOrderList = () => {
             <div className="relative">
               <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
               <Input
+                id="lista-produto"
                 value={productQuery}
                 onChange={(e) => (handleProductChange(e.target.value))}
                 placeholder="Nome ou SKU…"
