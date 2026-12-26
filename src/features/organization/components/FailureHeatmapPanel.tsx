@@ -73,7 +73,7 @@ export function FailureHeatmapPanel() {
         <p className="text-sm text-destructive">Falha ao carregar heatmap.</p>
       ) : totalErr === 0 ? (
         <p className="text-xs text-muted-foreground">
-          Nenhuma falha no período coberto pelo histórico. 🎉
+          Nenhuma falha no período coberto pelo histórico.
         </p>
       ) : (
         <div className="space-y-1">

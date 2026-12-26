@@ -113,7 +113,10 @@ const DashboardAnalyticsPage = () => {
       month: "2-digit",
     }),
   }));
-  const larguraBarra = Math.min(32, Math.max(8, Math.round(720 / Math.max(chartData.length, 1)) - 8));
+  const larguraBarra = Math.min(
+    32,
+    Math.max(8, Math.round(720 / Math.max(chartData.length, 1)) - 8),
+  );
 
   return (
     <PageContainer variant="largo" className="space-y-8">

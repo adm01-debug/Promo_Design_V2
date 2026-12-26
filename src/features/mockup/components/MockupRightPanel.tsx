@@ -318,7 +318,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         )}
         {aiReasoning && (
           <p className="text-caption text-muted-foreground bg-primary/5 border border-primary/10 rounded p-2 mt-2 leading-relaxed">
-            💡 {aiReasoning}
+            {aiReasoning}
           </p>
         )}
         {suggestedPlacement && !isSuggestingPlacement && (

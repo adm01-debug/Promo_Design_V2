@@ -13,6 +13,7 @@ import {
   Shield,
   QrCode,
   Smartphone,
+  FlaskConical,
 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import { ErrorLogger, type LogEntry } from "@/lib/error-logger";
 import { usePollingMetrics } from "@/hooks/use-visibility-polling";
 import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import { useMfa } from "@/hooks/use-mfa";
 import { Input } from "@/components/ui/input";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -104,7 +106,7 @@ function DiagnosticsPanel() {
               }}
               className="text-xs text-warning"
             >
-              🧪 Testar
+              <FlaskConical className="w-4 h-4" aria-hidden="true" /> Testar
             </Button>
             <Button variant="ghost" size="sm" onClick={refresh} className="text-xs">
               Atualizar
@@ -132,7 +134,7 @@ function DiagnosticsPanel() {
 
         {entries.length === 0 ? (
           <p className="text-xs text-muted-foreground text-center py-6">
-            Nenhum erro capturado — tudo funcionando! 🎉
+            Nenhum erro capturado — tudo funcionando.
           </p>
         ) : (
           <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
@@ -399,6 +401,8 @@ function MfaEnrollmentPanel({ isMfaStrong }: { isMfaStrong: boolean }) {
 
 const Settings = () => {
   const { isMfaStrong, aal } = useAuth();
+  const { can } = useOrganizations();
+  const podeVerDiagnostico = can(["owner", "admin"]);
   const { theme, setTheme } = useTheme();
 
   return (
@@ -474,8 +478,7 @@ const Settings = () => {
                 <MfaEnrollmentPanel isMfaStrong={isMfaStrong} />
                 {!isMfaStrong && (
                   <p className="text-caption text-muted-foreground mt-2 italic">
-                    Nível de segurança atual:{" "}
-                    <span className="font-medium">{aalLabel(aal)}</span>
+                    Nível de segurança atual: <span className="font-medium">{aalLabel(aal)}</span>
                   </p>
                 )}
               </div>
@@ -493,9 +496,9 @@ const Settings = () => {
           </div>
         </section>
 
-        <PollingMetricsPanel />
+        {podeVerDiagnostico && <PollingMetricsPanel />}
 
-        <DiagnosticsPanel />
+        {podeVerDiagnostico && <DiagnosticsPanel />}
 
         <section className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center gap-2 mb-4">

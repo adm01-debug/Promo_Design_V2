@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { History, Eye, Package, Clock } from "lucide-react";
+import { History, Pencil, Package, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -116,7 +116,7 @@ const MockupHistory = () => {
                     className="pointer-events-auto gap-1"
                     onClick={() => navigate(`/mockup/new?draft=${m.id}`)}
                   >
-                    <Eye className="w-4.5 h-4.5" /> Editar
+                    <Pencil className="w-4.5 h-4.5" /> Editar
                   </Button>
                 </div>
               </div>

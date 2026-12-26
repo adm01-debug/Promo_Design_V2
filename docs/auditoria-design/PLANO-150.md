@@ -2477,13 +2477,13 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 
 94 achados válidos, menores que os escolhidos. O código aponta para a seção 6 da AUDITORIA.
 
-- O71 · Título promete custo por dia e o gráfico só mostra chamadas
-- O88 · Área de upload da arte não funciona pelo teclado
-- O96 · Botões de ação do card de OS repetem o clique do card
-- O110 · Emojis usados como ícone no catálogo e no diagnóstico
-- O111 · Configurações mostra métricas internas a qualquer usuário
-- O114 · Nível de segurança exibido como código "aal1"
-- O123 · Com um dia de uso, a barra do Analytics ocupa todo o gráfico
+- O71 · Título promete custo por dia e o gráfico só mostra chamadas — **feito**: barra de custo (eixo direito) ao lado da de chamadas, cada uma com nome no tooltip e legenda na descrição
+- O88 · Área de upload da arte não funciona pelo teclado — **feito**: área com `role="button"`, `tabIndex` e Enter/Espaço abrindo o seletor, mais o texto “selecione um arquivo”
+- O96 · Botões de ação do card de OS repetem o clique do card — **feito**: barra de ações em `relative z-10`, sem herdar o link esticado do card
+- O110 · Emojis usados como ícone no catálogo e no diagnóstico — **feito**: ícones lucide no catálogo, no diagnóstico, nos alertas da auditoria, no heatmap, na dashboard de OS, na dashboard e no painel do mockup
+- O111 · Configurações mostra métricas internas a qualquer usuário — **feito**: os painéis de polling e de diagnóstico só aparecem para owner e admin
+- O114 · Nível de segurança exibido como código "aal1" — **feito**: “Básico (somente senha)” e “Reforçado (senha e código)”, sem monoespaço
+- O123 · Com um dia de uso, a barra do Analytics ocupa todo o gráfico — **feito**: largura da barra limitada a 32 px
 - M21 · Trocar a área de soltar logo por botão legível
 - M22 · Aumentar a alça de redimensionar a logo
 - M39 · Retirar o número fixo de produtos da busca

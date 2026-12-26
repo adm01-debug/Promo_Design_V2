@@ -363,6 +363,40 @@ const MockupEditor = () => {
     },
     [handleLogoUpload],
   );
+  const resizeStart = useRef<{ clientX: number; escala: number } | null>(null);
+  const handleResizeStart = (e: React.MouseEvent | React.PointerEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    resizeStart.current = { clientX: e.clientX, escala: currentPlacement.scale };
+  };
+  const handleResizeMove = (e: React.MouseEvent | React.PointerEvent) => {
+    const inicio = resizeStart.current;
+    if (!inicio) return;
+    e.stopPropagation();
+    const escala = Math.max(
+      0.1,
+      Math.min(1.5, inicio.escala + (e.clientX - inicio.clientX) / 240),
+    );
+    updatePlacement({ scale: escala });
+  };
+  const handleResizeEnd = () => {
+    if (!resizeStart.current) return;
+    resizeStart.current = null;
+    updatePlacement({ scale: currentPlacement.scale }, true);
+  };
+  const handleResizeKeyDown = (e: React.KeyboardEvent) => {
+    const passo = e.shiftKey ? 0.1 : 0.02;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      e.stopPropagation();
+      updatePlacement({ scale: Math.min(1.5, currentPlacement.scale + passo) }, true);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      e.stopPropagation();
+      updatePlacement({ scale: Math.max(0.1, currentPlacement.scale - passo) }, true);
+    }
+  };
+
   const handleLogoMouseDown = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsDragging(true);
@@ -799,14 +833,22 @@ const MockupEditor = () => {
                         />
                       )}
                       <div
-                        className="absolute -bottom-1.5 -right-1.5 w-4 h-4 bg-primary rounded-sm cursor-se-resize flex items-center justify-center border border-primary-foreground"
+                        className="absolute -bottom-3 -right-3 flex h-11 w-11 cursor-se-resize items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                         role="button"
-                        aria-label="Redimensionar logo"
+                        tabIndex={0}
+                        aria-label={`Redimensionar logo (${Math.round(currentPlacement.scale * 100)}% da área)`}
+                        onPointerDown={handleResizeStart}
+                        onPointerMove={handleResizeMove}
+                        onPointerUp={handleResizeEnd}
+                        onPointerCancel={handleResizeEnd}
+                        onKeyDown={handleResizeKeyDown}
                       >
-                        <GripVertical
-                          className="w-4 h-4 text-primary-foreground rotate-[-45deg]"
-                          aria-hidden="true"
-                        />
+                        <span className="flex h-5 w-5 items-center justify-center rounded-sm border border-primary-foreground bg-primary pointer-events-none">
+                          <GripVertical
+                            className="w-4 h-4 text-primary-foreground rotate-[-45deg]"
+                            aria-hidden="true"
+                          />
+                        </span>
                       </div>
                       <div
                         className="absolute inset-0 border border-primary/60 rounded-sm pointer-events-none"
@@ -880,8 +922,8 @@ const MockupEditor = () => {
                     onClick={() => fileInputRef.current?.click()}
                     aria-label="Escolher logo"
                   >
-                    <Upload className="w-5 h-5 text-primary mb-1" />
-                    <span className="text-caption text-primary ">Soltar logo aqui</span>
+                    <Upload className="w-5 h-5 text-primary mb-1" aria-hidden="true" />
+                    <span className="text-caption text-primary">Arraste a logo ou selecione um arquivo</span>
                   </button>
                 )}
               </div>
