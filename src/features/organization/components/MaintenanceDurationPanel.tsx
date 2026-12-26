@@ -10,10 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Activity, RefreshCcw, Download } from "lucide-react";
-import { toast } from "sonner";
+import { Activity, RefreshCcw } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
-import { mensagemErro } from "@/lib/mensagem-erro";
 
 type SourceKey = "cron" | "manual" | "snapshot_cron" | "snapshot_manual";
 
@@ -69,6 +67,7 @@ export function MaintenanceDurationPanel() {
   const data = query.data;
   const sources: SourceKey[] = ["cron", "manual", "snapshot_cron", "snapshot_manual"];
 
+  /* Exportação de lista sai da tela (regra do dono). Função preservada para uso interno.
   const exportCsv = async () => {
     try {
       const { data: resp, error } = await supabase.functions.invoke("admin-maintenance", {
@@ -118,6 +117,7 @@ export function MaintenanceDurationPanel() {
     }
   };
 
+  */
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -135,15 +135,6 @@ export function MaintenanceDurationPanel() {
               <SelectItem value="90">Últimos 90 dias</SelectItem>
             </SelectContent>
           </Select>
-          <Button
-            variant="outline"
-            size="xs"
-            onClick={exportCsv}
-            className="gap-2"
-            title="Exporta até 1000 execuções recentes"
-          >
-            <Download className="h-4 w-4 shrink-0" /> CSV
-          </Button>
           <Button
             variant="ghost"
             size="icon"
