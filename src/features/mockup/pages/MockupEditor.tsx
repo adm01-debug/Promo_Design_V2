@@ -607,7 +607,7 @@ const MockupEditor = () => {
               >
                 <Redo2 className="w-4 h-4 shrink-0" />
               </Button>
-              <div className="w-px h-5 bg-border xl:mx-1" />
+              <div className="w-px h-5 bg-border xl:mx-1 shrink-0" />
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -619,7 +619,7 @@ const MockupEditor = () => {
               >
                 <Grid3X3 className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Button>
-              <div className="w-px h-5 bg-border xl:mx-1" />
+              <div className="w-px h-5 bg-border xl:mx-1 shrink-0 max-xl:hidden" />
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -632,6 +632,7 @@ const MockupEditor = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
+                className="max-xl:hidden"
                 onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
                 title="Espelhar horizontal"
                 aria-label="Espelhar horizontal"
@@ -642,6 +643,7 @@ const MockupEditor = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
+                className="max-xl:hidden"
                 onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
                 title="Espelhar vertical"
                 aria-label="Espelhar vertical"
@@ -652,6 +654,7 @@ const MockupEditor = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
+                className="max-xl:hidden"
                 onClick={() => updatePlacement({ rotation: currentPlacement.rotation + 15 })}
                 title="Rotacionar"
                 aria-label="Rotacionar logo"
@@ -660,9 +663,9 @@ const MockupEditor = () => {
                 <RotateCw className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Button>
 
-              <div className="w-px h-5 bg-border xl:mx-1" />
-              <span className="text-caption text-primary">{currentView.label}</span>
-              <span className="text-caption text-muted-foreground ml-1">
+              <div className="w-px h-5 bg-border xl:mx-1 shrink-0 max-md:hidden" />
+              <span className="text-caption text-primary max-md:hidden">{currentView.label}</span>
+              <span className="text-caption text-muted-foreground ml-1 max-md:hidden">
                 ({areaW}×{areaH}cm)
               </span>
             </div>
