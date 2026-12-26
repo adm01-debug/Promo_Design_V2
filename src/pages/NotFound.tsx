@@ -1,11 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Home, ArrowLeft, Search, Layers } from "lucide-react";
+import { ArrowLeft, Search, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/use-page-title";
 
 const suggestions = [
-  { label: "Dashboard", path: "/", icon: Home },
   { label: "Novo Mockup", path: "/mockup/new", icon: Layers },
   { label: "Magic Up", path: "/magicup/generate", icon: Search },
 ];
@@ -64,19 +63,21 @@ const NotFound = () => {
           className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6"
         >
           {suggestions.map((s, i) => (
-            <Link key={s.path} to={s.path}>
-              <Button
-                variant={i === 0 ? "default" : "outline"}
-                className={
-                  i === 0
-                    ? "gap-2"
-                    : "gap-2 border-border hover:border-primary/40 hover:bg-muted transition-[color,background-color,border-color,box-shadow,transform,opacity]"
-                }
-              >
+            <Button
+              key={s.path}
+              asChild
+              variant={i === 0 ? "default" : "outline"}
+              className={
+                i === 0
+                  ? "gap-2"
+                  : "gap-2 border-border hover:border-primary/40 hover:bg-muted transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+              }
+            >
+              <Link to={s.path}>
                 <s.icon className={i === 0 ? "w-4 h-4" : "w-4 h-4 text-primary"} />
                 {s.label}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           ))}
         </motion.div>
 
@@ -86,7 +87,7 @@ const NotFound = () => {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
           >
             <ArrowLeft className="w-4.5 h-4.5" />
-            Voltar ao início
+            Ir para o início
           </Link>
         </motion.div>
       </motion.div>
