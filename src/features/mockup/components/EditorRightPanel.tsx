@@ -328,6 +328,7 @@ const EditorRightPanel = () => {
               variant="ghost"
               size="xs"
               className="flex-1 gap-1"
+              aria-pressed={showLogo}
               onClick={() => setShowLogo(!showLogo)}
             >
               {showLogo ? (
@@ -454,6 +455,7 @@ const EditorRightPanel = () => {
                 variant={isPreviewingAI ? "secondary" : "outline"}
                 size="xs"
                 className="flex-1 gap-2"
+                aria-pressed={isPreviewingAI}
                 onClick={() => setIsPreviewingAI(!isPreviewingAI)}
               >
                 {isPreviewingAI ? (

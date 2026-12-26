@@ -213,6 +213,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               variant="ghost"
               size="xs"
               className="flex-1 gap-1"
+              aria-pressed={showLogo}
               onClick={() => setShowLogo(!showLogo)}
             >
               {showLogo ? (
