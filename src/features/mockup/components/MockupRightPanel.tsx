@@ -131,9 +131,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
     <div className="w-64 bg-card border-l border-border flex flex-col overflow-y-auto">
       {/* Product info */}
       <div className="p-4 border-b border-border">
-        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
+        <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
           Produto
-        </h3>
+        </h2>
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-lg bg-muted border border-border flex items-center justify-center p-1 shrink-0">
             {selectedProductImage && (
@@ -169,7 +169,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
 
       {/* Logo */}
       <div className="p-4 border-b border-border">
-        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Logo</h3>
+        <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">Logo</h2>
         <input
           ref={fileInputRef}
           type="file"
@@ -274,9 +274,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
       {/* AI Placement */}
       <div className="p-4 border-b border-border">
         <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
-          <h3 className="text-caption text-muted-foreground uppercase tracking-wider flex items-center gap-1">
+          <h2 className="text-caption text-muted-foreground uppercase tracking-wider flex items-center gap-1">
             <Wand2 className="w-4 h-4 text-primary" /> IA Posicionamento
-          </h3>
+          </h2>
           {!suggestedPlacement ? (
             <Button
               variant="outline"
@@ -332,9 +332,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
 
       {/* Appearance */}
       <div className="p-4 border-b border-border">
-        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-3">
+        <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-3">
           Aparência
-        </h3>
+        </h2>
         <div className="space-y-3">
           <FormField id="mockup-blend-mode" label="Blend Mode">
             <div id="mockup-blend-mode" className="grid grid-cols-2 gap-1">
@@ -402,7 +402,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
       {/* Auto-Fit & Surface */}
       <div className="p-4 border-b border-border">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-caption text-muted-foreground uppercase tracking-wider">Auto-Fit</h3>
+          <h2 className="text-caption text-muted-foreground uppercase tracking-wider">Auto-Fit</h2>
           <Button
             variant="outline"
             size="xs"
@@ -448,9 +448,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
 
       {/* Position */}
       <div className="p-4 border-b border-border">
-        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-3">
+        <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-3">
           Posição
-        </h3>
+        </h2>
         <div className="space-y-3">
           <div>
             <FormField id="mockup-escala" label="Escala">
@@ -489,9 +489,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
 
       {/* Area info */}
       <div className="p-4 border-b border-border">
-        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
+        <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
           Área de Gravação
-        </h3>
+        </h2>
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="bg-muted rounded-md p-2">
             <span className="text-muted-foreground block text-caption">Largura</span>
@@ -512,9 +512,9 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
 
       {/* Shortcuts */}
       <div className="p-4 border-b border-border">
-        <h3 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
+        <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
           Atalhos
-        </h3>
+        </h2>
         <div className="space-y-1 text-caption text-muted-foreground">
           <div className="flex justify-between">
             <span>Undo / Redo</span>

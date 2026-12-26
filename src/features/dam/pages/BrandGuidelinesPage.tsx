@@ -121,7 +121,7 @@ function ColorList({
     <TooltipProvider delayDuration={150}>
       <Card className="p-4">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold">{title}</h3>
+          <h2 className="font-semibold">{title}</h2>
           {editable && (
             <Button
               size="sm"
@@ -587,7 +587,7 @@ export default function BrandGuidelinesPage() {
         ) : null}
 
         <Card className="p-4">
-          <h3 className="font-semibold mb-3">Logo principal</h3>
+          <h2 className="font-semibold mb-3">Logo principal</h2>
           {logoAsset ? (
             <div className="flex items-center gap-4">
               <AssetThumbnail
@@ -639,7 +639,7 @@ export default function BrandGuidelinesPage() {
 
         <Card className="p-4">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold">Fontes</h3>
+            <h2 className="font-semibold">Fontes</h2>
             {editable && (
               <Button
                 aria-label="Adicionar fonte"
@@ -868,9 +868,9 @@ export default function BrandGuidelinesPage() {
         </div>
 
         <div className="pt-4">
-          <h2 className="text-section font-semibold mb-3 flex items-center gap-2">
+          <h3 className="text-section font-semibold mb-3 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" /> Aplicação visual da identidade
-          </h2>
+          </h3>
           <Tabs defaultValue="card">
             <TabsList>
               <TabsTrigger value="card">Card de marca</TabsTrigger>

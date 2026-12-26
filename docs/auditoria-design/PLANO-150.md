@@ -2259,7 +2259,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, nas 45 rotas: `document.querySelectorAll("h1").length` = 1, a lista de níveis de h1 a h6 na ordem da página nunca pula nível ao descer (depois de h1 vem h2, depois de h2 no máximo h3), e `document.querySelectorAll("main").length` = 1. A aparência das telas não muda. Comando: `rg -l '<(motion\.)?main' src/pages/Auth.tsx src/pages/NotFound.tsx src/pages/ResetPassword.tsx src/features/mockup/pages/ClientApprovalPage.tsx | wc -l` devolve hoje `0` e deve devolver `4`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E068, E090, E106
-- Status: [ ]
+- Status: [x]
 
 ## Onda 9 — Responsivo, textos e formatos
 

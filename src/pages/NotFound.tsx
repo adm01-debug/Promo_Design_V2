@@ -17,7 +17,7 @@ const NotFound = () => {
   // 404 tracking would go to an analytics/error service in production.
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-6">
+    <main className="flex min-h-screen items-center justify-center bg-background p-6">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -90,7 +90,7 @@ const NotFound = () => {
           </Link>
         </motion.div>
       </motion.div>
-    </div>
+    </main>
   );
 };
 

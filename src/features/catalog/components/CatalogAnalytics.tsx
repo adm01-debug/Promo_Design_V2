@@ -66,9 +66,9 @@ const CatalogAnalytics = ({ products, categories, total }: CatalogAnalyticsProps
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {categoryChartData.length > 0 && (
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h2 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
               <Tag className="w-4 h-4 text-primary" /> Produtos por Categoria{nestaPagina}
-            </h3>
+            </h2>
             <ResponsiveContainer width="100%" height={180}>
               <PieChart>
                 <Pie
@@ -106,9 +106,9 @@ const CatalogAnalytics = ({ products, categories, total }: CatalogAnalyticsProps
         )}
         {materialChartData.length > 0 && (
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h2 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
               <Package className="w-4 h-4 text-primary" /> Produtos por Material{nestaPagina}
-            </h3>
+            </h2>
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={materialChartData} layout="vertical" margin={{ left: 10, right: 20 }}>
                 <XAxis type="number" allowDecimals={false} tick={chartTick} />

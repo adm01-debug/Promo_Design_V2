@@ -244,9 +244,9 @@ const VideoPhotodump = () => {
                             />
                           </div>
                           <div className="flex-1 p-2 bg-card">
-                            <h3 className="text-section font-semibold text-foreground line-clamp-2">
+                            <h2 className="text-section font-semibold text-foreground line-clamp-2">
                               {product.name}
-                            </h3>
+                            </h2>
                             <p className="text-caption text-muted-foreground line-clamp-2">
                               {product.sku}
                             </p>
@@ -303,12 +303,12 @@ const VideoPhotodump = () => {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3
+                    <h2
                       className="text-sm font-semibold text-foreground line-clamp-2"
                       title={selectedProduct.name}
                     >
                       {selectedProduct.name}
-                    </h3>
+                    </h2>
                     <p className="text-caption text-muted-foreground">{selectedProduct.sku}</p>
                   </div>
                   <Button
@@ -433,9 +433,9 @@ const VideoPhotodump = () => {
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center">
                     <Grid3X3 className="w-12 h-12 text-muted-foreground mb-3" />
-                    <h3 className="text-section font-semibold text-foreground mb-1">
+                    <h2 className="text-section font-semibold text-foreground mb-1">
                       Selecione cenários e gere
-                    </h3>
+                    </h2>
                     <p className="text-xs text-muted-foreground max-w-xs">
                       O produto será inserido em cada cenário selecionado usando IA generativa
                     </p>

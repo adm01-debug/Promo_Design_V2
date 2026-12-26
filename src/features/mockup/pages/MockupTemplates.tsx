@@ -175,12 +175,12 @@ const MockupTemplates = () => {
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity" />
                 </div>
                 <div className="p-3">
-                  <h3
+                  <h2
                     className="text-sm font-semibold text-foreground line-clamp-2 min-h-10"
                     title={t.name}
                   >
                     {t.name}
-                  </h3>
+                  </h2>
                   {t.productName && (
                     <p
                       className="text-xs text-muted-foreground mt-1 truncate"
@@ -225,10 +225,10 @@ const MockupTemplates = () => {
       )}
 
       <div className="mt-8 rounded-xl border border-border bg-card p-4">
-        <h3 className="text-section font-semibold text-muted-foreground uppercase mb-2">
+        <h2 className="text-section font-semibold text-muted-foreground uppercase mb-2">
           <Check className="w-4.5 h-4.5 inline-block text-primary" />
           Dica
-        </h3>
+        </h2>
         <p className="text-sm text-foreground">
           No Studio, use o botão <span className="font-semibold">Salvar como modelo</span> (na barra
           superior, etapa Canvas) para transformar um mockup pronto em template reutilizável.

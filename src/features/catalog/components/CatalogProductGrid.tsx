@@ -112,9 +112,9 @@ const CatalogProductGrid = ({
               )}
               <div className="flex flex-1 items-start justify-between gap-2 min-w-0">
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-section truncate" title={p.name}>
+                  <h2 className="font-semibold text-section truncate" title={p.name}>
                     {p.name}
-                  </h3>
+                  </h2>
                   {p.sku && (
                     <p className="text-xs text-muted-foreground font-mono mt-0.5">{p.sku}</p>
                   )}

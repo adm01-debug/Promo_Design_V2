@@ -59,7 +59,7 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <main className="min-h-screen bg-background flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -138,7 +138,7 @@ const ResetPassword = () => {
           )}
         </div>
       </motion.div>
-    </div>
+    </main>
   );
 };
 

@@ -229,9 +229,9 @@ const VideoCinema = () => {
                         transition={{ duration: 0.5 }}
                       >
                         <Film className="w-16 h-16 text-white/40 mx-auto mb-4" />
-                        <h2 className="text-section font-semibold text-white/90 mb-1">
+                        <p className="text-section font-semibold text-white/90 mb-1">
                           {selectedPreset.label}
-                        </h2>
+                        </p>
                         <p className="text-sm text-white/50 ">Preview cinematográfico</p>
                       </motion.div>
                     </div>
@@ -295,9 +295,9 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4.5 h-4.5 text-primary" />
-                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Color Grading
-                </h3>
+                </h2>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {GRADING_PRESETS.map((preset) => (
@@ -331,9 +331,9 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-2 mb-3">
                 <SlidersHorizontal className="w-4.5 h-4.5 text-primary" />
-                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Ajustes Manuais
-                </h3>
+                </h2>
               </div>
               <div className="space-y-4">
                 {[
@@ -407,9 +407,9 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-2 mb-3">
                 <Sun className="w-4.5 h-4.5 text-primary" />
-                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Iluminação
-                </h3>
+                </h2>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {LIGHTING_SETUPS.map((setup) => (
@@ -439,9 +439,9 @@ const VideoCinema = () => {
             <section>
               <div className="flex items-center gap-2 mb-3">
                 <Eye className="w-4.5 h-4.5 text-primary" />
-                <h3 className="text-caption text-muted-foreground uppercase tracking-wider">
+                <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
                   Efeitos
-                </h3>
+                </h2>
               </div>
               <div className="space-y-2">
                 <label className="flex items-center justify-between p-2 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">

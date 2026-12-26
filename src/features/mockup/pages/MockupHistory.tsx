@@ -121,7 +121,7 @@ const MockupHistory = () => {
                 </div>
               </div>
               <div className="p-4">
-                <h3 className="text-sm font-semibold text-foreground line-clamp-2 min-h-10">
+                <h2 className="text-sm font-semibold text-foreground line-clamp-2 min-h-10">
                   <Link
                     to={`/mockup/new?draft=${m.id}`}
                     className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
@@ -129,7 +129,7 @@ const MockupHistory = () => {
                   >
                     {m.name}
                   </Link>
-                </h3>
+                </h2>
                 {m.productName && (
                   <p
                     className="text-xs text-muted-foreground mt-1 truncate"
