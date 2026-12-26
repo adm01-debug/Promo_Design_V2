@@ -534,7 +534,7 @@ const MagicUpHistory = () => {
               />
             ) : isLoading && items.length === 0 ? (
               <div
-                className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+                className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
                 role="status"
                 aria-busy="true"
               >
@@ -561,7 +561,7 @@ const MagicUpHistory = () => {
                 />
               )
             ) : (
-              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
                 {filtered.map((item, i) => (
                   <motion.div
                     key={item.id}

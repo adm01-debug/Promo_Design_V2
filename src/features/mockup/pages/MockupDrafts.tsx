@@ -79,7 +79,7 @@ const MockupDrafts = () => {
 
       {isLoading ? (
         <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
           role="status"
           aria-busy="true"
         >
@@ -119,7 +119,7 @@ const MockupDrafts = () => {
             />
             <StatCard inline label="Último salvo" value={lastSaved} />
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
             <AnimatePresence>
               {drafts.map((draft) => (
                 <motion.div

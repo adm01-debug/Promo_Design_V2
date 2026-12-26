@@ -49,7 +49,7 @@ const CatalogProductGrid = ({
   if (isLoading) {
     return (
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4"
         role="status"
         aria-busy="true"
       >
@@ -86,7 +86,7 @@ const CatalogProductGrid = ({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4">
       <AnimatePresence>
         {filtered.map((p) => (
           <motion.div
