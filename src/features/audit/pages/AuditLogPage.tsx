@@ -67,6 +67,7 @@ const AuditLogPage = () => {
     setFilters,
     page,
     setPage,
+    irParaPagina,
     pageSize,
     setPageSize,
     hasAnyFilter,
@@ -276,7 +277,7 @@ const AuditLogPage = () => {
                 pageSize={pageSize}
                 total={total}
                 totalPages={totalPages}
-                onPageChange={(p) => setPage(p - 1)}
+                onPageChange={(p) => irParaPagina(p - 1)}
                 itemNoun="evento"
                 pageSizeOptions={pageSizeOptions}
                 onPageSizeChange={setPageSize}

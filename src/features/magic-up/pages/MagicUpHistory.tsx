@@ -62,13 +62,13 @@ const MagicUpHistory = () => {
   const [dateFrom, setDateFrom] = useState<Date | undefined>(() => {
     const v = searchParams.get("from");
     if (!v) return undefined;
-    const d = new Date(v);
+    const d = new Date(`${v}T00:00:00`);
     return isNaN(d.getTime()) ? undefined : d;
   });
   const [dateTo, setDateTo] = useState<Date | undefined>(() => {
     const v = searchParams.get("to");
     if (!v) return undefined;
-    const d = new Date(v);
+    const d = new Date(`${v}T00:00:00`);
     return isNaN(d.getTime()) ? undefined : d;
   });
   // Open the filters panel automatically when the URL already has product/date filters.
@@ -91,8 +91,8 @@ const MagicUpHistory = () => {
     const q = search.trim();
     if (q) next.set("q", q);
     if (filterProduct) next.set("product", filterProduct);
-    if (dateFrom) next.set("from", dateFrom.toISOString().slice(0, 10));
-    if (dateTo) next.set("to", dateTo.toISOString().slice(0, 10));
+    if (dateFrom) next.set("from", format(dateFrom, "yyyy-MM-dd"));
+    if (dateTo) next.set("to", format(dateTo, "yyyy-MM-dd"));
     // Persist panel open state only when no other filter implies it,
     // so links like ?filters=1 reopen the panel even when empty.
     if (showFilters && !filterProduct && !dateFrom && !dateTo) next.set("filters", "1");
@@ -120,7 +120,7 @@ const MagicUpHistory = () => {
 
     const parseDate = (v: string | null): Date | undefined => {
       if (!v) return undefined;
-      const d = new Date(v);
+      const d = new Date(`${v}T00:00:00`);
       return isNaN(d.getTime()) ? undefined : d;
     };
     const nextFrom = parseDate(urlFromRaw);
