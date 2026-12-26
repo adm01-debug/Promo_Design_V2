@@ -329,7 +329,7 @@ const Dashboard = () => {
               ))}
             </div>
           )}
-<PageTitle>
+          <PageTitle>
             <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               {greeting}
               {firstName ? "," : "!"}
@@ -348,9 +348,9 @@ const Dashboard = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="text-muted-foreground font-normal text-base sm:text-lg"
+              className="sr-only"
             >
-              👋
+              Olá
             </motion.span>
           </PageTitle>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
