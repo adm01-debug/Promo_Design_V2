@@ -281,7 +281,7 @@ export function BrandGuidelinesInferDialog({
 
               {/* Do */}
               <DiffSection
-                title="Regras ✓ Do"
+                title="Regras a fazer"
                 sectionKey="do_rules"
                 selection={selection}
                 onToggle={toggle}
@@ -301,7 +301,7 @@ export function BrandGuidelinesInferDialog({
                           onCheckedChange={() => toggle("do_rules", i)}
                           className="mt-0.5"
                         />
-                        <span className="text-success">✓ {r}</span>
+                        <span className="text-success">{r}</span>
                       </label>
                     ))}
                     {proposal.do_rules.length === 0 && <Empty />}
@@ -313,7 +313,7 @@ export function BrandGuidelinesInferDialog({
 
               {/* Don't */}
               <DiffSection
-                title="Regras ✗ Don't"
+                title="Regras a evitar"
                 sectionKey="dont_rules"
                 selection={selection}
                 onToggle={toggle}
@@ -333,7 +333,7 @@ export function BrandGuidelinesInferDialog({
                           onCheckedChange={() => toggle("dont_rules", i)}
                           className="mt-0.5"
                         />
-                        <span className="text-destructive">✗ {r}</span>
+                        <span className="text-destructive">{r}</span>
                       </label>
                     ))}
                     {proposal.dont_rules.length === 0 && <Empty />}
@@ -440,7 +440,7 @@ function RuleList({ rules, tone }: { rules: string[]; tone: "success" | "destruc
     <ul className="space-y-0.5 text-xs">
       {rules.map((r, i) => (
         <li key={i} className={tone === "success" ? "text-success" : "text-destructive"}>
-          {tone === "success" ? "✓" : "✗"} {r}
+          {r}
         </li>
       ))}
     </ul>

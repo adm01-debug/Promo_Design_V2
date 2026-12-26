@@ -185,7 +185,14 @@ export function ActiveFiltersSummaryPanel({
                     : undefined
               }
             >
-              {chip.suspect ? `⚠ ${chip.label}` : chip.label}
+              {chip.suspect ? (
+                <span className="inline-flex items-center gap-1">
+                  <AlertTriangle aria-hidden className="h-3 w-3 text-warning" />
+                  {chip.label}
+                </span>
+              ) : (
+                chip.label
+              )}
             </FilterChip>
           ))}
         </div>

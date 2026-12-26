@@ -278,7 +278,7 @@ export function RecentIncidentsPanel() {
 
           {totalIncidents === 0 && (
             <div className="text-center py-8 text-sm text-muted-foreground">
-              ✓ Nenhum incidente registrado nos últimos {data?.window_minutes ?? minutes} minutos.
+              Nenhum incidente registrado nos últimos {data?.window_minutes ?? minutes} minutos.
             </div>
           )}
         </>

@@ -176,7 +176,7 @@ export function LongRunningTxnsPanel() {
         <div className="text-sm text-destructive">Erro: {(error as Error).message}</div>
       ) : (data?.transactions.length ?? 0) === 0 ? (
         <div className="text-center py-8 text-sm text-muted-foreground">
-          ✓ Nenhuma transação longa (limite de {minSeconds}s).
+          Nenhuma transação longa (limite de {minSeconds}s).
         </div>
       ) : (
         <div className="space-y-2 max-h-[500px] overflow-y-auto">

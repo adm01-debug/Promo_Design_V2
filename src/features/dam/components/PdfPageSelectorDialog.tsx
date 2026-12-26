@@ -205,7 +205,7 @@ export function PdfPageSelectorDialog({
                       )}
                       <span className="absolute bottom-0 left-0 right-0 bg-background/80 .5 text-center tabular-nums">
                         {p}
-                        {isPrimary && " ★"}
+                        {isPrimary && <Check aria-label="capa" className="ml-1 inline h-3 w-3" />}
                       </span>
                       {isSel && (
                         <span className="absolute top-1 right-1 bg-primary text-primary-foreground rounded-full p-0.5">

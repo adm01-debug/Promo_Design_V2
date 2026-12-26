@@ -90,7 +90,6 @@ export type LightingSetup = {
   label: string;
   /** Nome em português usado na tela; `label` vai para o prompt em inglês. */
   nome?: string;
-  emoji: string;
   desc: string;
 };
 
@@ -99,18 +98,16 @@ export const LIGHTING_SETUPS: LightingSetup[] = [
     id: "three-point",
     label: "Three-Point",
     nome: "Três pontos",
-    emoji: "💡",
     desc: "Key, fill e backlight clássico",
   },
-  { id: "rembrandt", label: "Rembrandt", emoji: "🎨", desc: "Triângulo de luz na bochecha" },
-  { id: "silhouette", label: "Silhueta", emoji: "🌑", desc: "Backlight forte, sujeito escuro" },
+  { id: "rembrandt", label: "Rembrandt", desc: "Triângulo de luz na bochecha" },
+  { id: "silhouette", label: "Silhueta", desc: "Backlight forte, sujeito escuro" },
   {
     id: "rim",
     label: "Rim Light",
     nome: "Contraluz",
-    emoji: "✨",
     desc: "Contorno brilhante nas bordas",
   },
-  { id: "natural", label: "Luz Natural", emoji: "☀️", desc: "Janela lateral, suave e difusa" },
-  { id: "dramatic", label: "Dramática", emoji: "🔦", desc: "Alto contraste, sombras pesadas" },
+  { id: "natural", label: "Luz Natural", desc: "Janela lateral, suave e difusa" },
+  { id: "dramatic", label: "Dramática", desc: "Alto contraste, sombras pesadas" },
 ];

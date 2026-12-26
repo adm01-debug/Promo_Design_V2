@@ -395,8 +395,8 @@ const OrganizationPage = () => {
                 </div>
               )}
               <p className="text-xs text-muted-foreground mt-6 pt-4 border-t border-border/50">
-                💡 Os membros convidados podem aceitar o convite através do link enviado por e-mail
-                ou na tela de login.
+                Os membros convidados podem aceitar o convite através do link enviado por e-mail ou
+                na tela de login.
               </p>
             </CardContent>
           </Card>

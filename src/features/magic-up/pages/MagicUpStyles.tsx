@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Palette, Plus, Pencil, Trash2, Check, X } from "lucide-react";
+import { Palette, Plus, Pencil, Trash2, Check, X, Brush } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -259,7 +259,7 @@ const MagicUpStyles = () => {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-2xl">{style.emoji}</span>
+                    <Brush aria-hidden className="h-5 w-5 shrink-0 text-muted-foreground" />
                     <div className="min-w-0">
                       <h3
                         className="text-sm font-semibold text-foreground line-clamp-2"
