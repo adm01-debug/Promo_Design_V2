@@ -73,6 +73,7 @@ export const ProductFormDialog = ({
         <div>
           <Label htmlFor="produto-nome">Nome *</Label>
           <Input
+            id="produto-nome"
             value={form.name}
             onChange={(e) => (setForm({ ...form, name: e.target.value }))}
             placeholder="Ex: Caneca Cerâmica 300ml"
@@ -82,6 +83,7 @@ export const ProductFormDialog = ({
           <div>
             <Label htmlFor="produto-sku">SKU</Label>
             <Input
+            id="produto-sku"
               value={form.sku}
               onChange={(e) => (setForm({ ...form, sku: e.target.value }))}
               placeholder="ABC-001"
@@ -110,6 +112,7 @@ export const ProductFormDialog = ({
         <div>
           <Label htmlFor="produto-material">Material</Label>
           <Input
+            id="produto-material"
             value={form.material}
             onChange={(e) =>
               (setForm({ ...form, material: e.target.value }))
@@ -120,6 +123,7 @@ export const ProductFormDialog = ({
         <div>
           <Label htmlFor="produto-cores-dispon-veis">Cores disponíveis</Label>
           <Input
+            id="produto-cores-dispon-veis"
             value={form.colors}
             onChange={(e) =>
               (setForm({ ...form, colors: e.target.value }))
@@ -130,6 +134,7 @@ export const ProductFormDialog = ({
         <div>
           <Label htmlFor="produto-url-da-imagem">URL da imagem</Label>
           <Input
+            id="produto-url-da-imagem"
             value={form.imageUrl}
             onChange={(e) =>
               (setForm({ ...form, imageUrl: e.target.value }))
@@ -227,11 +232,15 @@ export const CategoryDialog = ({
         )}
         <div className="border-t pt-3 space-y-2">
           <Input
+            id="categoria-nome"
+            aria-label="Nome da categoria"
             placeholder="Nome da categoria"
             value={newCatName}
             onChange={(e) => setNewCatName(e.target.value)}
           />
           <Input
+            id="categoria-descricao"
+            aria-label="Descrição da categoria"
             placeholder="Descrição (opcional)"
             value={newCatDesc}
             onChange={(e) => setNewCatDesc(e.target.value)}
