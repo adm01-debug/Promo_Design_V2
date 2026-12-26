@@ -286,6 +286,7 @@ const VideoMoodboard = () => {
                     <Plus className="w-4 h-4 text-muted-foreground" />
                     <input
                       type="color"
+                      aria-label="Escolher cor personalizada"
                       className="sr-only"
                       onChange={(e) => addCustomColor(e.target.value)}
                     />
@@ -405,6 +406,7 @@ const VideoMoodboard = () => {
                   <span className="text-caption text-muted-foreground">Upload</span>
                   <input
                     type="file"
+                    aria-label="Enviar imagens de referência"
                     accept="image/*"
                     multiple
                     className="hidden"

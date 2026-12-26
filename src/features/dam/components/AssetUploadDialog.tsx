@@ -291,6 +291,7 @@ export function AssetUploadDialog({
               <input
                 ref={fileInputRef}
                 type="file"
+                aria-label="Escolher arquivos para enviar"
                 multiple={!isVersionMode}
                 accept={ACCEPTED}
                 className="hidden"

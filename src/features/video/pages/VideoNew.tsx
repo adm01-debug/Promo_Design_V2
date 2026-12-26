@@ -801,6 +801,7 @@ const VideoNew = () => {
                         Prompt IA
                       </p>
                       <Textarea
+                        aria-label="Descrição do vídeo"
                         value={aiPrompt}
                         onChange={(e) => setAiPrompt(e.target.value)}
                         placeholder="Descreva o vídeo que deseja criar..."

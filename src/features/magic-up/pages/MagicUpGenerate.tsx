@@ -190,6 +190,7 @@ const MagicUpGenerate = () => {
             <div className="flex gap-3">
               <div className="flex-1 min-w-0">
                 <Textarea
+                  aria-label="Prompt da imagem"
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder={

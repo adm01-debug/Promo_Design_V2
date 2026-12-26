@@ -173,6 +173,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         <input
           ref={fileInputRef}
           type="file"
+          aria-label="Escolher logo"
           accept="image/*"
           className="hidden"
           onChange={(e) => e.target.files?.[0] && handleLogoUpload(e.target.files[0])}

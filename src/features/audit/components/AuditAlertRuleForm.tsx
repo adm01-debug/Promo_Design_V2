@@ -263,6 +263,7 @@ export function AuditAlertRuleForm({
                   data-testid={`audit-alert-rule-advanced-row-${idx}`}
                 >
                   <Input
+                    aria-label={`Chave da condição ${idx + 1}`}
                     value={cond.key}
                     onChange={(e) =>
                       setAdvancedConditions((prev) =>
@@ -293,6 +294,7 @@ export function AuditAlertRuleForm({
                     </SelectContent>
                   </Select>
                   <Input
+                    aria-label={`Valor da condição ${idx + 1}`}
                     value={cond.value}
                     onChange={(e) =>
                       setAdvancedConditions((prev) =>
