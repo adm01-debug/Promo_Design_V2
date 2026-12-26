@@ -128,6 +128,13 @@ create table if not exists public.evento_inbox (
   processado_em timestamptz
 );
 create index if not exists evento_inbox_tipo_idx on public.evento_inbox (tipo, recebido_em);
+-- 0.23.0: por que o evento recebido continua sem `processado_em`. 'sem_tratador' =
+-- chegou, foi guardado e ninguem neste sistema sabe o que fazer com o tipo. Antes
+-- isso era silencio: 200 para quem enviou, linha parada aqui, nenhum motivo.
+-- Falha de tratador continua em evento_inbox_erros.
+alter table public.evento_inbox add column if not exists motivo text;
+create index if not exists evento_inbox_motivo_idx
+  on public.evento_inbox (motivo, tipo, recebido_em) where motivo is not null;
 
 -- -----------------------------------------------------------------------------
 -- 3.1 Publicação que não virou entrega (E016). Publicar um tipo que NENHUM
@@ -452,6 +459,13 @@ grant execute on function public.eventos_receber(uuid, text, text, timestamptz, 
 -- ao kit de tarefas. Sem isso havia dois tratadores na mesma inbox: o do kit nao
 -- falha em tipo que desconhece, carimbava `processado_em` e escondia a falha do
 -- tratador do sistema. Sem a funcao, nada muda.
+--
+-- Tipo sem tratador (0.23.0). Sem funcao de tratamento no banco, ou quando o
+-- tratador responde {"sem_tratador": true} (o do kit responde assim quando nenhuma
+-- regra, robo ou espelho usa o tipo), o evento fica com motivo = 'sem_tratador' e
+-- SEM processado_em: aparece em `evento_fila_motivos` e em
+-- `evento_inbox_sem_tratador`, e volta por `eventos_reprocessar_sem_tratador` quando
+-- a regra existir. O remetente segue recebendo 200: a entrega dele deu certo.
 create or replace function public.evento_inbox_processar(p_evento_id uuid, p_processar text default null)
 returns jsonb
 language plpgsql
@@ -475,11 +489,10 @@ begin
   -- o evento fica na inbox para o tratador futuro. Nao e erro do emissor.
   -- O tratador do kit tem 4 argumentos (id, tipo, origem, dados), todos ja
   -- lidos da linha em `i`; a assinatura de 1 argumento nunca existiu.
-  if v_fn = 'public.tarefas_processar_evento' then
-    if to_regprocedure(v_fn || '(uuid,text,text,jsonb)') is null then
-      return null;
-    end if;
-  elsif to_regprocedure(v_fn || '(uuid)') is null then
+  if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento'
+                                  then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then
+    update public.evento_inbox set motivo = 'sem_tratador'
+     where evento_id = p_evento_id and motivo is distinct from 'sem_tratador';
     return null;
   end if;
   begin
@@ -498,11 +511,18 @@ begin
           tentativas = public.evento_inbox_erros.tentativas + 1,
           ultimo_em = now(),
           resolvido_em = null;
+    -- Agora ha quem trate, e falhou: o motivo passa a ser o erro.
+    update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
     return null;
   end;
-  update public.evento_inbox set processado_em = now() where evento_id = p_evento_id;
   update public.evento_inbox_erros set resolvido_em = now()
    where evento_id = p_evento_id and resolvido_em is null;
+  if jsonb_typeof(v_ret) = 'object' and v_ret->>'sem_tratador' = 'true' then
+    update public.evento_inbox set motivo = 'sem_tratador'
+     where evento_id = p_evento_id and motivo is distinct from 'sem_tratador';
+    return v_ret;
+  end if;
+  update public.evento_inbox set processado_em = now(), motivo = null where evento_id = p_evento_id;
   return v_ret;
 end;
 $$;
@@ -593,6 +613,42 @@ end;
 $$;
 revoke all on function public.eventos_reprocessar_entrada(uuid) from public, anon, authenticated;
 grant execute on function public.eventos_reprocessar_entrada(uuid) to service_role;
+
+-- 0.23.0: o que chegou antes de haver quem tratasse. Chame depois de ligar a regra
+-- ou criar o tratador; devolve quantos passaram a ser tratados. `p_desde` evita
+-- trazer o acumulado antigo (tarefa nasce com prazo a partir de AGORA).
+create or replace function public.eventos_reprocessar_sem_tratador(
+  p_tipo text default null,
+  p_desde timestamptz default null,
+  p_limite int default 200
+)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_id uuid;
+  v_n  integer := 0;
+begin
+  for v_id in
+    select i.evento_id from public.evento_inbox i
+     where i.processado_em is null and i.motivo = 'sem_tratador'
+       and (p_tipo is null or i.tipo = p_tipo)
+       and (p_desde is null or i.recebido_em >= p_desde)
+     order by i.recebido_em, i.evento_id
+     limit greatest(coalesce(p_limite, 200), 0)
+  loop
+    perform public.evento_inbox_processar(v_id, null);
+    if exists (select 1 from public.evento_inbox i where i.evento_id = v_id and i.processado_em is not null) then
+      v_n := v_n + 1;
+    end if;
+  end loop;
+  return v_n;
+end;
+$$;
+revoke all on function public.eventos_reprocessar_sem_tratador(text, timestamptz, int) from public, anon, authenticated;
+grant execute on function public.eventos_reprocessar_sem_tratador(text, timestamptz, int) to service_role;
 
 -- Banco do destino restaurado de um dump perde o que já havia recebido, e para a
 -- origem aquelas entregas estão 'entregue': nada reenvia. Este RPC devolve para a
@@ -859,6 +915,9 @@ grant select on public.evento_fila_saude to service_role;
 --       uma linha por motivo, entao o filtro vale e o painel distingue
 --       publicacao sem destino, entrega com erro/morta e inbox parada com erro.
 --       `destino` nulo = o problema nao e de um destino so.
+--       0.23.0: 'sem_tratador' (aviso recebido que ninguem trata; o tipo e a origem
+--       estao em evento_inbox_sem_tratador), e `inbox_com_erro` so aparece quando ha
+--       erro: antes vinha sempre, com zero, e "sem linha" nunca queria dizer "em dia".
 create or replace view public.evento_fila_motivos with (security_invoker = true) as
 select 'sem_destino'::text                              as motivo,
        null::text                                       as destino,
@@ -880,9 +939,34 @@ select 'entrega_com_erro', e.destino, count(*), min(e.proxima_tentativa_em)
 union all
 select 'inbox_com_erro', null, count(*), min(x.primeiro_em)
   from public.evento_inbox_erros x
- where x.resolvido_em is null;
+ where x.resolvido_em is null
+having count(*) > 0
+union all
+select 'sem_tratador', null, count(*), min(i.recebido_em)
+  from public.evento_inbox i
+ where i.processado_em is null and i.motivo = 'sem_tratador'
+having count(*) > 0;
 revoke all on public.evento_fila_motivos from public, anon, authenticated;
 grant select on public.evento_fila_motivos to service_role;
+
+-- 4.2.2 Tipo recebido que ninguem trata (0.23.0): uma linha por tipo e origem. Junta
+--       o motivo do kit com o erro `tipo_nao_tratado` que o tratador proprio de cada
+--       sistema levanta (Champions, Finance, Estoki): a pergunta e uma so.
+create or replace view public.evento_inbox_sem_tratador with (security_invoker = true) as
+select i.tipo,
+       i.origem,
+       count(*)::bigint   as quantidade,
+       min(i.recebido_em) as mais_antigo,
+       max(i.recebido_em) as mais_recente
+  from public.evento_inbox i
+ where i.processado_em is null
+   and (i.motivo = 'sem_tratador'
+        or exists (select 1 from public.evento_inbox_erros x
+                    where x.evento_id = i.evento_id and x.resolvido_em is null
+                      and x.erro like 'tipo_nao_tratado%'))
+ group by i.tipo, i.origem;
+revoke all on public.evento_inbox_sem_tratador from public, anon, authenticated;
+grant select on public.evento_inbox_sem_tratador to service_role;
 
 -- -----------------------------------------------------------------------------
 -- 4.3 Teste de rota (0.20.0). Destino cadastrado, senha gravada e cron ativo nao
