@@ -48,7 +48,7 @@ const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
           type="button"
           onClick={() => onValueChange("")}
           aria-label="Limpar busca"
-          className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="absolute right-2 top-1/2 -translate-y-1/2 bg-transparent text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground"
         >
           <X className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Button>
