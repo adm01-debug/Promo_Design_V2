@@ -2493,22 +2493,22 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - M109 · Unir Dashboard e Voltar ao início — **feito**: sugestão duplicada removida
 - M111 · Permitir cancelar a geração de PDF — **feito**: botão Cancelar no overlay, com `AbortSignal` nos dois geradores
 - M112 · Dar margem à janela de PDF no celular — **feito**: largura `calc(100%-2rem)`
-- I32 · Trocar o ícone de imagem pelo X de remover
-- I34 · Levar ao histórico quando o vídeo termina
-- I44 · Remover a citação a outro produto no Moodboard
-- I45 · Tirar a contagem técnica do topo da Inspiração
-- I50 · Avisar quando o limite de escolhas foi atingido
-- I51 · Dar o mesmo nome e um só destaque à ação repetida
-- I53 · Corrigir o texto que promete IA no Photodump
-- I54 · Chamar de ficha o que Gerar Foto baixa
+- I32 · Trocar o ícone de imagem pelo X de remover — **feito**
+- I34 · Levar ao histórico quando o vídeo termina — **feito**
+- I44 · Remover a citação a outro produto no Moodboard — **feito**
+- I45 · Tirar a contagem técnica do topo da Inspiração — **feito**
+- I50 · Avisar quando o limite de escolhas foi atingido — **feito**
+- I51 · Dar o mesmo nome e um só destaque à ação repetida — **feito**
+- I53 · Corrigir o texto que promete IA no Photodump — **feito**
+- I54 · Chamar de ficha o que Gerar Foto baixa — **feito**
 - I65 · Tirar os espaços dentro das aspas de Editando — **feito**: nome entre aspas sem espaço
-- I66 · Trocar Slug por um nome que a pessoa entenda
-- I90 · Alargar a busca da Inspiração
-- I92 · Escrever por extenso Remover favorito
-- I93 · Corrigir a concordância de Total Geradas
-- I94 · Descrever as imagens geradas
-- I95 · Abrir a imagem pronta a partir da fila
-- I100 · Dizer se a lista de estilos do sistema está aberta
+- I66 · Trocar Slug por um nome que a pessoa entenda — **feito**
+- I90 · Alargar a busca da Inspiração — **feito**
+- I92 · Escrever por extenso Remover favorito — **feito**
+- I93 · Corrigir a concordância de Total Geradas — **feito**
+- I94 · Descrever as imagens geradas — **feito**
+- I95 · Abrir a imagem pronta a partir da fila — **feito**
+- I100 · Dizer se a lista de estilos do sistema está aberta — **feito**
 - B22 · Separar cor e texto de conexão lenta e sem conexão
 - B23 · Mostrar o tour só depois de fechar as boas-vindas
 - B24 · Mostrar a descrição inteira dos módulos nas boas-vindas

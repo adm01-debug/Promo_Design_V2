@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Button } from "@/components/ui/button";
 import { Image, Sparkles, Video, ArrowRight, Layers } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ONBOARDING_DONE_EVENT } from "@/hooks/use-onboarding-tour";
 
 const STORAGE_KEY = "promo-design-onboarded";
 
@@ -47,6 +48,7 @@ const OnboardingDialog = () => {
   const handleClose = () => {
     localStorage.setItem(STORAGE_KEY, "true");
     setOpen(false);
+    window.dispatchEvent(new Event(ONBOARDING_DONE_EVENT));
   };
 
   return (
@@ -93,7 +95,7 @@ const OnboardingDialog = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-section font-semibold text-foreground">{mod.title}</h3>
-                  <p className="text-xs text-muted-foreground line-clamp-1">{mod.description}</p>
+                  <p className="text-xs text-muted-foreground leading-snug">{mod.description}</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
               </Link>

@@ -326,7 +326,13 @@ export default function DamLibraryPage() {
             ) : (
               <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
                 {displayedAssets.map((a) => (
-                  <AssetCard key={a.id} asset={a} onClick={() => setSelected(a)} />
+                  <AssetCard
+                    key={a.id}
+                    asset={a}
+                    onClick={() => setSelected(a)}
+                    onHover={() => quickPreview.setHoverAsset(a)}
+                    onHoverEnd={() => quickPreview.setHoverAsset(null)}
+                  />
                 ))}
               </div>
             )}
