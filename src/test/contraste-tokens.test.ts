@@ -109,7 +109,15 @@ const TEXTOS = [
   "warning-text",
   "info-text",
 ];
-const PREENCHIMENTOS = ["primary", "secondary", "accent", "destructive", "success", "warning", "info"];
+const PREENCHIMENTOS = [
+  "primary",
+  "secondary",
+  "accent",
+  "destructive",
+  "success",
+  "warning",
+  "info",
+];
 const STATUS = [
   "status-aberta",
   "status-aprovada",
@@ -133,7 +141,10 @@ describe("contraste dos tokens", () => {
         expect(mapa.get(nome), `--${nome} no tema ${tema}`).toBeDefined();
       }
       for (const nome of PREENCHIMENTOS) {
-        expect(mapa.get(`${nome}-foreground`), `--${nome}-foreground no tema ${tema}`).toBeDefined();
+        expect(
+          mapa.get(`${nome}-foreground`),
+          `--${nome}-foreground no tema ${tema}`,
+        ).toBeDefined();
       }
     }
   });
@@ -143,33 +154,43 @@ describe("contraste dos tokens", () => {
       "texto %s sobre %s >= 4,5:1",
       (texto, fundo) => {
         const razao = contraste(pegar(mapa, tema, texto), pegar(mapa, tema, fundo));
-        expect(razao, `${texto} sobre ${fundo} no tema ${tema}: ${razao.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+        expect(
+          razao,
+          `${texto} sobre ${fundo} no tema ${tema}: ${razao.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(4.5);
       },
     );
 
-    it.each(PREENCHIMENTOS.map((nome) => [nome] as const))(
-      "texto do botao %s >= 4,5:1",
-      (nome) => {
-        const razao = contraste(pegar(mapa, tema, `${nome}-foreground`), pegar(mapa, tema, nome));
-        expect(razao, `${nome}-foreground sobre ${nome} no tema ${tema}: ${razao.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
-      },
-    );
+    it.each(PREENCHIMENTOS.map((nome) => [nome] as const))("texto do botao %s >= 4,5:1", (nome) => {
+      const razao = contraste(pegar(mapa, tema, `${nome}-foreground`), pegar(mapa, tema, nome));
+      expect(
+        razao,
+        `${nome}-foreground sobre ${nome} no tema ${tema}: ${razao.toFixed(2)}:1`,
+      ).toBeGreaterThanOrEqual(4.5);
+    });
 
     it.each(["input", "ring"].flatMap((c) => ["background", "card"].map((f) => [c, f] as const)))(
       "controle %s sobre %s >= 3:1",
       (controle, fundo) => {
         const razao = contraste(pegar(mapa, tema, controle), pegar(mapa, tema, fundo));
-        expect(razao, `${controle} sobre ${fundo} no tema ${tema}: ${razao.toFixed(2)}:1`).toBeGreaterThanOrEqual(3);
+        expect(
+          razao,
+          `${controle} sobre ${fundo} no tema ${tema}: ${razao.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(3);
       },
     );
 
-    it.each(STATUS.flatMap((s) => FUNDOS.filter((f) => f === "background" || f === "card").map((f) => [s, f] as const)))(
-      "situacao %s sobre %s >= 4,5:1",
-      (nome, fundo) => {
-        const fundoTingido = sobre(pegar(mapa, tema, fundo), pegar(mapa, tema, nome), 0.15);
-        const razao = contraste(pegar(mapa, tema, nome), fundoTingido);
-        expect(razao, `${nome} sobre ${fundo} no tema ${tema}: ${razao.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
-      },
-    );
+    it.each(
+      STATUS.flatMap((s) =>
+        FUNDOS.filter((f) => f === "background" || f === "card").map((f) => [s, f] as const),
+      ),
+    )("situacao %s sobre %s >= 4,5:1", (nome, fundo) => {
+      const fundoTingido = sobre(pegar(mapa, tema, fundo), pegar(mapa, tema, nome), 0.15);
+      const razao = contraste(pegar(mapa, tema, nome), fundoTingido);
+      expect(
+        razao,
+        `${nome} sobre ${fundo} no tema ${tema}: ${razao.toFixed(2)}:1`,
+      ).toBeGreaterThanOrEqual(4.5);
+    });
   });
 });

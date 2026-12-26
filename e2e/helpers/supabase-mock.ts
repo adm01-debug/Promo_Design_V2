@@ -1,0 +1,143 @@
+import type { BrowserContext } from "@playwright/test";
+
+/**
+ * Deixa a tela abrir sem banco: sessao falsa no storage e resposta local para
+ * tudo que iria para o Supabase (auth, rest, storage, functions e realtime).
+ * Nenhuma requisicao chega ao projeto real; os dados sao inventados.
+ */
+
+export const AUTH_KEY = "sb-fygxlswpkjtjpcefjfty-auth-token";
+const USER_ID = "00000000-0000-4000-8000-000000000001";
+
+const NOMES_LONGOS = [
+  "Caneca de porcelana personalizada com alca reforcada e acabamento fosco premium",
+  "Camiseta em algodao penteado com estampa em silk de tres cores e gola dupla",
+  "Garrafa termica inox 500 ml com tampa rosqueavel e gravacao a laser",
+  "Ecobag de algodao cru com alca reforcada e impressao em um lado",
+  "Agenda executiva em couro sintetico com elasti co e marcador de pagina",
+  "Copo de vidro duplo com fundo de bambu e caixa individual de presente",
+  "Moleskine capa dura com bolso interno e faixa elastica para fechamento",
+  "Chaveiro em metal escovado com corrente e pingente redondo gravado",
+  "Bolsa termica em napa com ziper duplo e bolso frontal para documentos",
+  "Caderneta de campo em papel reciclado com capa maleavel e costura aparente",
+  "Capa de celular em silicone fosco com borda elevada e botoes metalicos",
+  "Luminaria de mesa em bambu com LED dimerizavel e base giratoria",
+];
+
+const TABELAS: Record<string, Record<string, unknown>> = {
+  products: { id: "00000000-0000-4000-8000-0000000000a1", name: "Produto de exemplo" },
+  clients: { id: "00000000-0000-4000-8000-0000000000b1", name: "Cliente de exemplo" },
+  service_orders: { id: "00000000-0000-4000-8000-0000000000c1", code: "OS-0001" },
+  organizations: { id: USER_ID, name: "Organizacao de exemplo" },
+};
+
+function linhas(tabela: string): Record<string, unknown>[] {
+  const base = TABELAS[tabela] ?? { id: USER_ID };
+  return NOMES_LONGOS.map((nome, i) => ({
+    ...base,
+    id: `00000000-0000-4000-8000-${String(i).padStart(12, "0")}`,
+    name: nome,
+    title: nome,
+    status: "aberta",
+    created_at: new Date(2026, 0, i + 1).toISOString(),
+    updated_at: new Date(2026, 0, i + 1).toISOString(),
+  }));
+}
+
+function tabelaDaUrl(url: string): string {
+  const m = url.match(/\/rest\/v1\/([^?/]+)/);
+  return m ? decodeURIComponent(m[1]) : "desconhecida";
+}
+
+function json(corpo: unknown): { status: number; contentType: string; body: string } {
+  return { status: 200, contentType: "application/json", body: JSON.stringify(corpo) };
+}
+
+const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90"><rect width="120" height="90" fill="#334155"/><text x="60" y="50" font-size="12" fill="#e2e8f0" text-anchor="middle">exemplo</text></svg>`;
+
+/** Instala a sessao falsa e as respostas locais. Chame antes do `page.goto`. */
+export async function installSupabaseMock(context: BrowserContext): Promise<void> {
+  const sessao = {
+    access_token: "mock-access-token",
+    refresh_token: "mock-refresh-token",
+    token_type: "bearer",
+    expires_in: 3600,
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    user: {
+      id: USER_ID,
+      aud: "authenticated",
+      role: "authenticated",
+      email: "exemplo@exemplo.test",
+      email_confirmed_at: new Date().toISOString(),
+      phone: "",
+      confirmed_at: new Date().toISOString(),
+      last_sign_in_at: new Date().toISOString(),
+      app_metadata: { provider: "email", providers: ["email"] },
+      user_metadata: { full_name: "Pessoa de exemplo" },
+      identities: [],
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    },
+  };
+
+  await context.addInitScript(
+    ([chave, valor]) => {
+      window.sessionStorage.setItem(chave, valor);
+      window.localStorage.setItem("promo-design-onboarded", "true");
+      window.localStorage.setItem("promo-tour-completed", "true");
+    },
+    [AUTH_KEY, JSON.stringify(sessao)],
+  );
+
+  const responder = async (url: string, metodo: string) => {
+    if (url.includes("/auth/v1/")) {
+      if (url.includes("/auth/v1/user")) return json(sessao.user);
+      if (url.includes("/auth/v1/logout")) return { status: 204, contentType: "text/plain", body: "" };
+      return json(sessao);
+    }
+    if (url.includes("/storage/v1/object/")) {
+      return { status: 200, contentType: "image/svg+xml", body: SVG };
+    }
+    if (url.includes("/rest/v1/")) {
+      const tabela = tabelaDaUrl(url);
+      if (metodo === "GET") return json(linhas(tabela));
+      return json({ ...linhas(tabela)[0] });
+    }
+    if (url.includes("/functions/v1/")) return json({ ok: true, data: [] });
+    return null;
+  };
+
+  await context.route("**/*.supabase.co/**", async (rota) => {
+    const resposta = await responder(rota.request().url(), rota.request().method());
+    if (!resposta) return rota.fulfill(json([]));
+    return rota.fulfill(resposta);
+  });
+
+  // Em modo dev as Edge Functions saem pelo proprio endereco do app.
+  await context.route("**/functions/v1/**", async (rota) => {
+    const resposta = await responder(rota.request().url(), rota.request().method());
+    if (!resposta) return rota.fulfill(json({ ok: true }));
+    return rota.fulfill(resposta);
+  });
+
+  // Tempo real: aceita a conexao e nao envia nada.
+  await context.routeWebSocket("**/realtime/v1/**", (ws) => {
+    ws.onMessage(() => undefined);
+  });
+
+  // Qualquer outra chamada externa e bloqueada; fontes continuam liberadas.
+  await context.route("**/*", async (rota) => {
+    const url = rota.request().url();
+    if (!url.startsWith("http")) return rota.continue();
+    let host: string;
+    try {
+      host = new URL(url).host;
+    } catch {
+      return rota.continue();
+    }
+    const local = host.startsWith("localhost") || host.startsWith("127.0.0.1");
+    const fonte = /fonts\.(googleapis|gstatic)\.com$/.test(host);
+    if (local || fonte) return rota.continue();
+    return rota.abort();
+  });
+}
