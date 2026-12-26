@@ -129,7 +129,7 @@ export function DbHealthPanel() {
           )}
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <StatCard inline label="Tamanho DB" value={formatBytes(h.db_size_bytes)} />
+            <StatCard inline label="Tamanho do banco" value={formatBytes(h.db_size_bytes)} />
 
             <StatCard
               inline

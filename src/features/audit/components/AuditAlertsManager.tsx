@@ -22,6 +22,7 @@ import type { AuditFilterState } from "./AuditFilters";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 interface Props {
   open: boolean;
@@ -212,7 +213,7 @@ function RuleSection({
                 {r.recipients_mode === "organization"
                   ? "👥 toda a organização"
                   : r.recipients_mode === "users"
-                    ? `👥 ${r.recipient_user_ids?.length ?? 0} usuário(s)`
+                    ? `👥 ${plural(r.recipient_user_ids?.length ?? 0, "usuário", "usuários")}`
                     : "👤 apenas dono"}
               </Badge>
             </div>

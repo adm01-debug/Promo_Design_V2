@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { SearchField } from "@/components/SearchField";
 
 /**
- * AssetPicker — modal reutilizável para escolher um (ou vários) asset(s) do DAM.
+ * AssetPicker — modal reutilizável para escolher um ou vários ativos do DAM.
  *
  * Props principais:
  * - `clientId` pré-seleciona o filtro de cliente (não trava — use `lockClient` para isso).
@@ -233,7 +233,7 @@ export function AssetPicker(props: AssetPickerProps) {
               value={search}
               onValueChange={setSearch}
               label="Buscar"
-              placeholder="Buscar por nome ou descrição..."
+              placeholder="Buscar por nome ou descrição…"
               autoFocus
             />
             {search.trim().length > 0 && search.trim().length < MIN_SEARCH_LENGTH && (

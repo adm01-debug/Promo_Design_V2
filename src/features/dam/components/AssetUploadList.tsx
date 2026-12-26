@@ -8,6 +8,7 @@ import { UPLOAD_PHASE_LABELS } from "../hooks/use-asset-upload";
 import { formatPagesString } from "../lib/pdf-pages";
 import { formatBytes } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface Props {
   entries: FileEntry[];
@@ -50,7 +51,7 @@ export function AssetUploadList({
             title={
               needsReset === 0
                 ? "Todos os PDFs já usam a página 1"
-                : `Usar página 1 em ${needsReset} PDF(s)`
+                : `Usar página 1 em ${plural(needsReset, "PDF", "PDFs")}`
             }
           >
             Usar página 1 em todos
@@ -145,7 +146,7 @@ export function AssetUploadList({
                       <Layers className="w-4 h-4 shrink-0" />
                       {e.pdfPages && e.pdfPages.length > 1
                         ? `${e.pdfPages.length} selecionadas`
-                        : "Selecionar..."}
+                        : "Selecionar…"}
                     </Button>
                   </div>
                   {e.pdfPages && e.pdfPages.length > 1 && (

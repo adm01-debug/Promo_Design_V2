@@ -27,19 +27,19 @@ import { useUrlFilters } from "@/hooks/use-url-filters";
 const SCENARIOS = [
   {
     id: "studio-white",
-    label: "Estúdio Branco",
+    label: "Estúdio branco",
     emoji: "⬜",
     desc: "Fundo infinito branco profissional",
   },
   {
     id: "studio-dark",
-    label: "Estúdio Escuro",
+    label: "Estúdio escuro",
     emoji: "⬛",
     desc: "Fundo preto com iluminação dramática",
   },
   {
     id: "lifestyle-desk",
-    label: "Mesa de Trabalho",
+    label: "Mesa de trabalho",
     emoji: "🖥️",
     desc: "Ambiente de escritório moderno",
   },
@@ -55,14 +55,14 @@ const SCENARIOS = [
   // ── Novos cenários inspirados no Higgsfield ──
   {
     id: "desert-dusk",
-    label: "Deserto ao Entardecer",
+    label: "Deserto ao entardecer",
     emoji: "🏜️",
     desc: "Areia dourada, céu alaranjado",
   },
-  { id: "rain-city", label: "Chuva Urbana", emoji: "🌧️", desc: "Reflexos na chuva, luzes de rua" },
+  { id: "rain-city", label: "Chuva urbana", emoji: "🌧️", desc: "Reflexos na chuva, luzes de rua" },
   {
     id: "museum",
-    label: "Galeria de Arte",
+    label: "Galeria de arte",
     emoji: "🖼️",
     desc: "Paredes brancas, iluminação de museu",
   },
@@ -70,7 +70,7 @@ const SCENARIOS = [
   { id: "airport", label: "Aeroporto", emoji: "✈️", desc: "Terminal moderno, viagem" },
   { id: "subway", label: "Metrô", emoji: "🚇", desc: "Plataforma urbana, gritty" },
   { id: "rooftop", label: "Rooftop", emoji: "🌆", desc: "Terraço com vista da cidade" },
-  { id: "garden-party", label: "Garden Party", emoji: "🎉", desc: "Festa ao ar livre, festivo" },
+  { id: "garden-party", label: "Festa no jardim", emoji: "🎉", desc: "Festa ao ar livre, festivo" },
 ];
 
 const FILTRO_DE_BUSCA_VIDEOPHOTODUMP = { q: "" };
@@ -153,7 +153,7 @@ const VideoPhotodump = () => {
             disabled={isGenerating || selectedScenarios.length === 0}
           >
             <Sparkles className="w-4.5 h-4.5" />
-            {isGenerating ? "Gerando..." : `Gerar ${selectedScenarios.length} Cenas`}
+            {isGenerating ? "Gerando…" : `Gerar ${selectedScenarios.length} Cenas`}
           </Button>
         )}
       </div>
@@ -176,7 +176,7 @@ const VideoPhotodump = () => {
                     setPage(0);
                   }}
                   label="Buscar"
-                  placeholder="Buscar produto..."
+                  placeholder="Buscar produto…"
                 />
               </div>
               <div className="flex-1 overflow-auto p-4">
@@ -378,7 +378,7 @@ const VideoPhotodump = () => {
                   disabled={isGenerating || selectedScenarios.length === 0}
                 >
                   <Sparkles className="w-4 h-4 shrink-0" />
-                  {isGenerating ? "Gerando..." : `Gerar ${selectedScenarios.length} Variações`}
+                  {isGenerating ? "Gerando…" : `Gerar ${selectedScenarios.length} Variações`}
                 </Button>
 
                 <p className="text-caption leading-[18px] text-muted-foreground text-center">

@@ -162,7 +162,7 @@ const MagicUpPrompts = () => {
           <PageTitle>Banco de Prompts</PageTitle>
           <p className="text-sm text-muted-foreground">
             Templates da organização + {SAMPLE_PROMPTS.length} de fábrica para geração de imagens
-            {isLoading ? " • carregando os da organização..." : ""}
+            {isLoading ? " • carregando os da organização…" : ""}
           </p>
         </div>
         <Button
@@ -179,7 +179,7 @@ const MagicUpPrompts = () => {
           }}
         >
           {showForm ? <X className="w-4.5 h-4.5" /> : <Plus className="w-4.5 h-4.5" />}
-          {showForm ? "Cancelar" : "Novo Prompt"}
+          {showForm ? "Cancelar" : "Novo prompt"}
         </Button>
       </div>
 
@@ -197,7 +197,7 @@ const MagicUpPrompts = () => {
               <Label htmlFor="prompt-title">Título</Label>
               <Input
                 id="prompt-title"
-                placeholder="ex.: Kit Corporativo em Escritório"
+                placeholder="Ex.: Kit Corporativo em Escritório"
                 maxLength={80}
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -208,7 +208,7 @@ const MagicUpPrompts = () => {
               <Input
                 id="prompt-category"
                 list="prompt-category-options"
-                placeholder="ex.: Brindes"
+                placeholder="Ex.: Brindes"
                 maxLength={40}
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -223,7 +223,7 @@ const MagicUpPrompts = () => {
               <Label htmlFor="prompt-tags">Tags (separadas por vírgula, até 5)</Label>
               <Input
                 id="prompt-tags"
-                placeholder="ex.: brindes, kit, corporativo"
+                placeholder="Ex.: brindes, kit, corporativo"
                 value={form.tags}
                 onChange={(e) => setForm({ ...form, tags: e.target.value })}
               />
@@ -237,7 +237,7 @@ const MagicUpPrompts = () => {
               id="prompt-body"
               rows={3}
               maxLength={2000}
-              placeholder="ex.: {product} on a clean studio surface, soft diffused light, {logo} printed, {technique} finish"
+              placeholder="Ex.: {product} on a clean studio surface, soft diffused light, {logo} printed, {technique} finish"
               value={form.prompt}
               onChange={(e) => setForm({ ...form, prompt: e.target.value })}
             />
@@ -265,7 +265,7 @@ const MagicUpPrompts = () => {
           value={search}
           onValueChange={(v) => setSearch(v)}
           label="Buscar"
-          placeholder="Buscar prompts..."
+          placeholder="Buscar prompts…"
           className="flex-1"
         />
       </div>

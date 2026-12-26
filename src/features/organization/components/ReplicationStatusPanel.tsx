@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { formatBytes } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 interface Replica {
   pid: number;
@@ -107,7 +108,8 @@ export function ReplicationStatusPanel() {
             Replicação e WAL
             {result && (
               <Badge variant="outline" className="ml-2">
-                {result.replicas.length} réplica(s) · {result.slots.length} slot(s)
+                {plural(result.replicas.length, "réplica", "réplicas")} ·{" "}
+                {plural(result.slots.length, "slot", "slots")}
               </Badge>
             )}
           </CardTitle>

@@ -76,7 +76,7 @@ const ResetPassword = () => {
             <div className="text-center py-4">
               <CheckCircle className="w-12 h-12 text-primary mx-auto mb-3" />
               <p className="text-foreground font-medium">Senha redefinida!</p>
-              <p className="text-sm text-muted-foreground">Redirecionando...</p>
+              <p className="text-sm text-muted-foreground">Redirecionando…</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">

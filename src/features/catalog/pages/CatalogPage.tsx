@@ -205,7 +205,7 @@ const CatalogPage = () => {
           value={search}
           onValueChange={(v) => setSearch(v)}
           label="Buscar"
-          placeholder="Buscar por nome ou SKU..."
+          placeholder="Buscar por nome ou SKU…"
           size="sm"
           className="flex-1"
         />

@@ -88,7 +88,7 @@ const CHARACTER_SOUL_LABELS: Record<string, string> = {
 
 const JOB_STATUS_LABELS: Record<string, string> = {
   queued: "Na fila",
-  generating: "Gerando...",
+  generating: "Gerando…",
   ready: "Pronto",
   failed: "Falhou",
   cancelled: "Cancelado",
@@ -519,7 +519,7 @@ const VideoNew = () => {
                       setPage(0);
                     }}
                     label="Buscar"
-                    placeholder="Buscar produto por nome ou SKU..."
+                    placeholder="Buscar produto por nome ou SKU…"
                   />
                 </div>
                 <div className="flex-1 overflow-auto p-4">
@@ -810,7 +810,7 @@ const VideoNew = () => {
                         aria-label="Descrição do vídeo"
                         value={aiPrompt}
                         onChange={(e) => setAiPrompt(e.target.value)}
-                        placeholder="Descreva o vídeo que deseja criar..."
+                        placeholder="Descreva o vídeo que deseja criar…"
                         className="h-28 resize-none"
                       />
                       <p className="text-caption leading-[18px] text-muted-foreground mt-1">

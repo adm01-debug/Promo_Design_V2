@@ -268,7 +268,7 @@ const MagicUpHistory = () => {
               <StatCard
                 index={0}
                 value={isLoading ? <Skeleton className="h-8 w-12" /> : items.length}
-                label="Total Geradas"
+                label="Total geradas"
                 inline
               />
               <StatCard
@@ -379,7 +379,7 @@ const MagicUpHistory = () => {
               value={search}
               onValueChange={(v) => setSearch(v)}
               label="Buscar"
-              placeholder="Buscar por prompt, produto ou SKU..."
+              placeholder="Buscar por prompt, produto ou SKU…"
               size="sm"
               className="flex-1"
             />
