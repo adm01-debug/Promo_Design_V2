@@ -87,7 +87,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
           >
             <Link
               to={action.path}
-              className="flex h-full flex-col items-center gap-2 p-4 rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] group text-center"
+              className="flex h-full flex-col items-center gap-2 p-4 rounded-lg border bg-card shadow-card hover:border-primary/40 hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] group text-center"
             >
               <div className={`w-10 h-10 rounded-xl ${action.bg} flex items-center justify-center`}>
                 <action.icon className={`w-5 h-5 ${action.color}`} />
@@ -115,7 +115,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="mb-6 sm:mb-8 rounded-xl bg-card border border-border p-4"
+        className="mb-6 sm:mb-8 rounded-lg border bg-card shadow-card p-4"
         data-tour="activity-chart"
       >
         <h2 className="text-section font-semibold text-foreground mb-4">Atividade Semanal</h2>
@@ -173,7 +173,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.35 }}
-        className="mb-6 sm:mb-8 rounded-xl bg-card border border-border p-4"
+        className="mb-6 sm:mb-8 rounded-lg border bg-card shadow-card p-4"
       >
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
@@ -185,48 +185,45 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         </div>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
           <div className="flex gap-1 shrink-0">
-          <div className="flex w-8 flex-col gap-1 mr-1 pt-0">
-            {WEEKDAY_NAMES.map((label) => (
-              <div
-                key={label}
-                className="h-6 flex items-center text-xs text-muted-foreground"
-              >
-                {label}
+            <div className="flex w-8 flex-col gap-1 mr-1 pt-0">
+              {WEEKDAY_NAMES.map((label) => (
+                <div key={label} className="h-6 flex items-center text-xs text-muted-foreground">
+                  {label}
+                </div>
+              ))}
+            </div>
+            {Array.from({ length: totalWeeks }).map((_, weekIdx) => (
+              <div key={weekIdx} className="flex w-10 flex-col gap-1">
+                {Array.from({ length: 7 }).map((_, dayIdx) => {
+                  const dayNum = weekIdx * 7 + dayIdx - firstDayOfWeek + 1;
+                  const dayData = days.find((d) => d.day === dayNum);
+                  if (!dayData) return <div key={dayIdx} className="h-6 rounded-sm" />;
+                  return (
+                    <UITooltip key={dayIdx}>
+                      <TooltipTrigger asChild>
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.5 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: dayData.day * 0.01 }}
+                          className={`h-6 w-10 flex items-center justify-center text-xs rounded-sm cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
+                        >
+                          {dayData.day}
+                        </motion.div>
+                      </TooltipTrigger>
+                      <TooltipContent side="top" className="text-xs">
+                        <span className="font-semibold">
+                          {dayData.day}/{monthName.slice(0, 3)}
+                        </span>
+                        {" — "}
+                        {dayData.count === 0
+                          ? "Sem atividade"
+                          : `${dayData.count} atividade${dayData.count > 1 ? "s" : ""}`}
+                      </TooltipContent>
+                    </UITooltip>
+                  );
+                })}
               </div>
             ))}
-          </div>
-          {Array.from({ length: totalWeeks }).map((_, weekIdx) => (
-            <div key={weekIdx} className="flex w-10 flex-col gap-1">
-              {Array.from({ length: 7 }).map((_, dayIdx) => {
-                const dayNum = weekIdx * 7 + dayIdx - firstDayOfWeek + 1;
-                const dayData = days.find((d) => d.day === dayNum);
-                if (!dayData) return <div key={dayIdx} className="h-6 rounded-sm" />;
-                return (
-                  <UITooltip key={dayIdx}>
-                    <TooltipTrigger asChild>
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: dayData.day * 0.01 }}
-                        className={`h-6 w-10 flex items-center justify-center text-xs rounded-sm cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
-                      >
-                        {dayData.day}
-                      </motion.div>
-                    </TooltipTrigger>
-                    <TooltipContent side="top" className="text-xs">
-                      <span className="font-semibold">
-                        {dayData.day}/{monthName.slice(0, 3)}
-                      </span>
-                      {" — "}
-                      {dayData.count === 0
-                        ? "Sem atividade"
-                        : `${dayData.count} atividade${dayData.count > 1 ? "s" : ""}`}
-                    </TooltipContent>
-                  </UITooltip>
-                );
-              })}
-            </div>
-          ))}
           </div>
           <div className="shrink-0">
             <p className="text-2xl font-semibold tabular-nums">
