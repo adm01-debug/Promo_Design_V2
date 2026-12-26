@@ -789,7 +789,7 @@ const VideoNew = () => {
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h4 className="text-xs font-semibold text-foreground">{t.name}</h4>
+                              <h3 className="text-xs font-semibold text-foreground">{t.name}</h3>
                               <p className="text-caption leading-[18px] text-muted-foreground">
                                 {t.desc}
                               </p>

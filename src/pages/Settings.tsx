@@ -87,7 +87,7 @@ function DiagnosticsPanel() {
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
           <Bug className="w-4 h-4 text-primary" />
-          <h3 className="text-section font-semibold text-foreground">Diagnóstico</h3>
+          <h2 className="text-section font-semibold text-foreground">Diagnóstico</h2>
           <Badge variant="secondary" className="text-xs">
             {entries.length}
           </Badge>
@@ -202,7 +202,7 @@ function PollingMetricsPanel() {
     <section className="bg-card rounded-xl border border-border p-6">
       <div className="flex items-center gap-2 mb-4">
         <Activity className="w-4 h-4 text-primary" />
-        <h3 className="text-section font-semibold text-foreground">Polling & Rate Limiting</h3>
+        <h2 className="text-section font-semibold text-foreground">Polling & Rate Limiting</h2>
         <Badge variant="secondary" className="text-xs">
           {metrics.length} canais
         </Badge>
@@ -407,7 +407,7 @@ const Settings = () => {
         <section className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center gap-2 mb-4">
             <Palette className="w-4 h-4 text-primary" />
-            <h3 className="text-section font-semibold text-foreground">Aparência</h3>
+            <h2 className="text-section font-semibold text-foreground">Aparência</h2>
           </div>
           <div className="flex items-center justify-between">
             <div>
@@ -436,7 +436,7 @@ const Settings = () => {
         <section className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center gap-2 mb-4">
             <Shield className="w-4 h-4 text-primary" />
-            <h3 className="text-section font-semibold text-foreground">Segurança</h3>
+            <h2 className="text-section font-semibold text-foreground">Segurança</h2>
           </div>
           <div className="space-y-4">
             <div
@@ -451,9 +451,9 @@ const Settings = () => {
               </div>
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-1">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider">
                     Autenticação de Dois Fatores (2FA)
-                  </h4>
+                  </h3>
                   <Badge
                     variant={isMfaStrong ? "success" : "outline"}
                     className={`text-caption ${isMfaStrong ? "" : "text-muted-foreground border-dashed"}`}
@@ -475,9 +475,9 @@ const Settings = () => {
               </div>
             </div>
             <div className="p-3 rounded-lg border border-border bg-background/50">
-              <h4 className="text-xs font-semibold uppercase tracking-wider mb-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider mb-2">
                 Política de Senha
-              </h4>
+              </h3>
               <ul className="text-caption leading-[18px] text-muted-foreground space-y-2 list-disc pl-4">
                 <li>Mínimo de 10 caracteres (obrigatório).</li>
                 <li>Verificação contra senhas vazadas (HIBP) ativada.</li>
@@ -494,7 +494,7 @@ const Settings = () => {
         <section className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center gap-2 mb-4">
             <Info className="w-4 h-4 text-primary" />
-            <h3 className="text-section font-semibold text-foreground">Sobre</h3>
+            <h2 className="text-section font-semibold text-foreground">Sobre</h2>
           </div>
           <div className="space-y-2 text-sm text-muted-foreground">
             <p>

@@ -130,7 +130,7 @@ const MockupAreaStep = ({
               <Palette
                 className={`w-5 h-5 mb-2 ${selectedArea?.id === area.id ? "text-primary" : "text-muted-foreground"}`}
               />
-              <h4 className="text-sm font-semibold text-foreground">{area.location_name}</h4>
+              <h3 className="text-sm font-semibold text-foreground">{area.location_name}</h3>
               <p className="text-xs text-muted-foreground mt-1">
                 {area.max_width}×{area.max_height}cm · {area.shape}
                 {area.is_curved && " · Curvo"}

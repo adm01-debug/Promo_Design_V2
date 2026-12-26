@@ -868,9 +868,9 @@ export default function BrandGuidelinesPage() {
         </div>
 
         <div className="pt-4">
-          <h2 className="text-section font-semibold mb-3 flex items-center gap-2">
+          <h3 className="text-section font-semibold mb-3 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" /> Aplicação visual da identidade
-          </h2>
+          </h3>
           <Tabs defaultValue="card">
             <TabsList>
               <TabsTrigger value="card">Card de marca</TabsTrigger>
