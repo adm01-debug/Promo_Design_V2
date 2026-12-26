@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Sparkles,
   Camera,
-  Download,
+  Check,
   ChevronLeft,
   ChevronRight,
+  Download,
   Grid3X3,
   Package,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";

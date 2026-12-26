@@ -86,7 +86,6 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
           <Plus className="w-4 h-4 flex-shrink-0 opacity-70" />
           <input
             type="text"
-            aria-label={onAdd ? "Adicionar regra" : "Regra"}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {

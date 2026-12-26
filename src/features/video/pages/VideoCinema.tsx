@@ -4,18 +4,19 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { useCinemaStore } from "@/hooks/use-cinema-preferences";
 import {
-  Film,
-  Sun,
-  Moon,
+  Check,
   Contrast,
-  Droplets,
-  Thermometer,
-  SlidersHorizontal,
-  RotateCcw,
   Download,
-  Sparkles,
+  Droplets,
   Eye,
+  Film,
+  Moon,
   Package,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+  Sun,
+  Thermometer,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
