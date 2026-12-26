@@ -1,41 +1,15 @@
 // magic-up-jobs — testes de validação dos schemas de input da edge function.
-import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import {
+  INVALID_JSON,
+  INVALID_JSON_STATUS,
+  parseJsonBody,
+  VALIDATION_FAILED,
+  VALIDATION_STATUS,
+} from "../_shared/validation.ts";
+import { BodySchema } from "./lib.ts";
 
-const STYLE_ENUM = z.union([
-  z.enum([
-    "premium",
-    "lifestyle",
-    "flatlay",
-    "minimal",
-    "corporate",
-    "ecommerce",
-    "social",
-    "outdoor",
-  ]),
-  z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/, "slug inválido"),
-]);
-
-const EnqueueSchema = z.object({
-  action: z.literal("enqueue"),
-  organizationId: z.string().uuid(),
-  prompt: z.string().trim().min(5).max(4000),
-  productName: z.string().trim().max(300).nullable().optional(),
-  productSku: z.string().trim().max(120).nullable().optional(),
-  styles: z.array(STYLE_ENUM).min(1).max(8),
-});
-
-const ListSchema = z.object({
-  action: z.literal("list"),
-  organizationId: z.string().uuid(),
-});
-
-const CancelSchema = z.object({
-  action: z.literal("cancel"),
-  jobId: z.string().uuid(),
-});
-
-const BodySchema = z.discriminatedUnion("action", [EnqueueSchema, ListSchema, CancelSchema]);
+// Schemas vindos do MESMO arquivo que o index.ts usa.
 
 Deno.test("magic-up-jobs - enqueue válido com 4 estilos", () => {
   const result = BodySchema.safeParse({
@@ -247,5 +221,152 @@ Deno.test("magic-up-jobs - cancelamento vence o worker", async () => {
   assert(
     flat.includes('.eq("id", job.id) .eq("status", "processing") .select("*")'),
     "a conclusao deve exigir status processing, senao sobrescreve cancelamento",
+  );
+});
+
+// ---------------------------------------------------------------------------
+// Contrato de erro de validacao (_shared/validation.ts).
+// Antes esta function respondia 400 com `{ error: parsed.error.flatten() }` —
+// objeto, que `src/lib/functions-client.ts` descarta porque so mostra
+// `body.error` quando e string, e a tela caia na mensagem generica. Agora o
+// payload invalido e 422/VALIDATION_FAILED com `fields`, e o corpo que nem JSON
+// e vira 400/INVALID_JSON no campo `body`.
+// ---------------------------------------------------------------------------
+
+const RID = "rid-magic-up-jobs";
+const ORG_ID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa";
+
+function post(body: string): Request {
+  return new Request("https://edge.test/magic-up-jobs", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+  });
+}
+
+function parse(payload: unknown) {
+  return parseJsonBody(post(JSON.stringify(payload)), BodySchema, RID);
+}
+
+Deno.test("contrato: enqueue valido passa pelo parseJsonBody", async () => {
+  const r = await parse({
+    action: "enqueue",
+    organizationId: ORG_ID,
+    prompt: "Caneca premium para executivo com logo",
+    stylePrompts: { minimal: "Caneca minimalista sobre fundo claro" },
+    styles: ["premium", "minimal"],
+  });
+  assert(r.ok);
+  assertEquals(r.data.action, "enqueue");
+});
+
+Deno.test("contrato: campo obrigatorio ausente -> 422 VALIDATION_FAILED com o campo", async () => {
+  const r = await parse({ action: "enqueue", organizationId: ORG_ID, styles: ["premium"] });
+  assert(!r.ok);
+  assertEquals(r.status, VALIDATION_STATUS);
+  assertEquals(r.body.code, VALIDATION_FAILED);
+  assert(
+    r.body.fields.some((f) => f.field === "prompt"),
+    "o campo ausente precisa aparecer em `fields`",
+  );
+});
+
+Deno.test("contrato: tipo incorreto -> 422 com invalid_type no campo certo", async () => {
+  const r = await parse({
+    action: "enqueue",
+    organizationId: ORG_ID,
+    prompt: "Caneca premium para executivo",
+    styles: "premium",
+  });
+  assert(!r.ok);
+  assertEquals(r.status, VALIDATION_STATUS);
+  const field = r.body.fields.find((f) => f.field === "styles");
+  assertEquals(field?.code, "invalid_type");
+});
+
+Deno.test("contrato: prompt so com espacos -> 422 too_small", async () => {
+  const r = await parse({
+    action: "enqueue",
+    organizationId: ORG_ID,
+    prompt: "      ",
+    styles: ["premium"],
+  });
+  assert(!r.ok);
+  assertEquals(r.status, VALIDATION_STATUS);
+  const field = r.body.fields.find((f) => f.field === "prompt");
+  assertEquals(field?.code, "too_small");
+});
+
+Deno.test("contrato: styles vazio -> 422 too_small", async () => {
+  const r = await parse({
+    action: "enqueue",
+    organizationId: ORG_ID,
+    prompt: "Caneca premium para executivo",
+    styles: [],
+  });
+  assert(!r.ok);
+  const field = r.body.fields.find((f) => f.field === "styles");
+  assertEquals(field?.code, "too_small");
+});
+
+// stylePrompts e z.record: o caminho do erro precisa chegar aninhado
+// (`stylePrompts.minimal`), senao a tela nao sabe qual estilo reprovou.
+Deno.test("contrato: stylePrompts com valor vazio -> 422 no caminho aninhado", async () => {
+  const r = await parse({
+    action: "enqueue",
+    organizationId: ORG_ID,
+    prompt: "Caneca premium para executivo",
+    stylePrompts: { minimal: "   " },
+    styles: ["minimal"],
+  });
+  assert(!r.ok);
+  assertEquals(r.status, VALIDATION_STATUS);
+  const field = r.body.fields.find((f) => f.field === "stylePrompts.minimal");
+  assertEquals(field?.code, "too_small");
+  assert(
+    r.body.message.includes("stylePrompts.minimal"),
+    "a mensagem legivel precisa citar o estilo que reprovou",
+  );
+});
+
+Deno.test("contrato: corpo que nao e JSON -> 400 INVALID_JSON no campo body", async () => {
+  const r = await parseJsonBody(post("{ nao-e-json"), BodySchema, RID);
+  assert(!r.ok);
+  assertEquals(r.status, INVALID_JSON_STATUS);
+  assertEquals(r.body.code, INVALID_JSON);
+  assertEquals(r.body.fields.length, 1);
+  assertEquals(r.body.fields[0].field, "body");
+});
+
+Deno.test("contrato: envelope tem exatamente as chaves do contrato", async () => {
+  const r = await parse({ action: "list", organizationId: "nao-e-uuid" });
+  assert(!r.ok);
+  assertEquals(Object.keys(r.body).sort(), ["code", "error", "fields", "message", "requestId"]);
+  assertEquals(typeof r.body.error, "string");
+  assertEquals(r.body.error, r.body.message);
+  assertEquals(r.body.requestId, RID);
+});
+
+// Regressao: o handler precisa usar o envelope compartilhado, nao `flatten()`.
+Deno.test("contrato: index.ts nao devolve mais objeto em `error`", async () => {
+  const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  assert(
+    !src.includes("parsed.error.flatten()"),
+    "o 400 com `error` objeto nao pode voltar: o front descarta e mostra mensagem generica",
+  );
+  // `parseJsonBody` e o caminho compartilhado: ele ja devolve 422 com
+  // `validationError` para schema reprovado e 400 com `invalidJsonError` para
+  // JSON quebrado. Aceitar tambem o par explicito mantem a guarda valida se o
+  // handler voltar a chamar os dois na mao.
+  assert(
+    src.includes("parseJsonBody(req, BodySchema, requestId)") ||
+      (src.includes("validationError(parsed.error, requestId)") &&
+        src.includes("VALIDATION_STATUS")),
+    "payload invalido deve responder 422 pelo envelope compartilhado",
+  );
+  assert(
+    src.includes("parseJsonBody(req, BodySchema, requestId)") ||
+      (src.includes("invalidJsonError(requestId)") && src.includes("INVALID_JSON_STATUS")),
+    "corpo nao-JSON deve responder 400 pelo envelope compartilhado",
   );
 });

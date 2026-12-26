@@ -2611,3 +2611,11 @@ Mudam estrutura, fluxo ou menu. Só título; nenhuma entra sem decisão do dono.
 - Separar por cor Entregue de Concluída
 - Reduzir de três para duas famílias de fonte
 - Hospedar as fontes no próprio domínio
+
+### Itens órfãos do AUDITORIA.md
+
+- M56 · Acrescentar busca em Rascunhos — **feito**
+- M23 · Aceitar toque para mover a logo — **feito**
+- O117 · Diálogo de contatos põe o formulário antes dos contatos — **feito**
+- B97 · Mostrar o que mudou na lista da Auditoria — **feito**
+- A68 · Traduzir Analytics, Widgets e Dashboard no menu — **feito**

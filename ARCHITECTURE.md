@@ -153,9 +153,14 @@ Bridge para sistemas externos (ERP/banco legado) com ações e tabelas fechadas 
 
 Requisição: `POST` com `Authorization: Bearer <JWT>` e `{ action, table, params: { id?, filter?, data? } }`.
 Resposta de sucesso: `{ success: true, action, table, data, metadata: { execution_time_ms } }`.
-Resposta de erro: `{ success: false, error: { code, message } }`, com `code` em
-`INVALID_PAYLOAD`, `ACTION_NOT_ALLOWED`, `NOT_FOUND`, `UNAUTHORIZED`, `INTERNAL`. Combinação ação × tabela
-fora da tabela acima devolve `ACTION_NOT_ALLOWED` antes de tocar o banco.
+Resposta de erro: `{ success: false, error: { code, message, fields? } }`, com `code` em
+`INVALID_PAYLOAD`, `ACTION_NOT_ALLOWED`, `NOT_FOUND`, `UNAUTHORIZED`, `INTERNAL`, e `fields`
+(`[{ field, code, message }]`) presente quando dá para apontar o campo. Status: **422** para payload
+fora do schema ou campo obrigatório faltando, **400** só para corpo que nem JSON é e para
+`ACTION_NOT_ALLOWED` (regra de negócio, não falha de payload), 401/404/500 como antes. Versão de
+contrato: `x-contract-version` no header ou `contract_version` no corpo (padrão `v1`); versão fora de
+`v1`/`v2` devolve 422 com `fields[0].field = "contract_version"`, e toda resposta ecoa
+`X-Contract-Version`.
 
 ## 14. Tratamento de erro
 

@@ -3,6 +3,8 @@
 // Separadas do handler HTTP para poderem ser testadas sem rede — o mesmo
 // padrão de os-webhook-dispatcher/lib.ts.
 
+import { z } from "https://esm.sh/zod@3.23.8";
+
 export type AppAspectRatio = "9:16" | "16:9" | "1:1" | "4:5";
 
 /** Status devolvidos por GET /api/v1/videos/{id}. */
@@ -129,3 +131,51 @@ export function describeTerminalError(status: string, providerError?: string): s
 export function videoStoragePath(organizationId: string, videoId: string): string {
   return `${organizationId}/${videoId}.mp4`;
 }
+
+// -- contrato do payload HTTP -------------------------------------------
+// Moram aqui (e nao no index.ts) porque o index.ts chama `Deno.serve` no topo
+// e importa `npm:@supabase/supabase-js`: um teste que o importasse subiria um
+// listener na porta 8000 durante o `deno test` do CI (que roda todos os
+// *_test.ts numa invocacao so). Na lib sao testaveis sem rede nem servidor.
+
+const HttpUrl = z
+  .string()
+  .trim()
+  .url()
+  .max(2048)
+  .refine((v) => /^https?:\/\//i.test(v), "URL deve começar com http(s)://");
+
+export const CharacterRefSchema = z.object({
+  id: z.string().trim().max(120).nullable().optional(),
+  label: z.string().trim().max(120).nullable().optional(),
+  avatar: z.string().trim().max(16).nullable().optional(),
+  description: z.string().trim().max(600).nullable().optional(),
+});
+
+export const EnqueueSchema = z.object({
+  action: z.literal("enqueue"),
+  organizationId: z.string().uuid(),
+  clientId: z.string().uuid().nullable().optional(),
+  name: z.string().trim().min(1).max(200),
+  productName: z.string().trim().max(200).nullable().optional(),
+  productSku: z.string().trim().max(120).nullable().optional(),
+  prompt: z.string().trim().min(10).max(4000),
+  aspectRatio: z.enum(["9:16", "16:9", "1:1", "4:5"]),
+  duration: z.union([z.literal(5), z.literal(10)]),
+  style: z.string().trim().max(60).nullable().optional(),
+  motionPresets: z.array(z.string().trim().min(1).max(60)).max(8).default([]),
+  startFrameUrl: HttpUrl.nullable().optional(),
+  endFrameUrl: HttpUrl.nullable().optional(),
+  characterRef: CharacterRefSchema.nullable().optional(),
+});
+
+export const JobRefSchema = z.object({
+  action: z.enum(["status", "cancel"]),
+  videoId: z.string().uuid(),
+});
+
+export const BodySchema = z.discriminatedUnion("action", [
+  EnqueueSchema,
+  JobRefSchema.extend({ action: z.literal("status") }),
+  JobRefSchema.extend({ action: z.literal("cancel") }),
+]);

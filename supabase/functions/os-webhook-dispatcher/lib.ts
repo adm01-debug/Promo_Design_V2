@@ -4,7 +4,13 @@
  * starting an HTTP listener. index.ts wires it into the edge runtime.
  */
 
+import { z } from "https://esm.sh/zod@3.23.8";
 import { CircuitBreaker } from "../_shared/circuit-breaker.ts";
+import {
+  type ContractVersion,
+  OUTBOUND_CONTRACT_VERSION,
+  outboundBody,
+} from "../_shared/contract-version.ts";
 
 export interface QueuedOsEvent {
   event_id: string;
@@ -13,6 +19,20 @@ export interface QueuedOsEvent {
   payload: Record<string, unknown>;
   attempts: number;
 }
+
+/**
+ * Contrato da linha devolvida por `dequeue_os_webhooks`. Antes o index.ts so
+ * fazia um cast (`as QueuedOsEvent[]`), entao uma linha malformada era
+ * assinada e enviada ao ERP — ou derrubava o lote inteiro no primeiro acesso a
+ * um campo ausente. Espelha a interface acima.
+ */
+export const QueuedOsEventSchema = z.object({
+  event_id: z.string().uuid(),
+  os_id: z.string().uuid(),
+  event: z.string().min(1),
+  payload: z.record(z.unknown()),
+  attempts: z.number().int().min(0),
+});
 
 export const POST_TIMEOUT_MS = 15_000;
 
@@ -86,15 +106,21 @@ export async function deliverEvent(
   secret: string,
   fetchImpl: typeof fetch = fetch,
   breaker: CircuitBreaker = new CircuitBreaker(ERP_BREAKER_OPTIONS),
+  version: ContractVersion = OUTBOUND_CONTRACT_VERSION,
 ): Promise<boolean> {
   breaker.assertCanRequest();
-  const body = JSON.stringify({
-    event_id: event.event_id,
-    event: event.event,
-    os_id: event.os_id,
-    payload: event.payload,
-    attempts: event.attempts,
-  });
+  const body = JSON.stringify(
+    outboundBody(
+      {
+        event_id: event.event_id,
+        event: event.event,
+        os_id: event.os_id,
+        payload: event.payload,
+        attempts: event.attempts,
+      },
+      version,
+    ),
+  );
 
   const signature = await signBody(body, secret);
   const controller = new AbortController();
@@ -106,6 +132,9 @@ export async function deliverEvent(
         "Content-Type": "application/json",
         "X-Webhook-Signature": `sha256=${signature}`,
         "X-Webhook-Event-Id": event.event_id,
+        // Declara a versao entregue. Em v1 (padrao) o corpo e byte a byte o
+        // de sempre; so a v2 acrescenta `contract_version` dentro da assinatura.
+        "X-Contract-Version": version,
       },
       body,
       signal: controller.signal,

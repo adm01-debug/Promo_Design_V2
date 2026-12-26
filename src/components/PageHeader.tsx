@@ -3,7 +3,12 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const PageTitle = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <h1 className={cn("text-title-sm md:text-title font-display font-semibold text-foreground", className)}>
+  <h1
+    className={cn(
+      "text-title-sm md:text-title font-display font-semibold text-foreground",
+      className,
+    )}
+  >
     {children}
   </h1>
 );

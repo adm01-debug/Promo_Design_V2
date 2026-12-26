@@ -100,7 +100,9 @@ export function useSaveTechniqueMapEntry() {
       });
     },
     onError: (error: Error) => {
-      toast.error("Não foi possível salvar o mapeamento. Tente novamente.", { description: techniqueMapErrorMessage(error) });
+      toast.error("Não foi possível salvar o mapeamento. Tente novamente.", {
+        description: techniqueMapErrorMessage(error),
+      });
     },
   });
 }

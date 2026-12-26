@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { computeDashboardMetrics, isOverdue } from "@/features/service-orders/lib/dashboard-metrics";
+import {
+  computeDashboardMetrics,
+  isOverdue,
+} from "@/features/service-orders/lib/dashboard-metrics";
 import type { OsStatus, StoredServiceOrder } from "@/features/service-orders";
 
 /**

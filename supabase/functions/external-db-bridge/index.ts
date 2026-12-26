@@ -4,13 +4,24 @@ import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { createLogger } from "../_shared/logger.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
+import { fieldsFromZod } from "../_shared/validation.ts";
+import {
+  contractVersionHeaders,
+  DEFAULT_CONTRACT_VERSION,
+  resolveContractVersion,
+  type ContractVersion,
+} from "../_shared/contract-version.ts";
 import {
   BridgeRequestSchema,
   BridgeResponseSchema,
+  bridgeInvalidJson,
+  bridgeInvalidPayload,
   type BridgeAction,
   type BridgeErrorCode,
+  type BridgeFailure,
   type BridgeResponse,
   type BridgeTable,
+  missingShapeField,
   validateRequestShape,
 } from "./contract.ts";
 
@@ -20,6 +31,8 @@ serve(async (req) => {
   const requestId = resolveRequestId(req);
   const logger = createLogger(requestId);
   const startedAt = Date.now();
+  // Versao de contrato atendida; ecoada no header de toda resposta.
+  let contractVersion: ContractVersion = DEFAULT_CONTRACT_VERSION;
 
   const respond = (body: BridgeResponse, status: number) => {
     // Contrato de resposta (BACKEND_AUDIT §4.4): nunca devolver fora do schema.
@@ -28,12 +41,21 @@ serve(async (req) => {
       logger.error("response does not match the bridge contract", { body });
       return new Response(
         JSON.stringify({ success: false, error: { code: "INTERNAL", message: "Bridge failed" } }),
-        { status: 500, headers: jsonHeadersWithRequestId(req, requestId) },
+        {
+          status: 500,
+          headers: {
+            ...jsonHeadersWithRequestId(req, requestId),
+            ...contractVersionHeaders(contractVersion),
+          },
+        },
       );
     }
     return new Response(JSON.stringify(checked.data), {
       status,
-      headers: jsonHeadersWithRequestId(req, requestId),
+      headers: {
+        ...jsonHeadersWithRequestId(req, requestId),
+        ...contractVersionHeaders(contractVersion),
+      },
     });
   };
 
@@ -57,6 +79,11 @@ serve(async (req) => {
   const fail = (code: BridgeErrorCode, message: string, status: number) => {
     logger.warn("bridge request rejected", { code, status });
     return respond({ success: false, error: { code, message } }, status);
+  };
+
+  const failPayload = ({ status, body }: BridgeFailure, detail?: Record<string, unknown>) => {
+    logger.warn("bridge payload rejected", { status, ...detail });
+    return respond(body, status);
   };
 
   // O bridge é chamado por sistemas externos: exige JWT válido, nunca anon.
@@ -86,16 +113,43 @@ serve(async (req) => {
   try {
     payload = await req.json();
   } catch {
-    return fail("INVALID_PAYLOAD", "Body must be valid JSON", 400);
+    return failPayload(bridgeInvalidJson());
   }
+
+  // Versao pedida: header `x-contract-version`, senao `contract_version` no corpo.
+  const version = resolveContractVersion(req, requestId, payload);
+  if (!version.ok) {
+    return failPayload(
+      bridgeInvalidPayload(
+        version.body.message,
+        version.body.fields,
+        "UNSUPPORTED_CONTRACT_VERSION",
+      ),
+    );
+  }
+  contractVersion = version.version;
 
   const parsed = BridgeRequestSchema.safeParse(payload);
   if (!parsed.success) {
-    logger.warn("invalid payload", { issues: parsed.error.flatten().fieldErrors });
-    return fail("INVALID_PAYLOAD", "Payload does not match the bridge contract", 400);
+    return failPayload(
+      bridgeInvalidPayload(
+        "Payload does not match the bridge contract",
+        fieldsFromZod(parsed.error),
+      ),
+      { issues: parsed.error.flatten().fieldErrors },
+    );
   }
 
   const shapeError = validateRequestShape(parsed.data);
+  if (shapeError === "INVALID_PAYLOAD") {
+    // Combinacao acao x tabela e valida; falta campo obrigatorio da acao.
+    // Apontar `params` com a mensagem de "not allowed" mentia sobre a causa.
+    const missing = missingShapeField(parsed.data);
+    const message = `${missing} is required for ${parsed.data.action}`;
+    return failPayload(
+      bridgeInvalidPayload(message, [{ field: missing, code: "custom", message }]),
+    );
+  }
   if (shapeError) {
     return fail(
       shapeError,
@@ -112,7 +166,15 @@ serve(async (req) => {
       if (params.id) query = query.eq("id", params.id);
       for (const [column, value] of Object.entries(params.filter ?? {})) {
         if (!/^[a-z_][a-z0-9_]*$/i.test(column)) {
-          return fail("INVALID_PAYLOAD", `Invalid filter column: ${column}`, 400);
+          return failPayload(
+            bridgeInvalidPayload(`Invalid filter column: ${column}`, [
+              {
+                field: `params.filter.${column}`,
+                code: "custom",
+                message: "Nome de coluna invalido",
+              },
+            ]),
+          );
         }
         query = query.eq(column, value as never);
       }
@@ -131,7 +193,11 @@ serve(async (req) => {
 
     // sync_order / update_status: escrita sempre filtrada por id.
     if (!params.id) {
-      return fail("INVALID_PAYLOAD", "params.id is required for write actions", 400);
+      return failPayload(
+        bridgeInvalidPayload("params.id is required for write actions", [
+          { field: "params.id", code: "custom", message: "params.id e obrigatorio na escrita" },
+        ]),
+      );
     }
     const { data, error } = await client
       .from(table)

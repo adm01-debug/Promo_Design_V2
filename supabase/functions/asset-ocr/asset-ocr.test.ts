@@ -27,7 +27,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: "asset-ocr: should fail with 400 if invalid body",
+  name: "asset-ocr: should fail with 422 if invalid body",
   ...withBackend,
   fn: async () => {
     const response = await fetch(FUNCTION_URL, {
@@ -39,7 +39,7 @@ Deno.test({
       body: JSON.stringify({ invalid: "data" }),
     });
 
-    assertEquals(response.status, 400);
+    assertEquals(response.status, 422);
     await response.text();
   },
 });
