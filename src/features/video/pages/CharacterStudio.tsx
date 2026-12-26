@@ -422,7 +422,7 @@ const CharacterStudio = () => {
                     className="gap-2 text-xs"
                     onClick={() => void handleGeneratePhoto(atual)}
                   >
-                    <Camera className="w-4 h-4 shrink-0" /> Gerar Foto
+                    <Camera className="w-4 h-4 shrink-0" /> Gerar ficha
                   </Button>
                   <Button className="gap-2 text-xs" onClick={() => handleUseInVideo(atual)}>
                     <Video className="w-4 h-4 shrink-0" /> Usar no Vídeo

@@ -10,6 +10,7 @@ import {
   Layers,
   ImageIcon,
   Loader2,
+  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -181,13 +182,25 @@ const MagicUpJobs = () => {
               >
                 <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-2 border border-border flex items-center justify-center">
                   {job.result_image_url && job.result_image_url !== "/placeholder.svg" ? (
-                    <img
-                      src={job.result_image_url}
-                      alt={`Resultado ${job.style}`}
-                      className="w-full h-full object-cover"
-                    />
+                    <a
+                      href={job.result_image_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Abrir a imagem pronta do estilo ${styleLabels[job.style] ?? job.style}`}
+                      className="relative block w-full h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <img
+                        src={job.result_image_url}
+                        alt={`Imagem pronta do estilo ${styleLabels[job.style] ?? job.style}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
+                        <ExternalLink className="w-4 h-4" aria-hidden />
+                      </span>
+                    </a>
                   ) : (
-                    <ImageIcon className="w-6 h-6 text-muted-foreground" />
+                    <ImageIcon className="w-6 h-6 text-muted-foreground" aria-hidden />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
