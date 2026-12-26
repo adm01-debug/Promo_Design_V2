@@ -109,7 +109,7 @@ const MagicUpHistoryDetail = ({
           onClick={() => onToggleFavorite(item.id)}
         >
           <Heart className={`w-4.5 h-4.5 ${item.favorite ? "fill-current" : ""}`} />
-          {item.favorite ? "Desfav." : "Favoritar"}
+          {item.favorite ? "Remover favorito" : "Favoritar"}
         </Button>
         <Button
           variant="outline"

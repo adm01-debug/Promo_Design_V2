@@ -160,9 +160,6 @@ const VideoMoodboard = () => {
         <div className="flex items-center gap-3">
           <Palette className="w-4 h-4 text-secondary" />
           <PageTitle>Moodboard</PageTitle>
-          <span className="text-muted-foreground bg-surface-2 sm:px-2 sm:.5 leading-[14px] sm:leading-4 rounded border border-border">
-            Inspirado no Higgsfield
-          </span>
         </div>
         <div className="flex items-center gap-2">
           {!isComplete && (
@@ -381,7 +378,7 @@ const VideoMoodboard = () => {
             </div>
           </motion.section>
 
-          {/* Reference Images (Higgsfield-inspired) */}
+          {/* Imagens de referência */}
           <motion.section
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -539,8 +536,8 @@ const VideoMoodboard = () => {
               onClick={handleApply}
               aria-describedby={!isComplete ? "motivo-moodboard" : undefined}
             >
-              <Sparkles className="w-4 h-4 shrink-0" />
-              Aplicar Moodboard e Criar Vídeo
+              <ArrowRight className="w-4 h-4 shrink-0" />
+              Aplicar ao Vídeo
             </Button>
           </div>
         </div>

@@ -42,7 +42,7 @@ const MagicUpStyles = () => {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.slug || !form.name || !form.prompt) {
-      toast.error("Preencha slug, nome e prompt");
+      toast.error("Preencha identificador, nome e prompt");
       return;
     }
     try {
@@ -103,7 +103,7 @@ const MagicUpStyles = () => {
 
   const slugError =
     form.slug && !STYLE_SLUG_RE.test(form.slug)
-      ? "Apenas letras minúsculas, números e hifens (máx. 40)"
+      ? "Use só letras minúsculas, números e hífen (até 40 caracteres). Ex.: black-friday"
       : null;
 
   const formReady = Boolean(form.slug && form.name && form.prompt.trim().length >= 3 && !slugError);
@@ -317,6 +317,7 @@ const MagicUpStyles = () => {
           <Button
             variant="ghost"
             aria-expanded={showSystem}
+            aria-controls="magicup-system-styles"
             type="button"
             onClick={() => setShowSystem(!showSystem)}
             className="w-full px-4 py-3 text-left flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
@@ -325,7 +326,10 @@ const MagicUpStyles = () => {
             <span className="text-caption">{showSystem ? "Ocultar" : "Ver"}</span>
           </Button>
           {showSystem && (
-            <div className="px-4 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div
+              id="magicup-system-styles"
+              className="px-4 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2"
+            >
               {DEFAULT_STYLE_OPTIONS.map((s) => (
                 <div
                   key={s.id}
