@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { GitCompareArrows, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
@@ -23,14 +23,20 @@ import {
 } from "@/components/ui/table";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const CANVAS_SIZE = 500;
+
+const FILTROS_DA_COMPARACAO = { a: "", b: "" };
 
 /** Comparador A/B de versões de mockup — revisão entre iterações. */
 const MockupCompare = () => {
   const { drafts, isLoading, isError, refetch } = useMockupDrafts();
-  const [leftId, setLeftId] = useState<string>("");
-  const [rightId, setRightId] = useState<string>("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_COMPARACAO);
+  const leftId = filtros.a;
+  const rightId = filtros.b;
+  const setLeftId = (v: string) => mudarFiltros({ a: v });
+  const setRightId = (v: string) => mudarFiltros({ b: v });
 
   const left = drafts.find((d) => d.id === leftId) ?? null;
   const right = drafts.find((d) => d.id === rightId) ?? null;

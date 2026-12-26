@@ -40,6 +40,7 @@ import {
   type TechniqueMapEntry,
   type TechniqueMapInput,
 } from "../hooks/use-technique-map";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 type StatusFilter = IntegrationStatus | "all";
 type DestinationFilter = IntegrationDestination | "all";
@@ -62,9 +63,14 @@ const CLOSED_MAP_DIALOG: MapDialogState = {
  * (CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL, FAST_GRAVACOES_API_URL) fica
  * pendente para sempre - e o alerta abaixo denuncia isso.
  */
+const FILTROS_DA_FILA = { situacao: "all", destino: "all" };
+
 export function IntegrationQueueTab() {
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [destinationFilter, setDestinationFilter] = useState<DestinationFilter>("all");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_FILA);
+  const statusFilter = (filtros.situacao || "all") as StatusFilter;
+  const destinationFilter = (filtros.destino || "all") as DestinationFilter;
+  const setStatusFilter = (value: StatusFilter) => mudarFiltros({ situacao: value });
+  const setDestinationFilter = (value: DestinationFilter) => mudarFiltros({ destino: value });
   const [mapDialog, setMapDialog] = useState<MapDialogState>(CLOSED_MAP_DIALOG);
   const [entryToDelete, setEntryToDelete] = useState<TechniqueMapEntry | null>(null);
 

@@ -21,15 +21,21 @@ import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const EMPTY_FORM = { category: PROMPT_CATEGORIES[0] as string, title: "", prompt: "", tags: "" };
+
+const FILTROS_DE_PROMPTS = { q: "", cat: "Todos" };
 
 const MagicUpPrompts = () => {
   const navigate = useNavigate();
   const { prompts, isLoading, isError, refetch, create, update, remove } = useMagicUpPrompts();
 
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("Todos");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_PROMPTS);
+  const search = filtros.q;
+  const category = filtros.cat;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
+  const setCategory = (v: string) => mudarFiltros({ cat: v });
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<MagicUpPrompt | null>(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });

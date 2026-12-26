@@ -17,9 +17,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PageHeader, PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
+
+const FILTRO_DE_BUSCA_VIDEOHISTORY = { q: "" };
 
 const VideoHistory = () => {
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_VIDEOHISTORY);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [aExcluir, setAExcluir] = useState<string | null>(null);
   const { videos, isLoading, isError, refetch, deleteVideo } = useVideos({ search });
 
