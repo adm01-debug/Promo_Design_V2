@@ -33,7 +33,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
         <p className="text-muted-foreground mb-4">
           Não foi possível verificar sua sessão. Por favor, tente novamente.
         </p>
-        <Button onClick={() => window.location.reload()}>Recarregar P?gina</Button>
+        <Button onClick={() => window.location.reload()}>Recarregar página</Button>
       </div>
     );
   }
