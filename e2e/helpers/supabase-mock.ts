@@ -132,7 +132,8 @@ export async function installSupabaseMock(context: BrowserContext): Promise<void
   const responder = async (url: string, metodo: string) => {
     if (url.includes("/auth/v1/")) {
       if (url.includes("/auth/v1/user")) return json(sessao.user);
-      if (url.includes("/auth/v1/logout")) return { status: 204, contentType: "text/plain", body: "" };
+      if (url.includes("/auth/v1/logout"))
+        return { status: 204, contentType: "text/plain", body: "" };
       return json(sessao);
     }
     if (url.includes("/storage/v1/object/")) {

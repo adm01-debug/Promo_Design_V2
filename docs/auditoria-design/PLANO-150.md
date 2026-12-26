@@ -2455,7 +2455,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: `playwright test e2e/layout-larguras.spec.ts` passa nos 135 casos de largura e no caso da lista de rotas, com 0 requisições para fora de localhost e das fontes. Tirar, sem commitar, o `min-w-0` do main em AppLayout.tsx faz falhar /dam/preview em 1366 px. Depois do merge, o job e2e da main fica verde. Comando: `find e2e -name 'layout-larguras.spec.ts' | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: E001, E002, E003, E005, E006, E007, E008, E010, E019, E020, E021, E123, E138, E139
-- Status: [ ]
+- Status: [x]
 
 <a id="e150"></a>
 

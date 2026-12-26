@@ -57,6 +57,7 @@ const ROTAS = [
   "/audit",
   "/audit/event/exemplo",
   "/docs",
+  "/docs/padrao",
   "/rota-que-nao-existe",
 ];
 

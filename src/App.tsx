@@ -79,6 +79,7 @@ const BrandSharePublicPage = lazyWithRetry(
   () => import("./features/dam/pages/BrandSharePublicPage"),
 );
 const ArchitectureDocs = lazyWithRetry(() => import("./pages/ArchitectureDocs"));
+const DesignReference = lazyWithRetry(() => import("./pages/DesignReference"));
 const ClientApprovalPage = lazyWithRetry(
   () => import("./features/mockup/pages/ClientApprovalPage"),
 );
@@ -276,6 +277,10 @@ const App = () => (
                           <Route
                             path="/docs"
                             element={guard("Documentação", <ArchitectureDocs />)}
+                          />
+                          <Route
+                            path="/docs/padrao"
+                            element={guard("Padrão visual", <DesignReference />)}
                           />
                         </Route>
 
