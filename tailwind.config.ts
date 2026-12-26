@@ -48,7 +48,7 @@ export default {
         mono: ["var(--font-mono)"],
       },
       fontSize: {
-        caption: ["0.75rem", { lineHeight: "1rem" }],
+        caption: ["0.75rem", { lineHeight: "1.125rem" }],
         body: ["0.875rem", { lineHeight: "1.25rem" }],
         "body-lg": ["1rem", { lineHeight: "1.5rem" }],
         section: ["1rem", { lineHeight: "1.375rem", fontWeight: "600" }],

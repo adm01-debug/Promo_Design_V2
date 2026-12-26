@@ -89,7 +89,7 @@ export function AssetCard({
             <Button
               size="xs"
               variant="secondary"
-              className="gap-1 shadow-elevated"
+              className="gap-1 shadow-card"
               onClick={(e) => {
                 e.stopPropagation();
                 onRestore(asset);

@@ -188,7 +188,7 @@ const MockupDrafts = () => {
                         aria-pressed={draft.isTemplate}
                       >
                         <Star
-                          className={`w-4 h-4 ${draft.isTemplate ? "fill-warning text-warning" : ""}`}
+                          className={`w-4 h-4 ${draft.isTemplate ? "fill-primary text-primary" : ""}`}
                         />
                       </Button>
                       <Button
