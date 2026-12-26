@@ -75,8 +75,14 @@ código/mensagem/campos é o mesmo, dentro de `error`.
   Na saída não há header de descontinuação: `Deprecation`/`Sunset` são headers de
   resposta (RFC 8594) e não fazem sentido em um POST nosso — quem avisa o
   receptor de que o v1 vai sair é o canal de integração, não o payload.
-- `eventos-inbox` já tinha versionamento próprio pelo kit promo-tarefas
-  (`PROMO_EVENTOS_ENVELOPE = v1 | v2`) e continua como está.
+- **`eventos-inbox`** (kit 0.22.0): `PROMO_EVENTOS_ENVELOPE = v1` (padrão) `| v2 |
+transicao`. O modo `transicao` é a descontinuação com compatibilidade
+  retroativa: o emissor que ainda manda o envelope v1 **continua aceito com
+  200**, e recebe o aviso `x-promo-descontinuado: envelope@1; substituto=2;
+remover_apos=<data>` mais `Sunset` quando
+  `PROMO_EVENTOS_ENVELOPE_SUNSET=AAAA-MM-DD` está configurada. Quem já migrou
+  para o v2 não recebe aviso nenhum. Trocar para `v2` é o corte: aí o v1 vira
+  422 `correlacao_ausente`. Os quatro cenários estão testados.
 
 ## 3. Cobertura por endpoint
 
@@ -97,21 +103,34 @@ código/mensagem/campos é o mesmo, dentro de `error`.
 | `eventos-inbox`          | kit promo-tarefas (`EnvelopeSchema` + modo de contrato) | v1/v2 do kit    | não tocado: a pasta inteira é destino vendorizado (`.promo-tarefas.lock`). O teste de contrato mora na raiz, em `eventos-inbox-contrato_test.ts`                                                                            |
 | `eventos-despachante`    | não recebe payload (só `x-cron-secret`)                 | —               | nada a validar: o corpo é ignorado, e `eventos-despachante-contrato_test.ts` (na raiz) fixa isso                                                                                                                            |
 
-### Divergência conhecida do 422 (`eventos-inbox`)
+### `eventos-inbox`: 422 no formato único do kit
 
-O webhook público da malha **não** usa o envelope desta página. Falha de schema
-ali devolve **400** com `{ "erro": "<codigo>" }` (`evento_id_invalido`,
-`tipo_invalido`, `dados_invalidos`, `ids_invalidos`, `ocorrido_em_invalido`,
-`json_invalido`), porque quem valida é o kit `promo-tarefas`, que é cópia
-travada por hash e compartilhada com outros projetos. Alinhar com o 422
-exigiria mexer no kit e mudaria a resposta para os emissores externos
-(Champions, Gifts, Design, Estoki) — **decisão de dono, não feita aqui**. O
-comportamento atual está fixado em `eventos-inbox-contrato_test.ts` (na raiz de
-`supabase/functions/`, porque a pasta da function é destino vendorizado e não
-aceita arquivo novo): payload
-válido, campo ausente, tipo incorreto, valor vazio, data inválida, nome de id
-fora do contrato, corpo não-JSON, assinatura inválida, e os dois modos de
-envelope (v1 padrão / v2 cobrando correlação).
+O webhook público da malha responde **422** com o formato único do próprio kit
+`promo-tarefas` (0.22.0):
+
+```json
+{
+  "erro": "tipo_invalido",
+  "codigo": "tipo_invalido",
+  "mensagem": "tipo ausente ou fora do formato dominio.fato",
+  "campos": [{ "campo": "tipo", "motivo": "vazio", "mensagem": "valor vazio" }]
+}
+```
+
+É o mesmo contrato desta página com as chaves em PT-BR
+(`erro`/`codigo`/`mensagem`/`campos` no lugar de
+`error`/`code`/`message`/`fields`), e `erro` foi preservado para quem já lia
+`corpo.erro` — por isso emissor antigo não quebra. `motivo` vem de lista fechada
+(`obrigatorio`, `tipo_invalido`, `vazio`, `formato_invalido`, `valor_invalido`,
+`nao_previsto`, `menor_que_minimo`, `regra_de_negocio`), então o emissor pode
+ramificar nela. Igual às outras 13 functions, **400 ficou só para corpo que nem
+JSON é**.
+
+Isso chegou pelo `vendor-sync` do kit 0.20.1 → **0.22.0** (commit `dc293975`),
+caminho obrigatório do AGENTS.md: a cópia é travada por hash e não se edita
+aqui. O 0.22.0 traz também o modo `PROMO_EVENTOS_ENVELOPE=transicao`, que é a
+descontinuação com compatibilidade retroativa do lado de entrada — ver a seção 2. Tudo fixado em `eventos-inbox-contrato_test.ts` (19 testes, na raiz de
+`supabase/functions/` porque a pasta da function é destino vendorizado).
 
 ## 4. Casos cobertos pelos testes de contrato
 
@@ -146,6 +165,18 @@ caindo no v1 em vez de ser empurrado para o v2; e data de sunset já vencida
 ainda é atendida (avisa, não bloqueia).
 
 ## 5. Limites conhecidos
+
+- O `vendor-sync` para 0.22.0 também atualizou os **modelos** de SQL em
+  `supabase/promo-tarefas/` (grants mais estreitos em `eventos_receber`,
+  resolução do tratador, checagem de idempotência). São arquivos de
+  **referência**, não migrations aplicadas: o banco de produção segue com o que
+  a migration da época do 0.20.1 criou. As edges não dependem disso — os três
+  RPCs chamados (`eventos_receber`, `eventos_reservar_lote`,
+  `eventos_finalizar`) têm os mesmos nomes e parâmetros nas duas versões
+  (conferido no diff). Alinhar o banco é DDL em produção: decisão de dono.
+- O lint desta base passou a ignorar `supabase/functions/_shared/promo-tarefas/**`
+  (`eslint.config.js`): o 0.22.0 traz 2 avisos de estilo em arquivos que não
+  podemos editar aqui. O kit roda o próprio lint na origem.
 
 - Os testes são unitários sobre schema + contrato de erro. `index.ts` chama
   `serve()` no topo, então o laço HTTP não é invocado em teste; a fiação

@@ -632,7 +632,7 @@ const TAREFA_CONCLUIDA = {
 };
 
 Deno.test('tarefa.concluida v2 e tarefa.cancelada v2: o payload da ponte passa', () => {
-  assertEquals(registroDo('tarefa.concluida', 2)?.destinos, ['Task_Gifts_V2', 'Zapp_Web_V2']);
+  assertEquals(registroDo('tarefa.concluida', 2)?.destinos, ['Task_Gifts_V2', 'Zapp_Web_V2', 'Promo_360']);
   const c = validarContrato('tarefa.concluida', 2, TAREFA_CONCLUIDA);
   assertEquals(c.ok, true, erro(c));
   const x = validarContrato('tarefa.cancelada', 2, {

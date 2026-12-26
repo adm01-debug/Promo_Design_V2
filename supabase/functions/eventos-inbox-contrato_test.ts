@@ -1,21 +1,21 @@
 /**
  * Contrato do `eventos-inbox` — o webhook público da malha de eventos.
  *
- * Este endpoint não usa o envelope de erro de `_shared/validation.ts`: quem valida
- * é o kit `promo-tarefas` (cópia travada por hash, proibido editar), com o
- * `EnvelopeSchema` em zod. Os testes abaixo fixam o que ele responde HOJE para
- * payload válido, campo ausente, tipo incorreto e valor vazio, para que uma
- * mudança de comportamento apareça aqui.
+ * Quem valida é o kit `promo-tarefas` (cópia travada por hash, proibido editar),
+ * com o `EnvelopeSchema` em zod. A partir do kit 0.22.0 a recusa de schema sai
+ * em **422** no formato único do kit — `{ erro, codigo, mensagem, campos[] }` —,
+ * que é o mesmo contrato de `_shared/validation.ts` com as chaves em PT-BR
+ * (`erro`/`codigo`/`mensagem`/`campos` no lugar de
+ * `error`/`code`/`message`/`fields`) e `erro` preservado para quem já lia
+ * `corpo.erro`. Os testes abaixo fixam isso para payload válido, campo ausente,
+ * tipo incorreto e valor vazio.
  *
  * O handler exercitado é montado aqui com o mesmo kit e as mesmas variáveis de
  * ambiente que o `index.ts` usa — a pasta `eventos-inbox/` é destino travado no
  * `.promo-tarefas.lock` e não aceita arquivo novo.
  *
- * DIVERGÊNCIA CONHECIDA do padrão 422: falha de schema aqui devolve **400**
- * com `{ erro: "<codigo>" }`, não 422 com `{ error, code, message, fields }`.
- * Alinhar exigiria mexer no kit travado e quebraria os emissores externos
- * (Champions, Gifts, Design, Estoki) — decisão de dono, registrada em
- * REPORT_VALIDATION.md.
+ * Continua em **400** só o corpo que nem JSON é (erro de sintaxe, antes do
+ * schema), igual às outras 13 functions.
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { cabecalhosAssinados, lerModoAssinatura } from "./_shared/promo-tarefas/assinatura.ts";
@@ -26,6 +26,7 @@ import {
   type Envelope,
   lerModoContrato,
 } from "./_shared/promo-tarefas/eventos.ts";
+import { lerData } from "./_shared/promo-tarefas/versionamento.ts";
 
 /**
  * Mesma montagem de `eventos-inbox/index.ts` (que não pode receber arquivo novo:
@@ -43,9 +44,18 @@ function criarRecebedor(
     caixa,
     modoContrato: lerModoContrato(env("PROMO_EVENTOS_CONTRATO")),
     modoEnvelope: lerModoEnvelope(env("PROMO_EVENTOS_ENVELOPE")),
+    sunsetEnvelopeV1: lerData(env("PROMO_EVENTOS_ENVELOPE_SUNSET")),
     modoAssinatura: lerModoAssinatura(env("PROMO_EVENTOS_ASSINATURA")),
     agoraMs,
   });
+}
+
+/** Formato único da recusa no kit (chaves em PT-BR). */
+interface Recusa {
+  erro: string;
+  codigo: string;
+  mensagem: string;
+  campos: Array<{ campo: string; motivo: string; mensagem: string }>;
 }
 
 const SEGREDO = "segredo-de-teste";
@@ -80,7 +90,11 @@ async function postar(corpo: unknown, extraEnv: Record<string, string> = {}) {
     body: texto,
   });
   const res = await handler(req);
-  return { status: res.status, body: await res.json(), recebidos: c.recebidos };
+  const headers: Record<string, string> = {};
+  res.headers.forEach((valor, nome) => {
+    headers[nome] = valor;
+  });
+  return { status: res.status, body: await res.json(), headers, recebidos: c.recebidos };
 }
 
 const VALIDO = {
@@ -100,59 +114,84 @@ Deno.test("eventos-inbox: envelope valido e aceito e chega na caixa", async () =
   assertEquals(recebidos[0].tipo, "os.criada");
 });
 
-Deno.test("eventos-inbox: campo obrigatorio ausente -> recusa citando o campo", async () => {
+Deno.test("eventos-inbox: campo obrigatorio ausente -> 422 citando o campo", async () => {
   const { evento_id: _omitido, ...semId } = VALIDO;
   const { status, body, recebidos } = await postar(semId);
-  assertEquals(status, 400);
-  assertEquals(body, { erro: "evento_id_invalido" });
+  assertEquals(status, 422);
+  const b = body as Recusa;
+  assertEquals(b.erro, "evento_id_invalido");
+  assertEquals(b.codigo, "evento_id_invalido");
+  assertEquals(b.campos, [
+    { campo: "evento_id", motivo: "obrigatorio", mensagem: "campo obrigatório ausente" },
+  ]);
   assertEquals(recebidos.length, 0);
 });
 
-Deno.test("eventos-inbox: tipo incorreto -> recusa citando o campo", async () => {
+Deno.test("eventos-inbox: tipo incorreto -> 422 com motivo tipo_invalido", async () => {
   const { status, body } = await postar({ ...VALIDO, tipo: 42 });
-  assertEquals(status, 400);
-  assertEquals(body, { erro: "tipo_invalido" });
+  assertEquals(status, 422);
+  assertEquals((body as Recusa).campos, [
+    { campo: "tipo", motivo: "tipo_invalido", mensagem: "tipo de valor errado" },
+  ]);
 });
 
-Deno.test("eventos-inbox: dados que nao e objeto -> recusa em dados", async () => {
+Deno.test("eventos-inbox: dados que nao e objeto -> 422 apontando dados", async () => {
   const { status, body } = await postar({ ...VALIDO, dados: "nao-e-objeto" });
-  assertEquals(status, 400);
-  assertEquals(body, { erro: "dados_invalidos" });
+  assertEquals(status, 422);
+  assertEquals((body as Recusa).erro, "dados_invalidos");
+  assertEquals((body as Recusa).campos[0].campo, "dados");
 });
 
-Deno.test("eventos-inbox: valor vazio -> recusa citando o campo", async () => {
-  assertEquals((await postar({ ...VALIDO, tipo: "" })).body, { erro: "tipo_invalido" });
-  assertEquals((await postar({ ...VALIDO, evento_id: "" })).body, { erro: "evento_id_invalido" });
+Deno.test("eventos-inbox: valor vazio -> 422 com motivo vazio", async () => {
+  const vazio = await postar({ ...VALIDO, tipo: "" });
+  assertEquals(vazio.status, 422);
+  assertEquals((vazio.body as Recusa).campos, [
+    { campo: "tipo", motivo: "vazio", mensagem: "valor vazio" },
+  ]);
+  const semId = await postar({ ...VALIDO, evento_id: "" });
+  assertEquals(semId.status, 422);
+  assertEquals((semId.body as Recusa).erro, "evento_id_invalido");
 });
 
-Deno.test("eventos-inbox: data invalida -> recusa em ocorrido_em", async () => {
+Deno.test("eventos-inbox: data invalida -> 422 com motivo formato_invalido", async () => {
   const { status, body } = await postar({ ...VALIDO, ocorrido_em: "ontem" });
-  assertEquals(status, 400);
-  assertEquals(body, { erro: "ocorrido_em_invalido" });
+  assertEquals(status, 422);
+  assertEquals((body as Recusa).campos, [
+    { campo: "ocorrido_em", motivo: "formato_invalido", mensagem: "formato inválido" },
+  ]);
 });
 
-Deno.test("eventos-inbox: nome de id fora do contrato -> recusa em ids", async () => {
+Deno.test("eventos-inbox: nome de id fora do contrato -> 422 apontando o id", async () => {
   const { status, body } = await postar({ ...VALIDO, ids: { osId: "x" } });
-  assertEquals(status, 400);
-  assertEquals(body, { erro: "ids_invalidos" });
+  assertEquals(status, 422);
+  assertEquals((body as Recusa).erro, "ids_invalidos");
+  assertEquals((body as Recusa).campos[0].campo, "ids.osId");
 });
 
-Deno.test("eventos-inbox: corpo que nao e JSON -> 400 json_invalido", async () => {
-  const { status, body } = await postar("isto-nao-e-json");
-  assertEquals(status, 400);
-  assertEquals(body, { erro: "json_invalido" });
-});
+Deno.test(
+  "eventos-inbox: corpo que nao e JSON -> 400 (erro de sintaxe, nao de schema)",
+  async () => {
+    const { status, body } = await postar("isto-nao-e-json");
+    assertEquals(status, 400);
+    assertEquals(body, { erro: "json_invalido" });
+  },
+);
 
-Deno.test("eventos-inbox: toda recusa tem a mesma forma { erro: string }", async () => {
+Deno.test("eventos-inbox: toda recusa de schema tem as mesmas 4 chaves", async () => {
   for (const corpo of [
     { ...VALIDO, tipo: 42 },
     { ...VALIDO, dados: "x" },
     { ...VALIDO, evento_id: "" },
-    "nao-e-json",
+    { ...VALIDO, ocorrido_em: "ontem" },
   ]) {
-    const { body } = await postar(corpo);
-    assertEquals(Object.keys(body), ["erro"]);
-    assertEquals(typeof (body as { erro: unknown }).erro, "string");
+    const { status, body } = await postar(corpo);
+    assertEquals(status, 422);
+    assertEquals(Object.keys(body).sort(), ["campos", "codigo", "erro", "mensagem"]);
+    const b = body as Recusa;
+    // `erro` e `codigo` carregam o mesmo valor: quem lia so `corpo.erro` segue lendo.
+    assertEquals(b.erro, b.codigo);
+    assertEquals(typeof b.mensagem, "string");
+    assertEquals(b.campos.length > 0, true);
   }
 });
 
@@ -193,23 +232,24 @@ const VALIDO_V2 = { ...VALIDO, versao: 1, correlacao_id: CORRELACAO };
 Deno.test("eventos-inbox v2: envelope v1 e recusado com 422 e o motivo por campo", async () => {
   const semCorrelacao = await postar(VALIDO, { PROMO_EVENTOS_ENVELOPE: "v2" });
   assertEquals(semCorrelacao.status, 422);
-  assertEquals(semCorrelacao.body, { erro: "correlacao_ausente" });
+  assertEquals((semCorrelacao.body as Recusa).erro, "correlacao_ausente");
+  assertEquals((semCorrelacao.body as Recusa).campos[0].campo, "correlacao_id");
 
   const semVersao = await postar(
     { ...VALIDO, correlacao_id: CORRELACAO },
     { PROMO_EVENTOS_ENVELOPE: "v2" },
   );
   assertEquals(semVersao.status, 422);
-  assertEquals(semVersao.body, { erro: "contrato_versao_ausente" });
+  assertEquals((semVersao.body as Recusa).erro, "contrato_versao_ausente");
 
   const { ocorrido_em: _sem, ...semData } = VALIDO_V2;
   const semOcorrido = await postar(semData, { PROMO_EVENTOS_ENVELOPE: "v2" });
   assertEquals(semOcorrido.status, 422);
-  assertEquals(semOcorrido.body, { erro: "ocorrido_em_ausente" });
+  assertEquals((semOcorrido.body as Recusa).erro, "ocorrido_em_ausente");
 
   const semIds = await postar({ ...VALIDO_V2, ids: {} }, { PROMO_EVENTOS_ENVELOPE: "v2" });
   assertEquals(semIds.status, 422);
-  assertEquals(semIds.body, { erro: "ids_ausentes" });
+  assertEquals((semIds.body as Recusa).erro, "ids_ausentes");
 });
 
 Deno.test("eventos-inbox v2: envelope completo passa e guarda a correlacao", async () => {
@@ -246,3 +286,51 @@ Deno.test("eventos-inbox: o index.ts le as mesmas variaveis que este teste monta
   }
   assertEquals(src.includes("criarHandlerRecebedor"), true, "index.ts nao usa mais o kit");
 });
+
+// --- Descontinuacao do envelope v1 (modo `transicao`, kit 0.22.0) -----------
+
+Deno.test(
+  "eventos-inbox transicao: emissor v1 continua aceito e recebe o aviso de descontinuacao",
+  async () => {
+    const r = await postar(VALIDO, {
+      PROMO_EVENTOS_ENVELOPE: "transicao",
+      PROMO_EVENTOS_ENVELOPE_SUNSET: "2027-06-30",
+    });
+    // Compatibilidade retroativa: em transicao o v1 NAO e recusado.
+    assertEquals(r.status, 200);
+    assertEquals(r.body, { ok: true, repetido: false });
+    assertEquals(r.recebidos.length, 1);
+    // E o emissor fica sabendo do prazo pelos cabecalhos.
+    assertEquals(typeof r.headers["x-promo-descontinuado"], "string");
+    assertEquals(r.headers["x-promo-descontinuado"].includes("envelope"), true);
+    assertEquals(r.headers["sunset"], new Date("2027-06-30T00:00:00Z").toUTCString());
+  },
+);
+
+Deno.test("eventos-inbox transicao: quem ja manda o v2 nao recebe aviso", async () => {
+  const r = await postar(VALIDO_V2, {
+    PROMO_EVENTOS_ENVELOPE: "transicao",
+    PROMO_EVENTOS_ENVELOPE_SUNSET: "2027-06-30",
+  });
+  assertEquals(r.status, 200);
+  assertEquals(r.headers["x-promo-descontinuado"], undefined);
+  assertEquals(r.headers["sunset"], undefined);
+});
+
+Deno.test("eventos-inbox transicao: sem data de sunset, avisa sem prometer prazo", async () => {
+  const r = await postar(VALIDO, { PROMO_EVENTOS_ENVELOPE: "transicao" });
+  assertEquals(r.status, 200);
+  assertEquals(typeof r.headers["x-promo-descontinuado"], "string");
+  assertEquals(r.headers["sunset"], undefined);
+});
+
+Deno.test(
+  "eventos-inbox: no modo v2 o mesmo emissor v1 e recusado (o corte, depois do aviso)",
+  async () => {
+    const aviso = await postar(VALIDO, { PROMO_EVENTOS_ENVELOPE: "transicao" });
+    const corte = await postar(VALIDO, { PROMO_EVENTOS_ENVELOPE: "v2" });
+    assertEquals(aviso.status, 200);
+    assertEquals(corte.status, 422);
+    assertEquals((corte.body as Recusa).erro, "correlacao_ausente");
+  },
+);

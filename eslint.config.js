@@ -6,7 +6,10 @@ import tseslint from "typescript-eslint";
 import eslintConfigPrettier from "eslint-config-prettier";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  // A copia vendorizada do promo-tarefas e travada por hash (.promo-tarefas.lock):
+  // nao pode ser editada aqui, entao nao faz sentido o lint desta base reprova-la.
+  // O kit roda o proprio lint em adm01-debug/Promo_Tarefas_Integra-o_Sistemas.
+  { ignores: ["dist", "supabase/functions/_shared/promo-tarefas/**"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended, eslintConfigPrettier],
     files: ["**/*.{ts,tsx}"],
