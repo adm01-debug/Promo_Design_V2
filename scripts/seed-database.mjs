@@ -1,10 +1,16 @@
 /**
- * Script para popular o banco de dados com dados fictícios
- * Usa o MCP do Supabase para inserir dados nas tabelas
+ * Popula o banco com dados ficticios atraves do MCP do Supabase.
+ *
+ * SOMENTE AMBIENTE LOCAL: o script desabilita triggers de validacao e escreve
+ * direto nas tabelas. Rodar contra producao furaria as regras de negocio.
+ *
+ * O endpoint do MCP carrega o segredo no proprio path e por isso nunca fica no
+ * codigo: vem de `SEED_MCP_ENDPOINT`. Sem a variavel o script nao faz nada e
+ * sai com codigo 1.
  */
 
-const MCP_ENDPOINT =
-  "https://supabase-promo-design-v2-mcp.adm01.workers.dev/b2e7f4a9c1d3e8b0f5a2d6c9e3b7f1a4d8c2e6b0/mcp";
+const MCP_ENDPOINT = process.env.SEED_MCP_ENDPOINT ?? "";
+const HOSTS_LOCAIS = new Set(["localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]"]);
 
 // UUIDs de exemplo para usuários e organizações
 const EXAMPLE_USER_ID = "00000000-0000-0000-0000-000000000001";
@@ -223,8 +229,14 @@ async function callMCP(tool, args) {
         method: "tools/call",
         params: { name: tool, arguments: args },
       }),
+      signal: AbortSignal.timeout(30_000),
     });
+    if (!response.ok) {
+      const corpo = await response.text().catch(() => "");
+      return { error: `HTTP ${response.status} ${corpo.slice(0, 200)}` };
+    }
     const result = await response.json();
+    if (result?.error) return { error: result.error.message ?? "erro_jsonrpc" };
     return result;
   } catch (error) {
     console.log(`   ❌ Erro na chamada MCP ${tool}:`, error.message);
@@ -240,8 +252,10 @@ async function disableTriggers() {
   });
   if (!result.error) {
     console.log("   ✅ Triggers desabilitados");
+    return true;
   } else {
     console.log("   ⚠️ Não foi possível desabilitar triggers:", result.error);
+    return false;
   }
 }
 
@@ -259,9 +273,8 @@ async function countTable(tableName) {
     const result = await callMCP("supabase_db_query", {
       query: `SELECT COUNT(*) as cnt FROM ${tableName}`,
     });
-    if (result.result && result.result[0]?.rows?.[0]?.cnt !== undefined) {
-      return parseInt(result.result[0].rows[0].cnt);
-    }
+    const linhas = result?.result?.rows ?? result?.result?.[0]?.rows ?? result?.rows ?? [];
+    if (linhas[0]?.cnt !== undefined) return parseInt(linhas[0].cnt, 10);
   } catch (error) {
     // Ignora
   }
@@ -465,35 +478,80 @@ async function verifyData() {
   }
 }
 
+/** Recusa rodar fora de ambiente local: o script desliga triggers de validacao. */
+function validarAmbiente() {
+  if (!MCP_ENDPOINT) {
+    console.error(
+      "seed-database: SEED_MCP_ENDPOINT nao definida. Defina o endpoint do MCP e rode de novo.",
+    );
+    return false;
+  }
+  let host;
+  try {
+    host = new URL(MCP_ENDPOINT).hostname;
+  } catch {
+    console.error("seed-database: SEED_MCP_ENDPOINT nao e uma URL valida.");
+    return false;
+  }
+  if (!HOSTS_LOCAIS.has(host) && process.env.SEED_ALLOW_PROD !== "1") {
+    console.error(
+      `seed-database: ${host} nao e local. Este script desliga triggers e escreve direto nas ` +
+        "tabelas, furando as regras de negocio. Se o alvo for mesmo esse, use SEED_ALLOW_PROD=1.",
+    );
+    return false;
+  }
+  return true;
+}
+
 async function main() {
   console.log("=".repeat(60));
-  console.log("🚀 Script para Popular Banco de Dados - Promo Design V2");
+  console.log("\u{1f680} Script para Popular Banco de Dados - Promo Design V2");
   console.log("=".repeat(60));
 
-  // Desabilitar triggers
-  await disableTriggers();
+  if (!validarAmbiente()) return 1;
 
-  // Inserir dados
-  console.log("\n" + "-".repeat(60));
-  console.log("📝 Inserindo Dados Fictícios");
-  console.log("-".repeat(60));
+  const triggersDesligados = await disableTriggers();
+  let falhas = 0;
 
-  await insertOrganization();
-  await insertOrgMember();
-  await insertClients();
-  await insertProductCategories();
-  await insertCatalogProducts();
-  await insertServiceOrders();
-  await insertMagicUpHistory();
+  try {
+    console.log("\n" + "-".repeat(60));
+    console.log("\u{1f4dd} Inserindo Dados Ficticios");
+    console.log("-".repeat(60));
 
-  // Reabilitar triggers
-  await enableTriggers();
+    const passos = [
+      insertOrganization,
+      insertOrgMember,
+      insertClients,
+      insertProductCategories,
+      insertCatalogProducts,
+      insertServiceOrders,
+      insertMagicUpHistory,
+    ];
+    for (const passo of passos) {
+      if ((await passo()) === false) falhas += 1;
+    }
+  } finally {
+    // Triggers voltam mesmo se o seed estourar: banco sem validacao e pior que
+    // seed incompleto.
+    if (triggersDesligados) await enableTriggers();
+  }
 
-  // Verificar resultado
   console.log("\n" + "-".repeat(60));
   await verifyData();
 
-  console.log("\n✅ Script concluído com sucesso!");
+  if (falhas > 0) {
+    console.error(`\n\u274c Script terminou com ${falhas} etapa(s) falhando.`);
+    return 1;
+  }
+  console.log("\n\u2705 Script concluido com sucesso!");
+  return 0;
 }
 
-main().catch(console.error);
+main()
+  .then((codigo) => {
+    process.exitCode = codigo ?? 0;
+  })
+  .catch((erro) => {
+    console.error("seed-database:", erro);
+    process.exitCode = 1;
+  });

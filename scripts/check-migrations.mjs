@@ -22,6 +22,11 @@
  *                                                                 das migrations
  *                                                                 ainda nao aplicadas
  *
+ * O `--registrar` nunca derruba do ledger uma migration que ele ja tinha: uma
+ * linha com `aplicada_em` que some do disco continua registrada (senao o `db push`
+ * passaria a achar que ela nunca existiu e o historico remoto ficaria orfao).
+ * Para apontar o ledger para outro diretorio, use `--migrations`.
+ *
  * O ledger (JSON):
  *   {
  *     "confirm_project_ref": "<project_id do config.toml>",
@@ -86,9 +91,16 @@ function sha256(texto) {
   return crypto.createHash('sha256').update(texto).digest('hex');
 }
 
+/** `readFileSync` tolerante a BOM: o editor do Windows grava UTF-8 com BOM e o
+ * `JSON.parse` recusaria o arquivo inteiro. O sha256 continua sobre o BINARIO,
+ * byte a byte; so o texto lido e que perde o BOM. */
+function lerTexto(caminho) {
+  return fs.readFileSync(caminho, 'utf8').replace(/^\uFEFF/, '');
+}
+
 /** Le o `project_id` do config.toml sem depender de parser de TOML. */
 function projectIdDoConfig(caminho) {
-  const linha = fs.readFileSync(caminho, 'utf8')
+  const linha = lerTexto(caminho)
     .split('\n')
     .find((l) => /^\s*project_id\s*=/.test(l));
   if (!linha) return null;
@@ -100,7 +112,13 @@ if (!fs.existsSync(caminhoLedger)) {
   console.error(`ERRO ledger_ausente ${caminhoLedger}`);
   process.exit(1);
 }
-const ledger = JSON.parse(fs.readFileSync(caminhoLedger, 'utf8'));
+let ledger;
+try {
+  ledger = JSON.parse(lerTexto(caminhoLedger));
+} catch (erro) {
+  console.error(`ERRO ledger_invalido ${caminhoLedger} ${erro.message}`);
+  process.exit(1);
+}
 const dirLedger = path.dirname(path.resolve(caminhoLedger));
 const dirMigrations = argumento('migrations')
   ? path.resolve(argumento('migrations'))
@@ -159,7 +177,7 @@ for (const arquivo of noDisco) {
     }
   }
   // (c) corpo.
-  const sql = fs.readFileSync(path.join(dirMigrations, arquivo), 'utf8');
+  const sql = lerTexto(path.join(dirMigrations, arquivo));
   const util = corpoUtil(sql);
   if (util === '' || /^select\s+1$/i.test(util)) {
     erros.push(`migration_vazia ${arquivo}`);
@@ -171,7 +189,7 @@ for (const m of ledger.migrations ?? []) {
   if (!m.aplicada_em) continue;
   const caminho = path.join(dirMigrations, m.arquivo);
   const obtido = fs.existsSync(caminho)
-    ? sha256(fs.readFileSync(caminho, 'utf8'))
+    ? sha256(lerTexto(caminho))
     : 'ausente';
   if (m.sha256 !== obtido) {
     erros.push(`migration_imutavel ${m.arquivo} sha esperado=${m.sha256 ?? 'ausente'} obtido=${obtido}`);
@@ -188,10 +206,15 @@ if (process.argv.includes('--registrar')) {
     atualizadas.push({
       arquivo,
       aplicada_em: anterior?.aplicada_em ?? null,
-      sha256: sha256(fs.readFileSync(path.join(dirMigrations, arquivo), 'utf8')),
+      sha256: sha256(lerTexto(path.join(dirMigrations, arquivo))),
     });
   }
-  ledger.migrations = atualizadas;
+  // Migration ja aplicada que nao esta mais no disco continua no ledger: apagar a
+  // linha faria o `db push` perder a referencia de um objeto que existe em producao.
+  const ausentes = (ledger.migrations ?? []).filter(
+    (m) => m.aplicada_em && !noDisco.includes(m.arquivo),
+  );
+  ledger.migrations = [...atualizadas, ...ausentes];
   fs.writeFileSync(caminhoLedger, `${JSON.stringify(ledger, null, 2)}\n`);
   const sobrou = erros.filter((e) => !e.startsWith('migration_fora_do_ledger'));
   for (const e of sobrou) console.error(`ERRO ${e}`);
