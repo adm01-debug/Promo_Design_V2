@@ -57,6 +57,22 @@ const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive
   DELETE: "destructive",
 };
 
+/** Resumo curto do que mudou: os nomes dos campos alterados, em texto. */
+const resumoAlteracoes = (e: { old_values: unknown; new_values: unknown }): string | null => {
+  const asObj = (v: unknown) =>
+    v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+  const antes = asObj(e.old_values);
+  const depois = asObj(e.new_values);
+  if (!antes && !depois) return null;
+  const campos = Array.from(new Set([...Object.keys(antes ?? {}), ...Object.keys(depois ?? {})]));
+  const alterados = campos.filter(
+    (k) => JSON.stringify(antes?.[k] ?? null) !== JSON.stringify(depois?.[k] ?? null),
+  );
+  if (alterados.length === 0) return null;
+  const visiveis = alterados.slice(0, 3);
+  return `${visiveis.join(", ")}${alterados.length > visiveis.length ? ` +${alterados.length - visiveis.length}` : ""}`;
+};
+
 const AuditLogPage = () => {
   const { currentOrgId } = useOrganizations();
   const { user } = useAuth();
@@ -406,6 +422,17 @@ const AuditLogPage = () => {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="inline-flex items-center gap-1">
+                          {(() => {
+                            const resumo = resumoAlteracoes(e);
+                            return resumo ? (
+                              <span
+                                className="mr-2 hidden max-w-40 truncate text-caption text-muted-foreground sm:inline"
+                                title={`Campos alterados: ${resumo}`}
+                              >
+                                {resumo}
+                              </span>
+                            ) : null;
+                          })()}
                           <Button size="sm" variant="ghost" asChild>
                             <Link to={`/audit/event/${e.id}`}>
                               <Eye className="h-4 w-4 shrink-0" /> Ver

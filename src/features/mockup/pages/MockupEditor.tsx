@@ -396,25 +396,47 @@ const MockupEditor = () => {
 
   const handleLogoMouseDown = (e: React.MouseEvent) => {
     e.stopPropagation();
+    iniciarArraste(e.clientX, e.clientY);
+  };
+
+  /** Mesma lógica do mouse, usada também pelo toque (dedo não tem `clientX` de MouseEvent). */
+  const iniciarArraste = (clientX: number, clientY: number) => {
     setIsDragging(true);
     const scaleFactor = displayScale * (zoom / 100);
     setDragStart({
-      x: e.clientX / scaleFactor - currentPlacement.x,
-      y: e.clientY / scaleFactor - currentPlacement.y,
+      x: clientX / scaleFactor - currentPlacement.x,
+      y: clientY / scaleFactor - currentPlacement.y,
     });
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const moverArraste = (clientX: number, clientY: number) => {
     if (!isDragging) return;
     const scaleFactor = displayScale * (zoom / 100);
-    let newX = e.clientX / scaleFactor - dragStart.x;
-    let newY = e.clientY / scaleFactor - dragStart.y;
+    let newX = clientX / scaleFactor - dragStart.x;
+    let newY = clientY / scaleFactor - dragStart.y;
 
     // Snap to center logic (threshold of 5px)
     if (Math.abs(newX - 0) < 5) newX = 0; // Relative to area origin
     if (Math.abs(newY - 0) < 5) newY = 0;
 
     updatePlacement({ x: newX, y: newY });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => moverArraste(e.clientX, e.clientY);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const toque = e.touches[0];
+    if (!toque) return;
+    e.stopPropagation();
+    iniciarArraste(toque.clientX, toque.clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const toque = e.touches[0];
+    if (!toque) return;
+    // Sem isto o navegador rola a página em vez de mover a logo.
+    if (isDragging) e.preventDefault();
+    moverArraste(toque.clientX, toque.clientY);
   };
 
   const handleMouseUp = () => setIsDragging(false);
@@ -731,6 +753,10 @@ const MockupEditor = () => {
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleMouseUp}
+            onTouchCancel={handleMouseUp}
+            style={{ touchAction: isDragging ? "none" : undefined }}
           >
             <div
               className="relative bg-white rounded-xl border border-border shadow-elevated select-none"
@@ -797,6 +823,7 @@ const MockupEditor = () => {
                         width: `${currentPlacement.scale * 100}%`,
                       }}
                       onMouseDown={handleLogoMouseDown}
+                      onTouchStart={handleTouchStart}
                       role="button"
                       aria-label="Ajustar posição da logo"
                       tabIndex={0}
