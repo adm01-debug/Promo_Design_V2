@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Video,
   Package,
@@ -10,7 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Film,
-  Image as X,
+  X,
   Palette,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -129,6 +129,7 @@ const FILTRO_DE_BUSCA_VIDEONEW = { q: "" };
 const VideoNew = () => {
   const { currentOrgId } = useOrganizations();
   const location = useLocation();
+  const navigate = useNavigate();
   /**
    * Remix vindo do Feed de Inspiração. `location.state` é controlado pelo
    * usuário (history API), por isso passa por validação estrita: só o id da
@@ -969,7 +970,8 @@ const VideoNew = () => {
                         disabled={isEnqueuing || !currentOrgId || finalPrompt.length < 10}
                         onClick={() =>
                           currentOrgId &&
-                          enqueue({
+                          enqueue(
+                            {
                             organizationId: currentOrgId,
                             name: selectedProduct.name,
                             productName: selectedProduct.name,
@@ -990,7 +992,9 @@ const VideoNew = () => {
                                     description: characterDescription,
                                   }
                                 : null,
-                          })
+                            },
+                            { onSuccess: () => navigate("/video/history") },
+                          )
                         }
                       >
                         <Sparkles className="w-4 h-4 shrink-0" />

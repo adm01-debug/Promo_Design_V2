@@ -70,9 +70,7 @@ const EmptyState = ({
       <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-muted">
         <Icon className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
       </div>
-      <h2 className="max-w-full break-words font-body text-section font-semibold text-foreground">
-        {title}
-      </h2>
+      <h2 className="max-w-full break-words text-section font-semibold text-foreground">{title}</h2>
       {description && (
         <p className="mt-1 max-w-prose text-sm text-muted-foreground">{description}</p>
       )}

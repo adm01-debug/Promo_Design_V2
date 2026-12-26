@@ -233,137 +233,137 @@ const NotificationPanel = ({ naGaveta }: { naGaveta?: boolean }) => {
   return (
     <>
       <Popover open={open} onOpenChange={setOpen} modal={naGaveta}>
-      <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={rotuloSino} title={rotuloSino}>
-          <span className="relative">
-            <Bell className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
-            {unreadCount > 0 && (
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground font-semibold flex items-center justify-center "
-                aria-hidden="true"
-              >
-                {unreadCount > 99 ? "99+" : unreadCount}
-              </motion.span>
-            )}
-          </span>
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        sideOffset={8}
-        className="w-80 sm:w-96 p-0 overflow-hidden"
-        role="dialog"
-        aria-label="Painel de notificações"
-        data-testid="notification-panel"
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-          <h3 className="text-section font-semibold text-foreground" id="notif-heading">
-            Notificações
-          </h3>
-          <div className="flex items-center gap-2">
-            {unreadCount > 0 && (
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={markAllRead}
-                className="text-muted-foreground"
-                aria-label="Marcar todas como lidas"
-              >
-                <CheckCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </Button>
-            )}
-            {notifications.length > 0 && (
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => setConfirmarLimpar(true)}
-                className="text-muted-foreground hover:text-destructive"
-                aria-label="Limpar todas as notificações"
-              >
-                <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </Button>
-            )}
-          </div>
-        </div>
-
-        {/* List */}
-        <div className="max-h-80 overflow-y-auto p-2 space-y-0.5" data-notif-scroll="true">
-          {notifications.length === 0 ? (
-            <div
-              className="flex flex-col items-center justify-center py-10 text-muted-foreground"
-              role="status"
-            >
-              <Bell className="w-8 h-8 mb-2 opacity-30" aria-hidden="true" />
-              <p className="text-xs">Nenhuma notificação</p>
-            </div>
-          ) : (
-            <>
-              <ul className="space-y-0.5" aria-labelledby="notif-heading">
-                <AnimatePresence initial={false}>
-                  {notifications.map((n) => (
-                    <NotificationItem
-                      key={n.id}
-                      notification={n}
-                      onMarkRead={markRead}
-                      onNavigate={handleNavigate}
-                    />
-                  ))}
-                </AnimatePresence>
-              </ul>
-              {hasNextPage && (
-                <div
-                  ref={sentinelRef}
-                  className="flex items-center justify-center py-2"
-                  data-testid="notification-load-more-sentinel"
+        <PopoverTrigger asChild>
+          <Button variant="ghost" size="icon-sm" aria-label={rotuloSino} title={rotuloSino}>
+            <span className="relative">
+              <Bell className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+              {unreadCount > 0 && (
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] rounded-full bg-primary text-primary-foreground font-semibold flex items-center justify-center "
+                  aria-hidden="true"
                 >
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="xs"
-                    onClick={() => void fetchNextPage()}
-                    disabled={isFetchingNextPage}
-                    className="inline-flex items-center gap-2 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
-                    aria-label="Carregar mais notificações"
-                  >
-                    {isFetchingNextPage ? (
-                      <>
-                        <Spinner size="sm" />
-                        Carregando…
-                      </>
-                    ) : (
-                      "Carregar mais"
-                    )}
-                  </Button>
-                </div>
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </motion.span>
               )}
-            </>
-          )}
-        </div>
-
-        {/* Footer */}
-        {unreadCount > 0 && (
-          <div className="px-4 py-2 border-t border-border" aria-live="polite">
-            <p className="text-caption text-muted-foreground text-center">
-              {unreadCount} {unreadCount === 1 ? "não lida" : "não lidas"}
-            </p>
+            </span>
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent
+          align="end"
+          sideOffset={8}
+          className="w-80 sm:w-96 p-0 overflow-hidden"
+          role="dialog"
+          aria-label="Painel de notificações"
+          data-testid="notification-panel"
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+            <h3 className="text-section font-semibold text-foreground" id="notif-heading">
+              Notificações
+            </h3>
+            <div className="flex items-center gap-2">
+              {unreadCount > 0 && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={markAllRead}
+                  className="text-muted-foreground"
+                  aria-label="Marcar todas como lidas"
+                >
+                  <CheckCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Button>
+              )}
+              {notifications.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => setConfirmarLimpar(true)}
+                  className="text-muted-foreground hover:text-destructive"
+                  aria-label="Limpar todas as notificações"
+                >
+                  <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Button>
+              )}
+            </div>
           </div>
-        )}
-      </PopoverContent>
-      <ConfirmDialog
-        open={confirmarLimpar}
-        onOpenChange={setConfirmarLimpar}
-        title={`Limpar ${notifications.length} ${notifications.length === 1 ? "notificação" : "notificações"}?`}
-        description="Não dá para desfazer."
-        confirmLabel="Limpar"
-        variant="destructive"
-        onConfirm={() => {
-          setConfirmarLimpar(false);
-          clearAll();
-        }}
-      />
+
+          {/* List */}
+          <div className="max-h-80 overflow-y-auto p-2 space-y-0.5" data-notif-scroll="true">
+            {notifications.length === 0 ? (
+              <div
+                className="flex flex-col items-center justify-center py-10 text-muted-foreground"
+                role="status"
+              >
+                <Bell className="w-8 h-8 mb-2 opacity-30" aria-hidden="true" />
+                <p className="text-xs">Nenhuma notificação</p>
+              </div>
+            ) : (
+              <>
+                <ul className="space-y-0.5" aria-labelledby="notif-heading">
+                  <AnimatePresence initial={false}>
+                    {notifications.map((n) => (
+                      <NotificationItem
+                        key={n.id}
+                        notification={n}
+                        onMarkRead={markRead}
+                        onNavigate={handleNavigate}
+                      />
+                    ))}
+                  </AnimatePresence>
+                </ul>
+                {hasNextPage && (
+                  <div
+                    ref={sentinelRef}
+                    className="flex items-center justify-center py-2"
+                    data-testid="notification-load-more-sentinel"
+                  >
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => void fetchNextPage()}
+                      disabled={isFetchingNextPage}
+                      className="inline-flex items-center gap-2 text-caption text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+                      aria-label="Carregar mais notificações"
+                    >
+                      {isFetchingNextPage ? (
+                        <>
+                          <Spinner size="sm" />
+                          Carregando…
+                        </>
+                      ) : (
+                        "Carregar mais"
+                      )}
+                    </Button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Footer */}
+          {unreadCount > 0 && (
+            <div className="px-4 py-2 border-t border-border" aria-live="polite">
+              <p className="text-caption text-muted-foreground text-center">
+                {unreadCount} {unreadCount === 1 ? "não lida" : "não lidas"}
+              </p>
+            </div>
+          )}
+        </PopoverContent>
+        <ConfirmDialog
+          open={confirmarLimpar}
+          onOpenChange={setConfirmarLimpar}
+          title={`Limpar ${notifications.length} ${notifications.length === 1 ? "notificação" : "notificações"}?`}
+          description="Não dá para desfazer."
+          confirmLabel="Limpar"
+          variant="destructive"
+          onConfirm={() => {
+            setConfirmarLimpar(false);
+            clearAll();
+          }}
+        />
       </Popover>
     </>
   );

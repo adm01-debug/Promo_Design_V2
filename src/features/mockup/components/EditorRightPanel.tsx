@@ -412,7 +412,7 @@ const EditorRightPanel = () => {
               {suggestedPlacement.reasoning}
             </p>
 
-            <div className="space-y-2 py-1 border-y border-primary/10">
+            <div className="space-y-2 py-1 border-y border-primary/20">
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-0.5">
                   <span className="text-caption text-muted-foreground uppercase ">Posição</span>
@@ -558,7 +558,7 @@ const EditorRightPanel = () => {
                   onClick={() => setBlendMode(bm.id)}
                   aria-pressed={blendMode === bm.id}
                   title={bm.desc}
-                  className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/40"}`}
                 >
                   {bm.label}
                 </Button>
@@ -647,7 +647,7 @@ const EditorRightPanel = () => {
                 onClick={() => setSurfaceType(preset.id)}
                 aria-pressed={surfaceType === preset.id}
                 title={preset.description}
-                className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/40"}`}
               >
                 {preset.label}
               </Button>

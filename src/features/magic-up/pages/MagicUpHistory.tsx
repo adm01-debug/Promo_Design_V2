@@ -581,7 +581,12 @@ const MagicUpHistory = () => {
                     }}
                   >
                     <div className="aspect-square bg-surface-2 relative flex items-center justify-center">
-                      <img src={item.imageUrl} alt="" className="w-full h-full object-cover" />
+                      <img
+                        src={item.imageUrl}
+                        alt={`Imagem gerada${item.productName ? ` para ${item.productName}` : ""}${item.style ? ` no estilo ${item.style}` : ""}`}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
                       <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-black/40 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/10 [@media(hover:none)]:opacity-100">
                         <Button
                           variant="ghost"

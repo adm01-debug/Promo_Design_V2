@@ -317,6 +317,7 @@ const MagicUpStyles = () => {
           <Button
             variant="ghost"
             aria-expanded={showSystem}
+            aria-controls="magicup-system-styles"
             type="button"
             onClick={() => setShowSystem(!showSystem)}
             className="w-full px-4 py-3 text-left flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
@@ -325,7 +326,10 @@ const MagicUpStyles = () => {
             <span className="text-caption">{showSystem ? "Ocultar" : "Ver"}</span>
           </Button>
           {showSystem && (
-            <div className="px-4 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div
+              id="magicup-system-styles"
+              className="px-4 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2"
+            >
               {DEFAULT_STYLE_OPTIONS.map((s) => (
                 <div
                   key={s.id}

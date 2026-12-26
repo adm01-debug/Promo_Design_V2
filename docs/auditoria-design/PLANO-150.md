@@ -2525,26 +2525,26 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - B102 · Explicar quando não há regras de alerta
 - B103 · Compactar o cartão de regra de alerta
 - T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up — **feito**: corpo em `text-sm`
-- T28 · Abrir a entrelinha de parágrafos de 12px
-- T33 · Padronizar os seletores de 28px
+- T28 · Abrir a entrelinha de parágrafos de 12px — **feito**
+- T33 · Padronizar os seletores de 28px — **feito**
 - C27 · Usar a cor de link nos atalhos dos avisos do vídeo
-- C36 · Usar uma cor só para favorito
-- C38 · Padronizar o véu escuro atrás de janelas
-- C42 · Apagar tokens e utilitários sem uso
+- C36 · Usar uma cor só para favorito — **feito**
+- C38 · Padronizar o véu escuro atrás de janelas — **feito**
+- C42 · Apagar tokens e utilitários sem uso — **feito**
 - C43 · Apagar o App.css do modelo inicial — **feito**: arquivo morto do modelo Vite removido
-- C48 · Dizer em texto a saúde das rotinas
-- C50 · Marcar com ícone os números fora do limite
-- C55 · Substituir a sombra que não existe nos cartões de arquivo
-- C56 · Ligar a animação de entrada da auditoria ou removê-la
-- C58 · Fazer o cursor do código de verificação piscar
-- C59 · Corrigir a camada das áreas de gravação no canvas
-- C60 · Trocar o contorno tracejado que não existe no modo de edição
-- C61 · Remover o brilho de fundo que não aparece no login
-- C62 · Usar borda de 1 px nos cartões de escolha
-- C63 · Reduzir as bordas em primária a dois valores
-- C64 · Usar uma só cor de divisória
-- C67 · Usar uma só opacidade para desativado
-- C68 · Reduzir o desfoque de fundo a um valor
+- C48 · Dizer em texto a saúde das rotinas — **feito**
+- C50 · Marcar com ícone os números fora do limite — **feito**
+- C55 · Substituir a sombra que não existe nos cartões de arquivo — **feito**
+- C56 · Ligar a animação de entrada da auditoria ou removê-la — **feito**
+- C58 · Fazer o cursor do código de verificação piscar — **feito**
+- C59 · Corrigir a camada das áreas de gravação no canvas — **feito**
+- C60 · Trocar o contorno tracejado que não existe no modo de edição — **feito**
+- C61 · Remover o brilho de fundo que não aparece no login — **feito**
+- C62 · Usar borda de 1 px nos cartões de escolha — **feito**
+- C63 · Reduzir as bordas em primária a dois valores — **feito**
+- C64 · Usar uma só cor de divisória — **feito**
+- C67 · Usar uma só opacidade para desativado — **feito**
+- C68 · Reduzir o desfoque de fundo a um valor — **feito**
 - K32 · Impedir clique repetido ao arquivar ou excluir asset
 - K62 · Permitir cancelar a geração de PDF
 - K82 · Trocar cartões feitos à mão pelo Card
