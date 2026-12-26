@@ -75,7 +75,7 @@ export const ProductFormDialog = ({
           <Input
             id="produto-nome"
             value={form.name}
-            onChange={(e) => (setForm({ ...form, name: e.target.value }))}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Ex: Caneca Cerâmica 300ml"
           />
         </div>
@@ -83,9 +83,9 @@ export const ProductFormDialog = ({
           <div>
             <Label htmlFor="produto-sku">SKU</Label>
             <Input
-            id="produto-sku"
+              id="produto-sku"
               value={form.sku}
-              onChange={(e) => (setForm({ ...form, sku: e.target.value }))}
+              onChange={(e) => setForm({ ...form, sku: e.target.value })}
               placeholder="ABC-001"
             />
           </div>
@@ -114,9 +114,7 @@ export const ProductFormDialog = ({
           <Input
             id="produto-material"
             value={form.material}
-            onChange={(e) =>
-              (setForm({ ...form, material: e.target.value }))
-            }
+            onChange={(e) => setForm({ ...form, material: e.target.value })}
             placeholder="Ex: Cerâmica, Algodão, Metal"
           />
         </div>
@@ -125,9 +123,7 @@ export const ProductFormDialog = ({
           <Input
             id="produto-cores-dispon-veis"
             value={form.colors}
-            onChange={(e) =>
-              (setForm({ ...form, colors: e.target.value }))
-            }
+            onChange={(e) => setForm({ ...form, colors: e.target.value })}
             placeholder="Ex: Branco, Preto, Azul"
           />
         </div>
@@ -136,9 +132,7 @@ export const ProductFormDialog = ({
           <Input
             id="produto-url-da-imagem"
             value={form.imageUrl}
-            onChange={(e) =>
-              (setForm({ ...form, imageUrl: e.target.value }))
-            }
+            onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
             placeholder="https://..."
           />
         </div>

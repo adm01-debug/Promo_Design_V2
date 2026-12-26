@@ -528,9 +528,7 @@ const ServiceOrder = () => {
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Button>
-<PageTitle>
-            Ordem de Serviço
-          </PageTitle>
+          <PageTitle>Ordem de Serviço</PageTitle>
         </div>
         <PageContainer variant="leitura">
           {isLoading || isFetching ? (

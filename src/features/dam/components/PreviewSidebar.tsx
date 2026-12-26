@@ -62,7 +62,7 @@ export function PreviewSidebar({ filters, clients, assets, total, isLoading }: P
             id="filtro-buscar"
             placeholder="Nome, descrição, tag..."
             value={state.search}
-            onChange={(e) => (setSearch(e.target.value))}
+            onChange={(e) => setSearch(e.target.value)}
             className="h-9"
           />
           {state.search.trim().length > 0 && state.search.trim().length < MIN_SEARCH_LENGTH && (

@@ -223,7 +223,7 @@ const ClientsPage = () => {
     <PageContainer variant="largo">
       <div className="flex items-center justify-between">
         <div>
-<PageTitle>
+          <PageTitle>
             <Users className="w-5 h-5" /> Clientes
           </PageTitle>
           <p className="text-muted-foreground">CRM compartilhado da organização.</p>
@@ -377,7 +377,7 @@ const ClientsPage = () => {
               <Input
                 id="cliente-nome"
                 value={form.name}
-                onChange={(e) => (setForm({ ...form, name: e.target.value }))}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
             <div className="space-y-2">
@@ -385,27 +385,23 @@ const ClientsPage = () => {
               <Input
                 id="cliente-empresa"
                 value={form.company ?? ""}
-                onChange={(e) =>
-                  (setForm({ ...form, company: e.target.value }))
-                }
+                onChange={(e) => setForm({ ...form, company: e.target.value })}
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-2">
                 <Label htmlFor="cliente-e-mail">E-mail</Label>
                 <Input
-                id="cliente-e-mail"
+                  id="cliente-e-mail"
                   type="email"
                   value={form.email ?? ""}
-                  onChange={(e) =>
-                    (setForm({ ...form, email: e.target.value }))
-                  }
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="cliente-telefone">Telefone</Label>
                 <Input
-                id="cliente-telefone"
+                  id="cliente-telefone"
                   inputMode="tel"
                   value={form.phone ?? ""}
                   onChange={(e) => setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
@@ -418,9 +414,7 @@ const ClientsPage = () => {
                 id="cliente-observa-es"
                 rows={3}
                 value={form.notes ?? ""}
-                onChange={(e) =>
-                  (setForm({ ...form, notes: e.target.value }))
-                }
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
               />
             </div>
           </div>
