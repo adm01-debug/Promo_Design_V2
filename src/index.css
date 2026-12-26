@@ -283,10 +283,7 @@
 
   /* Fundo xadrez que indica transparência atrás do mockup */
   .bg-checkerboard {
-    background: repeating-conic-gradient(
-        hsl(var(--muted)) 0% 25%,
-        hsl(var(--background)) 0% 50%
-      )
+    background: repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%)
       50% / 20px 20px;
   }
 

@@ -101,7 +101,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
               if (draft.trim()) submit();
             }}
             placeholder="Adicionar regra"
-            className="bg-transparent outline-none placeholder:text-muted-foreground w-[160px] text-xs"
+            className="w-[160px] rounded-sm bg-transparent text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
             aria-label={variant === "do" ? "Adicionar regra Do" : "Adicionar regra Don't"}
           />
         </div>

@@ -185,48 +185,45 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
         </div>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
           <div className="flex gap-1 shrink-0">
-          <div className="flex w-8 flex-col gap-1 mr-1 pt-0">
-            {WEEKDAY_NAMES.map((label) => (
-              <div
-                key={label}
-                className="h-6 flex items-center text-xs text-muted-foreground"
-              >
-                {label}
+            <div className="flex w-8 flex-col gap-1 mr-1 pt-0">
+              {WEEKDAY_NAMES.map((label) => (
+                <div key={label} className="h-6 flex items-center text-xs text-muted-foreground">
+                  {label}
+                </div>
+              ))}
+            </div>
+            {Array.from({ length: totalWeeks }).map((_, weekIdx) => (
+              <div key={weekIdx} className="flex w-10 flex-col gap-1">
+                {Array.from({ length: 7 }).map((_, dayIdx) => {
+                  const dayNum = weekIdx * 7 + dayIdx - firstDayOfWeek + 1;
+                  const dayData = days.find((d) => d.day === dayNum);
+                  if (!dayData) return <div key={dayIdx} className="h-6 rounded-sm" />;
+                  return (
+                    <UITooltip key={dayIdx}>
+                      <TooltipTrigger asChild>
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.5 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: dayData.day * 0.01 }}
+                          className={`h-6 w-10 flex items-center justify-center text-xs rounded-sm cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
+                        >
+                          {dayData.day}
+                        </motion.div>
+                      </TooltipTrigger>
+                      <TooltipContent side="top" className="text-xs">
+                        <span className="font-semibold">
+                          {dayData.day}/{monthName.slice(0, 3)}
+                        </span>
+                        {" — "}
+                        {dayData.count === 0
+                          ? "Sem atividade"
+                          : `${dayData.count} atividade${dayData.count > 1 ? "s" : ""}`}
+                      </TooltipContent>
+                    </UITooltip>
+                  );
+                })}
               </div>
             ))}
-          </div>
-          {Array.from({ length: totalWeeks }).map((_, weekIdx) => (
-            <div key={weekIdx} className="flex w-10 flex-col gap-1">
-              {Array.from({ length: 7 }).map((_, dayIdx) => {
-                const dayNum = weekIdx * 7 + dayIdx - firstDayOfWeek + 1;
-                const dayData = days.find((d) => d.day === dayNum);
-                if (!dayData) return <div key={dayIdx} className="h-6 rounded-sm" />;
-                return (
-                  <UITooltip key={dayIdx}>
-                    <TooltipTrigger asChild>
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: dayData.day * 0.01 }}
-                        className={`h-6 w-10 flex items-center justify-center text-xs rounded-sm cursor-default transition-colors ${getIntensityClass(dayData.count)} ${dayData.day === today ? "ring-1 ring-primary ring-offset-1 ring-offset-card" : ""}`}
-                      >
-                        {dayData.day}
-                      </motion.div>
-                    </TooltipTrigger>
-                    <TooltipContent side="top" className="text-xs">
-                      <span className="font-semibold">
-                        {dayData.day}/{monthName.slice(0, 3)}
-                      </span>
-                      {" — "}
-                      {dayData.count === 0
-                        ? "Sem atividade"
-                        : `${dayData.count} atividade${dayData.count > 1 ? "s" : ""}`}
-                    </TooltipContent>
-                  </UITooltip>
-                );
-              })}
-            </div>
-          ))}
           </div>
           <div className="shrink-0">
             <p className="text-2xl font-semibold tabular-nums">

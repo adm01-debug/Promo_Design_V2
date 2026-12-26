@@ -119,7 +119,7 @@ export function BrandPreviewCard({
               className="text-sm text-muted-foreground mt-1"
               style={{ fontFamily: `"${bodyFont}", sans-serif` }}
             >
-              Um pequeno jabuti xereta viu dez cegonhas felizes — 0123456789
+              A Promo Brindes entrega brindes personalizados — 0123456789
             </div>
           </div>
           <div>

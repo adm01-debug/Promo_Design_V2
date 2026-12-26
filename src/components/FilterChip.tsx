@@ -40,7 +40,10 @@ export function FilterChip({
 }: FilterChipProps) {
   const conteudo = (
     <>
-      <span className="truncate">{children}</span>
+      <span className="truncate">
+        {active && <span aria-hidden="true">✓ </span>}
+        {children}
+      </span>
       {typeof count === "number" && <span className="tabular-nums">{count}</span>}
     </>
   );

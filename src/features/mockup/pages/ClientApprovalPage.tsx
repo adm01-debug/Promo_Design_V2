@@ -350,9 +350,7 @@ const ClientApprovalPage = () => {
                 </div>
               )}
               <div className="relative">
-                <div
-                  className="overflow-auto p-6 bg-checkerboard"
-                >
+                <div className="overflow-auto p-6 bg-checkerboard">
                   <ScaledCanvas size={420} zoom={zoom}>
                     <div className="relative h-full w-full bg-white rounded-lg border border-border shadow">
                       {thumbnail && (

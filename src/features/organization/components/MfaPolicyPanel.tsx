@@ -13,8 +13,8 @@ import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
 
 const ROLES: Array<{ value: AppRole; label: string; hint: string }> = [
-  { value: "owner", label: "Owner", hint: "Controle total da organização" },
-  { value: "admin", label: "Admin", hint: "Gerencia membros, catálogo e manutenção" },
+  { value: "owner", label: "Proprietário", hint: "Controle total da organização" },
+  { value: "admin", label: "Administrador", hint: "Gerencia membros, catálogo e manutenção" },
   { value: "designer", label: "Designer", hint: "Cria mockups, OS e ativos" },
   { value: "approver", label: "Aprovador", hint: "Aprova artes e orçamentos" },
   { value: "viewer", label: "Visualizador", hint: "Somente leitura" },

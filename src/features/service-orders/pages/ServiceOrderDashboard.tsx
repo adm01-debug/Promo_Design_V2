@@ -323,6 +323,15 @@ const ServiceOrderDashboard = () => {
                 Nenhuma OS registrada
               </p>
             ) : (
+              <>
+              <p className="sr-only">
+                Distribuição por status:{" "}
+                {metrics.statusPieData
+                  .map((d) => `${d.name}: ${d.value} ${d.value === 1 ? "ordem" : "ordens"}`)
+                  .join("; ")}
+                .
+              </p>
+              <div aria-hidden="true">
               <ResponsiveContainer width="100%" height={240}>
                 <PieChart>
                   <Pie
@@ -346,6 +355,8 @@ const ServiceOrderDashboard = () => {
                   <Legend verticalAlign="bottom" wrapperStyle={{ paddingTop: 8, ...chartLegend }} />
                 </PieChart>
               </ResponsiveContainer>
+              </div>
+              </>
             )}
           </motion.div>
 
@@ -365,6 +376,15 @@ const ServiceOrderDashboard = () => {
                 Nenhuma OS registrada
               </p>
             ) : (
+              <>
+              <p className="sr-only">
+                Ordens de serviço por técnica de gravação:{" "}
+                {metrics.techniqueBarData
+                  .map((d) => `${d.name}: ${d.count} ${d.count === 1 ? "ordem" : "ordens"}`)
+                  .join("; ")}
+                .
+              </p>
+              <div aria-hidden="true">
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart
                   data={metrics.techniqueBarData}
@@ -383,6 +403,8 @@ const ServiceOrderDashboard = () => {
                   />
                 </BarChart>
               </ResponsiveContainer>
+              </div>
+              </>
             )}
           </motion.div>
         </div>
@@ -400,6 +422,14 @@ const ServiceOrderDashboard = () => {
               <TrendingUp className="w-4 h-4 text-primary" />
               Evolução Mensal (6 meses)
             </h2>
+            <p className="sr-only">
+              Evolução mensal (6 meses):{" "}
+              {metrics.monthlyTrend
+                .map((d) => `${d.month}: ${d.total} no total, ${d.concluidas} concluídas`)
+                .join("; ")}
+              .
+            </p>
+            <div aria-hidden="true">
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={metrics.monthlyTrend} margin={{ left: -10, right: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
@@ -425,6 +455,7 @@ const ServiceOrderDashboard = () => {
                 <Legend wrapperStyle={chartLegend} />
               </LineChart>
             </ResponsiveContainer>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -52,6 +52,16 @@ export type {
 import { BLEND_MODES } from "../hooks/use-mockup-editor-types";
 export { BLEND_MODES };
 
+/** Chip de opção selecionável do painel de ajustes — um só visual para todos. */
+export const chipClass = (selected: boolean, withCaption = false) =>
+  [
+    "rounded border transition-[color,background-color,border-color,box-shadow]",
+    withCaption ? "px-2 py-1 text-caption" : "py-1 text-caption",
+    selected
+      ? "bg-primary/20 text-primary border-primary/40"
+      : "bg-muted text-muted-foreground border-border hover:border-primary/40",
+  ].join(" ");
+
 const EditorRightPanel = () => {
   const [damPickerOpen, setDamPickerOpen] = useState(false);
   const [isLoadingFromDam, setIsLoadingFromDam] = useState(false);
@@ -558,7 +568,7 @@ const EditorRightPanel = () => {
                   onClick={() => setBlendMode(bm.id)}
                   aria-pressed={blendMode === bm.id}
                   title={bm.desc}
-                  className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/40"}`}
+                  className={chipClass(blendMode === bm.id, true)}
                 >
                   {bm.label}
                 </Button>
@@ -647,7 +657,7 @@ const EditorRightPanel = () => {
                 onClick={() => setSurfaceType(preset.id)}
                 aria-pressed={surfaceType === preset.id}
                 title={preset.description}
-                className={`px-2 py-1 rounded text-caption transition-[color,background-color,border-color,box-shadow,transform,opacity] ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/40"}`}
+                className={chipClass(surfaceType === preset.id, true)}
               >
                 {preset.label}
               </Button>
@@ -765,7 +775,7 @@ const EditorRightPanel = () => {
                 <button
                   key={s}
                   onClick={() => setExportScale(s)}
-                  className={`py-1 rounded transition-[color,background-color,border-color,box-shadow,transform,opacity] ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
+                  className={chipClass(exportScale === s)}
                 >
                   {s}x
                 </button>
