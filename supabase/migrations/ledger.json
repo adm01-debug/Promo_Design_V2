@@ -1078,6 +1078,11 @@
       "arquivo": "20261226210000_pausa_rotinas_de_expurgo.sql",
       "aplicada_em": null,
       "sha256": "8148bbdbff922eb2372ffcc3e5517bb109a3d09a1160e6f54b682798b9a9b55b"
+    },
+    {
+      "arquivo": "20261226220000_barramento_kit_eventos_0230.sql",
+      "aplicada_em": null,
+      "sha256": "5d2d2475cb08523fc2cbe64b70355c4169ee32a0b244be4617ed7a8cc12a70fa"
     }
   ]
 }
