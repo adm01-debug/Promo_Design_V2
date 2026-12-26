@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FolderOpen, Clock, Trash2, Edit3, Package, Star } from "lucide-react";
+import { FolderOpen, Clock, Trash2, Edit3, Package, Star, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -30,6 +31,15 @@ const MockupDrafts = () => {
     useMockupDrafts();
   const navigate = useNavigate();
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [busca, setBusca] = useState("");
+  const termo = busca.trim().toLowerCase();
+  const draftsVisiveis = termo
+    ? drafts.filter(
+        (d) =>
+          d.name.toLowerCase().includes(termo) ||
+          (d.productName ?? "").toLowerCase().includes(termo),
+      )
+    : drafts;
   const templates = drafts.filter((d) => d.isTemplate).length;
   const newest = drafts.reduce<(typeof drafts)[number] | null>((acc, d) => {
     const at = new Date(d.updatedAt).getTime();
@@ -119,9 +129,34 @@ const MockupDrafts = () => {
             />
             <StatCard inline label="Último salvo" value={lastSaved} />
           </div>
+          <div className="relative max-w-sm">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              className="pl-9"
+              placeholder="Buscar rascunho por nome ou produto"
+              aria-label="Buscar rascunho por nome ou produto"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+            />
+          </div>
+          {draftsVisiveis.length === 0 ? (
+            <div className="rounded-lg border-2 border-dashed border-border">
+              <EmptyState
+                icon={Search}
+                title="Nenhum rascunho encontrado"
+                description={`Nenhum rascunho corresponde a "${busca.trim()}". Limpe a busca para ver todos.`}
+                actionLabel="Limpar busca"
+                onAction={() => setBusca("")}
+              />
+            </div>
+          ) : (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
             <AnimatePresence>
-              {drafts.map((draft) => (
+              {draftsVisiveis.map((draft) => (
                 <motion.div
                   key={draft.id}
                   initial={{ opacity: 0, scale: 0.95 }}

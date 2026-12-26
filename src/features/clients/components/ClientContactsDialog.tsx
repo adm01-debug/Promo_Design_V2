@@ -139,74 +139,6 @@ const ClientContactsDialog = ({
         </DialogHeader>
 
         <div className="space-y-4">
-          {canEdit && (
-            <form
-              className="space-y-4 rounded-md border border-border bg-surface-1 p-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void handleSubmit();
-              }}
-            >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="contact-name">Nome *</Label>
-                  <Input
-                    id="contact-name"
-                    value={draft.name}
-                    onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="contact-role">Cargo</Label>
-                  <Input
-                    id="contact-role"
-                    value={draft.role ?? ""}
-                    onChange={(e) => setDraft({ ...draft, role: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="contact-email">E-mail</Label>
-                  <Input
-                    id="contact-email"
-                    type="email"
-                    value={draft.email ?? ""}
-                    onChange={(e) => setDraft({ ...draft, email: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="contact-phone">Telefone</Label>
-                  <Input
-                    id="contact-phone"
-                    inputMode="tel"
-                    value={draft.phone ?? ""}
-                    onChange={(e) => setDraft({ ...draft, phone: maskPhoneInput(e.target.value) })}
-                  />
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  id="contact-primary"
-                  checked={!!draft.is_primary}
-                  onCheckedChange={(value) => setDraft({ ...draft, is_primary: value === true })}
-                />
-                <Label htmlFor="contact-primary" className="cursor-pointer">
-                  Contato principal
-                </Label>
-              </div>
-              <div className="flex justify-end gap-2">
-                {editingId && (
-                  <Button type="button" variant="outline" size="sm" onClick={resetDraft}>
-                    Cancelar edição
-                  </Button>
-                )}
-                <Button type="submit" size="sm" disabled={saving}>
-                  <Plus className=" h-4 w-4" />
-                  {editingId ? "Salvar contato" : "Adicionar contato"}
-                </Button>
-              </div>
-            </form>
-          )}
-
           {isLoading ? (
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Spinner size="sm" /> Carregando contatos…
@@ -296,6 +228,88 @@ const ClientContactsDialog = ({
               ))}
             </div>
           )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default ClientContactsDialog;
+
+          <details className="rounded-md border border-border bg-card" open={editingId !== null}>
+            <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-foreground">
+              {editingId ? "Editar contato" : "Adicionar contato"}
+            </summary>
+            <div className="border-t border-border p-3">
+          {canEdit && (
+                  <form
+                  className="space-y-4 rounded-md border border-border bg-surface-1 p-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleSubmit();
+                  }}
+                >
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-name">Nome *</Label>
+                      <Input
+                        id="contact-name"
+                        value={draft.name}
+                        onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-role">Cargo</Label>
+                      <Input
+                        id="contact-role"
+                        value={draft.role ?? ""}
+                        onChange={(e) => setDraft({ ...draft, role: e.target.value })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-email">E-mail</Label>
+                      <Input
+                        id="contact-email"
+                        type="email"
+                        value={draft.email ?? ""}
+                        onChange={(e) => setDraft({ ...draft, email: e.target.value })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-phone">Telefone</Label>
+                      <Input
+                        id="contact-phone"
+                        inputMode="tel"
+                        value={draft.phone ?? ""}
+                        onChange={(e) => setDraft({ ...draft, phone: maskPhoneInput(e.target.value) })}
+                      />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="contact-primary"
+                      checked={!!draft.is_primary}
+                      onCheckedChange={(value) => setDraft({ ...draft, is_primary: value === true })}
+                    />
+                    <Label htmlFor="contact-primary" className="cursor-pointer">
+                      Contato principal
+                    </Label>
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    {editingId && (
+                      <Button type="button" variant="outline" size="sm" onClick={resetDraft}>
+                        Cancelar edição
+                      </Button>
+                    )}
+                    <Button type="submit" size="sm" disabled={saving}>
+                      <Plus className=" h-4 w-4" />
+                      {editingId ? "Salvar contato" : "Adicionar contato"}
+                    </Button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </details>
         </div>
       </DialogContent>
     </Dialog>
