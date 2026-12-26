@@ -46,7 +46,7 @@ const MagicUpLeftPanel = ({
   onOpenProductPicker,
   customStyles = [],
 }: MagicUpLeftPanelProps) => (
-  <div className="w-72 bg-surface-1 border-r border-border flex flex-col overflow-y-auto shrink-0">
+  <div className="w-full shrink-0 bg-surface-1 border-b border-border flex flex-col overflow-y-auto md:w-72 md:border-b-0 md:border-r">
     <div className="p-3 border-b border-border">
       <h2 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
         Produto de Referência

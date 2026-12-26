@@ -210,9 +210,9 @@ const CharacterStudio = () => {
           </Button>
         </div>
       </div>
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         {/* Left: Character List */}
-        <div className="w-[320px] bg-card border-r border-border flex flex-col">
+        <div className="w-full shrink-0 max-h-80 bg-card border-b border-border flex flex-col md:w-[320px] md:max-h-none md:border-b-0 md:border-r">
           <div className="p-3 border-b border-border">
             <SearchField
               value={searchTerm}
@@ -295,7 +295,7 @@ const CharacterStudio = () => {
         </div>
 
         {/* Center: Detail / Creator */}
-        <div className="flex-1 flex flex-col overflow-y-auto">
+        <div className="flex-none flex flex-col overflow-y-auto md:flex-1">
           <AnimatePresence mode="wait">
             {isCreating ? (
               <CharacterCreator

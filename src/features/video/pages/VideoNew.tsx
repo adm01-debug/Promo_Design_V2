@@ -501,7 +501,7 @@ const VideoNew = () => {
           </div>
         )}
 
-        <div className="flex-1 flex overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
           <AnimatePresence mode="wait">
             {step === "product" && (
               <motion.div
@@ -561,7 +561,7 @@ const VideoNew = () => {
                     )
                   ) : (
                     <>
-                      <div className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
                         {products.map((product) => (
                           <button
                             key={product.id}
@@ -641,7 +641,7 @@ const VideoNew = () => {
             )}
 
             {produtoBuscando && !selectedProduct && step !== "product" && (
-              <div className="flex flex-1 items-center justify-center p-8">
+              <div className="flex flex-none items-center justify-center p-4 md:flex-1 md:p-8">
                 <Spinner size="lg" label="Carregando produto" />
               </div>
             )}
@@ -652,9 +652,9 @@ const VideoNew = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex-1 flex overflow-hidden"
+                className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden"
               >
-                <div className="w-[380px] border-r border-border overflow-y-auto px-4 pt-4 space-y-6 shrink-0">
+                <div className="w-full space-y-6 border-b border-border px-4 pt-4 shrink-0 md:w-[380px] md:overflow-y-auto md:border-b-0 md:border-r">
                   <div className="flex items-center gap-3 p-3 rounded-xl bg-surface-2 border border-border">
                     <div className="w-14 h-14 rounded-lg bg-surface-1 border border-border flex items-center justify-center p-1 shrink-0">
                       <img
