@@ -41,7 +41,7 @@ const SELETOR_HEX_MODELO = {
 const SELETOR_ALTURA = {
   selector:
     "JSXOpeningElement[name.name='Button'] JSXAttribute[name.name='className'] Literal[value=/(^|\\s)h-[67](\\s|$)/]",
-  message: "Altura avulsa em Button nao e permitida. Use size=\"xs\" ou size=\"icon-sm\".",
+  message: 'Altura avulsa em Button nao e permitida. Use size="xs" ou size="icon-sm".',
 };
 const SELETOR_ALTURA_MODELO = {
   selector:
