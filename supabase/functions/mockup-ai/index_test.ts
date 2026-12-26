@@ -1,5 +1,4 @@
 import { assertEquals, assertExists } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
 import {
   INVALID_JSON,
   INVALID_JSON_STATUS,
@@ -8,22 +7,9 @@ import {
   VALIDATION_STATUS,
 } from "../_shared/validation.ts";
 
-// ─── Zod Schema Unit Tests (mirrors edge function schemas) ──
-
-const RemoveBgSchema = z.object({
-  action: z.literal("remove-bg"),
-  imageBase64: z.string().min(10).max(10_000_000),
-});
-
-const SuggestPlacementSchema = z.object({
-  action: z.literal("suggest-placement"),
-  productName: z.string().max(500).optional(),
-  templateId: z.string().max(100).optional(),
-  areaWidth: z.number().min(0.1).max(200).optional(),
-  areaHeight: z.number().min(0.1).max(200).optional(),
-});
-
-const RequestSchema = z.discriminatedUnion("action", [RemoveBgSchema, SuggestPlacementSchema]);
+// Schemas vindos do MESMO arquivo que o index.ts usa: redeclarar uma copia aqui
+// fazia o teste passar mesmo com o schema de producao afrouxado.
+import { RequestSchema } from "./lib.ts";
 
 Deno.test("RequestSchema - valid remove-bg", () => {
   const result = RequestSchema.safeParse({

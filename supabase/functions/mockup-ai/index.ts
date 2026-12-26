@@ -1,6 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
-import { z } from "https://esm.sh/zod@3.23.8";
 import {
   AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
@@ -16,6 +15,7 @@ import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { createLogger, logger as rootLogger } from "../_shared/logger.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
+import { RequestSchema } from "./lib.ts";
 
 function jsonResponse(data: unknown, status: number, req: Request) {
   const requestId = resolveRequestId(req);
@@ -52,22 +52,6 @@ async function fetchWithRetry(
   }
   throw lastError || new Error(`Fetch failed after ${maxRetries} attempts`);
 }
-
-// ─── Zod Schemas ───────────────────────────────────────────
-const RemoveBgSchema = z.object({
-  action: z.literal("remove-bg"),
-  imageBase64: z.string().min(10).max(10_000_000),
-});
-
-const SuggestPlacementSchema = z.object({
-  action: z.literal("suggest-placement"),
-  productName: z.string().max(500).optional(),
-  templateId: z.string().max(100).optional(),
-  areaWidth: z.number().min(0.1).max(200).optional(),
-  areaHeight: z.number().min(0.1).max(200).optional(),
-});
-
-const RequestSchema = z.discriminatedUnion("action", [RemoveBgSchema, SuggestPlacementSchema]);
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {

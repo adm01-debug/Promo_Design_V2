@@ -203,3 +203,32 @@ Deno.test("contrato: token malformado no link traz texto legivel em error", () =
   assertEquals(body.error, "Link inválido");
   assertEquals(body.fields[0].code, "invalid_string");
 });
+
+// --- Regressao: `action` com outro valor nao pode cair no ramo de criacao ----
+
+Deno.test("decisao com action diferente de create continua indo para o ramo publico", () => {
+  // Um cliente antigo manda `{ action: "decide", token, status }`. Antes da PR
+  // 392 o DecideSchema aceitava (ignora chave extra) e a decisao era gravada.
+  // Rotear pela mera PRESENCA de `action` mandava isso para o CreateSchema e
+  // respondia 422 — decisao do cliente perdida.
+  const TOKEN_OK = "a".repeat(48);
+  const MOCKUP_ID = "3f2504e0-4f89-11d3-9a0c-0305e82c3301";
+  for (const acao of ["decide", "", "aprovar", null, 42]) {
+    assertEquals(
+      isCreatePayload({ action: acao, token: TOKEN_OK, status: "approved" }),
+      false,
+      `action=${JSON.stringify(acao)} nao e criacao`,
+    );
+  }
+  assertEquals(isCreatePayload({ action: "create", mockup_id: MOCKUP_ID }), true);
+  assertEquals(isCreatePayload({ token: TOKEN_OK, status: "approved" }), false);
+});
+
+Deno.test("o corpo do cliente antigo segue valido no DecideSchema", () => {
+  const r = DecideSchema.safeParse({
+    action: "decide",
+    token: "a".repeat(48),
+    status: "approved",
+  });
+  assertEquals(r.success, true);
+});

@@ -119,7 +119,13 @@ serve(async (req) => {
   // Versao pedida: header `x-contract-version`, senao `contract_version` no corpo.
   const version = resolveContractVersion(req, requestId, payload);
   if (!version.ok) {
-    return failPayload(bridgeInvalidPayload(version.body.message, version.body.fields));
+    return failPayload(
+      bridgeInvalidPayload(
+        version.body.message,
+        version.body.fields,
+        "UNSUPPORTED_CONTRACT_VERSION",
+      ),
+    );
   }
   contractVersion = version.version;
 

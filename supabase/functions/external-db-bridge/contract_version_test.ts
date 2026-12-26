@@ -10,6 +10,7 @@
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  BRIDGE_ERROR_CODES,
   BridgeRequestSchema,
   BridgeResponseSchema,
   bridgeInvalidJson,
@@ -21,6 +22,7 @@ import { fieldsFromZod } from "../_shared/validation.ts";
 import {
   contractVersionHeaders,
   resolveContractVersion,
+  CONTRACT_VERSION_FIELD,
   CONTRACT_VERSION_HEADER,
 } from "../_shared/contract-version.ts";
 
@@ -321,5 +323,42 @@ Deno.test("descontinuacao: data de sunset ja vencida ainda assim e atendida", ()
   assertEquals(
     contractVersionHeaders("v1", vencida).Sunset,
     new Date("2020-01-01T00:00:00Z").toUTCString(),
+  );
+});
+
+// --- Versao desconhecida tem codigo proprio, nao INVALID_PAYLOAD ------------
+
+Deno.test("versao de contrato desconhecida responde UNSUPPORTED_CONTRACT_VERSION", () => {
+  // Antes saia como INVALID_PAYLOAD e o emissor nao distinguia "corpo errado"
+  // de "versao errada" — tentava consertar o payload no lugar do header.
+  const req = new Request("https://x/external-db-bridge", {
+    method: "POST",
+    headers: { [CONTRACT_VERSION_HEADER]: "v9" },
+  });
+  const resolvida = resolveContractVersion(req, "req-v9", VALID_PAYLOAD);
+  assertEquals(resolvida.ok, false);
+  if (resolvida.ok) return;
+
+  const { status, body } = bridgeInvalidPayload(
+    resolvida.body.message,
+    resolvida.body.fields,
+    "UNSUPPORTED_CONTRACT_VERSION",
+  );
+  assertEquals(status, 422);
+  if (body.success) throw new Error("esperava corpo de erro");
+  assertEquals(body.code, "UNSUPPORTED_CONTRACT_VERSION");
+  assertEquals(body.error.code, "UNSUPPORTED_CONTRACT_VERSION");
+  assertEquals(body.fields?.[0].field, CONTRACT_VERSION_FIELD);
+  // E o index.ts precisa passar o codigo, senao o teste acima nao representa nada.
+  assertEquals(BRIDGE_ERROR_CODES.includes("UNSUPPORTED_CONTRACT_VERSION"), true);
+});
+
+Deno.test("index.ts passa o codigo de versao ao montar a recusa", async () => {
+  const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  const trecho = src.slice(src.indexOf("resolveContractVersion(req"));
+  assertEquals(
+    /bridgeInvalidPayload\([\s\S]{0,200}?UNSUPPORTED_CONTRACT_VERSION/.test(trecho),
+    true,
+    "a recusa de versao tem de sair com UNSUPPORTED_CONTRACT_VERSION",
   );
 });

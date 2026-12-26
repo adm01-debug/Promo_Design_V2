@@ -1,6 +1,5 @@
 // magic-up-jobs — testes de validação dos schemas de input da edge function.
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
 import {
   INVALID_JSON,
   INVALID_JSON_STATUS,
@@ -8,42 +7,9 @@ import {
   VALIDATION_FAILED,
   VALIDATION_STATUS,
 } from "../_shared/validation.ts";
+import { BodySchema } from "./lib.ts";
 
-const STYLE_ENUM = z.union([
-  z.enum([
-    "premium",
-    "lifestyle",
-    "flatlay",
-    "minimal",
-    "corporate",
-    "ecommerce",
-    "social",
-    "outdoor",
-  ]),
-  z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/, "slug inválido"),
-]);
-
-const EnqueueSchema = z.object({
-  action: z.literal("enqueue"),
-  organizationId: z.string().uuid(),
-  prompt: z.string().trim().min(5).max(4000),
-  stylePrompts: z.record(STYLE_ENUM, z.string().trim().min(5).max(4000)).optional(),
-  productName: z.string().trim().max(300).nullable().optional(),
-  productSku: z.string().trim().max(120).nullable().optional(),
-  styles: z.array(STYLE_ENUM).min(1).max(8),
-});
-
-const ListSchema = z.object({
-  action: z.literal("list"),
-  organizationId: z.string().uuid(),
-});
-
-const CancelSchema = z.object({
-  action: z.literal("cancel"),
-  jobId: z.string().uuid(),
-});
-
-const BodySchema = z.discriminatedUnion("action", [EnqueueSchema, ListSchema, CancelSchema]);
+// Schemas vindos do MESMO arquivo que o index.ts usa.
 
 Deno.test("magic-up-jobs - enqueue válido com 4 estilos", () => {
   const result = BodySchema.safeParse({
@@ -388,12 +354,19 @@ Deno.test("contrato: index.ts nao devolve mais objeto em `error`", async () => {
     !src.includes("parsed.error.flatten()"),
     "o 400 com `error` objeto nao pode voltar: o front descarta e mostra mensagem generica",
   );
+  // `parseJsonBody` e o caminho compartilhado: ele ja devolve 422 com
+  // `validationError` para schema reprovado e 400 com `invalidJsonError` para
+  // JSON quebrado. Aceitar tambem o par explicito mantem a guarda valida se o
+  // handler voltar a chamar os dois na mao.
   assert(
-    src.includes("validationError(parsed.error, requestId)") && src.includes("VALIDATION_STATUS"),
-    "payload invalido deve responder 422 com o envelope de validationError",
+    src.includes("parseJsonBody(req, BodySchema, requestId)") ||
+      (src.includes("validationError(parsed.error, requestId)") &&
+        src.includes("VALIDATION_STATUS")),
+    "payload invalido deve responder 422 pelo envelope compartilhado",
   );
   assert(
-    src.includes("invalidJsonError(requestId)") && src.includes("INVALID_JSON_STATUS"),
-    "corpo nao-JSON deve responder 400 com o envelope de invalidJsonError",
+    src.includes("parseJsonBody(req, BodySchema, requestId)") ||
+      (src.includes("invalidJsonError(requestId)") && src.includes("INVALID_JSON_STATUS")),
+    "corpo nao-JSON deve responder 400 pelo envelope compartilhado",
   );
 });

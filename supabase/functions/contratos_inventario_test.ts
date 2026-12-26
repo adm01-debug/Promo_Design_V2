@@ -48,6 +48,16 @@ async function arquivosTs(pasta: string): Promise<string[]> {
   return out;
 }
 
+/** Tira comentarios e linhas de import: so sobra codigo e nome de teste. */
+function semComentarios(texto: string): string {
+  return texto
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .split("\n")
+    .map((linha) => linha.replace(/\/\/.*$/, ""))
+    .filter((linha) => !/^\s*import\b/.test(linha) && !/^\s*\*/.test(linha))
+    .join("\n");
+}
+
 Deno.test("inventario: ha functions para auditar", async () => {
   const pastas = await pastasDeFunction();
   assertEquals(pastas.length > 0, true, "nenhuma pasta de edge function encontrada");
@@ -200,8 +210,12 @@ Deno.test(
         if (!entry.name.startsWith(`${pasta}-`)) continue;
         texto += await Deno.readTextFile(`${ROOT}${entry.name}`);
       }
+      // Comentario e linha de import nao sao evidencia: antes um cabecalho
+      // "cobre campo ausente, tipo incorreto e valor vazio" bastava para a
+      // guarda passar mesmo sem nenhuma assercao.
+      const codigo = semComentarios(texto);
       for (const caso of CASOS_DE_CONTRATO) {
-        if (!caso.marca.test(texto)) faltando.push(`${pasta}: ${caso.nome}`);
+        if (!caso.marca.test(codigo)) faltando.push(`${pasta}: ${caso.nome}`);
       }
     }
     assertEquals(

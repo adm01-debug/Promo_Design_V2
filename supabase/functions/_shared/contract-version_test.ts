@@ -117,3 +117,15 @@ Deno.test("saida: versao vinda do ambiente cai no padrao quando nao reconhecida"
   assertEquals(resolveOutboundVersion("v2"), "v2");
   assertEquals(resolveOutboundVersion("v1"), "v1");
 });
+
+// --- Sunset com data invalida nao pode virar cabecalho quebrado -------------
+
+Deno.test("prazo de descontinuacao mal escrito sai sem a data, nao como Invalid Date", () => {
+  const quebrado = contractVersionHeaders("v1", { v1: "nao e data" });
+  assertEquals(quebrado.Deprecation, "true");
+  assertEquals("Sunset" in quebrado, false);
+
+  const certo = contractVersionHeaders("v1", { v1: "2027-06-30T00:00:00Z" });
+  assertEquals(certo.Deprecation, "true");
+  assertEquals(certo.Sunset, new Date("2027-06-30T00:00:00Z").toUTCString());
+});

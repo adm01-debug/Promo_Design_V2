@@ -8,17 +8,12 @@
 //   list    -> jobs da organização atual (RLS do usuário).
 //   cancel  -> cancela um job ainda não finalizado (RPC SECURITY DEFINER).
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonHeadersWithRequestId, resolveRequestId } from "../_shared/request-id.ts";
 import { sanitizeDbError } from "../_shared/db-error.ts";
 import { createLogger } from "../_shared/logger.ts";
-import {
-  INVALID_JSON_STATUS,
-  invalidJsonError,
-  VALIDATION_STATUS,
-  validationError,
-} from "../_shared/validation.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
+import { BodySchema } from "./lib.ts";
 import {
   AI_CHAT_COMPLETIONS_URL,
   AI_MODELS,
@@ -27,48 +22,6 @@ import {
   aiNotConfiguredPayload,
   getAiApiKey,
 } from "../_shared/ai.ts";
-
-// Estilos padrão do sistema + slugs customizados da organização
-// (Feature 8 — presets gerenciáveis em magic_up_styles). Slug custom
-// segue o mesmo formato da migration: ^[a-z0-9][a-z0-9-]{0,39}$.
-const STYLE_ENUM = z.union([
-  z.enum([
-    "premium",
-    "lifestyle",
-    "flatlay",
-    "minimal",
-    "corporate",
-    "ecommerce",
-    "social",
-    "outdoor",
-  ]),
-  z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/, "slug inválido"),
-]);
-const ALLOWED_STYLES = 8;
-
-const EnqueueSchema = z.object({
-  action: z.literal("enqueue"),
-  organizationId: z.string().uuid(),
-  prompt: z.string().trim().min(5).max(4000),
-  // Prompt pedido pelo usuário para UM estilo especifico (o que o campo da tela
-  // mostra quando o estilo troca). Ausente = o mesmo `prompt` para todo o lote.
-  stylePrompts: z.record(STYLE_ENUM, z.string().trim().min(5).max(4000)).optional(),
-  productName: z.string().trim().max(300).nullable().optional(),
-  productSku: z.string().trim().max(120).nullable().optional(),
-  styles: z.array(STYLE_ENUM).min(1).max(ALLOWED_STYLES),
-});
-
-const ListSchema = z.object({
-  action: z.literal("list"),
-  organizationId: z.string().uuid(),
-});
-
-const CancelSchema = z.object({
-  action: z.literal("cancel"),
-  jobId: z.string().uuid(),
-});
-
-const BodySchema = z.discriminatedUnion("action", [EnqueueSchema, ListSchema, CancelSchema]);
 
 type Json = Record<string, unknown>;
 
@@ -160,18 +113,11 @@ Deno.serve(async (req) => {
   }
   const userId = String(claimsData.claims.sub);
 
-  let raw: unknown;
-  try {
-    raw = await req.json();
-  } catch {
-    return json(req, { ...invalidJsonError(requestId) }, INVALID_JSON_STATUS);
-  }
-
-  const parsed = BodySchema.safeParse(raw);
-  if (!parsed.success) {
-    return json(req, { ...validationError(parsed.error, requestId) }, VALIDATION_STATUS);
-  }
-  const body = parsed.data;
+  // `parseJsonBody` trata corpo AUSENTE como `{}` e deixa o schema apontar o
+  // campo que falta (422); 400/INVALID_JSON fica so para JSON quebrado mesmo.
+  const lido = await parseJsonBody(req, BodySchema, requestId);
+  if (!lido.ok) return json(req, { ...lido.body }, lido.status);
+  const body = lido.data;
 
   if (body.action === "list") {
     const { data, error } = await userClient

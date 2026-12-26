@@ -6,10 +6,12 @@ import {
   INVALID_JSON_STATUS,
   VALIDATION_FAILED,
   VALIDATION_STATUS,
+  contractError,
+  fieldsFromZod,
   parseJsonBody,
   parseValue,
 } from "../_shared/validation.ts";
-import { ProposalSchema, RequestSchema } from "./lib.ts";
+import { AI_CONTRACT_MISMATCH, ProposalSchema, RequestSchema } from "./lib.ts";
 
 const REQUEST_ID = "req-brand-guidelines-infer";
 const CLIENT_ID = "11111111-2222-3333-4444-555555555555";
@@ -81,6 +83,10 @@ Deno.test("client_id vazio -> 422 (uuid invalido)", () => {
   assertEquals(parsed.body.fields[0].field, "client_id");
 });
 
+// ATENCAO: este teste exercita o SCHEMA pelo helper generico `parseValue`, que
+// devolve 422. A resposta do ENDPOINT para a proposta reprovada e 502
+// AI_CONTRACT_MISMATCH — a falha e do fornecedor de IA, nao do payload do
+// chamador. O teste logo abaixo fixa esse caminho.
 Deno.test("valor vazio onde ha min -> 422 com too_small (ProposalSchema)", () => {
   const parsed = parseValue(
     { primary_colors: [{ name: "", hex: "#aabbcc" }], do_rules: ["ab"] },
@@ -119,4 +125,36 @@ Deno.test("corpo de erro tem exatamente as chaves do contrato e error === messag
   assertEquals(parsed.body.error, parsed.body.message);
   assertEquals(typeof parsed.body.error, "string");
   assertEquals(parsed.body.requestId, REQUEST_ID);
+});
+
+// --- Caminho real da proposta reprovada: 502 AI_CONTRACT_MISMATCH -----------
+
+Deno.test("proposta da IA fora do contrato -> 502 AI_CONTRACT_MISMATCH, nao 422", async () => {
+  const falha = ProposalSchema.safeParse({
+    primary_colors: [{ name: "azul", hex: "azul" }],
+    do_rules: ["usar o logo com respiro"],
+  });
+  assertEquals(falha.success, false);
+  if (falha.success) return;
+
+  // O corpo que o index.ts monta nesse ponto.
+  const corpo = contractError(
+    AI_CONTRACT_MISMATCH,
+    "Proposta da IA falhou validação",
+    fieldsFromZod(falha.error),
+    REQUEST_ID,
+  );
+  assertEquals(corpo.code, AI_CONTRACT_MISMATCH);
+  assertEquals(corpo.code === VALIDATION_FAILED, false);
+  assertEquals(corpo.fields[0].field, "primary_colors.0.hex");
+  assertEquals(typeof corpo.error, "string");
+
+  // E o status: 502, porque quem errou foi o fornecedor, nao o chamador.
+  const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  const trecho = src.slice(src.indexOf("ProposalSchema.safeParse"));
+  assertEquals(
+    /AI_CONTRACT_MISMATCH[\s\S]{0,400}?\n\s*502,/.test(trecho),
+    true,
+    "a proposta reprovada tem de sair em 502 com AI_CONTRACT_MISMATCH",
+  );
 });

@@ -107,7 +107,10 @@ export function contractVersionHeaders(
   const sunset = deprecated[version];
   if (sunset) {
     headers.Deprecation = "true";
-    headers.Sunset = new Date(sunset).toUTCString();
+    // Data mal escrita viraria `Sunset: Invalid Date` e quebraria o parse de
+    // quem le o prazo: nesse caso o aviso sai sem a data.
+    const quando = new Date(sunset);
+    if (!Number.isNaN(quando.getTime())) headers.Sunset = quando.toUTCString();
   }
   return headers;
 }

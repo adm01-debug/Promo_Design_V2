@@ -15,10 +15,23 @@ import { createLogger } from "../_shared/logger.ts";
  * `Number(body.audit_retention_days ?? 180)`, entao "abc" virava NaN e ia
  * direto para o RPC, e -5 apagava mais do que deveria.
  */
+// Converte APENAS texto que e numero ("365" -> 365), porque o `Number()` antigo
+// aceitava assim e quem ja chamava desse jeito continua funcionando. Usar
+// `z.coerce` em vez disso transformaria NaN e "abc" em numero e o erro sairia
+// como `too_small` em vez de `invalid_type`, escondendo a causa de quem chamou.
+const diasEntre = (min: number, max: number, padrao: number) =>
+  z
+    .preprocess((valor) => {
+      if (typeof valor !== "string") return valor;
+      const n = Number(valor.trim());
+      return valor.trim() !== "" && Number.isFinite(n) ? n : valor;
+    }, z.number().int().min(min).max(max))
+    .default(padrao);
+
 export const BodySchema = z.object({
-  audit_retention_days: z.number().int().min(30).max(3650).default(180),
-  notifications_read_retention_days: z.number().int().min(7).max(3650).default(90),
-  status_audit_retention_days: z.number().int().min(30).max(3650).default(365),
+  audit_retention_days: diasEntre(30, 3650, 180),
+  notifications_read_retention_days: diasEntre(7, 3650, 90),
+  status_audit_retention_days: diasEntre(30, 3650, 365),
 });
 serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight(req);
