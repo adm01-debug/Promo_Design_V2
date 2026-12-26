@@ -2501,7 +2501,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - I51 · Dar o mesmo nome e um só destaque à ação repetida
 - I53 · Corrigir o texto que promete IA no Photodump
 - I54 · Chamar de ficha o que Gerar Foto baixa
-- I65 · Tirar os espaços dentro das aspas de Editando
+- I65 · Tirar os espaços dentro das aspas de Editando — **feito**: texto “Editando “{name}”” sem espaço antes das aspas
 - I66 · Trocar Slug por um nome que a pessoa entenda
 - I90 · Alargar a busca da Inspiração
 - I92 · Escrever por extenso Remover favorito
@@ -2524,14 +2524,14 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - B101 · Ligar "a partir dos filtros" só quando houver filtro
 - B102 · Explicar quando não há regras de alerta
 - B103 · Compactar o cartão de regra de alerta
-- T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up
+- T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up — **feito**: corpo em `text-sm`
 - T28 · Abrir a entrelinha de parágrafos de 12px
 - T33 · Padronizar os seletores de 28px
 - C27 · Usar a cor de link nos atalhos dos avisos do vídeo
 - C36 · Usar uma cor só para favorito
 - C38 · Padronizar o véu escuro atrás de janelas
 - C42 · Apagar tokens e utilitários sem uso
-- C43 · Apagar o App.css do modelo inicial
+- C43 · Apagar o App.css do modelo inicial — **feito**: arquivo morto do modelo Vite removido (ninguém o importava)
 - C48 · Dizer em texto a saúde das rotinas
 - C50 · Marcar com ícone os números fora do limite
 - C55 · Substituir a sombra que não existe nos cartões de arquivo
@@ -2546,7 +2546,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - C67 · Usar uma só opacidade para desativado
 - C68 · Reduzir o desfoque de fundo a um valor
 - K32 · Impedir clique repetido ao arquivar ou excluir asset
-- K62 · Permitir cancelar a geração de PDF
+- K62 · Permitir cancelar a geração de PDF — **feito**: mesma solução do M111
 - K82 · Trocar cartões feitos à mão pelo Card
 - K86 · Usar um só cartão de produto
 - K87 · Usar um só cartão de opção selecionável

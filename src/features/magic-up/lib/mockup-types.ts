@@ -244,7 +244,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "A plain black ceramic mug centered on smooth neutral surface, soft diffused lighting, clean modern mockup style",
     category: "Drinkware",
-    thumbnail: "🖤",
     tags: ["caneca", "minimalista"],
   },
   {
@@ -252,7 +251,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Folded blank t-shirt on matte studio surface, monochrome minimal, soft shadows, flat mockup aesthetic",
     category: "Vestuário",
-    thumbnail: "👕",
     tags: ["camiseta", "studio"],
   },
   {
@@ -260,7 +258,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Yellow hoodie hanging on simple rail, front-facing centered, soft shadow, clean modern minimal mockup",
     category: "Vestuário",
-    thumbnail: "🧥",
     tags: ["hoodie", "pendurado"],
   },
   {
@@ -268,7 +265,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Empty white billboard front view on tropical beach with palm trees at sunset with orange sky",
     category: "Banner/Outdoor",
-    thumbnail: "🏖️",
     tags: ["billboard", "praia"],
   },
   {
@@ -276,7 +272,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Product mockup eyeshadow palette, package design, luxury cosmetic photography, soft studio lighting",
     category: "Embalagem",
-    thumbnail: "💄",
     tags: ["cosmético", "embalagem"],
   },
   {
@@ -284,7 +279,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Blank poster against tiled subway wall, straight-on, fluorescent lighting, urban utilitarian feel",
     category: "Banner/Outdoor",
-    thumbnail: "🚇",
     tags: ["poster", "urbano"],
   },
   {
@@ -292,7 +286,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Digital billboard inside modern airport terminal, glass and steel architecture, blurred travelers, bright neutral lighting",
     category: "Banner/Outdoor",
-    thumbnail: "✈️",
     tags: ["billboard", "aeroporto"],
   },
   {
@@ -300,7 +293,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Phone mockup centered on clean desk, minimal composition, tech product photography, soft shadows",
     category: "E-commerce",
-    thumbnail: "📱",
     tags: ["tech", "celular"],
   },
   {
@@ -308,7 +300,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Cream tube on rugged organic surface with sliced fig, natural ingredients feel, warm editorial lighting",
     category: "Embalagem",
-    thumbnail: "🧴",
     tags: ["cosmético", "natural"],
   },
   {
@@ -316,7 +307,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Brightly lit display in desert at night, cacti surrounding, dark mountain under twilight, surreal cinematic",
     category: "Mockup Cenário",
-    thumbnail: "🏜️",
     tags: ["deserto", "cinematic"],
   },
   {
@@ -324,7 +314,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Deep dish plate in soft smoky gray on matte black base, luxury restaurant top-down photoshoot, monochrome",
     category: "Drinkware",
-    thumbnail: "🍽️",
     tags: ["luxo", "restaurante"],
   },
   {
@@ -332,7 +321,6 @@ export const INSPIRATION_GALLERY: InspirationItem[] = [
     prompt:
       "Corporate gift set with branded items in elegant presentation box, professional studio lighting, catalog quality",
     category: "Brindes",
-    thumbnail: "🎁",
     tags: ["kit", "corporativo"],
   },
 ];

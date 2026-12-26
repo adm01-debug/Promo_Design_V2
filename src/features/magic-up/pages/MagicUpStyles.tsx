@@ -129,7 +129,7 @@ const MagicUpStyles = () => {
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-section font-semibold text-foreground">
-              {editing ? `Editando " ${editing.name} "` : "Novo estilo da marca"}
+              {editing ? `Editando "${editing.name}"` : "Novo estilo da marca"}
             </h2>
             <div className="flex items-center gap-2 shrink-0">
               {editing && (
