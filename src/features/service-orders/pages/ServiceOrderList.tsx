@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useEffect, useMemo } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -106,6 +106,16 @@ const ServiceOrderList = () => {
   const [dateTo, setDateTo] = useState<Date | undefined>(initial.dateTo);
   const [exporting, setExporting] = useState(false);
   const [pdfProgress, setPdfProgress] = useState<PdfProgress | null>(null);
+  // Cancelamento do PDF: o overlay fecha na hora; o laço para no próximo passo.
+  const pdfAbortRef = useRef<AbortController | null>(null);
+
+  const cancelExportPdf = () => {
+    pdfAbortRef.current?.abort();
+    pdfAbortRef.current = null;
+    setExporting(false);
+    setPdfProgress(null);
+    toast.info("Geração cancelada");
+  };
   const [cancelTarget, setCancelTarget] = useState<StoredServiceOrder | null>(null);
 
   // Convert local Date -> inclusive day range ISO bounds for the query.
@@ -236,6 +246,8 @@ const ServiceOrderList = () => {
 
   const handleExportPdf = async () => {
     setExporting(true);
+    const controller = new AbortController();
+    pdfAbortRef.current = controller;
     setPdfProgress({ stage: "Buscando OSs", current: 0, total: 0, percent: 0 });
     try {
       const data = allFilteredOrders;
@@ -289,15 +301,20 @@ const ServiceOrderList = () => {
         updatedAt: row.updatedAt,
       }));
       const logo = await getLogoDataUrl().catch(() => undefined);
-      const doc = await generateBatchPdf(orders, { status: statusFilter, search }, logo, (p) =>
-        setPdfProgress(p),
+      const doc = await generateBatchPdf(
+        orders,
+        { status: statusFilter, search },
+        logo,
+        (p) => setPdfProgress(p),
+        controller.signal,
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`ordens-servico-${today}.pdf`);
       toast.success(`PDF gerado com ${orders.length} ${orders.length === 1 ? "OS" : "OSs"}`);
     } catch (err) {
-      toast.error(mensagemErro(err, "gerar o PDF"));
+      if (!controller.signal.aborted) toast.error(mensagemErro(err, "gerar o PDF"));
     } finally {
+      if (pdfAbortRef.current === controller) pdfAbortRef.current = null;
       setExporting(false);
       setPdfProgress(null);
     }
@@ -752,6 +769,7 @@ const ServiceOrderList = () => {
         open={!!pdfProgress}
         title="Gerando PDF consolidado…"
         progress={pdfProgress}
+        onCancel={exporting ? cancelExportPdf : undefined}
       />
 
       <AlertDialog

@@ -2489,10 +2489,10 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - M39 · Retirar o número fixo de produtos da busca — **feito**: placeholder sem quantidade fixa
 - M57 · Desfazer botão dentro de link — **feito**: `Button asChild` em Drafts, Histórico e NotFound
 - M59 · Trocar o olho pelo lápis no Editar do Histórico — **feito**
-- M98 · Trocar o ícone do Catálogo no login
+- M98 · Trocar o ícone do Catálogo no login — **feito**: ícone de caixa no lugar de usuários
 - M109 · Unir Dashboard e Voltar ao início — **feito**: sugestão duplicada removida
-- M111 · Permitir cancelar a geração de PDF
-- M112 · Dar margem à janela de PDF no celular
+- M111 · Permitir cancelar a geração de PDF — **feito**: botão Cancelar no overlay, com `AbortSignal` nos dois geradores
+- M112 · Dar margem à janela de PDF no celular — **feito**: largura `calc(100%-2rem)`
 - I32 · Trocar o ícone de imagem pelo X de remover
 - I34 · Levar ao histórico quando o vídeo termina
 - I44 · Remover a citação a outro produto no Moodboard
