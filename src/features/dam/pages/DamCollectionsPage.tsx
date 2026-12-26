@@ -159,7 +159,7 @@ export default function DamCollectionsPage() {
     <div className="p-6 space-y-6">
       <header className="flex items-center justify-between gap-4">
         <div>
-<PageTitle>
+          <PageTitle>
             <Folder className="w-6 h-6" />
             {selected ? selected.name : "Coleções"}
           </PageTitle>

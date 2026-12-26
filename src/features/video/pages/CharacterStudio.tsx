@@ -196,9 +196,7 @@ const CharacterStudio = () => {
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
           <User className="w-5 h-5 text-primary" />
-<PageTitle>
-            Character Studio
-          </PageTitle>
+          <PageTitle>Character Studio</PageTitle>
           <span className="text-muted-foreground bg-primary/10 sm:px-2 .5 rounded">Soul ID</span>
         </div>
         <div className="flex items-center gap-2">
