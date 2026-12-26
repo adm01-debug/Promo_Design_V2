@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Package, Trash2, Edit3, ToggleLeft, ToggleRight } from "lucide-react";
+import { Package, Palette, Trash2, Edit3, ToggleLeft, ToggleRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -187,8 +187,18 @@ const CatalogProductGrid = ({
             </div>
             {(p.material || p.colors) && (
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                {p.material && <span>📦 {p.material}</span>}
-                {p.colors && <span>🎨 {p.colors}</span>}
+                {p.material && (
+                  <span className="inline-flex items-center gap-1">
+                    <Package className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {p.material}
+                  </span>
+                )}
+                {p.colors && (
+                  <span className="inline-flex items-center gap-1">
+                    <Palette className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {p.colors}
+                  </span>
+                )}
               </div>
             )}
           </motion.div>

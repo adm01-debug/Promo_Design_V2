@@ -107,11 +107,16 @@ const DashboardAnalyticsPage = () => {
 
   const chartData = data.daily.map((d) => ({
     ...d,
+    custo: d.cost,
     label: new Date(d.day + "T12:00:00").toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "2-digit",
     }),
   }));
+  const larguraBarra = Math.min(
+    32,
+    Math.max(8, Math.round(720 / Math.max(chartData.length, 1)) - 8),
+  );
 
   return (
     <PageContainer variant="largo" className="space-y-8">
@@ -133,7 +138,10 @@ const DashboardAnalyticsPage = () => {
       <Card>
         <CardHeader>
           <CardTitle>Chamadas e custo por dia</CardTitle>
-          <CardDescription>Atividade diária de IA no mês corrente.</CardDescription>
+          <CardDescription>
+            Atividade diária de IA no mês corrente — barras vermelhas de chamadas (eixo esquerdo) e
+            barras azuis de custo em reais (eixo direito).
+          </CardDescription>
         </CardHeader>
         <CardContent className="h-72">
           {chartData.length === 0 ? (
@@ -145,7 +153,18 @@ const DashboardAnalyticsPage = () => {
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                 <XAxis dataKey="label" tick={chartTick} interval="preserveStartEnd" />
-                <YAxis allowDecimals={false} tick={chartTick} />
+                <YAxis
+                  yAxisId="chamadas"
+                  allowDecimals={false}
+                  tick={chartTick}
+                  label={{
+                    value: "Chamadas",
+                    angle: -90,
+                    position: "insideLeft",
+                    className: "fill-muted-foreground text-caption",
+                  }}
+                />
+                <YAxis yAxisId="custo" orientation="right" tick={chartTick} width={48} />
                 <Tooltip
                   {...chartTooltip}
                   formatter={(value, name) =>
@@ -153,7 +172,20 @@ const DashboardAnalyticsPage = () => {
                   }
                   labelFormatter={(label) => `Dia ${label}`}
                 />
-                <Bar dataKey="calls" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
+                <Bar
+                  yAxisId="chamadas"
+                  dataKey="calls"
+                  barSize={larguraBarra}
+                  fill="hsl(var(--chart-1))"
+                  radius={[4, 4, 0, 0]}
+                />
+                <Bar
+                  yAxisId="custo"
+                  dataKey="custo"
+                  barSize={larguraBarra}
+                  fill="hsl(var(--chart-2))"
+                  radius={[4, 4, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           )}

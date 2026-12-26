@@ -211,10 +211,10 @@ function RuleSection({
               )}
               <Badge variant="outline" className="text-caption">
                 {r.recipients_mode === "organization"
-                  ? "👥 toda a organização"
+                  ? "toda a organização"
                   : r.recipients_mode === "users"
-                    ? `👥 ${plural(r.recipient_user_ids?.length ?? 0, "usuário", "usuários")}`
-                    : "👤 apenas dono"}
+                    ? `${plural(r.recipient_user_ids?.length ?? 0, "usuário", "usuários")}`
+                    : "apenas dono"}
               </Badge>
             </div>
             {isOwner && (

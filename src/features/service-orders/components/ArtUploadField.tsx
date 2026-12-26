@@ -150,9 +150,9 @@ const ArtUploadField = ({
           className="rounded-lg border-2 border-dashed border-border hover:border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center cursor-pointer transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Upload className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors mb-2" />
-          <p className="text-sm text-muted-foreground">Arraste a arte ou clique para selecionar</p>
+          <p className="text-sm text-muted-foreground">Arraste a arte ou selecione um arquivo</p>
           <p className="text-caption leading-[18px] text-muted-foreground mt-1">
-            PNG, JPG, SVG, AI, PDF, EPS — upload na nuvem ☁️
+            PNG, JPG, SVG, AI, PDF, EPS — envio direto para a nuvem
           </p>
         </div>
       )}
