@@ -560,6 +560,7 @@ const VideoNew = () => {
                         {products.map((product) => (
                           <button
                             key={product.id}
+                            aria-pressed={selectedProduct?.id === product.id}
                             onClick={() => {
                               setSelectedProduct(product);
                               // Produto e passo no mesmo ajuste: dois seguidos se apagam.

@@ -251,6 +251,9 @@ const VideoMoodboard = () => {
                       : "border-border hover:border-primary/40"
                   }`}
                 >
+                  {selectedMood === mood.value && (
+                    <Check className="w-4 h-4 text-primary" aria-hidden="true" />
+                  )}
                   <div className="flex gap-1">
                     {mood.colors.map((c, i) => (
                       <div

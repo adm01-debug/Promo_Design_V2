@@ -279,6 +279,9 @@ const VideoCinema = () => {
                       (e.target as HTMLImageElement).src = "/placeholder.svg";
                     }}
                   />
+                  {selectedProductIdx === i && (
+                    <Check className="w-3 h-3 text-primary" aria-hidden="true" />
+                  )}
                 </button>
               ))}
             </div>
