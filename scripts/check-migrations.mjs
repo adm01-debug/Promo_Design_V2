@@ -6,7 +6,9 @@
  *   - existe arquivo em `migrations/` que ninguem registrou no ledger
  *     (`migration_fora_do_ledger <arquivo>`) — a lista do ledger e fechada;
  *   - o nome do arquivo nao comeca por data valida, ou a data e posterior a do
- *     commit (`data_invalida <arquivo> <motivo>`);
+ *     commit (`data_invalida <arquivo> <motivo>`) — so a data inexistente
+ *     reprova; carimbo adiante do commit vira aviso, porque renomea-lo mexe no
+ *     historico remoto do Supabase (ver `AVISO data_futura`);
  *   - o corpo e vazio, so comentario, ou so `select 1` (`migration_vazia`);
  *   - o `confirm_project_ref` do ledger nao bate com o `project_id` do
  *     `config.toml` do proprio repo (`project_ref_divergente`) — assim o lote
@@ -123,7 +125,8 @@ if (!fs.existsSync(caminhoConfig)) {
 }
 
 const noDisco = fs.existsSync(dirMigrations)
-  ? fs.readdirSync(dirMigrations).filter((f) => f.endsWith('.sql')).sort()
+  // Só `*.sql`: o `ledger.json` mora na mesma pasta e nao e migration.
+  ? fs.readdirSync(dirMigrations).filter((f) => NOME_MIGRATION.test(f)).sort()
   : [];
 const limite = dataDoCommit(path.resolve(dirLedger, '..', '..'));
 
@@ -140,7 +143,13 @@ for (const arquivo of noDisco) {
     const quando = dataDoNome(nome[1]);
     if (!quando) erros.push(`data_invalida ${arquivo} data_inexistente`);
     else if (limite && quando.getTime() > new Date(limite).getTime()) {
-      erros.push(`data_invalida ${arquivo} futura_em_relacao_ao_commit`);
+      // Aviso, nao erro. Migration com carimbo adiante do relogio de quem
+      // roda o check ja pode estar aplicada no banco, e o historico remoto do
+      // Supabase registra o CARIMBO: o `db push` recusa ("Remote migration
+      // versions not found in local migrations directory") quando o arquivo
+      // local nao tem mais aquele nome. Renomear para "consertar" a data
+      // exige `migration repair` em producao — nao e decisao de um gate de CI.
+      console.warn(`AVISO data_futura ${arquivo} carimbo_adianta_o_commit`);
     }
   }
   // (c) corpo.

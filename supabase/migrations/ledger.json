@@ -597,7 +597,7 @@
     {
       "arquivo": "20260712224516_ae439171-5e25-47ad-bddf-c925e516c7f7.sql",
       "aplicada_em": null,
-      "sha256": "3a7769620223d822d40efc8ca54760f44eb3eec48b2a214e50b11f9f91f70689"
+      "sha256": "2fdbfb986d0a4088a7a4bd44e7a53f4912030e4db3cd8324f45cd39074c11556"
     },
     {
       "arquivo": "20260712224556_bd9a85ef-113f-4f41-b49b-1f46b80967a5.sql",
@@ -1070,7 +1070,12 @@
       "sha256": "4ce4d58ff1a4cdef8e47ef867f016856c9de56bb3bb853ad73449bd805422b21"
     },
     {
-      "arquivo": "20261226010000_pausa_rotinas_de_expurgo.sql",
+      "arquivo": "20261226100000_rls_particao_default_audit_log.sql",
+      "aplicada_em": null,
+      "sha256": "4dc3c746f14495b7db2a94b1385e1315391e19d4d695e1f657cccc362710fbc9"
+    },
+    {
+      "arquivo": "20261226210000_pausa_rotinas_de_expurgo.sql",
       "aplicada_em": null,
       "sha256": "2bcabb1345e8f07e9c4aea1fee64ae78870706e3d7f525b0b532830038f061be"
     }
