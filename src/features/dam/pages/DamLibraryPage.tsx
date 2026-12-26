@@ -324,7 +324,7 @@ export default function DamLibraryPage() {
                 showSize={showSizeColumn}
               />
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
                 {displayedAssets.map((a) => (
                   <AssetCard key={a.id} asset={a} onClick={() => setSelected(a)} />
                 ))}

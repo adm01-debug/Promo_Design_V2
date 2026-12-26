@@ -16,6 +16,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useServiceOrderRealtime } from "@/features/service-orders";
 import { montarTrilha } from "./nav-items";
 import { usePageTitle } from "@/hooks/use-page-title";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 // Telas que batizam a aba sozinhas, com o registro aberto
 const TELAS_COM_TITULO_PROPRIO = [
@@ -28,14 +29,33 @@ const AppLayout = () => {
   const isMobile = useIsMobile();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  // Mesmo estado do menu recolhido guardado por AppSidebar (promo.sidebar-collapsed)
-  const [collapsed, setCollapsed] = useState(() => {
+  // Abaixo de 1280 px o menu abre recolhido; de 1280 px para cima vale a escolha de quem usa
+  const amplo = useMediaQuery("(min-width: 1280px)");
+  const [recolhidoManual, setRecolhidoManual] = useState<boolean | null>(() => {
+    if (typeof window === "undefined" || !window.matchMedia("(min-width: 1280px)").matches) {
+      return null;
+    }
     try {
       return localStorage.getItem("promo.sidebar-collapsed") === "1";
     } catch {
       return false;
     }
   });
+  const collapsed = recolhidoManual ?? !amplo;
+
+  useEffect(() => {
+    setRecolhidoManual(null);
+  }, [amplo]);
+
+  const guardarRecolhido = (valor: boolean) => {
+    setRecolhidoManual(valor);
+    if (!amplo) return;
+    try {
+      localStorage.setItem("promo.sidebar-collapsed", valor ? "1" : "0");
+    } catch {
+      /* sem localStorage: o estado vale só nesta sessão */
+    }
+  };
   const location = useLocation();
   const navigate = useNavigate();
   const touchStartRef = useRef<number | null>(null);
@@ -214,7 +234,7 @@ const AppLayout = () => {
         </>
       ) : (
         <>
-          <AppSidebar onCollapseChange={setCollapsed} />
+          <AppSidebar collapsed={collapsed} onCollapseChange={guardarRecolhido} />
           <ScrollToTop />
           <main
             id="main-content"

@@ -2277,7 +2277,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1024x768 o menu abre com 64 px e em 1280x800 com 240 px. Nas 40 telas com menu, `document.documentElement.scrollWidth - innerWidth` ≤ 1 em 1024 e em 1280 px. Em 1920x1080, /mockup/drafts e /dam mostram 6 ou mais colunas, com cartões de 220 a 300 px, e em /catalog e /clients nenhum cartão tem menos de 300 px. Comando: `rg -n 'md:grid-cols-4 lg:grid-cols-5|lg:grid-cols-3 xl:grid-cols-4' src/features -g '*.tsx' | wc -l` devolve hoje `12` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E001, E005, E006, E007, E068, E124
-- Status: [ ]
+- Status: [x]
 
 <a id="e139"></a>
 

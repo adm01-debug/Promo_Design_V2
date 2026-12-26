@@ -97,7 +97,7 @@ const VideoHistory = () => {
         />
 
         {/* Analytics Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4 mb-4">
           <StatCard
             inline
             index={0}
@@ -171,7 +171,7 @@ const VideoHistory = () => {
 
         {isLoading ? (
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"
+            className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
             role="status"
             aria-busy="true"
           >
@@ -206,7 +206,7 @@ const VideoHistory = () => {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
             {videos.map((video, i: number) => (
               <motion.div
                 key={video.id}

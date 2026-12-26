@@ -68,16 +68,19 @@ const lerRecolhido = () => {
 };
 
 interface AppSidebarProps {
+  /** Estado recolhido vindo do AppLayout (o menu não decide sozinho abaixo de 1280 px) */
+  collapsed?: boolean;
   onCollapseChange?: (collapsed: boolean) => void;
   /** Dentro da gaveta do celular: sempre aberta e sem o botão de recolher */
   naGaveta?: boolean;
 }
 
-const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
+const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: AppSidebarProps) => {
   const { user, signOut } = useAuth();
   const location = useLocation();
 
-  const [collapsed, setCollapsedState] = useState(() => (naGaveta ? false : lerRecolhido()));
+  const [collapsedLocal, setCollapsedState] = useState(() => (naGaveta ? false : lerRecolhido()));
+  const collapsed = naGaveta ? false : (collapsedProp ?? collapsedLocal);
 
   const [expandedModule, setExpandedModule] = useState<string | null>(() => {
     const mod = modules.find((m) =>
@@ -128,11 +131,6 @@ const AppSidebar = ({ onCollapseChange, naGaveta }: AppSidebarProps) => {
   const mudarRecolhido = (valor: boolean) => {
     setCollapsedState(valor);
     if (!naGaveta) onCollapseChange?.(valor);
-    try {
-      localStorage.setItem(CHAVE_RECOLHIDO, valor ? "1" : "0");
-    } catch {
-      /* sem localStorage: o estado vale só nesta sessão */
-    }
   };
 
   const toggleModule = (id: string) => {
