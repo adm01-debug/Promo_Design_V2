@@ -49,7 +49,7 @@ const MockupHistory = () => {
           value={search}
           onValueChange={(v) => setSearch(v)}
           label="Buscar"
-          placeholder="Buscar por produto, SKU ou nome..."
+          placeholder="Buscar por produto, SKU ou nome…"
           className="flex-1"
         />
       </div>

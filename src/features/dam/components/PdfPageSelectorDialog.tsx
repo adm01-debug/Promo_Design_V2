@@ -16,6 +16,7 @@ import { rasterizePdfFirstPage } from "../lib/file-preview";
 import { parsePagesString, formatPagesString, MAX_PDF_PAGES_PER_ASSET } from "../lib/pdf-pages";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface Props {
   open: boolean;
@@ -165,7 +166,7 @@ export function PdfPageSelectorDialog({
               </div>
             ) : (
               <div className="text-caption text-muted-foreground">
-                {selected.length} página(s) selecionada(s)
+                {plural(selected.length, "página selecionada", "páginas selecionadas")}
                 {totalPages ? ` · total ${totalPages}` : ""}
                 {selected.length > 0 && <> · primária: pág. {selected[0]}</>}
               </div>

@@ -26,6 +26,7 @@ import {
 import { Activity, Lock, AlertTriangle, Ban, Skull } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface ActivityRow {
   pid: number;
@@ -138,7 +139,7 @@ export function LiveActivityPanel() {
                   toast.success("Nenhum lock acima de 30s no momento");
                 } else {
                   toast.warning(
-                    `${r?.locks_found} lock(s) detectado(s); ${r?.alerts_created ?? 0} alerta(s) criado(s)`,
+                    `${plural(r?.locks_found ?? 0, "lock detectado", "locks detectados")}; ${plural(r?.alerts_created ?? 0, "alerta criado", "alertas criados")}`,
                   );
                 }
               } catch (err) {
@@ -175,7 +176,8 @@ export function LiveActivityPanel() {
             {locks.length > 0 && (
               <div className="mb-4 rounded-md border border-destructive/40 bg-destructive/5 p-3">
                 <p className="flex items-center gap-2 text-xs font-semibold text-destructive mb-2">
-                  <Lock className="h-4.5 w-4.5" /> {locks.length} sessão(ões) bloqueada(s)
+                  <Lock className="h-4.5 w-4.5" />{" "}
+                  {plural(locks.length, "sessão bloqueada", "sessões bloqueadas")}
                 </p>
                 <div className="space-y-2">
                   {locks.map((l) => (

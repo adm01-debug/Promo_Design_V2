@@ -74,7 +74,7 @@ const MOODS: { value: Mood; label: string; colors: string[]; desc: string }[] = 
 
 const REFERENCE_SCENES = [
   { id: "studio", label: "Estúdio", emoji: "📸", desc: "Fundo infinito, iluminação profissional" },
-  { id: "outdoor", label: "Ao Ar Livre", emoji: "🌿", desc: "Natureza, luz natural" },
+  { id: "outdoor", label: "Ao ar livre", emoji: "🌿", desc: "Natureza, luz natural" },
   { id: "urban", label: "Urbano", emoji: "🏙️", desc: "Cidade, concreto, moderno" },
   { id: "abstract", label: "Abstrato", emoji: "🎨", desc: "Formas, gradientes, texturas" },
   { id: "lifestyle", label: "Lifestyle", emoji: "☕", desc: "Contexto de uso real" },
@@ -354,7 +354,7 @@ const VideoMoodboard = () => {
                 value={newKeyword}
                 onChange={(e) => setNewKeyword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addKeyword()}
-                placeholder="Ex: promoção, verão, premium..."
+                placeholder="Ex.: promoção, verão, premium…"
                 className="flex-1"
               />
               <Button

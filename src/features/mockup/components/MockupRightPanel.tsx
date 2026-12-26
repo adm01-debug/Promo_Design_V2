@@ -196,7 +196,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
             disabled={isLoadingFromDam}
           >
             <Library className="w-4.5 h-4.5 " />
-            {isLoadingFromDam ? "Carregando..." : "DAM"}
+            {isLoadingFromDam ? "Carregando…" : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam ? (
@@ -266,7 +266,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               onClick={handleRemoveBg}
             >
               <ImageOff className="w-4 h-4 shrink-0" />{" "}
-              {isRemovingBg ? "Removendo fundo..." : "Remover Fundo"}
+              {isRemovingBg ? "Removendo fundo…" : "Remover fundo"}
             </Button>
           </div>
         )}
@@ -287,7 +287,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               onClick={handleSuggestPlacement}
             >
               <Sparkles className="w-4 h-4 shrink-0" />{" "}
-              {isSuggestingPlacement ? "Analisando..." : "Sugerir"}
+              {isSuggestingPlacement ? "Analisando…" : "Sugerir"}
             </Button>
           ) : (
             <div className="flex gap-1">
@@ -313,7 +313,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
         {isSuggestingPlacement && (
           <div className="flex items-center gap-2 text-caption text-primary animate-pulse mb-2">
             <Spinner size="sm" />
-            <span>IA está analisando o produto e a logo...</span>
+            <span>IA está analisando o produto e a logo…</span>
           </div>
         )}
         {aiReasoning && (
@@ -437,7 +437,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
               />
               <span className="text-caption text-muted-foreground">
                 {isWarping
-                  ? "Aplicando mesh warp..."
+                  ? "Aplicando mesh warp…"
                   : warpedLogoUrl
                     ? "Mesh warp ativo"
                     : "Upload logo para ativar warp"}

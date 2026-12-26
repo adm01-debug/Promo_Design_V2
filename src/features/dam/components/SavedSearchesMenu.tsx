@@ -45,6 +45,7 @@ import {
   migrateSavedFilters,
 } from "../hooks/use-saved-searches";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 interface Props {
   currentFilters: SavedFiltersPayload;
@@ -263,7 +264,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                 <Badge
                   variant="outline"
                   className="ml-2 px-2 border-warning/40 text-warning"
-                  title={`Quase: ${partialMatch.diffs.length} diferença(s)`}
+                  title={`Quase: ${plural(partialMatch.diffs.length, "diferença", "diferenças")}`}
                 >
                   ~{partialMatch.diffs.length}
                 </Badge>
@@ -352,7 +353,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                               <Badge
                                 variant="outline"
                                 className="shrink-0 border-warning/40 text-warning"
-                                aria-label={`${diffs.length} diferença(s)`}
+                                aria-label={plural(diffs.length, "diferença", "diferenças")}
                               >
                                 ~{diffs.length}
                               </Badge>

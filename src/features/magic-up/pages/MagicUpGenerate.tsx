@@ -195,8 +195,8 @@ const MagicUpGenerate = () => {
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder={
                     selectedProduct
-                      ? `Descreva detalhes extras para "${selectedProduct.name}" ou use o prompt inteligente...`
-                      : "Descreva a imagem publicitária que você deseja gerar..."
+                      ? `Descreva detalhes extras para "${selectedProduct.name}" ou use o prompt inteligente…`
+                      : "Descreva a imagem publicitária que você deseja gerar…"
                   }
                   className="h-28 resize-none"
                 />

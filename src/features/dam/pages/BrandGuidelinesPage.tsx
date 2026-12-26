@@ -60,6 +60,7 @@ import {
 } from "../hooks/use-brand-guidelines-infer";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
+import { plural } from "@/lib/plural";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -404,7 +405,9 @@ export default function BrandGuidelinesPage() {
     const dropped =
       primary.length - cleanPrimary.length + (secondary.length - cleanSecondary.length);
     if (dropped > 0) {
-      toast.warning(`${dropped} cor(es) com HEX inválido foram ignoradas`);
+      toast.warning(
+        `${plural(dropped, "cor com HEX inválido foi ignorada", "cores com HEX inválido foram ignoradas")}`,
+      );
     }
     setPrimary(cleanPrimary);
     setSecondary(cleanSecondary);
@@ -469,7 +472,7 @@ export default function BrandGuidelinesPage() {
 
   const handleExportPdf = async () => {
     setIsExporting(true);
-    const tId = toast.loading("Gerando PDF...");
+    const tId = toast.loading("Gerando PDF…");
     try {
       let logoDataUrl: string | null = null;
       if (logoAsset) {
@@ -740,7 +743,7 @@ export default function BrandGuidelinesPage() {
                     value={doRules}
                     onChange={(e) => setDoRules(e.target.value)}
                     rows={6}
-                    placeholder="Use sempre o logo em fundo branco..."
+                    placeholder="Use sempre o logo em fundo branco…"
                   />
                   <p className="text-caption text-muted-foreground">
                     Uma regra por linha. As mudanças são aplicadas automaticamente.
@@ -775,7 +778,7 @@ export default function BrandGuidelinesPage() {
                     value={dontRules}
                     onChange={(e) => setDontRules(e.target.value)}
                     rows={6}
-                    placeholder="Não distorça o logo..."
+                    placeholder="Não distorça o logo…"
                   />
                   <p className="text-caption text-muted-foreground">
                     Uma regra por linha. As mudanças são aplicadas automaticamente.

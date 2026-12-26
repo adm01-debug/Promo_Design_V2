@@ -99,7 +99,7 @@ const MagicUpHistoryDetail = ({
         imageUrl={item.imageUrl}
         fileName={`magicup-${item.id}`}
         fullWidth
-        label="Baixar Imagem"
+        label="Baixar imagem"
       />
       <div className="flex gap-2">
         <Button

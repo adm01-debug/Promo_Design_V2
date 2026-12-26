@@ -172,7 +172,7 @@ export default function DamLibraryPage() {
           <div className="flex-1 min-w-[240px]">
             <Input
               aria-label="Buscar arquivo"
-              placeholder="Buscar por nome ou conteúdo..."
+              placeholder="Buscar por nome ou conteúdo…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />

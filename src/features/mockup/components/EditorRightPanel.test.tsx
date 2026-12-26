@@ -155,7 +155,7 @@ test("AI Suggestion summary and preview toggle", () => {
   expect(screen.getByText("80% / 0°")).toBeDefined();
   expect(screen.getByText("120% / 45°")).toBeDefined();
 
-  const toggleBtn = screen.getByText("Ver Sugestão");
+  const toggleBtn = screen.getByText("Ver sugestão");
   fireEvent.click(toggleBtn);
   expect(setIsPreviewingAI).toHaveBeenCalledWith(true);
 });

@@ -14,6 +14,7 @@ import type {
   DbCategory,
   DbProductVariant,
 } from "../lib/db-types";
+import { plural } from "@/lib/plural";
 
 /**
  * `catalog_products` guarda só produtos de demonstração (dezenas de linhas, quase nenhuma
@@ -70,7 +71,7 @@ function variantGroupToProduct(productId: string, group: ExternalVariantListing[
     id: productId,
     name,
     description: null,
-    short_description: colors[0] ? `Disponível em ${colors.length} cor(es)` : null,
+    short_description: colors[0] ? `Disponível em ${plural(colors.length, "cor", "cores")}` : null,
     sku,
     category_id: null,
     supplier_id: null,
@@ -427,7 +428,9 @@ async function fetchProductsWithFallback(opts: {
       err instanceof Error ? err.message : err,
     );
     if (!CATALOG_PLACEHOLDER_ENABLED) {
-      const causa = new Error(`Catálogo indisponível: ${err instanceof Error ? err.message : String(err)}`);
+      const causa = new Error(
+        `Catálogo indisponível: ${err instanceof Error ? err.message : String(err)}`,
+      );
       (causa as Error & { cause?: unknown }).cause = err;
       throw causa;
     }

@@ -118,7 +118,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
           views,
           watermarkOptions: watermarkConfig,
         };
-        toast.loading(`Renderizando multi-vistas (${1200 * exportScale}px)...`, {
+        toast.loading(`Renderizando multi-vistas (${1200 * exportScale}px)…`, {
           id: exportToast,
         });
         await exportMockupImage(options);
@@ -126,9 +126,12 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
       } catch (error) {
         console.error("Export error:", error);
         ErrorLogger.error("Mockup export failed", error, { format, productName, productSku });
-        toast.error("Não foi possível exportar. Reduza a escala ou a qualidade e tente novamente.", {
-          id: exportToast,
-        });
+        toast.error(
+          "Não foi possível exportar. Reduza a escala ou a qualidade e tente novamente.",
+          {
+            id: exportToast,
+          },
+        );
       } finally {
         setIsExporting(false);
       }
@@ -161,7 +164,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
 
   const handleExportPdf = useCallback(async () => {
     setIsExporting(true);
-    const pdfToast = toast.loading("Gerando PDF de Aprovação...");
+    const pdfToast = toast.loading("Gerando PDF de Aprovação…");
     try {
       await exportMockupPdf({
         productImage,
@@ -269,7 +272,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
 
   const handleOpenServiceOrder = useCallback(async () => {
     setIsExporting(true);
-    const loadingToast = toast.loading("Preparando dados para Ordem de Serviço...");
+    const loadingToast = toast.loading("Preparando dados para Ordem de Serviço…");
     try {
       const canvas = await renderMultiViewCanvas({
         productImage,
@@ -321,7 +324,9 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
       toast.success("Pronto!", { id: loadingToast });
     } catch (error) {
       console.error("Failed to generate mockup preview:", error);
-      toast.error("Não foi possível gerar a pré-visualização. Seguindo sem imagem.", { id: loadingToast });
+      toast.error("Não foi possível gerar a pré-visualização. Seguindo sem imagem.", {
+        id: loadingToast,
+      });
       navigate("/mockup/service-order", {
         state: {
           prefill: {

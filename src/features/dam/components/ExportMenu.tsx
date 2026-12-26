@@ -38,6 +38,7 @@ import { useExportQueue, newJobId } from "../hooks/use-export-queue";
 import { CsvColumnsDialog } from "./CsvColumnsDialog";
 import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 interface Props {
   assets: Asset[];
@@ -225,7 +226,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           summary: `${result.ok} ok · ${result.failed} falhas (veja manifest.csv)`,
         });
         toast.warning(
-          `ZIP exportado com ${result.failed} falha(s) — veja manifest.csv (${result.ok} ok)`,
+          `ZIP exportado com ${plural(result.failed, "falha", "falhas")} — veja manifest.csv (${result.ok} ok)`,
         );
       }
     } catch (err) {
@@ -296,7 +297,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         toast.success(`ZIP por tipo exportado — ${summary}`);
       } else {
         updateJob(id, { status: "done", done: scope.length, finishedAt: Date.now(), summary });
-        toast.warning(`ZIP por tipo com ${result.failed} falha(s) — ${summary}`);
+        toast.warning(`ZIP por tipo com ${plural(result.failed, "falha", "falhas")} — ${summary}`);
       }
     } catch (err) {
       if (err instanceof ExportCanceledError) {

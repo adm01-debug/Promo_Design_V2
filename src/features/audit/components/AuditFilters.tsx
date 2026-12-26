@@ -292,7 +292,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
 
           {/* User agent */}
           <Input
-            placeholder="Navegador (ex: Chrome)"
+            placeholder="Navegador (ex.: Chrome)"
             value={state.userAgentQuery}
             onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
             className="h-9 w-[220px]"

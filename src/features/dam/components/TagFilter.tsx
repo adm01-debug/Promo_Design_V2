@@ -74,7 +74,7 @@ export function TagFilter({
             </div>
           )}
           <Command>
-            <CommandInput placeholder="Buscar tag..." />
+            <CommandInput placeholder="Buscar tag…" />
             <CommandList>
               <CommandEmpty>Nenhuma tag encontrada.</CommandEmpty>
               <CommandGroup>

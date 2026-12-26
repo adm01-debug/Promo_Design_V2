@@ -59,7 +59,7 @@ const MagicUpProductPickerModal = ({
             setProductPage(() => 0);
           }}
           label="Buscar"
-          placeholder="Buscar por nome ou SKU..."
+          placeholder="Buscar por nome ou SKU…"
           autoFocus
         />
       </div>

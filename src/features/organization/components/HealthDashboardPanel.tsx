@@ -8,6 +8,7 @@ import { Activity, Heart, ShieldCheck, ShieldAlert, ShieldX } from "lucide-react
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface MaintenanceStats {
   audit_log_total: number;
@@ -206,7 +207,7 @@ export function HealthDashboardPanel() {
         status,
         detail:
           critical > 0
-            ? `${critical} regressão(ões) crítica(s)`
+            ? `${plural(critical, "regressão crítica", "regressões críticas")}`
             : warning > 0
               ? `${warning} em atenção`
               : `${items.length} origens dentro do baseline`,
@@ -270,7 +271,7 @@ export function HealthDashboardPanel() {
               <div className="flex-1 max-w-xs">
                 <Progress value={score} className="h-2" />
                 <p className="text-caption text-muted-foreground mt-1 text-right">
-                  {signals.length} sinal(is) monitorado(s)
+                  {plural(signals.length, "sinal monitorado", "sinais monitorados")}
                 </p>
               </div>
             </div>

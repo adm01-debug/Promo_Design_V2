@@ -6,6 +6,7 @@ import type { Client } from "@/features/clients/hooks/use-clients";
 import { getAssetSignedUrl } from "./asset-urls";
 import { buildFilterRows, type AssetsPdfFiltersSummary } from "./asset-pdf";
 import { formatBytes } from "@/lib/format";
+import { plural } from "@/lib/plural";
 
 function escape(value: string): string {
   if (/[",\n;]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
@@ -191,7 +192,7 @@ export function buildManifestPdf(opts: ManifestPdfOptions): Blob {
   const meta = [
     `Gerado em ${generatedAt}`,
     opts.scopeLabel ?? "",
-    `${opts.rows.length} assets · ${totalOk} ok${totalFailed > 0 ? ` · ${totalFailed} falha(s)` : ""}`,
+    `${opts.rows.length} assets · ${totalOk} ok${totalFailed > 0 ? ` · ${plural(totalFailed, "falha", "falhas")}` : ""}`,
   ]
     .filter(Boolean)
     .join("  ·  ");
@@ -263,7 +264,7 @@ export function buildManifestPdf(opts: ManifestPdfOptions): Blob {
       groups.get(t)?.push(r);
     }
     for (const [type, rows] of groups) {
-      drawSectionHeader(`${type.toUpperCase()} — ${rows.length} item(s)`);
+      drawSectionHeader(`${type.toUpperCase()} — ${plural(rows.length, "item", "itens")}`);
       rows.forEach((r, i) => drawRow(r, i));
       y += 6;
     }
@@ -506,7 +507,7 @@ export async function downloadAssetsZipsByType(
     "manifest.pdf",
     buildManifestPdf({
       title: "Manifesto de Assets — por tipo",
-      scopeLabel: `${assets.length} assets · ${perType.size} tipo(s)`,
+      scopeLabel: `${assets.length} assets · ${plural(perType.size, "tipo", "tipos")}`,
       rows: globalPdfRows,
       clientMap: map,
       groupByType: true,

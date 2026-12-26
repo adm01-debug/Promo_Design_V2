@@ -58,7 +58,7 @@ const CatalogAnalytics = ({ products, categories, total }: CatalogAnalyticsProps
       transition={{ delay: 0.1 }}
     >
       <div className="mb-2 grid grid-cols-2 gap-4 md:grid-cols-4">
-        <StatCard index={0} value={total} label="Total de Produtos" />
+        <StatCard index={0} value={total} label="Total de produtos" />
         <StatCard index={1} tone="success" value={activeCount} label={`Ativos${nestaPagina}`} />
         <StatCard index={2} value={inactiveCount} label={`Inativos${nestaPagina}`} />
         <StatCard index={3} value={categories.length} label="Categorias" />

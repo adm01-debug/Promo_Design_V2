@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Flame } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface Run {
   status: "success" | "error" | "partial" | "skipped";
@@ -60,7 +61,7 @@ export function FailureHeatmapPanel() {
           <Flame className="h-4 w-4 text-muted-foreground" /> Heatmap de falhas (dia × hora)
         </h3>
         <span className="text-caption text-muted-foreground font-mono">
-          {totalErr} erro(s) em {totalRuns} execução(ões)
+          {plural(totalErr, "erro", "erros")} em {plural(totalRuns, "execução", "execuções")}
         </span>
       </div>
 
@@ -90,7 +91,7 @@ export function FailureHeatmapPanel() {
                 <div
                   key={h}
                   className={`w-4 h-4 rounded-sm ${cellBg(n)} transition-colors cursor-help`}
-                  title={`${DAYS[dow]} ${String(h).padStart(2, "0")}:00 — ${n} falha(s)`}
+                  title={`${DAYS[dow]} ${String(h).padStart(2, "0")}:00 — ${plural(n, "falha", "falhas")}`}
                 />
               ))}
             </div>

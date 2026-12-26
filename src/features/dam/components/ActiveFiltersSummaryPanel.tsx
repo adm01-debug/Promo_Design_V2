@@ -6,6 +6,7 @@ import type { DamFiltersState } from "../hooks/use-dam-filters";
 import { FilterChip } from "@/components/FilterChip";
 import { diagnoseAssetRemoval, type DiagnosisCauseKind } from "../lib/filter-diagnosis";
 import { Badge } from "@/components/ui/badge";
+import { plural } from "@/lib/plural";
 
 const TYPE_LABELS: Record<AssetType, string> = {
   logo: "Logo",
@@ -142,7 +143,7 @@ export function ActiveFiltersSummaryPanel({
           <Badge
             variant="outline"
             className="px-2 gap-1 border-warning/40 text-warning"
-            title={`${suspectCount} filtro(s) provavelmente excluem o asset atual`}
+            title={`${plural(suspectCount, "filtro", "filtros")} provavelmente excluem o asset atual`}
           >
             <AlertTriangle className="w-4 h-4 shrink-0" />
             {suspectCount} suspeito{suspectCount === 1 ? "" : "s"}

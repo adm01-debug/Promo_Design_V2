@@ -170,7 +170,7 @@ export function LongRunningTxnsPanel() {
 
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground py-8 justify-center">
-          <Spinner size="sm" /> Carregando...
+          <Spinner size="sm" /> Carregando…
         </div>
       ) : error ? (
         <div className="text-sm text-destructive">Erro: {(error as Error).message}</div>

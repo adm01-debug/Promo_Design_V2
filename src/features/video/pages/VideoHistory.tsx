@@ -90,7 +90,7 @@ const VideoHistory = () => {
               value={search}
               onValueChange={(v) => setSearch(v)}
               label="Buscar"
-              placeholder="Buscar vídeos..."
+              placeholder="Buscar vídeos…"
               className="w-full sm:w-72"
             />
           }

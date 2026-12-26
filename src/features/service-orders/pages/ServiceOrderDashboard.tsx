@@ -40,6 +40,7 @@ import { chartLegend, chartTick } from "@/lib/chart-theme";
 import { StatCard } from "@/components/StatCard";
 import type { LucideIcon } from "lucide-react";
 import { PageTitle } from "../../../components/PageHeader";
+import { plural } from "@/lib/plural";
 
 const STATUS_CHART_COLORS: Record<OsStatus, string> = {
   aberta: "hsl(var(--status-aberta))",
@@ -113,7 +114,7 @@ const ServiceOrderDashboard = () => {
           <p className="text-xs text-muted-foreground mt-1">
             {isLoading
               ? "Carregando ordens…"
-              : `${orders.length} ordem(ns) registrada(s) • ${metrics.totalQty.toLocaleString("pt-BR")} peças no total`}
+              : `${plural(orders.length, "ordem registrada", "ordens registradas")} • ${metrics.totalQty.toLocaleString("pt-BR")} peças no total`}
           </p>
         )}
       </div>

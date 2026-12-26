@@ -235,7 +235,7 @@ const ClientApprovalPage = () => {
             role="status"
           >
             <Spinner size="lg" className="mb-3" />
-            <span className="text-sm">Carregando mockup...</span>
+            <span className="text-sm">Carregando mockup…</span>
           </div>
         )}
 

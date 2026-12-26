@@ -98,7 +98,7 @@ const MagicUpFavorites = () => {
             value={search}
             onValueChange={(v) => setSearch(v)}
             label="Buscar"
-            placeholder="Buscar nos favoritos..."
+            placeholder="Buscar nos favoritos…"
             className="max-w-md"
           />
         </div>

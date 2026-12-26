@@ -82,7 +82,7 @@ function drawCover(
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
   doc.text(
-    `Gerado em ${new Date().toLocaleDateString("pt-BR")} • ${orders.length} OS(s)`,
+    `Gerado em ${new Date().toLocaleDateString("pt-BR")} • ${orders.length} ${orders.length === 1 ? "OS" : "OSs"}`,
     logoDataUrl ? 42 : 12,
     30,
   );

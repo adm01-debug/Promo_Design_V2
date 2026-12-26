@@ -389,7 +389,7 @@ export function AssetUploadDialog({
               disabled={isUploading || entries.length === 0 || !!tagError}
               className="min-w-32"
             >
-              {`Enviar ${entries.length} arquivo(s)`}
+              {`Enviar ${plural(entries.length, "arquivo", "arquivos")}`}
             </Button>
           </DialogFooter>
         </DialogContent>

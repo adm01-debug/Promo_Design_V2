@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { TrendingUp, Trophy } from "lucide-react";
 import { formatBytes } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface GrowthRow {
   table: string;
@@ -51,7 +52,7 @@ export function MonthlyGrowthPanel() {
           <TrendingUp className="h-4 w-4 text-muted-foreground" /> Ranking de crescimento (30 dias)
         </h3>
         <span className="text-caption text-muted-foreground font-mono">
-          {growth.length} tabela(s) com baseline
+          {plural(growth.length, "tabela com baseline", "tabelas com baseline")}
         </span>
       </div>
 

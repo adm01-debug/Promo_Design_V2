@@ -231,7 +231,7 @@ export default function DamCollectionsPage() {
               </div>
               {allLoading ? (
                 <Card className="p-8 text-center text-muted-foreground flex items-center justify-center gap-2">
-                  <Spinner size="sm" /> Carregando biblioteca...
+                  <Spinner size="sm" /> Carregando biblioteca…
                 </Card>
               ) : allAssets.length === 0 ? (
                 <Card className="p-8 text-center text-muted-foreground">
