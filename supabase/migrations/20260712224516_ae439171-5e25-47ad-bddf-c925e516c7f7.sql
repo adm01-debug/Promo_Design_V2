@@ -128,15 +128,15 @@ BEGIN
     RETURN; -- ja e a tabela nova; o passo 2 cuidou de tudo
   END IF;
   IF (SELECT count(*) FROM public.audit_log) > 0 THEN
-    EXECUTE 'REVOKE DELETE, TRUNCATE ON public.audit_log FROM anon, authenticated, service_role';
+    EXECUTE 'CREATE TABLE public.audit_log_backup_20261226 AS
+               SELECT * FROM public.audit_log WHERE false';
+    EXECUTE 'INSERT INTO public.audit_log_backup_20261226
+               SELECT * FROM public.audit_log';
   END IF;
   IF (SELECT count(*) FROM public.audit_log) = 0 THEN
     -- Sem dado: nao ha o que preservar, basta descartar a casca vazia.
     EXECUTE 'DROP TABLE public.audit_log';
   ELSE
-    -- A copia abaixo precisa de DELETE no ATTACH do passo 9; e devolvido logo
-    -- depois.
-    EXECUTE 'GRANT DELETE, TRUNCATE ON public.audit_log TO anon, authenticated, service_role';
     -- Com dado: copia para uma particionada nova, com todas as linhas numa
     -- particao DEFAULT, e troca o nome. A DEFAULT precisa existir antes do
     -- INSERT, senao linhas fora dos meses existentes nao tem para onde ir.
