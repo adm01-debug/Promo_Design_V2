@@ -42,6 +42,7 @@ import { FilterChip } from "@/components/FilterChip";
 import { SearchField } from "@/components/SearchField";
 import { PageTitle } from "../../../components/PageHeader";
 import { useUrlFilters } from "@/hooks/use-url-filters";
+import { plural } from "@/lib/plural";
 
 const CATEGORIES: (InspirationCategory | "all")[] = [
   "all",
@@ -86,7 +87,7 @@ const RecipeCard = ({
             {popularity && popularity.remixes > 0 && (
               <span
                 className="inline-flex items-center gap-1 px-2 .5 rounded bg-accent/15 text-foreground font-medium"
-                title={`${popularity.remixes} remix(es) por ${popularity.uniqueUsers} usuário(s) — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
+                title={`${plural(popularity.remixes, "remix", "remixes")} por ${plural(popularity.uniqueUsers, "usuário", "usuários")} — feed: ${popularity.feedRemixes}, sugestão: ${popularity.clientSuggestionRemixes}, link: ${popularity.deepLinkRemixes}`}
               >
                 <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {popularity.remixes}
@@ -304,7 +305,7 @@ const VideoInspiration = () => {
       {sort === "client" && (
         <p className="px-4 pb-3 text-caption text-muted-foreground shrink-0">
           {recommendation && recommendation.confidence > 0
-            ? `Sugestões baseadas em ${recommendation.sampleSize} peça(s) (${recommendation.source === "client" ? "padrão do cliente" : "padrão da organização"}).`
+            ? `Sugestões baseadas em ${plural(recommendation.sampleSize, "peça", "peças")} (${recommendation.source === "client" ? "padrão do cliente" : "padrão da organização"}).`
             : "Ainda não há padrão histórico suficiente — exibindo a ordem curada."}
         </p>
       )}

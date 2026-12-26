@@ -60,6 +60,7 @@ import {
 } from "../hooks/use-brand-guidelines-infer";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
+import { plural } from "@/lib/plural";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -404,7 +405,9 @@ export default function BrandGuidelinesPage() {
     const dropped =
       primary.length - cleanPrimary.length + (secondary.length - cleanSecondary.length);
     if (dropped > 0) {
-      toast.warning(`${dropped} cor(es) com HEX inválido foram ignoradas`);
+      toast.warning(
+        `${plural(dropped, "cor com HEX inválido foi ignorada", "cores com HEX inválido foram ignoradas")}`,
+      );
     }
     setPrimary(cleanPrimary);
     setSecondary(cleanSecondary);

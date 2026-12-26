@@ -41,6 +41,7 @@ import { ptBR } from "date-fns/locale";
 import { formatBytes } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { Label } from "@/components/ui/label";
+import { plural } from "@/lib/plural";
 
 interface SnapshotRow {
   id: string;
@@ -242,7 +243,7 @@ export function SnapshotHistoryDialog() {
 
           <div className="ml-auto flex items-center gap-2">
             <Badge variant="secondary" className="font-mono text-caption">
-              {total.toLocaleString("pt-BR")} registro(s)
+              {plural(total, "registro", "registros")}
             </Badge>
             <Button
               variant="ghost"

@@ -21,6 +21,7 @@ import {
   useEndpointTelemetryComparison,
   type TelemetryDelta,
 } from "../hooks/use-endpoint-telemetry";
+import { plural } from "@/lib/plural";
 
 const PERIODS = [7, 30, 90] as const;
 type Period = (typeof PERIODS)[number];
@@ -209,7 +210,8 @@ export function EndpointTelemetryPanel() {
                       <DeltaBadge delta={comparison?.byEndpoint[e.endpoint]} />
                     </span>
                     <span className="shrink-0 text-muted-foreground">
-                      {e.calls} · {e.unique_users} usuário(s) · {relative(e.last_call)}
+                      {e.calls} · {plural(e.unique_users, "usuário", "usuários")} ·{" "}
+                      {relative(e.last_call)}
                     </span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">

@@ -133,9 +133,8 @@ export function SlowQueriesPanel() {
                   <div className="flex items-center gap-1 shrink-0">
                     <Button
                       variant="ghost"
-                      size="icon"
+                      size="icon-sm"
                       onClick={() => copy(q.query)}
-                      className="h-6 w-6"
                       title="Copiar query"
                       aria-label="Copiar query"
                     >
@@ -143,9 +142,8 @@ export function SlowQueriesPanel() {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
+                      size="icon-sm"
                       onClick={() => setExpanded(isOpen ? null : i)}
-                      className="h-6 w-6"
                       title={isOpen ? "Recolher" : "Expandir"}
                       aria-label={isOpen ? "Recolher query" : "Expandir query"}
                       aria-expanded={isOpen}

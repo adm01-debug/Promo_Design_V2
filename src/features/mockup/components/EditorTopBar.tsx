@@ -38,9 +38,7 @@ const EditorTopBar = ({
         role="banner"
       >
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:flex-1 md:basis-96 md:flex-nowrap">
-<PageTitle>
-            Editor Multivistas
-          </PageTitle>
+          <PageTitle>Editor Multivistas</PageTitle>
           <span
             className="text-xs text-muted-foreground min-w-0 truncate"
             title={productName}
@@ -53,9 +51,7 @@ const EditorTopBar = ({
               {saveState === "saving" ? (
                 <>
                   <Spinner size="sm" className="text-muted-foreground" />
-                  <span className="text-caption text-muted-foreground font-medium">
-                    Salvando…
-                  </span>
+                  <span className="text-caption text-muted-foreground font-medium">Salvando…</span>
                 </>
               ) : saveState === "saved" ? (
                 <>

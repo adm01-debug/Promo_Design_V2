@@ -279,7 +279,8 @@ const VideoMoodboard = () => {
                   <Button
                     key={i}
                     onClick={() => setCustomColors((prev) => prev.filter((_, j) => j !== i))}
-                    className="w-6 h-6 rounded-full border-2 border-border hover:border-destructive transition-colors relative group"
+                    size="icon-sm"
+                    className="rounded-full border-2 border-border hover:border-destructive transition-colors relative group"
                     style={{ backgroundColor: c }}
                   >
                     <X className="w-4 h-4 text-white absolute inset-0 m-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" />

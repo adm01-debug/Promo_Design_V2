@@ -71,6 +71,7 @@ import { mensagemErro } from "@/lib/mensagem-erro";
 import { FilterChip } from "@/components/FilterChip";
 import { Label } from "@/components/ui/label";
 import { PageTitle } from "../../../components/PageHeader";
+import { plural } from "@/lib/plural";
 
 const PAGE_SIZE = 20;
 
@@ -292,7 +293,7 @@ const ServiceOrderList = () => {
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`ordens-servico-${today}.pdf`);
-      toast.success(`PDF gerado com ${orders.length} OS(s)`);
+      toast.success(`PDF gerado com ${orders.length} ${orders.length === 1 ? "OS" : "OSs"}`);
     } catch (err) {
       toast.error(mensagemErro(err, "gerar o PDF"));
     } finally {
@@ -356,7 +357,7 @@ const ServiceOrderList = () => {
                 ? "Carregando ordens…"
                 : semLista || semTotal
                   ? "Total indisponível"
-                  : `${total} de ${allTotal} ordem(ns)`}
+                  : `${total} de ${plural(allTotal, "ordem", "ordens")}`}
             </p>
           </div>
           <div className="flex gap-2">

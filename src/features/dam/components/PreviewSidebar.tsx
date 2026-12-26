@@ -182,9 +182,7 @@ export function PreviewSidebar({
 
       <div className="border-t border-border p-3 space-y-2">
         <div className="text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
-          <span>
-            {isLoading ? "Carregando…" : `${total} ${total === 1 ? "asset" : "assets"}`}
-          </span>
+          <span>{isLoading ? "Carregando…" : `${total} ${total === 1 ? "asset" : "assets"}`}</span>
           {state.sort === "relevance" && state.search.trim().length >= MIN_SEARCH_LENGTH && (
             <Badge variant="secondary" className="px-2 font-normal">
               por relevância

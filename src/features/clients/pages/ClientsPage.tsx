@@ -52,6 +52,7 @@ import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
 import { useUrlFilters } from "@/hooks/use-url-filters";
+import { plural } from "@/lib/plural";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
@@ -134,7 +135,9 @@ const ClientsPage = () => {
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
-      toast.success("Resumo gerado", { description: `${orders.length} OS(s) incluídas.` });
+      toast.success("Resumo gerado", {
+        description: `${orders.length} ${orders.length === 1 ? "OS incluída" : "OS incluídas"}.`,
+      });
     } catch (err) {
       toast.error(mensagemErro(err, "salvar o cliente"));
     } finally {
@@ -259,7 +262,7 @@ const ClientsPage = () => {
               ? "Carregando clientes…"
               : semDados
                 ? "Clientes"
-                : `${filtered.length} cliente(s)`}
+                : plural(filtered.length, "cliente", "clientes")}
           </CardTitle>
         </CardHeader>
         <CardContent>

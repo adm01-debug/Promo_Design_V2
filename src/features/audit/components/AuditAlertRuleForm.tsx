@@ -32,6 +32,7 @@ import type { AuditAdvancedCondition, AuditAdvancedOp } from "../hooks/use-audit
 import type { AuditAction } from "../hooks/use-audit-log";
 import type { AuditFilterState } from "./AuditFilters";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 const ALL_ACTIONS: AuditAction[] = ["INSERT", "UPDATE", "DELETE"];
 const SENTINEL_ANY = "__any__";
@@ -364,7 +365,7 @@ export function AuditAlertRuleForm({
                   >
                     {recipientUserIds.length === 0
                       ? "Nenhum selecionado"
-                      : `${recipientUserIds.length} usuário(s)`}
+                      : plural(recipientUserIds.length, "usuário", "usuários")}
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="max-h-72 overflow-y-auto">

@@ -2389,7 +2389,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, o texto visível (innerText) das 45 rotas não tem (s), (ns) nem (ões); com 1 cliente a tela mostra 1 cliente e com 28, 28 clientes. Nos botões e títulos fora da lista de nomes do menu, só a primeira palavra tem maiúscula. O campo do login diz E-mail. Comando: `rg -nP '(?<![\w.])(?!Date|set|http|handle)\p{L}+\((s|ns|es|ões|is)\)' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `49` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: E087, E113, E142
-- Status: [ ]
+- Status: [x]
 
 <a id="e146"></a>
 
