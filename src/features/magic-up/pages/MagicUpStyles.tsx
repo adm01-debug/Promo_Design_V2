@@ -331,7 +331,6 @@ const MagicUpStyles = () => {
                   key={s.id}
                   className="rounded-lg bg-surface-2 border border-border p-2 text-center"
                 >
-                  <span className="block text-xl">{s.emoji}</span>
                   <span className="block text-xs text-muted-foreground mt-1">{s.label}</span>
                   <span className="block text-caption text-muted-foreground">/{s.id}</span>
                 </div>

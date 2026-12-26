@@ -420,7 +420,6 @@ const VideoCinema = () => {
                     aria-pressed={lighting === setup.id}
                     className={`flex items-center gap-2 p-2 rounded-lg border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                   >
-                    <span className="text-lg">{setup.emoji}</span>
                     <div className="min-w-0">
                       <span className="text-caption font-semibold text-foreground line-clamp-2">
                         {setup.nome ?? setup.label}

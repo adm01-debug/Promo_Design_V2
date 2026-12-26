@@ -76,7 +76,6 @@ describe("INSPIRATION_GALLERY", () => {
       expect(item.id).toBeTruthy();
       expect(item.prompt).toBeTruthy();
       expect(item.category).toBeTruthy();
-      expect(item.thumbnail).toBeTruthy();
       expect(Array.isArray(item.tags)).toBe(true);
     });
   });

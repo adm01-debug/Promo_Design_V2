@@ -234,7 +234,6 @@ export interface InspirationItem {
   id: string;
   prompt: string;
   category: string;
-  thumbnail: string;
   tags: string[];
 }
 
