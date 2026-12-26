@@ -2227,7 +2227,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, fuso America/Sao_Paulo: digitar Banco em /clients e recarregar mantém ?q=Banco e o campo cheio; /mockup/service-orders?from=2026-12-10 recarregado 3 vezes mantém o endereço e o botão em 10/12/2026; clicar no cartão Em produção do painel de OS abre a lista com ?status=em_producao; /audit?p=3 recarregado continua na página 3; em /audit?action=DELETE, Limpar deixa o endereço em /audit; abrir uma coleção, recarregar e voltar: a coleção permanece e depois fecha. Comando: `rg --files-without-match 'useUrlFilters|useSearchParams' src/features/clients/pages/ClientsPage.tsx src/features/catalog/pages/CatalogPage.tsx src/features/mockup/pages/MockupNew.tsx src/features/mockup/pages/MockupTemplates.tsx src/features/mockup/pages/MockupHistory.tsx src/features/mockup/pages/MockupCompare.tsx src/features/magic-up/pages/MagicUpPrompts.tsx src/features/magic-up/pages/MagicUpFavorites.tsx src/features/magic-up/pages/MagicUpJobs.tsx src/features/video/pages/VideoNew.tsx src/features/video/pages/VideoInspiration.tsx src/features/video/pages/CharacterStudio.tsx src/features/video/pages/VideoHistory.tsx src/features/video/pages/VideoPhotodump.tsx src/features/dam/pages/DamCollectionsPage.tsx src/features/dam/pages/DamTrashPage.tsx src/features/integrations/pages/IntegrationsPage.tsx src/features/integrations/components/OsWebhookQueueTab.tsx src/features/integrations/components/IntegrationQueueTab.tsx | wc -l` devolve hoje `19` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E083
-- Status: [ ]
+- Status: [x]
 
 <a id="e136"></a>
 

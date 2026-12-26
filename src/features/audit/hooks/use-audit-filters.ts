@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import type { AuditAction } from "../hooks/use-audit-log";
 import type { AuditFilterState } from "../components/AuditFilters";
 
@@ -57,7 +57,21 @@ function writePersisted(p: PersistedFilters) {
 
 export function useAuditFilters() {
   const [params, setParams] = useSearchParams();
-  const [page, setPage] = useState(0);
+  const location = useLocation();
+  // Pagina no endereco: recarregar e o Voltar mantem a pagina
+  const page = Math.max(0, Number(params.get("p") ?? 1) - 1 || 0);
+  const setPage = (p: number) => {
+    setParams(
+      (atual) => {
+        const proximo = new URLSearchParams(atual);
+        if (p > 0) proximo.set("p", String(p + 1));
+        else proximo.delete("p");
+        return proximo;
+      },
+      { state: location.state },
+    );
+  };
+  const irParaPagina = (p: number) => setPage(p);
   const [pageSize, setPageSize] = useState<number>(() => {
     if (typeof window === "undefined") return DEFAULT_PAGE_SIZE;
     const stored = Number(localStorage.getItem(PAGE_SIZE_KEY));
@@ -70,7 +84,6 @@ export function useAuditFilters() {
     } catch {
       /* ignore */
     }
-    setPage(0);
   }, [pageSize]);
 
   // Initial hydrate from localStorage if URL is empty
@@ -126,7 +139,6 @@ export function useAuditFilters() {
     if (s.ipQuery) next.set("ip", s.ipQuery);
     if (s.userAgentQuery) next.set("ua", s.userAgentQuery);
     setParams(next, { replace: true });
-    setPage(0);
   };
 
   useEffect(() => {
@@ -168,5 +180,6 @@ export function useAuditFilters() {
     setPageSize,
     hasAnyFilter,
     pageSizeOptions: PAGE_SIZE_OPTIONS,
+    irParaPagina,
   };
 }

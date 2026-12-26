@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { format } from "date-fns";
 import {
   ListTodo,
@@ -19,8 +19,11 @@ import { StatCard } from "@/components/StatCard";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 type StatusFilter = "all" | MagicUpJob["status"];
+
+const FILTROS_DE_JOBS = { situacao: "all" };
 
 const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
   { value: "all", label: "Todos" },
@@ -77,7 +80,9 @@ const isFinal = (job: MagicUpJob) => ["done", "failed", "cancelled"].includes(jo
 
 const MagicUpJobs = () => {
   const { jobs, isLoading, isError, refetch, styleLabels, cancelJob } = useMagicUpJobs();
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_JOBS);
+  const statusFilter = (filtros.situacao || "all") as StatusFilter;
+  const setStatusFilter = (v: StatusFilter) => mudarFiltros({ situacao: v });
 
   const counts = useMemo(() => {
     const c: Record<MagicUpJob["status"], number> = {

@@ -54,8 +54,9 @@ export function parseServiceOrderListParams(params: URLSearchParams): ServiceOrd
 
   const fromRaw = params.get("from");
   const toRaw = params.get("to");
-  const fromDate = fromRaw ? new Date(fromRaw) : undefined;
-  const toDate = toRaw ? new Date(toRaw) : undefined;
+  // Sem a hora, o fuso local não recua a data em 1 dia
+  const fromDate = fromRaw ? new Date(`${fromRaw}T00:00:00`) : undefined;
+  const toDate = toRaw ? new Date(`${toRaw}T00:00:00`) : undefined;
 
   return {
     search: params.get("q") ?? "",

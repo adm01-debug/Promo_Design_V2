@@ -51,16 +51,21 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
 const empty: ClientInput = { name: "", company: "", email: "", phone: "", notes: "" };
 
+const FILTROS_DE_CLIENTES = { q: "" };
+
 const ClientsPage = () => {
   const { currentOrgId, can } = useOrganizations();
   const { clients, addClient, updateClient, deleteClient, isLoading, isError, refetch } =
     useClients(currentOrgId);
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_CLIENTES);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ClientInput>(empty);

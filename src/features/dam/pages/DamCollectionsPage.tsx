@@ -29,6 +29,7 @@ import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 export default function DamCollectionsPage() {
   const askConfirm = useConfirm();
@@ -51,7 +52,21 @@ export default function DamCollectionsPage() {
   const [createDesc, setCreateDesc] = useState("");
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [renameName, setRenameName] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Colecao aberta no endereco: recarregar mantem e o Voltar fecha
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedId = searchParams.get("colecao");
+  const setSelectedId = (id: string | null) => {
+    setSearchParams(
+      (atual) => {
+        const proximo = new URLSearchParams(atual);
+        if (id) proximo.set("colecao", id);
+        else proximo.delete("colecao");
+        return proximo;
+      },
+      { state: location.state },
+    );
+  };
   const [detail, setDetail] = useState<Asset | null>(null);
 
   const selected = items.find((c) => c.id === selectedId) ?? null;
@@ -144,7 +159,7 @@ export default function DamCollectionsPage() {
     <div className="p-6 space-y-6">
       <header className="flex items-center justify-between gap-4">
         <div>
-<PageTitle>
+          <PageTitle>
             <Folder className="w-6 h-6" />
             {selected ? selected.name : "Coleções"}
           </PageTitle>
