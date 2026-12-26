@@ -29,6 +29,7 @@ import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { Spinner } from "@/components/ui/spinner";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { PageTitle } from "../../../components/PageHeader";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 export default function DamCollectionsPage() {
   const askConfirm = useConfirm();
@@ -52,6 +53,7 @@ export default function DamCollectionsPage() {
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [renameName, setRenameName] = useState("");
   // Colecao aberta no endereco: recarregar mantem e o Voltar fecha
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedId = searchParams.get("colecao");
   const setSelectedId = (id: string | null) => {
