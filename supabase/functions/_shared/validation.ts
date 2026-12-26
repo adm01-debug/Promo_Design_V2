@@ -141,3 +141,53 @@ export function parseValue<T>(
   }
   return { ok: true, data: parsed.data };
 }
+
+/**
+ * As tres informacoes que TODA recusa de validacao carrega, qualquer que seja o
+ * nome das chaves no corpo: codigo, mensagem e lista de campos.
+ */
+export interface ReadContractError {
+  code: string;
+  message: string;
+  fields: ContractFieldError[];
+}
+
+/**
+ * Le o 422 de qualquer endpoint deste projeto com um leitor so. As tres formas
+ * em uso, todas com os MESMOS tres dados:
+ *
+ * 1. `{ error, code, message, fields }`      — as 12 functions deste modulo;
+ * 2. `{ success:false, error:{...}, code, message, fields }` — `external-db-bridge`
+ *    (envelope publicado preservado, trio repetido no topo);
+ * 3. `{ erro, codigo, mensagem, campos }`    — `eventos-inbox`, cujo validador e o
+ *    kit `promo-tarefas` (copia travada por hash, `.promo-tarefas.lock`): as
+ *    mesmas chaves em PT-BR, 1 para 1.
+ *
+ * Devolve null para corpo que nao e recusa de validacao.
+ */
+export function readContractError(body: unknown): ReadContractError | null {
+  if (!body || typeof body !== "object") return null;
+  const b = body as Record<string, unknown>;
+  const code = typeof b.code === "string" ? b.code : typeof b.codigo === "string" ? b.codigo : null;
+  if (!code) return null;
+  const message =
+    typeof b.message === "string" ? b.message : typeof b.mensagem === "string" ? b.mensagem : code;
+  const brutos = Array.isArray(b.fields) ? b.fields : Array.isArray(b.campos) ? b.campos : [];
+  const fields = brutos.flatMap((item): ContractFieldError[] => {
+    if (!item || typeof item !== "object") return [];
+    const f = item as Record<string, unknown>;
+    const field =
+      typeof f.field === "string" ? f.field : typeof f.campo === "string" ? f.campo : null;
+    if (!field) return [];
+    const codigoDoCampo =
+      typeof f.code === "string" ? f.code : typeof f.motivo === "string" ? f.motivo : "invalid";
+    const texto =
+      typeof f.message === "string"
+        ? f.message
+        : typeof f.mensagem === "string"
+          ? f.mensagem
+          : codigoDoCampo;
+    return [{ field, code: codigoDoCampo, message: texto }];
+  });
+  return { code, message, fields };
+}

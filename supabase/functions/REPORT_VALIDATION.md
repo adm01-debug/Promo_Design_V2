@@ -132,6 +132,32 @@ aqui. O 0.22.0 traz também o modo `PROMO_EVENTOS_ENVELOPE=transicao`, que é a
 descontinuação com compatibilidade retroativa do lado de entrada — ver a seção 2. Tudo fixado em `eventos-inbox-contrato_test.ts` (19 testes, na raiz de
 `supabase/functions/` porque a pasta da function é destino vendorizado).
 
+### Um leitor para as tres grafias
+
+O projeto tem tres GRAFIAS de corpo, mas um unico FORMATO: codigo, mensagem e
+lista de campos.
+
+| Grafia             | Onde                 | Corpo                                                                   |
+| ------------------ | -------------------- | ----------------------------------------------------------------------- |
+| ingles plano       | 12 functions         | `{ error, code, message, fields, requestId }`                           |
+| envelope do bridge | `external-db-bridge` | `{ success:false, error:{code,message,fields}, code, message, fields }` |
+| PT-BR              | `eventos-inbox`      | `{ erro, codigo, mensagem, campos }`                                    |
+
+Duas decisoes sustentam isso:
+
+- o `external-db-bridge` repete o trio no TOPO do corpo, ao lado do envelope
+  `{ success, error }` que ja esta publicado. E acrescimo: quem integra hoje
+  segue lendo `error.code`, e o teste fixa que os dois caminhos trazem o mesmo
+  valor;
+- o `eventos-inbox` usa as mesmas chaves em PT-BR porque quem valida la e o kit
+  travado por hash — nao se edita aqui, e trocar os nomes exigiria release do
+  kit e mexeria nos cinco sistemas que o usam.
+
+`readContractError(body)` em `_shared/validation.ts` le as tres e devolve
+`{ code, message, fields }`. O guarda 6 de `contratos_inventario_test.ts` prova
+isso com corpos reais dos proprios construtores de cada endpoint (deteccao
+comprovada quebrando o leitor de proposito).
+
 ## 4. Casos cobertos pelos testes de contrato
 
 Cada function tem `*_test.ts` (sufixo que o CI executa: `find supabase/functions -name "*_test.ts"`) com:

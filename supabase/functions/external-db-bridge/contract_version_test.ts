@@ -104,17 +104,18 @@ Deno.test("external-db-bridge: corpo que nao e JSON -> 400 com field body", () =
   ]);
 });
 
-Deno.test(
-  "external-db-bridge: corpo de erro tem exatamente success + error{code,message,fields}",
-  () => {
-    const { body } = rejectPayload({ table: "service_orders", params: {} });
-    assertEquals(Object.keys(body).sort(), ["error", "success"]);
-    if (body.success) throw new Error("esperava corpo de erro");
-    assertEquals(Object.keys(body.error).sort(), ["code", "fields", "message"]);
-    // O envelope publicado continua valido (teste antigo nao quebra).
-    assertEquals(BridgeResponseSchema.safeParse(body).success, true);
-  },
-);
+Deno.test("external-db-bridge: envelope publicado + o trio do formato unico no topo", () => {
+  const { body } = rejectPayload({ table: "service_orders", params: {} });
+  if (body.success) throw new Error("esperava corpo de erro");
+  // O envelope publicado NAO muda: mesmas chaves, mesmos valores.
+  assertEquals(Object.keys(body.error).sort(), ["code", "fields", "message"]);
+  assertEquals(BridgeResponseSchema.safeParse(body).success, true);
+  // E o mesmo trio aparece no topo, para o leitor unico do projeto.
+  assertEquals(Object.keys(body).sort(), ["code", "error", "fields", "message", "success"]);
+  assertEquals(body.code, body.error.code);
+  assertEquals(body.message, body.error.message);
+  assertEquals(body.fields, body.error.fields);
+});
 
 Deno.test("external-db-bridge: erro sem fields continua valido (401/404/500)", () => {
   assertEquals(

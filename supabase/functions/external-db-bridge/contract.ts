@@ -57,6 +57,13 @@ export const BridgeErrorSchema = z.object({
     // Opcional: respostas sem detalhe de campo (401/404/500) seguem validas.
     fields: z.array(BridgeFieldErrorSchema).optional(),
   }),
+  // Mesmos tres campos do formato unico de `_shared/validation.ts`, repetidos no
+  // topo do corpo para que UM leitor sirva as 13 edges de chave em ingles. O
+  // envelope `{ success, error }` acima nao muda: quem ja integra segue lendo
+  // `error.code`. So as recusas de validacao (422/400) trazem este trio.
+  code: z.enum(BRIDGE_ERROR_CODES).optional(),
+  message: z.string().optional(),
+  fields: z.array(BridgeFieldErrorSchema).optional(),
 });
 
 export const BridgeResponseSchema = z.discriminatedUnion("success", [
@@ -85,7 +92,13 @@ export function bridgeInvalidPayload(
 ): BridgeFailure {
   return {
     status: VALIDATION_STATUS,
-    body: { success: false, error: { code: "INVALID_PAYLOAD", message, fields: [...fields] } },
+    body: {
+      success: false,
+      error: { code: "INVALID_PAYLOAD", message, fields: [...fields] },
+      code: "INVALID_PAYLOAD",
+      message,
+      fields: [...fields],
+    },
   };
 }
 
@@ -100,6 +113,9 @@ export function bridgeInvalidJson(): BridgeFailure {
         message: "Body must be valid JSON",
         fields: [{ field: "body", code: "invalid_json", message: "Corpo nao e um JSON valido" }],
       },
+      code: "INVALID_PAYLOAD",
+      message: "Body must be valid JSON",
+      fields: [{ field: "body", code: "invalid_json", message: "Corpo nao e um JSON valido" }],
     },
   };
 }

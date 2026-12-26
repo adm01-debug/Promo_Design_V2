@@ -229,3 +229,57 @@ Deno.test("inventario: `SEM_PAYLOAD` so vale para excecao documentada", async ()
   }
   assertEquals(SEM_PAYLOAD.length <= 1, true, "lista SEM_PAYLOAD cresceu");
 });
+
+// ---------------------------------------------------------------------------
+// Guarda 6: UM leitor para o 422 de qualquer endpoint.
+//
+// O projeto tem tres GRAFIAS de corpo (ingles plano, envelope do bridge, PT-BR do
+// kit travado), mas um unico FORMATO: codigo, mensagem e lista de campos.
+// `readContractError` e o leitor; este teste prova que ele serve as tres, com
+// corpos reais produzidos pelos proprios construtores de cada endpoint.
+// ---------------------------------------------------------------------------
+
+Deno.test("inventario: readContractError le o 422 das tres grafias do projeto", async () => {
+  const { readContractError, contractError, VALIDATION_FAILED } =
+    await import("./_shared/validation.ts");
+  const { bridgeInvalidPayload } = await import("./external-db-bridge/contract.ts");
+
+  // 1. As 12 functions de `_shared/validation.ts`.
+  const padrao = contractError(
+    VALIDATION_FAILED,
+    "Dados invalidos em: prompt",
+    [{ field: "prompt", code: "too_small", message: "texto vazio" }],
+    "req-1",
+  );
+  const lidoPadrao = readContractError(padrao);
+  assertEquals(lidoPadrao?.code, VALIDATION_FAILED);
+  assertEquals(lidoPadrao?.fields, [
+    { field: "prompt", code: "too_small", message: "texto vazio" },
+  ]);
+
+  // 2. O `external-db-bridge`, com o envelope publicado intacto.
+  const bridge = bridgeInvalidPayload("Payload does not match the bridge contract", [
+    { field: "action", code: "invalid_enum_value", message: "acao desconhecida" },
+  ]).body as Record<string, unknown>;
+  const lidoBridge = readContractError(bridge);
+  assertEquals(lidoBridge?.code, "INVALID_PAYLOAD");
+  assertEquals(lidoBridge?.fields, [
+    { field: "action", code: "invalid_enum_value", message: "acao desconhecida" },
+  ]);
+  // O envelope de quem ja integra nao mudou.
+  assertEquals(bridge.success, false);
+  assertEquals((bridge.error as Record<string, unknown>).code, "INVALID_PAYLOAD");
+
+  // 3. O `eventos-inbox`: mesmas chaves em PT-BR, vindas do kit travado.
+  const { respostaDeValidacao } = await import("./_shared/promo-tarefas/validacao.ts");
+  const kit = await respostaDeValidacao("tipo_invalido", [
+    { campo: "tipo", motivo: "vazio" as const, mensagem: "valor vazio" },
+  ]).json();
+  const lidoKit = readContractError(kit);
+  assertEquals(lidoKit?.code, "tipo_invalido");
+  assertEquals(lidoKit?.fields, [{ field: "tipo", code: "vazio", message: "valor vazio" }]);
+
+  // Corpo que nao e recusa de validacao nao vira falso positivo.
+  assertEquals(readContractError({ ok: true, repetido: false }), null);
+  assertEquals(readContractError("nao-e-objeto"), null);
+});
