@@ -217,6 +217,7 @@ const VideoPhotodump = () => {
                         <button
                           key={product.id}
                           onClick={() => setSelectedProduct(product)}
+                          aria-pressed={selectedProduct?.id === product.id}
                           className="group flex flex-col rounded-lg border border-border hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left"
                         >
                           <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
@@ -333,6 +334,7 @@ const VideoPhotodump = () => {
                         <Button
                           key={scenario.id}
                           onClick={() => toggleScenario(scenario.id)}
+                          aria-pressed={isSelected}
                           className={`flex items-center gap-2 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                             isSelected
                               ? "border-primary bg-primary/10"

@@ -268,6 +268,7 @@ const VideoCinema = () => {
                 <button
                   key={p.id}
                   onClick={() => setSelectedProductIdx(i)}
+                  aria-pressed={selectedProductIdx === i}
                   className={`w-10 h-10 rounded-lg border-2 overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
                 >
                   <img
@@ -411,6 +412,7 @@ const VideoCinema = () => {
                   <button
                     key={setup.id}
                     onClick={() => setLighting(setup.id)}
+                    aria-pressed={lighting === setup.id}
                     className={`flex items-center gap-2 p-2 rounded-lg border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${lighting === setup.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
                   >
                     <span className="text-lg">{setup.emoji}</span>

@@ -244,6 +244,7 @@ const VideoMoodboard = () => {
                 <button
                   key={mood.value}
                   onClick={() => setSelectedMood(mood.value)}
+                  aria-pressed={selectedMood === mood.value}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     selectedMood === mood.value
                       ? "border-primary bg-primary/10 "
@@ -313,6 +314,7 @@ const VideoMoodboard = () => {
                   <Button
                     key={scene.id}
                     onClick={() => toggleScene(scene.id)}
+                    aria-pressed={isSelected}
                     className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                       isSelected
                         ? "border-primary bg-primary/10"
