@@ -49,15 +49,8 @@ export type {
   WatermarkConfig,
   MockupEditorContextValue as EditorRightPanelProps,
 } from "../context/mockup-editor-context";
-
-const BLEND_MODES: { id: BlendMode; label: string; desc: string }[] = [
-  { id: "normal", label: "Normal", desc: "Sem efeito" },
-  { id: "multiply", label: "Multiply", desc: "Escurece, ideal para tecidos" },
-  { id: "screen", label: "Screen", desc: "Clareia, ideal para fundos escuros" },
-  { id: "overlay", label: "Overlay", desc: "Contraste, realça texturas" },
-  { id: "darken", label: "Darken", desc: "Mantém tons escuros" },
-  { id: "color-burn", label: "Color Burn", desc: "Saturação intensa" },
-];
+import { BLEND_MODES } from "../hooks/use-mockup-editor-types";
+export { BLEND_MODES };
 
 const EditorRightPanel = () => {
   const [damPickerOpen, setDamPickerOpen] = useState(false);
@@ -555,7 +548,7 @@ const EditorRightPanel = () => {
           Aparência
         </h2>
         <div className="space-y-3">
-          <FormField id="editor-blend-mode" label="Blend Mode">
+          <FormField id="editor-blend-mode" label="Modo de mistura">
             <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
                 <Button

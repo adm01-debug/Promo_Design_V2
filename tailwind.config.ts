@@ -151,8 +151,7 @@ export default {
         },
       },
       backgroundImage: {
-        "hover-veil":
-          "linear-gradient(hsl(0 0% 0% / 0.08), hsl(0 0% 0% / 0.08))",
+        "hover-veil": "linear-gradient(hsl(0 0% 0% / 0.08), hsl(0 0% 0% / 0.08))",
       },
       textColor: {
         primary: { DEFAULT: "hsl(var(--primary-text))" },

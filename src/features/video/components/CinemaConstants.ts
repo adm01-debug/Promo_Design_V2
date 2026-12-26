@@ -85,13 +85,20 @@ export const GRADING_PRESETS: GradingPreset[] = [
   },
 ];
 
-export type LightingSetup = { id: string; label: string; emoji: string; desc: string };
+export type LightingSetup = {
+  id: string;
+  label: string;
+  /** Nome em português usado na tela; `label` vai para o prompt em inglês. */
+  nome?: string;
+  emoji: string;
+  desc: string;
+};
 
 export const LIGHTING_SETUPS: LightingSetup[] = [
-  { id: "three-point", label: "Three-Point", emoji: "💡", desc: "Key, fill e backlight clássico" },
+  { id: "three-point", label: "Three-Point", nome: "Três pontos", emoji: "💡", desc: "Key, fill e backlight clássico" },
   { id: "rembrandt", label: "Rembrandt", emoji: "🎨", desc: "Triângulo de luz na bochecha" },
   { id: "silhouette", label: "Silhueta", emoji: "🌑", desc: "Backlight forte, sujeito escuro" },
-  { id: "rim", label: "Rim Light", emoji: "✨", desc: "Contorno brilhante nas bordas" },
+  { id: "rim", label: "Rim Light", nome: "Contraluz", emoji: "✨", desc: "Contorno brilhante nas bordas" },
   { id: "natural", label: "Luz Natural", emoji: "☀️", desc: "Janela lateral, suave e difusa" },
   { id: "dramatic", label: "Dramática", emoji: "🔦", desc: "Alto contraste, sombras pesadas" },
 ];

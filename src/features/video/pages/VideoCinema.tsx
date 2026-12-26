@@ -160,12 +160,12 @@ const VideoCinema = () => {
           <Film className="w-4 h-4 text-primary" />
           <PageTitle>Cinema Mode</PageTitle>
           <span className="text-muted-foreground bg-muted lg:px-2 lg:.5 leading-[14px] lg:leading-4 rounded border border-border">
-            Color Grading & Iluminação
+            Correção de cor e iluminação
           </span>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" className="text-xs gap-1" onClick={resetAll}>
-            <RotateCcw className="w-4 h-4 shrink-0" /> Reset
+            <RotateCcw className="w-4 h-4 shrink-0" /> Restaurar ajustes
           </Button>
           <Button variant="outline" size="sm" className="text-xs gap-2" onClick={handleExportFrame}>
             <Download className="w-4.5 h-4.5" /> Exportar
@@ -296,7 +296,7 @@ const VideoCinema = () => {
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4.5 h-4.5 text-primary" />
                 <h2 className="text-caption text-muted-foreground uppercase tracking-wider">
-                  Color Grading
+                  Correção de cor
                 </h2>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -461,12 +461,12 @@ const VideoCinema = () => {
                 </label>
                 <label className="flex items-center justify-between p-2 rounded-lg border border-border cursor-pointer hover:border-primary/40 transition-colors">
                   <div>
-                    <span className="text-xs font-semibold text-foreground">Film Grain</span>
+                    <span className="text-xs font-semibold text-foreground">Granulado</span>
                     <span className="text-caption text-muted-foreground block">
                       Textura analógica sutil
                     </span>
                   </div>
-                  <Switch checked={grain} onCheckedChange={setGrain} aria-label="Film Grain" />
+                  <Switch checked={grain} onCheckedChange={setGrain} aria-label="Granulado" />
                 </label>
               </div>
             </section>

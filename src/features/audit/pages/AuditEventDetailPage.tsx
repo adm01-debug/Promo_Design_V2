@@ -18,6 +18,7 @@ import { type AuditAction, useAuditEvent, useAuditRecordHistory } from "../hooks
 import { AuditDiffView } from "../components/AuditDiffView";
 import { cn } from "@/lib/utils";
 import { PageTitle } from "../../../components/PageHeader";
+import { actionLabel, tableLabel } from "../lib/audit-labels";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -195,10 +196,12 @@ const AuditEventDetailPage = () => {
             <PageTitle>
               <ScrollText className="w-5 h-5" />
               <span>Evento de auditoria</span>
-              <Badge variant={ACTION_VARIANT[event.action]} role="status">
-                {event.action}
+              <Badge variant={ACTION_VARIANT[event.action]} role="status" title={event.action}>
+                {actionLabel(event.action)}
               </Badge>
-              <span className="font-mono text-base text-muted-foreground">{event.table_name}</span>
+              <span className="text-base text-muted-foreground" title={event.table_name}>
+                {tableLabel(event.table_name)}
+              </span>
             </PageTitle>
             <p className="text-sm text-muted-foreground mt-1">
               {format(new Date(event.created_at), "dd/MM/yyyy HH:mm:ss")}{" "}
@@ -219,7 +222,7 @@ const AuditEventDetailPage = () => {
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <MetaRow label="ID do evento" value={event.id} mono copyable />
           <div className="flex flex-col gap-1 min-w-0">
-            <span className="text-xs uppercase tracking-wide text-muted-foreground">Record ID</span>
+            <span className="text-xs uppercase tracking-wide text-muted-foreground">ID do registro</span>
             <div className="flex items-center gap-2 flex-wrap min-w-0">
               <span className="font-mono text-xs break-all">{event.record_id ?? "—"}</span>
               {event.record_id && (
@@ -228,7 +231,7 @@ const AuditEventDetailPage = () => {
                     size="icon-sm"
                     variant="ghost"
                     className="shrink-0"
-                    aria-label="Copiar record id"
+                    aria-label="Copiar ID do registro"
                     onClick={() =>
                       event.record_id && navigator.clipboard.writeText(event.record_id)
                     }
@@ -245,11 +248,11 @@ const AuditEventDetailPage = () => {
               )}
             </div>
           </div>
-          <MetaRow label="Tabela" value={event.table_name} mono />
+          <MetaRow label="Tabela" value={tableLabel(event.table_name)} />
           <MetaRow label="Usuário" value={`${userLabel} — ${event.user_id}`} mono truncate />
           <MetaRow label="Organização" value={event.organization_id} mono copyable />
-          <MetaRow label="IP address" value={event.ip_address} mono />
-          <MetaRow label="User agent" value={event.user_agent} truncate />
+          <MetaRow label="Endereço IP" value={event.ip_address} mono />
+          <MetaRow label="Navegador" value={event.user_agent} truncate />
           <MetaRow
             label="Data/hora (ISO)"
             value={new Date(event.created_at).toISOString()}
@@ -261,7 +264,7 @@ const AuditEventDetailPage = () => {
 
       <Card>
         <CardHeader className="pb-3 flex-row items-center justify-between space-y-0">
-          <CardTitle>Diff visual</CardTitle>
+          <CardTitle>O que mudou</CardTitle>
           {event.action === "UPDATE" && (
             <div className="flex items-center gap-2">
               <Switch id="only-changed" checked={onlyChanged} onCheckedChange={setOnlyChanged} />
@@ -318,8 +321,12 @@ const AuditEventDetailPage = () => {
                         )}
                         aria-current={isCurrent ? "page" : undefined}
                       >
-                        <Badge variant={ACTION_VARIANT[h.action]} className="shrink-0">
-                          {h.action}
+                        <Badge
+                          variant={ACTION_VARIANT[h.action]}
+                          className="shrink-0"
+                          title={h.action}
+                        >
+                          {actionLabel(h.action)}
                         </Badge>
                         <span className="text-sm tabular-nums">
                           {format(new Date(h.created_at), "dd/MM/yyyy HH:mm:ss")}

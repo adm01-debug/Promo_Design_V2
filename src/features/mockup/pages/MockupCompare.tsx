@@ -24,6 +24,8 @@ import {
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
 import { useUrlFilters } from "@/hooks/use-url-filters";
+import { PERSPECTIVE_PRESETS } from "../lib/canvas-utils";
+import { blendModeLabel } from "../hooks/use-mockup-editor-types";
 
 const CANVAS_SIZE = 500;
 
@@ -49,13 +51,18 @@ const MockupCompare = () => {
     [drafts, leftId, rightId],
   );
 
+  const escala = (v: unknown) =>
+    typeof v === "number" ? `${Math.round(v * 100)}%` : v ? `${Math.round(Number(v) * 100)}%` : "—";
+  const surfaceLabel = (v: unknown) =>
+    PERSPECTIVE_PRESETS.find((p) => p.id === v)?.label ?? String(v ?? "—");
+
   const diffRows = useMemo(() => {
     if (!left || !right) return [];
     const fields: { label: string; key: string; fmt?: (v: unknown) => string }[] = [
       { label: "Produto", key: "productName", fmt: (v) => String(v ?? "—") },
       { label: "SKU", key: "productSku", fmt: (v) => String(v ?? "—") },
-      { label: "Superfície", key: "surfaceType", fmt: (v) => String(v ?? "—") },
-      { label: "Modo de mistura", key: "blendMode", fmt: (v) => String(v ?? "—") },
+      { label: "Superfície", key: "surfaceType", fmt: (v) => surfaceLabel(v) },
+      { label: "Modo de mistura", key: "blendMode", fmt: (v) => blendModeLabel(v) },
       { label: "Opacidade do logo", key: "logoOpacity", fmt: (v) => `${v ?? "—"}%` },
       { label: "Sombra", key: "shadowEnabled", fmt: (v) => (v ? "Ligada" : "Desligada") },
       { label: "Intensidade da sombra", key: "shadowIntensity", fmt: (v) => String(v ?? "—") },
@@ -82,8 +89,8 @@ const MockupCompare = () => {
       },
       {
         label: "Escala",
-        left: String(lP?.scale ?? "—"),
-        right: String(rP?.scale ?? "—"),
+        left: escala(lP?.scale),
+        right: escala(rP?.scale),
         changed: (lP?.scale ?? "") !== (rP?.scale ?? ""),
       },
     ];

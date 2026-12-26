@@ -34,7 +34,7 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
       <div className="flex min-w-0 items-center gap-2">
         <Link
           to="/"
-          className="hover:text-foreground transition-colors"
+          className="inline-flex min-h-6 items-center coarse:min-h-11 hover:text-foreground transition-colors"
           aria-label="Ir para o Dashboard"
         >
           <Home className="w-4.5 h-4.5" aria-hidden="true" />
@@ -47,7 +47,10 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
             <span key={`${i}-${item.rotulo}`} className="flex min-w-0 items-center gap-2">
               <ChevronRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
               {item.to && !isLast ? (
-                <Link to={item.to} className="truncate hover:text-foreground transition-colors">
+                <Link
+                  to={item.to}
+                  className="inline-flex min-h-6 items-center coarse:min-h-11 truncate hover:text-foreground transition-colors"
+                >
                   {item.rotulo}
                 </Link>
               ) : (

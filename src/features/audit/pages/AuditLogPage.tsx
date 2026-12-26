@@ -49,6 +49,7 @@ import { useAuditExport } from "../hooks/use-audit-export";
 import { Spinner } from "@/components/ui/spinner";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
+import { actionLabel, tableLabel } from "../lib/audit-labels";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -380,9 +381,13 @@ const AuditLogPage = () => {
                       </TableCell>
                       <TableCell className="font-mono text-xs">{userLabel(e.user_id)}</TableCell>
                       <TableCell>
-                        <Badge variant={ACTION_VARIANT[e.action]}>{e.action}</Badge>
+                        <Badge variant={ACTION_VARIANT[e.action]} title={e.action}>
+                          {actionLabel(e.action)}
+                        </Badge>
                       </TableCell>
-                      <TableCell className="font-mono text-xs">{e.table_name}</TableCell>
+                      <TableCell className="text-xs" title={e.table_name}>
+                        {tableLabel(e.table_name)}
+                      </TableCell>
                       <TableCell>
                         {e.record_id ? (
                           <Button
@@ -390,7 +395,7 @@ const AuditLogPage = () => {
                             size="xs"
                             aria-label="Copiar ID do registro"
                             onClick={() => e.record_id && copyId(e.record_id)}
-                            className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                            className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex min-h-6 items-center gap-1 coarse:min-h-11"
                             title="Copiar ID"
                           >
                             {e.record_id.slice(0, 8)}… <Copy className="h-4 w-4 shrink-0" />
