@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Plus, Trash2, Copy, Camera, Palette, Heart, Video } from "lucide-react";
+import { User, Plus, Copy, Camera, Palette, Heart, Video } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -16,7 +16,6 @@ import {
   buildCharacterDescription,
 } from "@/features/video/lib/selected-character";
 import { SearchField } from "@/components/SearchField";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { Skeleton } from "@/components/ui/skeleton";
 import ErrorState from "@/components/ErrorState";
@@ -68,7 +67,6 @@ const CharacterStudio = () => {
     isError: charactersError,
     refetch: refetchCharacters,
     add: addCharacter,
-    remove: removeCharacter,
     toggleFavorite,
   } = useCharacterProfiles();
   const [selectedChar, setSelectedChar] = useState<CharacterProfile | null>(null);
@@ -76,8 +74,6 @@ const CharacterStudio = () => {
   const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_PERSONAGENS);
   const searchTerm = filtros.q;
   const setSearchTerm = (v: string) => mudarFiltros({ q: v });
-  const [aExcluir, setAExcluir] = useState<string | null>(null);
-  const personagemAlvo = characters.find((c) => c.id === aExcluir);
   const [newName, setNewName] = useState("");
   const [newStyle, setNewStyle] = useState("professional");
   const [newTraits, setNewTraits] = useState<string[]>([]);
@@ -139,11 +135,6 @@ const CharacterStudio = () => {
   const atual = isCreating
     ? null
     : (characters.find((c) => c.id === selectedChar?.id) ?? filteredChars[0] ?? null);
-  const deleteChar = (id: string) => {
-    removeCharacter(id);
-    if (selectedChar?.id === id) setSelectedChar(null);
-    toast.success("Personagem removido");
-  };
   const generatePrompt = (char: CharacterProfile) => buildCharacterDescription(char);
 
   const handleCreate = () => {
@@ -174,24 +165,6 @@ const CharacterStudio = () => {
 
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
-      <ConfirmDialog
-        open={!!aExcluir}
-        onOpenChange={(aberto) => {
-          if (!aberto) setAExcluir(null);
-        }}
-        title={
-          personagemAlvo
-            ? `Excluir o personagem "${personagemAlvo.name}"?`
-            : "Excluir o personagem?"
-        }
-        description="Não dá para desfazer."
-        confirmLabel="Excluir"
-        variant="destructive"
-        onConfirm={() => {
-          if (aExcluir) deleteChar(aExcluir);
-          setAExcluir(null);
-        }}
-      />
       <div className="h-12 bg-card border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
           <User className="w-5 h-5 text-primary" />
@@ -354,16 +327,6 @@ const CharacterStudio = () => {
                       }}
                     >
                       <Copy className="w-4.5 h-4.5" /> Prompt
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      className="text-destructive gap-1"
-                      onClick={() => setAExcluir(atual.id)}
-                      aria-label="Excluir personagem"
-                      title="Excluir personagem"
-                    >
-                      <Trash2 className="w-4.5 h-4.5" />
                     </Button>
                   </div>
                 </div>

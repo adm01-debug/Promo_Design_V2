@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Trash2 } from "lucide-react";
+import { Video, Clock, Download, Eye, Play, TrendingUp, Film, Archive } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -26,7 +26,7 @@ const VideoHistory = () => {
   const search = filtros.q;
   const setSearch = (v: string) => mudarFiltros({ q: v });
   const [aExcluir, setAExcluir] = useState<string | null>(null);
-  const { videos, isLoading, isError, refetch, deleteVideo } = useVideos({ search });
+  const { videos, isLoading, isError, refetch, archiveVideo } = useVideos({ search });
 
   // videos.video_url pode ser um caminho no bucket privado: resolve sob demanda
   // em vez de a cada render, porque a assinatura é uma chamada de rede.
@@ -71,13 +71,12 @@ const VideoHistory = () => {
         onOpenChange={(aberto) => {
           if (!aberto) setAExcluir(null);
         }}
-        title={videoExcluir ? `Excluir o vídeo "${videoExcluir.name}"?` : "Excluir o vídeo?"}
-        description="Não dá para desfazer."
-        confirmLabel="Excluir"
-        variant="destructive"
-        loading={deleteVideo.isPending}
+        title={videoExcluir ? `Arquivar o vídeo "${videoExcluir.name}"?` : "Arquivar o vídeo?"}
+        description="Ele sai do histórico e continua guardado na organização."
+        confirmLabel="Arquivar"
+        loading={archiveVideo.isPending}
         onConfirm={() => {
-          if (aExcluir) deleteVideo.mutate(aExcluir, { onSuccess: () => setAExcluir(null) });
+          if (aExcluir) archiveVideo.mutate(aExcluir, { onSuccess: () => setAExcluir(null) });
         }}
       />
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
@@ -253,10 +252,10 @@ const VideoHistory = () => {
                     variant="ghost"
                     size="icon-sm"
                     onClick={() => setAExcluir(video.id)}
-                    aria-label={`Apagar ${video.name}`}
-                    className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-2 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-destructive group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
+                    aria-label={`Arquivar ${video.name}`}
+                    className="absolute top-2 right-2 z-10 rounded-lg bg-black/20 p-2 text-white opacity-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-accent group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:bg-black/60 [@media(hover:none)]:opacity-100"
                   >
-                    <Trash2 className="w-4.5 h-4.5" />
+                    <Archive className="w-4.5 h-4.5" />
                   </Button>
                 </div>
                 <div className="p-4">
