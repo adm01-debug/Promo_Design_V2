@@ -158,7 +158,7 @@ const VideoPhotodump = () => {
         )}
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         <AnimatePresence mode="wait">
           {!selectedProduct ? (
             <motion.div
@@ -218,7 +218,7 @@ const VideoPhotodump = () => {
                   )
                 ) : (
                   <>
-                    <div className="grid grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                       {products.map((product) => (
                         <button
                           key={product.id}
@@ -289,10 +289,10 @@ const VideoPhotodump = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex-1 flex overflow-hidden"
+              className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden"
             >
               {/* Left: Config */}
-              <div className="w-[360px] border-r border-border overflow-y-auto p-4 space-y-6 shrink-0">
+              <div className="w-full space-y-6 border-b border-border p-4 shrink-0 md:w-[360px] md:overflow-y-auto md:border-b-0 md:border-r">
                 {/* Selected Product */}
                 <div className="flex items-center gap-3 p-3 rounded-xl bg-surface-2 border border-border">
                   <div className="w-14 h-14 rounded-lg bg-surface-1 border border-border flex items-center justify-center p-1 shrink-0">
@@ -387,7 +387,7 @@ const VideoPhotodump = () => {
               </div>
 
               {/* Right: Grid */}
-              <div className="flex-1 overflow-auto p-4 bg-surface-1">
+              <div className="flex-none overflow-auto p-4 bg-surface-1 md:flex-1">
                 {generatedImages.length > 0 ? (
                   <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                     {generatedImages.map((img, i) => {

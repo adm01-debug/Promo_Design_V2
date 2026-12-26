@@ -165,7 +165,7 @@ const MagicUpGenerate = () => {
         <PageTitle>Gerar Imagem</PageTitle>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         <MagicUpLeftPanel
           selectedProduct={selectedProduct}
           setSelectedProduct={selecionarProduto}
@@ -184,7 +184,7 @@ const MagicUpGenerate = () => {
           }))}
         />
 
-        <div className="flex-1 flex flex-col">
+        <div className="flex-none md:flex-1 min-w-0 flex flex-col">
           {/* Prompt input */}
           <div className="p-4 border-b border-border">
             <div className="flex gap-3">

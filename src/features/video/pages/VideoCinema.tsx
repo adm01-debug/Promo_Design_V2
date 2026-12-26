@@ -193,9 +193,9 @@ const VideoCinema = () => {
         </div>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         {/* Preview */}
-        <div className="flex-1 bg-black flex items-center justify-center relative overflow-hidden isolate">
+        <div className="flex-none min-h-[240px] bg-black flex items-center justify-center relative overflow-hidden isolate md:flex-1">
           <div className="relative w-full max-w-[calc((100dvh-14rem)*1.778)] aspect-video mx-auto">
             <div className="absolute inset-0 rounded-sm overflow-hidden" style={filterStyle}>
               <div
@@ -290,7 +290,7 @@ const VideoCinema = () => {
         </div>
 
         {/* Right Panel */}
-        <div className="w-[340px] border-l border-border overflow-y-auto shrink-0 bg-card">
+        <div className="w-full border-t border-border overflow-y-auto shrink-0 bg-card md:w-[340px] md:border-l md:border-t-0">
           <div className="p-4 space-y-6">
             <section>
               <div className="flex items-center gap-2 mb-3">
