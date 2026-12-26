@@ -211,7 +211,11 @@ export async function generateBatchPdf(
   filters: BatchPdfFilters,
   logoDataUrl?: string,
   onProgress?: BatchPdfProgressCallback,
+  signal?: AbortSignal,
 ): Promise<jsPDF> {
+  const abortar = () => {
+    if (signal?.aborted) throw new DOMException("PDF cancelado", "AbortError");
+  };
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
   onProgress?.({ stage: "Montando capa", current: 0, total: orders.length, percent: 2 });
@@ -220,6 +224,7 @@ export async function generateBatchPdf(
 
   const total = orders.length;
   for (let i = 0; i < total; i++) {
+    abortar();
     const order = orders[i];
     const basePercent = 5 + (i / Math.max(1, total)) * 90;
     onProgress?.({
@@ -247,6 +252,7 @@ export async function generateBatchPdf(
   // Footer em todas as páginas
   const totalPages = doc.getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
+    abortar();
     doc.setPage(i);
     drawFooter(doc, i, totalPages);
   }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useClients, type Client, type ClientInput } from "../hooks/use-clients";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -80,12 +80,24 @@ const ClientsPage = () => {
   const [summaryProgress, setSummaryProgress] = useState<PdfProgress | null>(null);
   const [summaryTitle, setSummaryTitle] = useState<string>("");
   const [contactsClient, setContactsClient] = useState<Client | null>(null);
+  // Cancelamento do PDF: o overlay fecha na hora; o laço para no próximo passo.
+  const summaryAbortRef = useRef<AbortController | null>(null);
+
+  const cancelSummary = () => {
+    summaryAbortRef.current?.abort();
+    summaryAbortRef.current = null;
+    setGeneratingSummary(false);
+    setSummaryProgress(null);
+    toast.info("Resumo cancelado");
+  };
 
   const handleGenerateSummary = async () => {
     if (!summaryClient) return;
     const clientName = summaryClient.name;
     setGeneratingSummary(true);
     setSummaryTitle(`Gerando resumo — ${clientName}`);
+    const controller = new AbortController();
+    summaryAbortRef.current = controller;
     setSummaryProgress({ stage: "Buscando OSs", current: 0, total: 0, percent: 0 });
     // Fechar o diálogo de seleção de período — overlay assume o controle visual
     setSummaryClient(null);
@@ -132,6 +144,7 @@ const ClientsPage = () => {
         summaryPeriod,
         logo,
         (p) => setSummaryProgress(p),
+        controller.signal,
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
@@ -139,8 +152,9 @@ const ClientsPage = () => {
         description: `${orders.length} ${orders.length === 1 ? "OS incluída" : "OS incluídas"}.`,
       });
     } catch (err) {
-      toast.error(mensagemErro(err, "salvar o cliente"));
+      if (!controller.signal.aborted) toast.error(mensagemErro(err, "salvar o cliente"));
     } finally {
+      if (summaryAbortRef.current === controller) summaryAbortRef.current = null;
       setGeneratingSummary(false);
       setSummaryProgress(null);
     }
@@ -488,6 +502,7 @@ const ClientsPage = () => {
         open={!!summaryProgress}
         title={summaryTitle}
         progress={summaryProgress}
+        onCancel={generatingSummary ? cancelSummary : undefined}
       />
     </PageContainer>
   );
