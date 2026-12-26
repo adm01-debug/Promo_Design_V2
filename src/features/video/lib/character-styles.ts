@@ -6,17 +6,16 @@
 export interface CharacterStyle {
   id: string;
   label: string;
-  emoji: string;
   desc: string;
 }
 
 export const CHARACTER_STYLES: CharacterStyle[] = [
-  { id: "professional", label: "Profissional", emoji: "👔", desc: "Terno, blazer, roupas formais" },
-  { id: "casual", label: "Casual", emoji: "👕", desc: "Camiseta, jeans, confortável" },
-  { id: "sporty", label: "Esportivo", emoji: "🏃", desc: "Roupas fitness, ativas" },
-  { id: "elegant", label: "Elegante", emoji: "👗", desc: "Vestido, tailleur, sofisticado" },
-  { id: "streetwear", label: "Streetwear", emoji: "🧢", desc: "Urbano, moderno, despojado" },
-  { id: "corporate", label: "Corporativo", emoji: "💼", desc: "Uniforme empresarial, crachá" },
+  { id: "professional", label: "Profissional", desc: "Terno, blazer, roupas formais" },
+  { id: "casual", label: "Casual", desc: "Camiseta, jeans, confortável" },
+  { id: "sporty", label: "Esportivo", desc: "Roupas fitness, ativas" },
+  { id: "elegant", label: "Elegante", desc: "Vestido, tailleur, sofisticado" },
+  { id: "streetwear", label: "Streetwear", desc: "Urbano, moderno, despojado" },
+  { id: "corporate", label: "Corporativo", desc: "Uniforme empresarial, crachá" },
 ];
 
 export function findCharacterStyle(id: string | null | undefined): CharacterStyle | null {

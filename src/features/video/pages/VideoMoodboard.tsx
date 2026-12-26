@@ -491,13 +491,7 @@ const VideoMoodboard = () => {
                   <span className="text-caption text-muted-foreground uppercase">Cenários</span>
                   {selectedScenes.length > 0 ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <div className="flex gap-1">
-                        {selectedScenes.map((s) => {
-                          const scene = REFERENCE_SCENES.find((r) => r.id === s);
-                          return <span key={s} className="text-lg"></span>;
-                        })}
-                      </div>
-                      <span className="text-caption text-muted-foreground">
+                      <span className="block text-caption text-muted-foreground">
                         {selectedScenes.length} cenário{selectedScenes.length > 1 ? "s" : ""}
                       </span>
                     </div>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { FilterChip } from "@/components/FilterChip";
@@ -21,7 +21,7 @@ interface CharacterCreatorProps {
   setConsistency: (n: number) => void;
   onCancel: () => void;
   onCreate: () => void;
-  styles: { id: string; label: string; emoji: string; desc: string }[];
+  styles: { id: string; label: string; desc: string }[];
   traitOptions: string[];
   outfitOptions: string[];
   poseOptions: string[];
@@ -99,7 +99,9 @@ const CharacterCreator = ({
             onClick={() => setNewStyle(style.id)}
             className={`rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
           >
-            <div className="text-2xl mb-1">{style.emoji}</div>
+            <div className="text-muted-foreground mb-1">
+              <UserRound aria-hidden className="h-6 w-6" />
+            </div>
             <div className="text-xs font-semibold text-foreground">{style.label}</div>
             <div className="text-caption text-muted-foreground">{style.desc}</div>
           </Button>
