@@ -305,7 +305,10 @@ export function AssetAuditTrail({ asset }: Props) {
             </ToggleGroup>
             <div className="flex flex-wrap items-center gap-2">
               <Select value={userFilter} onValueChange={setUserFilter}>
-                <SelectTrigger className="h-9 px-2 w-auto min-w-[140px]">
+                <SelectTrigger
+                  className="h-9 px-2 w-auto min-w-[140px]"
+                  aria-label="Filtrar por usuário"
+                >
                   <SelectValue placeholder="Usuário" />
                 </SelectTrigger>
                 <SelectContent>

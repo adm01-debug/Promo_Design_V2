@@ -182,6 +182,7 @@ const CharacterCreator = ({
         <span className="text-caption text-primary">{consistency}%</span>
       </div>
       <Slider
+        aria-label="Consistência do personagem"
         aria-labelledby="personagem-consist-ncia-do-personag"
         value={[consistency]}
         onValueChange={([v]) => setConsistency(v)}

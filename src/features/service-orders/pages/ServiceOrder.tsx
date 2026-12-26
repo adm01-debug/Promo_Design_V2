@@ -528,9 +528,7 @@ const ServiceOrder = () => {
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Button>
-<PageTitle>
-            Ordem de Serviço
-          </PageTitle>
+          <PageTitle>Ordem de Serviço</PageTitle>
         </div>
         <PageContainer variant="leitura">
           {isLoading || isFetching ? (
@@ -919,6 +917,8 @@ const ServiceOrder = () => {
             <section className="bg-card rounded-xl border border-border p-6">
               <SectionTitle icon={MessageSquare} title="Observações Técnicas" />
               <Textarea
+                id="os-observacoes"
+                aria-label="Observações"
                 placeholder="Informações adicionais sobre acabamento, embalagem, tratamento de cores, cuidados especiais..."
                 rows={4}
                 value={form.observations}

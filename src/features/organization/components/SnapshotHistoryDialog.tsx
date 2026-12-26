@@ -204,6 +204,7 @@ export function SnapshotHistoryDialog() {
               De
             </Label>
             <Input
+              aria-label="Data inicial"
               type="date"
               value={fromDate}
               onChange={(e) => {
@@ -222,6 +223,7 @@ export function SnapshotHistoryDialog() {
               Até
             </Label>
             <Input
+              aria-label="Data final"
               type="date"
               value={toDate}
               onChange={(e) => {

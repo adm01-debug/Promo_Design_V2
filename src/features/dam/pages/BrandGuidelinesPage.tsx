@@ -656,6 +656,7 @@ export default function BrandGuidelinesPage() {
                 <div className="grid grid-cols-12 gap-2 items-center">
                   <Input
                     className="col-span-4"
+                    aria-label={`Nome da fonte ${i + 1}`}
                     placeholder="Nome (ex: Playfair Display)"
                     value={f.name}
                     disabled={!editable}
@@ -667,6 +668,7 @@ export default function BrandGuidelinesPage() {
                   />
                   <Input
                     className="col-span-3"
+                    aria-label={`Uso da fonte ${i + 1}`}
                     placeholder="Uso (ex: Títulos)"
                     value={f.usage ?? ""}
                     disabled={!editable}
@@ -678,6 +680,7 @@ export default function BrandGuidelinesPage() {
                   />
                   <Input
                     className="col-span-4"
+                    aria-label={`Link da fonte ${i + 1}`}
                     placeholder="Fonte/link"
                     value={f.source ?? ""}
                     disabled={!editable}
@@ -731,6 +734,7 @@ export default function BrandGuidelinesPage() {
                 </CollapsibleTrigger>
                 <CollapsibleContent className="space-y-2 pt-2">
                   <Textarea
+                    aria-label="O que fazer com a marca"
                     value={doRules}
                     onChange={(e) => setDoRules(e.target.value)}
                     rows={6}
@@ -765,6 +769,7 @@ export default function BrandGuidelinesPage() {
                 </CollapsibleTrigger>
                 <CollapsibleContent className="space-y-2 pt-2">
                   <Textarea
+                    aria-label="O que evitar com a marca"
                     value={dontRules}
                     onChange={(e) => setDontRules(e.target.value)}
                     rows={6}

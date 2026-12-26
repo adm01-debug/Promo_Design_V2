@@ -345,9 +345,7 @@ const ServiceOrderList = () => {
       <div className="lg:sticky lg:top-0 z-sticky bg-card/80 backdrop-blur-xl border-b border-border px-4 md:px-6 py-2">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <div>
-<PageTitle>
-              Ordens de Serviço
-            </PageTitle>
+            <PageTitle>Ordens de Serviço</PageTitle>
             <p className="text-xs text-muted-foreground">
               {isLoading || loadingTotal
                 ? "Carregando ordens…"
@@ -416,8 +414,9 @@ const ServiceOrderList = () => {
             <div className="relative">
               <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
               <Input
+                id="lista-produto"
                 value={productQuery}
-                onChange={(e) => (handleProductChange(e.target.value))}
+                onChange={(e) => handleProductChange(e.target.value)}
                 placeholder="Nome ou SKU…"
                 className="h-9 w-full pl-7 lg:w-[200px]"
               />
@@ -592,7 +591,10 @@ const ServiceOrderList = () => {
                               className="flex min-w-0 items-center gap-2"
                               title={order.productName || "Sem produto"}
                             >
-                              <Package className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                              <Package
+                                className="h-4 w-4 shrink-0 text-muted-foreground"
+                                aria-hidden="true"
+                              />
                               <span className="truncate text-sm text-foreground">
                                 {order.productName || "Sem produto"}
                               </span>
@@ -602,7 +604,10 @@ const ServiceOrderList = () => {
                                 className="flex min-w-0 items-center gap-2"
                                 title={`${order.clientName}${order.clientCompany ? ` • ${order.clientCompany}` : ""}`}
                               >
-                                <FileText className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                                <FileText
+                                  className="h-4 w-4 shrink-0 text-muted-foreground"
+                                  aria-hidden="true"
+                                />
                                 <span className="truncate text-sm text-muted-foreground">
                                   {order.clientName}
                                   {order.clientCompany && ` • ${order.clientCompany}`}
@@ -757,9 +762,7 @@ const ServiceOrderList = () => {
             <AlertDialogCancel>Voltar</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
-              onClick={() =>
-                cancelTarget && handleChangeStatus(cancelTarget.id, "cancelada")
-              }
+              onClick={() => cancelTarget && handleChangeStatus(cancelTarget.id, "cancelada")}
             >
               Cancelar OS
             </AlertDialogAction>

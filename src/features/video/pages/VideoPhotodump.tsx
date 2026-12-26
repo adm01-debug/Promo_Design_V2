@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Sparkles,
   Camera,
-  Download,
+  Check,
   ChevronLeft,
   ChevronRight,
+  Download,
   Grid3X3,
   Package,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -217,9 +218,16 @@ const VideoPhotodump = () => {
                         <button
                           key={product.id}
                           onClick={() => setSelectedProduct(product)}
+                          aria-pressed={selectedProduct === product}
                           className="group flex flex-col rounded-lg border border-border hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left"
                         >
-                          <div className="aspect-square bg-surface-2 flex items-center justify-center p-2">
+                          <div className="aspect-square bg-surface-2 flex items-center justify-center p-2 relative">
+                            {selectedProduct === product && (
+                              <Check
+                                className="w-4 h-4 text-primary absolute top-1 right-1"
+                                aria-hidden="true"
+                              />
+                            )}
                             <img
                               src={getProductImageUrl(product)}
                               alt={product.name}
@@ -333,6 +341,7 @@ const VideoPhotodump = () => {
                         <Button
                           key={scenario.id}
                           onClick={() => toggleScenario(scenario.id)}
+                          aria-pressed={isSelected}
                           className={`flex items-center gap-2 p-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                             isSelected
                               ? "border-primary bg-primary/10"

@@ -137,6 +137,7 @@ export function TagChipsInput({
         ))}
         <input
           ref={inputRef}
+          aria-label="Adicionar tag"
           value={draft}
           onChange={(e) => {
             setDraft(e.target.value);

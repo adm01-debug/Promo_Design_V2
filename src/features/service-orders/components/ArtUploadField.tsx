@@ -67,6 +67,7 @@ const ArtUploadField = ({
       <input
         ref={inputRef}
         type="file"
+        aria-label="Enviar arquivo de arte"
         accept="image/*,.ai,.pdf,.svg,.eps,.cdr"
         className="hidden"
         onChange={handleFileChange}

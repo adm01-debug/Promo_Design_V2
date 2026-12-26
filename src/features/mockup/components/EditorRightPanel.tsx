@@ -328,6 +328,7 @@ const EditorRightPanel = () => {
               variant="ghost"
               size="xs"
               className="flex-1 gap-1"
+              aria-pressed={showLogo}
               onClick={() => setShowLogo(!showLogo)}
             >
               {showLogo ? (
@@ -454,6 +455,7 @@ const EditorRightPanel = () => {
                 variant={isPreviewingAI ? "secondary" : "outline"}
                 size="xs"
                 className="flex-1 gap-2"
+                aria-pressed={isPreviewingAI}
                 onClick={() => setIsPreviewingAI(!isPreviewingAI)}
               >
                 {isPreviewingAI ? (
@@ -575,6 +577,7 @@ const EditorRightPanel = () => {
               {logoOpacity}%
             </span>
             <Slider
+              aria-label="Opacidade do logo"
               aria-labelledby="editor-opacidade"
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
@@ -608,6 +611,7 @@ const EditorRightPanel = () => {
                   </span>
                 </FormField>
                 <Slider
+                  aria-label="Intensidade da sombra"
                   aria-labelledby="editor-intensidade"
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
@@ -675,6 +679,7 @@ const EditorRightPanel = () => {
               </span>
             </FormField>
             <Slider
+              aria-label="Escala"
               aria-labelledby="editor-escala"
               value={[currentPlacement.scale * 100]}
               onValueChange={([v]) => updatePlacement({ scale: v / 100 })}
@@ -690,6 +695,7 @@ const EditorRightPanel = () => {
               </span>
             </FormField>
             <Slider
+              aria-label="Rotação"
               aria-labelledby="editor-rota-o"
               value={[currentPlacement.rotation]}
               onValueChange={([v]) => updatePlacement({ rotation: v })}
@@ -791,6 +797,7 @@ const EditorRightPanel = () => {
                     {Math.round(watermarkConfig.opacity * 100)}%
                   </span>
                   <Slider
+                    aria-label="Opacidade da marca d'água"
                     aria-labelledby="editor-opacidade"
                     value={[watermarkConfig.opacity * 100]}
                     onValueChange={([v]) =>
@@ -806,6 +813,7 @@ const EditorRightPanel = () => {
                     {Math.round(watermarkConfig.scale * 100)}%
                   </span>
                   <Slider
+                    aria-label="Escala da marca d'água"
                     aria-labelledby="editor-escala"
                     value={[watermarkConfig.scale * 100]}
                     onValueChange={([v]) =>
@@ -846,6 +854,7 @@ const EditorRightPanel = () => {
                 </span>
               </FormField>
               <Slider
+                aria-label="Compressão"
                 aria-labelledby="editor-compress-o"
                 value={[exportQuality * 100]}
                 onValueChange={([v]) => setExportQuality(v / 100)}

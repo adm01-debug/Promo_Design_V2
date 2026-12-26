@@ -79,7 +79,7 @@ export function BrandRecommendationPanel() {
           Adoção de recomendações de marca
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <Select value={clientId} onValueChange={setClientId}>
-              <SelectTrigger className="h-9 w-[180px]">
+              <SelectTrigger className="h-9 w-[180px]" aria-label="Filtrar por cliente">
                 <SelectValue placeholder="Todos os clientes" />
               </SelectTrigger>
               <SelectContent>

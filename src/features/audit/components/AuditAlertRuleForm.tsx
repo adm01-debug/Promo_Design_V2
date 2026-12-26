@@ -271,7 +271,7 @@ export function AuditAlertRuleForm({
                     }
                     placeholder="chave"
                     className="h-9"
-                    aria-label="Chave"
+                    aria-label={`Chave da condição ${idx + 1}`}
                   />
                   <Select
                     value={cond.op}
@@ -301,7 +301,7 @@ export function AuditAlertRuleForm({
                     }
                     placeholder="valor"
                     className="h-9"
-                    aria-label="Valor"
+                    aria-label={`Valor da condição ${idx + 1}`}
                   />
                   <Button
                     type="button"
