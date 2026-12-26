@@ -51,12 +51,11 @@ export function AuditAlertsManager({
 
   // Só anuncia "a partir dos filtros" quando há filtro de verdade — `prefill` pode vir como
   // `{}` e o estado padrão (página 1, sem aba) também ocupa espaço.
-  const aplicarFiltros = Boolean(
-    prefill &&
-      Object.entries(prefill).some(
-        ([k, v]) => v !== undefined && v !== null && v !== "" && !(k === "page" && v === 1),
-      ),
-  );
+  const aplicarFiltros = Object.entries(prefill ?? {}).some(([k, v]) => {
+    if (v === undefined || v === null || v === "") return false;
+    if (Array.isArray(v)) return v.length > 0;
+    return !(k === "page" && String(v) === "1");
+  });
   const ownRules = rules.filter((r) => r.user_id === currentUserId);
   const teamRules = rules.filter((r) => r.user_id !== currentUserId);
 
@@ -129,8 +128,8 @@ export function AuditAlertsManager({
                 <Bell className="w-8 h-8 mx-auto text-muted-foreground" />
                 <p className="text-sm font-medium">Nenhuma regra criada ainda</p>
                 <p className="text-xs text-muted-foreground">
-                  Cada regra avisa você ou a equipe quando um evento escolhido acontecer. Comece
-                  por "Nova regra".
+                  Cada regra avisa você ou a equipe quando um evento escolhido acontecer. Comece por
+                  "Nova regra".
                 </p>
               </div>
             ) : (
@@ -195,19 +194,33 @@ function RuleSection({
           <div
             key={r.id}
             data-testid={`audit-alert-rule-${r.id}`}
-            className="rounded-lg border bg-card p-4 space-y-2"
+            className="rounded-lg border bg-card p-3 space-y-1.5"
           >
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-medium leading-snug flex-1">{r.name}</p>
-              {isOwner && (
-                <Switch
-                  checked={r.is_active}
-                  onCheckedChange={(v) => onToggle(r, v)}
-                  disabled={pendingUpdate}
-                  data-testid={`audit-alert-rule-toggle-${r.id}`}
-                  aria-label={`Ativar regra ${r.name}`}
-                />
-              )}
+              <div className="flex items-center gap-1 shrink-0">
+                {isOwner && (
+                  <Switch
+                    checked={r.is_active}
+                    onCheckedChange={(v) => onToggle(r, v)}
+                    disabled={pendingUpdate}
+                    data-testid={`audit-alert-rule-toggle-${r.id}`}
+                    aria-label={`Ativar regra ${r.name}`}
+                  />
+                )}
+                {isOwner && (
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    onClick={() => onDelete(r.id)}
+                    data-testid={`audit-alert-rule-delete-${r.id}`}
+                    aria-label={`Excluir regra ${r.name}`}
+                    title="Excluir regra"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
             </div>
             <div className="flex flex-wrap gap-1">
               {(r.actions.length === 0 ? ["qualquer ação"] : r.actions).map((a) => (
@@ -233,20 +246,6 @@ function RuleSection({
                     : "apenas dono"}
               </Badge>
             </div>
-            {isOwner && (
-              <div className="flex justify-end">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => onDelete(r.id)}
-                  data-testid={`audit-alert-rule-delete-${r.id}`}
-                  aria-label="Excluir regra"
-                  title="Excluir regra"
-                >
-                  <Trash2 className="h-4.5 w-4.5" />
-                </Button>
-              </div>
-            )}
           </div>
         ))}
       </div>

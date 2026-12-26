@@ -290,6 +290,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     toast.success("Asset arquivado");
                     onClose();
                   }}
+                  disabled={archive.isPending}
                 >
                   <Archive className="w-4 h-4 " />
                   Arquivar
@@ -325,6 +326,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                     toast.success("Asset excluído");
                     onClose();
                   }}
+                  disabled={remove.isPending}
                 >
                   <Trash2 className="w-4 h-4 " />
                   Excluir

@@ -565,10 +565,7 @@ export default function BrandGuidelinesPage() {
             )}
             {alterado && <span className="text-caption text-warning">Alterações não salvas</span>}
             {editable && (
-              <Button
-                onClick={handleSave}
-                disabled={upsert.isPending || isLoading}
-              >
+              <Button onClick={handleSave} disabled={upsert.isPending || isLoading}>
                 <Save className="w-4 h-4 " /> Salvar
               </Button>
             )}
@@ -846,7 +843,9 @@ export default function BrandGuidelinesPage() {
                 <Input
                   id="share-link"
                   readOnly
-                  value={shareLink ?? (isSharing ? "Gerando link…" : "Não foi possível gerar o link")}
+                  value={
+                    shareLink ?? (isSharing ? "Gerando link…" : "Não foi possível gerar o link")
+                  }
                   aria-label="Link público da marca"
                 />
                 <Button
