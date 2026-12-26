@@ -33,14 +33,14 @@ import {
 export const modules = [
   {
     id: "dashboard",
-    label: "Dashboard",
+    label: "Painel",
     icon: LayoutDashboard,
     path: "/",
     description: "Visão geral",
     children: [
       { label: "Visão geral", path: "/", icon: LayoutDashboard },
-      { label: "Analytics", path: "/dashboard/analytics", icon: BarChart3 },
-      { label: "Widgets", path: "/dashboard/widgets", icon: SlidersHorizontal },
+      { label: "Análises", path: "/dashboard/analytics", icon: BarChart3 },
+      { label: "Blocos do painel", path: "/dashboard/widgets", icon: SlidersHorizontal },
     ],
   },
   {

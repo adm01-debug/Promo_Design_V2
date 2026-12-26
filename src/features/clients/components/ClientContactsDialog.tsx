@@ -228,21 +228,13 @@ const ClientContactsDialog = ({
               ))}
             </div>
           )}
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-};
-
-export default ClientContactsDialog;
-
           <details className="rounded-md border border-border bg-card" open={editingId !== null}>
             <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-foreground">
               {editingId ? "Editar contato" : "Adicionar contato"}
             </summary>
             <div className="border-t border-border p-3">
-          {canEdit && (
-                  <form
+              {canEdit && (
+                <form
                   className="space-y-4 rounded-md border border-border bg-surface-1 p-3"
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -281,7 +273,9 @@ export default ClientContactsDialog;
                         id="contact-phone"
                         inputMode="tel"
                         value={draft.phone ?? ""}
-                        onChange={(e) => setDraft({ ...draft, phone: maskPhoneInput(e.target.value) })}
+                        onChange={(e) =>
+                          setDraft({ ...draft, phone: maskPhoneInput(e.target.value) })
+                        }
                       />
                     </div>
                   </div>
@@ -289,7 +283,9 @@ export default ClientContactsDialog;
                     <Checkbox
                       id="contact-primary"
                       checked={!!draft.is_primary}
-                      onCheckedChange={(value) => setDraft({ ...draft, is_primary: value === true })}
+                      onCheckedChange={(value) =>
+                        setDraft({ ...draft, is_primary: value === true })
+                      }
                     />
                     <Label htmlFor="contact-primary" className="cursor-pointer">
                       Contato principal
