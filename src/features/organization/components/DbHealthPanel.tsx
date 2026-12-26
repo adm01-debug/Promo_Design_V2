@@ -80,7 +80,7 @@ export function DbHealthPanel() {
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between">
         <h3 className="text-section font-semibold flex items-center gap-2">
-          <HeartPulse className="h-4 w-4 text-muted-foreground" /> Saúde do Postgres
+          <HeartPulse className="h-4 w-4 text-muted-foreground" /> Saúde do banco de dados
         </h3>
         <Button
           variant="ghost"
@@ -89,7 +89,7 @@ export function DbHealthPanel() {
           disabled={query.isFetching}
           className="h-8 w-8"
           title="Atualizar"
-          aria-label="Atualizar saúde do Postgres"
+          aria-label="Atualizar saúde do banco de dados"
         >
           <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
         </Button>
@@ -100,7 +100,7 @@ export function DbHealthPanel() {
           <Spinner size="sm" /> Consultando servidor…
         </div>
       ) : query.isError || !h ? (
-        <p className="text-sm text-destructive">Falha ao consultar saúde do Postgres.</p>
+        <p className="text-sm text-destructive">Falha ao consultar a saúde do banco de dados.</p>
       ) : (
         <>
           {showAlert && (

@@ -137,7 +137,7 @@ const ArtUploadField = ({
         <div
           role="button"
           tabIndex={0}
-          aria-label="Escolher arte"
+          aria-label="Escolher arte (Enter ou Espaço abre o seletor de arquivos)"
           onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
@@ -153,6 +153,9 @@ const ArtUploadField = ({
           <p className="text-sm text-muted-foreground">Arraste a arte ou selecione um arquivo</p>
           <p className="text-caption leading-[18px] text-muted-foreground mt-1">
             PNG, JPG, SVG, AI, PDF, EPS — envio direto para a nuvem
+          </p>
+          <p className="text-caption text-muted-foreground mt-2">
+            Pelo teclado: Tab até esta área e Enter — abre o seletor de arquivos.
           </p>
         </div>
       )}

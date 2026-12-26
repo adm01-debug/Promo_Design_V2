@@ -2527,7 +2527,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up — **feito**: corpo em `text-sm`
 - T28 · Abrir a entrelinha de parágrafos de 12px — **feito**
 - T33 · Padronizar os seletores de 28px — **feito**
-- C27 · Usar a cor de link nos atalhos dos avisos do vídeo
+- C27 · Usar a cor de link nos atalhos dos avisos do vídeo — **feito**
 - C36 · Usar uma cor só para favorito — **feito**
 - C38 · Padronizar o véu escuro atrás de janelas — **feito**
 - C42 · Apagar tokens e utilitários sem uso — **feito**
@@ -2546,7 +2546,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - C67 · Usar uma só opacidade para desativado — **feito**
 - C68 · Reduzir o desfoque de fundo a um valor — **feito**
 - K32 · Impedir clique repetido ao arquivar ou excluir asset — **feito**
-- K62 · Permitir cancelar a geração de PDF
+- K62 · Permitir cancelar a geração de PDF — **feito**
 - K82 · Trocar cartões feitos à mão pelo Card — **feito**
 - K86 · Usar um só cartão de produto — **feito**
 - K87 · Usar um só cartão de opção selecionável — **feito**
@@ -2558,19 +2558,19 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - K107 · Trocar emoji solto em textos por ícone ou nada — **feito**: símbolos de confirmação, atenção e lâmpada removidos de painéis e textos
 - K108 · Trocar símbolos de texto por ícones — **feito**: sinais de certo/errado da auditoria de marca e a estrela do seletor de páginas viraram texto e ícone
 - K109 · Mover o fundo xadrez do canvas para uma classe única — **feito**
-- K114 · Explicar o que o botão Limpar Cache apaga
-- K115 · Diferenciar conexão lenta de offline
-- K119 · Usar o botão do sistema na tela de sessão expirada
-- K121 · Excluir os componentes de base que ninguém usa
-- A19 · Permitir enviar arquivo pelo teclado nas áreas de arraste
-- A20 · Mostrar foco nos campos de regra e de tag
-- A21 · Sinalizar o filtro ativo além da cor
-- A31 · Dar alternativa em texto aos gráficos
-- A32 · Respeitar a preferência por menos movimento na rolagem e nos contadores
-- A61 · Traduzir os painéis técnicos da Organização
-- A63 · Traduzir os papéis owner e admin
-- A64 · Gravar rascunho com nome em português
-- A69 · Trocar a frase de amostra em inglês do cartão de marca
+- K114 · Explicar o que o botão Limpar Cache apaga — **feito**
+- K115 · Diferenciar conexão lenta de offline — **feito**
+- K119 · Usar o botão do sistema na tela de sessão expirada — **feito**
+- K121 · Excluir os componentes de base que ninguém usa — **feito**
+- A19 · Permitir enviar arquivo pelo teclado nas áreas de arraste — **feito**
+- A20 · Mostrar foco nos campos de regra e de tag — **feito**
+- A21 · Sinalizar o filtro ativo além da cor — **feito**
+- A31 · Dar alternativa em texto aos gráficos — **feito**
+- A32 · Respeitar a preferência por menos movimento na rolagem e nos contadores — **feito**
+- A61 · Traduzir os painéis técnicos da Organização — **feito**
+- A63 · Traduzir os papéis owner e admin — **feito**
+- A64 · Gravar rascunho com nome em português — **feito**
+- A69 · Trocar a frase de amostra em inglês do cartão de marca — **feito**
 
 ## Propostas além do refinamento
 

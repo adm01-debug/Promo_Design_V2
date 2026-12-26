@@ -279,7 +279,7 @@ export function AssetUploadDialog({
               }}
               role="button"
               tabIndex={0}
-              aria-label="Escolher arquivos"
+              aria-label="Escolher arquivos (Enter ou Espaço abre o seletor de arquivos)"
               className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isDragging ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}
             >
               <Upload
