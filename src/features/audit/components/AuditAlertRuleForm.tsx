@@ -293,7 +293,6 @@ export function AuditAlertRuleForm({
                     </SelectContent>
                   </Select>
                   <Input
-                    aria-label={`Valor da condição ${idx + 1}`}
                     value={cond.value}
                     onChange={(e) =>
                       setAdvancedConditions((prev) =>
@@ -302,7 +301,7 @@ export function AuditAlertRuleForm({
                     }
                     placeholder="valor"
                     className="h-9"
-                    aria-label="Valor"
+                    aria-label={`Valor da condição ${idx + 1}`}
                   />
                   <Button
                     type="button"

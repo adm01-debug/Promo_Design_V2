@@ -218,11 +218,11 @@ const VideoPhotodump = () => {
                         <button
                           key={product.id}
                           onClick={() => setSelectedProduct(product)}
-                          aria-pressed={selectedProduct?.id === product.id}
+                          aria-pressed={selectedProduct === product}
                           className="group flex flex-col rounded-lg border border-border hover:border-primary/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] overflow-hidden text-left"
                         >
                           <div className="aspect-square bg-surface-2 flex items-center justify-center p-2 relative">
-                            {selectedProduct?.id === product.id && (
+                            {selectedProduct === product && (
                               <Check
                                 className="w-4 h-4 text-primary absolute top-1 right-1"
                                 aria-hidden="true"
