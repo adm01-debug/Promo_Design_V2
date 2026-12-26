@@ -165,6 +165,8 @@ export function montarTrilha(pathname: string, nomeCliente?: string | null): Tri
   const rodapeItem = rodape.find((r) => casaCaminhoTrilha(limpo, r.path));
   if (limpo === "/") return [{ rotulo: "Dashboard" }];
   if (rodapeItem) {
+    if (rodapeItem.path === "/docs" && limpo !== "/docs")
+      return [{ rotulo: rodapeItem.label, to: rodapeItem.path }, { rotulo: "Padrão visual" }];
     if (limpo === "/audit") return [{ rotulo: rodapeItem.label }];
     if (limpo.startsWith("/audit/event/"))
       return [{ rotulo: rodapeItem.label, to: rodapeItem.path }, { rotulo: "Evento" }];

@@ -2471,7 +2471,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812, 1366x768 e 1920x1080, nos dois temas, /docs/padrao abre a partir do link da Documentação, tem 1 h1, mostra 8 papéis de texto, 7 situações e 5 tamanhos de botão, não rola para o lado e todas as razões de contraste de texto exibidas são 4,5 ou mais. O menu lateral continua com os mesmos itens. Comando: `rg -o '/docs/padrao' src/App.tsx | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E029, E030, E033, E034, E036, E037, E059, E060, E062, E064, E065, E066, E067, E068, E069, E070, E071, E072, E073, E108, E126, E149
-- Status: [ ]
+- Status: [x]
 
 ## Backlog além das 150
 
