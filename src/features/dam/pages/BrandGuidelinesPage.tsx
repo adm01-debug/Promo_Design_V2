@@ -152,7 +152,7 @@ function ColorList({
                       next[i] = { ...c, hex: e.target.value.toUpperCase() };
                       setList(next);
                     }}
-                    className="w-10 h-10 rounded border border-border cursor-pointer"
+                    className="w-10 h-10 rounded border border-border cursor-pointer shrink-0"
                   />
                   <Input
                     value={c.name}
@@ -439,6 +439,7 @@ export default function BrandGuidelinesPage() {
       const { url } = await createBrandShareLink(guidelines, currentOrgId);
       setShareLink(url);
     } catch (err) {
+      setShareOpen(false);
       const msg = err instanceof Error ? err.message : "Erro ao criar link de compartilhamento";
       toast.error(msg);
     } finally {
@@ -832,8 +833,8 @@ export default function BrandGuidelinesPage() {
             <DialogHeader>
               <DialogTitle>Compartilhar marca</DialogTitle>
               <DialogDescription>
-                Qualquer pessoa com o link pode visualizar a marca publicamente. Você pode revogar o
-                acesso a qualquer momento.
+                Qualquer pessoa com o link pode visualizar a marca publicamente. Trate o link como
+                público e não o compartilhe fora do combinado com o cliente.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-3 py-3">
@@ -842,7 +843,9 @@ export default function BrandGuidelinesPage() {
                 <Input
                   id="share-link"
                   readOnly
-                  value={shareLink ?? "Gerando link…"}
+                  value={
+                    shareLink ?? (isSharing ? "Gerando link…" : "Não foi possível gerar o link")
+                  }
                   aria-label="Link público da marca"
                 />
                 <Button

@@ -192,10 +192,6 @@ export default function DamCollectionsPage() {
             <AssetGridSkeleton viewMode="grid" count={8} />
           ) : collectionAssets.data && collectionAssets.data.length > 0 ? (
             <>
-              <h2 className="text-section font-semibold flex items-center gap-2">
-                <FolderOpen className="w-5 h-5 text-muted-foreground" />
-                {plural(assetIds.length, "arquivo", "arquivos")} na coleção
-              </h2>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
                 {collectionAssets.data.map((a) => (
                   <div key={a.id} className="relative group">

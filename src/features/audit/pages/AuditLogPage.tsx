@@ -204,7 +204,7 @@ const AuditLogPage = () => {
                 className="hidden md:inline-flex items-center gap-1 px-2 font-mono text-caption cursor-help"
                 aria-label="Atalhos de teclado disponíveis nesta tela"
               >
-                <Keyboard className="h-4 w-4 shrink-0" />/ · Esc · g a
+                <Keyboard className="h-4 w-4 shrink-0" /> Atalhos
               </Badge>
             </TooltipTrigger>
             <TooltipContent className="text-xs">
@@ -406,8 +406,10 @@ const AuditLogPage = () => {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="inline-flex items-center gap-1">
-                          <Button size="sm" variant="ghost" onClick={() => setSelected(e)}>
-                            <Eye className="h-4 w-4 shrink-0" /> Ver
+                          <Button size="sm" variant="ghost" asChild>
+                            <Link to={`/audit/event/${e.id}`}>
+                              <Eye className="h-4 w-4 shrink-0" /> Ver
+                            </Link>
                           </Button>
                           <Tooltip>
                             <TooltipTrigger asChild>
