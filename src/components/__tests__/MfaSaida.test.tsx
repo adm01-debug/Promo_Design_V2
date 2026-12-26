@@ -1,6 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor, fireEvent } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { cleanup, render, screen, waitFor, fireEvent } from "@testing-library/react";
 import type { ReactNode } from "react";
 
 /**
@@ -66,30 +65,20 @@ vi.mock("@/lib/error-logger", () => ({
 
 vi.mock("sonner", () => ({ toast: { info: vi.fn(), success: vi.fn(), error: vi.fn() } }));
 
+vi.mock("@/components/ui/input-otp", () => ({
+  InputOTP: () => null,
+  InputOTPGroup: ({ children }: { children?: ReactNode }) => <>{children}</>,
+  InputOTPSlot: () => null,
+}));
+
 // A tela de login real carrega painel ilustrativo e formulário completo; aqui o
 // que importa é o tratamento de MFA, então a página Auth é montada de verdade
 // mas o painel lateral é neutralizado.
 vi.mock("@/components/AuthLeftPanel", () => ({ default: () => null }));
 
-import { AuthProvider } from "@/contexts/AuthContext";
-import ProtectedRoute from "@/components/ProtectedRoute";
 import MfaChallenge from "@/components/MfaChallenge";
-import Auth from "@/pages/Auth";
 
-/**
- * Deixa o contexto enxergar uma sessão autenticada. O mock do client devolve
- * `session: null`; aqui a sessão é injetada substituindo `getSession` no import
- * do módulo mockado não é possível, então montamos o provider com a sessão
- * vinda do evento de auth do supabase — para isso o mock abaixo expõe um
- * gatilho de sessão.
- */
-function renderComSessao(ui: ReactNode) {
-  return render(
-    <MemoryRouter initialEntries={["/painel"]}>
-      <AuthProvider>{ui}</AuthProvider>
-    </MemoryRouter>,
-  );
-}
+afterEach(() => cleanup());
 
 beforeEach(() => {
   estado.currentLevel = "aal1";
