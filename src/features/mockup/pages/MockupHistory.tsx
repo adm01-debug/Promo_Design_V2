@@ -13,9 +13,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
 
+const FILTRO_DE_BUSCA_MOCKUPHISTORY = { q: "" };
+
 const MockupHistory = () => {
   const navigate = useNavigate();
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_MOCKUPHISTORY);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const { drafts, isLoading, isError, refetch } = useMockupDrafts();
 
   const filteredDrafts = useMemo(() => {

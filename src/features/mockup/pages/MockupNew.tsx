@@ -16,8 +16,12 @@ import MockupAreaStep from "@/features/mockup/components/MockupAreaStep";
 import MockupCanvas from "@/features/mockup/components/MockupCanvas";
 import MockupRightPanel from "@/features/mockup/components/MockupRightPanel";
 
+const FILTRO_DE_BUSCA_MOCKUPNEW = { q: "" };
+
 const MockupNew = () => {
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_MOCKUPNEW);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [page, setPage] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState<DbProduct | null>(null);
   const [selectedArea, setSelectedArea] = useState<DbPrintAreaTechnique | null>(null);

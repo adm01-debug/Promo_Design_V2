@@ -25,10 +25,14 @@ import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
 
 /** Templates de mockup salvos — reuso de configurações/arte pronta. */
+const FILTRO_DE_BUSCA_MOCKUPTEMPLATES = { q: "" };
+
 const MockupTemplates = () => {
   const navigate = useNavigate();
   const { drafts, isLoading, isError, refetch, deleteDraft, saveDraft } = useMockupDrafts();
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_MOCKUPTEMPLATES);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const templates = useMemo(() => {

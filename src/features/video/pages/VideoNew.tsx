@@ -123,6 +123,8 @@ function lerDraft(): Partial<Draft> {
   }
 }
 
+const FILTRO_DE_BUSCA_VIDEONEW = { q: "" };
+
 const VideoNew = () => {
   const { currentOrgId } = useOrganizations();
   const location = useLocation();
@@ -146,7 +148,9 @@ const VideoNew = () => {
   const cinema = useCinemaStore((s) => s.preferences);
   const clearCinema = useCinemaStore((s) => s.clearPreferences);
 
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_VIDEONEW);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [page, setPage] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState<DbProduct | null>(null);
   /** O que já foi preenchido fica guardado ao recarregar ou sair e voltar. */

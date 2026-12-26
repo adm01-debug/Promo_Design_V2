@@ -13,9 +13,13 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SearchField } from "@/components/SearchField";
 import { PageTitle } from "../../../components/PageHeader";
 
+const FILTRO_DE_BUSCA_MAGICUPFAVORITES = { q: "" };
+
 const MagicUpFavorites = () => {
   const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_MAGICUPFAVORITES);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [selectedItem, setSelectedItem] = useState<MagicUpHistoryItem | null>(null);
 
   const filtered = useMemo(() => {

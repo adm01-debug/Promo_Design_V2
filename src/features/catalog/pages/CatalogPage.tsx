@@ -1,4 +1,4 @@
-import { useState, useEffect, useDeferredValue } from "react";
+import { useState, useDeferredValue } from "react";
 import { motion } from "framer-motion";
 import { Package, Plus, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";

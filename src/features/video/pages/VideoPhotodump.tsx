@@ -72,8 +72,12 @@ const SCENARIOS = [
   { id: "garden-party", label: "Garden Party", emoji: "🎉", desc: "Festa ao ar livre, festivo" },
 ];
 
+const FILTRO_DE_BUSCA_VIDEOPHOTODUMP = { q: "" };
+
 const VideoPhotodump = () => {
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_VIDEOPHOTODUMP);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [page, setPage] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState<DbProduct | null>(null);
   const [selectedScenarios, setSelectedScenarios] = useState<string[]>([
