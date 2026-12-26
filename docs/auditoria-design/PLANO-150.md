@@ -2545,19 +2545,19 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - C64 · Usar uma só cor de divisória — **feito**
 - C67 · Usar uma só opacidade para desativado — **feito**
 - C68 · Reduzir o desfoque de fundo a um valor — **feito**
-- K32 · Impedir clique repetido ao arquivar ou excluir asset
+- K32 · Impedir clique repetido ao arquivar ou excluir asset — **feito**
 - K62 · Permitir cancelar a geração de PDF
-- K82 · Trocar cartões feitos à mão pelo Card
-- K86 · Usar um só cartão de produto
-- K87 · Usar um só cartão de opção selecionável
-- K97 · Usar um só indicador de passos
-- K98 · Usar um só botão de ferramenta do canvas
-- K99 · Unificar os painéis de ajuste do mockup
+- K82 · Trocar cartões feitos à mão pelo Card — **feito**
+- K86 · Usar um só cartão de produto — **feito**
+- K87 · Usar um só cartão de opção selecionável — **feito**
+- K97 · Usar um só indicador de passos — **feito**
+- K98 · Usar um só botão de ferramenta do canvas — **feito**
+- K99 · Unificar os painéis de ajuste do mockup — **feito**
 - K105 · Trocar emoji por ícone nos estilos, objetivos e tons do Magic Up — **feito**: listas sem emoji; inspiração com ícone de imagem e estilo de marca com pincel
 - K106 · Trocar emoji por ícone nos estúdios de vídeo — **feito**: cenários, iluminação, figurinos e avatar do personagem sem emoji
 - K107 · Trocar emoji solto em textos por ícone ou nada — **feito**: símbolos de confirmação, atenção e lâmpada removidos de painéis e textos
 - K108 · Trocar símbolos de texto por ícones — **feito**: sinais de certo/errado da auditoria de marca e a estrela do seletor de páginas viraram texto e ícone
-- K109 · Mover o fundo xadrez do canvas para uma classe única
+- K109 · Mover o fundo xadrez do canvas para uma classe única — **feito**
 - K114 · Explicar o que o botão Limpar Cache apaga
 - K115 · Diferenciar conexão lenta de offline
 - K119 · Usar o botão do sistema na tela de sessão expirada

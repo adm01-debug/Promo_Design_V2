@@ -97,7 +97,7 @@ const CharacterCreator = ({
             aria-pressed={newStyle === style.id}
             key={style.id}
             onClick={() => setNewStyle(style.id)}
-            className={`rounded-xl border-2 p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
+            className={`rounded-lg border p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${newStyle === style.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}
           >
             <div className="text-muted-foreground mb-1">
               <UserRound aria-hidden className="h-6 w-6" />

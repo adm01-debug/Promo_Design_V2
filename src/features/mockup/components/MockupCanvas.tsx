@@ -229,11 +229,7 @@ const MockupCanvas = ({
       {/* Canvas area */}
       <div
         ref={canvasContainerRef}
-        className="flex-1 flex items-center justify-center overflow-auto relative isolate"
-        style={{
-          background:
-            "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
-        }}
+        className="flex-1 flex items-center justify-center overflow-auto relative isolate bg-checkerboard"
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
         onMouseMove={handleMouseMove}
