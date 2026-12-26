@@ -52,7 +52,7 @@ describe("MagicUpGenerate — geração real", () => {
     renderPage();
 
     fireEvent.change(
-      screen.getByPlaceholderText("Descreva a imagem publicitária que você deseja gerar..."),
+      screen.getByPlaceholderText("Descreva a imagem publicitária que você deseja gerar…"),
       { target: { value: "caneca premium em fundo escuro" } },
     );
     fireEvent.click(screen.getByRole("button", { name: /^Gerar$/ }));
@@ -68,7 +68,7 @@ describe("MagicUpGenerate — geração real", () => {
     renderPage();
 
     fireEvent.change(
-      screen.getByPlaceholderText("Descreva a imagem publicitária que você deseja gerar..."),
+      screen.getByPlaceholderText("Descreva a imagem publicitária que você deseja gerar…"),
       { target: { value: "kit corporativo" } },
     );
     fireEvent.click(screen.getByRole("button", { name: /Gerar lote/ }));
@@ -82,7 +82,7 @@ describe("MagicUpGenerate — geração real", () => {
     renderPage();
 
     fireEvent.change(
-      screen.getByPlaceholderText("Descreva a imagem publicitária que você deseja gerar..."),
+      screen.getByPlaceholderText("Descreva a imagem publicitária que você deseja gerar…"),
       { target: { value: "caneca" } },
     );
     fireEvent.click(screen.getByRole("button", { name: /^Gerar$/ }));

@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { HeartPulse, Loader2, RefreshCcw, AlertTriangle } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
+import { HeartPulse, RefreshCcw, AlertTriangle } from "lucide-react";
+import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface DbHealth {
   db_size_bytes: number;
@@ -21,13 +23,6 @@ interface DbHealth {
   xact_commit: number;
   temp_bytes: number;
   captured_at: string;
-}
-
-function formatBytes(bytes: number): string {
-  if (!bytes) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(Math.floor(Math.log(Math.abs(bytes)) / Math.log(1024)), units.length - 1);
-  return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
 function formatDuration(ms: number): string {
@@ -59,11 +54,11 @@ export function DbHealthPanel() {
   const h = query.data;
   const cacheStatus = h
     ? h.cache_hit_ratio >= 99
-      ? { color: "text-emerald-500", label: "excelente" }
+      ? { color: "text-success", label: "excelente" }
       : h.cache_hit_ratio >= 95
-        ? { color: "text-sky-500", label: "bom" }
+        ? { color: "text-info", label: "bom" }
         : h.cache_hit_ratio >= 90
-          ? { color: "text-amber-500", label: "atenção" }
+          ? { color: "text-warning", label: "atenção" }
           : { color: "text-destructive", label: "crítico" }
     : null;
 
@@ -72,15 +67,11 @@ export function DbHealthPanel() {
 
   const saturation = h?.connections.saturation_pct ?? 0;
   const saturationColor =
-    saturation >= 80
-      ? "text-destructive"
-      : saturation >= 60
-        ? "text-amber-500"
-        : "text-emerald-500";
+    saturation >= 80 ? "text-destructive" : saturation >= 60 ? "text-warning" : "text-success";
 
   const longestTxnMs = h?.longest_txn_ms ?? 0;
   const longestTxnColor =
-    longestTxnMs >= 60_000 ? "text-destructive" : longestTxnMs >= 5_000 ? "text-amber-500" : "";
+    longestTxnMs >= 60_000 ? "text-destructive" : longestTxnMs >= 5_000 ? "text-warning" : "";
 
   const idleInTxn = h?.connections.idle_in_transaction ?? 0;
   const showAlert = saturation >= 80 || idleInTxn >= 5 || longestTxnMs >= 60_000;
@@ -88,33 +79,33 @@ export function DbHealthPanel() {
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
-          <HeartPulse className="h-4 w-4 text-muted-foreground" /> Saúde do Postgres
+        <h3 className="text-section font-semibold flex items-center gap-2">
+          <HeartPulse className="h-4 w-4 text-muted-foreground" /> Saúde do banco de dados
         </h3>
         <Button
           variant="ghost"
           size="icon"
           onClick={() => query.refetch()}
           disabled={query.isFetching}
-          className="h-7 w-7"
+          className="h-8 w-8"
           title="Atualizar"
-          aria-label="Atualizar saúde do Postgres"
+          aria-label="Atualizar saúde do banco de dados"
         >
-          <RefreshCcw className={`h-3.5 w-3.5 ${query.isFetching ? "animate-spin" : ""}`} />
+          <RefreshCcw className={`h-4.5 w-4.5 ${query.isFetching ? "animate-spin" : ""}`} />
         </Button>
       </div>
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Consultando servidor…
+          <Spinner size="sm" /> Consultando servidor…
         </div>
       ) : query.isError || !h ? (
-        <p className="text-sm text-destructive">Falha ao consultar saúde do Postgres.</p>
+        <p className="text-sm text-destructive">Falha ao consultar a saúde do banco de dados.</p>
       ) : (
         <>
           {showAlert && (
-            <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-2.5 text-xs">
-              <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 rounded-md border border-warning/40 bg-warning/5 p-2 text-xs">
+              <AlertTriangle className="h-4 w-4 text-warning shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 {saturation >= 80 && (
                   <p>
@@ -138,63 +129,63 @@ export function DbHealthPanel() {
           )}
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Tamanho DB</div>
-              <div className="text-sm font-mono font-semibold mt-0.5">
-                {formatBytes(h.db_size_bytes)}
-              </div>
-            </div>
+            <StatCard inline label="Tamanho do banco" value={formatBytes(h.db_size_bytes)} />
 
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono flex items-center justify-between">
-                <span>Conexões</span>
-                {typeof h.connections.saturation_pct === "number" && (
-                  <Badge variant="outline" className={`${saturationColor} text-[8px] h-3.5 px-1`}>
-                    {saturation.toFixed(0)}%
-                  </Badge>
-                )}
-              </div>
-              <div className="text-sm font-mono font-semibold mt-0.5">
-                {h.connections.total}
-                {h.connections.max ? (
-                  <span className="text-muted-foreground text-xs"> / {h.connections.max}</span>
-                ) : null}
-              </div>
-              <div className="text-caption text-muted-foreground mt-0.5">
-                {h.connections.active} ativas · {h.connections.idle} idle
-                {idleInTxn > 0 ? ` · ${idleInTxn} idle-txn` : ""}
-              </div>
-            </div>
+            <StatCard
+              inline
+              label="Conexões"
+              value={
+                <>
+                  {h.connections.total}
+                  {h.connections.max ? (
+                    <span className="text-xs text-muted-foreground"> / {h.connections.max}</span>
+                  ) : null}
+                  {typeof h.connections.saturation_pct === "number" && (
+                    <span className={`ml-1 text-caption ${saturationColor}`}>
+                      {saturation.toFixed(0)}%
+                    </span>
+                  )}
+                </>
+              }
+              hint={`${h.connections.active} ativas · ${h.connections.idle} idle${
+                idleInTxn > 0 ? ` · ${idleInTxn} idle-txn` : ""
+              }`}
+            />
 
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono flex items-center justify-between">
-                <span>Cache hit</span>
-                {cacheStatus && (
-                  <Badge variant="outline" className={`${cacheStatus.color} text-[8px] h-3.5 px-1`}>
-                    {cacheStatus.label}
-                  </Badge>
-                )}
-              </div>
-              <div className={`text-sm font-mono font-semibold mt-0.5 ${cacheStatus?.color ?? ""}`}>
-                {h.cache_hit_ratio.toFixed(2)}%
-              </div>
-            </div>
+            <StatCard
+              inline
+              label="Cache hit"
+              value={`${h.cache_hit_ratio.toFixed(2)}%`}
+              hint={cacheStatus?.label}
+            />
 
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Deadlocks</div>
+            <div className="p-2 rounded-md border">
+              <div className="text-caption uppercase text-muted-foreground font-mono">
+                Deadlocks
+              </div>
               <div
-                className={`text-sm font-mono font-semibold mt-0.5 ${h.deadlocks > 0 ? "text-amber-500" : ""}`}
+                className={`text-sm font-mono font-semibold mt-0.5 ${h.deadlocks > 0 ? "text-warning" : ""}`}
               >
+                {h.deadlocks > 0 && (
+                  <AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden />
+                )}
+                <span className="sr-only">{h.deadlocks > 0 ? "Fora do limite: " : ""}</span>
                 {h.deadlocks.toLocaleString("pt-BR")}
               </div>
               <div className="text-caption text-muted-foreground mt-0.5">acumulado desde boot</div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Rollbacks</div>
+            <div className="p-2 rounded-md border">
+              <div className="text-caption uppercase text-muted-foreground font-mono">
+                Rollbacks
+              </div>
               <div
-                className={`text-sm font-mono font-semibold mt-0.5 ${rollbackPct > 5 ? "text-amber-500" : ""}`}
+                className={`text-sm font-mono font-semibold mt-0.5 ${rollbackPct > 5 ? "text-warning" : ""}`}
               >
+                {rollbackPct > 5 && (
+                  <AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden />
+                )}
+                <span className="sr-only">{rollbackPct > 5 ? "Fora do limite: " : ""}</span>
                 {h.xact_rollback.toLocaleString("pt-BR")}
               </div>
               <div className="text-caption text-muted-foreground mt-0.5">
@@ -202,15 +193,15 @@ export function DbHealthPanel() {
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Commits</div>
+            <div className="p-2 rounded-md border">
+              <div className="text-caption uppercase text-muted-foreground font-mono">Commits</div>
               <div className="text-sm font-mono font-semibold mt-0.5">
                 {h.xact_commit.toLocaleString("pt-BR")}
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">
+            <div className="p-2 rounded-md border">
+              <div className="text-caption uppercase text-muted-foreground font-mono">
                 Txn mais longa
               </div>
               <div className={`text-sm font-mono font-semibold mt-0.5 ${longestTxnColor}`}>
@@ -221,11 +212,11 @@ export function DbHealthPanel() {
               </div>
             </div>
 
-            <div className="p-2.5 rounded-md border">
-              <div className="text-[9px] uppercase text-muted-foreground font-mono">Temp files</div>
-              <div className="text-sm font-mono font-semibold mt-0.5">
-                {formatBytes(h.temp_bytes)}
+            <div className="p-2 rounded-md border">
+              <div className="text-caption uppercase text-muted-foreground font-mono">
+                Temp files
               </div>
+              <div className="text-sm font-semibold mt-0.5">{formatBytes(h.temp_bytes)}</div>
               <div className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Uso de disco temporário (queries que estouraram work_mem)
               </div>

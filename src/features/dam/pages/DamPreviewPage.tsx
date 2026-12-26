@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, FolderArchive, Keyboard, Layers, Share2, Check } from "lucide-react";
+import {
+  ArrowLeft,
+  FolderArchive,
+  Keyboard,
+  Layers,
+  Share2,
+  Check,
+  SlidersHorizontal,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -26,6 +34,14 @@ import { usePreviewDiagnosis } from "../hooks/use-preview-diagnosis";
 import { usePreviewShortcuts } from "../hooks/use-preview-shortcuts";
 import { usePreviewShare } from "../hooks/use-preview-share";
 import { usePreviewNavigation } from "../hooks/use-preview-navigation";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { PageTitle } from "../../../components/PageHeader";
 
 export const LAST_ASSET_KEY = "dam-last-preview-asset";
 export const LAST_ASSET_TTL_MS = 24 * 60 * 60 * 1000;
@@ -71,6 +87,7 @@ export function peekLastPreviewAssetRaw(): { id: string | null; expired: boolean
 }
 
 export default function DamPreviewPage() {
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const { currentOrgId } = useOrganizations();
   const { clients } = useClients(currentOrgId);
   const filters = useDamFilters();
@@ -180,7 +197,7 @@ export default function DamPreviewPage() {
     };
   }, [state, debouncedSearch]);
 
-  const { assets, isLoading } = useAssets(currentOrgId, queryFilters);
+  const { assets, isLoading, isError, refetch } = useAssets(currentOrgId, queryFilters);
 
   const { activeAsset, goPrev, goNext, selectAssetAt } = usePreviewNavigation({
     assets,
@@ -347,8 +364,8 @@ export default function DamPreviewPage() {
     );
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border px-4 py-3 flex items-center justify-between gap-4">
+    <div className="h-[calc(100dvh-var(--app-topbar))] bg-background flex flex-col">
+      <header className="sticky top-14 md:top-0 z-sticky bg-background/80 backdrop-blur-md border-b border-border px-4 md:px-6 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" asChild title="Voltar para a biblioteca (Esc)">
             <Link to={`/dam${queryString}`} aria-label="Voltar para a biblioteca">
@@ -360,7 +377,7 @@ export default function DamPreviewPage() {
               <FolderArchive className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="font-bold text-sm leading-none">Pré-visualização</h1>
+              <PageTitle>Preview de Assets</PageTitle>
               <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                 Navegue e compare assets
               </p>
@@ -368,6 +385,16 @@ export default function DamPreviewPage() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            className="md:hidden gap-1.5"
+            onClick={() => setFiltrosAbertos(true)}
+            aria-label="Abrir filtros"
+          >
+            <SlidersHorizontal className="h-4 w-4 shrink-0" />
+            Filtros
+          </Button>
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -375,7 +402,7 @@ export default function DamPreviewPage() {
                   variant="outline"
                   className="hidden lg:flex items-center gap-1 font-mono text-caption opacity-60"
                 >
-                  <Keyboard className="h-3 w-3" /> M · Espaço · Enter
+                  <Keyboard className="h-4 w-4 shrink-0" /> M · Espaço · Enter
                 </Badge>
               </TooltipTrigger>
               <TooltipContent className="text-xs">
@@ -400,21 +427,25 @@ export default function DamPreviewPage() {
             onClick={() => setCompareMode(!compareMode)}
             className="h-8 gap-2"
           >
-            <Layers className="h-4 w-4" /> {compareMode ? "Comparando" : "Comparar"}
+            <Layers className="h-4 w-4 shrink-0" /> {compareMode ? "Comparando" : "Comparar"}
             {compare.selectedIds.length > 0 && (
-              <Badge variant="secondary" className="h-5 px-2 min-w-[1.25rem] text-caption ml-0.5">
+              <Badge variant="secondary" className="px-2 min-w-[1.25rem] ml-0.5">
                 {compare.selectedIds.length}
               </Badge>
             )}
           </Button>
           <Button
             variant="outline"
-            size="sm"
+            size="xs"
             onClick={handleCopyShareLink}
-            className="h-8 gap-2"
+            className="gap-2"
             disabled={!activeAsset}
           >
-            {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}{" "}
+            {copied ? (
+              <Check className="h-4 w-4 shrink-0" />
+            ) : (
+              <Share2 className="h-4 w-4 shrink-0" />
+            )}{" "}
             {copied ? "Copiado" : "Compartilhar"}
           </Button>
           <ExportMenu
@@ -426,7 +457,7 @@ export default function DamPreviewPage() {
         </div>
       </header>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto md:flex-row md:overflow-hidden">
         <PreviewSidebar
           filters={filters}
           clients={clients}
@@ -434,7 +465,28 @@ export default function DamPreviewPage() {
           total={assets.length}
           isLoading={isLoading}
         />
-        <main className="flex-1 min-w-0 relative flex flex-col bg-muted/20 overflow-hidden">
+        <Sheet open={filtrosAbertos} onOpenChange={setFiltrosAbertos}>
+          <SheetContent side="left" className="w-80 p-0 flex flex-col">
+            <SheetHeader className="p-4 border-b border-border">
+              <SheetTitle>Filtros</SheetTitle>
+              <SheetDescription className="sr-only">
+                Filtre os assets por busca, tipo, cliente e tags
+              </SheetDescription>
+            </SheetHeader>
+            <PreviewSidebar
+              idPrefix="mobile-"
+              filters={filters}
+              clients={clients}
+              assets={assets}
+              total={assets.length}
+              isLoading={isLoading}
+            />
+          </SheetContent>
+        </Sheet>
+        <section
+          aria-label="Pré-visualização do arquivo"
+          className="flex-1 min-w-0 relative flex flex-col bg-muted/20 overflow-hidden"
+        >
           {compareMode ? (
             <>
               <CompareTopBar
@@ -459,6 +511,8 @@ export default function DamPreviewPage() {
               onPrev={goPrev}
               onNext={goNext}
               onOpenDetails={() => activeAsset && setDetailAsset(activeAsset)}
+              isError={isError}
+              onRetry={() => void refetch()}
             />
           )}
           {assetRemovedByFilter && (
@@ -479,7 +533,7 @@ export default function DamPreviewPage() {
             activeIndex={activeIndex}
             onSelect={(idx: number) => selectAssetAt(idx, { pushHistory: true })}
           />
-        </main>
+        </section>
       </div>
 
       {detailAsset && (

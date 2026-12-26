@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { DesignRecommendation } from "@/features/mockup/hooks/use-client-design-recommendation";
+import { formatNumberBr } from "@/lib/format";
+import { blendModeLabel } from "@/features/mockup/hooks/use-mockup-editor-types";
 
 export interface ClientPatternBadgeProps {
   recommendation: DesignRecommendation | undefined;
@@ -36,24 +38,24 @@ export function ClientPatternBadge({
       aria-label="Recomendação de padrão de design"
     >
       <div className="flex items-center gap-2">
-        <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-        <span className="text-[11px] font-medium text-foreground">Padrão do {sourceLabel}</span>
+        <Sparkles className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
+        <span className="text-caption font-medium text-foreground">Padrão do {sourceLabel}</span>
         <Badge variant="secondary" className="ml-auto gap-1 text-caption">
-          <TrendingUp className="h-3 w-3" aria-hidden="true" />
+          <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />
           {pct}%
         </Badge>
       </div>
 
-      <ul className="space-y-0.5 text-[11px] text-muted-foreground">
+      <ul className="space-y-0.5 text-caption text-muted-foreground">
         {recommendation.placement && (
           <li>
-            Placement: {(recommendation.placement.x * 100).toFixed(0)}% ×{" "}
-            {(recommendation.placement.y * 100).toFixed(0)}% · escala{" "}
-            {recommendation.placement.scale.toFixed(2)}
+            Posição: {formatNumberBr(recommendation.placement.x * 100)}% ×{" "}
+            {formatNumberBr(recommendation.placement.y * 100)}% · escala{" "}
+            {formatNumberBr(recommendation.placement.scale, 2)}
           </li>
         )}
         {recommendation.suggestedBlendMode && (
-          <li>Blend preferido: {recommendation.suggestedBlendMode}</li>
+          <li>Mistura sugerida: {blendModeLabel(recommendation.suggestedBlendMode)}</li>
         )}
         {recommendation.suggestedSurfaceType && (
           <li>Superfície comum: {recommendation.suggestedSurfaceType}</li>
@@ -61,22 +63,20 @@ export function ClientPatternBadge({
         {recommendation.opacity !== undefined && (
           <li>Opacidade: {Math.round(recommendation.opacity * 100)}%</li>
         )}
-        <li className="text-muted-foreground/60">
-          Baseado em {recommendation.sampleSize} rascunhos
-        </li>
+        <li className="text-muted-foreground">Baseado em {recommendation.sampleSize} rascunhos</li>
       </ul>
 
       <div className="flex gap-2">
         <Button
-          size="sm"
+          size="xs"
           variant="default"
-          className="h-7 flex-1 text-[11px]"
+          className="flex-1"
           onClick={() => onApply(recommendation)}
         >
           Usar padrão
         </Button>
         {onDismiss && (
-          <Button size="sm" variant="ghost" className="h-7 text-[11px]" onClick={onDismiss}>
+          <Button size="xs" variant="ghost" onClick={onDismiss}>
             Ignorar
           </Button>
         )}

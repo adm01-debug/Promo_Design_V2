@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Badge } from "@/components/ui/badge";
-import { X, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { FilterChip } from "@/components/FilterChip";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -125,29 +125,19 @@ export function TagChipsInput({
   return (
     <div className="relative">
       <div
-        className={`flex flex-wrap gap-1.5 p-2 rounded-md border bg-background min-h-10 cursor-text ${
+        className={`flex flex-wrap gap-2 p-2 rounded-md border bg-background min-h-10 cursor-text ${
           error ? "border-destructive" : "border-input"
         }`}
         onClick={() => inputRef.current?.focus()}
       >
         {value.map((tag) => (
-          <Badge key={tag} variant="secondary" className="gap-1">
+          <FilterChip key={tag} onRemove={() => removeTag(tag)} removeLabel={`Remover ${tag}`}>
             {tag}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                removeTag(tag);
-              }}
-              className="hover:text-destructive"
-              aria-label={`Remover ${tag}`}
-            >
-              <X className="w-3 h-3" />
-            </button>
-          </Badge>
+          </FilterChip>
         ))}
         <input
           ref={inputRef}
+          aria-label="Adicionar tag"
           value={draft}
           onChange={(e) => {
             setDraft(e.target.value);
@@ -157,7 +147,7 @@ export function TagChipsInput({
           onFocus={() => setFocused(true)}
           onBlur={() => setTimeout(() => setFocused(false), 150)}
           placeholder={value.length === 0 ? placeholder : ""}
-          className="flex-1 min-w-[120px] bg-transparent outline-none text-sm"
+          className="min-w-[120px] flex-1 rounded-sm bg-transparent text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
           aria-invalid={!!error}
         />
       </div>
@@ -167,7 +157,7 @@ export function TagChipsInput({
         </p>
       )}
       {focused && visibleSuggestions.length > 0 && (
-        <div className="absolute left-0 right-0 top-full mt-1 z-50 rounded-md border bg-popover p-1 shadow-md">
+        <div className="absolute left-0 right-0 top-full mt-1 z-overlay rounded-md border bg-popover p-1 shadow-elevated">
           <div className="flex items-center justify-between px-2 py-1 text-caption uppercase tracking-wide text-muted-foreground">
             <span>Sugestões</span>
             <span className="tabular-nums font-mono">
@@ -186,14 +176,14 @@ export function TagChipsInput({
                 addTag(tag);
               }}
               className={cn(
-                "w-full flex items-center justify-between gap-2 text-left px-2 py-1.5 text-sm rounded transition-colors",
+                "w-full flex items-center justify-between gap-2 text-left px-2 py-1 text-sm rounded transition-colors",
                 used ? "bg-primary/10 text-primary cursor-default" : "hover:bg-accent",
               )}
               aria-disabled={used}
               title={used ? "Tag já adicionada" : `Adicionar tag ${tag}`}
             >
               <span className="truncate">{tag}</span>
-              {used && <Check className="w-3.5 h-3.5 shrink-0" />}
+              {used && <Check className="w-4.5 h-4.5 shrink-0" />}
             </button>
           ))}
         </div>

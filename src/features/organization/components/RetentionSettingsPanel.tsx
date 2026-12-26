@@ -16,8 +16,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Loader2, Save, Settings2, RotateCcw, Trash2 } from "lucide-react";
+import { Save, Settings2, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 interface RetentionRow {
   audit_retention_days: number;
@@ -103,7 +105,7 @@ export function RetentionSettingsPanel() {
       toast.success("Retenção atualizada");
       qc.invalidateQueries({ queryKey: ["org-retention", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Falha ao salvar: ${e.message}`),
+    onError: (err) => toast.error(mensagemErro(err, "salvar as configurações")),
   });
 
   const cleanupMutation = useMutation({
@@ -131,7 +133,7 @@ export function RetentionSettingsPanel() {
       qc.invalidateQueries({ queryKey: ["maintenance-stats"] });
       qc.invalidateQueries({ queryKey: ["maintenance-history"] });
     },
-    onError: (e: Error) => toast.error(`Falha na limpeza: ${e.message}`),
+    onError: (err) => toast.error(mensagemErro(err, "limpar os dados antigos")),
   });
 
   const dirty =
@@ -148,48 +150,40 @@ export function RetentionSettingsPanel() {
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
+        <h3 className="text-section font-semibold flex items-center gap-2">
           <Settings2 className="h-4 w-4 text-muted-foreground" /> Retenção por organização
         </h3>
         {canEdit && (
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs gap-1.5"
+              size="xs"
+              className="gap-2"
               disabled={!query.data || mutation.isPending}
               onClick={() => setForm(DEFAULTS)}
               title="Restaurar padrões (180 / 90 / 365)"
             >
-              <RotateCcw className="h-3 w-3" /> Padrões
+              <RotateCcw className="h-4 w-4 shrink-0" /> Padrões
             </Button>
             <Button
-              size="sm"
-              className="h-7 text-xs gap-1.5"
+              size="xs"
+              className="gap-2"
               disabled={!dirty || invalid || mutation.isPending}
               onClick={() => mutation.mutate(form)}
             >
-              {mutation.isPending ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
-              ) : (
-                <Save className="h-3 w-3" />
-              )}
+              <Save className="h-4 w-4 shrink-0" />
               Salvar
             </Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
                   variant="destructive"
-                  size="sm"
-                  className="h-7 text-xs gap-1.5"
+                  size="xs"
+                  className="gap-2"
                   disabled={cleanupMutation.isPending || !currentOrgId}
                   title="Aplicar retenção desta organização agora"
                 >
-                  {cleanupMutation.isPending ? (
-                    <Loader2 className="h-3 w-3 animate-spin" />
-                  ) : (
-                    <Trash2 className="h-3 w-3" />
-                  )}
+                  <Trash2 className="h-4 w-4 shrink-0" />
                   Limpar org
                 </Button>
               </AlertDialogTrigger>
@@ -204,7 +198,7 @@ export function RetentionSettingsPanel() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => cleanupMutation.mutate()}>
+                  <AlertDialogAction variant="destructive" onClick={() => cleanupMutation.mutate()}>
                     Executar
                   </AlertDialogAction>
                 </AlertDialogFooter>
@@ -216,7 +210,7 @@ export function RetentionSettingsPanel() {
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Carregando configurações…
+          <Spinner size="sm" /> Carregando configurações…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">
@@ -243,7 +237,7 @@ export function RetentionSettingsPanel() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, [f.key]: Number.parseInt(e.target.value, 10) }))
                   }
-                  className={`h-8 text-xs font-mono ${outOfRange ? "border-destructive" : ""}`}
+                  className={`h-9 ${outOfRange ? "border-destructive" : ""}`}
                 />
                 <p className="text-caption leading-[18px] text-muted-foreground">{f.hint}</p>
               </div>

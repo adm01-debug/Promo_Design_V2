@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { useMoodboardStore } from "@/hooks/use-moodboard-preferences";
+import { useLocation, useNavigate } from "react-router-dom";
+import { TONE_LABELS, useMoodboardStore } from "@/hooks/use-moodboard-preferences";
 import {
   Palette,
   Sparkles,
@@ -17,6 +17,9 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FilterChip } from "@/components/FilterChip";
+import { Input } from "@/components/ui/input";
+import { PageTitle } from "../../../components/PageHeader";
 
 type Tone = "energetico" | "sofisticado" | "minimalista" | "divertido" | "luxuoso" | "natural";
 type Mood = "quente" | "frio" | "neutro" | "vibrante" | "pastel" | "escuro";
@@ -70,24 +73,28 @@ const MOODS: { value: Mood; label: string; colors: string[]; desc: string }[] = 
 ];
 
 const REFERENCE_SCENES = [
-  { id: "studio", label: "Estúdio", emoji: "📸", desc: "Fundo infinito, iluminação profissional" },
-  { id: "outdoor", label: "Ao Ar Livre", emoji: "🌿", desc: "Natureza, luz natural" },
-  { id: "urban", label: "Urbano", emoji: "🏙️", desc: "Cidade, concreto, moderno" },
-  { id: "abstract", label: "Abstrato", emoji: "🎨", desc: "Formas, gradientes, texturas" },
-  { id: "lifestyle", label: "Lifestyle", emoji: "☕", desc: "Contexto de uso real" },
-  { id: "tech", label: "Tecnológico", emoji: "💻", desc: "Futurista, digital, neon" },
-  { id: "vintage", label: "Vintage", emoji: "📻", desc: "Retrô, analógico, filme" },
-  { id: "festive", label: "Festivo", emoji: "🎉", desc: "Celebração, confete, brilho" },
+  { id: "studio", label: "Estúdio", desc: "Fundo infinito, iluminação profissional" },
+  { id: "outdoor", label: "Ao ar livre", desc: "Natureza, luz natural" },
+  { id: "urban", label: "Urbano", desc: "Cidade, concreto, moderno" },
+  { id: "abstract", label: "Abstrato", desc: "Formas, gradientes, texturas" },
+  { id: "lifestyle", label: "Lifestyle", desc: "Contexto de uso real" },
+  { id: "tech", label: "Tecnológico", desc: "Futurista, digital, neon" },
+  { id: "vintage", label: "Vintage", desc: "Retrô, analógico, filme" },
+  { id: "festive", label: "Festivo", desc: "Celebração, confete, brilho" },
 ];
 
 const VideoMoodboard = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const volta = (location.state as { volta?: string } | null)?.volta;
   const setPreferences = useMoodboardStore((s) => s.setPreferences);
-  const [selectedTone, setSelectedTone] = useState<Tone | null>(null);
-  const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
-  const [selectedScenes, setSelectedScenes] = useState<string[]>([]);
-  const [customColors, setCustomColors] = useState<string[]>([]);
-  const [keywords, setKeywords] = useState<string[]>([]);
+  // Reabrir a tela devolve o que já foi escolhido, em vez de zerar.
+  const salvo = useMoodboardStore((s) => s.preferences);
+  const [selectedTone, setSelectedTone] = useState<Tone | null>(salvo?.tone ?? null);
+  const [selectedMood, setSelectedMood] = useState<Mood | null>(salvo?.palette ?? null);
+  const [selectedScenes, setSelectedScenes] = useState<string[]>(salvo?.scenes ?? []);
+  const [customColors, setCustomColors] = useState<string[]>(salvo?.customColors ?? []);
+  const [keywords, setKeywords] = useState<string[]>(salvo?.keywords ?? []);
   const [newKeyword, setNewKeyword] = useState("");
   const [referenceImages, setReferenceImages] = useState<string[]>([]);
 
@@ -115,7 +122,7 @@ const VideoMoodboard = () => {
       customColors,
       keywords,
     });
-    navigate("/video/new");
+    navigate(`/video/new${volta ?? ""}`);
   };
 
   const toggleScene = (id: string) => {
@@ -138,28 +145,48 @@ const VideoMoodboard = () => {
   };
 
   const isComplete = selectedTone && selectedMood && selectedScenes.length > 0;
+  const falta = [
+    !selectedTone && "o tom",
+    !selectedMood && "a paleta de cores",
+    selectedScenes.length === 0 && "um cenário",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       {/* Top Bar */}
-      <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
+      <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-3">
           <Palette className="w-4 h-4 text-secondary" />
-          <h1 className="text-sm font-display font-semibold text-foreground">Moodboard Creator</h1>
-          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-1 sm:px-2 sm:py-0.5 leading-[14px] sm:leading-4 rounded border border-border">
-            Inspirado no Higgsfield
-          </span>
+          <PageTitle>Moodboard</PageTitle>
         </div>
-        <Button size="sm" className="text-xs gap-1.5" disabled={!isComplete} onClick={handleApply}>
-          Aplicar ao Vídeo <ArrowRight className="w-3.5 h-3.5" />
-        </Button>
+        <div className="flex items-center gap-2">
+          {!isComplete && (
+            <span
+              className="text-caption text-muted-foreground hidden lg:inline"
+              aria-hidden="true"
+            >
+              Falta escolher: {falta}.
+            </span>
+          )}
+          <Button
+            size="sm"
+            className="text-xs gap-2"
+            disabled={!isComplete}
+            onClick={handleApply}
+            aria-describedby={!isComplete ? "motivo-moodboard" : undefined}
+          >
+            Aplicar ao Vídeo <ArrowRight className="w-4.5 h-4.5" />
+          </Button>
+        </div>
       </div>
 
       <div className="flex-1 overflow-auto">
         <div className="max-w-5xl mx-auto p-6 space-y-8">
           {/* Header */}
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-            <h2 className="text-xl font-display font-bold text-foreground">
+            <h2 className="text-section font-semibold text-foreground">
               Defina sua <span className="text-gradient-primary">Direção Criativa</span>
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
@@ -173,17 +200,18 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
               Tom Visual
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {TONES.map((tone) => (
-                <button
+                <Button
                   key={tone.value}
                   onClick={() => setSelectedTone(tone.value)}
-                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
+                  aria-pressed={selectedTone === tone.value}
+                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     selectedTone === tone.value
-                      ? "border-primary bg-primary/10 shadow-lg shadow-primary/10"
+                      ? "border-primary bg-primary/10 "
                       : "border-border hover:border-primary/40"
                   }`}
                 >
@@ -191,8 +219,10 @@ const VideoMoodboard = () => {
                     className={`w-6 h-6 ${selectedTone === tone.value ? "text-primary" : "text-muted-foreground"}`}
                   />
                   <span className="text-xs font-semibold text-foreground">{tone.label}</span>
-                  <span className="text-[9px] text-muted-foreground text-center">{tone.desc}</span>
-                </button>
+                  <span className="text-caption text-muted-foreground text-center">
+                    {tone.desc}
+                  </span>
+                </Button>
               ))}
             </div>
           </motion.section>
@@ -203,7 +233,7 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
               Paleta de Cores
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -211,12 +241,16 @@ const VideoMoodboard = () => {
                 <button
                   key={mood.value}
                   onClick={() => setSelectedMood(mood.value)}
-                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
+                  aria-pressed={selectedMood === mood.value}
+                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     selectedMood === mood.value
-                      ? "border-primary bg-primary/10 shadow-lg shadow-primary/10"
+                      ? "border-primary bg-primary/10 "
                       : "border-border hover:border-primary/40"
                   }`}
                 >
+                  {selectedMood === mood.value && (
+                    <Check className="w-4 h-4 text-primary" aria-hidden="true" />
+                  )}
                   <div className="flex gap-1">
                     {mood.colors.map((c, i) => (
                       <div
@@ -227,7 +261,9 @@ const VideoMoodboard = () => {
                     ))}
                   </div>
                   <span className="text-xs font-semibold text-foreground">{mood.label}</span>
-                  <span className="text-[9px] text-muted-foreground text-center">{mood.desc}</span>
+                  <span className="text-caption text-muted-foreground text-center">
+                    {mood.desc}
+                  </span>
                 </button>
               ))}
             </div>
@@ -235,22 +271,24 @@ const VideoMoodboard = () => {
             {/* Custom Colors */}
             <div className="mt-3 flex items-center gap-2">
               <span className="text-caption text-muted-foreground">Cores customizadas:</span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {customColors.map((c, i) => (
-                  <button
+                  <Button
                     key={i}
                     onClick={() => setCustomColors((prev) => prev.filter((_, j) => j !== i))}
-                    className="w-6 h-6 rounded-full border-2 border-border hover:border-destructive transition-colors relative group"
+                    size="icon-sm"
+                    className="rounded-full border-2 border-border hover:border-destructive transition-colors relative group"
                     style={{ backgroundColor: c }}
                   >
-                    <X className="w-3 h-3 text-white absolute inset-0 m-auto opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </button>
+                    <X className="w-4 h-4 text-white absolute inset-0 m-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" />
+                  </Button>
                 ))}
                 {customColors.length < 5 && (
                   <label className="w-6 h-6 rounded-full border-2 border-dashed border-border hover:border-primary flex items-center justify-center cursor-pointer transition-colors">
-                    <Plus className="w-3 h-3 text-muted-foreground" />
+                    <Plus className="w-4 h-4 text-muted-foreground" />
                     <input
                       type="color"
+                      aria-label="Escolher cor personalizada"
                       className="sr-only"
                       onChange={(e) => addCustomColor(e.target.value)}
                     />
@@ -266,7 +304,7 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-1">
+            <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-1">
               Cenários de Referência
             </h3>
             <p className="text-caption text-muted-foreground mb-3">Selecione até 4 cenários</p>
@@ -274,24 +312,24 @@ const VideoMoodboard = () => {
               {REFERENCE_SCENES.map((scene) => {
                 const isSelected = selectedScenes.includes(scene.id);
                 return (
-                  <button
+                  <Button
                     key={scene.id}
                     onClick={() => toggleScene(scene.id)}
-                    className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${
+                    aria-pressed={isSelected}
+                    className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                       isSelected
                         ? "border-primary bg-primary/10"
                         : "border-border hover:border-primary/40"
                     }`}
                   >
-                    <span className="text-2xl">{scene.emoji}</span>
                     <div>
                       <span className="text-xs font-semibold text-foreground block">
                         {scene.label}
                       </span>
-                      <span className="text-[9px] text-muted-foreground">{scene.desc}</span>
+                      <span className="text-caption text-muted-foreground">{scene.desc}</span>
                     </div>
                     {isSelected && <Check className="w-4 h-4 text-primary ml-auto shrink-0" />}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -303,49 +341,50 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
               Palavras-Chave (opcional)
             </h3>
             <div className="flex gap-2 mb-3">
-              <input
+              <Input
                 type="text"
+                aria-label="Nova palavra-chave"
                 value={newKeyword}
                 onChange={(e) => setNewKeyword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addKeyword()}
-                placeholder="Ex: promoção, verão, premium..."
-                className="flex-1 px-3 py-2 rounded-lg bg-surface-2 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+                placeholder="Ex.: promoção, verão, premium…"
+                className="flex-1"
               />
               <Button
                 size="sm"
                 variant="outline"
                 onClick={addKeyword}
                 disabled={!newKeyword.trim()}
+                aria-label="Adicionar palavra-chave"
+                title="Adicionar palavra-chave"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-4.5 h-4.5" />
               </Button>
             </div>
             <div className="flex flex-wrap gap-2">
               {keywords.map((kw, i) => (
-                <span
+                <FilterChip
                   key={i}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-2 border border-border text-xs text-foreground"
+                  onRemove={() => setKeywords((prev) => prev.filter((_, j) => j !== i))}
+                  removeLabel={`Remover palavra-chave ${kw}`}
                 >
                   {kw}
-                  <button onClick={() => setKeywords((prev) => prev.filter((_, j) => j !== i))}>
-                    <X className="w-3 h-3 text-muted-foreground hover:text-destructive" />
-                  </button>
-                </span>
+                </FilterChip>
               ))}
             </div>
           </motion.section>
 
-          {/* Reference Images (Higgsfield-inspired) */}
+          {/* Imagens de referência */}
           <motion.section
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.28 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
               Imagens de Referência (até 6)
             </h3>
             <div className="grid grid-cols-6 gap-2">
@@ -355,20 +394,21 @@ const VideoMoodboard = () => {
                   className="relative aspect-square rounded-lg overflow-hidden border border-border group"
                 >
                   <img src={img} alt={`Ref ${i + 1}`} className="w-full h-full object-cover" />
-                  <button
+                  <Button
                     onClick={() => setReferenceImages((prev) => prev.filter((_, idx) => idx !== i))}
-                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
                   >
-                    <X className="w-3 h-3" />
-                  </button>
+                    <X className="w-4 h-4 shrink-0" />
+                  </Button>
                 </div>
               ))}
               {referenceImages.length < 6 && (
                 <label className="aspect-square rounded-lg border-2 border-dashed border-border hover:border-primary/40 flex flex-col items-center justify-center cursor-pointer transition-colors">
                   <ImageIcon className="w-5 h-5 text-muted-foreground mb-1" />
-                  <span className="text-[8px] text-muted-foreground">Upload</span>
+                  <span className="text-caption text-muted-foreground">Upload</span>
                   <input
                     type="file"
+                    aria-label="Enviar imagens de referência"
                     accept="image/*"
                     multiple
                     className="hidden"
@@ -377,7 +417,7 @@ const VideoMoodboard = () => {
                 </label>
               )}
             </div>
-            <p className="text-[9px] text-muted-foreground mt-1.5">
+            <p className="text-caption text-muted-foreground mt-2">
               Suba imagens que representem a estética desejada — elas guiarão o estilo de geração
             </p>
           </motion.section>
@@ -388,20 +428,18 @@ const VideoMoodboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            <h3 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
               Preview do Moodboard
             </h3>
-            <div className="rounded-2xl border-2 border-border bg-card p-6">
+            <div className="rounded-lg border-2 border-border bg-card p-6">
               <div className="grid grid-cols-3 gap-4">
                 {/* Tone */}
                 <div className="space-y-2">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Tom
-                  </span>
+                  <span className="text-caption text-muted-foreground uppercase">Tom</span>
                   {selectedTone ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <span className="text-sm font-semibold text-foreground capitalize">
-                        {selectedTone}
+                      <span className="text-sm font-semibold text-foreground">
+                        {TONE_LABELS[selectedTone]}
                       </span>
                     </div>
                   ) : (
@@ -413,12 +451,10 @@ const VideoMoodboard = () => {
 
                 {/* Colors */}
                 <div className="space-y-2">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Cores
-                  </span>
+                  <span className="text-caption text-muted-foreground uppercase">Cores</span>
                   {selectedMood ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <div className="flex gap-1.5 mb-1">
+                      <div className="flex gap-2 mb-1">
                         {MOODS.find((m) => m.value === selectedMood)?.colors.map((c, i) => (
                           <div
                             key={i}
@@ -434,8 +470,8 @@ const VideoMoodboard = () => {
                           />
                         ))}
                       </div>
-                      <span className="text-caption text-muted-foreground capitalize">
-                        {selectedMood}
+                      <span className="text-caption text-muted-foreground">
+                        {MOODS.find((m) => m.value === selectedMood)?.label ?? selectedMood}
                       </span>
                     </div>
                   ) : (
@@ -449,22 +485,10 @@ const VideoMoodboard = () => {
 
                 {/* Scenes */}
                 <div className="space-y-2">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Cenários
-                  </span>
+                  <span className="text-caption text-muted-foreground uppercase">Cenários</span>
                   {selectedScenes.length > 0 ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <div className="flex gap-1">
-                        {selectedScenes.map((s) => {
-                          const scene = REFERENCE_SCENES.find((r) => r.id === s);
-                          return (
-                            <span key={s} className="text-lg">
-                              {scene?.emoji}
-                            </span>
-                          );
-                        })}
-                      </div>
-                      <span className="text-caption text-muted-foreground">
+                      <span className="block text-caption text-muted-foreground">
                         {selectedScenes.length} cenário{selectedScenes.length > 1 ? "s" : ""}
                       </span>
                     </div>
@@ -479,14 +503,12 @@ const VideoMoodboard = () => {
               {/* Keywords */}
               {keywords.length > 0 && (
                 <div className="mt-4 pt-4 border-t border-border">
-                  <span className="text-caption font-mono text-muted-foreground uppercase">
-                    Keywords
-                  </span>
-                  <div className="flex flex-wrap gap-1.5 mt-1">
+                  <span className="text-caption text-muted-foreground uppercase">Keywords</span>
+                  <div className="flex flex-wrap gap-2 mt-1">
                     {keywords.map((kw, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-caption font-medium"
+                        className="px-2 .5 rounded-full bg-primary/10 text-primary font-medium"
                       >
                         {kw}
                       </span>
@@ -498,10 +520,24 @@ const VideoMoodboard = () => {
           </motion.section>
 
           {/* Action */}
-          <div className="flex items-center justify-center pb-8">
-            <Button size="lg" className="gap-2 px-8" disabled={!isComplete} onClick={handleApply}>
-              <Sparkles className="w-4 h-4" />
-              Aplicar Moodboard e Criar Vídeo
+          <div className="flex flex-col items-center justify-center pb-8">
+            {!isComplete && (
+              <p
+                id="motivo-moodboard"
+                className="text-caption text-muted-foreground text-center mb-2"
+              >
+                Falta escolher: {falta}.
+              </p>
+            )}
+            <Button
+              size="lg"
+              className="gap-2 px-8"
+              disabled={!isComplete}
+              onClick={handleApply}
+              aria-describedby={!isComplete ? "motivo-moodboard" : undefined}
+            >
+              <ArrowRight className="w-4 h-4 shrink-0" />
+              Aplicar ao Vídeo
             </Button>
           </div>
         </div>

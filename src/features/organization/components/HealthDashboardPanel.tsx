@@ -4,9 +4,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Activity, Heart, ShieldCheck, ShieldAlert, ShieldX, Loader2 } from "lucide-react";
+import { Activity, Heart, ShieldCheck, ShieldAlert, ShieldX } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface MaintenanceStats {
   audit_log_total: number;
@@ -55,22 +57,22 @@ const LEVEL_META: Record<
   { color: string; bg: string; icon: typeof ShieldCheck; label: string; score: number }
 > = {
   excellent: {
-    color: "text-emerald-500",
-    bg: "bg-emerald-500/10 border-emerald-500/30",
+    color: "text-success",
+    bg: "bg-success/10 border-success/30",
     icon: ShieldCheck,
     label: "Excelente",
     score: 100,
   },
   good: {
-    color: "text-sky-500",
-    bg: "bg-sky-500/10 border-sky-500/30",
+    color: "text-info",
+    bg: "bg-info/10 border-info/30",
     icon: ShieldCheck,
     label: "Saudável",
     score: 80,
   },
   warning: {
-    color: "text-amber-500",
-    bg: "bg-amber-500/10 border-amber-500/30",
+    color: "text-warning",
+    bg: "bg-warning/10 border-warning/30",
     icon: ShieldAlert,
     label: "Atenção",
     score: 55,
@@ -205,7 +207,7 @@ export function HealthDashboardPanel() {
         status,
         detail:
           critical > 0
-            ? `${critical} regressão(ões) crítica(s)`
+            ? `${plural(critical, "regressão crítica", "regressões críticas")}`
             : warning > 0
               ? `${warning} em atenção`
               : `${items.length} origens dentro do baseline`,
@@ -239,14 +241,14 @@ export function HealthDashboardPanel() {
   return (
     <Card className={`border ${LEVEL_META[overall].bg} transition-colors`}>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <Heart className={`h-4 w-4 ${LEVEL_META[overall].color}`} /> Saúde do sistema
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {loading && signals.length === 0 ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Consolidando métricas…
+            <Spinner size="sm" /> Consolidando métricas…
           </div>
         ) : (
           <>
@@ -254,7 +256,7 @@ export function HealthDashboardPanel() {
               <div className="flex items-center gap-3">
                 <OverallIcon className={`h-8 w-8 ${LEVEL_META[overall].color}`} />
                 <div>
-                  <div className="text-2xl font-bold font-mono">
+                  <div className="text-2xl font-semibold font-mono">
                     {score}
                     <span className="text-sm text-muted-foreground">/100</span>
                   </div>
@@ -269,7 +271,7 @@ export function HealthDashboardPanel() {
               <div className="flex-1 max-w-xs">
                 <Progress value={score} className="h-2" />
                 <p className="text-caption text-muted-foreground mt-1 text-right">
-                  {signals.length} sinal(is) monitorado(s)
+                  {plural(signals.length, "sinal monitorado", "sinais monitorados")}
                 </p>
               </div>
             </div>
@@ -281,18 +283,18 @@ export function HealthDashboardPanel() {
                 return (
                   <div
                     key={s.key}
-                    className={`flex items-start gap-2 p-2.5 rounded-md border ${meta.bg}`}
+                    className={`flex items-start gap-2 p-2 rounded-md border ${meta.bg}`}
                   >
                     <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${meta.color}`} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold">{s.label}</span>
-                        <Badge variant="outline" className={`${meta.color} text-[9px] h-4 px-1`}>
+                        <Badge variant="outline" className={`${meta.color} `}>
                           {meta.label}
                         </Badge>
                       </div>
                       <p
-                        className="text-[11px] text-muted-foreground mt-0.5 truncate"
+                        className="text-caption text-muted-foreground mt-0.5 truncate"
                         title={s.detail}
                       >
                         {s.detail}
@@ -304,7 +306,7 @@ export function HealthDashboardPanel() {
             </div>
 
             <p className="text-caption leading-[18px] text-muted-foreground flex items-center gap-1 pt-1 border-t">
-              <Activity className="h-3 w-3" />
+              <Activity className="h-4 w-4 shrink-0" />
               Score composto ponderado (retenção, execuções, snapshot, SLO). Atualiza a cada 60s.
             </p>
           </>

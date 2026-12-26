@@ -69,9 +69,7 @@ function makeDefaults(overrides: Partial<MockupEditorContextValue> = {}): Mockup
     currentPlacement: { x: 10, y: 10, scale: 0.8, rotation: 0, flipH: false, flipV: false },
     updatePlacement: vi.fn(),
     currentViewLabel: "Frente",
-    views: [
-      { id: "front", label: "Frente", icon: "🟦", areaPercent: { x: 0, y: 0, w: 100, h: 100 } },
-    ],
+    views: [{ id: "front", label: "Frente", areaPercent: { x: 0, y: 0, w: 100, h: 100 } }],
     approvedViews: new Set(),
     toggleApproval: vi.fn(),
     exportFormat: "png",
@@ -157,7 +155,7 @@ test("AI Suggestion summary and preview toggle", () => {
   expect(screen.getByText("80% / 0°")).toBeDefined();
   expect(screen.getByText("120% / 45°")).toBeDefined();
 
-  const toggleBtn = screen.getByText("Ver Sugestão");
+  const toggleBtn = screen.getByText("Ver sugestão");
   fireEvent.click(toggleBtn);
   expect(setIsPreviewingAI).toHaveBeenCalledWith(true);
 });

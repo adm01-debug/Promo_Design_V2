@@ -3,6 +3,7 @@ import autoTable from "jspdf-autotable";
 import { format } from "date-fns";
 import type { Asset } from "../hooks/use-assets";
 import type { Client } from "@/features/clients/hooks/use-clients";
+import { formatBytes, formatNumberBr } from "@/lib/format";
 
 const TYPE_LABEL: Record<string, string> = {
   logo: "Logo",
@@ -12,14 +13,6 @@ const TYPE_LABEL: Record<string, string> = {
   document: "Documento",
   other: "Outro",
 };
-
-function formatBytes(n?: number | null): string {
-  if (n == null || !Number.isFinite(n)) return "—";
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-  if (n < 1024 * 1024 * 1024) return `${(n / 1024 / 1024).toFixed(1)} MB`;
-  return `${(n / 1024 / 1024 / 1024).toFixed(2)} GB`;
-}
 
 /**
  * Available PDF columns. The order here defines the canonical ordering when
@@ -71,12 +64,9 @@ export interface AssetsPdfFiltersSummary {
 
 /** Format a byte-size into "1.5 MB", "120 KB" etc., honoring the user's chosen unit. */
 function formatSize(bytes: number, unit?: "KB" | "MB"): string {
-  if (unit === "KB") return `${(bytes / 1024).toFixed(bytes < 1024 * 10 ? 1 : 0)} KB`;
-  if (unit === "MB") return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-  return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;
+  if (unit === "KB") return `${formatNumberBr(bytes / 1024, bytes < 1024 * 10 ? 1 : 0)} KB`;
+  if (unit === "MB") return `${formatNumberBr(bytes / 1024 / 1024, 2)} MB`;
+  return formatBytes(bytes);
 }
 
 /** Builds an ordered list of `[label, value]` pairs for every active filter. */
@@ -186,7 +176,7 @@ export function buildAssetsPdf(
     doc.setFont("helvetica", "bold");
     doc.setFontSize(14);
     doc.setTextColor(20);
-    doc.text("Biblioteca de Assets — Exportação", MARGIN_X, HEADER_TITLE_Y);
+    doc.text("Biblioteca de arquivos: Exportacao", MARGIN_X, HEADER_TITLE_Y);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
@@ -307,7 +297,7 @@ export function buildAssetsPdf(
       doc.line(MARGIN_X, FOOTER_Y - 8, pageW - MARGIN_X, FOOTER_Y - 8);
       doc.setFontSize(8);
       doc.setTextColor(140);
-      doc.text(`Biblioteca de Assets · ${filters.shown} de ${filters.total}`, MARGIN_X, FOOTER_Y);
+      doc.text(`Biblioteca de arquivos: ${filters.shown} de ${filters.total}`, MARGIN_X, FOOTER_Y);
       // Page number is filled in below once the total is known.
       void data;
     },

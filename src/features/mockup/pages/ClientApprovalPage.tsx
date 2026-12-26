@@ -9,7 +9,18 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, X, Loader2, Clock, ShieldCheck, Package, ZoomIn, ZoomOut } from "lucide-react";
+import ErrorState from "@/components/ErrorState";
+import {
+  Check,
+  X,
+  Clock,
+  ShieldCheck,
+  Package,
+  ZoomIn,
+  ZoomOut,
+  Link2Off,
+  SearchX,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
@@ -20,6 +31,10 @@ import type { SurfaceType } from "@/features/mockup";
 import type { Placement } from "@/features/mockup/hooks/use-mockup-editor-state";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
+import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { Label } from "@/components/ui/label";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-approval";
 
@@ -44,25 +59,24 @@ const TOKEN_RE = /^[0-9a-f]{48}$/;
 function useApprovalLookup(token: string | undefined) {
   const [state, setState] = useState<{
     loading: boolean;
-    error: string | null;
+    error: "invalido" | "falha" | null;
     data: ApprovalSnapshot | null;
   }>({ loading: true, error: null, data: null });
 
   const reload = useCallback(async () => {
     if (!token || !TOKEN_RE.test(token)) {
-      setState({ loading: false, error: "Link inválido", data: null });
+      setState({ loading: false, error: "invalido", data: null });
       return;
     }
     setState({ loading: true, error: null, data: null });
     try {
       const res = await fetch(`${EDGE_URL}?token=${encodeURIComponent(token)}`);
       if (res.status === 404) {
-        setState({ loading: false, error: "Link inválido ou expirado", data: null });
+        setState({ loading: false, error: "invalido", data: null });
         return;
       }
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        setState({ loading: false, error: body.error ?? "Erro ao carregar aprovação", data: null });
+        setState({ loading: false, error: "falha", data: null });
         return;
       }
       const body = await res.json();
@@ -70,7 +84,7 @@ function useApprovalLookup(token: string | undefined) {
     } catch {
       setState({
         loading: false,
-        error: "Erro de conexão. Verifique sua internet e tente novamente.",
+        error: "falha",
         data: null,
       });
     }
@@ -84,10 +98,12 @@ function useApprovalLookup(token: string | undefined) {
 }
 
 const ClientApprovalPage = () => {
+  usePageTitle("Aprovação do mockup");
   const { token = "" } = useParams<{ token: string }>();
   const { loading, error, data, reload } = useApprovalLookup(token);
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState<"approved" | "rejected" | null>(null);
+  const [confirmar, setConfirmar] = useState<"approved" | "rejected" | null>(null);
   const [zoom, setZoom] = useState(100);
   const [warpUrl, setWarpUrl] = useState<string | null>(null);
 
@@ -151,7 +167,7 @@ const ClientApprovalPage = () => {
       }
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body.error ?? "Erro ao registrar sua resposta");
+        toast.error(body.error ?? "Não foi possível registrar sua resposta. Tente novamente.");
         return;
       }
       toast.success(
@@ -161,7 +177,7 @@ const ClientApprovalPage = () => {
       );
       reload();
     } catch {
-      toast.error("Erro de conexão. Tente novamente.");
+      toast.error("Sem conexão. Confira a internet e tente novamente.");
     } finally {
       setSubmitting(null);
     }
@@ -182,7 +198,7 @@ const ClientApprovalPage = () => {
   }, [data]);
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <main className="min-h-screen bg-background flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -191,10 +207,10 @@ const ClientApprovalPage = () => {
         {/* Header */}
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium mb-3">
-            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            Aprovação segura de mockup
+            <ShieldCheck className="w-4.5 h-4.5" aria-hidden="true" />
+            Promo Brindes · Aprovação de mockup
           </div>
-          <h1 className="text-2xl font-display font-bold text-foreground">
+          <h1 className="text-2xl font-display font-semibold text-foreground">
             {data?.mockup?.name ?? "Aprovação de mockup"}
           </h1>
           {data?.mockup?.product_name && (
@@ -204,7 +220,12 @@ const ClientApprovalPage = () => {
             </p>
           )}
           {data?.client_name && (
-            <p className="text-xs text-muted-foreground mt-1">Preparado para {data.client_name}</p>
+            <p className="text-sm text-muted-foreground mt-1">Preparado para {data.client_name}</p>
+          )}
+          {data?.mockup?.name && data?.expires_at && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              Responda até {format(new Date(data.expires_at), "dd/MM/yyyy", { locale: ptBR })}
+            </p>
           )}
         </div>
 
@@ -213,23 +234,33 @@ const ClientApprovalPage = () => {
             className="flex flex-col items-center justify-center py-24 text-muted-foreground"
             role="status"
           >
-            <Loader2 className="w-8 h-8 animate-spin mb-3" aria-hidden="true" />
-            <span className="text-sm">Carregando mockup...</span>
+            <Spinner size="lg" className="mb-3" />
+            <span className="text-sm">Carregando mockup…</span>
           </div>
         )}
 
-        {error && (
-          <div className="text-center py-20">
-            <div className="text-3xl mb-3">🔗</div>
-            <h2 className="text-lg font-semibold text-foreground mb-1">{error}</h2>
-            <p className="text-sm text-muted-foreground">Peça ao remetente um link novo.</p>
-          </div>
+        {error === "falha" && (
+          <ErrorState
+            size="page"
+            retrySize="lg"
+            title="Não foi possível abrir o mockup"
+            onRetry={() => void reload()}
+          />
+        )}
+
+        {error === "invalido" && (
+          <ErrorState
+            size="page"
+            icon={<Link2Off className="h-6 w-6 text-muted-foreground" aria-hidden="true" />}
+            title="Link inválido ou expirado"
+            description="Peça um link novo a quem enviou este mockup."
+          />
         )}
 
         {!loading && !error && !data && (
           <div className="text-center py-20">
-            <div className="text-3xl mb-3">🔍</div>
-            <h2 className="text-lg font-semibold text-foreground mb-1">Nada por aqui</h2>
+            <SearchX className="mx-auto mb-3 h-6 w-6 text-muted-foreground" aria-hidden="true" />
+            <h2 className="text-section font-semibold text-foreground mb-1">Nada por aqui</h2>
             <p className="text-sm text-muted-foreground">Link não encontrado.</p>
           </div>
         )}
@@ -240,7 +271,7 @@ const ClientApprovalPage = () => {
               <decisionContent.Icon
                 className={`w-8 h-8 ${
                   data?.status === "approved"
-                    ? "text-emerald-500"
+                    ? "text-success"
                     : data?.status === "rejected"
                       ? "text-destructive"
                       : "text-muted-foreground"
@@ -248,14 +279,14 @@ const ClientApprovalPage = () => {
                 aria-hidden="true"
               />
             </div>
-            <h2 className="text-xl font-semibold text-foreground">{decisionContent.title}</h2>
+            <h2 className="text-section font-semibold text-foreground">{decisionContent.title}</h2>
             {decisionContent.note && (
               <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto italic">
                 “{decisionContent.note}”
               </p>
             )}
             {data?.decided_at && (
-              <p className="text-xs text-muted-foreground mt-2">
+              <p className="text-sm text-muted-foreground mt-2">
                 Respondido em{" "}
                 {format(new Date(data.decided_at), "dd 'de' MMMM 'de' yyyy 'às' HH:mm", {
                   locale: ptBR,
@@ -267,42 +298,40 @@ const ClientApprovalPage = () => {
 
         {data?.mockup && !loading && !error && (
           <>
-            <div className="bg-card border border-border rounded-xl overflow-hidden shadow-sm">
+            <div className="bg-card border border-border rounded-xl overflow-hidden shadow-card">
               <div className="flex items-center justify-between px-4 py-2 border-b border-border">
-                <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
-                  <Package className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="text-xs text-muted-foreground flex items-center gap-2">
+                  <Package className="w-4.5 h-4.5" aria-hidden="true" />
                   Arte{data.mockup.product_name ? ` ${data.mockup.product_name}` : " do mockup"}
                 </span>
                 <div className="flex items-center gap-1" role="group" aria-label="Controle de zoom">
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7"
+                    size="icon-sm"
                     onClick={() => setZoom((z) => Math.max(50, z - 25))}
                     aria-label="Diminuir zoom"
                   >
-                    <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ZoomOut className="w-4.5 h-4.5" aria-hidden="true" />
                   </Button>
                   <span
-                    className="text-xs font-mono text-muted-foreground w-10 text-center"
+                    className="text-xs text-muted-foreground w-10 text-center"
                     aria-live="polite"
                   >
                     {zoom}%
                   </span>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7"
+                    size="icon-sm"
                     onClick={() => setZoom((z) => Math.min(200, z + 25))}
                     aria-label="Aumentar zoom"
                   >
-                    <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ZoomIn className="w-4.5 h-4.5" aria-hidden="true" />
                   </Button>
                 </div>
               </div>
               {availableViews.length > 1 && (
                 <div
-                  className="flex items-center gap-1.5 px-4 py-2 border-b border-border overflow-x-auto"
+                  className="flex items-center gap-2 px-4 py-2 border-b border-border overflow-x-auto"
                   role="group"
                   aria-label="Face do produto"
                 >
@@ -310,27 +339,18 @@ const ClientApprovalPage = () => {
                     <Button
                       key={view.id}
                       variant={view.id === currentView.id ? "secondary" : "ghost"}
-                      size="sm"
-                      className="h-7 text-xs shrink-0"
+                      size="xs"
+                      className="shrink-0"
                       aria-pressed={view.id === currentView.id}
                       onClick={() => setActiveViewId(view.id)}
                     >
-                      <span aria-hidden="true" className="mr-1">
-                        {view.icon}
-                      </span>
                       {view.label}
                     </Button>
                   ))}
                 </div>
               )}
               <div className="relative">
-                <div
-                  className="overflow-auto p-6"
-                  style={{
-                    background:
-                      "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
-                  }}
-                >
+                <div className="overflow-auto p-6 bg-checkerboard">
                   <ScaledCanvas size={420} zoom={zoom}>
                     <div className="relative h-full w-full bg-white rounded-lg border border-border shadow">
                       {thumbnail && (
@@ -390,57 +410,67 @@ const ClientApprovalPage = () => {
                     </div>
                   </ScaledCanvas>
                 </div>
-                {/* Fora do quadro escalado: o texto da validade não encolhe no celular. */}
-                {data.expires_at && (
-                  <span className="absolute top-2 right-2 bg-background/90 border border-border rounded-full px-2 py-0.5 text-caption font-mono text-muted-foreground flex items-center gap-1">
-                    <Clock className="w-3 h-3" aria-hidden="true" />
-                    Expira {format(new Date(data.expires_at), "dd/MM", { locale: ptBR })}
-                  </span>
-                )}
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-5 mt-4 shadow-sm">
-              <h2 className="text-sm font-semibold text-foreground mb-3">Sua decisão</h2>
+            <div className="bg-card border border-border rounded-xl p-4 mt-4 shadow-card">
+              <h2 className="text-section font-semibold text-foreground mb-3">Sua decisão</h2>
+              <Label htmlFor="comentario">Comentário (opcional)</Label>
               <Textarea
+                id="comentario"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Comentário (opcional) — ex.: ajustar cor da logo, aumentar logo..."
-                className="min-h-[80px] mb-3"
+                placeholder="Ex.: aumentar a logo"
+                className="mb-3 mt-2 min-h-[80px] text-base md:text-sm"
                 maxLength={1000}
               />
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col-reverse sm:flex-row gap-3">
                 <Button
-                  variant="destructive"
-                  className="flex-1"
-                  onClick={() => handleDecide("rejected")}
+                  variant="outline"
+                  size="lg"
+                  className="flex-1 text-destructive"
+                  onClick={() => setConfirmar("rejected")}
                   disabled={!!submitting}
                 >
-                  {submitting === "rejected" ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
-                  ) : (
-                    <X className="w-4 h-4 mr-2" aria-hidden="true" />
-                  )}
+                  <X className="w-4 h-4 " aria-hidden="true" />
                   Rejeitar
                 </Button>
                 <Button
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-700"
-                  onClick={() => handleDecide("approved")}
+                  variant="success"
+                  size="lg"
+                  className="flex-1"
+                  onClick={() => setConfirmar("approved")}
                   disabled={!!submitting}
                 >
-                  {submitting === "approved" ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
-                  ) : (
-                    <Check className="w-4 h-4 mr-2" aria-hidden="true" />
-                  )}
+                  <Check className="w-4 h-4 " aria-hidden="true" />
                   Aprovar
                 </Button>
               </div>
             </div>
           </>
         )}
+        <ConfirmDialog
+          open={confirmar !== null}
+          onOpenChange={(aberto) => {
+            if (!aberto) setConfirmar(null);
+          }}
+          title={confirmar === "approved" ? "Confirmar aprovação?" : "Confirmar rejeição?"}
+          description={
+            confirmar === "rejected" && !note.trim()
+              ? "Você não escreveu o que precisa mudar. Depois de enviar, a resposta não pode ser alterada."
+              : "Depois de enviar, a resposta não pode ser alterada."
+          }
+          confirmLabel={confirmar === "approved" ? "Aprovar" : "Rejeitar"}
+          variant={confirmar === "approved" ? "success" : "destructive"}
+          loading={!!submitting}
+          onConfirm={() => {
+            const decisao = confirmar;
+            setConfirmar(null);
+            if (decisao) void handleDecide(decisao);
+          }}
+        />
       </motion.div>
-    </div>
+    </main>
   );
 };
 

@@ -1,6 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
-import { AlertTriangle, RefreshCw } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import ErrorState from "@/components/ErrorState";
 import { ErrorLogger } from "@/lib/error-logger";
 
 interface Props {
@@ -44,33 +43,17 @@ class ModuleErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div
-          role="alert"
-          aria-live="assertive"
-          className="flex flex-col items-center justify-center min-h-[60vh] gap-5 p-6"
-        >
-          <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center">
-            <AlertTriangle className="w-8 h-8 text-destructive" aria-hidden="true" />
-          </div>
-          <div className="text-center space-y-1.5 max-w-md">
-            <h2 className="text-lg font-display font-bold text-foreground">
-              O módulo <span className="text-primary">{this.props.moduleName}</span> falhou
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {this.state.error?.message ||
-                "Um erro inesperado interrompeu esta área. Os outros módulos continuam funcionando."}
-            </p>
-          </div>
-          <Button
-            onClick={this.handleRetry}
-            className="gap-2"
-            aria-label="Tentar carregar módulo novamente"
-          >
-            <RefreshCw className="w-4 h-4" aria-hidden="true" /> Tentar novamente
-          </Button>
-          <p className="text-caption text-muted-foreground font-mono">
-            {this.state.error?.name || "UnknownError"}
-          </p>
+        <div className="flex flex-col items-center gap-4">
+          <ErrorState
+            size="page"
+            title={`Não foi possível abrir ${this.props.moduleName}`}
+            description="Um erro inesperado interrompeu esta área. Os outros módulos continuam funcionando."
+            onRetry={this.handleRetry}
+          />
+          <details className="max-w-md text-center text-caption text-muted-foreground">
+            <summary>Detalhe para o suporte</summary>
+            <p className="mt-1 break-words font-mono">{this.state.error?.message}</p>
+          </details>
         </div>
       );
     }

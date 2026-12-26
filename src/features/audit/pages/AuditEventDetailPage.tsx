@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ArrowLeft, Copy, ExternalLink, ScrollText, AlertCircle, ChevronDown } from "lucide-react";
+import ErrorState from "@/components/ErrorState";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,11 +12,13 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useOrganizations, useOrgMembers } from "@/hooks/use-organization";
 import { type AuditAction, useAuditEvent, useAuditRecordHistory } from "../hooks/use-audit-log";
 import { AuditDiffView } from "../components/AuditDiffView";
 import { cn } from "@/lib/utils";
+import { PageTitle } from "../../../components/PageHeader";
+import { actionLabel, tableLabel } from "../lib/audit-labels";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -36,13 +39,12 @@ function MetaRow({
   mono?: boolean;
   truncate?: boolean;
 }) {
-  const { toast } = useToast();
   const display = value ?? "—";
   const copy = async () => {
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      toast({ title: "Copiado", description: value });
+      toast("Copiado", { description: value });
     } catch {
       /* noop */
     }
@@ -63,13 +65,13 @@ function MetaRow({
         )}
         {copyable && value && (
           <Button
-            size="icon"
+            size="icon-sm"
             variant="ghost"
-            className="h-6 w-6 shrink-0"
+            className="shrink-0"
             aria-label={`Copiar ${label}`}
             onClick={copy}
           >
-            <Copy className="h-3 w-3" />
+            <Copy className="h-4 w-4 shrink-0" />
           </Button>
         )}
       </div>
@@ -78,13 +80,12 @@ function MetaRow({
 }
 
 function JsonBlock({ title, value }: { title: string; value: unknown }) {
-  const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const json = JSON.stringify(value ?? null, null, 2);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(json);
-      toast({ title: "JSON copiado", description: title });
+      toast("JSON copiado", { description: title });
     } catch {
       /* noop */
     }
@@ -93,19 +94,19 @@ function JsonBlock({ title, value }: { title: string; value: unknown }) {
     <Collapsible open={open} onOpenChange={setOpen}>
       <div className="flex items-center gap-2">
         <CollapsibleTrigger asChild>
-          <Button size="sm" variant="ghost" className="h-7 px-2">
+          <Button size="xs" variant="ghost">
             <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
             <span className="text-xs font-medium">{title}</span>
           </Button>
         </CollapsibleTrigger>
         <Button
-          size="sm"
+          size="xs"
           variant="ghost"
-          className="h-7 px-2 ml-auto"
+          className="ml-auto"
           onClick={copy}
           aria-label={`Copiar JSON ${title}`}
         >
-          <Copy className="h-3 w-3" />
+          <Copy className="h-4 w-4 shrink-0" />
           <span className="text-xs">Copiar</span>
         </Button>
       </div>
@@ -120,10 +121,9 @@ function JsonBlock({ title, value }: { title: string; value: unknown }) {
 
 const AuditEventDetailPage = () => {
   const { eventId } = useParams<{ eventId: string }>();
-  const navigate = useNavigate();
   const [onlyChanged, setOnlyChanged] = useState(false);
 
-  const { data: event, isLoading, isError, error } = useAuditEvent(eventId);
+  const { data: event, isLoading, isError, error, refetch } = useAuditEvent(eventId);
   const { currentOrgId } = useOrganizations();
   const { members } = useOrgMembers(currentOrgId);
   const { data: history = [] } = useAuditRecordHistory(event?.table_name, event?.record_id);
@@ -133,11 +133,6 @@ const AuditEventDetailPage = () => {
     const m = members.find((mb) => mb.user_id === event.user_id);
     return m ? `${m.user_id.slice(0, 8)}… (${m.role})` : (event.user_id ?? "").slice(0, 8) + "…";
   }, [members, event]);
-
-  const goBack = () => {
-    if (window.history.length > 1) navigate(-1);
-    else navigate("/audit");
-  };
 
   if (isLoading) {
     return (
@@ -151,26 +146,44 @@ const AuditEventDetailPage = () => {
   }
 
   if (isError || !event) {
+    if ((error as Error | undefined)?.message === "Evento não encontrado") {
+      return (
+        <div className="container mx-auto p-6">
+          <Card className="max-w-xl mx-auto">
+            <CardContent className="p-8 flex flex-col items-center text-center gap-4">
+              <AlertCircle className="h-12 w-12 text-destructive" />
+              <div>
+                <h2 className="text-section font-semibold">Evento não encontrado</h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  O evento não existe ou você não tem permissão para visualizá-lo.
+                </p>
+              </div>
+              <Button asChild>
+                <Link to="/audit">
+                  <ArrowLeft className="h-4 w-4 shrink-0" />
+                  Voltar para auditoria
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      );
+    }
     return (
-      <div className="container mx-auto p-6">
-        <Card className="max-w-xl mx-auto">
-          <CardContent className="p-8 flex flex-col items-center text-center gap-4">
-            <AlertCircle className="h-12 w-12 text-destructive" />
-            <div>
-              <h2 className="text-xl font-semibold">Evento não encontrado</h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                {(error as Error | undefined)?.message ??
-                  "O evento não existe ou você não tem permissão para visualizá-lo."}
-              </p>
-            </div>
-            <Button asChild>
-              <Link to="/audit">
-                <ArrowLeft className="h-4 w-4" />
-                Voltar para auditoria
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="container mx-auto p-6 space-y-4">
+        <ErrorState
+          size="page"
+          title="Não foi possível abrir o evento"
+          onRetry={() => void refetch()}
+        />
+        <div className="flex justify-center">
+          <Button asChild variant="outline">
+            <Link to="/audit">
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              Voltar para auditoria
+            </Link>
+          </Button>
+        </div>
       </div>
     );
   }
@@ -179,19 +192,17 @@ const AuditEventDetailPage = () => {
     <div className="container mx-auto p-6 space-y-4">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-start gap-3">
-          <Button variant="ghost" size="sm" onClick={goBack} aria-label="Voltar">
-            <ArrowLeft className="h-4 w-4" />
-            Voltar
-          </Button>
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2 flex-wrap">
-              <ScrollText className="h-6 w-6" />
+            <PageTitle>
+              <ScrollText className="w-5 h-5" />
               <span>Evento de auditoria</span>
-              <Badge variant={ACTION_VARIANT[event.action]} role="status">
-                {event.action}
+              <Badge variant={ACTION_VARIANT[event.action]} role="status" title={event.action}>
+                {actionLabel(event.action)}
               </Badge>
-              <span className="font-mono text-base text-muted-foreground">{event.table_name}</span>
-            </h1>
+              <span className="text-base text-muted-foreground" title={event.table_name}>
+                {tableLabel(event.table_name)}
+              </span>
+            </PageTitle>
             <p className="text-sm text-muted-foreground mt-1">
               {format(new Date(event.created_at), "dd/MM/yyyy HH:mm:ss")}{" "}
               <span className="ml-2">
@@ -206,30 +217,32 @@ const AuditEventDetailPage = () => {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Metadados</CardTitle>
+          <CardTitle>Metadados</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <MetaRow label="ID do evento" value={event.id} mono copyable />
           <div className="flex flex-col gap-1 min-w-0">
-            <span className="text-xs uppercase tracking-wide text-muted-foreground">Record ID</span>
+            <span className="text-xs uppercase tracking-wide text-muted-foreground">
+              ID do registro
+            </span>
             <div className="flex items-center gap-2 flex-wrap min-w-0">
               <span className="font-mono text-xs break-all">{event.record_id ?? "—"}</span>
               {event.record_id && (
                 <>
                   <Button
-                    size="icon"
+                    size="icon-sm"
                     variant="ghost"
-                    className="h-6 w-6 shrink-0"
-                    aria-label="Copiar record id"
+                    className="shrink-0"
+                    aria-label="Copiar ID do registro"
                     onClick={() =>
                       event.record_id && navigator.clipboard.writeText(event.record_id)
                     }
                   >
-                    <Copy className="h-3 w-3" />
+                    <Copy className="h-4 w-4 shrink-0" />
                   </Button>
-                  <Button asChild size="sm" variant="outline" className="h-7 px-2">
+                  <Button asChild size="xs" variant="outline">
                     <Link to={`/audit?q=${event.record_id}`}>
-                      <ExternalLink className="h-3 w-3" />
+                      <ExternalLink className="h-4 w-4 shrink-0" />
                       Ver outros eventos
                     </Link>
                   </Button>
@@ -237,11 +250,11 @@ const AuditEventDetailPage = () => {
               )}
             </div>
           </div>
-          <MetaRow label="Tabela" value={event.table_name} mono />
+          <MetaRow label="Tabela" value={tableLabel(event.table_name)} />
           <MetaRow label="Usuário" value={`${userLabel} — ${event.user_id}`} mono truncate />
           <MetaRow label="Organização" value={event.organization_id} mono copyable />
-          <MetaRow label="IP address" value={event.ip_address} mono />
-          <MetaRow label="User agent" value={event.user_agent} truncate />
+          <MetaRow label="Endereço IP" value={event.ip_address} mono />
+          <MetaRow label="Navegador" value={event.user_agent} truncate />
           <MetaRow
             label="Data/hora (ISO)"
             value={new Date(event.created_at).toISOString()}
@@ -253,7 +266,7 @@ const AuditEventDetailPage = () => {
 
       <Card>
         <CardHeader className="pb-3 flex-row items-center justify-between space-y-0">
-          <CardTitle className="text-base">Diff visual</CardTitle>
+          <CardTitle>O que mudou</CardTitle>
           {event.action === "UPDATE" && (
             <div className="flex items-center gap-2">
               <Switch id="only-changed" checked={onlyChanged} onCheckedChange={setOnlyChanged} />
@@ -275,7 +288,7 @@ const AuditEventDetailPage = () => {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">JSON cru</CardTitle>
+          <CardTitle>JSON cru</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <JsonBlock title="old_values" value={event.old_values} />
@@ -286,7 +299,7 @@ const AuditEventDetailPage = () => {
       {event.record_id && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">
+            <CardTitle>
               Histórico do registro{" "}
               <span className="text-xs font-normal text-muted-foreground">
                 ({history.length} eventos)
@@ -305,16 +318,20 @@ const AuditEventDetailPage = () => {
                       <Link
                         to={`/audit/event/${h.id}`}
                         className={cn(
-                          "flex items-center gap-3 py-2 px-2 -mx-2 rounded hover:bg-accent transition-colors",
-                          isCurrent && "bg-accent/50 pointer-events-none",
+                          "flex items-center gap-3 py-2 px-2 -mx-2 rounded hover:bg-muted transition-colors",
+                          isCurrent && "bg-primary/10 pointer-events-none",
                         )}
                         aria-current={isCurrent ? "page" : undefined}
                       >
-                        <Badge variant={ACTION_VARIANT[h.action]} className="shrink-0">
-                          {h.action}
+                        <Badge
+                          variant={ACTION_VARIANT[h.action]}
+                          className="shrink-0"
+                          title={h.action}
+                        >
+                          {actionLabel(h.action)}
                         </Badge>
                         <span className="text-sm tabular-nums">
-                          {format(new Date(h.created_at), "dd/MM/yy HH:mm:ss")}
+                          {format(new Date(h.created_at), "dd/MM/yyyy HH:mm:ss")}
                         </span>
                         <span className="text-xs text-muted-foreground font-mono truncate">
                           {(h.user_id ?? "").slice(0, 8)}…

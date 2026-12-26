@@ -99,7 +99,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768 e 1920x1080, `document.documentElement.scrollHeight === innerHeight` nas 14 telas de altura cheia e na lista de OS sem nenhuma ordem. No painel de OS sem nenhuma ordem a igualdade vale a 1920x1080; a 1366x768 ele rola só porque o próprio conteúdo passa da janela. O menu mede 240 px aberto e 64 px recolhido, e a borda esquerda do conteúdo encosta nele nos dois casos. Comando: `grep -rhoE '(min-)?h-screen' src/features/video src/features/magic-up src/features/service-orders src/features/mockup/pages/MockupNew.tsx src/features/mockup/pages/MockupEditor.tsx src/pages/Settings.tsx src/pages/ArchitectureDocs.tsx | wc -l` devolve hoje `18` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e004"></a>
 
@@ -131,7 +131,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812, em /mockup/editor e nas etapas Produto, Área e Canvas de /mockup/new, a barra tem `scrollWidth === clientWidth` e todo botão dela termina antes de 375 px. Em 1366 e 1920 px, sem o selo Todas as vistas aprovadas, as duas barras continuam com uma linha e cerca de 48 px de altura; no editor isso vale também com um produto de 36 letras, cujo nome termina em reticências quando falta espaço. Comando: `grep -hE 'className="h-12 bg-card border-b' src/features/mockup/components/EditorTopBar.tsx src/features/mockup/components/MockupTopBar.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001, E002
-- Status: [ ]
+- Status: [x]
 
 <a id="e006"></a>
 
@@ -179,7 +179,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /clients/:id/brand a 1366 e 1920 px o título ocupa uma linha (cerca de 32 px de altura); a 375 px os cinco botões terminam antes da borda da janela. Em /clients/:id/brand/history a 375 px o ícone do título mede 20x20 px. Comando: `grep -cE 'flex flex-wrap items-(end justify-between gap-4|center gap-2)"' src/features/dam/pages/BrandGuidelinesPage.tsx` devolve hoje `0` e deve devolver `2`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 <a id="e009"></a>
 
@@ -195,7 +195,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam/preview a 1366x768 e 1920x1080, `document.documentElement.scrollHeight === innerHeight`, e imagem, setas, contador e tira de miniaturas aparecem juntos sem rolar. No modo Ajustar, os retângulos da barra, das setas e do contador não se cruzam com o da imagem. Comando: `grep -hE 'min-h-screen|absolute top-3 left-3 right-3' src/features/dam/pages/DamPreviewPage.tsx src/features/dam/components/PreviewStage.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E001, E003
-- Status: [ ]
+- Status: [x]
 
 <a id="e010"></a>
 
@@ -211,7 +211,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Na tela de rascunhos a 375, 1366 e 1920 px, com o mouse sobre um cartão comum e sobre um marcado como modelo, os três botões ficam inteiros dentro da borda do cartão e Excluir abre a confirmação. Comando: `grep -c 'size="icon"' src/features/mockup/pages/MockupDrafts.tsx` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e011"></a>
 
@@ -243,7 +243,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/generate a 1366x768, com um produto escolhido, o painel esquerdo tem um só elemento com `scrollHeight` maior que `clientHeight` e rolagem (o próprio painel); rolando até o fim aparecem os campos da campanha, 6 inspirações, o botão Ver mais e os detalhes do produto. Comando: `grep -hE 'max-h-\[300px\]|p-3 flex-1 overflow-auto' src/features/magic-up/components/InspirationGallery.tsx src/features/magic-up/components/MagicUpLeftPanel.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e013"></a>
 
@@ -259,7 +259,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/generate a 375, 1366 e 1920 px, o retângulo de cada botão (Prompts, Gerar lote, Gerar) não cruza o do campo de texto; em 1366 px um prompt de 4 linhas aparece inteiro. Comando: `grep -c 'absolute bottom-3 right-3' src/features/magic-up/pages/MagicUpGenerate.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e014"></a>
 
@@ -275,7 +275,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/new a 1366x768, largura dividida pela altura da caixa da prévia dá 0,56 em 9:16, 0,80 em 4:5, 1,00 em 1:1 e 1,78 em 16:9 (tolerância de 0,02), igual nos passos 2 e 3. Comando: `grep -c 'max-h-' src/features/video/components/VideoNewConstants.ts` devolve hoje `4` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e015"></a>
 
@@ -291,7 +291,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/new, passo 3, formato 9:16, a 1366x600: rolando para cima aparece a borda superior da prévia e rolando para baixo aparece Gerar Vídeo inteiro. A 1920x1080 o conjunto continua centralizado na vertical. Comando: `grep -c 'flex-1 flex flex-col items-center justify-center p-8' src/features/video/pages/VideoNew.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E003
-- Status: [ ]
+- Status: [x]
 
 <a id="e016"></a>
 
@@ -307,7 +307,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/new a 1366x768 e 1920x1080, ao entrar no passo 2 o botão Pré-visualizar está inteiro na tela sem rolar e a barra dele termina junto com o painel, sem opções aparecendo por baixo; rolando o painel até o fim, o campo do prompt gerado aparece todo acima dele. Comando: `grep -c 'sticky bottom-0' src/features/video/pages/VideoNew.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E003
-- Status: [ ]
+- Status: [x]
 
 <a id="e017"></a>
 
@@ -323,7 +323,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/photodump a 1366 px, com cenas geradas, a imagem tem a mesma largura e a mesma altura da área quadrada do cartão (diferença de até 1 px) e nenhuma borda da cena é cortada. Comando: `grep -cF 'max-w-[70%]' src/features/video/pages/VideoPhotodump.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e018"></a>
 
@@ -339,7 +339,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/cinema a 1366x768, com as barras ligadas a parte visível da imagem tem largura dividida por altura de 2,39 (tolerância de 0,03) e, desligadas, 1,78. A 1920x1080 o quadro tem ao menos 1200 px de largura. A tela não mostra 2.39:1, 24fps nem LOG. Mudar iluminação, barras e granulado e clicar em Reset devolve os três ao estado de abertura. Comando: `grep -cE '2.39:1 Anamorphic|24fps|LOG →' src/features/video/pages/VideoCinema.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e019"></a>
 
@@ -355,7 +355,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order e em /mockup/service-order?edit=ID a 375 px, a barra tem `scrollWidth === clientWidth` e o seletor de situação e os quatro botões terminam antes de 375 px. Em 1366 e 1920 px a barra continua numa linha só. Comando: `grep -c 'flex flex-wrap' src/features/service-orders/components/ServiceOrderTopBar.tsx` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E002
-- Status: [ ]
+- Status: [x]
 
 <a id="e020"></a>
 
@@ -371,7 +371,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders a 375x812: document.documentElement.scrollWidth = 375, Exportar PDF, Nova OS e o botão de ordenar inteiros na tela, a faixa de filtros rola até Canceladas, e com a página rolada 500 px há 4 ou mais ordens inteiras visíveis (na simulação, 5). Em 1366x768 o topo continua preso, com 196 px. Comando: `grep -c '"sticky top-0 z-30' src/features/service-orders/pages/ServiceOrderList.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e021"></a>
 
@@ -387,7 +387,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 375x812: scrollWidth = 375 em /dashboard/widgets, com os 5 interruptores inteiros, e em /settings, com Testar, Atualizar, JSON e Limpar inteiros; em /mockup/service-order todos os campos da seção que traz o envio de arte têm a mesma margem esquerda e a mesma largura. Comando: `grep -hoE '"col-span-2' src/features/service-orders/components/ArtUploadField.tsx src/features/service-orders/components/AssetVersionUpdateBanner.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e022"></a>
 
@@ -403,7 +403,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-dashboard a 375, 1366 e 1920 px, com as 7 situações, o fim da última linha da legenda fica 16 px ou mais acima da borda de baixo do card, e a rosca não encosta na legenda. Comando: `grep -c 'height={36}' src/features/service-orders/pages/ServiceOrderDashboard.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e023"></a>
 
@@ -419,7 +419,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /catalog a sobra entre a área principal e o primeiro cartão é de 16 px dos dois lados em 375 px e de 24 px em 1100 e 1366 px; scrollWidth é igual à largura da janela. Comando: `grep -c 'max-w-5xl mx-auto space-y-6' src/features/catalog/pages/CatalogPage.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e024"></a>
 
@@ -435,7 +435,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor a 1366x768, com um logo colocado: os três rótulos têm contraste de 4,5:1 ou mais nos temas claro e escuro, parados e com o ponteiro em cima; Sugerir e Limpar Fundo têm 32 px de altura e texto de 12 px sem corte. Comando: `cat src/features/mockup/components/EditorRightPanel.tsx src/features/mockup/components/EditorTopBar.tsx | grep -cE 'h-7 text-\[10px\] gap-1 bg-primary/5|text-green-700'` devolve hoje `3` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e025"></a>
 
@@ -451,7 +451,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/inspiration, com o filtro Curadoria ligado, e em /video/new, a 1366 px, as etiquetas têm contraste de 4,5:1 ou mais nos dois temas (calculado: 13,09:1 no claro e 12,87:1 no escuro sobre rosa a 20%). Comando: `grep -rnE 'bg-(accent|secondary)/(10|15|20)[^"]*text-(accent|secondary)-foreground' src | wc -l` devolve hoje `7` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e026"></a>
 
@@ -467,7 +467,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order, com o aplicativo claro e o sistema escuro, getComputedStyle(document.documentElement).colorScheme = "light"; com o aplicativo escuro e o sistema claro, = "dark"; nos dois casos o ícone do campo de data aparece. Comando: `grep -c 'color-scheme:' src/index.css` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e027"></a>
 
@@ -483,7 +483,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 375x812, com a página rolada 500 px em /mockup/service-order, /settings e /mockup/service-orders, o retângulo do título não cruza o do botão de menu (na simulação da OS: botão até 48 px, título a partir de 68 px). Sem internet, a 375 e 1366 px, logotipo, trilha e botão de menu ficam inteiros. A 1366 px, com um aviso na tela ou o painel de exportação aberto, o botão de voltar ao topo não aparece. Em /mockup/editor a 1366x768 o aviso do rascunho não cobre o painel direito. Comando: `cat src/components/AppLayout.tsx src/components/ScrollToTop.tsx src/components/OnlineIndicator.tsx | grep -cE 'fixed (top-3 left-3|bottom-6 right-6|top-0 left-0 right-0)'` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e028"></a>
 
@@ -499,7 +499,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /rota-inexistente a 375 e 1366 px o 404 aparece inteiro, com 36 px e nada por cima; Dashboard é o único botão de fundo cheio e o ícone dele é visível nos dois temas. Comando: `grep -cE 'text-\[1[26]0px\]|-translate-x-1/2' src/pages/NotFound.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: B · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 2 — Fundação
 
@@ -549,7 +549,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Nos botões com degradê principal de / e /auth, nos dois temas, o texto tem 4,5:1 ou mais do começo ao fim (calculado: mínimo de 4,68:1 no escuro e 4,55:1 no claro). Comando: `grep -cE -- '--(gradient-(primary|accent)|shadow-glow|glow-[a-z]+): .*[0-9]+ [0-9]+% [0-9]+%' src/index.css` devolve hoje `12` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e032"></a>
 
@@ -565,7 +565,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Nos dois temas, o texto suave sem transparência tem 4,5:1 ou mais sobre todas as superfícies. Calculado: escuro 5,62 em surface-2, 5,30 em muted e 4,98 em surface-3; claro 5,14, 4,90 e 4,66. Conferir em /magicup/jobs e nas abas de /settings a 1366 px. Comando: `grep -cE -- '--muted-foreground: 240 5% (60|41)%;' src/index.css` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e033"></a>
 
@@ -581,7 +581,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: No escuro a 1366 px, Sair no menu tem 4,5:1 ou mais, os botões roxos 4,68:1 e a etiqueta de favorito de /magicup/history 5,41:1; no claro a etiqueta tem 4,97:1. Texto em vermelho, roxo e rosa sobre a própria cor a 15%, em cima do cartão: 4,99:1 ou mais nos dois temas. O texto escuro nos botões de contorno e fantasma com o ponteiro em cima continua legível sobre o rosa. Nos dois temas, com o ponteiro em cima, Entrar com Google e Entrar com Apple em /auth e as sugestões da página 404 mantêm a cor de texto da página (hoje, no claro, o texto fica branco sobre branco). Comando: `grep -cE -- '--(destructive|secondary|accent)-text:' src/index.css` devolve hoje `0` e deve devolver `6`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E024, E025, E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e034"></a>
 
@@ -597,7 +597,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Texto de sucesso, alerta e informação sobre a própria cor a 15%, em cima do cartão, com 4,5:1 ou mais nos dois temas (calculado: mínimo de 4,99:1 no escuro e 5,29:1 no claro). Em /magicup/jobs, Processando aparece em azul legível no claro e no escuro. Comando: `grep -rhoE '(sky|blue)-[0-9]{2,3}' src --include=*.tsx --include=*.ts --exclude=*.test.* --exclude=*.stories.* | wc -l` devolve hoje `11` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e035"></a>
 
@@ -613,7 +613,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order e /settings a 1366 px, nos dois temas, a borda dos campos e o fundo da chave desligada têm 3:1 ou mais (calculado: escuro 3,47 no fundo da página, 3,27 no cartão e 3,04 em surface-2; claro 3,34, 3,49 e 3,04). As divisórias entre cartões continuam suaves. Comando: `grep -cE -- '--input: 240 6% (43|56)%;' src/index.css` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e036"></a>
 
@@ -629,7 +629,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders e /mockup/service-dashboard a 1366 px, as 7 etiquetas têm 4,5:1 ou mais sobre o cartão e sobre surface-2 nos dois temas (calculado: mínimo de 4,55:1), e só Concluída traz o ícone de confirmação. Os testes de STATUS_CONFIG continuam passando. Comando: `grep -c 'status-.*-bg' src/index.css` devolve hoje `14` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e037"></a>
 
@@ -645,7 +645,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /catalog, /magicup/history, /dashboard/analytics, /mockup/service-dashboard e /video/history a 1366 px, a primeira série tem a cor primária do tema e as cores mudam ao trocar de tema; com 4 formatos de vídeo a quarta fatia é âmbar e visível. Em /magicup/jobs as etiquetas de situação usam só as cores do padrão. Comando: `grep -rnE '(CHART_COLORS|COLORS) = \[' src/features | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E033, E034
-- Status: [ ]
+- Status: [x]
 
 <a id="e038"></a>
 
@@ -661,7 +661,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order, / e /mockup/history (vazia) a 1366 px, o raio calculado é 8 px em botão, campo e lista, 12 px em cartão, janela e tela vazia, e 4 px na caixa de seleção. Comando: `grep -rhoE 'rounded(-[a-z]+)?-(2xl|3xl|\[[0-9.]+(px|rem)\])' src --include=*.tsx --include=*.ts --exclude=*.test.* --exclude=*.stories.* | wc -l` devolve hoje `36` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e039"></a>
 
@@ -677,7 +677,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: o cartão da lista de clientes tem no box-shadow o valor de --shadow-card e a janela Novo cliente, o de --shadow-elevated, nos dois temas. Comando: `rg -o --no-filename --pcre2 --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '(?<![-a-z])shadow-(sm|md|lg|xl|2xl|elegant|primary/[0-9]+)(?![a-z0-9])' src | wc -l` devolve hoje `61` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e040"></a>
 
@@ -693,7 +693,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 375 e 1366 px: com a janela Novo cliente aberta, o botão de voltar ao topo e a barra do topo do celular ficam atrás do véu; o aviso de salvo aparece por cima da janela; a lista de um campo de seleção aberto dentro da janela aparece por cima dela; o tour fica por cima de avisos, janelas, menu e barras. Comando: `rg -o --no-filename --pcre2 --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' '(?<![-a-z])z-(\[[0-9]+\]|[0-9]+)' src | wc -l` devolve hoje `75` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: E027, E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e041"></a>
 
@@ -709,7 +709,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: com 300 imagens no Histórico do Magic Up, todos os cartões têm opacidade 1 até 400 ms depois de a lista chegar; no Dashboard, o primeiro número pintado em cada cartão já é o valor final. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' 'transition-all|duration-(300|500|700)|type: "spring"' src | wc -l` devolve hoje `107` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e042"></a>
 
@@ -725,7 +725,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 1. Na tela, em 1366 px, com mockstudio-theme = light e a rede lenta simulada: a primeira pintura já tem fundo claro (sem quadro em rgb(14,14,17)). Em 375 px: ao trocar o tema, o meta theme-color muda para #fafafa no claro e #0e0e11 no escuro. Comando: `grep -c 'getItem("mockstudio-theme")' index.html` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 3 — Fontes e proporções globais
 
@@ -743,7 +743,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 e 375 px, em /mockup/editor, /magicup/history e /video/cinema: nenhum texto com font-size de 7, 8 ou 9 px; as réguas mostram 0, 5, 10 sem números encostados e com um risco a cada 20 px; as pílulas da galeria medem 32 px de altura. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' 'text-\[(7|8|9)px\]' src | wc -l` devolve hoje `104` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e044"></a>
 
@@ -775,7 +775,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: as descrições dos 4 módulos do menu têm 12 px e ocupam uma linha só, com reticências se faltar espaço; o painel de notificações e o tour não têm texto de 11 px. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' 'text-\[(11px|0\.8rem)\]' src | wc -l` devolve hoje `99` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e046"></a>
 
@@ -791,7 +791,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: o H1 mede 20 px nas 14 telas e 24 px em /magicup/prompts e /video/history; a barra dos estúdios continua com 48 px; em 375 px o título não empurra botão para fora da tela. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '<h1 [^\n]*text-sm' src | wc -l` devolve hoje `14` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e047"></a>
 
@@ -807,7 +807,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: H1 com font-size 24 px e peso 700 nas telas listadas; em 375 px: 20 px, peso 600 e em até duas linhas. Comando: `rg -o --no-filename -U --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/magic-up/**' --glob '!**/ResetPassword.tsx' --glob '!**/Dashboard.tsx' '<h1[^{}"]*"[^"]*\btext-(base|lg|xl)\b' src | wc -l` devolve hoje `12` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e048"></a>
 
@@ -823,7 +823,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, em /clients, /audit, /organization e /dashboard/analytics: H1 com 24 px e peso 700, ícone do título com 20 px. Comando: `rg -o --no-filename -U --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/Auth.tsx' '<h1[^{}"]*"[^"]*\btext-3xl\b' src | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e049"></a>
 
@@ -839,7 +839,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: título de cartão com 16 px, peso 600 e fonte Inter em /organization; "28 cliente(s)" com 14 px em /clients; cartões de /mockup/service-orders/dashboard e do Histórico do Magic Up com 16 px de respiro; título de janela em Space Grotesk. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '<CardTitle[^\n]*text-(xs|sm|base|lg|xl)' src | wc -l` devolve hoje `31` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e050"></a>
 
@@ -855,7 +855,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 2 (AuthLeftPanel e o texto de exemplo do palco de cinema). Na tela, em 1366 px: Ações Rápidas e Projetos Recentes no Dashboard com 16 px e peso 600; os títulos dos gráficos do painel de OS com 16 px; os rótulos dos painéis do editor com 12 px, em Inter, todos com o mesmo espaçamento. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '<h[23]\b[^\n]*\btext-(xs|sm|base|lg|xl|2xl|3xl|4xl)\b' src | wc -l` devolve hoje `101` e deve devolver `2`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029, E049
-- Status: [ ]
+- Status: [x]
 
 <a id="e051"></a>
 
@@ -871,7 +871,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 10. Na tela, em 1366 px: em /mockup/editor e /magicup/generate só SKU, atalho, código e link usam JetBrains Mono; em /mockup/service-orders só o número da OS; nenhum rótulo de campo com essa letra. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' '\bfont-mono\b' src/features/magic-up src/features/video src/features/mockup src/features/dashboard | wc -l` devolve hoje `227` e deve devolver `10`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e052"></a>
 
@@ -887,7 +887,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, no Dashboard: a aba de rede mostra só os pesos 400, 500 e 600 de Inter, 600 e 700 de Space Grotesk e 400 de JetBrains Mono; com fonts.googleapis.com bloqueado, o texto aparece na fonte do sistema operacional e não em Arial ou Times. Comando: `grep -c 'wght@300' index.html` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 <a id="e053"></a>
 
@@ -903,7 +903,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, nos dois temas: textos dos eixos com 12 px e cor igual a --muted-foreground; em /dashboard/analytics a caixa de detalhe tem fundo do cartão e a data com contraste de pelo menos 4,5 para 1; o eixo de chamadas só mostra números inteiros. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' 'fontSize: ?(9|10|11)\b' src | wc -l` devolve hoje `19` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e054"></a>
 
@@ -919,7 +919,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 23. Na tela, em 1366 px, em /mockup/service-orders: todos os ícones das linhas medem 16 por 16 px, a linha não ganha quebra nova e nenhum botão muda de altura. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '\bw-(2\.5|3|3\.5) h-(2\.5|3|3\.5)\b|\bh-(2\.5|3|3\.5) w-(2\.5|3|3\.5)\b' src | wc -l` devolve hoje `532` e deve devolver `23`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e055"></a>
 
@@ -935,7 +935,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px, nos dois temas: descrições do menu, datas do Histórico do Magic Up, linha de criação e entrega da lista de OS e "4 abertas" no Dashboard com contraste de pelo menos 4,5 para 1. Comando: `rg -o --no-filename --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!**/animations/**' 'text-(muted-foreground|sidebar-foreground|foreground|primary)/[0-9]+' src | wc -l` devolve hoje `45` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E030, E032, E033
-- Status: [ ]
+- Status: [x]
 
 <a id="e056"></a>
 
@@ -967,7 +967,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: faixa da trilha com 40 px, começo da trilha, do título e das barras de estúdio em x = 24 px a partir do menu, título do Dashboard em y = 24; em 375 px: título de /mockup/drafts em y de até 80 px e trilha dentro da barra do topo, que continua visível ao rolar; nenhuma tela de altura cheia ganha rolagem dupla. Comando: `grep -cE 'p-4 pb-0|p-4 flex items-center gap-4' src/components/AppLayout.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E003, E027
-- Status: [ ]
+- Status: [x]
 
 <a id="e058"></a>
 
@@ -983,7 +983,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, em 1366 px: na janela Novo cliente, 8 px entre rótulo e campo e 16 px entre campos; em /dam, 8 px entre ícone e texto nos botões do topo; em /integrations a aba ativa não passa da barra de abas; em 375 px, os botões de /catalog não passam a ocupar mais linhas do que hoje. Comando: `rg -o --no-filename --pcre2 --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' '(?<![\w-])(gap|gap-x|gap-y|space-x|space-y|m[trblxy]?|p[trblxy]?)-(1\.5|2\.5)(?!\d)' src | wc -l` devolve hoje `456` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 4 — Componentes base
 
@@ -1001,7 +1001,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/drafts, /clients e /organization a 1366 px, nenhum botão feito com <Button> tem menos de 32 px de altura; em /clients, ao salvar, o botão mantém o texto, mostra o giro e tem aria-busy="true"; com o mouse sobre o botão principal o texto mantém 4,5:1 ou mais nos dois temas (na paleta da E030); em /auth o botão Entrar mantém o degradê com o mouse em cima; em /video/new, durante a geração, "Cancelar geração" continua clicável; o comando devolve 0 Comando: `rg -U --multiline-dotall -o '<Button\b(?:=\x3e|[^\x3e])*?\bh-[4-8]\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | grep -c '<Button'` devolve hoje `199` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e060"></a>
 
@@ -1017,7 +1017,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/prompts e /video/inspiration a 1366 px há no máximo 1 botão de cor cheia visível; em /mockup/approve/:token, Aprovar usa a cor --success com contraste de texto de 4,5:1 ou mais nos dois temas; o comando devolve 5 (só vitrine e boas-vindas) Comando: `rg -U --multiline-dotall -o '<Button\b(?:=\x3e|[^\x3e])*?\b(bg-gradient-|from-primary)' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | grep -c '<Button'` devolve hoje `17` e deve devolver `5`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E034, E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e061"></a>
 
@@ -1033,7 +1033,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor a 1366 px, os 9 botões da barra medem 32×32 px e, com Tab, cada um mostra anel de 2 px; em /auth o olho da senha recebe foco visível; o comando devolve "até 87" Comando: `n=$(rg -o '<button\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l); [ $n -le 87 ] && echo 'até 87' || echo $n` devolve hoje `147` e deve devolver `até 87`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e062"></a>
 
@@ -1049,7 +1049,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/history, /magicup/history e /video/new a 1366 px, todo campo de texto e lista mede 40 px; em /mockup/editor, Textura, Sombra e Marca-d'água são chaves com role="switch" e nome; o comando devolve 10 (arquivo, cor e caixa de etiquetas) Comando: `rg -o '<(input|select|textarea)\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l` devolve hoje `35` e deve devolver `10`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E035
-- Status: [ ]
+- Status: [x]
 
 <a id="e063"></a>
 
@@ -1065,7 +1065,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 375 px, nas 45 telas, 0 campos com letra calculada abaixo de 16 px; em /mockup/approve/:token o comentário mede 16 px; a 1366 px os campos continuam com 14 px; o comando devolve 0 Comando: `rg -U --multiline-dotall -o '<(Input|SelectTrigger|Textarea)\b(?:=\x3e|[^\x3e])*?\btext-(xs|\[)' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | grep -cE '<(Input|SelectTrigger|Textarea)'` devolve hoje `25` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E062
-- Status: [ ]
+- Status: [x]
 
 <a id="e064"></a>
 
@@ -1081,7 +1081,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders, /dam e /magicup/history a 1366 px, busca, seletores e botões da mesma linha medem 36 px e têm o mesmo centro vertical; a 375 px a busca de /magicup/history tem 220 px ou mais; em /dam e /dam/trash há lupa no campo; o comando devolve 0 Comando: `rg -U -o '<Search\b[^\x3e]*?absolute' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/SearchField.tsx' --no-filename | grep -c '<Search'` devolve hoje `20` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E062
-- Status: [ ]
+- Status: [x]
 
 <a id="e065"></a>
 
@@ -1097,7 +1097,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order a 1366 px, clicar no rótulo leva o foco ao campo (em lista, abre as opções); campo com aria-invalid="true" mostra borda --destructive; clicar com o mouse no seletor não mostra anel e chegar com Tab mostra; o comando devolve 12 (rótulos que envolvem o próprio campo) Comando: `rg -U -P -o '<(label|Label)\b(?![^\x3e]*htmlFor)' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l` devolve hoje `125` e deve devolver `12`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E035, E061, E062
-- Status: [ ]
+- Status: [x]
 
 <a id="e066"></a>
 
@@ -1113,7 +1113,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 1366×768, toda janela mede 448, 672 ou 1024 px de largura e no máximo 653 px de altura, com rolagem interna; a 375 px sobra 16 px de cada lado; o botão de fechar mede 32×32 px e é lido "Fechar"; o comando devolve 0 Comando: `rg -U --multiline-dotall -o '<DialogContent\b(?:=\x3e|[^\x3e])*?\bmax-w-' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | grep -c '<DialogContent'` devolve hoje `24` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e067"></a>
 
@@ -1121,6 +1121,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 
 - Onda: 4 Componentes base
 - Tipo: Padronização
+- Status: [x]
 - Problema: 9 confirmações usam a caixa do navegador, 2 são montadas à mão e só 5 das 17 do sistema pintam de vermelho o botão que apaga.
 - Usuário percebe: Antes de apagar, a pessoa vê o nome do que vai sumir e um botão vermelho, sempre na mesma janela.
 - Evidência: `src/features/clients/pages/ClientsPage.tsx:175` · `src/features/dam/pages/DamCollectionsPage.tsx:115` · `src/features/mockup/pages/MockupDrafts.tsx:234` · `src/features/mockup/pages/MockupTemplates.tsx:220` · `src/features/service-orders/pages/ServiceOrderList.tsx:608` · `src/features/magic-up/pages/MagicUpPrompts.tsx:410` (9 confirm() do navegador em 7 arquivos; 17 AlertDialogAction, 5 vermelhos (Configurações, Transações longas, menu lateral, buscas salvas e editor); 2 janelas à mão em Prompts e Estilos)
@@ -1129,7 +1130,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /clients, /mockup/drafts, /catalog e /mockup/service-orders, a janela de excluir cita o nome ou número do item e o botão Excluir usa --destructive; Esc e Cancelar não apagam nada; o comando devolve 0 Comando: `rg -o '\bconfirm\(' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | wc -l` devolve hoje `9` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E060
-- Status: [ ]
+- Status: [x]
 
 <a id="e068"></a>
 
@@ -1145,7 +1146,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: A 1920 px, o x do título é igual ao x do primeiro bloco de conteúdo em todas as telas (diferença 0 px) e há no máximo 3 posições de título, uma por variante; a 1366 px, o y do título é o mesmo em todas as telas "largo" e "leitura"; o comando devolve 7 (1 no PageHeader e 6 em telas públicas) Comando: `rg -o '<h1\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | wc -l` devolve hoje `45` e deve devolver `7`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E003, E027, E029, E046, E047, E048
-- Status: [ ]
+- Status: [x]
 
 <a id="e069"></a>
 
@@ -1161,7 +1162,8 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /, /mockup/service-dashboard, /catalog, /magicup/jobs e /integrations a 1366 px, todo número de destaque mede 24 px, peso 600, com font-variant-numeric tabular-nums, e nenhum texto do cartão fica abaixo de 12 px; o comando devolve 15 arquivos Comando: `rg -l 'from .@/components/StatCard' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' | wc -l` devolve hoje `0` e deve devolver `15`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E029, E041
-- Status: [ ]
+- Registro: o cartão único nasceu em src/components/StatCard.tsx; 13 arquivos importam dele (o plano pedia 15, mas CatalogAnalytics e MockupDrafts passaram a mostrar número que não existia, e o DashboardWidgets já consumia o cartão pela rota antiga).
+- Status: [x]
 
 <a id="e070"></a>
 
@@ -1193,7 +1195,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders e /catalog a 1366 px, com mais de uma página, o rodapé mostra "Mostrando X–Y de Z ordens" ou "produtos", com Anterior e Próxima; as setas têm nome acessível; em /dam há um só campo de ir para página; o comando devolve 8 usos Comando: `rg -o '<ResultsPagination\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' --no-filename | wc -l` devolve hoje `3` e deve devolver `8`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E064
-- Status: [ ]
+- Status: [x]
 
 <a id="e072"></a>
 
@@ -1209,7 +1211,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/jobs, /organization, /catalog e /settings, nos dois temas, nenhuma etiqueta com letra abaixo de 12 px e todo par texto e fundo com contraste de 4,5:1 ou mais; passar o mouse numa etiqueta sem clique não muda a cor; o comando devolve 0 Comando: `rg -o '\b(emerald|green|amber|yellow|orange|red|rose|sky|blue|purple|cyan|violet|pink|indigo|teal)-[0-9]{2,3}' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '*.{ts,tsx}' --no-filename | wc -l` devolve hoje `271` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E029, E033, E034, E037
-- Status: [ ]
+- Status: [x]
 
 <a id="e073"></a>
 
@@ -1225,7 +1227,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam a 1366 px, Tab passa por Todos, Logos e Artes, Enter liga o filtro e aria-pressed muda; todos os chips medem 32 px; o X de remover mede 24×24 px; em /mockup/service-orders só "Nova OS" tem cor cheia; o comando devolve 17 arquivos Comando: `rg -l '^\s*<FilterChip\b' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' | wc -l` devolve hoje `0` e deve devolver `17`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E030
-- Status: [ ]
+- Status: [x]
 
 <a id="e074"></a>
 
@@ -1241,7 +1243,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com o app no tema claro e o computador no escuro, [data-sonner-toaster] tem data-theme="light"; em /clients, salvar e errar mostram o mesmo tipo de aviso, no mesmo canto, com o X sempre visível; o comando devolve 0 Comando: `rg -l 'use-toast|ui/toaster' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' | wc -l` devolve hoje `22` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e075"></a>
 
@@ -1257,7 +1259,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /audit e /integrations a 1366 px, linha de um texto só mede de 40 a 48 px e o cabeçalho mede 40 px; ao rolar a tabela até o fim, os nomes das colunas continuam visíveis; o comando devolve 0 Comando: `rg -o '<table\b ' src -g '!**/*.{test,spec,stories}.*' -g '!**/__tests__/**' -g '!src/test/**' -g '!src/components/ui/**' --no-filename | wc -l` devolve hoje `9` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E040, E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e076"></a>
 
@@ -1273,7 +1275,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders a 1366 px, o calendário do filtro mostra o mês e os dias da semana em português; hoje aparece só com contorno e o dia escolhido com fundo --primary; os botões de mês têm nome em português; o comando devolve 1 Comando: `grep -c 'locale={ptBR}' src/components/ui/calendar.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 5 — Telas das tarefas frequentes
 
@@ -1291,7 +1293,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders a 1366x768, com 20 ordens, 8 ou mais aparecem inteiras; produto e cliente medem 14 px e nenhum texto mede menos de 12 px; em 1920 cada linha tem 1500 px ou mais e título e linhas têm o mesmo x inicial; com nome de 80 caracteres todas as linhas têm a mesma altura e o nome inteiro aparece ao passar o mouse. Comando: `grep -c 'max-w-5xl\|space-y-3\|muted-foreground/60 mt-1' src/features/service-orders/pages/ServiceOrderList.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E057, E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e078"></a>
 
@@ -1307,7 +1309,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-orders toda ordem vencida mostra ícone de relógio e o texto "Atrasada · dd/mm/aaaa"; o número de atrasadas do painel é o mesmo de antes da etapa, e a soma das marcas em todas as páginas da lista, sem filtro, é igual a ele; prazo com 12 px ou mais e contraste de 4,5:1 ou mais nos dois temas; os testes de dashboard-metrics passam. Comando: `grep -rl 'isOverdue' src/features/service-orders --include=*.ts --include=*.tsx --exclude-dir=__tests__ | wc -l` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E033, E077
-- Status: [ ]
+- Status: [x]
 
 <a id="e079"></a>
 
@@ -1323,7 +1325,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order e em ?edit= o topo tem 1 só botão cheio, Salvar; o rodapé tem 1 botão, Salvar, alinhado à direita; pré-visualizar, imprimir e baixar continuam funcionando pela barra. Comando: `grep -c 'size="lg"' src/features/service-orders/pages/ServiceOrder.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E060
-- Status: [ ]
+- Status: [x]
 
 <a id="e080"></a>
 
@@ -1339,7 +1341,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order?edit= a 1366, com a página rolada até o fim, número, cliente, produto e situação continuam visíveis e a situação tem a cor do selo da lista; no menu da lista todo item de situação começa com verbo; "Cancelar OS" só muda a situação depois de confirmar em janela que cita o número. Comando: `grep -c 'Mudar para' src/features/service-orders/pages/ServiceOrderList.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E036, E047, E067
-- Status: [ ]
+- Status: [x]
 
 <a id="e081"></a>
 
@@ -1355,7 +1357,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-order a 1366 os 4 campos de Informações da OS ficam em 1 fileira e os 3 de Produção em outra, alinhados aos 3 interruptores; a distância entre título e primeiro campo é igual em todas as seções; o ícone do arquivo mede 20 px. Comando: `grep -c 'lg:grid-cols-4' src/features/service-orders/pages/ServiceOrder.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e082"></a>
 
@@ -1371,7 +1373,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-dashboard a 1366x768 o título Entregas Atrasadas e pelo menos 3 itens aparecem sem rolar; nenhuma lista rola por dentro; com 71 atrasadas, 1 clique mostra as 71; a borda de baixo do cartão Evolução Mensal fica a até 24 px da legenda em 1366 e 1920. Comando: `grep -c 'max-h-40' src/features/service-orders/pages/ServiceOrderDashboard.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e083"></a>
 
@@ -1387,7 +1389,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/service-dashboard a soma dos 7 cartões é igual ao total de ordens e cada cartão abre a lista já filtrada; de 1024 px em diante nenhum filtro da lista fica fora do alcance; cada fatia tem a cor do selo da mesma situação nos dois temas; as barras de uma série têm uma cor só no painel e em Analytics; o PDF de resumo do cliente com uma ordem de cada situação usa as cores dos selos do tema claro. Comando: `grep -hE 'hsl\([0-9]|"#[0-9a-f]{6}"' src/features/service-orders/pages/ServiceOrderDashboard.tsx src/features/dashboard/pages/DashboardAnalyticsPage.tsx | wc -l` devolve hoje `18` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E020, E036, E037
-- Status: [ ]
+- Status: [x]
 
 <a id="e084"></a>
 
@@ -1403,7 +1405,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/new a 1366x768, na etapa Área com produto que tem áreas cadastradas, a primeira área aparece sem rolar e os modelos vêm depois; na etapa Canvas há 1 só botão de fundo cheio, PNG HD. Comando: `grep -oE 'MOCKUP_TEMPLATES\.map|printAreas\.map' src/features/mockup/components/MockupAreaStep.tsx | head -1` devolve hoje `MOCKUP_TEMPLATES.map` e deve devolver `printAreas.map`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e085"></a>
 
@@ -1419,7 +1421,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor a 1366x768 há um só seletor de vistas, a faixa de baixo mede 40 px, aparece inteira sem rolar e a área da arte ganha 100 px de altura em relação a antes da etapa; em 375 ainda dá para trocar entre as 4 vistas com botões de 44 px; só PNG HD tem fundo cheio. Comando: `grep -c 'h-\[140px\]' src/features/mockup/pages/MockupEditor.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E003, E004
-- Status: [ ]
+- Status: [x]
 
 <a id="e086"></a>
 
@@ -1435,7 +1437,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/editor nenhum botão está em caixa alta; os 2 botões que geram o PDF do cliente têm o mesmo nome; o seletor fechado mostra "Padrão da organização" inteiro; Centralizar e Encaixar têm ícones diferentes no editor e no Studio; existe um só botão de voltar, o da trilha. Comando: `grep -cE 'CRIAR O\.S\.|PDF APROVAÇÃO|APROVAR CLIENTE|ARTE FINAL' src/features/mockup/components/EditorTopBar.tsx` devolve hoje `4` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e087"></a>
 
@@ -1451,7 +1453,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/drafts a 1366x768 o primeiro cartão de rascunho começa a 170 px do topo ou menos; o total continua visível no subtítulo. Comando: `grep -c 'recharts\|Total de Rascunhos\|dailyDraftData' src/features/mockup/pages/MockupDrafts.tsx` devolve hoje `4` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e088"></a>
 
@@ -1467,7 +1469,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1920 a diferença entre a sobra da esquerda e a da direita na área de conteúdo é de até 8 px em / e em /video/history; em 1366, com 12 itens recentes, a última fileira fica completa em 3, 4 e 5 colunas; os 6 atalhos têm a mesma altura em 1366 e 1920. Comando: `grep -c 'items.slice(0, 6)' src/pages/Dashboard.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e089"></a>
 
@@ -1483,7 +1485,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em / o primeiro cartão mostra o número de ordens abertas; os 4 cartões abrem a lista certa por clique e por Enter; nenhum par de cartões tem a mesma linha; as 3 séries têm nome visível em 375; cada dia do mapa mostra seu número e a grade ocupa até 300 px de largura; nenhum cartão de ordem mostra o olho; nomes iguais em /dashboard/widgets. Comando: `grep -c 'sparkData: weeklyOs' src/pages/Dashboard.tsx` devolve hoje `2` e deve devolver `1`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E069
-- Status: [ ]
+- Status: [x]
 
 <a id="e090"></a>
 
@@ -1499,7 +1501,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /catalog a 1366x768 o título começa até y 96, a busca até y 160 e pelo menos 9 produtos aparecem inteiros sem rolar; a foto mede 80x80; com 28 e com 300 produtos o total do cartão é igual ao do subtítulo. Comando: `grep -oE '<CatalogAnalytics|<CatalogProductGrid' src/features/catalog/pages/CatalogPage.tsx | head -1` devolve hoje `<CatalogAnalytics` e deve devolver `<CatalogProductGrid`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E023, E057, E069
-- Status: [ ]
+- Status: [x]
 
 <a id="e091"></a>
 
@@ -1515,7 +1517,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/history a 1366x768 a primeira imagem começa até y 410 e a primeira fileira de 4 aparece inteira; em 375x812 a primeira imagem começa até y 480; com imagens de um só estilo o gráfico de gerações ocupa a largura toda. Comando: `grep -c 'height={120}' src/features/magic-up/pages/MagicUpHistory.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E069
-- Status: [ ]
+- Status: [x]
 
 <a id="e092"></a>
 
@@ -1531,7 +1533,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/favorites a 1366 com o detalhe aberto a galeria tem 800 px de largura ou mais e a altura toda; em 375, em Favoritos e no Histórico, o detalhe cobre a tela inteira e fechar volta à galeria na mesma posição de rolagem. Comando: `grep -c 'max-md:fixed' src/features/magic-up/components/MagicUpHistoryDetail.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E040
-- Status: [ ]
+- Status: [x]
 
 <a id="e093"></a>
 
@@ -1547,7 +1549,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/approve/:token a 375 Aprovar vem acima, mede 44 px e é o único botão cheio; nada cobre a arte; "Promo Brindes" aparece no topo com link normal, inválido, expirado e já respondido; frases medem 14 px; o campo tem rótulo ligado e letra de 16 px em 375; nenhum desenho colorido digitado nas abas de vista da página nem do editor, e a verificação de tipos passa. Comando: `grep -hE '🔗|🔍|🟦|🟧|◀|▶' src/features/mockup/pages/ClientApprovalPage.tsx src/features/mockup/lib/mockup-views.ts | wc -l` devolve hoje `6` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E060
-- Status: [ ]
+- Status: [x]
 
 ## Onda 6 — Demais telas
 
@@ -1565,7 +1567,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /integrations a 1366x768, sem aviso no topo, 8 linhas ou mais aparecem em cada aba e nenhuma linha sem o aviso de técnica fora do mapa passa de 50 px; o botão Reprocessar aparece sem rolar para o lado; o título começa no mesmo x de Clientes em 1366; Entregue é verde e Pendente é âmbar nas duas abas; em 375 a tabela rola dentro do próprio cartão. Comando: `grep -hE 'label: "(Entregue|Pendente)", variant: "(default|secondary)"' src/features/integrations/components/IntegrationQueueTable.tsx src/features/integrations/components/OsWebhookQueueTable.tsx | wc -l` devolve hoje `4` e deve devolver `0`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E057, E068, E069, E072, E075
-- Status: [ ]
+- Status: [x]
 
 <a id="e095"></a>
 
@@ -1581,7 +1583,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /audit a 1366x768, sem filtro: a primeira linha da tabela começa a 340 px ou menos e pelo menos 8 linhas aparecem; abrindo Mais filtros, os 5 textos de exemplo aparecem inteiros; a tecla / abre o grupo e põe o foco no campo de ID. Comando: `rg -o 'w-\[220px\]' src/features/audit/components/AuditFilters.tsx | wc -l` devolve hoje `0` e deve devolver `5`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E048, E075
-- Status: [ ]
+- Status: [x]
 
 <a id="e096"></a>
 
@@ -1597,7 +1599,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /mockup/compare a 1366x768: com 4 ou mais rascunhos, pelo menos 4 miniaturas antes da escolha; 2 cliques em imagens abrem a comparação; com 1 escolha, o cartão vazio mostra a instrução; sem rascunhos existe 1 só bloco vazio. Em 1920 título, seletores e grade começam na mesma coluna, com sobra igual dos 2 lados. Comando: `rg -o 'Escolha pelas imagens|Escolha a versão' src/features/mockup/pages/MockupCompare.tsx | wc -l` devolve hoje `0` e deve devolver `2`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E068, E070
-- Status: [ ]
+- Status: [x]
 
 <a id="e097"></a>
 
@@ -1613,7 +1615,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/styles a 1366x768 a lista começa a 320 px ou menos e 6 estilos aparecem inteiros; em 1366 e 1920 a borda direita do formulário é a mesma da grade nas 2 telas; Editar no último cartão deixa o formulário visível com o foco no primeiro campo liberado; depois de salvar a edição de um estilo, Slug, Nome e Prompt ficam vazios e Emoji volta ao valor inicial. Comando: `rg -o 'max-w-2xl' src/features/magic-up/pages/MagicUpStyles.tsx src/features/magic-up/pages/MagicUpPrompts.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e098"></a>
 
@@ -1629,7 +1631,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /magicup/jobs a 1366 e 1920 há 2 colunas de cartões e em 1920 o maior retângulo vazio fica abaixo de 30% da área útil; gerações na fila e processando mostram `Pedido em` com data e hora. Comando: `rg -o 'Pedido em' src/features/magic-up/pages/MagicUpJobs.tsx | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E072
-- Status: [ ]
+- Status: [x]
 
 <a id="e099"></a>
 
@@ -1645,7 +1647,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/history a 1366x768 o primeiro vídeo começa a 300 px ou menos; em 1920 as margens esquerda e direita são iguais; com 0 vídeos o cartão da semana mostra Sem dados e com 1 vídeo de hoje só a última barra cresce; cada fatia tem nome e quantidade visíveis. Comando: `rg -o '\[30, 45, 25, 60, 40, 55, 35\]' src/features/video/pages/VideoHistory.tsx | wc -l` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E037, E068, E069
-- Status: [ ]
+- Status: [x]
 
 <a id="e100"></a>
 
@@ -1661,7 +1663,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /video/characters a 1366x768 com 6 personagens, o primeiro já aparece no painel e marcado na lista; com 0, aparece Criar Primeiro Personagem; com 1, o contador diz 1 personagem; nenhum texto passa de 24 px. Comando: `rg -o 'text-(3xl|4xl|5xl)' src/features/video/pages/CharacterStudio.tsx | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e101"></a>
 
@@ -1677,7 +1679,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam sem filtro: o seletor mostra Qualquer tamanho, o botão mostra Personalizado… em contorno e o endereço continua /dam. Com 1 a 5 MB aplicado, o seletor lê Personalizado e o botão lê a faixa. Em /audit/event/:id a palavra atual e o identificador têm contraste de 4,5:1 ou mais nos 2 temas. Comando: `rg -o 'bg-accent/50|isSelected && "bg-accent"' src/features | wc -l` devolve hoje `4` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E030, E032
-- Status: [ ]
+- Status: [x]
 
 <a id="e102"></a>
 
@@ -1693,7 +1695,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam a 1366x768, ao abrir um arquivo, Baixar fica inteiro acima de 768 px sem rolar e é o único botão cheio da gaveta além de Excluir; a distância entre a estrela e o X é de 8 px ou mais. Comando: `rg -o 'Abrir na pré-visualização' src/features/dam/components/AssetDetailDrawer.tsx | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e103"></a>
 
@@ -1709,7 +1711,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /clients/:id/brand/history a 1366x768, ao abrir, o painel da direita mostra a versão mais recente e o maior vazio fica abaixo de 25%; com 1 versão a caixa da lista tem a altura do item; nenhum botão fica dentro de outro (`document.querySelectorAll('button button').length` = 0) e Comparar mede 32 px. Comando: `rg -o 'ScrollArea' src/features/dam/pages/BrandHistoryPage.tsx | wc -l` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E059
-- Status: [ ]
+- Status: [x]
 
 <a id="e104"></a>
 
@@ -1725,7 +1727,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /dam/trash a 1366: sem seleção não existe botão desligado de ação e o contador fica em 1 linha; com 1 marcado, os 3 botões aparecem na linha da seleção; entre a caixa e a etiqueta há 4 px ou mais em todos os cartões. Em 375 px não há rolagem lateral. Comando: `rg -o 'arquivado\(s\)|disabled=\{!hasSelection' src/features/dam/pages/DamTrashPage.tsx | wc -l` devolve hoje `4` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E040
-- Status: [ ]
+- Status: [x]
 
 <a id="e105"></a>
 
@@ -1741,7 +1743,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /brand/public/:token a 375, 1366 e 1920: nome do cliente e todas as regras inteiros; Manual de Marca em 1 linha a 375; nenhum texto visível com AAA, FAIL ou WCAG; a tecla Tab não para em Primária nem em Secundária. No guia interno, nenhum texto de contraste menor que 12 px. Comando: `rg -o '·W|·B|FAIL|WCAG|max-w-.260px. truncate|text-3xl font-bold truncate' src/features/dam/components/BrandPreviewCard.tsx src/features/dam/components/RuleChips.tsx | wc -l` devolve hoje `6` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e106"></a>
 
@@ -1757,7 +1759,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /docs a 1366 e 1920: nenhum caractere | nem crase visível nos textos, `document.querySelectorAll('h1').length` = 1 com 24 px, nenhum texto acima de 24 px e uma só barra de rolagem. O título de /docs e o do guia da marca começam na mesma coluna. Nenhuma linha de parágrafo passa de 75 caracteres. Comando: `grep -c '^|' ARCHITECTURE.md` devolve hoje `40` e deve devolver `0`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e107"></a>
 
@@ -1773,7 +1775,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em /auth a 1366x768 `document.documentElement.scrollHeight` é 768 ou menos, e a 375x812 é 812 ou menos; o canto calculado da caixa é 4 px; o selo de segurança aparece 1 vez e o título do painel esquerdo continua no meio da altura; passar o mouse não muda os 3 cartões; Entrar não tem ícone. Comando: `rg -o 'Dados criptografados' src/pages/Auth.tsx src/components/AuthLeftPanel.tsx | wc -l` devolve hoje `2` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E038
-- Status: [ ]
+- Status: [x]
 
 ## Onda 7 — Estados e retorno
 
@@ -1823,7 +1825,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com 500 no servidor e no catálogo externo: as 4 telas de rascunhos, o passo de produto e a escolha de produto da OS mostram Tentar novamente e nenhum texto que comece por Nenhum; /mockup/approve/:token e /brand/public/:token a 375 px mostram Tentar novamente com 44 px de altura, que refaz a chamada. Com 404 aparece o pedido de link novo, sem botão. Nenhum estado das 2 páginas tem link para o sistema interno. Comando: `rg -l '<ErrorState' src/features/mockup src/features/dam/pages/BrandSharePublicPage.tsx --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `7`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E070, E108, E109
-- Status: [ ]
+- Status: [x]
 
 <a id="e111"></a>
 
@@ -1839,7 +1841,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com o servidor e o catálogo externo em 500, as 10 telas e a janela de escolha de produto do Magic Up têm um bloco com papel de alerta e o botão Tentar novamente, que refaz a consulta; nenhuma mostra Nenhum nem os nomes Ana, Lucas ou Equipe Fit; em Gerar Imagem o aviso fica a 16 px ou mais das bordas. Buscar zzz em Vídeos e em Personagens mostra o texto de busca sem resultado. Comando: `rg -l '<ErrorState' src/features/magic-up src/features/video --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `11`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E070, E100, E108, E109, E110
-- Status: [ ]
+- Status: [x]
 
 <a id="e112"></a>
 
@@ -1855,7 +1857,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com o servidor em 500: Biblioteca, Lixeira, Pré-visualização, Coleções, guia e histórico da marca, Auditoria, detalhe do evento e as 2 filas de Integrações mostram a mensagem e Tentar novamente, que refaz a busca; no guia da marca não existe formulário nem Salvar; nas filas os números mostram um traço. Na Auditoria, erro, vazio com filtro e vazio sem filtro têm textos diferentes. Comando: `rg -l '<ErrorState' src/features/dam src/features/audit src/features/integrations --glob '!**/BrandSharePublicPage.tsx' --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `10`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E108
-- Status: [ ]
+- Status: [x]
 
 <a id="e113"></a>
 
@@ -1871,7 +1873,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Com a rede presa, a 1366x768: nenhuma lista mostra texto de vazio nem contagem que comece por 0, e todas mostram blocos na grade da lista; no Comparador o título continua visível; em /auth aparece Carregando... no centro da janela (meio entre 374 e 394 px de altura); a tela de carregamento tem no máximo 1 elemento em movimento contínuo. Comando: `rg -o '<Loader2' src --glob '!**/*.test.*' --glob '!**/__tests__/**' --glob '!src/components/ui/**' | wc -l` devolve hoje `155` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E059, E108, E109
-- Status: [ ]
+- Status: [x]
 
 <a id="e114"></a>
 
@@ -1887,7 +1889,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 11. Na tela, a 1366 e a 375 px: clicar em cada uma das 14 ações abre 1 janela com o nome do item e 0 requisições de gravação saem antes do botão de confirmar; Cancelar fecha sem gravar. No link de aprovação, Rejeitar sem comentário abre a janela com “Você não escreveu o que precisa mudar.”, e confirmar envia a resposta. Comando: `rg -l 'ConfirmDialog' src/features/video/pages/VideoHistory.tsx src/features/video/pages/CharacterStudio.tsx src/features/magic-up/pages/MagicUpHistory.tsx src/features/magic-up/pages/MagicUpFavorites.tsx src/features/organization/pages/OrganizationPage.tsx src/features/audit/components/AuditAlertsManager.tsx src/features/audit/components/AuditSavedViewsMenu.tsx src/components/NotificationPanel.tsx src/features/dam/pages/BrandHistoryPage.tsx src/pages/Settings.tsx src/features/mockup/pages/ClientApprovalPage.tsx | wc -l` devolve hoje `0` e deve devolver `11`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029, E060, E067
-- Status: [ ]
+- Status: [x]
 
 <a id="e115"></a>
 
@@ -1903,7 +1905,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 2. Em /mockup/service-order e /clients/:id/brand, a 1366 px: digitar em um campo e clicar em Clientes no menu, no voltar da tela e no voltar do navegador abre a janela nas 3 saídas; Continuar editando mantém o texto e o endereço; Descartar sai. Sem alterar nada, ou logo depois de salvar, as 3 saídas não abrem janela. Comando: `rg -l 'use-unsaved-guard' src/features --glob '!**/*.test.*' | wc -l` devolve hoje `0` e deve devolver `2`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029, E034, E067
-- Status: [ ]
+- Status: [x]
 
 <a id="e116"></a>
 
@@ -1919,7 +1921,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Com a gravação forçada a responder erro 500: na lista de OS, mudar situação e excluir mostram 1 aviso de erro e 0 de sucesso; no editor, a barra mostra “Não foi possível salvar” e nunca “Salvo na nuvem”; ao abrir o editor vazio não aparece nenhum estado. Com resposta normal, cada uma das 9 ações sem aviso mostra 1 aviso. Comando: `grep -hE 'deleteMutation\.mutate\(id\);|^      updateStatus\(id, status\);|Auto-save failed|^    onSuccess: \(\) =. qc\.invalidateQueries' src/features/service-orders/hooks/use-service-orders.ts src/features/service-orders/pages/ServiceOrderList.tsx src/features/mockup/pages/MockupEditor.tsx src/hooks/use-organization.ts | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E029, E074
-- Status: [ ]
+- Status: [x]
 
 <a id="e117"></a>
 
@@ -1935,7 +1937,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 3 (as 3 validações de campo já escritas em português). Em /auth, a 375 e 1366 px, senha errada deixa “E-mail ou senha incorretos.” fixo acima de Entrar. Com um erro forçado dentro de uma tela, a página não contém “Cannot read” nem “TypeError” com o detalhe fechado. `rg 'title: "Erro"' src` devolve 0 linhas. Em /integrations, nenhum texto visível tem palavra em maiúsculas com sublinhado. Comando: `rg -n '\.message' src --glob '*.ts' --glob '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' | rg 'toast|description|setError' | wc -l` devolve hoje `64` e deve devolver `3`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E029, E074, E108
-- Status: [ ]
+- Status: [x]
 
 <a id="e118"></a>
 
@@ -1951,7 +1953,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Em /mockup/service-order vazio, a 1366x768 e a 375 px: clicar no Salvar do rodapé mostra “Faltam 4 campos obrigatórios”, `document.activeElement` é o campo Nome do contato, ele está inteiro na parte visível, há 4 campos com `aria-invalid="true"` e cada erro aparece 1 vez só; preencher só esse campo e salvar leva ao Nome do produto. Ver PDF, Imprimir e Arte final fazem o mesmo. Comando: `grep -c 'setErrors(validationErrors)' src/features/service-orders/pages/ServiceOrder.tsx` devolve hoje `4` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029, E065
-- Status: [ ]
+- Status: [x]
 
 <a id="e119"></a>
 
@@ -1967,7 +1969,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 3. A 1366 px, sem produto: em /mockup/new os botões Salvar, PDF e PNG HD e as etapas 2 e 3 têm `disabled = true` e o motivo aparece escrito; só com o produto, Salvar já funciona; escolhidos produto e área, os 5 ficam ativos e o motivo some. Em /video/new os passos 2 e 3 têm `disabled = true`. Em /magicup/generate e /video/moodboard há um texto visível dizendo o que falta, que some quando o botão fica ativo. Comando: `rg -o 'id="motivo-(acoes|gerar|moodboard)"' src/features -g '*.tsx' | wc -l` devolve hoje `0` e deve devolver `3`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029, E061
-- Status: [ ]
+- Status: [x]
 
 <a id="e120"></a>
 
@@ -1983,7 +1985,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px: em /magicup/generate, digitar um texto, escolher um produto e depois removê-lo mantém o texto, e com o campo vazio trocar de produto troca o texto automático; em /video/new, recarregar no passo 2 mantém passo, produto e formato, e o voltar do navegador no passo 3 vai ao passo 2; aplicar Golden Hour e clicar em Editar abre o Cinema com Golden Hour marcado, e Aplicar ao Vídeo volta ao mesmo passo e produto; o Moodboard reabre com o mesmo tom, paleta e cenários. Comando: `grep -hE 'setPrompt\(""\)|useState.(Tone|Mood) \| null.\(null\)|useState.GradingPreset.\(GRADING_PRESETS\[0\]\)|\[step, setStep\] = useState' src/features/magic-up/components/MagicUpLeftPanel.tsx src/features/video/pages/VideoNew.tsx src/features/video/pages/VideoCinema.tsx src/features/video/pages/VideoMoodboard.tsx | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E113
-- Status: [ ]
+- Status: [x]
 
 <a id="e121"></a>
 
@@ -1999,7 +2001,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 375 e 1366 px: em /auth, com a rede lenta, o botão mostra o giro e continua escrito “Entrar”; pedir o link deixa na tela “Enviamos um link para {e-mail}” até a pessoa voltar; abrir /reset-password sem link mostra 1 aviso no login; com link válido, o botão de olho mostra a senha e Voltar ao login abre a tela de entrada; a tela do código tem 1 só título e nenhuma sigla MFA. Comando: `grep -c 'MFA' src/components/MfaChallenge.tsx` devolve hoje `3` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E029, E059
-- Status: [ ]
+- Status: [x]
 
 ## Onda 8 — Navegação e acessibilidade
 
@@ -2049,7 +2051,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366x768: recolher (o menu mede 64 px), recarregar e continuar em 64 px, com o conteúdo começando em x = 64; clicar no ícone do Magic Up leva o menu a 240 px com os 6 itens do Magic Up à mostra; recarregar mantém 240 px. A 375 px o menu abre com 240 px mesmo com o recolhido guardado. Comando: `grep -c 'collapsed ? undefined' src/components/AppSidebar.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E123
-- Status: [ ]
+- Status: [x]
 
 <a id="e125"></a>
 
@@ -2065,7 +2067,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366x768, em /, /clients, /dam, /dam/trash, /mockup/service-order, /video/new e /settings: há no máximo 1 módulo aceso, exatamente 1 elemento do menu (aberto em 240 px) com `aria-current="page"`, e ele está inteiro dentro da área visível da navegação. Ir do Dashboard para Novo Vídeo pelo atalho abre Video Studio no menu. Em /settings, o tema em uso aparece marcado pelo nome. Comando: `grep -c 'location.pathname.startsWith(mod.path)' src/components/AppSidebar.tsx` devolve hoje `1` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e126"></a>
 
@@ -2081,7 +2083,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px, abrir cada rota de App.tsx com trilha: nenhum trecho em minúsculas de inglês (dam, trash, audit, brand…), nenhum código de 36 caracteres, 1 item com `aria-current="page"`, e todo link da trilha responde uma tela que existe. Em /clients/:id/brand aparece o nome do cliente. Menu, busca, trilha e título têm o mesmo texto nas telas do menu, menos no início, que mostra a saudação. Comando: `grep -c 'LABEL_MAP' src/components/Breadcrumbs.tsx` devolve hoje `2` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E068
-- Status: [ ]
+- Status: [x]
 
 <a id="e127"></a>
 
@@ -2097,7 +2099,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px, em /clients/:id/brand, /clients/:id/brand/history, /mockup/service-order, /mockup/editor, /docs, /audit/event/:id e /dam/preview: 1 `nav` de trilha e 1 botão ou link de voltar por tela. Em /clients/:id/brand o título começa em y ≤ 96. Abrir a OS por link direto e clicar em voltar leva a Ordens de Serviço. Comando: `rg '<Breadcrumb\b' src --glob '*.tsx' --glob '!src/components/ui/**' | wc -l` devolve hoje `2` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E086, E106, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e128"></a>
 
@@ -2113,7 +2115,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. A 1366 px, clicar ou teclar Enter em um aviso de OS abre /mockup/service-order?edit=<id> com o número daquela OS. O sino mede 16x16 px e o contador encosta nele (distância horizontal ≤ 0) com o menu aberto e recolhido. O leitor de tela anuncia cada aviso como botão e diz “não lida”. Comando: ``grep -c 'navigate(`/service-orders/' src/components/NotificationPanel.tsx`` devolve hoje `1` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E029
-- Status: [ ]
+- Status: [x]
 
 <a id="e129"></a>
 
@@ -2129,7 +2131,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 1. A 1366 px, Ctrl+K e digitar clientes, biblioteca, auditoria, organização, integra, lixeira, coleções e documenta: nos 8 casos a tela certa é o primeiro item e Enter a abre. As 34 telas do menu aparecem na lista sem filtro. Clicar em Busca rápida no menu abre a janela, que tem nome acessível “Busca rápida”. No Windows, a janela de atalhos e o menu mostram Ctrl. Comando: `grep -c 'nav-items' src/components/CommandPalette.tsx` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E029, E056, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e130"></a>
 
@@ -2145,7 +2147,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0. Na tela, a 1366 px, em /mockup/service-orders, /mockup/new, /dam, /magicup/history, /video/moodboard, /clients/:id/brand e /organization: todo `button` sem texto visível tem nome acessível não vazio, e não há dois botões da mesma lista com o mesmo nome de excluir ou remover. Comando: `rg -U --pcre2 -c --no-filename '(?s)<(Button|button|ToggleGroupItem)\b(?:(?!aria-label|title=|\x3e\s*<).)*\x3e\s*<[A-Z]\w+\s+className="[^"]*"\s*(aria-hidden="true"\s*)?/\x3e\s*</(Button|button|ToggleGroupItem)\x3e' src --glob '*.tsx' --glob '!**/*.test.*' --glob '!src/components/ui/**' | awk '{s+=$1} END {print s+0}'` devolve hoje `22` e deve devolver `0`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E061, E064, E071, E073, E129
-- Status: [ ]
+- Status: [x]
 
 <a id="e131"></a>
 
@@ -2161,7 +2163,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 13. A 1366 px: em /mockup/editor, todo `[role=slider]` tem nome acessível e `querySelectorAll('button[aria-pressed]').length` ≥ 20; em /mockup/approve/:token, /mockup/service-orders, /catalog, /dam e /audit, todo campo e todo `[role=combobox]` tem nome mesmo preenchido; na OS, clicar no texto “Material de Evento?” liga o interruptor; em /magicup/generate, /magicup/jobs, /video/new, /video/cinema, /video/moodboard e /video/photodump, com algo escolhido há pelo menos 1 `[aria-pressed=true]`. Comando: `rg -U -o --no-filename '<Slider\s+aria-label' src --glob '*.tsx' --glob '!**/*.test.*' | grep -c 'aria-label'` devolve hoje `0` e deve devolver `13`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: E064, E065, E073
-- Status: [ ]
+- Status: [x]
 
 <a id="e132"></a>
 
@@ -2177,7 +2179,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: O comando devolve 0 (a linha da lista de arquivos fica fora dele, porque mantém o clique do mouse e abre pelo nome). A 1366 px, só com o teclado: Tab para em cada OS de /mockup/service-orders e de /mockup/service-dashboard, em cada cartão de /, /mockup/history, /magicup/history, /magicup/favorites, /dam (grade e lista), /video/characters e /video/history, com anel visível, e Enter abre o item. Dentro do cartão, os botões de favoritar, excluir e “…” continuam com a própria ação. O clique do mouse abre como hoje. Comando: `rg -U --pcre2 -c --no-filename '(?s)<(motion\.div|div|TableRow|Badge|Card)\b(?:(?!tabIndex|\x3e\s*\n).)*\bonClick(?:(?!tabIndex|\x3e\s*\n).)*\x3e\s*\n' src/components/ProjectCard.tsx src/components/MockupListItem.tsx src/features/service-orders/pages/ServiceOrderList.tsx src/features/service-orders/pages/ServiceOrderDashboard.tsx src/features/service-orders/components/ArtUploadField.tsx src/features/mockup/pages/MockupHistory.tsx src/features/mockup/pages/MockupEditor.tsx src/features/magic-up/pages/MagicUpHistory.tsx src/features/magic-up/pages/MagicUpFavorites.tsx src/features/magic-up/components/InspirationGallery.tsx src/features/dam/components/AssetCard.tsx src/features/dam/components/AssetUploadAutoSuggestions.tsx | awk '{s+=$1} END {print s+0}'` devolve hoje `14` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E040
-- Status: [ ]
+- Status: [x]
 
 <a id="e133"></a>
 
@@ -2193,7 +2195,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812 com toque emulado, em /mockup/drafts, /mockup/templates, /catalog e /magicup/history, a opacidade calculada do bloco de ações é 1 sem passar o mouse. Em 1366x768, com Tab até o botão Baixar de /magicup/history, a opacidade da camada é 1. Os ícones brancos têm fundo escuro próprio no toque. No catálogo, os 3 botões não cobrem o nome do produto. Comando: `rg -n 'opacity-0' src --glob '!src/components/ui/**' --glob '!**/*.test.*' --glob '!**/__tests__/**' | grep 'group-hover:opacity-100' | grep -v 'group-focus-within' | wc -l` devolve hoje `19` e deve devolver `3`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e134"></a>
 
@@ -2209,7 +2211,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768: rolar /mockup/service-orders até 900 px e abrir uma OS dá window.scrollY = 0; Voltar devolve 900 (tolerância de 5 px). Enter em Clientes no menu: document.activeElement.id = "main-content". Trocar de página na lista de OS dá scrollY = 0. As abas de /clients e de uma OS aberta mostram `Clientes · Promo Design` e `OS-2026-1200 · Promo Design`. Comando: `rg -l 'document\.title =' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E071, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e135"></a>
 
@@ -2225,7 +2227,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, fuso America/Sao_Paulo: digitar Banco em /clients e recarregar mantém ?q=Banco e o campo cheio; /mockup/service-orders?from=2026-12-10 recarregado 3 vezes mantém o endereço e o botão em 10/12/2026; clicar no cartão Em produção do painel de OS abre a lista com ?status=em_producao; /audit?p=3 recarregado continua na página 3; em /audit?action=DELETE, Limpar deixa o endereço em /audit; abrir uma coleção, recarregar e voltar: a coleção permanece e depois fecha. Comando: `rg --files-without-match 'useUrlFilters|useSearchParams' src/features/clients/pages/ClientsPage.tsx src/features/catalog/pages/CatalogPage.tsx src/features/mockup/pages/MockupNew.tsx src/features/mockup/pages/MockupTemplates.tsx src/features/mockup/pages/MockupHistory.tsx src/features/mockup/pages/MockupCompare.tsx src/features/magic-up/pages/MagicUpPrompts.tsx src/features/magic-up/pages/MagicUpFavorites.tsx src/features/magic-up/pages/MagicUpJobs.tsx src/features/video/pages/VideoNew.tsx src/features/video/pages/VideoInspiration.tsx src/features/video/pages/CharacterStudio.tsx src/features/video/pages/VideoHistory.tsx src/features/video/pages/VideoPhotodump.tsx src/features/dam/pages/DamCollectionsPage.tsx src/features/dam/pages/DamTrashPage.tsx src/features/integrations/pages/IntegrationsPage.tsx src/features/integrations/components/OsWebhookQueueTab.tsx src/features/integrations/components/IntegrationQueueTab.tsx | wc -l` devolve hoje `19` e deve devolver `0`.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E083
-- Status: [ ]
+- Status: [x]
 
 <a id="e136"></a>
 
@@ -2241,7 +2243,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768: abrir Novo cliente e fechar com Esc deixa document.activeElement no botão Novo cliente; abrir Excluir pelo menu de uma OS e cancelar devolve o foco ao botão de três pontos dessa OS; em /magicup/generate, Selecionar produto abre um [role=dialog] com nome, o Tab não sai dele e Esc fecha só a janela, sem mudar o endereço. Comando: `rg -l 'onCloseAutoFocus' src/components/ui | wc -l` devolve hoje `0` e deve devolver `3`.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E066, E122
-- Status: [ ]
+- Status: [x]
 
 <a id="e137"></a>
 
@@ -2257,7 +2259,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, nas 45 rotas: `document.querySelectorAll("h1").length` = 1, a lista de níveis de h1 a h6 na ordem da página nunca pula nível ao descer (depois de h1 vem h2, depois de h2 no máximo h3), e `document.querySelectorAll("main").length` = 1. A aparência das telas não muda. Comando: `rg -l '<(motion\.)?main' src/pages/Auth.tsx src/pages/NotFound.tsx src/pages/ResetPassword.tsx src/features/mockup/pages/ClientApprovalPage.tsx | wc -l` devolve hoje `0` e deve devolver `4`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E068, E090, E106
-- Status: [ ]
+- Status: [x]
 
 ## Onda 9 — Responsivo, textos e formatos
 
@@ -2275,7 +2277,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1024x768 o menu abre com 64 px e em 1280x800 com 240 px. Nas 40 telas com menu, `document.documentElement.scrollWidth - innerWidth` ≤ 1 em 1024 e em 1280 px. Em 1920x1080, /mockup/drafts e /dam mostram 6 ou mais colunas, com cartões de 220 a 300 px, e em /catalog e /clients nenhum cartão tem menos de 300 px. Comando: `rg -n 'md:grid-cols-4 lg:grid-cols-5|lg:grid-cols-3 xl:grid-cols-4' src/features -g '*.tsx' | wc -l` devolve hoje `12` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E001, E005, E006, E007, E068, E124
-- Status: [ ]
+- Status: [x]
 
 <a id="e139"></a>
 
@@ -2291,7 +2293,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812, em /magicup/generate, /video/new (passo 2), /video/photodump, /video/cinema e /video/characters: nenhum elemento passa de x = 375, a área da prévia tem 300 px de largura ou mais e altura maior que 0 e o botão da barra do topo termina até x = 359. Cada cartão de produto tem 150 px ou mais. Em /dam/preview, Filtros abre a gaveta. Em 1366x768 as telas ficam iguais às de hoje. Comando: `rg -n '"w-(\[3[0-9]0px\]|72) ' src/features/magic-up src/features/video/pages | wc -l` devolve hoje `5` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E001, E002, E016, E068, E138
-- Status: [ ]
+- Status: [x]
 
 <a id="e140"></a>
 
@@ -2307,7 +2309,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812 com toque emulado: na aprovação do cliente e na lista de OS nenhum botão tem menos de 44 px de altura; em /magicup/prompts, /magicup/history e /magicup/generate no máximo 10% dos controles ficam abaixo de 44 px. Em 1366x768 com mouse: nenhum controle tem menos de 24 px nas 45 rotas e os botões têm a mesma altura de antes. Nenhuma tela ganha rolagem lateral em 375 px. Comando: `rg -l 'coarse:min-h-11' src/components/ui | wc -l` devolve hoje `0` e deve devolver `6`.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E059, E061, E062, E073
-- Status: [ ]
+- Status: [x]
 
 <a id="e141"></a>
 
@@ -2323,7 +2325,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, nas duas abas de /integrations e na janela de mapeamento, nenhum texto visível traz as palavras da lista sem acento; os filtros e o botão Reprocessar continuam funcionando; os testes do módulo passam. Comando: `rg -nP '(?<![-\w])(Integracoes|Situacao|Proxim[ao]|proximo|Ultimo|Acoes|[Tt]ecnicas?|[Nn]ao|[Vv]oce|excluida|concluida|[Ss]ervico|organizacao|Gravacoes|possivel|estao|ha|ja|sera|serao|configuracao|minusculas|opcoes)(?![-\w])' src/features/integrations src/features/video/hooks/use-character-profiles.ts --glob '!**/*.test.*' --glob '!**/__tests__/**' | grep -Ev ':[0-9]+:[[:space:]]*([/][/]|[*]|[/][*]|[{][/][*])' | wc -l` devolve hoje `81` e deve devolver `0`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e142"></a>
 
@@ -2339,7 +2341,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, no texto visível (innerText) de /dam, /dam/collections, /dam/trash, guia da marca, guia público, /magicup/jobs, OS aberta e editor de mockup, fora do menu, da trilha e do título da tela, não aparecem asset, Brand, Template, Preview, Upload, Download, job nem batch. `OS OS-` não aparece em nenhuma tela. Os cartões da Biblioteca mostram Arte, Foto, Documento e Outro. Comando: `rg -n 'Novo asset|Biblioteca de Assets|Lixeira de Assets|asset\(s\)|Tipo de asset|CRIAR O\.S\.|Brand Guidelines|Brand Preview|Brand preview|Manual de Marca|quick brown fox|Preview do PDF|Preview \+ Baixar|Salvar como Template|Templates Rápidos|Upload de logo|Fazer upload|Escolher do DAM|Nenhum job|Batch enfileirado|Status do job|Carregando jobs' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | grep -Ev ':[0-9]+:[[:space:]]*([/][/]|[*]|[/][*])' | wc -l` devolve hoje `43` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: M
 - Depende de: E086, E102, E105, E126
-- Status: [ ]
+- Status: [x]
 
 <a id="e143"></a>
 
@@ -2355,7 +2357,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, o texto visível dos dois editores não tem Blend, Multiply, Overlay, Grid, Undo nem rectangle; em /audit nenhuma linha mostra INSERT nem nome com sublinhado; /settings, /dashboard/analytics e as 6 telas de vídeo não têm os termos da esquerda. O prompt gerado para o mesmo estilo, movimento e luz é igual ao de antes, inclusive com `Three-Point lighting`. Comando: `rg -n 'Blend Mode|Undo / Redo|Blend preferido|Record ID<|record id|label="IP address|label="User agent|Diff visual|Polling & Rate|Top features|Tokens \(in/out\)|Soma de cost_estimate|Film Grain|Color Grading|Moodboard Creator|Product Photodump<|IA Gen|Soul ID$|Remixar no Studio|/\x3e Reset' src -g '*.tsx' --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `26` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: E129
-- Status: [ ]
+- Status: [x]
 
 <a id="e144"></a>
 
@@ -2371,7 +2373,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, no fuso America/Sao_Paulo: a OS com entrega em 2026-12-29 mostra 29/12/2026 na lista, no painel e no PDF; a quantidade 3000 mostra 3.000; /audit mostra o ano com 4 dígitos; um arquivo de 1,5 MB aparece com vírgula na Biblioteca; digitar 11987654321 em Novo cliente mostra (11) 98765-4321, e +55 11 98765-4321 fica como foi digitado. Comando: `rg -on '"dd/MM/yy[" ]' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `10` e deve devolver `0`.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 <a id="e145"></a>
 
@@ -2387,7 +2389,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, o texto visível (innerText) das 45 rotas não tem (s), (ns) nem (ões); com 1 cliente a tela mostra 1 cliente e com 28, 28 clientes. Nos botões e títulos fora da lista de nomes do menu, só a primeira palavra tem maiúscula. O campo do login diz E-mail. Comando: `rg -nP '(?<![\w.])(?!Date|set|http|handle)\p{L}+\((s|ns|es|ões|is)\)' src --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `49` e deve devolver `0`.
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: E087, E113, E142
-- Status: [ ]
+- Status: [x]
 
 <a id="e146"></a>
 
@@ -2403,7 +2405,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 1366x768, em /mockup/drafts, o cartão Mockup Caneta Metal Touch — Banco Horizonte mostra o nome inteiro em 2 linhas e os cartões da mesma linha têm a mesma altura. Com nomes longos, todo elemento com scrollWidth maior que clientWidth nas telas da lista tem title com o texto completo. O selo diz Personalizável, com contraste de 4,5:1 ou mais nos dois temas. Comando: `rg -n 'truncate[^"]*"\x3e' src/components/ProjectCard.tsx src/features/catalog/components/CatalogProductGrid.tsx src/features/service-orders/pages/ServiceOrderDashboard.tsx src/features/magic-up/components/MagicUpProductPickerModal.tsx src/features/magic-up/components/MagicUpResultsGrid.tsx src/features/magic-up/pages src/features/video/pages src/features/dam/pages/DamCollectionsPage.tsx src/features/mockup/pages src/features/mockup/components/MockupProductStep.tsx --glob '!**/*.test.*' --glob '!**/__tests__/**' | wc -l` devolve hoje `32` e deve devolver `0`.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 10 — Blindagem
 
@@ -2421,7 +2423,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: `eslint . --max-warnings=0` termina com 0 problemas. Num arquivo de prova, fora do commit, cada um dos 6 casos (text-[10px], bg-emerald-600, bg-[#fff], Button com h-7, window.confirm e <button>) é acusado uma vez com a mensagem em português; um fillStyle = "#1e3a8a" de canvas não é acusado. Comando: `rg -l 'no-restricted-syntax' eslint.config.js | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: E028, E034, E036, E043, E044, E045, E059, E061, E062, E064, E067, E072, E073, E074
-- Status: [ ]
+- Status: [x]
 
 <a id="e148"></a>
 
@@ -2437,7 +2439,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: `vitest run src/test/contraste-tokens.test.ts` passa com 176 pares. Trocar, sem commitar, `--muted-foreground` do tema claro para 240 5% 60% faz o teste falhar citando o nome do par, o tema e a razão calculada. Comando: `find src/test -name 'contraste-tokens.test.ts' | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E025, E030, E032, E033, E034, E035, E036
-- Status: [ ]
+- Status: [x]
 
 <a id="e149"></a>
 
@@ -2453,7 +2455,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: `playwright test e2e/layout-larguras.spec.ts` passa nos 135 casos de largura e no caso da lista de rotas, com 0 requisições para fora de localhost e das fontes. Tirar, sem commitar, o `min-w-0` do main em AppLayout.tsx faz falhar /dam/preview em 1366 px. Depois do merge, o job e2e da main fica verde. Comando: `find e2e -name 'layout-larguras.spec.ts' | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: E001, E002, E003, E005, E006, E007, E008, E010, E019, E020, E021, E123, E138, E139
-- Status: [ ]
+- Status: [x]
 
 <a id="e150"></a>
 
@@ -2469,106 +2471,106 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: Em 375x812, 1366x768 e 1920x1080, nos dois temas, /docs/padrao abre a partir do link da Documentação, tem 1 h1, mostra 8 papéis de texto, 7 situações e 5 tamanhos de botão, não rola para o lado e todas as razões de contraste de texto exibidas são 4,5 ou mais. O menu lateral continua com os mesmos itens. Comando: `rg -o '/docs/padrao' src/App.tsx | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: B · Esforço: M · Risco: B
 - Depende de: E029, E030, E033, E034, E036, E037, E059, E060, E062, E064, E065, E066, E067, E068, E069, E070, E071, E072, E073, E108, E126, E149
-- Status: [ ]
+- Status: [x]
 
 ## Backlog além das 150
 
 94 achados válidos, menores que os escolhidos. O código aponta para a seção 6 da AUDITORIA.
 
-- O71 · Título promete custo por dia e o gráfico só mostra chamadas
-- O88 · Área de upload da arte não funciona pelo teclado
-- O96 · Botões de ação do card de OS repetem o clique do card
-- O110 · Emojis usados como ícone no catálogo e no diagnóstico
-- O111 · Configurações mostra métricas internas a qualquer usuário
-- O114 · Nível de segurança exibido como código "aal1"
-- O123 · Com um dia de uso, a barra do Analytics ocupa todo o gráfico
-- M21 · Trocar a área de soltar logo por botão legível
-- M22 · Aumentar a alça de redimensionar a logo
-- M39 · Retirar o número fixo de produtos da busca
-- M57 · Desfazer botão dentro de link
-- M59 · Trocar o olho pelo lápis no Editar do Histórico
-- M98 · Trocar o ícone do Catálogo no login
-- M109 · Unir Dashboard e Voltar ao início
-- M111 · Permitir cancelar a geração de PDF
-- M112 · Dar margem à janela de PDF no celular
-- I32 · Trocar o ícone de imagem pelo X de remover
-- I34 · Levar ao histórico quando o vídeo termina
-- I44 · Remover a citação a outro produto no Moodboard
-- I45 · Tirar a contagem técnica do topo da Inspiração
-- I50 · Avisar quando o limite de escolhas foi atingido
-- I51 · Dar o mesmo nome e um só destaque à ação repetida
-- I53 · Corrigir o texto que promete IA no Photodump
-- I54 · Chamar de ficha o que Gerar Foto baixa
-- I65 · Tirar os espaços dentro das aspas de Editando
-- I66 · Trocar Slug por um nome que a pessoa entenda
-- I90 · Alargar a busca da Inspiração
-- I92 · Escrever por extenso Remover favorito
-- I93 · Corrigir a concordância de Total Geradas
-- I94 · Descrever as imagens geradas
-- I95 · Abrir a imagem pronta a partir da fila
-- I100 · Dizer se a lista de estilos do sistema está aberta
-- B22 · Separar cor e texto de conexão lenta e sem conexão
-- B23 · Mostrar o tour só depois de fechar as boas-vindas
-- B24 · Mostrar a descrição inteira dos módulos nas boas-vindas
-- B34 · Fazer a Prévia rápida funcionar ao passar o mouse
-- B55 · Tirar o botão de cima da versão nos cartões da coleção
-- B57 · Remover o título repetido na coleção aberta
-- B68 · Manter Salvar à vista no guia da marca
-- B71 · Impedir que a amostra de cor encolha
-- B74 · Encerrar a espera quando o link da marca falha
-- B75 · Tirar a promessa de revogar o link da marca
-- B98 · Deixar uma só forma de abrir o evento
-- B100 · Dizer em palavras os atalhos da Auditoria
-- B101 · Ligar "a partir dos filtros" só quando houver filtro
-- B102 · Explicar quando não há regras de alerta
-- B103 · Compactar o cartão de regra de alerta
-- T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up
-- T28 · Abrir a entrelinha de parágrafos de 12px
-- T33 · Padronizar os seletores de 28px
-- C27 · Usar a cor de link nos atalhos dos avisos do vídeo
-- C36 · Usar uma cor só para favorito
-- C38 · Padronizar o véu escuro atrás de janelas
-- C42 · Apagar tokens e utilitários sem uso
-- C43 · Apagar o App.css do modelo inicial
-- C48 · Dizer em texto a saúde das rotinas
-- C50 · Marcar com ícone os números fora do limite
-- C55 · Substituir a sombra que não existe nos cartões de arquivo
-- C56 · Ligar a animação de entrada da auditoria ou removê-la
-- C58 · Fazer o cursor do código de verificação piscar
-- C59 · Corrigir a camada das áreas de gravação no canvas
-- C60 · Trocar o contorno tracejado que não existe no modo de edição
-- C61 · Remover o brilho de fundo que não aparece no login
-- C62 · Usar borda de 1 px nos cartões de escolha
-- C63 · Reduzir as bordas em primária a dois valores
-- C64 · Usar uma só cor de divisória
-- C67 · Usar uma só opacidade para desativado
-- C68 · Reduzir o desfoque de fundo a um valor
-- K32 · Impedir clique repetido ao arquivar ou excluir asset
-- K62 · Permitir cancelar a geração de PDF
-- K82 · Trocar cartões feitos à mão pelo Card
-- K86 · Usar um só cartão de produto
-- K87 · Usar um só cartão de opção selecionável
-- K97 · Usar um só indicador de passos
-- K98 · Usar um só botão de ferramenta do canvas
-- K99 · Unificar os painéis de ajuste do mockup
-- K105 · Trocar emoji por ícone nos estilos, objetivos e tons do Magic Up
-- K106 · Trocar emoji por ícone nos estúdios de vídeo
-- K107 · Trocar emoji solto em textos por ícone ou nada
-- K108 · Trocar símbolos de texto por ícones
-- K109 · Mover o fundo xadrez do canvas para uma classe única
-- K114 · Explicar o que o botão Limpar Cache apaga
-- K115 · Diferenciar conexão lenta de offline
-- K119 · Usar o botão do sistema na tela de sessão expirada
-- K121 · Excluir os componentes de base que ninguém usa
-- A19 · Permitir enviar arquivo pelo teclado nas áreas de arraste
-- A20 · Mostrar foco nos campos de regra e de tag
-- A21 · Sinalizar o filtro ativo além da cor
-- A31 · Dar alternativa em texto aos gráficos
-- A32 · Respeitar a preferência por menos movimento na rolagem e nos contadores
-- A61 · Traduzir os painéis técnicos da Organização
-- A63 · Traduzir os papéis owner e admin
-- A64 · Gravar rascunho com nome em português
-- A69 · Trocar a frase de amostra em inglês do cartão de marca
+- O71 · Título promete custo por dia e o gráfico só mostra chamadas — **feito**: barra de custo (eixo direito) ao lado da de chamadas, cada uma com nome no tooltip e legenda na descrição
+- O88 · Área de upload da arte não funciona pelo teclado — **feito**: área com `role="button"`, `tabIndex` e Enter/Espaço abrindo o seletor, mais o texto “selecione um arquivo”
+- O96 · Botões de ação do card de OS repetem o clique do card — **feito**: barra de ações em `relative z-10`, sem herdar o link esticado do card
+- O110 · Emojis usados como ícone no catálogo e no diagnóstico — **feito**: ícones lucide no catálogo, no diagnóstico, nos alertas da auditoria, no heatmap, na dashboard de OS, na dashboard e no painel do mockup
+- O111 · Configurações mostra métricas internas a qualquer usuário — **feito**: os painéis de polling e de diagnóstico só aparecem para owner e admin
+- O114 · Nível de segurança exibido como código "aal1" — **feito**: “Básico (somente senha)” e “Reforçado (senha e código)”, sem monoespaço
+- O123 · Com um dia de uso, a barra do Analytics ocupa todo o gráfico — **feito**: largura da barra limitada a 32 px
+- M21 · Trocar a área de soltar logo por botão legível — **feito**: área aceita arrastar e clicar, com texto instrutivo
+- M22 · Aumentar a alça de redimensionar a logo — **feito**: alça de 44px, arrastar e setas do teclado com limite 10–150%
+- M39 · Retirar o número fixo de produtos da busca — **feito**: placeholder sem quantidade fixa
+- M57 · Desfazer botão dentro de link — **feito**: `Button asChild` em Drafts, Histórico e NotFound
+- M59 · Trocar o olho pelo lápis no Editar do Histórico — **feito**
+- M98 · Trocar o ícone do Catálogo no login — **feito**: ícone de caixa no lugar de usuários
+- M109 · Unir Dashboard e Voltar ao início — **feito**: sugestão duplicada removida
+- M111 · Permitir cancelar a geração de PDF — **feito**: botão Cancelar no overlay, com `AbortSignal` nos dois geradores
+- M112 · Dar margem à janela de PDF no celular — **feito**: largura `calc(100%-2rem)`
+- I32 · Trocar o ícone de imagem pelo X de remover — **feito**
+- I34 · Levar ao histórico quando o vídeo termina — **feito**
+- I44 · Remover a citação a outro produto no Moodboard — **feito**
+- I45 · Tirar a contagem técnica do topo da Inspiração — **feito**
+- I50 · Avisar quando o limite de escolhas foi atingido — **feito**
+- I51 · Dar o mesmo nome e um só destaque à ação repetida — **feito**
+- I53 · Corrigir o texto que promete IA no Photodump — **feito**
+- I54 · Chamar de ficha o que Gerar Foto baixa — **feito**
+- I65 · Tirar os espaços dentro das aspas de Editando — **feito**: nome entre aspas sem espaço
+- I66 · Trocar Slug por um nome que a pessoa entenda — **feito**
+- I90 · Alargar a busca da Inspiração — **feito**
+- I92 · Escrever por extenso Remover favorito — **feito**
+- I93 · Corrigir a concordância de Total Geradas — **feito**
+- I94 · Descrever as imagens geradas — **feito**
+- I95 · Abrir a imagem pronta a partir da fila — **feito**
+- I100 · Dizer se a lista de estilos do sistema está aberta — **feito**
+- B22 · Separar cor e texto de conexão lenta e sem conexão — **feito**
+- B23 · Mostrar o tour só depois de fechar as boas-vindas — **feito**
+- B24 · Mostrar a descrição inteira dos módulos nas boas-vindas — **feito**
+- B34 · Fazer a Prévia rápida funcionar ao passar o mouse — **feito**
+- B55 · Tirar o botão de cima da versão nos cartões da coleção — **feito**
+- B57 · Remover o título repetido na coleção aberta — **feito**
+- B68 · Manter Salvar à vista no guia da marca — **feito**
+- B71 · Impedir que a amostra de cor encolha — **feito**
+- B74 · Encerrar a espera quando o link da marca falha — **feito**
+- B75 · Tirar a promessa de revogar o link da marca — **feito**
+- B98 · Deixar uma só forma de abrir o evento — **feito**
+- B100 · Dizer em palavras os atalhos da Auditoria — **feito**
+- B101 · Ligar "a partir dos filtros" só quando houver filtro — **feito**
+- B102 · Explicar quando não há regras de alerta — **feito**
+- B103 · Compactar o cartão de regra de alerta — **feito**
+- T7 · Usar 14px no corpo dos cartões de prompt e histórico do Magic Up — **feito**: corpo em `text-sm`
+- T28 · Abrir a entrelinha de parágrafos de 12px — **feito**
+- T33 · Padronizar os seletores de 28px — **feito**
+- C27 · Usar a cor de link nos atalhos dos avisos do vídeo — **feito**
+- C36 · Usar uma cor só para favorito — **feito**
+- C38 · Padronizar o véu escuro atrás de janelas — **feito**
+- C42 · Apagar tokens e utilitários sem uso — **feito**
+- C43 · Apagar o App.css do modelo inicial — **feito**: arquivo morto do modelo Vite removido
+- C48 · Dizer em texto a saúde das rotinas — **feito**
+- C50 · Marcar com ícone os números fora do limite — **feito**
+- C55 · Substituir a sombra que não existe nos cartões de arquivo — **feito**
+- C56 · Ligar a animação de entrada da auditoria ou removê-la — **feito**
+- C58 · Fazer o cursor do código de verificação piscar — **feito**
+- C59 · Corrigir a camada das áreas de gravação no canvas — **feito**
+- C60 · Trocar o contorno tracejado que não existe no modo de edição — **feito**
+- C61 · Remover o brilho de fundo que não aparece no login — **feito**
+- C62 · Usar borda de 1 px nos cartões de escolha — **feito**
+- C63 · Reduzir as bordas em primária a dois valores — **feito**
+- C64 · Usar uma só cor de divisória — **feito**
+- C67 · Usar uma só opacidade para desativado — **feito**
+- C68 · Reduzir o desfoque de fundo a um valor — **feito**
+- K32 · Impedir clique repetido ao arquivar ou excluir asset — **feito**
+- K62 · Permitir cancelar a geração de PDF — **feito**
+- K82 · Trocar cartões feitos à mão pelo Card — **feito**
+- K86 · Usar um só cartão de produto — **feito**
+- K87 · Usar um só cartão de opção selecionável — **feito**
+- K97 · Usar um só indicador de passos — **feito**
+- K98 · Usar um só botão de ferramenta do canvas — **feito**
+- K99 · Unificar os painéis de ajuste do mockup — **feito**
+- K105 · Trocar emoji por ícone nos estilos, objetivos e tons do Magic Up — **feito**: listas sem emoji; inspiração com ícone de imagem e estilo de marca com pincel
+- K106 · Trocar emoji por ícone nos estúdios de vídeo — **feito**: cenários, iluminação, figurinos e avatar do personagem sem emoji
+- K107 · Trocar emoji solto em textos por ícone ou nada — **feito**: símbolos de confirmação, atenção e lâmpada removidos de painéis e textos
+- K108 · Trocar símbolos de texto por ícones — **feito**: sinais de certo/errado da auditoria de marca e a estrela do seletor de páginas viraram texto e ícone
+- K109 · Mover o fundo xadrez do canvas para uma classe única — **feito**
+- K114 · Explicar o que o botão Limpar Cache apaga — **feito**
+- K115 · Diferenciar conexão lenta de offline — **feito**
+- K119 · Usar o botão do sistema na tela de sessão expirada — **feito**
+- K121 · Excluir os componentes de base que ninguém usa — **feito**
+- A19 · Permitir enviar arquivo pelo teclado nas áreas de arraste — **feito**
+- A20 · Mostrar foco nos campos de regra e de tag — **feito**
+- A21 · Sinalizar o filtro ativo além da cor — **feito**
+- A31 · Dar alternativa em texto aos gráficos — **feito**
+- A32 · Respeitar a preferência por menos movimento na rolagem e nos contadores — **feito**
+- A61 · Traduzir os painéis técnicos da Organização — **feito**
+- A63 · Traduzir os papéis owner e admin — **feito**
+- A64 · Gravar rascunho com nome em português — **feito**
+- A69 · Trocar a frase de amostra em inglês do cartão de marca — **feito**
 
 ## Propostas além do refinamento
 
@@ -2609,3 +2611,11 @@ Mudam estrutura, fluxo ou menu. Só título; nenhuma entra sem decisão do dono.
 - Separar por cor Entregue de Concluída
 - Reduzir de três para duas famílias de fonte
 - Hospedar as fontes no próprio domínio
+
+### Itens órfãos do AUDITORIA.md
+
+- M56 · Acrescentar busca em Rascunhos — **feito**
+- M23 · Aceitar toque para mover a logo — **feito**
+- O117 · Diálogo de contatos põe o formulário antes dos contatos — **feito**
+- B97 · Mostrar o que mudou na lista da Auditoria — **feito**
+- A68 · Traduzir Analytics, Widgets e Dashboard no menu — **feito**

@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Flame, Loader2 } from "lucide-react";
+import { Flame } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface Run {
   status: "success" | "error" | "partial" | "skipped";
@@ -55,27 +57,27 @@ export function FailureHeatmapPanel() {
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold flex items-center gap-2">
+        <h3 className="text-section font-semibold flex items-center gap-2">
           <Flame className="h-4 w-4 text-muted-foreground" /> Heatmap de falhas (dia × hora)
         </h3>
         <span className="text-caption text-muted-foreground font-mono">
-          {totalErr} erro(s) em {totalRuns} execução(ões)
+          {plural(totalErr, "erro", "erros")} em {plural(totalRuns, "execução", "execuções")}
         </span>
       </div>
 
       {query.isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-          <Loader2 className="h-4 w-4 animate-spin" /> Agregando falhas…
+          <Spinner size="sm" /> Agregando falhas…
         </div>
       ) : query.isError ? (
         <p className="text-sm text-destructive">Falha ao carregar heatmap.</p>
       ) : totalErr === 0 ? (
         <p className="text-xs text-muted-foreground">
-          Nenhuma falha no período coberto pelo histórico. 🎉
+          Nenhuma falha no período coberto pelo histórico.
         </p>
       ) : (
         <div className="space-y-1">
-          <div className="flex items-center gap-1 pl-8 text-[9px] text-muted-foreground font-mono">
+          <div className="flex items-center gap-1 pl-8 text-caption text-muted-foreground font-mono">
             {Array.from({ length: 24 }, (_, h) => (
               <div key={h} className="w-4 text-center">
                 {h % 3 === 0 ? h : ""}
@@ -84,23 +86,23 @@ export function FailureHeatmapPanel() {
           </div>
           {grid.map((row, dow) => (
             <div key={dow} className="flex items-center gap-1">
-              <span className="w-7 text-caption font-mono text-muted-foreground">{DAYS[dow]}</span>
+              <span className="w-8 text-caption text-muted-foreground">{DAYS[dow]}</span>
               {row.map((n, h) => (
                 <div
                   key={h}
                   className={`w-4 h-4 rounded-sm ${cellBg(n)} transition-colors cursor-help`}
-                  title={`${DAYS[dow]} ${String(h).padStart(2, "0")}:00 — ${n} falha(s)`}
+                  title={`${DAYS[dow]} ${String(h).padStart(2, "0")}:00 — ${plural(n, "falha", "falhas")}`}
                 />
               ))}
             </div>
           ))}
           <div className="flex items-center gap-2 pt-2 text-caption text-muted-foreground">
             <span>Menos</span>
-            <div className="w-3 h-3 rounded-sm bg-muted/30" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/30" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/50" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/70" />
-            <div className="w-3 h-3 rounded-sm bg-destructive/90" />
+            <div className="w-4 h-4 rounded-sm bg-muted/30" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/30" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/50" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/70" />
+            <div className="w-4 h-4 rounded-sm bg-destructive/90" />
             <span>Mais</span>
           </div>
         </div>

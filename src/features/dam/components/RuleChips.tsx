@@ -59,31 +59,31 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
         <Badge
           key={i}
           variant="outline"
-          className={`${colorClass} gap-1.5 py-1 pl-2 pr-1 text-xs font-normal`}
+          className={`${colorClass} gap-2 py-1 pl-2 pr-1 text-xs font-normal items-start max-w-full`}
         >
-          <Icon className="w-3 h-3 flex-shrink-0" />
-          <span className="max-w-[260px] truncate">{item}</span>
+          <Icon className="w-4 h-4 flex-shrink-0" />
+          <span className="min-w-0 break-words whitespace-normal">{item}</span>
           {editable && onRemove && (
             <Button
               type="button"
-              size="icon"
+              size="icon-sm"
               variant="ghost"
-              className="h-4 w-4 hover:bg-transparent opacity-60 hover:opacity-100"
+              className="hover:bg-transparent opacity-60 hover:opacity-100"
               onClick={() => onRemove(i)}
               aria-label={`Remover regra: ${item}`}
             >
-              <X className="w-3 h-3" />
+              <X className="w-4 h-4 shrink-0" />
             </Button>
           )}
         </Badge>
       ))}
       {showInput && (
         <div
-          className={`inline-flex items-center gap-1.5 py-1 pl-2 pr-2 text-xs rounded-md border border-dashed bg-transparent transition-colors ${
+          className={`inline-flex items-center gap-2 py-1 pl-2 pr-2 text-xs rounded-md border border-dashed bg-transparent transition-colors ${
             invalid ? "border-destructive text-destructive" : inputColorClass
           }`}
         >
-          <Plus className="w-3 h-3 flex-shrink-0 opacity-70" />
+          <Plus className="w-4 h-4 flex-shrink-0 opacity-70" />
           <input
             type="text"
             value={draft}
@@ -101,7 +101,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
               if (draft.trim()) submit();
             }}
             placeholder="Adicionar regra"
-            className="bg-transparent outline-none placeholder:text-muted-foreground w-[160px] text-xs"
+            className="w-[160px] rounded-sm bg-transparent text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
             aria-label={variant === "do" ? "Adicionar regra Do" : "Adicionar regra Don't"}
           />
         </div>

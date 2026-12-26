@@ -10,11 +10,10 @@ export interface BrandAdherenceGaugeProps {
 }
 
 function toneFor(score: number): { ring: string; label: string; text: string } {
-  if (score >= 80)
-    return { ring: "stroke-emerald-400", label: "Excelente", text: "text-emerald-400" };
-  if (score >= 60) return { ring: "stroke-sky-400", label: "Bom", text: "text-sky-400" };
-  if (score >= 40) return { ring: "stroke-amber-400", label: "Atenção", text: "text-amber-400" };
-  return { ring: "stroke-rose-400", label: "Crítico", text: "text-rose-400" };
+  if (score >= 80) return { ring: "stroke-success", label: "Excelente", text: "text-success" };
+  if (score >= 60) return { ring: "stroke-info", label: "Bom", text: "text-info" };
+  if (score >= 40) return { ring: "stroke-warning", label: "Atenção", text: "text-warning" };
+  return { ring: "stroke-destructive", label: "Crítico", text: "text-destructive" };
 }
 
 /**
@@ -50,7 +49,7 @@ export function BrandAdherenceGauge({
             strokeWidth="8"
             strokeLinecap="round"
             className={cn(
-              "fill-none transition-[stroke-dashoffset] duration-700 ease-out",
+              "fill-none transition-[stroke-dashoffset] duration-200 ease-out",
               tone.ring,
             )}
             strokeDasharray={circumference}
@@ -70,14 +69,14 @@ export function BrandAdherenceGauge({
       {!compact && (
         <div className="flex-1 space-y-2">
           <p className="text-xs font-medium text-foreground">Aderência à marca</p>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <BreakdownBar label="Cores" value={result.breakdown.colors} weight={40} />
             <BreakdownBar label="Contraste" value={result.breakdown.contrast} weight={20} />
             <BreakdownBar label="Placement" value={result.breakdown.placement} weight={20} />
             <BreakdownBar label="Regras" value={result.breakdown.rules} weight={20} />
           </div>
           {result.notes.length > 0 && (
-            <ul className="mt-2 space-y-0.5 text-[11px] text-muted-foreground">
+            <ul className="mt-2 space-y-0.5 text-caption text-muted-foreground">
               {result.notes.slice(0, 3).map((n, i) => (
                 <li key={i} className="leading-snug">
                   • {n}
@@ -94,19 +93,19 @@ export function BrandAdherenceGauge({
 function BreakdownBar({ label, value, weight }: { label: string; value: number; weight: number }) {
   const tone = toneFor(value);
   return (
-    <div className="flex items-center gap-2 text-[11px]">
+    <div className="flex items-center gap-2 text-caption">
       <span className="w-16 text-muted-foreground">{label}</span>
       <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-muted/50">
         <div
           className={cn(
-            "h-full rounded-full transition-all duration-500",
+            "h-full rounded-full transition-[width] duration-200",
             tone.ring.replace("stroke-", "bg-"),
           )}
           style={{ width: `${value}%` }}
         />
       </div>
       <span className={cn("w-10 text-right font-mono tabular-nums", tone.text)}>{value}</span>
-      <span className="w-8 text-right text-muted-foreground/60">{weight}%</span>
+      <span className="w-8 text-right text-muted-foreground">{weight}%</span>
     </div>
   );
 }

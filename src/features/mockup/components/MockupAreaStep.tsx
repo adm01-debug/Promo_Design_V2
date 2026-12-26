@@ -3,6 +3,7 @@ import { Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";
 import { MOCKUP_TEMPLATES } from "@/features/mockup/hooks/use-mockup-editor";
+import { SHAPE_LABEL } from "../lib/shape-labels";
 
 interface MockupAreaStepProps {
   selectedProduct: DbProduct;
@@ -15,7 +16,7 @@ interface MockupAreaStepProps {
   selectedArea: DbPrintAreaTechnique | null;
   printAreas: DbPrintAreaTechnique[] | undefined;
   onSelectArea: (area: DbPrintAreaTechnique) => void;
-  onSelectTemplate: (templateId: string, area: DbPrintAreaTechnique) => void;
+  onSelectTemplate: (templateId: string) => void;
   onManualArea: () => void;
 }
 
@@ -46,12 +47,12 @@ const MockupAreaStep = ({
         </div>
       )}
       <div>
-        <h2 className="text-lg font-bold text-foreground">{selectedProduct.name}</h2>
+        <h2 className="text-section font-semibold text-foreground">{selectedProduct.name}</h2>
         <p className="text-sm text-muted-foreground">
           {selectedProduct.sku} · {selectedProduct.brand || "Sem marca"}
         </p>
         {selectedProduct.engraving_type && (
-          <span className="inline-block text-xs text-primary mt-1 font-mono bg-primary/10 px-2 py-0.5 rounded">
+          <span className="inline-block text-xs text-primary mt-1 bg-primary/10 px-2 py-0.5 rounded">
             {selectedProduct.engraving_type}
           </span>
         )}
@@ -60,9 +61,9 @@ const MockupAreaStep = ({
 
     {colorVariants.length > 0 && (
       <div className="mb-6">
-        <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
+        <h2 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
           Cores Disponíveis
-        </h3>
+        </h2>
         <div className="flex flex-wrap gap-2">
           {colorVariants.map((variant) => (
             <button
@@ -70,7 +71,7 @@ const MockupAreaStep = ({
               onClick={() =>
                 setSelectedVariant(selectedVariant?.id === variant.id ? null : variant)
               }
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 transition-all text-left ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                 selectedVariant?.id === variant.id
                   ? "border-primary bg-primary/10"
                   : "border-border hover:border-primary/40 bg-card"
@@ -89,14 +90,12 @@ const MockupAreaStep = ({
 
     {colorVariants.length === 0 && selectedProduct.colors && selectedProduct.colors.length > 0 && (
       <div className="mb-6">
-        <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
-          Cores
-        </h3>
+        <h2 className="text-section text-muted-foreground uppercase tracking-wider mb-3">Cores</h2>
         <div className="flex flex-wrap gap-2">
           {selectedProduct.colors.map((color, i) => (
             <span
               key={i}
-              className="px-3 py-1.5 rounded-lg bg-card border border-border text-xs text-foreground"
+              className="px-3 py-1 rounded-lg bg-card border border-border text-xs text-foreground"
             >
               {color}
             </span>
@@ -106,32 +105,58 @@ const MockupAreaStep = ({
     )}
 
     <div className="mb-6">
-      <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
-        Templates Rápidos
-      </h3>
+      <h2 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
+        Áreas de Personalização do Produto
+      </h2>
+      {!printAreas || printAreas.length === 0 ? (
+        <div className="p-4 rounded-xl bg-card border border-border text-center">
+          <p className="text-sm text-muted-foreground mb-2">
+            Nenhuma área cadastrada. Use um modelo abaixo ou crie uma área manual.
+          </p>
+          <Button onClick={onManualArea}>Usar Área Manual →</Button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+          {printAreas.map((area) => (
+            <Button
+              key={area.id}
+              onClick={() => onSelectArea(area)}
+              aria-pressed={selectedArea?.id === area.id}
+              className={`p-4 rounded-xl border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+                selectedArea?.id === area.id
+                  ? "border-primary bg-primary/10"
+                  : "border-border hover:border-primary/40 bg-card"
+              }`}
+            >
+              <Palette
+                className={`w-5 h-5 mb-2 ${selectedArea?.id === area.id ? "text-primary" : "text-muted-foreground"}`}
+              />
+              <h3 className="text-sm font-semibold text-foreground">{area.location_name}</h3>
+              <p className="text-xs text-muted-foreground mt-1">
+                {area.max_width}×{area.max_height}cm · {SHAPE_LABEL[area.shape] ?? area.shape}
+                {area.is_curved && " · Curvo"}
+              </p>
+              {area.tecnica_nome && (
+                <p className="text-caption text-primary mt-1 truncate" title={area.tecnica_nome}>
+                  {area.tecnica_nome}
+                </p>
+              )}
+            </Button>
+          ))}
+        </div>
+      )}
+    </div>
+    <div className="mb-6">
+      <h2 className="text-section text-muted-foreground uppercase tracking-wider mb-3">
+        Modelos rápidos
+      </h2>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {MOCKUP_TEMPLATES.map((t) => (
-          <button
+          <Button
             key={t.id}
-            onClick={() => {
-              const area: DbPrintAreaTechnique = {
-                id: `tpl-${t.id}`,
-                product_id: selectedProduct.id,
-                tabela_preco_id: "",
-                max_width: t.area.w / 2,
-                max_height: t.area.h / 2,
-                is_curved: false,
-                shape: "rectangle",
-                location_code: t.id.toUpperCase(),
-                location_name: t.name,
-                location_order: 1,
-                gravacao_largura_max: t.area.w / 2,
-                gravacao_altura_max: t.area.h / 2,
-                is_active: true,
-              };
-              onSelectTemplate(t.id, area);
-            }}
-            className={`p-3 rounded-xl border-2 text-left transition-all ${
+            onClick={() => onSelectTemplate(t.id)}
+            aria-pressed={selectedTemplate === t.id}
+            className={`p-3 rounded-xl border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               selectedTemplate === t.id
                 ? "border-primary bg-primary/10"
                 : "border-border hover:border-primary/40"
@@ -144,51 +169,11 @@ const MockupAreaStep = ({
               />
             </div>
             <span className="text-xs font-semibold text-foreground block">{t.name}</span>
-            <span className="text-[9px] text-muted-foreground">{t.category}</span>
-          </button>
+            <span className="text-caption text-muted-foreground">{t.category}</span>
+          </Button>
         ))}
       </div>
     </div>
-
-    <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
-      Áreas de Personalização do Produto
-    </h3>
-    {!printAreas || printAreas.length === 0 ? (
-      <div className="p-4 rounded-xl bg-card border border-border text-center">
-        <p className="text-sm text-muted-foreground mb-2">
-          Nenhuma área cadastrada. Use um template acima ou crie área manual.
-        </p>
-        <Button onClick={onManualArea}>Usar Área Manual →</Button>
-      </div>
-    ) : (
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        {printAreas.map((area) => (
-          <button
-            key={area.id}
-            onClick={() => onSelectArea(area)}
-            className={`p-4 rounded-xl border-2 text-left transition-all ${
-              selectedArea?.id === area.id
-                ? "border-primary bg-primary/10"
-                : "border-border hover:border-primary/40 bg-card"
-            }`}
-          >
-            <Palette
-              className={`w-5 h-5 mb-2 ${selectedArea?.id === area.id ? "text-primary" : "text-muted-foreground"}`}
-            />
-            <h4 className="text-sm font-semibold text-foreground">{area.location_name}</h4>
-            <p className="text-xs text-muted-foreground mt-1">
-              {area.max_width}×{area.max_height}cm · {area.shape}
-              {area.is_curved && " · Curvo"}
-            </p>
-            {area.tecnica_nome && (
-              <p className="text-[11px] text-primary mt-1 truncate" title={area.tecnica_nome}>
-                {area.tecnica_nome}
-              </p>
-            )}
-          </button>
-        ))}
-      </div>
-    )}
   </motion.div>
 );
 

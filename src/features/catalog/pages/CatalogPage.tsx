@@ -1,8 +1,7 @@
-import { useState, useEffect, useDeferredValue } from "react";
+import { useState, useDeferredValue } from "react";
 import { motion } from "framer-motion";
-import { Package, Plus, Search, Tag } from "lucide-react";
+import { Package, Plus, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -11,24 +10,36 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { useCatalog, type CatalogProduct } from "@/features/catalog";
+import { useCatalog, CATALOG_PAGE_SIZE, type CatalogProduct } from "@/features/catalog";
 import CatalogAnalytics from "@/features/catalog/components/CatalogAnalytics";
 import CatalogProductGrid from "@/features/catalog/components/CatalogProductGrid";
 import { ProductFormDialog, CategoryDialog } from "@/features/catalog/components/CatalogDialogs";
+import { SearchField } from "@/components/SearchField";
+import { ResultsPagination } from "@/components/ResultsPagination";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const emptyForm = { name: "", sku: "", material: "", colors: "", imageUrl: "", categoryId: "" };
 
+const FILTROS_DO_CATALOGO = { q: "", cat: "all", page: "1" };
+
 const CatalogPage = () => {
-  const [search, setSearch] = useState("");
-  const [catFilter, setCatFilter] = useState("all");
-  const [page, setPage] = useState(1);
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DO_CATALOGO);
+  const search = filtros.q;
+  const catFilter = filtros.cat;
+  const page = Math.max(1, Number(filtros.page) || 1);
+  // Mudar busca ou filtro volta para a primeira pagina
+  const setSearch = (v: string) => mudarFiltros({ q: v, page: "1" });
+  const setCatFilter = (v: string) => mudarFiltros({ cat: v, page: "1" });
+  const setPage = (p: number) => mudarFiltros({ page: String(p) });
+
+  const irParaPagina = (p: number) => {
+    setPage(p);
+    window.scrollTo({ top: 0 });
+  };
   const deferredSearch = useDeferredValue(search);
   const deferredCatFilter = useDeferredValue(catFilter);
-
-  // Filtro e busca rodam no banco; a pagina volta a 1 quando o filtro muda.
-  useEffect(() => {
-    setPage(1);
-  }, [deferredSearch, deferredCatFilter]);
 
   const {
     products,
@@ -106,7 +117,7 @@ const CatalogPage = () => {
       }
       setDialogOpen(false);
     } catch {
-      toast.error("Erro ao salvar produto");
+      toast.error("Não foi possível salvar o produto. Tente novamente.");
     }
   };
 
@@ -115,7 +126,7 @@ const CatalogPage = () => {
       await deleteProduct.mutateAsync(id);
       toast.success("Produto excluído");
     } catch {
-      toast.error("Erro ao excluir");
+      toast.error("Não foi possível excluir o produto. Tente novamente.");
     }
   };
   const handleToggleActive = async (p: CatalogProduct) => {
@@ -123,7 +134,7 @@ const CatalogPage = () => {
       await updateProduct.mutateAsync({ ...p, id: p.id, name: p.name, active: !p.active });
       toast.success(p.active ? "Produto desativado" : "Produto ativado");
     } catch {
-      toast.error("Erro ao alterar status");
+      toast.error("Não foi possível mudar a situação do produto. Tente novamente.");
     }
   };
   const handleAddCategory = async () => {
@@ -135,7 +146,7 @@ const CatalogPage = () => {
       setNewCatDesc("");
       setCatDialogOpen(false);
     } catch {
-      toast.error("Erro ao criar categoria");
+      toast.error("Não foi possível criar a categoria. Tente novamente.");
     }
   };
   const handleDeleteCategory = async (id: string) => {
@@ -143,24 +154,22 @@ const CatalogPage = () => {
       await deleteCategory.mutateAsync(id);
       toast.success("Categoria excluída");
     } catch {
-      toast.error("Erro ao excluir categoria");
+      toast.error("Não foi possível excluir a categoria. Tente novamente.");
     }
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      <CatalogAnalytics products={products} categories={categories} />
-
+    <PageContainer variant="largo">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
+          <PageTitle>
             <Package className="w-6 h-6 text-primary" />
-            Catálogo de Produtos
-          </h1>
+            Catálogo
+          </PageTitle>
           <p className="text-sm text-muted-foreground mt-1">
             {isLoading ? (
               "Carregando…"
@@ -179,30 +188,29 @@ const CatalogPage = () => {
             variant="outline"
             size="sm"
             onClick={() => setCatDialogOpen(true)}
-            className="gap-1.5"
+            className="gap-2"
           >
-            <Tag className="w-4 h-4" />
+            <Tag className="w-4 h-4 shrink-0" />
             Categorias
           </Button>
-          <Button size="sm" onClick={openNew} className="gap-1.5">
-            <Plus className="w-4 h-4" />
+          <Button size="sm" onClick={openNew} className="gap-2">
+            <Plus className="w-4 h-4 shrink-0" />
             Novo Produto
           </Button>
         </div>
       </motion.div>
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por nome ou SKU..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
-          />
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => setSearch(v)}
+          label="Buscar"
+          placeholder="Buscar por nome ou SKU…"
+          size="sm"
+          className="flex-1"
+        />
         <Select value={catFilter} onValueChange={setCatFilter}>
-          <SelectTrigger className="w-48">
+          <SelectTrigger className="w-48" aria-label="Filtrar por categoria">
             <SelectValue placeholder="Categoria" />
           </SelectTrigger>
           <SelectContent>
@@ -234,29 +242,17 @@ const CatalogPage = () => {
         onToggleActive={handleToggleActive}
       />
 
-      {pageCount > 1 && (
-        <div className="flex items-center justify-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-          >
-            Anterior
-          </Button>
-          <span className="text-sm text-muted-foreground">
-            {page} / {pageCount}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page >= pageCount}
-            onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
-          >
-            Próxima
-          </Button>
-        </div>
-      )}
+      <ResultsPagination
+        className="justify-center"
+        page={page}
+        pageSize={CATALOG_PAGE_SIZE}
+        total={total}
+        totalPages={pageCount}
+        onPageChange={irParaPagina}
+        itemNoun="produto"
+      />
+
+      <CatalogAnalytics products={products} categories={categories} total={total} />
 
       <ProductFormDialog
         open={dialogOpen}
@@ -280,7 +276,7 @@ const CatalogPage = () => {
         onDeleteCategory={handleDeleteCategory}
         isAdding={addCategory.isPending}
       />
-    </div>
+    </PageContainer>
   );
 };
 

@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type DragEvent } from "react";
+import { plural } from "@/lib/plural";
 import type { FileEntry } from "../hooks/use-asset-upload-entries";
 import type { UploadPhase } from "../hooks/use-asset-upload";
 import {
@@ -21,7 +22,7 @@ import {
 import { useAssetUpload } from "../hooks/use-asset-upload";
 import { useAssets, type Asset, type AssetType } from "../hooks/use-assets";
 import { useClients } from "@/features/clients/hooks/use-clients";
-import { Upload, History, Loader2 } from "lucide-react";
+import { Upload, History } from "lucide-react";
 import { toast } from "sonner";
 import { TagChipsInput } from "./TagChipsInput";
 import { TagCounter } from "@/components/ui/tag-counter";
@@ -214,7 +215,7 @@ export function AssetUploadDialog({
 
     setIsUploading(false);
     if (okCount > 0 && errCount === 0) {
-      toast.success(`${okCount} asset(s) enviado(s)`);
+      toast.success(`${plural(okCount, "arquivo enviado", "arquivos enviados")}`);
       clearDraft(persistKey);
       onOpenChange(false);
     }
@@ -237,7 +238,7 @@ export function AssetUploadDialog({
           !isUploading && (v ? onOpenChange(v) : (clearDraft(persistKey), onOpenChange(false)))
         }
       >
-        <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               {isVersionMode ? (
@@ -245,7 +246,7 @@ export function AssetUploadDialog({
                   <History className="w-5 h-5" /> Nova versão
                 </>
               ) : (
-                "Novo asset"
+                "Enviar arquivo"
               )}
             </DialogTitle>
             {isVersionMode && parentAsset && (
@@ -270,7 +271,16 @@ export function AssetUploadDialog({
               }
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-lg p-6 cursor-pointer transition-colors ${isDragging ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label="Escolher arquivos (Enter ou Espaço abre o seletor de arquivos)"
+              className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isDragging ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}
             >
               <Upload
                 className={`w-8 h-8 ${isDragging ? "text-primary" : "text-muted-foreground"}`}
@@ -281,6 +291,7 @@ export function AssetUploadDialog({
               <input
                 ref={fileInputRef}
                 type="file"
+                aria-label="Escolher arquivos para enviar"
                 multiple={!isVersionMode}
                 accept={ACCEPTED}
                 className="hidden"
@@ -304,13 +315,13 @@ export function AssetUploadDialog({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t pt-4">
               <div className="space-y-2">
-                <Label>Tipo de asset</Label>
+                <Label htmlFor="asset-tipo-de-asset">Tipo de arquivo</Label>
                 <Select
                   value={assetType}
                   onValueChange={(v) => setAssetType(v as AssetType)}
                   disabled={isUploading || isVersionMode}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="asset-tipo-de-asset">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -322,13 +333,13 @@ export function AssetUploadDialog({
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Cliente / Projeto (opcional)</Label>
+                <Label htmlFor="asset-cliente-projeto-opcional">Cliente / Projeto (opcional)</Label>
                 <Select
                   value={clientId || "none"}
                   onValueChange={(v) => setClientId(v === "none" ? null : v)}
                   disabled={isUploading || isVersionMode}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="asset-cliente-projeto-opcional">
                     <SelectValue placeholder="Selecione um cliente" />
                   </SelectTrigger>
                   <SelectContent>
@@ -345,7 +356,7 @@ export function AssetUploadDialog({
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="flex items-center gap-2">
+                <Label htmlFor="asset-tags" className="flex items-center gap-2">
                   Tags <TagCounter count={tags.length} max={MAX_TAGS} />
                 </Label>
               </div>
@@ -373,17 +384,12 @@ export function AssetUploadDialog({
               Cancelar
             </Button>
             <Button
+              loading={isUploading}
               onClick={handleSubmit}
               disabled={isUploading || entries.length === 0 || !!tagError}
-              className="min-w-32 bg-gradient-primary"
+              className="min-w-32"
             >
-              {isUploading ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Enviando...
-                </>
-              ) : (
-                `Enviar ${entries.length} arquivo(s)`
-              )}
+              {`Enviar ${plural(entries.length, "arquivo", "arquivos")}`}
             </Button>
           </DialogFooter>
         </DialogContent>

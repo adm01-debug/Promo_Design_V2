@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { toast } from "sonner";
 import type { Asset } from "../hooks/use-assets";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export function useAssetTags(
   asset: Asset | null,
@@ -43,8 +44,8 @@ export function useAssetTags(
       });
       toast.success("Tags atualizadas");
       setEditingTags(false);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Falha ao salvar tags");
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar as tags"));
     } finally {
       setSavingTags(false);
     }

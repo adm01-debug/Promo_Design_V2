@@ -58,15 +58,14 @@ describe("ResultsPagination — counter", () => {
   });
 });
 
-describe("ResultsPagination — Previous/Next disabled at limits", () => {
-  it("disables Previous on first page and enables Next", () => {
+describe("ResultsPagination — Anterior/Próxima desabilitados nos limites", () => {
+  it("desabilita Anterior na primeira página e habilita Próxima", () => {
     const onPageChange = vi.fn();
     renderPagination({ page: 1, pageSize: 10, total: 50, totalPages: 5, onPageChange });
     const prev = screen.getByLabelText(/Ir para página anterior/i);
     const next = screen.getByLabelText(/Ir para próxima página/i);
-    expect(prev).toHaveAttribute("aria-disabled", "true");
-    expect(prev.className).toMatch(/pointer-events-none/);
-    expect(next).toHaveAttribute("aria-disabled", "false");
+    expect(prev).toBeDisabled();
+    expect(next).toBeEnabled();
 
     fireEvent.click(prev);
     expect(onPageChange).not.toHaveBeenCalled();
@@ -75,14 +74,13 @@ describe("ResultsPagination — Previous/Next disabled at limits", () => {
     expect(onPageChange).toHaveBeenCalledWith(2);
   });
 
-  it("disables Next on last page and enables Previous", () => {
+  it("desabilita Próxima na última página e habilita Anterior", () => {
     const onPageChange = vi.fn();
     renderPagination({ page: 5, pageSize: 10, total: 50, totalPages: 5, onPageChange });
     const prev = screen.getByLabelText(/Ir para página anterior/i);
     const next = screen.getByLabelText(/Ir para próxima página/i);
-    expect(next).toHaveAttribute("aria-disabled", "true");
-    expect(next.className).toMatch(/pointer-events-none/);
-    expect(prev).toHaveAttribute("aria-disabled", "false");
+    expect(next).toBeDisabled();
+    expect(prev).toBeEnabled();
 
     fireEvent.click(next);
     expect(onPageChange).not.toHaveBeenCalled();
@@ -113,5 +111,24 @@ describe("ResultsPagination — Previous/Next disabled at limits", () => {
     const active = within(nav).getByLabelText(/Página 2, atual/i);
     fireEvent.click(active);
     expect(onPageChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("ResultsPagination — plural customizado", () => {
+  it("usa itemNounPlural quando há mais de um item", () => {
+    renderPagination({
+      page: 1,
+      pageSize: 10,
+      total: 30,
+      totalPages: 3,
+      itemNoun: "ordem",
+      itemNounPlural: "ordens",
+    });
+    expect(screen.getByText(/ordens/)).toBeInTheDocument();
+  });
+
+  it("usa o singular quando há um único item", () => {
+    renderPagination({ total: 1, totalPages: 1, itemNoun: "ordem", itemNounPlural: "ordens" });
+    expect(screen.getByText("ordem")).toBeInTheDocument();
   });
 });

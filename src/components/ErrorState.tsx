@@ -1,4 +1,5 @@
 import { AlertCircle } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,8 @@ interface ErrorStateProps {
   /** `page` para telas inteiras; `card` para blocos dentro da tela. */
   size?: "page" | "card";
   retrySize?: "sm" | "lg";
+  /** Desenho no lugar do ícone de alerta; recebe as mesmas classes dele. */
+  icon?: ReactNode;
 }
 
 /**
@@ -24,6 +27,7 @@ const ErrorState = ({
   retrying = false,
   size = "card",
   retrySize = "sm",
+  icon,
 }: ErrorStateProps) => (
   <div
     role="alert"
@@ -33,9 +37,9 @@ const ErrorState = ({
     )}
   >
     <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-destructive/10">
-      <AlertCircle className="h-6 w-6 text-destructive" aria-hidden="true" />
+      {icon ?? <AlertCircle className="h-6 w-6 text-destructive" aria-hidden="true" />}
     </div>
-    <h2 className="font-body text-base font-semibold text-foreground">{title}</h2>
+    <h2 className="text-section font-semibold text-foreground">{title}</h2>
     <p className="mt-1 max-w-md text-sm text-muted-foreground">{description}</p>
     {onRetry && (
       <Button

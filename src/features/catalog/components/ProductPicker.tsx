@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Package, X, Check, ChevronLeft, ChevronRight } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useProducts } from "@/features/mockup/hooks/use-products";
+import { SearchField } from "@/components/SearchField";
+import { ResultsPagination } from "@/components/ResultsPagination";
 
 interface ProductPickerProps {
   value: { name: string; sku: string; material: string; colors: string };
@@ -32,7 +35,7 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
 
-  const { data, isLoading } = useProducts({
+  const { data, isLoading, isError, refetch } = useProducts({
     search: search.trim(),
     page,
     pageSize: PAGE_SIZE,
@@ -67,11 +70,11 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
     >
       <DialogTrigger asChild>
         <Button type="button" variant="outline" size="sm" className="gap-2 text-xs">
-          <Package className="w-3.5 h-3.5" />
+          <Package className="w-4.5 h-4.5" />
           {value.name ? "Trocar produto" : "Buscar no catálogo"}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg max-h-[80vh] flex flex-col">
+      <DialogContent size="sm" className="flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Package className="w-5 h-5 text-primary" />
@@ -79,40 +82,35 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
           </DialogTitle>
         </DialogHeader>
 
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por nome ou SKU..."
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(0);
-            }}
-            className="pl-9"
-            autoFocus
-          />
-          {search && (
-            <button
-              onClick={() => {
-                setSearch("");
-                setPage(0);
-              }}
-              className="absolute right-3 top-1/2 -translate-y-1/2"
-              type="button"
-            >
-              <X className="w-4 h-4 text-muted-foreground" />
-            </button>
-          )}
-        </div>
+        <SearchField
+          value={search}
+          onValueChange={(v) => {
+            setSearch(v);
+            setPage(0);
+          }}
+          label="Buscar"
+          placeholder="Buscar por nome ou SKU…"
+          autoFocus
+        />
 
         <div className="flex-1 overflow-y-auto min-h-0 space-y-1 pr-1">
           {isLoading ? (
-            <p className="text-sm text-muted-foreground text-center py-8">Carregando...</p>
+            <div className="space-y-1" role="status" aria-busy="true">
+              <span className="sr-only">Carregando</span>
+              {Array.from({ length: 6 }).map((_, i) => (
+                <Skeleton key={i} className="h-12 rounded-md" />
+              ))}
+            </div>
+          ) : isError ? (
+            <ErrorState
+              title="Não foi possível carregar os produtos"
+              onRetry={() => void refetch()}
+            />
           ) : products.length === 0 ? (
             <EmptyState
               size="compact"
               icon={Package}
-              title={search ? "Nenhum produto encontrado" : "Catálogo indisponível no momento"}
+              title={search ? "Nenhum produto encontrado" : "Nenhum produto no catálogo"}
               description={
                 search ? "Tente outro nome ou SKU." : "Digite o nome do produto manualmente."
               }
@@ -150,7 +148,9 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{p.name}</p>
                       {p.sku && (
-                        <span className="text-[11px] text-muted-foreground font-mono">{p.sku}</span>
+                        <span className="text-caption text-muted-foreground font-mono">
+                          {p.sku}
+                        </span>
                       )}
                     </div>
                     {selected && <Check className="w-4 h-4 text-primary shrink-0" />}
@@ -161,31 +161,15 @@ const ProductPicker = ({ value, onChange }: ProductPickerProps) => {
           )}
         </div>
 
-        {pageCount > 1 && (
-          <div className="flex items-center justify-between pt-2 border-t border-border shrink-0">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={page === 0}
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </Button>
-            <span className="text-xs text-muted-foreground">
-              {page + 1} de {pageCount} · {total} produtos
-            </span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={page + 1 >= pageCount}
-              onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
-            >
-              <ChevronRight className="w-4 h-4" />
-            </Button>
-          </div>
-        )}
+        <ResultsPagination
+          className="justify-center border-t border-border pt-2 shrink-0"
+          page={page + 1}
+          pageSize={PAGE_SIZE}
+          total={total}
+          totalPages={pageCount}
+          onPageChange={(p) => setPage(p - 1)}
+          itemNoun="produto"
+        />
       </DialogContent>
     </Dialog>
   );

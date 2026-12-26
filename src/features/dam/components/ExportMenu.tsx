@@ -4,7 +4,6 @@ import {
   Download,
   FileSpreadsheet,
   FileArchive,
-  Loader2,
   FolderTree,
   ChevronDown,
   Star,
@@ -12,6 +11,7 @@ import {
   Settings2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -36,6 +36,9 @@ import {
 import { format } from "date-fns";
 import { useExportQueue, newJobId } from "../hooks/use-export-queue";
 import { CsvColumnsDialog } from "./CsvColumnsDialog";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 interface Props {
   assets: Asset[];
@@ -116,6 +119,7 @@ const SCOPE_LABEL: Record<ExportScope, string> = {
 };
 
 export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Props) {
+  const askConfirm = useConfirm();
   const [isExporting, setIsExporting] = useState(false);
   const [pref, setPref] = useState<ExportPref | null>(() => readPref());
   useEffect(() => {
@@ -163,13 +167,13 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         summary: `${scope.length} assets · ${columns.length} colunas`,
       });
       toast.success(`CSV exportado (${scope.length} assets · ${columns.length} colunas)`);
-    } catch (e) {
+    } catch (err) {
       updateJob(id, {
         status: "error",
-        error: e instanceof Error ? e.message : "erro",
+        error: err instanceof Error ? err.message : "erro",
         finishedAt: Date.now(),
       });
-      toast.error(`Falha ao gerar CSV: ${e instanceof Error ? e.message : "erro"}`);
+      toast.error(mensagemErro(err, "gerar o CSV"));
     }
   };
 
@@ -179,9 +183,12 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
       return;
     }
     if (scope.length > ZIP_CONFIRM_THRESHOLD) {
-      const ok = window.confirm(
-        `Exportar ${scope.length} assets como ZIP? Isso pode levar alguns minutos.`,
-      );
+      const ok = await askConfirm({
+        title: "Exportar ${scope.length} assets como ZIP?",
+        description: "Isso pode levar alguns minutos.",
+        confirmLabel: "Exportar",
+        variant: "default",
+      });
       if (!ok) return;
     }
     setIsExporting(true);
@@ -219,20 +226,20 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
           summary: `${result.ok} ok · ${result.failed} falhas (veja manifest.csv)`,
         });
         toast.warning(
-          `ZIP exportado com ${result.failed} falha(s) — veja manifest.csv (${result.ok} ok)`,
+          `ZIP exportado com ${plural(result.failed, "falha", "falhas")} — veja manifest.csv (${result.ok} ok)`,
         );
       }
-    } catch (e) {
-      if (e instanceof ExportCanceledError) {
+    } catch (err) {
+      if (err instanceof ExportCanceledError) {
         updateJob(id, { status: "canceled", finishedAt: Date.now() });
         toast.info("Exportação cancelada");
       } else {
         updateJob(id, {
           status: "error",
-          error: e instanceof Error ? e.message : "erro",
+          error: err instanceof Error ? err.message : "erro",
           finishedAt: Date.now(),
         });
-        toast.error(`Falha ao gerar ZIP: ${e instanceof Error ? e.message : "erro"}`);
+        toast.error(mensagemErro(err, "gerar o ZIP"));
       }
     } finally {
       setIsExporting(false);
@@ -246,15 +253,21 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
     }
     const types = new Set(scope.map((a) => a.asset_type || "other"));
     if (types.size < 2) {
-      const ok = window.confirm(
-        `Todos os ${scope.length} assets são do mesmo tipo (${[...types][0]}). Gerar ZIP por tipo mesmo assim?`,
-      );
+      const ok = await askConfirm({
+        title: "Todos os assets são do mesmo tipo",
+        description: "Gerar ZIP por tipo mesmo assim?",
+        confirmLabel: "Exportar",
+        variant: "default",
+      });
       if (!ok) return;
     }
     if (scope.length > ZIP_CONFIRM_THRESHOLD) {
-      const ok = window.confirm(
-        `Exportar ${scope.length} assets em ZIPs separados por tipo? Isso pode levar alguns minutos.`,
-      );
+      const ok = await askConfirm({
+        title: "Exportar em ZIPs separados por tipo?",
+        description: "${scope.length} assets. Isso pode levar alguns minutos.",
+        confirmLabel: "Exportar",
+        variant: "default",
+      });
       if (!ok) return;
     }
     setIsExporting(true);
@@ -284,19 +297,19 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         toast.success(`ZIP por tipo exportado — ${summary}`);
       } else {
         updateJob(id, { status: "done", done: scope.length, finishedAt: Date.now(), summary });
-        toast.warning(`ZIP por tipo com ${result.failed} falha(s) — ${summary}`);
+        toast.warning(`ZIP por tipo com ${plural(result.failed, "falha", "falhas")} — ${summary}`);
       }
-    } catch (e) {
-      if (e instanceof ExportCanceledError) {
+    } catch (err) {
+      if (err instanceof ExportCanceledError) {
         updateJob(id, { status: "canceled", finishedAt: Date.now() });
         toast.info("Exportação cancelada");
       } else {
         updateJob(id, {
           status: "error",
-          error: e instanceof Error ? e.message : "erro",
+          error: err instanceof Error ? err.message : "erro",
           finishedAt: Date.now(),
         });
-        toast.error(`Falha ao gerar ZIP por tipo: ${e instanceof Error ? e.message : "erro"}`);
+        toast.error(mensagemErro(err, "gerar o ZIP"));
       }
     } finally {
       setIsExporting(false);
@@ -366,18 +379,15 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
       {queueCount > 0 && (
         <Button
           variant="outline"
-          size="sm"
-          className="h-8 gap-1.5 mr-2 relative"
+          size="xs"
+          className="gap-2 relative"
           onClick={() => setPanelOpen(true)}
           title="Mostrar fila de exportações"
           aria-label="Mostrar fila de exportações"
         >
-          <ListChecks className="w-3.5 h-3.5" />
+          <ListChecks className="w-4.5 h-4.5" />
           Fila
-          <Badge
-            variant={runningCount > 0 ? "default" : "secondary"}
-            className="h-5 px-2 text-caption tabular-nums"
-          >
+          <Badge variant={runningCount > 0 ? "default" : "secondary"} className="px-2 tabular-nums">
             {runningCount > 0 ? `${runningCount}/${queueCount}` : queueCount}
           </Badge>
         </Button>
@@ -385,18 +395,14 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
       {pref && (
         <Button
           variant="outline"
-          size="sm"
-          className="h-8 gap-1.5 rounded-r-none border-r-0"
+          size="xs"
+          className="gap-2 rounded-r-none border-r-0"
           disabled={quickDisabled}
           onClick={runQuickExport}
           title={`Repetir última exportação: ${quickLabel}`}
           aria-label={`Repetir última exportação: ${quickLabel}`}
         >
-          {isExporting ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
-          ) : (
-            <Star className="w-3.5 h-3.5 fill-current" />
-          )}
+          <Star className="w-4.5 h-4.5 fill-current" />
           {quickLabel}
         </Button>
       )}
@@ -404,25 +410,25 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            size="sm"
-            className={pref ? "h-8 gap-1 px-2 rounded-l-none" : "h-8 gap-1.5"}
+            size="xs"
+            className={pref ? "gap-1 rounded-l-none" : "gap-2"}
             disabled={isExporting}
             aria-label="Abrir menu de exportação"
           >
             {!pref &&
               (isExporting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Spinner size="sm" className=".5 .5" />
               ) : (
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4.5 h-4.5" />
               ))}
-            {pref ? <ChevronDown className="w-3.5 h-3.5" /> : "Exportar"}
+            {pref ? <ChevronDown className="w-4.5 h-4.5" /> : "Exportar"}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-64">
           {pref && (
             <>
-              <DropdownMenuLabel className="text-xs flex items-center gap-1.5">
-                <Star className="w-3 h-3 fill-current" /> Padrão salvo
+              <DropdownMenuLabel className="text-xs flex items-center gap-2">
+                <Star className="w-4 h-4 fill-current" /> Padrão salvo
               </DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => {
@@ -449,7 +455,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             disabled={total === 0 && selDisabled}
             className="text-xs text-muted-foreground"
           >
-            <Settings2 className="w-4 h-4" />
+            <Settings2 className="w-4 h-4 shrink-0" />
             <span className="flex-1">Configurar colunas…</span>
             <span className="text-caption">
               {csvColumns.length}/{CSV_COLUMNS.length}
@@ -459,7 +465,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportCsv(assets, "filtrados", "filtered")}
             disabled={total === 0}
           >
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span className="flex-1">CSV — Filtrados</span>
             <span className="text-xs text-muted-foreground">{total}</span>
           </DropdownMenuItem>
@@ -467,7 +473,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportCsv(selectedAssets, "selecao", "selection")}
             disabled={selDisabled}
           >
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span className="flex-1">CSV — Seleção</span>
             <span className="text-xs text-muted-foreground">{selCount}</span>
           </DropdownMenuItem>
@@ -477,7 +483,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZip(assets, "filtered")}
             disabled={total === 0 || isExporting}
           >
-            <FileArchive className="w-4 h-4" />
+            <FileArchive className="w-4 h-4 shrink-0" />
             <span className="flex-1">ZIP — Filtrados</span>
             <span className="text-xs text-muted-foreground">{total}</span>
           </DropdownMenuItem>
@@ -485,7 +491,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZip(selectedAssets, "selection")}
             disabled={selDisabled || isExporting}
           >
-            <FileArchive className="w-4 h-4" />
+            <FileArchive className="w-4 h-4 shrink-0" />
             <span className="flex-1">ZIP — Seleção</span>
             <span className="text-xs text-muted-foreground">{selCount}</span>
           </DropdownMenuItem>
@@ -495,7 +501,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZipByType(assets, "filtered")}
             disabled={total === 0 || isExporting}
           >
-            <FolderTree className="w-4 h-4" />
+            <FolderTree className="w-4 h-4 shrink-0" />
             <span className="flex-1">Por tipo — Filtrados</span>
             <span className="text-xs text-muted-foreground">{total}</span>
           </DropdownMenuItem>
@@ -503,7 +509,7 @@ export function ExportMenu({ assets, selectedAssets, clients, compareMode }: Pro
             onClick={() => exportZipByType(selectedAssets, "selection")}
             disabled={selDisabled || isExporting}
           >
-            <FolderTree className="w-4 h-4" />
+            <FolderTree className="w-4 h-4 shrink-0" />
             <span className="flex-1">Por tipo — Seleção</span>
             <span className="text-xs text-muted-foreground">{selCount}</span>
           </DropdownMenuItem>

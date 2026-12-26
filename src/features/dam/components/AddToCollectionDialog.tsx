@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { plural } from "@/lib/plural";
 import { useQuery } from "@tanstack/react-query";
 import {
   Dialog,
@@ -9,11 +10,12 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Check, Loader2, FolderPlus } from "lucide-react";
+import { Check, FolderPlus } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useDamCollections } from "../hooks/use-dam-collections";
 import type { Asset } from "../hooks/use-assets";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   open: boolean;
@@ -43,11 +45,11 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Adicionar a uma coleção</DialogTitle>
         </DialogHeader>
-        <div className="space-y-1.5 pt-1 max-h-72 overflow-y-auto">
+        <div className="space-y-2 pt-1 max-h-72 overflow-y-auto">
           {items.length === 0 && (
             <p className="text-sm text-muted-foreground">
               Nenhuma coleção ainda. Crie uma em Coleções na barra lateral.
@@ -63,7 +65,7 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                 <div className="min-w-0">
                   <div className="text-sm font-medium truncate">{c.name}</div>
                   <Badge variant="secondary" className="mt-0.5">
-                    {c.assetCount} asset(s)
+                    {plural(c.assetCount, "arquivo", "arquivos")}
                   </Badge>
                 </div>
                 <Button
@@ -77,18 +79,18 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                       await refetch();
                       toast.success(`Adicionado a "${c.name}"`);
                     } catch {
-                      toast.error("Falha ao adicionar à coleção");
+                      toast.error("Não foi possível adicionar à coleção. Tente novamente.");
                     } finally {
                       setBusyId(null);
                     }
                   }}
                 >
                   {busyId === c.id ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Spinner size="sm" />
                   ) : isMember ? (
-                    <Check className="w-4 h-4" />
+                    <Check className="w-4 h-4 shrink-0" />
                   ) : (
-                    <FolderPlus className="w-4 h-4" />
+                    <FolderPlus className="w-4 h-4 shrink-0" />
                   )}
                   {isMember ? "Adicionado" : "Adicionar"}
                 </Button>

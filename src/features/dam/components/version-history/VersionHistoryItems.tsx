@@ -52,13 +52,17 @@ export function CopyVersionLinkButton({ asset }: { asset: Asset }) {
         <TooltipTrigger asChild>
           <Button
             type="button"
-            size="icon"
+            size="icon-sm"
             variant="ghost"
-            className="h-8 w-8 shrink-0 opacity-60 hover:opacity-100"
+            className="shrink-0 opacity-60 hover:opacity-100"
             onClick={handleCopy}
             aria-label={`Copiar link da versão ${asset.version}`}
           >
-            {copied ? <Check className="w-4 h-4 text-success" /> : <Link2 className="w-4 h-4" />}
+            {copied ? (
+              <Check className="w-4 h-4 text-success" />
+            ) : (
+              <Link2 className="w-4 h-4 shrink-0" />
+            )}
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" align="end">
@@ -79,12 +83,12 @@ export function VersionDescription({ description }: { description: string | null
       <Tooltip>
         <TooltipTrigger asChild>
           <div
-            className={`mt-1 flex items-start gap-1.5 text-xs ${
-              hasText ? "text-foreground/80" : "text-muted-foreground italic"
+            className={`mt-1 flex items-start gap-2 text-xs ${
+              hasText ? "text-foreground" : "text-muted-foreground italic"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <Icon className="w-3 h-3 mt-0.5 shrink-0 opacity-70" />
+            <Icon className="w-4 h-4 mt-0.5 shrink-0 opacity-70" />
             <span className="truncate">{label}</span>
           </div>
         </TooltipTrigger>
@@ -112,7 +116,7 @@ export function VersionNodePreview({ asset, isCurrent }: { asset: Asset; isCurre
   const hasText = text.length > 0;
   return (
     <div className="space-y-1 text-xs">
-      <div className="flex items-center gap-1.5 font-medium">
+      <div className="flex items-center gap-2 font-medium">
         <span>v{asset.version}</span>
         {isCurrent && (
           <span className="text-caption uppercase tracking-wide opacity-80">atual</span>

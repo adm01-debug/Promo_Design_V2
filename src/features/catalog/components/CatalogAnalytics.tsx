@@ -13,22 +13,17 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import type { CatalogProduct } from "@/features/catalog";
-
-const CHART_COLORS = [
-  "hsl(190, 95%, 55%)",
-  "hsl(260, 60%, 60%)",
-  "hsl(330, 80%, 60%)",
-  "hsl(38, 92%, 50%)",
-  "hsl(152, 60%, 45%)",
-  "hsl(210, 65%, 55%)",
-];
+import { chartTick, chartTooltip } from "@/lib/chart-theme";
+import { CHART_COLORS } from "@/lib/chart-colors";
+import { StatCard } from "@/components/StatCard";
 
 interface CatalogAnalyticsProps {
   products: CatalogProduct[];
   categories: { id: string; name: string }[];
+  total: number;
 }
 
-const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
+const CatalogAnalytics = ({ products, categories, total }: CatalogAnalyticsProps) => {
   const categoryChartData = useMemo(() => {
     const map: Record<string, number> = {};
     products.forEach((p) => {
@@ -54,36 +49,26 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
 
   if (products.length === 0) return null;
 
+  const nestaPagina = total > products.length ? " nesta página" : "";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 }}
     >
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{products.length}</p>
-          <p className="text-xs text-muted-foreground">Total de Produtos</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{activeCount}</p>
-          <p className="text-xs text-muted-foreground">Ativos</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{inactiveCount}</p>
-          <p className="text-xs text-muted-foreground">Inativos</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-2xl font-bold text-foreground">{categories.length}</p>
-          <p className="text-xs text-muted-foreground">Categorias</p>
-        </div>
+      <div className="mb-2 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <StatCard index={0} value={total} label="Total de produtos" />
+        <StatCard index={1} tone="success" value={activeCount} label={`Ativos${nestaPagina}`} />
+        <StatCard index={2} value={inactiveCount} label={`Inativos${nestaPagina}`} />
+        <StatCard index={3} value={categories.length} label="Categorias" />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {categoryChartData.length > 0 && (
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-              <Tag className="w-4 h-4 text-primary" /> Produtos por Categoria
-            </h3>
+            <h2 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
+              <Tag className="w-4 h-4 text-primary" /> Produtos por Categoria{nestaPagina}
+            </h2>
             <ResponsiveContainer width="100%" height={180}>
               <PieChart>
                 <Pie
@@ -100,14 +85,7 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
                     <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
-                />
+                <Tooltip {...chartTooltip} />
               </PieChart>
             </ResponsiveContainer>
             <div className="flex flex-wrap gap-2 mt-2 justify-center">
@@ -128,30 +106,14 @@ const CatalogAnalytics = ({ products, categories }: CatalogAnalyticsProps) => {
         )}
         {materialChartData.length > 0 && (
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-              <Package className="w-4 h-4 text-primary" /> Produtos por Material
-            </h3>
+            <h2 className="text-section font-semibold text-foreground mb-3 flex items-center gap-2">
+              <Package className="w-4 h-4 text-primary" /> Produtos por Material{nestaPagina}
+            </h2>
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={materialChartData} layout="vertical" margin={{ left: 10, right: 20 }}>
-                <XAxis
-                  type="number"
-                  allowDecimals={false}
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
-                />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={100}
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
-                />
+                <XAxis type="number" allowDecimals={false} tick={chartTick} />
+                <YAxis type="category" dataKey="name" width={100} tick={chartTick} />
+                <Tooltip {...chartTooltip} />
                 <Bar
                   dataKey="count"
                   name="Produtos"

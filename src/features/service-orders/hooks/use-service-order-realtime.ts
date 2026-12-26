@@ -2,7 +2,7 @@ import { useRef, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useVisibilityPolling } from "@/hooks/use-visibility-polling";
 import { STATUS_CONFIG, type OsStatus } from "./use-service-orders";
 
@@ -20,7 +20,6 @@ const POLL_INTERVAL = 10_000; // 10 seconds
 export function useServiceOrderRealtime() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const { toast } = useToast();
   const lastCheckRef = useRef<string>(new Date().toISOString());
 
   const poll = useCallback(async () => {
@@ -39,13 +38,12 @@ export function useServiceOrderRealtime() {
 
       for (const row of data) {
         const statusLabel = STATUS_CONFIG[row.status as OsStatus]?.label ?? row.status;
-        toast({
-          title: `OS ${row.os_number} atualizada`,
+        toast(`OS ${row.os_number} atualizada`, {
           description: `${row.product_name} → ${statusLabel}`,
         });
       }
     }
-  }, [user, queryClient, toast]);
+  }, [user, queryClient]);
 
-  useVisibilityPolling(poll, POLL_INTERVAL, !!user, "Service Orders");
+  useVisibilityPolling(poll, POLL_INTERVAL, !!user, "Ordens de serviço");
 }

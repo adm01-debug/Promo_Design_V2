@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface CharacterProfile {
   id: string;
@@ -65,14 +66,14 @@ function rowToProfile(r: {
 }
 
 /**
- * Personagens do Character Studio da organizacao atual.
+ * Personagens do Character Studio da organização atual.
  *
  * Vivem em `public.character_profiles` (RLS por `is_member_of`), portanto
  * aparecem em qualquer dispositivo do time. O `localStorage` antigo e lido uma
  * unica vez: o que existir la e migrado para a tabela e a chave e apagada, para
- * que dois navegadores nao ressuscitem perfis ja removidos no servidor.
+ * que dois navegadores não ressuscitem perfis ja removidos no servidor.
  */
-export function useCharacterProfiles(seed: CharacterProfile[] = []) {
+export function useCharacterProfiles() {
   const qc = useQueryClient();
   const { currentOrgId } = useOrganizations();
 
@@ -148,7 +149,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Nao foi possivel salvar o personagem: ${e.message}`),
+    onError: (err) => toast.error(mensagemErro(err, "salvar o personagem")),
   });
 
   const remove = useMutation({
@@ -159,7 +160,7 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Nao foi possivel excluir o personagem: ${e.message}`),
+    onError: (err) => toast.error(mensagemErro(err, "excluir o personagem")),
   });
 
   const toggleFavorite = useMutation({
@@ -173,14 +174,16 @@ export function useCharacterProfiles(seed: CharacterProfile[] = []) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Nao foi possivel favoritar: ${e.message}`),
+    onError: (err) => toast.error(mensagemErro(err, "favoritar o personagem")),
   });
 
-  const characters = query.isSuccess ? (query.data ?? []) : seed;
+  const characters = query.data ?? [];
 
   return {
     characters,
     isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
     error: query.error as Error | null,
     add: useCallback((c: CharacterProfile) => add.mutate(c), [add]),
     remove: useCallback((id: string) => remove.mutate(id), [remove]),

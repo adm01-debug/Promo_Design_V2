@@ -31,14 +31,14 @@ function renderValue(field: TrackedField, value: unknown) {
   if (field === "dominant_colors" && Array.isArray(value)) {
     if (value.length === 0) return <span className="text-muted-foreground italic">—</span>;
     return (
-      <div className="flex gap-1.5">
+      <div className="flex gap-2">
         {value.map((c, i) => (
           <div key={i} className="flex flex-col items-center gap-0.5">
             <div
-              className="w-7 h-7 rounded border border-border"
+              className="w-8 h-8 rounded border border-border"
               style={{ backgroundColor: String(c) }}
             />
-            <span className="text-[9px] font-mono">{String(c)}</span>
+            <span className="text-caption font-mono">{String(c)}</span>
           </div>
         ))}
       </div>
@@ -46,7 +46,7 @@ function renderValue(field: TrackedField, value: unknown) {
   }
   if (typeof value === "object") {
     return (
-      <pre className="text-[11px] whitespace-pre-wrap break-all font-mono">
+      <pre className="text-caption whitespace-pre-wrap break-all font-mono">
         {JSON.stringify(value, null, 2)}
       </pre>
     );
@@ -72,13 +72,13 @@ function Column({
         "rounded-md border p-3 space-y-2",
         variant === "before"
           ? "border-destructive/30 bg-destructive/5"
-          : "border-emerald-500/30 bg-emerald-500/5",
+          : "border-success/30 bg-success/5",
       )}
     >
       <div
         className={cn(
           "text-xs font-medium uppercase tracking-wide mb-1",
-          variant === "before" ? "text-destructive" : "text-emerald-600 dark:text-emerald-400",
+          variant === "before" ? "text-destructive" : "text-success",
         )}
       >
         {title}
@@ -89,8 +89,8 @@ function Column({
           <div
             key={field}
             className={cn(
-              "px-2 py-1.5 rounded space-y-1",
-              isChanged && "bg-amber-500/15 border border-amber-500/30",
+              "px-2 py-1 rounded space-y-1",
+              isChanged && "bg-warning/15 border border-warning/30",
             )}
           >
             <div className="text-caption uppercase tracking-wide text-muted-foreground">
@@ -114,7 +114,7 @@ export function AssetMetadataDiffDialog({
 }: Props) {
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col">
+      <DialogContent size="lg" className="overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <span>Comparar metadados</span>

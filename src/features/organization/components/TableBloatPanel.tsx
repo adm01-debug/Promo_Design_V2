@@ -3,11 +3,21 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, RefreshCcw, Recycle, AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
+import { RefreshCcw, Recycle, AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 type BloatRow = {
   schema: string;
@@ -41,8 +51,8 @@ function relativeTime(iso: string | null): string {
 }
 
 const statusStyles: Record<BloatRow["status"], string> = {
-  ok: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30",
-  warning: "bg-amber-500/10 text-amber-600 border-amber-500/30",
+  ok: "bg-success/10 text-success border-success/30",
+  warning: "bg-warning/10 text-warning border-warning/30",
   critical: "bg-destructive/10 text-destructive border-destructive/30",
 };
 
@@ -81,8 +91,8 @@ export function TableBloatPanel() {
       toast.success(`ANALYZE em ${tableName} concluído em ${data.result?.duration_ms ?? "?"}ms`);
       await queryClient.invalidateQueries({ queryKey: ["admin-maintenance", "bloat_health"] });
       await queryClient.invalidateQueries({ queryKey: ["admin-maintenance", "history"] });
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Erro ao executar ANALYZE");
+    } catch (err) {
+      toast.error(mensagemErro(err, "otimizar a tabela"));
     } finally {
       setAnalyzing(null);
     }
@@ -96,13 +106,13 @@ export function TableBloatPanel() {
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0">
         <div>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Recycle className="h-4 w-4" />
-            Saúde do vacuum & tuplas mortas
+          <CardTitle className="flex items-center gap-2">
+            <Recycle className="h-4 w-4 shrink-0" />
+            Saúde da limpeza automática & registros obsoletos
           </CardTitle>
           <p className="mt-1 text-xs text-muted-foreground">
-            Ratio de tuplas mortas por tabela e histórico de autovacuum. Ratio alto indica bloat e
-            queda de performance em leituras.
+            Proporção de registros obsoletos por tabela e histórico da limpeza automática. Proporção
+            alta indica espaço desperdiçado e lentidão nas leituras.
           </p>
         </div>
         <Button
@@ -113,27 +123,25 @@ export function TableBloatPanel() {
             toast.info("Atualizando…");
           }}
           disabled={query.isFetching}
+          aria-label="Atualizar"
+          title="Atualizar"
         >
-          {query.isFetching ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <RefreshCcw className="h-3.5 w-3.5" />
-          )}
+          <RefreshCcw className="h-4.5 w-4.5" />
         </Button>
       </CardHeader>
       <CardContent>
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando…
+            <Spinner size="sm" /> Carregando…
           </div>
         ) : query.isError ? (
           <div className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
-            <AlertTriangle className="h-4 w-4" />
+            <AlertTriangle className="h-4 w-4 shrink-0" />
             {(query.error as Error)?.message ?? "Erro ao carregar"}
           </div>
         ) : items.length === 0 ? (
-          <div className="flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+          <div className="flex items-center gap-2 rounded-md border border-success/30 bg-success/5 p-3 text-sm">
+            <CheckCircle2 className="h-4 w-4 text-success" />
             Nenhuma tabela monitorada com dados suficientes.
           </div>
         ) : (
@@ -150,61 +158,59 @@ export function TableBloatPanel() {
               </Badge>
             </div>
             <div className="max-h-[480px] overflow-y-auto rounded-md border">
-              <table className="w-full text-xs">
-                <thead className="sticky top-0 bg-muted/50 backdrop-blur">
-                  <tr className="text-left">
-                    <th className="px-3 py-2 font-medium">Tabela</th>
-                    <th className="px-3 py-2 text-right font-medium">Dead ratio</th>
-                    <th className="px-3 py-2 text-right font-medium">Live / Dead</th>
-                    <th className="px-3 py-2 font-medium">Último autovacuum</th>
-                    <th className="px-3 py-2 text-right font-medium">Tamanho</th>
-                    <th className="px-3 py-2 text-right font-medium">Status</th>
-                    <th className="px-3 py-2 text-right font-medium">Ações</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table className="text-xs" containerClassName="max-h-none">
+                <TableHeader>
+                  <TableRow className="text-left">
+                    <TableHead className="px-3 py-2 font-medium">Tabela</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Dead ratio</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Live / Dead</TableHead>
+                    <TableHead className="px-3 py-2 font-medium">
+                      Última limpeza automática
+                    </TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Tamanho</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Status</TableHead>
+                    <TableHead className="px-3 py-2 text-right font-medium">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {items.map((row) => (
-                    <tr key={`${row.schema}.${row.table_name}`} className="border-t">
-                      <td className="px-3 py-2 font-mono">{row.table_name}</td>
-                      <td className="px-3 py-2 text-right font-medium">
+                    <TableRow key={`${row.schema}.${row.table_name}`} className="border-t">
+                      <TableCell className="px-3 py-2 font-mono">{row.table_name}</TableCell>
+                      <TableCell className="px-3 py-2 text-right font-medium">
                         {row.dead_ratio.toFixed(1)}%
-                      </td>
-                      <td className="px-3 py-2 text-right text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-right text-muted-foreground">
                         {row.live_tuples.toLocaleString("pt-BR")} /{" "}
                         <span className={row.dead_tuples > 0 ? "text-foreground" : ""}>
                           {row.dead_tuples.toLocaleString("pt-BR")}
                         </span>
-                      </td>
-                      <td className="px-3 py-2 text-muted-foreground">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-muted-foreground">
                         {relativeTime(row.last_autovacuum ?? row.last_vacuum)}
-                      </td>
-                      <td className="px-3 py-2 text-right">{row.total_pretty}</td>
-                      <td className="px-3 py-2 text-right">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-right">{row.total_pretty}</TableCell>
+                      <TableCell className="px-3 py-2 text-right">
                         <Badge variant="outline" className={statusStyles[row.status]}>
                           {statusLabel[row.status]}
                         </Badge>
-                      </td>
-                      <td className="px-3 py-2 text-right">
+                      </TableCell>
+                      <TableCell className="px-3 py-2 text-right">
                         <Button
-                          size="sm"
+                          size="xs"
                           variant="ghost"
-                          className="h-7 gap-1 px-2 text-[11px]"
+                          className="gap-1"
                           disabled={analyzing === row.table_name}
                           onClick={() => runAnalyze(row.table_name)}
                           title="Executa ANALYZE nesta tabela (atualiza estatísticas do planner)"
                         >
-                          {analyzing === row.table_name ? (
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                          ) : (
-                            <Sparkles className="h-3 w-3" />
-                          )}
+                          <Sparkles className="h-4 w-4 shrink-0" />
                           Analisar
                         </Button>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
             <p className="text-caption leading-[18px] text-muted-foreground">
               Regras: ratio ≥ 30% = crítico, ≥ 15% = atenção. Tabelas com menos de 1.000 linhas são

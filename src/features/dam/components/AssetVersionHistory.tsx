@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAssetVersions, type Asset } from "../hooks/use-assets";
-import { History, Search, X, List, GitCommit } from "lucide-react";
+import { History, X, List, GitCommit } from "lucide-react";
 import { AssetAuditTrail } from "./AssetAuditTrail";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Switch } from "@/components/ui/switch";
@@ -29,6 +28,7 @@ import {
   CopyVersionLinkButton,
   formatDateTime,
 } from "./version-history/VersionHistoryItems";
+import { SearchField } from "@/components/SearchField";
 
 interface Props {
   asset: Asset;
@@ -84,7 +84,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
   if (versions.length <= 1) {
     return (
       <div className="text-sm text-muted-foreground flex items-center gap-2 py-3">
-        <History className="w-4 h-4" />
+        <History className="w-4 h-4 shrink-0" />
         Nenhuma versão anterior. Use "Nova versão" para criar uma.
       </div>
     );
@@ -93,21 +93,18 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
   return (
     <div className="space-y-3">
       <div className="flex flex-col gap-2">
-        <div className="relative">
-          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            value={filters.query}
-            onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
-            placeholder="Buscar por versão (v3) ou nome…"
-            className="pl-8 h-9"
-          />
-        </div>
+        <SearchField
+          value={filters.query}
+          onValueChange={(v) => setFilters((f) => ({ ...f, query: v }))}
+          label="Buscar"
+          placeholder="Buscar por versão (v3) ou nome…"
+        />
         <div className="flex gap-2">
           <Select
             value={filters.author}
             onValueChange={(v) => setFilters((f) => ({ ...f, author: v }))}
           >
-            <SelectTrigger className="h-9 flex-1">
+            <SelectTrigger className="h-9 flex-1" aria-label="Filtrar por autor">
               <SelectValue placeholder="Autor" />
             </SelectTrigger>
             <SelectContent>
@@ -123,7 +120,7 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
             value={filters.sort}
             onValueChange={(v) => setFilters((f) => ({ ...f, sort: v as SortKey }))}
           >
-            <SelectTrigger className="h-9 flex-1">
+            <SelectTrigger className="h-9 flex-1" aria-label="Ordenar versões">
               <SelectValue placeholder="Ordenar" />
             </SelectTrigger>
             <SelectContent>
@@ -141,8 +138,8 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
           </span>
           <div className="flex items-center gap-1">
             {hasActiveFilters && (
-              <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={resetFilters}>
-                <X className="w-3 h-3 mr-1" />
+              <Button variant="ghost" size="xs" onClick={resetFilters}>
+                <X className="w-4 h-4 " />
                 Limpar filtros
               </Button>
             )}
@@ -151,14 +148,14 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
               size="sm"
               value={view}
               onValueChange={(v) => v && setView(v as ViewMode)}
-              className="h-7"
+              className="h-8"
               aria-label="Modo de visualização do histórico"
             >
-              <ToggleGroupItem value="list" className="h-7 px-2" aria-label="Lista">
-                <List className="w-3.5 h-3.5" />
+              <ToggleGroupItem value="list" className="h-9 px-2" aria-label="Lista">
+                <List className="w-4.5 h-4.5" />
               </ToggleGroupItem>
-              <ToggleGroupItem value="timeline" className="h-7 px-2" aria-label="Timeline">
-                <GitCommit className="w-3.5 h-3.5" />
+              <ToggleGroupItem value="timeline" className="h-9 px-2" aria-label="Timeline">
+                <GitCommit className="w-4.5 h-4.5" />
               </ToggleGroupItem>
             </ToggleGroup>
           </div>
@@ -177,26 +174,26 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
                 {timelineFollowSort ? "" : "(padrão: mais recente → mais antiga)"}
               </Label>
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px]">Agrupar por:</span>
+            <div className="flex items-center gap-2">
+              <span className="text-caption">Agrupar por:</span>
               <ToggleGroup
                 type="single"
                 size="sm"
                 value={timelineGrouping}
                 onValueChange={(v) => v && setTimelineGrouping(v as TimelineGrouping)}
-                className="h-7"
+                className="h-8"
                 aria-label="Granularidade do agrupamento da timeline"
               >
-                <ToggleGroupItem value="auto" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="auto" className="h-9 px-2 text-caption">
                   Auto
                 </ToggleGroupItem>
-                <ToggleGroupItem value="month" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="month" className="h-9 px-2 text-caption">
                   Mês
                 </ToggleGroupItem>
-                <ToggleGroupItem value="week" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="week" className="h-9 px-2 text-caption">
                   Semana
                 </ToggleGroupItem>
-                <ToggleGroupItem value="day" className="h-7 px-2 text-[11px]">
+                <ToggleGroupItem value="day" className="h-9 px-2 text-caption">
                   Dia
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -231,9 +228,9 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
             return (
               <li key={v.id}>
                 <div
-                  className={`group w-full flex items-center gap-3 p-2 rounded-md border transition-colors hover:bg-accent ${
+                  className={`group w-full flex items-center gap-3 p-2 rounded-md border transition-colors hover:bg-muted ${
                     isSelected
-                      ? "border-primary ring-2 ring-primary/40 bg-accent/50"
+                      ? "border-primary ring-2 ring-primary/40 bg-primary/10"
                       : "border-border"
                   }`}
                 >
@@ -285,8 +282,8 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
           {filteredVersions.length > PAGE_SIZE * 2 && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs text-muted-foreground"
+              size="xs"
+              className="text-muted-foreground"
               onClick={() => setVisibleCount(filteredVersions.length)}
             >
               Mostrar todas ({filteredVersions.length})
@@ -299,8 +296,8 @@ export function AssetVersionHistory({ asset, onSelect }: Props) {
         <div className="flex justify-center pt-1">
           <Button
             variant="ghost"
-            size="sm"
-            className="h-7 text-xs text-muted-foreground"
+            size="xs"
+            className="text-muted-foreground"
             onClick={() => setVisibleCount(PAGE_SIZE)}
           >
             Recolher

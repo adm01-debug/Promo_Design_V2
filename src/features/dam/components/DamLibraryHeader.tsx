@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { History, Link2, ScanText, Plus, RotateCcw, FolderArchive, PanelRight } from "lucide-react";
 import { SavedSearchesMenu } from "./SavedSearchesMenu";
@@ -22,6 +21,8 @@ import type { UseDamFiltersReturn } from "../hooks/use-dam-filters";
 import type { Asset, AssetType } from "../hooks/use-assets";
 import type { SortValue } from "../lib/dam-constants";
 import type { Client } from "@/features/clients/hooks/use-clients";
+import { FilterChip } from "@/components/FilterChip";
+import { PageTitle } from "../../../components/PageHeader";
 
 interface Props {
   filters: UseDamFiltersReturn;
@@ -52,7 +53,16 @@ export function DamLibraryHeader({
   debouncedSearch,
   organizationId,
 }: Props) {
-  const { state, setSort, setOcrOnly, setSizeRange, setUpdatedRange, setCustomSize } = filters;
+  const {
+    state,
+    setSort,
+    setOcrOnly,
+    setSizeRange,
+    setUpdatedRange,
+    setCustomSize,
+    setTags,
+    setTagsMode,
+  } = filters;
   const [copiedLink, setCopiedLink] = useState(false);
 
   const handleCopyLink = async () => {
@@ -81,10 +91,10 @@ export function DamLibraryHeader({
     <header className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold flex items-center gap-2">
+          <PageTitle>
             <FolderArchive className="w-6 h-6 shrink-0" />
-            Biblioteca de Assets
-          </h1>
+            Biblioteca (DAM)
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             Logos, artes, fotos e mockups da organização
           </p>
@@ -92,7 +102,7 @@ export function DamLibraryHeader({
         <div className="flex items-center gap-2">
           {canUpload && (
             <Button size="sm" onClick={onOpenUpload}>
-              <Plus className="w-4 h-4 mr-2" /> Novo asset
+              <Plus className="w-4 h-4 " /> Enviar arquivo
             </Button>
           )}
           <Button
@@ -103,22 +113,33 @@ export function DamLibraryHeader({
             aria-label="Redefinir preferências da biblioteca"
             data-testid="dam-reset-preferences"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-4 h-4 shrink-0" />
           </Button>
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {state.sort !== "created_desc" && state.sort !== "relevance" && (
-          <Badge
-            variant="outline"
-            className="gap-1 pr-1 border-dashed cursor-pointer hover:bg-muted/40 transition"
-            onClick={() => setSort("created_desc")}
-            role="button"
+          <FilterChip
+            active
+            onRemove={() => setSort("created_desc")}
+            removeLabel="Remover ordenação aplicada"
           >
-            <span className="text-xs">
-              Ordenação: {SORT_OPTIONS.find((o) => o.value === state.sort)?.label ?? state.sort}
-            </span>
-          </Badge>
+            Ordenação: {SORT_OPTIONS.find((o) => o.value === state.sort)?.label ?? state.sort}
+          </FilterChip>
+        )}
+        {state.tags.length > 0 && (
+          <FilterChip active onRemove={() => setTags([])} removeLabel="Remover filtro de tags">
+            Tags: {state.tags.join(", ")}
+          </FilterChip>
+        )}
+        {state.tags.length > 1 && (
+          <FilterChip
+            active
+            onClick={() => setTagsMode(state.tagsMode === "all" ? "any" : "all")}
+            title="Alternar entre exigir todas as tags ou qualquer uma"
+          >
+            {state.tagsMode === "all" ? "Com todas as tags" : "Com qualquer tag"}
+          </FilterChip>
         )}
         <SavedSearchesMenu
           currentFilters={currentSavedFilters}
@@ -156,7 +177,7 @@ export function DamLibraryHeader({
           }}
         >
           <SelectTrigger className="h-9 w-[160px]" aria-label="Filtrar por tamanho do arquivo">
-            <HardDrive className="w-3.5 h-3.5 mr-1.5 text-muted-foreground" />
+            <HardDrive className="w-4.5 h-4.5 text-muted-foreground" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -165,15 +186,16 @@ export function DamLibraryHeader({
                 {o.label}
               </SelectItem>
             ))}
+            {state.customSize && <SelectItem value="custom">Personalizado</SelectItem>}
           </SelectContent>
         </Select>
         <SizeRangeFilter value={state.customSize} onChange={setCustomSize} className="h-9" />
         <Button variant="outline" size="sm" onClick={handleCopyLink} data-testid="dam-copy-link">
-          <Link2 className="w-4 h-4 mr-2" />
+          <Link2 className="w-4 h-4 " />
           {copiedLink ? "Copiado!" : "Compartilhar"}
         </Button>
         <Button variant="outline" size="sm" onClick={onOpenActivity}>
-          <History className="w-4 h-4 mr-2" />
+          <History className="w-4 h-4 " />
           Atividade
         </Button>
         <LibraryExportMenu
@@ -190,7 +212,7 @@ export function DamLibraryHeader({
           size="sm"
           variant="outline"
         >
-          <PanelRight className="w-4 h-4 mr-2" />
+          <PanelRight className="w-4 h-4 " />
           Prévia
         </Toggle>
         <Tooltip>
@@ -202,7 +224,7 @@ export function DamLibraryHeader({
               variant="outline"
               disabled={debouncedSearch.trim().length < MIN_SEARCH_LENGTH}
             >
-              <ScanText className="w-4 h-4 mr-2" />
+              <ScanText className="w-4 h-4 " />
               Só OCR
             </Toggle>
           </TooltipTrigger>

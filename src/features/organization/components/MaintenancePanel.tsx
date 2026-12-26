@@ -13,7 +13,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import {
-  Loader2,
   Trash2,
   RefreshCcw,
   Database,
@@ -52,14 +51,15 @@ import { RecentIncidentsPanel } from "./RecentIncidentsPanel";
 import { LongRunningTxnsPanel } from "./LongRunningTxnsPanel";
 import { IndexBloatPanel } from "./IndexBloatPanel";
 import { SequenceSaturationPanel } from "./SequenceSaturationPanel";
+import { Spinner } from "@/components/ui/spinner";
 
 const STATUS_META: Record<
   MaintenanceRun["status"],
   { label: string; icon: typeof CheckCircle2; className: string }
 > = {
-  success: { label: "Sucesso", icon: CheckCircle2, className: "text-emerald-500" },
+  success: { label: "Sucesso", icon: CheckCircle2, className: "text-success" },
   error: { label: "Erro", icon: XCircle, className: "text-destructive" },
-  partial: { label: "Parcial", icon: AlertTriangle, className: "text-amber-500" },
+  partial: { label: "Parcial", icon: AlertTriangle, className: "text-warning" },
   skipped: { label: "Ignorada", icon: AlertTriangle, className: "text-muted-foreground" },
 };
 
@@ -98,8 +98,8 @@ export function MaintenancePanel() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Database className="h-4 w-4" /> Manutenção do banco de dados
+        <CardTitle className="flex items-center gap-2">
+          <Database className="h-4 w-4 shrink-0" /> Manutenção do banco de dados
         </CardTitle>
         <Button
           variant="ghost"
@@ -127,7 +127,7 @@ export function MaintenancePanel() {
         {/* Métricas de retenção */}
         {isStatsLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-6">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando estatísticas…
+            <Spinner size="sm" /> Carregando estatísticas…
           </div>
         ) : isStatsError ? (
           <p className="text-sm text-destructive">
@@ -168,13 +168,9 @@ export function MaintenancePanel() {
                 variant="destructive"
                 size="sm"
                 disabled={cleanupMutation.isPending || totalPending === 0}
-                className="gap-1.5"
+                className="gap-2"
               >
-                {cleanupMutation.isPending ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <Trash2 className="h-3.5 w-3.5" />
-                )}
+                <Trash2 className="h-4.5 w-4.5" />
                 Executar limpeza agora
               </Button>
             </AlertDialogTrigger>
@@ -189,7 +185,11 @@ export function MaintenancePanel() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={() => cleanupMutation.mutate()}>
+                <AlertDialogAction
+                  variant="destructive"
+                  disabled={cleanupMutation.isPending}
+                  onClick={() => cleanupMutation.mutate()}
+                >
                   Executar
                 </AlertDialogAction>
               </AlertDialogFooter>
@@ -201,17 +201,17 @@ export function MaintenancePanel() {
 
         {/* Histórico de execuções */}
         <div className="space-y-3 pt-4 border-t">
-          <h3 className="text-sm font-semibold flex items-center gap-2">
+          <h3 className="text-section font-semibold flex items-center gap-2">
             <Clock className="h-4 w-4 text-muted-foreground" /> Últimas execuções
           </h3>
           {isHistoryLoading ? (
             <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando histórico…
+              <Spinner size="sm" /> Carregando histórico…
             </div>
           ) : history.length === 0 ? (
             <p className="text-xs text-muted-foreground">Nenhuma execução registrada ainda.</p>
           ) : (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {history.map((run) => {
                 const meta = STATUS_META[run.status];
                 const Icon = meta.icon;
@@ -220,20 +220,17 @@ export function MaintenancePanel() {
                 return (
                   <div
                     key={run.id}
-                    className="flex items-center justify-between p-2.5 rounded-md border text-xs"
+                    className="flex items-center justify-between p-2 rounded-md border text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <Icon className={`h-3.5 w-3.5 shrink-0 ${meta.className}`} />
+                      <Icon className={`h-4.5 w-4.5 shrink-0 ${meta.className}`} />
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <Badge
-                            variant="outline"
-                            className="text-[9px] uppercase font-mono h-4 px-1"
-                          >
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="uppercase ">
                             {run.source}
                           </Badge>
                           <span className="text-muted-foreground">
-                            {format(new Date(run.created_at), "dd/MM/yy HH:mm:ss", {
+                            {format(new Date(run.created_at), "dd/MM/yyyy HH:mm:ss", {
                               locale: ptBR,
                             })}
                           </span>
@@ -248,7 +245,7 @@ export function MaintenancePanel() {
                         )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0 font-mono text-caption">
+                    <div className="flex items-center gap-2 shrink-0 text-caption">
                       <span className="text-muted-foreground">
                         {total.toLocaleString("pt-BR")} rem.
                       </span>

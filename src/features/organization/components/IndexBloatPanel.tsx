@@ -2,7 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { typedRpc } from "../lib/typed-rpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Database } from "lucide-react";
+import { Database } from "lucide-react";
+import { formatBytes } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 interface IndexBloatRow {
   schema_name: string;
@@ -20,17 +22,11 @@ interface IndexBloatRow {
 }
 
 const TONE: Record<IndexBloatRow["severity"], string> = {
-  ok: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
-  warning: "bg-amber-500/10 text-amber-500 border-amber-500/30",
+  ok: "bg-success/10 text-success border-success/30",
+  warning: "bg-warning/10 text-warning border-warning/30",
   critical: "bg-destructive/10 text-destructive border-destructive/30",
   unknown: "bg-muted text-muted-foreground border-border",
 };
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} kB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
 
 export function IndexBloatPanel() {
   const query = useQuery({
@@ -49,14 +45,14 @@ export function IndexBloatPanel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Database className="h-4 w-4" /> Bloat em índices
+        <CardTitle className="flex items-center gap-2">
+          <Database className="h-4 w-4 shrink-0" /> Índices inflados
         </CardTitle>
       </CardHeader>
       <CardContent>
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Analisando índices…
+            <Spinner size="sm" /> Analisando índices…
           </div>
         ) : query.isError ? (
           <p className="text-sm text-destructive">
@@ -67,7 +63,7 @@ export function IndexBloatPanel() {
             Nenhum índice acima do limite mínimo (1 MB).
           </p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {(query.data ?? []).map((r) => (
               <div
                 key={`${r.schema_name}.${r.index_name}`}
@@ -89,7 +85,7 @@ export function IndexBloatPanel() {
                       r.severity === "critical"
                         ? "text-destructive"
                         : r.severity === "warning"
-                          ? "text-amber-500"
+                          ? "text-warning"
                           : "text-muted-foreground"
                     }
                   >

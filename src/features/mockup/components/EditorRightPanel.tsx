@@ -9,7 +9,6 @@ import {
   Check,
   Printer,
   Download,
-  Loader2,
   Library,
   Sparkles,
   XCircle,
@@ -17,6 +16,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { FormField } from "@/components/FormField";
+import { Switch } from "@/components/ui/switch";
 import { PERSPECTIVE_PRESETS, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
@@ -36,6 +37,8 @@ import {
   type BlendMode,
   type ExportFormat,
 } from "../context/mockup-editor-context";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { Spinner } from "@/components/ui/spinner";
 
 // Re-export shared types so consumers importing them from this module keep working.
 export type {
@@ -46,15 +49,18 @@ export type {
   WatermarkConfig,
   MockupEditorContextValue as EditorRightPanelProps,
 } from "../context/mockup-editor-context";
+import { BLEND_MODES } from "../hooks/use-mockup-editor-types";
+export { BLEND_MODES };
 
-const BLEND_MODES: { id: BlendMode; label: string; desc: string }[] = [
-  { id: "normal", label: "Normal", desc: "Sem efeito" },
-  { id: "multiply", label: "Multiply", desc: "Escurece, ideal para tecidos" },
-  { id: "screen", label: "Screen", desc: "Clareia, ideal para fundos escuros" },
-  { id: "overlay", label: "Overlay", desc: "Contraste, realça texturas" },
-  { id: "darken", label: "Darken", desc: "Mantém tons escuros" },
-  { id: "color-burn", label: "Color Burn", desc: "Saturação intensa" },
-];
+/** Chip de opção selecionável do painel de ajustes — um só visual para todos. */
+export const chipClass = (selected: boolean, withCaption = false) =>
+  [
+    "rounded border transition-[color,background-color,border-color,box-shadow]",
+    withCaption ? "px-2 py-1 text-caption" : "py-1 text-caption",
+    selected
+      ? "bg-primary/20 text-primary border-primary/40"
+      : "bg-muted text-muted-foreground border-border hover:border-primary/40",
+  ].join(" ");
 
 const EditorRightPanel = () => {
   const [damPickerOpen, setDamPickerOpen] = useState(false);
@@ -202,12 +208,12 @@ const EditorRightPanel = () => {
     >
       {/* Product info */}
       <section className="p-4 border-b border-border" aria-labelledby="product-info-title">
-        <h3
+        <h2
           id="product-info-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Produto
-        </h3>
+        </h2>
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-lg bg-muted border border-border flex items-center justify-center p-1 shrink-0">
             <img
@@ -232,7 +238,7 @@ const EditorRightPanel = () => {
         </div>
         {technique && (
           <span
-            className="inline-block text-caption text-primary font-mono mt-2 bg-primary/10 px-1.5 py-0.5 rounded"
+            className="inline-block text-primary mt-2 bg-primary/10 px-2 .5 rounded"
             aria-label={`Técnica: ${technique}`}
           >
             {technique}
@@ -245,9 +251,9 @@ const EditorRightPanel = () => {
         className="p-4 border-b border-border space-y-3"
         aria-labelledby="pattern-recommendation-title"
       >
-        <h3 id="pattern-recommendation-title" className="sr-only">
+        <h2 id="pattern-recommendation-title" className="sr-only">
           Cliente e recomendação de padrão de design
-        </h3>
+        </h2>
         <ClientSelector
           organizationId={currentOrgId}
           value={selectedClientId}
@@ -264,42 +270,42 @@ const EditorRightPanel = () => {
       {/* Aderência à identidade da marca (só quando há guidelines do cliente) */}
       {adherence && (
         <section className="p-4 border-b border-border" aria-labelledby="brand-adherence-title">
-          <h3
+          <h2
             id="brand-adherence-title"
-            className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+            className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
           >
             Aderência à marca
-          </h3>
+          </h2>
           <BrandAdherenceGauge result={adherence} />
         </section>
       )}
 
       {/* Logo */}
       <section className="p-4 border-b border-border" aria-labelledby="logo-section-title">
-        <h3
+        <h2
           id="logo-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Logo
-        </h3>
+        </h2>
         <input
           ref={fileInputRef}
           type="file"
           id="logo-upload-input"
           accept="image/*"
           className="hidden"
-          aria-label="Upload de logo"
+          aria-label="Enviar logo"
           onChange={(e) => e.target.files?.[0] && handleLogoUpload(e.target.files[0])}
         />
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-2">
           <Button
             variant="outline"
             size="sm"
             className="text-xs"
             onClick={() => fileInputRef.current?.click()}
-            aria-label="Fazer upload de imagem"
+            aria-label="Enviar imagem"
           >
-            <Upload className="w-3.5 h-3.5 mr-1" aria-hidden="true" />{" "}
+            <Upload className="w-4.5 h-4.5 " aria-hidden="true" />{" "}
             {logoFile ? logoFile.name.slice(0, 10) : "Upload"}
           </Button>
           <Button
@@ -310,34 +316,35 @@ const EditorRightPanel = () => {
             disabled={isLoadingFromDam}
             aria-label="Escolher da biblioteca DAM"
           >
-            {isLoadingFromDam ? (
-              <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" aria-hidden="true" />
-            ) : (
-              <Library className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
-            )}
-            {isLoadingFromDam ? "Carregando..." : "DAM"}
+            <Library className="w-4.5 h-4.5 " aria-hidden="true" />
+            {isLoadingFromDam ? "Carregando…" : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam && (
-          <p className="text-caption text-primary mt-1.5 flex items-center gap-1">
-            <Loader2 className="w-3 h-3 animate-spin" /> Baixando logo do DAM…
+          <p className="text-caption text-primary mt-2 flex items-center gap-1">
+            <Spinner size="sm" /> Baixando logo do DAM…
           </p>
         )}
         {logoPreview && (
           <div className="flex items-center gap-1 mt-2">
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs flex-1 gap-1"
+              size="xs"
+              className="flex-1 gap-1"
+              aria-pressed={showLogo}
               onClick={() => setShowLogo(!showLogo)}
             >
-              {showLogo ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}{" "}
+              {showLogo ? (
+                <Eye className="w-4 h-4 shrink-0" />
+              ) : (
+                <EyeOff className="w-4 h-4 shrink-0" />
+              )}{" "}
               {showLogo ? "Ocultar" : "Mostrar"}
             </Button>
             <Button
               variant="ghost"
-              size="sm"
-              className="h-7 text-xs text-destructive gap-1 flex-1"
+              size="xs"
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1 flex-1"
               onClick={() => {
                 setLogoPreview(null);
                 setLogoFile(null);
@@ -349,50 +356,40 @@ const EditorRightPanel = () => {
               aria-label="Remover logo"
               title="Remover logo e voltar ao estado vazio"
             >
-              <Trash2 className="w-3 h-3" /> Remover
+              <Trash2 className="w-4 h-4 shrink-0" /> Remover
             </Button>
           </div>
         )}
         {logoPreview && (
           <div className="space-y-2 mt-2">
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-[2fr_3fr] gap-2">
               <Button
-                variant="secondary"
-                size="sm"
-                className="h-8 text-caption px-2 gap-1 bg-primary/5 hover:bg-primary/10 border-primary/20"
+                variant="outline"
+                size="xs"
+                className="gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
                 onClick={handleSuggestPlacement}
                 disabled={isSuggestingPlacement || isRemovingBg}
               >
-                {isSuggestingPlacement ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                ) : (
-                  <Sparkles className="w-3 h-3 text-primary" />
-                )}{" "}
-                Sugerir
+                <Sparkles className="w-4 h-4 text-primary" /> Sugerir
               </Button>
               <Button
                 variant="secondary"
-                size="sm"
-                className="h-8 text-caption px-2 gap-1 bg-primary/5 hover:bg-primary/10 border-primary/20"
+                size="xs"
+                className="gap-2 bg-primary/5 hover:bg-primary/10 hover:text-foreground border-primary/20"
                 onClick={handleRemoveBg}
                 disabled={isRemovingBg || isSuggestingPlacement}
               >
-                {isRemovingBg ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                ) : (
-                  <Sparkles className="w-3 h-3 text-primary" />
-                )}{" "}
-                Limpar Fundo
+                <Sparkles className="w-4 h-4 text-primary" /> Limpar Fundo
               </Button>
             </div>
             {(isSuggestingPlacement || isRemovingBg) && (
               <Button
                 variant="ghost"
-                size="sm"
-                className="w-full h-8 text-caption px-3 gap-2 text-destructive hover:bg-destructive/10"
+                size="xs"
+                className="w-full gap-2 text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={cancelAIRequest}
               >
-                <XCircle className="w-3 h-3" /> Cancelar IA
+                <XCircle className="w-4 h-4 shrink-0" /> Cancelar IA
               </Button>
             )}
           </div>
@@ -401,56 +398,53 @@ const EditorRightPanel = () => {
         {suggestedPlacement && (
           <div className="mt-3 p-3 bg-primary/5 border border-primary/20 rounded-lg space-y-2 animate-in fade-in slide-in-from-top-2">
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-1.5 text-primary">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span className="text-caption font-bold uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-primary">
+                <Sparkles className="w-4.5 h-4.5" />
+                <span className="text-caption font-semibold uppercase tracking-wider">
                   Sugestão de IA
                 </span>
               </div>
               <Button
                 variant="ghost"
-                size="icon"
-                className="h-5 w-5"
+                size="icon-sm"
                 onClick={() => {
                   setSuggestedPlacement(null);
                   setIsPreviewingAI(false);
                 }}
                 aria-label="Descartar sugestão de posicionamento da IA"
               >
-                <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <XCircle className="w-4.5 h-4.5" aria-hidden="true" />
               </Button>
             </div>
 
-            <p className="text-caption leading-[18px] text-muted-foreground flex gap-1.5">
-              <Info className="w-3 h-3 shrink-0 mt-0.5" />
+            <p className="text-caption leading-[18px] text-muted-foreground flex gap-2">
+              <Info className="w-4 h-4 shrink-0 mt-0.5" />
               {suggestedPlacement.reasoning}
             </p>
 
-            <div className="space-y-1.5 py-1.5 border-y border-primary/10">
-              <div className="grid grid-cols-2 gap-1.5">
+            <div className="space-y-2 py-1 border-y border-primary/20">
+              <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-0.5">
-                  <span className="text-[9px] text-muted-foreground uppercase font-mono">
-                    Posição
-                  </span>
-                  <div className="flex flex-col text-caption font-mono leading-tight">
+                  <span className="text-caption text-muted-foreground uppercase ">Posição</span>
+                  <div className="flex flex-col text-caption leading-tight">
                     <span className="text-muted-foreground line-through">
                       {Math.round(currentPlacement.x)}, {Math.round(currentPlacement.y)}
                     </span>
-                    <span className="text-primary font-bold">
+                    <span className="text-primary font-semibold">
                       {Math.round(suggestedPlacement.placement.x)},{" "}
                       {Math.round(suggestedPlacement.placement.y)}
                     </span>
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[9px] text-muted-foreground uppercase font-mono">
+                  <span className="text-caption text-muted-foreground uppercase ">
                     Escala / Rot
                   </span>
-                  <div className="flex flex-col text-caption font-mono leading-tight">
+                  <div className="flex flex-col text-caption leading-tight">
                     <span className="text-muted-foreground line-through">
                       {Math.round(currentPlacement.scale * 100)}% / {currentPlacement.rotation}°
                     </span>
-                    <span className="text-primary font-bold">
+                    <span className="text-primary font-semibold">
                       {Math.round(suggestedPlacement.placement.scale * 100)}% /{" "}
                       {suggestedPlacement.placement.rotation}°
                     </span>
@@ -462,29 +456,31 @@ const EditorRightPanel = () => {
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Button
                 variant={isPreviewingAI ? "secondary" : "outline"}
-                size="sm"
-                className="flex-1 h-8 text-caption px-3 gap-2"
+                size="xs"
+                className="flex-1 gap-2"
+                aria-pressed={isPreviewingAI}
                 onClick={() => setIsPreviewingAI(!isPreviewingAI)}
               >
-                {isPreviewingAI ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
-                {isPreviewingAI ? "Ver Atual" : "Ver Sugestão"}
+                {isPreviewingAI ? (
+                  <EyeOff className="w-4 h-4 shrink-0" />
+                ) : (
+                  <Eye className="w-4 h-4 shrink-0" />
+                )}
+                {isPreviewingAI ? "Ver atual" : "Ver sugestão"}
               </Button>
               <Button
-                size="sm"
-                className="flex-1 h-8 text-caption px-3 gap-2 bg-primary hover:bg-primary/90"
+                size="xs"
+                className="flex-1 gap-2 bg-primary hover:bg-primary/90"
                 onClick={applySuggestedPlacement}
               >
-                <Check className="w-3 h-3" /> Aplicar
+                <Check className="w-4 h-4 shrink-0" /> Aplicar
               </Button>
             </div>
           </div>
         )}
         {logoColors.length > 0 && (
-          <div className="mt-3">
-            <label className="text-caption font-mono text-muted-foreground uppercase">
-              Cores Detectadas
-            </label>
-            <div className="flex gap-1 mt-1.5 flex-wrap">
+          <FormField id="editor-cores-detectadas" label="Cores detectadas">
+            <div id="editor-cores-detectadas" className="flex gap-1 mt-2 flex-wrap">
               {logoColors.slice(0, 6).map((color, i) => (
                 <div
                   key={i}
@@ -494,30 +490,30 @@ const EditorRightPanel = () => {
                 />
               ))}
             </div>
-          </div>
+          </FormField>
         )}
         {aiSuggestions.length > 0 && (
           <div className="mt-4 pt-3 border-t border-border">
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-caption font-mono text-muted-foreground uppercase">
-                Histórico IA
-              </label>
+            <FormField id="editor-hist-rico-ia" label="Histórico da IA">
               <Button
+                id="editor-hist-rico-ia"
                 variant="ghost"
-                size="sm"
-                className="h-5 text-[9px] px-1.5"
+                size="xs"
+
                 onClick={clearAISuggestions}
               >
                 Limpar
               </Button>
-            </div>
-            <div className="space-y-1.5 max-h-[120px] overflow-y-auto pr-1">
+            </FormField>
+            <div className="space-y-2 max-h-[120px] overflow-y-auto pr-1">
               {aiSuggestions
                 .slice()
                 .reverse()
                 .map((s) => (
-                  <button
+                  <Button
                     key={s.id}
+                    variant="outline"
+                    size="xs"
                     onClick={() => {
                       if (s.type === "placement" && s.data.placement) {
                         setSuggestedPlacement({
@@ -529,24 +525,24 @@ const EditorRightPanel = () => {
                         toast.success("Versão da IA restaurada");
                       }
                     }}
-                    className="w-full text-left p-2 rounded bg-muted/50 hover:bg-primary/5 border border-border hover:border-primary/20 transition-all group"
+                    className="w-full text-left p-2 rounded bg-muted/50 hover:bg-primary/5 border border-border hover:border-primary/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[9px] font-bold text-primary flex items-center gap-1">
-                        <Sparkles className="w-2.5 h-2.5" />
+                    <div className="mb-1 flex flex-wrap items-center justify-between gap-1">
+                      <span className="text-caption font-semibold text-primary flex items-center gap-1">
+                        <Sparkles className="w-4 h-4 shrink-0" />
                         {s.type === "placement" ? "Posição" : "Fundo"}
                       </span>
-                      <span className="text-[8px] text-muted-foreground font-mono">
-                        {new Date(s.timestamp).toLocaleTimeString([], {
+                      <span className="text-caption text-muted-foreground ">
+                        {new Date(s.timestamp).toLocaleTimeString("pt-BR", {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}
                       </span>
                     </div>
-                    <p className="text-[9px] text-muted-foreground line-clamp-2 group-hover:text-foreground transition-colors leading-tight">
+                    <p className="text-caption text-muted-foreground line-clamp-2 group-hover:text-foreground transition-colors leading-tight">
                       {s.data.reasoning || "Sugestão aplicada."}
                     </p>
-                  </button>
+                  </Button>
                 ))}
             </div>
           </div>
@@ -555,36 +551,37 @@ const EditorRightPanel = () => {
 
       {/* Appearance */}
       <section className="p-4 border-b border-border" aria-labelledby="appearance-section-title">
-        <h3
+        <h2
           id="appearance-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-3"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Aparência
-        </h3>
+        </h2>
         <div className="space-y-3">
-          <div>
-            <label className="text-caption font-mono text-muted-foreground mb-1.5 block">
-              Blend Mode
-            </label>
-            <div className="grid grid-cols-2 gap-1">
+          <FormField id="editor-blend-mode" label="Modo de mistura">
+            <div id="editor-blend-mode" className="grid grid-cols-2 gap-1">
               {BLEND_MODES.map((bm) => (
-                <button
+                <Button
+                  variant="outline"
+                  size="xs"
                   key={bm.id}
                   onClick={() => setBlendMode(bm.id)}
+                  aria-pressed={blendMode === bm.id}
                   title={bm.desc}
-                  className={`px-2 py-1.5 rounded text-caption transition-all ${blendMode === bm.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  className={chipClass(blendMode === bm.id, true)}
                 >
                   {bm.label}
-                </button>
+                </Button>
               ))}
             </div>
-          </div>
+          </FormField>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Opacidade</label>
-              <span className="text-caption font-mono text-primary">{logoOpacity}%</span>
-            </div>
+            <span id="editor-opacidade" className="text-caption text-primary">
+              {logoOpacity}%
+            </span>
             <Slider
+              aria-label="Opacidade do logo"
+              aria-labelledby="editor-opacidade"
               value={[logoOpacity]}
               onValueChange={([v]) => setLogoOpacity(v)}
               min={10}
@@ -592,34 +589,33 @@ const EditorRightPanel = () => {
               step={5}
             />
           </div>
-          <div className="flex items-center justify-between">
-            <label className="text-caption font-mono text-muted-foreground">Textura</label>
-            <button
-              onClick={() => setShowTexture(!showTexture)}
-              className={`px-2 py-1 rounded text-caption border transition-all ${showTexture ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border"}`}
-            >
-              {showTexture ? "On" : "Off"}
-            </button>
-          </div>
+          <FormField id="editor-textura" label="Textura">
+            <Switch
+              aria-labelledby="editor-textura"
+              checked={showTexture}
+              onCheckedChange={setShowTexture}
+              aria-label="Textura"
+            />
+          </FormField>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Sombra</label>
-              <button
-                onClick={() => setShadowEnabled(!shadowEnabled)}
-                className={`px-2 py-1 rounded text-caption border transition-all ${shadowEnabled ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border"}`}
-              >
-                {shadowEnabled ? "On" : "Off"}
-              </button>
+            <div>
+              <Switch
+                aria-labelledby="editor-sombra"
+                checked={shadowEnabled}
+                onCheckedChange={setShadowEnabled}
+                aria-label="Sombra"
+              />
             </div>
             {shadowEnabled && (
-              <div className="mt-1.5">
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-caption font-mono text-muted-foreground">
-                    Intensidade
-                  </label>
-                  <span className="text-caption font-mono text-primary">{shadowIntensity}%</span>
-                </div>
+              <div className="mt-2">
+                <FormField id="editor-intensidade" label="Intensidade">
+                  <span id="editor-intensidade" className="text-caption text-primary">
+                    {shadowIntensity}%
+                  </span>
+                </FormField>
                 <Slider
+                  aria-label="Intensidade da sombra"
+                  aria-labelledby="editor-intensidade"
                   value={[shadowIntensity]}
                   onValueChange={([v]) => setShadowIntensity(v)}
                   min={10}
@@ -635,58 +631,59 @@ const EditorRightPanel = () => {
       {/* Auto-Fit & Surface */}
       <section className="p-4 border-b border-border" aria-labelledby="autofit-section-title">
         <div className="flex items-center justify-between mb-3">
-          <h3
+          <h2
             id="autofit-section-title"
-            className="text-caption font-mono text-muted-foreground uppercase tracking-wider"
+            className="text-caption text-muted-foreground uppercase tracking-wider"
           >
             Auto-Fit
-          </h3>
+          </h2>
           <Button
             variant="outline"
-            size="sm"
-            className="h-8 text-caption px-3 gap-2"
+            size="xs"
+            className="gap-2"
             disabled={!logoPreview}
             onClick={() => logoPreview && autoFitLogo(logoPreview)}
           >
-            <Maximize className="w-3 h-3" /> Encaixar
+            <Maximize className="w-4 h-4 shrink-0" /> Encaixar
           </Button>
         </div>
-        <div>
-          <label className="text-caption font-mono text-muted-foreground mb-1.5 block">
-            Superfície
-          </label>
-          <div className="grid grid-cols-2 gap-1">
+        <FormField id="editor-superficie" label="Superfície">
+          <div className="mt-2 grid grid-cols-2 gap-1">
             {PERSPECTIVE_PRESETS.map((preset) => (
-              <button
+              <Button
+                variant="outline"
+                size="xs"
                 key={preset.id}
                 onClick={() => setSurfaceType(preset.id)}
+                aria-pressed={surfaceType === preset.id}
                 title={preset.description}
-                className={`px-2 py-1.5 rounded text-caption transition-all ${surfaceType === preset.id ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                className={chipClass(surfaceType === preset.id, true)}
               >
                 {preset.label}
-              </button>
+              </Button>
             ))}
           </div>
-        </div>
+        </FormField>
       </section>
 
       {/* Position */}
       <section className="p-4 border-b border-border" aria-labelledby="position-section-title">
-        <h3
+        <h2
           id="position-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-3"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Posição — {currentViewLabel}
-        </h3>
+        </h2>
         <div className="space-y-3">
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Escala</label>
-              <span className="text-caption font-mono text-primary">
+            <FormField id="editor-escala" label="Escala">
+              <span id="editor-escala" className="text-caption text-primary">
                 {Math.round(currentPlacement.scale * 100)}%
               </span>
-            </div>
+            </FormField>
             <Slider
+              aria-label="Escala"
+              aria-labelledby="editor-escala"
               value={[currentPlacement.scale * 100]}
               onValueChange={([v]) => updatePlacement({ scale: v / 100 })}
               min={10}
@@ -695,13 +692,14 @@ const EditorRightPanel = () => {
             />
           </div>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">Rotação</label>
-              <span className="text-caption font-mono text-primary">
+            <FormField id="editor-rota-o" label="Rotação">
+              <span id="editor-rota-o" className="text-caption text-primary">
                 {currentPlacement.rotation}°
               </span>
-            </div>
+            </FormField>
             <Slider
+              aria-label="Rotação"
+              aria-labelledby="editor-rota-o"
               value={[currentPlacement.rotation]}
               onValueChange={([v]) => updatePlacement({ rotation: v })}
               min={-180}
@@ -714,29 +712,30 @@ const EditorRightPanel = () => {
 
       {/* Per-view approval */}
       <section className="p-4 border-b border-border" aria-labelledby="approval-section-title">
-        <h3
+        <h2
           id="approval-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-3"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-3"
         >
           Aprovação por Vista
-        </h3>
-        <div className="space-y-1.5">
+        </h2>
+        <div className="space-y-2">
           {views.map((view) => (
-            <button
+            <Button
               key={view.id}
+              variant="outline"
               onClick={() => toggleApproval(view.id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all text-xs ${approvedViews.has(view.id) ? "border-green-500/40 bg-green-500/10 text-green-400" : "border-border hover:border-primary/40 text-muted-foreground"}`}
+              aria-pressed={approvedViews.has(view.id)}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-xs ${approvedViews.has(view.id) ? "border-success/40 bg-success/10 text-success" : "border-border hover:border-primary/40 text-muted-foreground"}`}
             >
               <span className="flex items-center gap-2">
-                <span>{view.icon}</span>
                 <span className="font-medium">{view.label}</span>
               </span>
               {approvedViews.has(view.id) ? (
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-success" />
               ) : (
                 <div className="w-4 h-4 rounded-full border border-muted-foreground/40" />
               )}
-            </button>
+            </Button>
           ))}
         </div>
       </section>
@@ -744,44 +743,39 @@ const EditorRightPanel = () => {
       <section className="p-4 mt-auto space-y-4" aria-labelledby="export-section-title">
         <h2
           id="export-section-title"
-          className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-2"
+          className="text-caption text-muted-foreground uppercase tracking-wider mb-2"
         >
           Exportação
         </h2>
 
         <div className="space-y-3">
-          <div>
-            <label className="text-caption font-mono text-muted-foreground uppercase mb-1.5 block">
-              Formato
-            </label>
-            <div className="grid grid-cols-3 gap-1">
+          <FormField id="editor-formato" label="Formato">
+            <div id="editor-formato" className="grid grid-cols-3 gap-1">
               {(["png", "jpeg", "webp"] as ExportFormat[]).map((fmt) => (
-                <button
+                <Button
                   key={fmt}
+                  variant="outline"
                   onClick={() => setExportFormat(fmt)}
-                  className={`px-2 py-1.5 rounded text-caption font-mono uppercase transition-all ${exportFormat === fmt ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border hover:border-primary/30"}`}
+                  aria-pressed={exportFormat === fmt}
                 >
                   {fmt}
-                </button>
+                </Button>
               ))}
             </div>
-          </div>
+          </FormField>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-caption font-mono text-muted-foreground">
-                Qualidade / Tamanho
-              </label>
-              <span className="text-caption font-mono text-primary">
+            <FormField id="editor-qualidade-tamanho" label="Qualidade / Tamanho">
+              <span id="editor-qualidade-tamanho" className="text-caption text-primary">
                 {exportScale}x ({1200 * exportScale}px)
               </span>
-            </div>
+            </FormField>
             <div className="grid grid-cols-3 gap-1">
               {[1, 2, 3].map((s) => (
                 <button
                   key={s}
                   onClick={() => setExportScale(s)}
-                  className={`px-1 py-1 rounded text-caption transition-all ${exportScale === s ? "bg-primary/20 text-primary border border-primary/40" : "bg-muted text-muted-foreground border border-border"}`}
+                  className={chipClass(exportScale === s)}
                 >
                   {s}x
                 </button>
@@ -790,30 +784,24 @@ const EditorRightPanel = () => {
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-caption font-mono text-muted-foreground uppercase">
-                Marca d'água
-              </label>
-              <button
-                onClick={() =>
-                  setWatermarkConfig({ ...watermarkConfig, include: !watermarkConfig.include })
-                }
-                className={`px-2 py-1 rounded text-caption border transition-all ${watermarkConfig.include ? "bg-primary/20 text-primary border-primary/40" : "bg-muted text-muted-foreground border-border"}`}
-              >
-                {watermarkConfig.include ? "Ativo" : "Off"}
-              </button>
-            </div>
+            <FormField id="editor-marca-d-gua" label="Marca d'água">
+              <Switch
+                aria-labelledby="editor-marca-d-gua"
+                checked={watermarkConfig.include}
+                onCheckedChange={(v) => setWatermarkConfig({ ...watermarkConfig, include: v })}
+                aria-label="Incluir marca-d'água"
+              />
+            </FormField>
 
             {watermarkConfig.include && (
               <div className="space-y-3 p-2 bg-muted/30 rounded-lg border border-border/50 animate-in fade-in slide-in-from-top-1">
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="text-[9px] font-mono text-muted-foreground">Opacidade</label>
-                    <span className="text-[9px] font-mono text-primary">
-                      {Math.round(watermarkConfig.opacity * 100)}%
-                    </span>
-                  </div>
+                  <span id="editor-opacidade" className="text-caption text-primary">
+                    {Math.round(watermarkConfig.opacity * 100)}%
+                  </span>
                   <Slider
+                    aria-label="Opacidade da marca d'água"
+                    aria-labelledby="editor-opacidade"
                     value={[watermarkConfig.opacity * 100]}
                     onValueChange={([v]) =>
                       setWatermarkConfig({ ...watermarkConfig, opacity: v / 100 })
@@ -824,13 +812,12 @@ const EditorRightPanel = () => {
                   />
                 </div>
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="text-[9px] font-mono text-muted-foreground">Escala</label>
-                    <span className="text-[9px] font-mono text-primary">
-                      {Math.round(watermarkConfig.scale * 100)}%
-                    </span>
-                  </div>
+                  <span id="editor-escala" className="text-caption text-primary">
+                    {Math.round(watermarkConfig.scale * 100)}%
+                  </span>
                   <Slider
+                    aria-label="Escala da marca d'água"
+                    aria-labelledby="editor-escala"
                     value={[watermarkConfig.scale * 100]}
                     onValueChange={([v]) =>
                       setWatermarkConfig({ ...watermarkConfig, scale: v / 100 })
@@ -840,37 +827,38 @@ const EditorRightPanel = () => {
                     step={10}
                   />
                 </div>
-                <div>
-                  <label className="text-[9px] font-mono text-muted-foreground mb-1 block">
-                    Posição
-                  </label>
-                  <div className="grid grid-cols-3 gap-1">
+                <FormField id="editor-posi-o" label="Posição">
+                  <div id="editor-posi-o" className="grid grid-cols-3 gap-1">
                     {(
                       ["center", "top-left", "top-right", "bottom-left", "bottom-right"] as const
                     ).map((pos) => (
-                      <button
+                      <Button
+                        variant="outline"
+                        size="xs"
                         key={pos}
                         onClick={() => setWatermarkConfig({ ...watermarkConfig, position: pos })}
-                        className={`px-1 py-1 rounded text-[8px] uppercase border transition-all ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
+                        aria-pressed={watermarkConfig.position === pos}
+                        className={`h-8 rounded uppercase border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${watermarkConfig.position === pos ? "bg-primary/20 border-primary/40 text-primary" : "bg-card border-border text-muted-foreground"}`}
                       >
                         {pos.replace("-", " ")}
-                      </button>
+                      </Button>
                     ))}
                   </div>
-                </div>
+                </FormField>
               </div>
             )}
           </div>
 
           {exportFormat !== "png" && (
             <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="text-caption font-mono text-muted-foreground">Compressão</label>
-                <span className="text-caption font-mono text-primary">
+              <FormField id="editor-compress-o" label="Compressão">
+                <span id="editor-compress-o" className="text-caption text-primary">
                   {Math.round(exportQuality * 100)}%
                 </span>
-              </div>
+              </FormField>
               <Slider
+                aria-label="Compressão"
+                aria-labelledby="editor-compress-o"
                 value={[exportQuality * 100]}
                 onValueChange={([v]) => setExportQuality(v / 100)}
                 min={10}
@@ -882,8 +870,8 @@ const EditorRightPanel = () => {
         </div>
 
         <div className="space-y-2 pt-2">
-          <Button className="w-full gap-2 text-xs" onClick={handleExportPdf}>
-            <Printer className="w-3.5 h-3.5" /> Arte Final (PDF Otimizado)
+          <Button variant="outline" className="w-full gap-2 text-xs" onClick={handleExportPdf}>
+            <Printer className="w-4.5 h-4.5" /> PDF de aprovação
           </Button>
           <Button
             variant="outline"
@@ -891,12 +879,7 @@ const EditorRightPanel = () => {
             onClick={handleExportPng}
             disabled={isExporting}
           >
-            {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Download className="w-3.5 h-3.5" />
-            )}{" "}
-            Exportar {exportFormat.toUpperCase()}
+            <Download className="w-4.5 h-4.5" /> Exportar {exportFormat.toUpperCase()}
           </Button>
         </div>
       </section>
@@ -912,7 +895,7 @@ const EditorRightPanel = () => {
             const file = await downloadAssetAsFile(asset.file_path, asset.name, asset.mime_type);
             handleLogoUpload(file);
           } catch (err) {
-            toast.error(err instanceof Error ? err.message : "Não foi possível carregar o asset");
+            toast.error(mensagemErro(err, "carregar a arte"));
           } finally {
             setIsLoadingFromDam(false);
           }

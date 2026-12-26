@@ -10,7 +10,6 @@ import {
   ExternalLink,
   Bell,
   Keyboard,
-  Loader2,
   SearchX,
   Inbox,
 } from "lucide-react";
@@ -20,6 +19,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import {
   Table,
   TableBody,
@@ -29,7 +29,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   type AuditAction,
   type AuditEntry,
@@ -39,13 +39,17 @@ import {
 import { AuditFilters } from "../components/AuditFilters";
 import { AuditDiffDialog } from "../components/AuditDiffDialog";
 import { AuditAlertsManager } from "../components/AuditAlertsManager";
-import { AuditSavedViewsMenu } from "../components/AuditSavedViewsMenu";
+import { AuditSavedViewsMenu, hasActiveFilters } from "../components/AuditSavedViewsMenu";
 import { AuditTableSkeleton } from "../components/AuditTableSkeleton";
 import { ResultsPagination } from "@/components/ResultsPagination";
 import { cn } from "@/lib/utils";
 import { useAuditFilters } from "../hooks/use-audit-filters";
 import { useAuditShortcuts } from "../hooks/use-audit-shortcuts";
 import { useAuditExport } from "../hooks/use-audit-export";
+import { Spinner } from "@/components/ui/spinner";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
+import { actionLabel, tableLabel } from "../lib/audit-labels";
 
 const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive"> = {
   INSERT: "default",
@@ -53,18 +57,34 @@ const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive
   DELETE: "destructive",
 };
 
+/** Resumo curto do que mudou: os nomes dos campos alterados, em texto. */
+const resumoAlteracoes = (e: { old_values: unknown; new_values: unknown }): string | null => {
+  const asObj = (v: unknown) =>
+    v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+  const antes = asObj(e.old_values);
+  const depois = asObj(e.new_values);
+  if (!antes && !depois) return null;
+  const campos = Array.from(new Set([...Object.keys(antes ?? {}), ...Object.keys(depois ?? {})]));
+  const alterados = campos.filter(
+    (k) => JSON.stringify(antes?.[k] ?? null) !== JSON.stringify(depois?.[k] ?? null),
+  );
+  if (alterados.length === 0) return null;
+  const visiveis = alterados.slice(0, 3);
+  return `${visiveis.join(", ")}${alterados.length > visiveis.length ? ` +${alterados.length - visiveis.length}` : ""}`;
+};
+
 const AuditLogPage = () => {
   const { currentOrgId } = useOrganizations();
   const { user } = useAuth();
   const { members } = useOrgMembers(currentOrgId);
   const { data: tables = [] } = useAuditDistinctTables(currentOrgId);
-  const { toast } = useToast();
 
   const {
     filterState,
     setFilters,
     page,
     setPage,
+    irParaPagina,
     pageSize,
     setPageSize,
     hasAnyFilter,
@@ -120,7 +140,13 @@ const AuditLogPage = () => {
     userLabel,
   });
 
-  const { data, isLoading, isFetching } = useAuditLog(queryFilters);
+  const {
+    data,
+    isLoading,
+    isFetching,
+    isError: logError,
+    refetch: refetchLog,
+  } = useAuditLog(queryFilters);
   const [loadedPage, setLoadedPage] = useState<number>(page);
   useEffect(() => {
     if (!isFetching) setLoadedPage(page);
@@ -169,20 +195,20 @@ const AuditLogPage = () => {
   const copyId = async (id: string) => {
     try {
       await navigator.clipboard.writeText(id);
-      toast({ title: "ID copiado", description: id });
+      toast("ID copiado", { description: id });
     } catch {
       /* noop */
     }
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-4">
+    <PageContainer variant="largo">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <ScrollText className="h-8 w-8" /> Trilha de auditoria
-          </h1>
-          <p className="text-muted-foreground">
+          <PageTitle>
+            <ScrollText className="w-5 h-5" /> Auditoria
+          </PageTitle>
+          <p className="text-sm text-muted-foreground">
             Consulte todas as ações da sua organização com filtros avançados.
           </p>
         </div>
@@ -194,7 +220,7 @@ const AuditLogPage = () => {
                 className="hidden md:inline-flex items-center gap-1 px-2 font-mono text-caption cursor-help"
                 aria-label="Atalhos de teclado disponíveis nesta tela"
               >
-                <Keyboard className="h-3 w-3" />/ · Esc · g a
+                <Keyboard className="h-4 w-4 shrink-0" /> Atalhos
               </Badge>
             </TooltipTrigger>
             <TooltipContent className="text-xs">
@@ -232,30 +258,28 @@ const AuditLogPage = () => {
             onClick={() => setAlertsOpen(true)}
             disabled={!currentOrgId}
             variant="outline"
+            size="sm"
             data-testid="audit-alerts-button"
           >
-            <Bell className="h-4 w-4" />
+            <Bell className="h-4 w-4 shrink-0" />
             Alertas
           </Button>
           <Button
             onClick={handleExport}
             disabled={exporting || !currentOrgId || total === 0}
+            loading={exporting}
             variant="outline"
-            aria-busy={exporting}
+            size="sm"
             data-testid="audit-export-button"
           >
-            {exporting ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Download className="h-4 w-4" />
-            )}
+            <Download className="h-4 w-4 shrink-0" />
             {exporting ? "Exportando…" : "Exportar CSV"}
           </Button>
         </div>
       </div>
 
       <Card>
-        <CardContent className="p-4 space-y-4">
+        <CardContent className="p-4 space-y-3">
           <AuditFilters
             state={filterState}
             onChange={setFilters}
@@ -270,7 +294,7 @@ const AuditLogPage = () => {
                 pageSize={pageSize}
                 total={total}
                 totalPages={totalPages}
-                onPageChange={(p) => setPage(p - 1)}
+                onPageChange={(p) => irParaPagina(p - 1)}
                 itemNoun="evento"
                 pageSizeOptions={pageSizeOptions}
                 onPageSizeChange={setPageSize}
@@ -278,11 +302,11 @@ const AuditLogPage = () => {
             </div>
             {isLoading && rows.length > 0 && (
               <span
-                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+                className="inline-flex items-center gap-2 text-xs text-muted-foreground"
                 aria-live="polite"
                 data-testid="audit-page-loading"
               >
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <Spinner size="sm" />
                 Atualizando…
               </span>
             )}
@@ -297,6 +321,18 @@ const AuditLogPage = () => {
             <div className="animate-fade-in">
               <AuditTableSkeleton rows={Math.min(pageSize, 8)} />
             </div>
+          ) : logError && rows.length === 0 ? (
+            <ErrorState
+              size="page"
+              title="N\u00e3o foi poss\u00edvel carregar a auditoria"
+              onRetry={() => void refetchLog()}
+            />
+          ) : rows.length === 0 && !hasActiveFilters(filterState) ? (
+            <EmptyState
+              icon={SearchX}
+              title="Nenhum evento registrado ainda"
+              description="As a\u00e7\u00f5es da equipe aparecem aqui."
+            />
           ) : rows.length === 0 ? (
             <EmptyState
               icon={SearchX}
@@ -348,7 +384,7 @@ const AuditLogPage = () => {
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span className="text-sm">
-                              {format(new Date(e.created_at), "dd/MM/yy HH:mm:ss")}
+                              {format(new Date(e.created_at), "dd/MM/yyyy HH:mm:ss")}
                             </span>
                           </TooltipTrigger>
                           <TooltipContent>
@@ -361,26 +397,46 @@ const AuditLogPage = () => {
                       </TableCell>
                       <TableCell className="font-mono text-xs">{userLabel(e.user_id)}</TableCell>
                       <TableCell>
-                        <Badge variant={ACTION_VARIANT[e.action]}>{e.action}</Badge>
+                        <Badge variant={ACTION_VARIANT[e.action]} title={e.action}>
+                          {actionLabel(e.action)}
+                        </Badge>
                       </TableCell>
-                      <TableCell className="font-mono text-xs">{e.table_name}</TableCell>
+                      <TableCell className="text-xs" title={e.table_name}>
+                        {tableLabel(e.table_name)}
+                      </TableCell>
                       <TableCell>
                         {e.record_id ? (
-                          <button
+                          <Button
+                            variant="ghost"
+                            size="xs"
+                            aria-label="Copiar ID do registro"
                             onClick={() => e.record_id && copyId(e.record_id)}
-                            className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                            className="font-mono text-xs text-muted-foreground hover:text-foreground inline-flex min-h-6 items-center gap-1 coarse:min-h-11"
                             title="Copiar ID"
                           >
-                            {e.record_id.slice(0, 8)}… <Copy className="h-3 w-3" />
-                          </button>
+                            {e.record_id.slice(0, 8)}… <Copy className="h-4 w-4 shrink-0" />
+                          </Button>
                         ) : (
                           <span className="text-xs text-muted-foreground">—</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="inline-flex items-center gap-1">
-                          <Button size="sm" variant="ghost" onClick={() => setSelected(e)}>
-                            <Eye className="h-4 w-4" /> Ver
+                          {(() => {
+                            const resumo = resumoAlteracoes(e);
+                            return resumo ? (
+                              <span
+                                className="mr-2 hidden max-w-40 truncate text-caption text-muted-foreground sm:inline"
+                                title={`Campos alterados: ${resumo}`}
+                              >
+                                {resumo}
+                              </span>
+                            ) : null;
+                          })()}
+                          <Button size="sm" variant="ghost" asChild>
+                            <Link to={`/audit/event/${e.id}`}>
+                              <Eye className="h-4 w-4 shrink-0" /> Ver
+                            </Link>
                           </Button>
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -391,7 +447,7 @@ const AuditLogPage = () => {
                                 aria-label="Abrir página completa"
                               >
                                 <Link to={`/audit/event/${e.id}`}>
-                                  <ExternalLink className="h-4 w-4" />
+                                  <ExternalLink className="h-4 w-4 shrink-0" />
                                 </Link>
                               </Button>
                             </TooltipTrigger>
@@ -425,7 +481,7 @@ const AuditLogPage = () => {
           prefill={filterState}
         />
       )}
-    </div>
+    </PageContainer>
   );
 };
 

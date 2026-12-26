@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { Loader2, Save, ShieldCheck, ShieldAlert, RotateCcw } from "lucide-react";
+import { Save, ShieldCheck, ShieldAlert, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const ROLES: Array<{ value: AppRole; label: string; hint: string }> = [
-  { value: "owner", label: "Owner", hint: "Controle total da organização" },
-  { value: "admin", label: "Admin", hint: "Gerencia membros, catálogo e manutenção" },
+  { value: "owner", label: "Proprietário", hint: "Controle total da organização" },
+  { value: "admin", label: "Administrador", hint: "Gerencia membros, catálogo e manutenção" },
   { value: "designer", label: "Designer", hint: "Cria mockups, OS e ativos" },
   { value: "approver", label: "Aprovador", hint: "Aprova artes e orçamentos" },
   { value: "viewer", label: "Visualizador", hint: "Somente leitura" },
@@ -64,7 +65,7 @@ export function MfaPolicyPanel() {
       toast.success("Política de MFA atualizada");
       qc.invalidateQueries({ queryKey: ["org-mfa-policy", currentOrgId] });
     },
-    onError: (e: Error) => toast.error(`Falha ao salvar: ${e.message}`),
+    onError: (err) => toast.error(mensagemErro(err, "salvar a política")),
   });
 
   const toggle = (role: AppRole) =>
@@ -82,8 +83,8 @@ export function MfaPolicyPanel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
-          <ShieldCheck className="h-4 w-4" /> Autenticação de dois fatores obrigatória
+        <CardTitle className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 shrink-0" /> Autenticação de dois fatores obrigatória
         </CardTitle>
         <CardDescription>
           Marque os papéis que só podem gravar dados com um segundo fator verificado (AAL2). Vale
@@ -93,7 +94,7 @@ export function MfaPolicyPanel() {
       <CardContent className="space-y-4">
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Carregando política…
+            <Spinner size="sm" /> Carregando política…
           </div>
         ) : query.isError ? (
           <p className="text-sm text-destructive">Não foi possível carregar a política de MFA.</p>
@@ -115,7 +116,7 @@ export function MfaPolicyPanel() {
                     aria-label={`Exigir MFA para ${role.label}`}
                   />
                   <span className="space-y-0.5">
-                    <Label className="text-sm font-medium pointer-events-none">{role.label}</Label>
+                    <span className="text-sm font-medium pointer-events-none">{role.label}</span>
                     <span className="block text-xs text-muted-foreground">{role.hint}</span>
                   </span>
                 </label>
@@ -125,8 +126,8 @@ export function MfaPolicyPanel() {
         )}
 
         {selfAffected && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
-            <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/5 p-3">
+            <ShieldAlert className="h-4 w-4 text-warning shrink-0 mt-0.5" />
             <div className="text-xs text-muted-foreground">
               <p className="font-medium text-foreground">
                 Sua sessão está em AAL1 (sem segundo fator verificado).
@@ -149,24 +150,20 @@ export function MfaPolicyPanel() {
             )}
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 text-xs gap-1.5"
+              size="xs"
+              className="gap-2"
               disabled={!query.data || mutation.isPending || selected.length === 0}
               onClick={() => setSelected([])}
             >
-              <RotateCcw className="h-3 w-3" /> Limpar
+              <RotateCcw className="h-4 w-4 shrink-0" /> Limpar
             </Button>
             <Button
-              size="sm"
-              className="h-8 text-xs gap-1.5"
+              size="xs"
+              className="gap-2"
               disabled={!dirty || mutation.isPending}
               onClick={() => mutation.mutate(selected)}
             >
-              {mutation.isPending ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
-              ) : (
-                <Save className="h-3 w-3" />
-              )}
+              <Save className="h-4 w-4 shrink-0" />
               Salvar
             </Button>
           </div>

@@ -1,6 +1,9 @@
 import { useState, useCallback, useEffect } from "react";
+import { tecla } from "@/lib/tecla-atalho";
 
 const STORAGE_KEY = "promo-tour-completed";
+export const ONBOARDING_KEY = "promo-design-onboarded";
+export const ONBOARDING_DONE_EVENT = "promo-design:onboarding-done";
 const TOUR_VERSION = 1;
 
 export interface TourStep {
@@ -55,8 +58,7 @@ export const DASHBOARD_TOUR_STEPS: TourStep[] = [
     id: "sidebar",
     targetSelector: "[data-tour='sidebar-nav']",
     title: "Navegação por módulos",
-    description:
-      "Explore Mockup Studio, Magic Up e Video Studio. Use ⌘K para busca rápida ou ? para atalhos.",
+    description: `Explore Mockup Studio, Magic Up e Video Studio. Use ${tecla}+K para busca rápida ou ? para atalhos.`,
     position: "right",
   },
 ];
@@ -66,18 +68,27 @@ export function useOnboardingTour() {
   const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed.version === TOUR_VERSION) return;
+    const tryStart = () => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (parsed.version === TOUR_VERSION) return;
+        }
+        // Não abre por cima das boas-vindas: espera o onboarding ser concluído.
+        if (!localStorage.getItem(ONBOARDING_KEY)) return;
+        setIsActive(true);
+      } catch {
+        // ignore
       }
-      // Auto-start after a short delay for first-time users
-      const timer = setTimeout(() => setIsActive(true), 1500);
-      return () => clearTimeout(timer);
-    } catch {
-      // ignore
-    }
+    };
+    // Auto-start after a short delay for first-time users
+    const timer = setTimeout(tryStart, 1500);
+    window.addEventListener(ONBOARDING_DONE_EVENT, tryStart);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener(ONBOARDING_DONE_EVENT, tryStart);
+    };
   }, []);
 
   const startTour = useCallback(() => {

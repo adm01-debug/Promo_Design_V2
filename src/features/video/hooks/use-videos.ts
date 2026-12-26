@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface VideoEntry {
   id: string;
@@ -57,15 +58,17 @@ export function useVideos(options: { search?: string } = {}) {
       queryClient.invalidateQueries({ queryKey: ["videos"] });
       toast.success("Vídeo removido com sucesso");
     },
-    onError: (error) => {
-      toast.error("Erro ao remover vídeo: " + error.message);
+    onError: (err) => {
+      toast.error(mensagemErro(err, "remover o vídeo"));
     },
   });
 
   return {
     videos: query.data || [],
     isLoading: query.isLoading,
+    isError: query.isError,
     error: query.error,
+    refetch: query.refetch,
     deleteVideo,
   };
 }

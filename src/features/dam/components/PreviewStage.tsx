@@ -1,6 +1,8 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -12,11 +14,12 @@ import {
   Minimize2,
   Info,
   FileText,
-  Loader2,
   Check,
 } from "lucide-react";
 import { toast } from "sonner";
+import { formatBytes } from "@/lib/format";
 import { getAssetSignedUrl, type Asset } from "../hooks/use-assets";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
   asset: Asset | null;
@@ -25,21 +28,20 @@ interface Props {
   onPrev: () => void;
   onNext: () => void;
   onOpenDetails: () => void;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-function formatBytes(bytes: number | null): string {
-  if (!bytes) return "—";
-  const units = ["B", "KB", "MB", "GB"];
-  let i = 0;
-  let v = bytes;
-  while (v >= 1024 && i < units.length - 1) {
-    v /= 1024;
-    i++;
-  }
-  return `${v.toFixed(v >= 10 ? 0 : 1)} ${units[i]}`;
-}
-
-export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetails }: Props) {
+export function PreviewStage({
+  asset,
+  index,
+  total,
+  onPrev,
+  onNext,
+  onOpenDetails,
+  isError = false,
+  onRetry,
+}: Props) {
   const [url, setUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [zoom, setZoom] = useState<"fit" | "actual">("fit");
@@ -75,7 +77,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
       window.setTimeout(() => setCopied(false), 1500);
       toast.success("URL copiada");
     } catch {
-      toast.error("Falha ao copiar");
+      toast.error("Não foi possível copiar. Tente novamente.");
     }
   };
 
@@ -154,7 +156,11 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
   if (!asset) {
     return (
       <div className="flex-1 flex items-center justify-center bg-muted/20">
-        <EmptyState size="compact" icon={FileText} title="Nenhum arquivo selecionado" />
+        {isError ? (
+          <ErrorState title="Não foi possível carregar os arquivos" onRetry={onRetry} />
+        ) : (
+          <EmptyState size="compact" icon={FileText} title="Nenhum arquivo selecionado" />
+        )}
       </div>
     );
   }
@@ -162,28 +168,28 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
   return (
     <div className="flex-1 flex flex-col bg-muted/10 relative min-w-0">
       {/* Top bar with metadata */}
-      <div className="absolute top-3 left-3 right-3 z-10 flex items-start justify-between gap-3 pointer-events-none">
-        <div className="bg-background/90 backdrop-blur-sm border border-border rounded-lg p-3 max-w-md pointer-events-auto shadow-md">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 py-2">
+        <div className="min-w-0 max-w-md">
           <div className="font-semibold text-sm truncate" title={asset.name}>
             {asset.name}
           </div>
-          <div className="flex flex-wrap items-center gap-2 mt-1.5">
+          <div className="flex flex-wrap items-center gap-2 mt-1">
             <Badge variant="secondary" className="capitalize text-caption">
-              {asset.asset_type}
+              {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
             </Badge>
             {asset.version > 1 && (
               <Badge variant="outline" className="text-caption">
                 v{asset.version}
               </Badge>
             )}
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-caption text-muted-foreground">
               {asset.width && asset.height ? `${asset.width}×${asset.height} · ` : ""}
               {formatBytes(asset.file_size)}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-background/90 backdrop-blur-sm border border-border rounded-lg p-1 pointer-events-auto shadow-md">
+        <div className="flex flex-wrap items-center gap-2">
           {isImage && (
             <div className="flex items-center gap-0.5 mr-1" role="group" aria-label="Zoom">
               <Button
@@ -192,9 +198,9 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 onClick={() => setZoom("fit")}
                 aria-pressed={zoom === "fit"}
                 title="Ajustar à tela (Z)"
-                className="h-8 px-2 text-xs gap-1"
+                className="h-9 px-2 text-xs gap-1"
               >
-                <Minimize2 className="w-3.5 h-3.5" />
+                <Minimize2 className="w-4.5 h-4.5" />
                 Ajustar
               </Button>
               <Button
@@ -203,9 +209,9 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
                 onClick={() => setZoom("actual")}
                 aria-pressed={zoom === "actual"}
                 title="Tamanho real 100% (Z)"
-                className="h-8 px-2 text-xs gap-1"
+                className="h-9 px-2 text-xs gap-1"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                <Maximize2 className="w-4.5 h-4.5" />
                 100%
               </Button>
             </div>
@@ -214,13 +220,13 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
+                size="xs"
                 onClick={handleCopy}
                 disabled={!url}
                 aria-label="Copiar URL"
-                className="h-8 px-2 text-xs gap-1"
+                className="gap-1"
               >
-                {copied ? <Check className="w-3.5 h-3.5" /> : <LinkIcon className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-4.5 h-4.5" /> : <LinkIcon className="w-4.5 h-4.5" />}
                 {copied ? "Copiado" : "Copiar"}
                 <span className="sr-only" aria-live="polite">
                   {copied ? "URL copiada para a área de transferência" : ""}
@@ -228,53 +234,54 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
-              Copiar URL <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">C</kbd>
+              Copiar URL <kbd className="ml-1 rounded bg-muted font-mono">C</kbd>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
+                size="xs"
                 onClick={handleDownload}
                 disabled={!url}
                 aria-label="Baixar arquivo"
-                className="h-8 px-2 text-xs gap-1"
+                className="gap-1"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4.5 h-4.5" />
                 Baixar
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
-              Baixar arquivo{" "}
-              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">D</kbd>
+              Baixar arquivo <kbd className="ml-1 rounded bg-muted font-mono">D</kbd>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
+                size="xs"
                 onClick={onOpenDetails}
                 aria-label="Abrir detalhes do asset"
-                className="h-8 px-2 text-xs gap-1"
+                className="gap-1"
               >
-                <Info className="w-3.5 h-3.5" />
+                <Info className="w-4.5 h-4.5" />
                 Detalhes
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">
-              Abrir detalhes{" "}
-              <kbd className="ml-1 rounded bg-muted px-1 font-mono text-caption">Enter</kbd>
+              Abrir detalhes <kbd className="ml-1 rounded bg-muted font-mono">Enter</kbd>
             </TooltipContent>
           </Tooltip>
         </div>
       </div>
 
       {/* Preview area */}
-      <div ref={scrollRef} className="flex-1 overflow-auto flex items-center justify-center p-12">
+      <div
+        ref={scrollRef}
+        className="flex-1 min-h-0 overflow-auto flex items-center justify-center px-16 pt-4 pb-12"
+      >
         {loading ? (
-          <Loader2 className="w-8 h-8 text-muted-foreground animate-spin" />
+          <Spinner size="lg" className="text-muted-foreground" />
         ) : !isImage ? (
           <div className="flex flex-col items-center gap-3 text-muted-foreground">
             <FileText className="w-16 h-16" />
@@ -285,12 +292,21 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
             ref={imgRef}
             src={url}
             alt={asset.name}
+            role="button"
+            tabIndex={0}
+            aria-label={zoom === "fit" ? `Ampliar ${asset.name}` : `Reduzir ${asset.name}`}
             onClick={handleImageClick}
-            className={
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setZoom(zoom === "fit" ? "actual" : "fit");
+              }
+            }}
+            className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               zoom === "fit"
                 ? "max-w-full max-h-full object-contain cursor-zoom-in"
                 : "max-w-none cursor-zoom-out active:cursor-grabbing"
-            }
+            }`}
             style={zoom === "actual" ? { width: "auto", height: "auto" } : undefined}
           />
         ) : (
@@ -304,7 +320,7 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
         size="icon"
         onClick={onPrev}
         disabled={total <= 1}
-        className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-md"
+        className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-elevated"
         aria-label="Anterior"
       >
         <ChevronLeft className="w-5 h-5" />
@@ -314,14 +330,14 @@ export function PreviewStage({ asset, index, total, onPrev, onNext, onOpenDetail
         size="icon"
         onClick={onNext}
         disabled={total <= 1}
-        className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-md"
+        className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 bg-background/90 backdrop-blur-sm shadow-elevated"
         aria-label="Próximo"
       >
         <ChevronRight className="w-5 h-5" />
       </Button>
 
       {/* Counter */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-background/90 backdrop-blur-sm border border-border rounded-full px-3 py-1 text-xs shadow-md">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-background/90 backdrop-blur-sm border border-border rounded-full px-3 py-1 text-xs shadow-elevated">
         {index + 1} de {total}
       </div>
     </div>

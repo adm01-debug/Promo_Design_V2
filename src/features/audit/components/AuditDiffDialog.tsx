@@ -25,7 +25,10 @@ export function AuditDiffDialog({ entry, userLabel, onClose }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-5xl max-h-[85vh] overflow-hidden flex flex-col">
+      <DialogContent
+        size={entry.old_values && entry.new_values ? "lg" : "md"}
+        className="overflow-hidden flex flex-col"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 flex-wrap">
             <Badge variant={ACTION_VARIANT[entry.action]}>{entry.action}</Badge>
@@ -37,9 +40,9 @@ export function AuditDiffDialog({ entry, userLabel, onClose }: Props) {
           <div className="text-xs text-muted-foreground flex gap-3 pt-1 items-center flex-wrap">
             <span>{format(new Date(entry.created_at), "dd/MM/yyyy HH:mm:ss")}</span>
             <span className="font-mono">{userLabel || entry.user_id}</span>
-            <Button asChild size="sm" variant="ghost" className="h-7 px-2 ml-auto">
+            <Button asChild size="xs" variant="ghost" className="ml-auto">
               <Link to={`/audit/event/${entry.id}`} onClick={onClose}>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-4.5 w-4.5" />
                 Abrir página completa
               </Link>
             </Button>

@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { typedRpc } from "../lib/typed-rpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Hash } from "lucide-react";
+import { Hash } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SequenceRow {
   schema_name: string;
@@ -16,8 +17,8 @@ interface SequenceRow {
 }
 
 const TONE: Record<SequenceRow["severity"], string> = {
-  ok: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
-  warning: "bg-amber-500/10 text-amber-500 border-amber-500/30",
+  ok: "bg-success/10 text-success border-success/30",
+  warning: "bg-warning/10 text-warning border-warning/30",
   critical: "bg-destructive/10 text-destructive border-destructive/30",
 };
 
@@ -40,10 +41,10 @@ export function SequenceSaturationPanel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Hash className="h-4 w-4" /> Saturação de sequências
+        <CardTitle className="flex items-center gap-2">
+          <Hash className="h-4 w-4 shrink-0" /> Saturação de sequências
           {alerts.length > 0 && (
-            <Badge variant="outline" className="text-caption border-amber-500/40 text-amber-500">
+            <Badge variant="outline" className="text-caption border-warning/40 text-warning">
               {alerts.length} em risco
             </Badge>
           )}
@@ -52,7 +53,7 @@ export function SequenceSaturationPanel() {
       <CardContent>
         {query.isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-4">
-            <Loader2 className="h-4 w-4 animate-spin" /> Analisando sequências…
+            <Spinner size="sm" /> Analisando sequências…
           </div>
         ) : query.isError ? (
           <p className="text-sm text-destructive">
@@ -63,7 +64,7 @@ export function SequenceSaturationPanel() {
             Nenhuma sequência encontrada no schema public.
           </p>
         ) : (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {rows.map((r) => (
               <div
                 key={`${r.schema_name}.${r.sequence_name}`}

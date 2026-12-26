@@ -1,17 +1,8 @@
-import {
-  Check,
-  Download,
-  FileText,
-  Loader2,
-  ChevronLeft,
-  FileDown,
-  PlusCircle,
-  PanelRight,
-  Share2,
-} from "lucide-react";
+import { Check, Download, FileText, FileDown, PlusCircle, PanelRight, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Spinner } from "@/components/ui/spinner";
+import { PageTitle } from "../../../components/PageHeader";
 
 interface EditorTopBarProps {
   productName: string;
@@ -23,7 +14,7 @@ interface EditorTopBarProps {
   onOpenApproval: () => void;
   onTogglePanel?: () => void;
   isExporting: boolean;
-  isSaving?: boolean;
+  saveState?: "idle" | "saving" | "saved" | "error";
   isCreatingApproval?: boolean;
 }
 
@@ -37,58 +28,49 @@ const EditorTopBar = ({
   onOpenApproval,
   onTogglePanel,
   isExporting,
-  isSaving,
+  saveState,
   isCreatingApproval,
 }: EditorTopBarProps) => {
-  const navigate = useNavigate();
-
   return (
     <TooltipProvider>
       <div
-        className="h-12 bg-card border-b border-border flex items-center justify-between px-4 shrink-0"
+        className="min-h-12 bg-card border-b border-border flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 md:px-6 py-2 shrink-0"
         role="banner"
       >
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8 text-xs gap-1"
-            onClick={() => navigate(-1)}
-            aria-label="Voltar para página anterior"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" /> Voltar
-          </Button>
-          <div className="w-px h-5 bg-border" aria-hidden="true" />
-          <h1 className="text-sm font-semibold text-foreground">Editor Multivistas</h1>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:flex-1 md:basis-96 md:flex-nowrap">
+          <PageTitle>Editor Multivistas</PageTitle>
           <span
-            className="text-xs text-muted-foreground font-mono"
+            className="text-xs text-muted-foreground min-w-0 truncate"
+            title={productName}
             aria-label={`Produto: ${productName}`}
           >
             {productName}
           </span>
-          {isSaving !== undefined && (
-            <div className="flex items-center gap-1.5 xl:ml-2">
-              {isSaving ? (
+          {saveState && saveState !== "idle" && (
+            <span role="status" className="flex items-center gap-2 xl:ml-2 shrink-0">
+              {saveState === "saving" ? (
                 <>
-                  <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />
-                  <span className="text-caption text-muted-foreground font-medium">
-                    Salvando...
-                  </span>
+                  <Spinner size="sm" className="text-muted-foreground" />
+                  <span className="text-caption text-muted-foreground font-medium">Salvando…</span>
+                </>
+              ) : saveState === "saved" ? (
+                <>
+                  <Check className="w-4 h-4 text-success" />
+                  <span className="text-caption text-success font-medium">Salvo na nuvem</span>
                 </>
               ) : (
-                <>
-                  <Check className="w-3 h-3 text-green-500" />
-                  <span className="text-caption text-green-500 font-medium">Salvo na nuvem</span>
-                </>
+                <span className="text-caption text-destructive font-medium">
+                  Não foi possível salvar
+                </span>
               )}
-            </div>
+            </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {allApproved && (
-            <span className="text-caption font-semibold text-green-400 bg-green-400/10 px-2 py-1 rounded-md flex items-center gap-1">
-              <Check className="w-3 h-3" /> Todas as vistas aprovadas
+            <span className="text-caption font-semibold text-success bg-success/10 px-2 py-1 rounded-md flex items-center gap-1">
+              <Check className="w-4 h-4 shrink-0" /> Todas as vistas aprovadas
             </span>
           )}
 
@@ -96,11 +78,11 @@ const EditorTopBar = ({
             <TooltipTrigger asChild>
               <Button
                 variant="outline"
-                size="sm"
-                className="text-xs gap-1.5 h-8 border-green-200 hover:bg-green-50 text-green-700"
+                size="xs"
+                className="gap-2 border-success/40 text-foreground hover:bg-success/10 hover:text-foreground"
                 onClick={onOpenServiceOrder}
               >
-                <PlusCircle className="w-3.5 h-3.5" /> CRIAR O.S.
+                <PlusCircle className="w-4.5 h-4.5 text-success" /> Criar OS
               </Button>
             </TooltipTrigger>
             <TooltipContent>Importar dados para Ordem de Serviço</TooltipContent>
@@ -108,13 +90,8 @@ const EditorTopBar = ({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-xs gap-1.5 h-8"
-                onClick={onExportPdf}
-              >
-                <FileText className="w-3.5 h-3.5" /> PDF APROVAÇÃO
+              <Button variant="outline" size="xs" className="gap-2" onClick={onExportPdf}>
+                <FileText className="w-4.5 h-4.5" /> PDF de aprovação
               </Button>
             </TooltipTrigger>
             <TooltipContent>Gerar PDF para aprovação do cliente</TooltipContent>
@@ -124,17 +101,12 @@ const EditorTopBar = ({
             <TooltipTrigger asChild>
               <Button
                 variant="outline"
-                size="sm"
-                className="text-xs gap-1.5 h-8"
+                size="xs"
+                className="gap-2"
                 onClick={onOpenApproval}
                 disabled={isCreatingApproval}
               >
-                {isCreatingApproval ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <Share2 className="w-3.5 h-3.5" />
-                )}{" "}
-                APROVAR CLIENTE
+                <Share2 className="w-4.5 h-4.5" /> Enviar para aprovação
               </Button>
             </TooltipTrigger>
             <TooltipContent>Gerar link público para o cliente aprovar o mockup</TooltipContent>
@@ -142,13 +114,8 @@ const EditorTopBar = ({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-xs gap-1.5 h-8"
-                onClick={onExportArt}
-              >
-                <FileDown className="w-3.5 h-3.5" /> ARTE FINAL
+              <Button variant="outline" size="xs" className="gap-2" onClick={onExportArt}>
+                <FileDown className="w-4.5 h-4.5" /> Arte final
               </Button>
             </TooltipTrigger>
             <TooltipContent>Exportar PDF técnico para produção</TooltipContent>
@@ -156,18 +123,8 @@ const EditorTopBar = ({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                size="sm"
-                className="text-xs gap-1.5 h-8"
-                onClick={onExportPng}
-                disabled={isExporting}
-              >
-                {isExporting ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <Download className="w-3.5 h-3.5" />
-                )}{" "}
-                PNG HD
+              <Button size="xs" className="gap-2" onClick={onExportPng} disabled={isExporting}>
+                <Download className="w-4.5 h-4.5" /> PNG HD
               </Button>
             </TooltipTrigger>
             <TooltipContent>Baixar imagem em alta resolução</TooltipContent>
@@ -176,12 +133,12 @@ const EditorTopBar = ({
           {onTogglePanel && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 w-8 p-0 lg:hidden"
+              size="xs"
+              className="p-0 lg:hidden"
               onClick={onTogglePanel}
               aria-label="Alternar painel lateral"
             >
-              <PanelRight className="w-4 h-4" />
+              <PanelRight className="w-4 h-4 shrink-0" />
             </Button>
           )}
         </div>

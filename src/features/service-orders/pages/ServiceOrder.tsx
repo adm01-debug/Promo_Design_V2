@@ -8,7 +8,7 @@ import {
   isInlineArt,
 } from "@/hooks/use-file-upload";
 import { motion } from "framer-motion";
-import { useServiceOrders, type OsStatus } from "@/features/service-orders";
+import { useServiceOrders, type OsStatus, type ValidationErrors } from "@/features/service-orders";
 import { ProductPicker } from "@/features/catalog";
 import {
   FileText,
@@ -19,8 +19,6 @@ import {
   MessageSquare,
   Image as ImageIcon,
   CheckCircle2,
-  Eye,
-  Download,
   ChevronLeft,
 } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
@@ -29,7 +27,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -57,6 +54,20 @@ import type { Asset } from "@/features/dam";
 import AssetVersionUpdateBanner from "@/features/service-orders/components/AssetVersionUpdateBanner";
 import StatusHistoryPanel from "@/features/service-orders/components/StatusHistoryPanel";
 import { ErrorLogger } from "@/lib/error-logger";
+import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
+import { usePageTitle } from "@/hooks/use-page-title";
+import { maskPhone } from "@/lib/format";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { FormField } from "@/components/FormField";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
+
+const ORDEM_CAMPOS = [
+  ["clientName", "os-nome-do-contato"],
+  ["productName", "os-nome-do-produto"],
+  ["technique", "os-t-cnica-de-grava-o"],
+  ["quantity", "os-quantidade-pe-as"],
+] as const;
 
 const ServiceOrder = () => {
   const [searchParams] = useSearchParams();
@@ -69,13 +80,21 @@ const ServiceOrder = () => {
   const [uploading, setUploading] = useState(false);
   const editId = searchParams.get("edit");
   const existingOrder = editId ? getOrder(editId) : null;
+  const numeroDaOs = existingOrder?.osNumber?.trim();
+  usePageTitle(numeroDaOs ? `${numeroDaOs} · Promo Design` : "Ordem de Serviço");
   // OS que já está no formulário: a recém-salva não passa por "não encontrada"
   // enquanto a lista se atualiza.
   const [abertaId, setAbertaId] = useState<string | null>(null);
   /** O endereço pede uma OS que ainda não temos: nada de formulário em branco editável. */
   const semOrdem = !!editId && !existingOrder && abertaId !== editId;
   const [saved, setSaved] = useState(!!existingOrder);
+  // Diferente de `saved`: a OS nova já nasce com saved = false, o que não é alteração.
+  const [alterado, setAlterado] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+  const { dialogo: dialogoSaida } = useUnsavedGuard({
+    alterado,
+    titulo: "Sair sem salvar esta ordem de serviço?",
+  });
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [damPickerOpen, setDamPickerOpen] = useState(false);
@@ -271,12 +290,6 @@ const ServiceOrder = () => {
     resolveArtSignedUrl(value).then((signed) => setArtPreviewUrl(signed ?? ""));
   }, [form.artFileDataUrl]);
 
-  const maskPhone = (v: string) => {
-    const numbers = v.replace(/\D/g, "");
-    if (numbers.length <= 10) return numbers.replace(/(\d{2})(\d{4})(\d{4})/, "($1) $2-$3");
-    return numbers.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
-  };
-
   const update = (field: keyof ServiceOrderData, value: string | boolean) => {
     let finalValue = value;
     if (field === "clientPhone" && typeof value === "string") {
@@ -285,6 +298,7 @@ const ServiceOrder = () => {
     setForm((prev) => ({ ...prev, [field]: finalValue }));
     setErrors((prev) => ({ ...prev, [field]: "" }));
     setSaved(false);
+    setAlterado(true);
   };
 
   const handleArtUpload = useCallback(
@@ -303,6 +317,7 @@ const ServiceOrder = () => {
             ...(opts?.keepAssetId ? {} : { artAssetId: null }),
           }));
           setSaved(false);
+          setAlterado(true);
           toast.success("Arte enviada para a nuvem!");
         } else {
           if (!file.type.startsWith("image/")) {
@@ -313,6 +328,7 @@ const ServiceOrder = () => {
               ...(opts?.keepAssetId ? {} : { artAssetId: null }),
             }));
             setSaved(false);
+            setAlterado(true);
             return;
           }
           const reader = new FileReader();
@@ -327,6 +343,7 @@ const ServiceOrder = () => {
                 ...(opts?.keepAssetId ? {} : { artAssetId: null }),
               }));
               setSaved(false);
+              setAlterado(true);
             }
           };
           reader.readAsDataURL(file);
@@ -334,7 +351,7 @@ const ServiceOrder = () => {
         }
       } catch (err) {
         ErrorLogger.error("Art upload failed", err);
-        toast.error("Erro ao enviar a arte.");
+        toast.error("Não foi possível enviar a arte. Tente novamente.");
       } finally {
         setUploading(false);
       }
@@ -346,6 +363,7 @@ const ServiceOrder = () => {
     setArtPreviewUrl("");
     setForm((prev) => ({ ...prev, artFile: "", artFileDataUrl: "", artAssetId: null }));
     setSaved(false);
+    setAlterado(true);
   };
 
   const handlePickFromDam = useCallback(
@@ -356,7 +374,7 @@ const ServiceOrder = () => {
         setForm((prev) => ({ ...prev, artAssetId: asset.id }));
         toast.success("Arte vinculada à biblioteca");
       } catch (err) {
-        toast.error(err instanceof Error ? err.message : "Erro ao carregar arte do DAM.");
+        toast.error(mensagemErro(err, "carregar a arte do DAM"));
       }
     },
     [handleArtUpload],
@@ -367,15 +385,29 @@ const ServiceOrder = () => {
       await handleArtUpload(file, { keepAssetId: true });
       setForm((prev) => ({ ...prev, artAssetId: newAssetId }));
       setSaved(false);
+      setAlterado(true);
     },
     [handleArtUpload],
   );
 
+  const mostrarErros = useCallback((validationErrors: ValidationErrors) => {
+    const faltando = ORDEM_CAMPOS.filter(([campo]) => validationErrors[campo]);
+    const n = Object.keys(validationErrors).length;
+    toast.error(n === 1 ? "Falta 1 campo obrigatório" : `Faltam ${n} campos obrigatórios`);
+    setErrors(validationErrors);
+    const alvoId = faltando[0]?.[1];
+    if (!alvoId) return;
+    requestAnimationFrame(() => {
+      const campo = document.getElementById(alvoId);
+      campo?.scrollIntoView({ block: "center" });
+      campo?.focus({ preventScroll: true });
+    });
+  }, []);
+
   const handleSave = useCallback(async () => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      toast.error(Object.values(validationErrors)[0]);
+      mostrarErros(validationErrors);
       return;
     }
     try {
@@ -383,6 +415,7 @@ const ServiceOrder = () => {
         await updateOrder(editId, { ...form, status: currentStatus });
         toast.success("Ordem de Serviço atualizada!");
         setSaved(true);
+        setAlterado(false);
       } else {
         const {
           lockVersion: _lv,
@@ -394,12 +427,13 @@ const ServiceOrder = () => {
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
         toast.success("Ordem de Serviço salva!");
         setSaved(true);
+        setAlterado(false);
       }
     } catch (err) {
       ErrorLogger.error("Failed to save service order", err, { editId, osNumber: form.osNumber });
-      toast.error("Erro ao salvar: " + (err instanceof Error ? err.message : "tente novamente"));
+      toast.error(mensagemErro(err, "salvar a OS"));
     }
-  }, [form, editId, currentStatus, updateOrder, addOrder, navigate]);
+  }, [form, editId, currentStatus, updateOrder, addOrder, navigate, mostrarErros]);
 
   // PDF recebe a URL resolvida (assinatura nova), nunca o caminho cru do Storage.
   const artResolvedForm = useCallback(
@@ -408,16 +442,15 @@ const ServiceOrder = () => {
   );
 
   const getValidatedPdfBlob = useCallback(
-    (actionLabel: "visualizar" | "gerar") => {
+    (_actionLabel: "visualizar" | "gerar") => {
       const validationErrors = validateForm(form);
       if (Object.keys(validationErrors).length > 0) {
-        setErrors(validationErrors);
-        toast.error(`Preencha os campos obrigatórios antes de ${actionLabel} o PDF`);
+        mostrarErros(validationErrors);
         return null;
       }
       return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
     },
-    [form, artResolvedForm],
+    [form, artResolvedForm, mostrarErros],
   );
 
   const handlePreviewPdf = useCallback(() => {
@@ -437,20 +470,18 @@ const ServiceOrder = () => {
   const handleDownloadFinalArt = useCallback(() => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      toast.error("Preencha os campos obrigatórios antes de gerar a arte final");
+      mostrarErros(validationErrors);
       return;
     }
     const doc = generateFinalArtPdf(artResolvedForm());
     doc.save(`ARTE_FINAL_${form.osNumber}.pdf`);
     toast.success("Arte Final gerada com sucesso!");
-  }, [form, artResolvedForm]);
+  }, [form, artResolvedForm, mostrarErros]);
 
   const handlePrint = useCallback(() => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      toast.error("Preencha os campos obrigatórios antes de imprimir");
+      mostrarErros(validationErrors);
       return;
     }
     const doc = generateServiceOrderPdf(artResolvedForm(), logoRef.current);
@@ -471,7 +502,7 @@ const ServiceOrder = () => {
       URL.revokeObjectURL(url);
       toast.error("Habilite popups para imprimir a OS");
     }
-  }, [form, artResolvedForm]);
+  }, [form, artResolvedForm, mostrarErros]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -488,32 +519,21 @@ const ServiceOrder = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleSave, handlePrint, saved, semOrdem]);
 
-  const fieldError = (field: string) =>
-    errors[field] ? (
-      <motion.p
-        initial={{ x: -4, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        className="text-[11px] text-destructive mt-1 font-medium"
-      >
-        {errors[field]}
-      </motion.p>
-    ) : null;
-
   if (semOrdem) {
     return (
-      <div className="min-h-screen bg-background">
-        <div className="sticky top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-3 flex items-center gap-3">
+      <div className="bg-background">
+        <div className="sticky top-14 md:top-0 z-sticky bg-card/80 backdrop-blur-sm border-b border-border px-6 py-3 flex items-center gap-3">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => navigate("/mockup/service-orders")}
             aria-label="Voltar para a lista de ordens"
           >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Button>
-          <h1 className="text-base font-display font-bold text-foreground">Ordem de Serviço</h1>
+          <PageTitle>Ordem de Serviço</PageTitle>
         </div>
-        <div className="w-full max-w-4xl mx-auto p-4 md:p-6 space-y-6">
+        <PageContainer variant="leitura">
           {isLoading || isFetching ? (
             <>
               <Skeleton className="h-48 rounded-lg" />
@@ -536,394 +556,405 @@ const ServiceOrder = () => {
               actionPath="/mockup/service-orders"
             />
           )}
-        </div>
+        </PageContainer>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <ServiceOrderTopBar
-        osNumber={form.osNumber}
-        editId={editId}
-        currentStatus={currentStatus}
-        setCurrentStatus={setCurrentStatus}
-        saved={saved}
-        setSaved={setSaved}
-        onSave={handleSave}
-        onPreviewPdf={handlePreviewPdf}
-        onPrint={handlePrint}
-        onDownloadPdf={handleDownloadPdf}
-        onDownloadFinalArt={handleDownloadFinalArt}
-      />
+    <>
+      <div className="bg-background">
+        <ServiceOrderTopBar
+          osNumber={form.osNumber}
+          editId={editId}
+          clientName={form.clientName}
+          productName={form.productName}
+          currentStatus={currentStatus}
+          setCurrentStatus={(novo) => {
+            setCurrentStatus(novo);
+            setAlterado(true);
+          }}
+          saved={saved}
+          setSaved={setSaved}
+          onSave={handleSave}
+          onPreviewPdf={handlePreviewPdf}
+          onPrint={handlePrint}
+          onDownloadPdf={handleDownloadPdf}
+          onDownloadFinalArt={handleDownloadFinalArt}
+        />
 
-      <div className="max-w-4xl mx-auto p-6 space-y-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="space-y-8"
-        >
-          {/* OS Info */}
-          <section className="bg-card rounded-xl border border-border p-6">
-            <SectionTitle icon={FileText} title="Informações da OS" />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Nº da OS</Label>
-                <Input value={form.osNumber} readOnly className="font-mono bg-muted/50" />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Data de Solicitação</Label>
-                <Input
-                  type="date"
-                  value={form.date}
-                  onChange={(e) => update("date", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Data de Entrega</Label>
-                <Input
-                  type="date"
-                  value={form.deliveryDate}
-                  onChange={(e) => update("deliveryDate", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Identificação Caixa</Label>
-                <Input
-                  placeholder="___/___"
-                  value={form.identificacaoCaixa}
-                  onChange={(e) => update("identificacaoCaixa", e.target.value)}
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Client */}
-          <section className="bg-card rounded-xl border border-border p-6">
-            <SectionTitle icon={User} title="Dados do Cliente" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Nome do Contato *</Label>
-                <Input
-                  placeholder="João Silva"
-                  value={form.clientName}
-                  onChange={(e) => update("clientName", e.target.value)}
-                  className={errors.clientName ? "border-destructive" : ""}
-                />
-                {fieldError("clientName")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Empresa</Label>
-                <Input
-                  placeholder="Empresa LTDA"
-                  value={form.clientCompany}
-                  onChange={(e) => update("clientCompany", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Telefone</Label>
-                <Input
-                  placeholder="(11) 99999-9999"
-                  value={form.clientPhone}
-                  onChange={(e) => update("clientPhone", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">E-mail</Label>
-                <Input
-                  type="email"
-                  placeholder="contato@empresa.com"
-                  value={form.clientEmail}
-                  onChange={(e) => update("clientEmail", e.target.value)}
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Product */}
-          <section className="bg-card rounded-xl border border-border p-6">
-            <div className="flex items-center justify-between mb-4">
-              <SectionTitle icon={Package} title="Dados do Produto" />
-              <ProductPicker
-                value={{
-                  name: form.productName,
-                  sku: form.productSku,
-                  material: form.productMaterial,
-                  colors: form.productColors,
-                }}
-                onChange={(p) => {
-                  update("productName", p.name);
-                  update("productSku", p.sku);
-                  update("productMaterial", p.material);
-                  update("productColors", p.colors);
-                }}
-              />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Nome do Produto *</Label>
-                <Input
-                  value={form.productName}
-                  onChange={(e) => update("productName", e.target.value)}
-                  className={errors.productName ? "border-destructive" : ""}
-                />
-                {fieldError("productName")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">SKU</Label>
-                <Input
-                  value={form.productSku}
-                  onChange={(e) => update("productSku", e.target.value)}
-                  className="font-mono"
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Material</Label>
-                <Input
-                  placeholder="Plástico, Metal, Tecido..."
-                  value={form.productMaterial}
-                  onChange={(e) => update("productMaterial", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Cor do Produto</Label>
-                <Input
-                  placeholder="Branco, Preto, Azul..."
-                  value={form.productColors}
-                  onChange={(e) => update("productColors", e.target.value)}
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Print specs */}
-          <section className="bg-card rounded-xl border border-border p-6">
-            <SectionTitle icon={Palette} title="Especificações de Gravação" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Técnica de Gravação *</Label>
-                <Select value={form.technique} onValueChange={(v) => update("technique", v)}>
-                  <SelectTrigger className={errors.technique ? "border-destructive" : ""}>
-                    <SelectValue placeholder="Selecione..." />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {TECHNIQUES.map((t) => (
-                      <SelectItem key={t} value={t}>
-                        {t}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {fieldError("technique")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Detalhe da Gravação</Label>
-                <Input
-                  placeholder="Gravação Laser Escuro, Serigrafia 2 cores..."
-                  value={form.gravacaoDetalhe}
-                  onChange={(e) => update("gravacaoDetalhe", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Área de Gravação</Label>
-                <Input
-                  placeholder="Lado A, Frente, Tampa..."
-                  value={form.areaName}
-                  onChange={(e) => update("areaName", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Formato da Área</Label>
-                <Input
-                  placeholder="Retangular, Circular..."
-                  value={form.areaShape}
-                  onChange={(e) => update("areaShape", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Largura (cm)</Label>
-                <Input
-                  type="number"
-                  step="0.1"
-                  value={form.areaWidth}
-                  onChange={(e) => update("areaWidth", e.target.value)}
-                  className="font-mono"
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Altura (cm)</Label>
-                <Input
-                  type="number"
-                  step="0.1"
-                  value={form.areaHeight}
-                  onChange={(e) => update("areaHeight", e.target.value)}
-                  className="font-mono"
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Cores da Arte (Pantone)</Label>
-                <Input
-                  placeholder="Pantone 186C, Pantone 300C..."
-                  value={form.artColors}
-                  onChange={(e) => update("artColors", e.target.value)}
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Resolução (DPI)</Label>
-                <Input
-                  type="number"
-                  value={form.artDpi}
-                  onChange={(e) => update("artDpi", e.target.value)}
-                  className="font-mono"
-                />
-              </div>
-              <AssetVersionUpdateBanner
-                currentAssetId={form.artAssetId ?? null}
-                onUpdate={handleVersionUpdate}
-              />
-              <ArtUploadField
-                artFile={form.artFile}
-                artFileDataUrl={form.artFileDataUrl}
-                previewUrl={artPreviewUrl}
-                onUpload={handleArtUpload}
-                onRemove={removeArt}
-                uploading={uploading}
-                onPickFromDam={() => setDamPickerOpen(true)}
-              />
-            </div>
-          </section>
-
-          {/* Production */}
-          <section className="bg-card rounded-xl border border-border p-6">
-            <SectionTitle icon={Hash} title="Produção" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs text-muted-foreground">Quantidade (peças) *</Label>
-                <Input
-                  type="number"
-                  min="1"
-                  placeholder="500"
-                  value={form.quantity}
-                  onChange={(e) => update("quantity", e.target.value)}
-                  className={`font-mono ${errors.quantity ? "border-destructive" : ""}`}
-                />
-                {fieldError("quantity")}
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">Qtd. Compra</Label>
-                <Input
-                  type="number"
-                  min="1"
-                  placeholder="Igual à quantidade"
-                  value={form.qtdCompra}
-                  onChange={(e) => update("qtdCompra", e.target.value)}
-                  className="font-mono"
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-muted-foreground">
-                  Qtd. Liberada para Personalização
-                </Label>
-                <Input
-                  type="number"
-                  min="1"
-                  placeholder="Igual à quantidade"
-                  value={form.qtdLiberada}
-                  onChange={(e) => update("qtdLiberada", e.target.value)}
-                  className="font-mono"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-border">
-              <div className="flex items-center justify-between gap-3 bg-muted/30 rounded-lg px-4 py-3">
-                <Label className="text-xs text-muted-foreground">Material de Evento?</Label>
-                <Switch
-                  checked={form.materialEvento}
-                  onCheckedChange={(v) => update("materialEvento", v)}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3 bg-muted/30 rounded-lg px-4 py-3">
-                <Label className="text-xs text-muted-foreground">Aprovar 1ª Peça?</Label>
-                <Switch
-                  checked={form.aprovarPrimeiraPeca}
-                  onCheckedChange={(v) => update("aprovarPrimeiraPeca", v)}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3 bg-muted/30 rounded-lg px-4 py-3">
-                <Label className="text-xs text-muted-foreground">Faz Parte de Kit?</Label>
-                <Switch
-                  checked={form.fazParteKit}
-                  onCheckedChange={(v) => update("fazParteKit", v)}
-                />
-              </div>
-            </div>
-          </section>
-
-          {form.mockupImageUrl && (
+        <div className="max-w-4xl mx-auto p-6 space-y-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="space-y"
+          >
+            {/* OS Info */}
             <section className="bg-card rounded-xl border border-border p-6">
-              <SectionTitle icon={ImageIcon} title="Mockup Aprovado" />
-              <div className="rounded-lg overflow-hidden border border-border bg-muted/30">
-                <img
-                  src={form.mockupImageUrl}
-                  alt="Mockup aprovado"
-                  className="w-full max-h-80 object-contain"
+              <SectionTitle icon={FileText} title="Informações da OS" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <FormField id="os-n-da-os" label="Nº da OS">
+                  <Input
+                    id="os-n-da-os"
+                    value={form.osNumber}
+                    readOnly
+                    className="font-mono bg-muted/50"
+                  />
+                </FormField>
+                <FormField id="os-data-de-solicita-o" label="Data de solicitação">
+                  <Input
+                    id="os-data-de-solicita-o"
+                    type="date"
+                    value={form.date}
+                    onChange={(e) => update("date", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-data-de-entrega" label="Data de entrega">
+                  <Input
+                    id="os-data-de-entrega"
+                    type="date"
+                    value={form.deliveryDate}
+                    onChange={(e) => update("deliveryDate", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-identifica-o-caixa" label="Identificação Caixa">
+                  <Input
+                    id="os-identifica-o-caixa"
+                    placeholder="___/___"
+                    value={form.identificacaoCaixa}
+                    onChange={(e) => update("identificacaoCaixa", e.target.value)}
+                  />
+                </FormField>
+              </div>
+            </section>
+
+            {/* Client */}
+            <section className="bg-card rounded-xl border border-border p-6">
+              <SectionTitle icon={User} title="Dados do cliente" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  id="os-nome-do-contato"
+                  label="Nome do contato"
+                  required
+                  error={errors.clientName}
+                >
+                  <Input
+                    id="os-nome-do-contato"
+                    placeholder="Jo?o Silva"
+                    value={form.clientName}
+                    onChange={(e) => update("clientName", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-empresa" label="Empresa">
+                  <Input
+                    id="os-empresa"
+                    placeholder="Empresa LTDA"
+                    value={form.clientCompany}
+                    onChange={(e) => update("clientCompany", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-telefone" label="Telefone">
+                  <Input
+                    id="os-telefone"
+                    placeholder="(11) 99999-9999"
+                    value={form.clientPhone}
+                    onChange={(e) => update("clientPhone", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-e-mail" label="E-mail">
+                  <Input
+                    id="os-e-mail"
+                    type="email"
+                    placeholder="contato@empresa.com"
+                    value={form.clientEmail}
+                    onChange={(e) => update("clientEmail", e.target.value)}
+                  />
+                </FormField>
+              </div>
+            </section>
+
+            {/* Product */}
+            <section className="bg-card rounded-xl border border-border p-6">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <SectionTitle icon={Package} title="Dados do produto" />
+                <ProductPicker
+                  value={{
+                    name: form.productName,
+                    sku: form.productSku,
+                    material: form.productMaterial,
+                    colors: form.productColors,
+                  }}
+                  onChange={(p) => {
+                    update("productName", p.name);
+                    update("productSku", p.sku);
+                    update("productMaterial", p.material);
+                    update("productColors", p.colors);
+                  }}
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  id="os-nome-do-produto"
+                  label="Nome do produto"
+                  required
+                  error={errors.productName}
+                >
+                  <Input
+                    id="os-nome-do-produto"
+                    value={form.productName}
+                    onChange={(e) => update("productName", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-sku" label="SKU">
+                  <Input
+                    id="os-sku"
+                    value={form.productSku}
+                    onChange={(e) => update("productSku", e.target.value)}
+                    className="font-mono"
+                  />
+                </FormField>
+                <FormField id="os-material" label="Material">
+                  <Input
+                    id="os-material"
+                    placeholder="Plástico, Metal, Tecido…"
+                    value={form.productMaterial}
+                    onChange={(e) => update("productMaterial", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-cor-do-produto" label="Cor do produto">
+                  <Input
+                    id="os-cor-do-produto"
+                    placeholder="Branco, Preto, Azul…"
+                    value={form.productColors}
+                    onChange={(e) => update("productColors", e.target.value)}
+                  />
+                </FormField>
+              </div>
+            </section>
+
+            {/* Print specs */}
+            <section className="bg-card rounded-xl border border-border p-6">
+              <SectionTitle icon={Palette} title="Especificações de gravação" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  id="os-t-cnica-de-grava-o"
+                  label="Técnica de gravação"
+                  required
+                  error={errors.technique}
+                >
+                  <Select value={form.technique} onValueChange={(v) => update("technique", v)}>
+                    <SelectTrigger id="os-t-cnica-de-grava-o">
+                      <SelectValue placeholder="Selecione…" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {TECHNIQUES.map((t) => (
+                        <SelectItem key={t} value={t}>
+                          {t}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </FormField>
+                <FormField id="os-detalhe-da-grava-o" label="Detalhe da gravação">
+                  <Input
+                    id="os-detalhe-da-grava-o"
+                    placeholder="Gravação Laser Escuro, Serigrafia 2 cores…"
+                    value={form.gravacaoDetalhe}
+                    onChange={(e) => update("gravacaoDetalhe", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-rea-de-grava-o" label="Área de gravação">
+                  <Input
+                    id="os-rea-de-grava-o"
+                    placeholder="Lado A, Frente, Tampa…"
+                    value={form.areaName}
+                    onChange={(e) => update("areaName", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-formato-da-rea" label="Formato da Área">
+                  <Input
+                    id="os-formato-da-rea"
+                    placeholder="Retangular, Circular…"
+                    value={form.areaShape}
+                    onChange={(e) => update("areaShape", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-largura-cm" label="Largura (cm)">
+                  <Input
+                    id="os-largura-cm"
+                    type="number"
+                    step="0.1"
+                    value={form.areaWidth}
+                    onChange={(e) => update("areaWidth", e.target.value)}
+                    className="font-mono"
+                  />
+                </FormField>
+                <FormField id="os-altura-cm" label="Altura (cm)">
+                  <Input
+                    id="os-altura-cm"
+                    type="number"
+                    step="0.1"
+                    value={form.areaHeight}
+                    onChange={(e) => update("areaHeight", e.target.value)}
+                    className="font-mono"
+                  />
+                </FormField>
+                <FormField id="os-cores-da-arte-pantone" label="Cores da Arte (Pantone)">
+                  <Input
+                    id="os-cores-da-arte-pantone"
+                    placeholder="Pantone 186C, Pantone 300C…"
+                    value={form.artColors}
+                    onChange={(e) => update("artColors", e.target.value)}
+                  />
+                </FormField>
+                <FormField id="os-resolu-o-dpi" label="Resolução (DPI)">
+                  <Input
+                    id="os-resolu-o-dpi"
+                    type="number"
+                    value={form.artDpi}
+                    onChange={(e) => update("artDpi", e.target.value)}
+                    className="font-mono"
+                  />
+                </FormField>
+                <AssetVersionUpdateBanner
+                  currentAssetId={form.artAssetId ?? null}
+                  onUpdate={handleVersionUpdate}
+                />
+                <ArtUploadField
+                  artFile={form.artFile}
+                  artFileDataUrl={form.artFileDataUrl}
+                  previewUrl={artPreviewUrl}
+                  onUpload={handleArtUpload}
+                  onRemove={removeArt}
+                  uploading={uploading}
+                  onPickFromDam={() => setDamPickerOpen(true)}
                 />
               </div>
             </section>
-          )}
 
-          <section className="bg-card rounded-xl border border-border p-6">
-            <SectionTitle icon={MessageSquare} title="Observações Técnicas" />
-            <Textarea
-              placeholder="Informações adicionais sobre acabamento, embalagem, tratamento de cores, cuidados especiais..."
-              rows={4}
-              value={form.observations}
-              onChange={(e) => update("observations", e.target.value)}
-            />
-          </section>
+            {/* Production */}
+            <section className="bg-card rounded-xl border border-border p-6">
+              <SectionTitle icon={Hash} title="Produção" />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <FormField
+                  id="os-quantidade-pe-as"
+                  label="Quantidade (peças)"
+                  required
+                  error={errors.quantity}
+                >
+                  <Input
+                    id="os-quantidade-pe-as"
+                    type="number"
+                    min="1"
+                    placeholder="500"
+                    value={form.quantity}
+                    onChange={(e) => update("quantity", e.target.value)}
+                    className="font-mono"
+                  />
+                </FormField>
+                <FormField id="os-qtd-compra" label="Qtd. compra">
+                  <Input
+                    id="os-qtd-compra"
+                    type="number"
+                    min="1"
+                    placeholder="Igual à quantidade"
+                    value={form.qtdCompra}
+                    onChange={(e) => update("qtdCompra", e.target.value)}
+                    className="font-mono"
+                  />
+                </FormField>
+                <FormField
+                  id="os-qtd-liberada-para-personaliza-o"
+                  label="Qtd. liberada para personalização"
+                >
+                  <Input
+                    id="os-qtd-liberada-para-personaliza-o"
+                    type="number"
+                    min="1"
+                    placeholder="Igual à quantidade"
+                    value={form.qtdLiberada}
+                    onChange={(e) => update("qtdLiberada", e.target.value)}
+                    className="font-mono"
+                  />
+                </FormField>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-border">
+                <FormField id="os-material-de-evento" label="Material de Evento?">
+                  <Switch
+                    id="os-material-de-evento"
+                    checked={form.materialEvento}
+                    onCheckedChange={(v) => update("materialEvento", v)}
+                  />
+                </FormField>
+                <FormField id="os-aprovar-1-pe-a" label="Aprovar 1ª Peça?">
+                  <Switch
+                    id="os-aprovar-1-pe-a"
+                    checked={form.aprovarPrimeiraPeca}
+                    onCheckedChange={(v) => update("aprovarPrimeiraPeca", v)}
+                  />
+                </FormField>
+                <FormField id="os-faz-parte-de-kit" label="Faz Parte de Kit?">
+                  <Switch
+                    id="os-faz-parte-de-kit"
+                    checked={form.fazParteKit}
+                    onCheckedChange={(v) => update("fazParteKit", v)}
+                  />
+                </FormField>
+              </div>
+            </section>
 
-          {editId && <StatusHistoryPanel serviceOrderId={editId} />}
+            {form.mockupImageUrl && (
+              <section className="bg-card rounded-xl border border-border p-6">
+                <SectionTitle icon={ImageIcon} title="Mockup aprovado" />
+                <div className="rounded-lg overflow-hidden border border-border bg-muted/30">
+                  <img
+                    src={form.mockupImageUrl}
+                    alt="Mockup aprovado"
+                    className="w-full max-h-80 object-contain"
+                  />
+                </div>
+              </section>
+            )}
 
-          <div className="flex flex-col sm:flex-row gap-3 pb-10">
-            <Button size="lg" className="flex-1 gap-2" onClick={handleSave} disabled={saved}>
-              <CheckCircle2 className="w-4 h-4" />{" "}
-              {saved ? "OS Salva ✓" : "Salvar Ordem de Serviço"}
-            </Button>
-            <Button
-              size="lg"
-              variant="secondary"
-              className="flex-1 gap-2"
-              onClick={handlePreviewPdf}
-            >
-              <Eye className="w-4 h-4" /> Preview do PDF
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="flex-1 gap-2"
-              onClick={handleDownloadPdf}
-            >
-              <Download className="w-4 h-4" /> Preview + Baixar
-            </Button>
-          </div>
-        </motion.div>
+            <section className="bg-card rounded-xl border border-border p-6">
+              <SectionTitle icon={MessageSquare} title="Observações técnicas" />
+              <Textarea
+                id="os-observacoes"
+                aria-label="Observações"
+                placeholder="Informações adicionais sobre acabamento, embalagem, tratamento de cores, cuidados especiais…"
+                rows={4}
+                value={form.observations}
+                onChange={(e) => update("observations", e.target.value)}
+              />
+            </section>
+
+            {editId && <StatusHistoryPanel serviceOrderId={editId} />}
+
+            <div className="flex justify-end pb-6">
+              <Button className="gap-2" onClick={handleSave} disabled={saved}>
+                <CheckCircle2 className="w-4 h-4 shrink-0" /> {saved ? "Salvo" : "Salvar"}
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+
+        <PdfPreviewDialog
+          open={previewOpen}
+          onOpenChange={setPreviewOpen}
+          pdfBlob={previewBlob}
+          fileName={`${form.osNumber}.pdf`}
+        />
+        <AssetPicker
+          open={damPickerOpen}
+          onOpenChange={setDamPickerOpen}
+          defaultAssetType="art"
+          onSelect={handlePickFromDam}
+          title="Escolher arte da biblioteca"
+        />
       </div>
-
-      <PdfPreviewDialog
-        open={previewOpen}
-        onOpenChange={setPreviewOpen}
-        pdfBlob={previewBlob}
-        fileName={`${form.osNumber}.pdf`}
-      />
-      <AssetPicker
-        open={damPickerOpen}
-        onOpenChange={setDamPickerOpen}
-        defaultAssetType="art"
-        onSelect={handlePickFromDam}
-        title="Escolher arte da biblioteca"
-      />
-    </div>
+      {dialogoSaida}
+    </>
   );
 };
 

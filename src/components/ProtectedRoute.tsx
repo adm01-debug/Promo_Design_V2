@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/use-auth";
 import LoadingScreen from "./LoadingScreen";
 import { Navigate, useLocation } from "react-router-dom";
 import { ErrorLogger } from "@/lib/error-logger";
+import { Button } from "@/components/ui/button";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, loading, isMfaStrong } = useAuth();
@@ -19,7 +20,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     return () => clearTimeout(timer);
   }, [loading, location.pathname]);
 
-  if (loading && !isTimedOut) return <LoadingScreen />;
+  if (loading && !isTimedOut) return <LoadingScreen fullScreen />;
 
   if (!user && !loading) {
     return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname)}`} replace />;
@@ -28,16 +29,11 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   if (isTimedOut && !user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
-        <h2 className="text-xl font-bold mb-2">Erro de Autenticação</h2>
+        <h2 className="text-section font-semibold mb-2">Erro de Autenticação</h2>
         <p className="text-muted-foreground mb-4">
           Não foi possível verificar sua sessão. Por favor, tente novamente.
         </p>
-        <button
-          onClick={() => window.location.reload()}
-          className="px-4 py-2 bg-primary text-primary-foreground rounded-lg"
-        >
-          Recarregar Página
-        </button>
+        <Button onClick={() => window.location.reload()}>Recarregar página</Button>
       </div>
     );
   }

@@ -15,9 +15,14 @@ import MockupProductStep from "@/features/mockup/components/MockupProductStep";
 import MockupAreaStep from "@/features/mockup/components/MockupAreaStep";
 import MockupCanvas from "@/features/mockup/components/MockupCanvas";
 import MockupRightPanel from "@/features/mockup/components/MockupRightPanel";
+import { useUrlFilters } from "@/hooks/use-url-filters";
+
+const FILTRO_DE_BUSCA_MOCKUPNEW = { q: "" };
 
 const MockupNew = () => {
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_MOCKUPNEW);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [page, setPage] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState<DbProduct | null>(null);
   const [selectedArea, setSelectedArea] = useState<DbPrintAreaTechnique | null>(null);
@@ -25,7 +30,12 @@ const MockupNew = () => {
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [step, setStep] = useState<"product" | "area" | "canvas">("product");
 
-  const { data: productsData, isLoading: productsLoading } = useProducts({
+  const {
+    data: productsData,
+    isLoading: productsLoading,
+    isError: productsError,
+    refetch: refetchProducts,
+  } = useProducts({
     search,
     page,
     pageSize: 24,
@@ -87,7 +97,7 @@ const MockupNew = () => {
   }, [editor.restoreDraft]);
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <MockupTopBar
         step={step}
         setStep={setStep}
@@ -119,7 +129,11 @@ const MockupNew = () => {
               setPage={setPage}
               products={products}
               totalPages={totalPages}
+              total={productsData?.total ?? 0}
+              pageSize={24}
               productsLoading={productsLoading}
+              productsError={productsError}
+              onRetry={() => void refetchProducts()}
               selectedProductId={selectedProduct?.id || null}
               onSelect={(product) => {
                 setSelectedProduct(product);
@@ -145,9 +159,8 @@ const MockupNew = () => {
                 setSelectedArea(area);
                 setStep("canvas");
               }}
-              onSelectTemplate={(templateId, area) => {
+              onSelectTemplate={(templateId) => {
                 setSelectedTemplate(templateId);
-                setSelectedArea(area);
                 setStep("canvas");
               }}
               onManualArea={() => {
@@ -160,7 +173,7 @@ const MockupNew = () => {
                   is_curved: false,
                   shape: "rectangle",
                   location_code: "FRONTAL",
-                  location_name: "Área Manual",
+                  location_name: "Área manual",
                   location_order: 1,
                   gravacao_largura_max: selectedProduct.width_cm || 10,
                   gravacao_altura_max: selectedProduct.height_cm || 10,

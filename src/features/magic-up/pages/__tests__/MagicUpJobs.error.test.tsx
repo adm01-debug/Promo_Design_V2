@@ -17,6 +17,7 @@ vi.mock("@/features/magic-up", async () => {
       isLoading: false,
       isError: mockState.isError,
       error: mockState.error,
+      refetch: vi.fn(),
       styleLabels: {},
       enqueueBatch: { mutate: vi.fn(), isPending: false },
       cancelJob: { mutate: vi.fn(), isPending: false },
@@ -34,7 +35,7 @@ describe("MagicUpJobs - estado de erro", () => {
     );
     expect(screen.getByRole("alert")).toBeInTheDocument();
     expect(screen.getByText("Não foi possível carregar a fila")).toBeInTheDocument();
-    expect(screen.getByText("relation does not exist")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /tentar novamente/i })).toBeInTheDocument();
     expect(screen.queryByText("Nenhum job ainda")).not.toBeInTheDocument();
   });
 });

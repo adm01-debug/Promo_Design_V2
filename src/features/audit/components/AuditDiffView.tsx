@@ -41,7 +41,7 @@ function renderJson(value: unknown, highlight: Set<string>, onlyChanged: boolean
           key={k}
           className={cn(
             "px-2 py-1 rounded",
-            highlight.has(k) && "bg-amber-500/15 border border-amber-500/30",
+            highlight.has(k) && "bg-warning/15 border border-warning/30",
           )}
         >
           <span className="text-muted-foreground">{k}:</span>{" "}
@@ -78,8 +78,8 @@ export function AuditDiffView({
         </div>
       )}
       {showNew && (
-        <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3">
-          <div className="text-xs font-medium uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-2">
+        <div className="rounded-md border border-success/30 bg-success/5 p-3">
+          <div className="text-xs font-medium uppercase tracking-wide text-success mb-2">
             Depois
           </div>
           {renderJson(newValues, highlight, showOnlyChanged)}

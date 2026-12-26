@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, Tag as TagIcon, X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Check, Tag as TagIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -12,7 +11,9 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { FilterChip } from "@/components/FilterChip";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 interface TagFilterProps {
   availableTags: string[];
@@ -44,10 +45,10 @@ export function TagFilter({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button variant="outline" size="sm" className="h-9 gap-2">
-            <TagIcon className="w-3.5 h-3.5" />
+            <TagIcon className="w-4.5 h-4.5" />
             Tags{" "}
             {selected.length > 0 && (
-              <Badge variant="secondary" className="ml-1 px-1.5">
+              <Badge variant="secondary" className="ml-1 px-2">
                 {selected.length} · {mode === "all" ? "Todas" : "Qualquer"}
               </Badge>
             )}
@@ -73,7 +74,7 @@ export function TagFilter({
             </div>
           )}
           <Command>
-            <CommandInput placeholder="Buscar tag..." />
+            <CommandInput placeholder="Buscar tag…" />
             <CommandList>
               <CommandEmpty>Nenhuma tag encontrada.</CommandEmpty>
               <CommandGroup>
@@ -81,7 +82,7 @@ export function TagFilter({
                   const active = selected.includes(tag);
                   return (
                     <CommandItem key={tag} onSelect={() => toggle(tag)} className="cursor-pointer">
-                      <Check className={cn("w-4 h-4 mr-2", active ? "opacity-100" : "opacity-0")} />
+                      <Check className={cn("w-4 h-4 ", active ? "opacity-100" : "opacity-0")} />
                       <span className="truncate">{tag}</span>
                     </CommandItem>
                   );
@@ -92,20 +93,12 @@ export function TagFilter({
         </PopoverContent>
       </Popover>
       {selected.map((tag) => (
-        <Badge key={tag} variant="secondary" className="gap-1 pr-1">
+        <FilterChip key={tag} onRemove={() => toggle(tag)} removeLabel={`Remover ${tag}`}>
           {tag}
-          <button
-            type="button"
-            onClick={() => toggle(tag)}
-            className="rounded hover:bg-background/50 p-0.5"
-            aria-label={`Remover ${tag}`}
-          >
-            <X className="w-3 h-3" />
-          </button>
-        </Badge>
+        </FilterChip>
       ))}
       {selected.length > 0 && (
-        <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => onChange([])}>
+        <Button variant="ghost" size="xs" onClick={() => onChange([])}>
           Limpar
         </Button>
       )}

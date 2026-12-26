@@ -434,7 +434,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
           quality,
         );
       } catch {
-        toast.error("Erro ao exportar");
+        toast.error("Não foi possível exportar. Tente novamente.");
       } finally {
         setIsExporting(false);
       }
@@ -537,7 +537,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
           toast.success(asTemplate ? "Mockup salvo como template!" : "Rascunho salvo na nuvem!");
         }
       } catch {
-        if (!silent) toast.error("Erro ao salvar rascunho.");
+        if (!silent) toast.error("Não foi possível salvar o rascunho. Tente novamente.");
       }
     },
     [

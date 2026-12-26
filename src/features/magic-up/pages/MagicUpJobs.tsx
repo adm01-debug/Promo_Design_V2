@@ -1,8 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { format } from "date-fns";
 import {
   ListTodo,
-  Loader2,
   CheckCircle2,
   XCircle,
   Clock,
@@ -10,13 +9,22 @@ import {
   RotateCcw,
   Layers,
   ImageIcon,
-  AlertTriangle,
+  Loader2,
+  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
+import { FilterChip } from "@/components/FilterChip";
+import { StatCard } from "@/components/StatCard";
 import { useMagicUpJobs, type MagicUpJob } from "@/features/magic-up";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PageTitle } from "../../../components/PageHeader";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 type StatusFilter = "all" | MagicUpJob["status"];
+
+const FILTROS_DE_JOBS = { situacao: "all" };
 
 const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
   { value: "all", label: "Todos" },
@@ -34,22 +42,22 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
   > = {
     queued: {
       label: "Na fila",
-      className: "bg-amber-500/10 text-amber-500 border-amber-500/30",
+      className: "bg-warning/10 text-warning border-warning/30",
       Icon: Clock,
     },
     processing: {
       label: "Processando",
-      className: "bg-blue-500/10 text-blue-500 border-blue-500/30",
+      className: "bg-info/10 text-info border-info/30",
       Icon: Loader2,
     },
     done: {
       label: "Concluído",
-      className: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
+      className: "bg-success/10 text-success border-success/30",
       Icon: CheckCircle2,
     },
     failed: {
       label: "Falhou",
-      className: "bg-red-500/10 text-red-500 border-red-500/30",
+      className: "bg-destructive/10 text-destructive border-destructive/30",
       Icon: XCircle,
     },
     cancelled: {
@@ -61,9 +69,9 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
   const { label, className, Icon } = config[status];
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-caption font-medium ${className}`}
+      className={`inline-flex items-center gap-1 px-2 .5 rounded-full border font-medium ${className}`}
     >
-      <Icon className={`w-3 h-3 ${status === "processing" ? "animate-spin" : ""}`} />
+      <Icon className={`w-4 h-4 ${status === "processing" ? "animate-spin" : ""}`} />
       {label}
     </span>
   );
@@ -72,8 +80,10 @@ function StatusBadge({ status }: { status: MagicUpJob["status"] }) {
 const isFinal = (job: MagicUpJob) => ["done", "failed", "cancelled"].includes(job.status);
 
 const MagicUpJobs = () => {
-  const { jobs, isLoading, isError, error, styleLabels, cancelJob } = useMagicUpJobs();
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const { jobs, isLoading, isError, refetch, styleLabels, cancelJob } = useMagicUpJobs();
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_JOBS);
+  const statusFilter = (filtros.situacao || "all") as StatusFilter;
+  const setStatusFilter = (v: StatusFilter) => mudarFiltros({ situacao: v });
 
   const counts = useMemo(() => {
     const c: Record<MagicUpJob["status"], number> = {
@@ -93,52 +103,40 @@ const MagicUpJobs = () => {
   );
 
   return (
-    <div className="h-screen flex flex-col">
-      <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 shrink-0">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
+      <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-2">
           <ListTodo className="w-4 h-4 text-primary" />
-          <h1 className="text-sm font-display font-semibold text-foreground">
-            Fila de Jobs — Magic Up
-          </h1>
-          <span className="text-caption font-mono text-muted-foreground bg-surface-2 px-2 py-0.5 rounded">
-            {filtered.length} de {jobs.length}
+          <PageTitle>Fila de Jobs</PageTitle>
+          <span className="text-muted-foreground bg-surface-2 px-2 .5 rounded">
+            {isError ? "—" : `${filtered.length} de ${jobs.length}`}
           </span>
         </div>
       </div>
 
       {/* Resumo + filtros */}
       <div className="px-4 py-3 border-b border-border">
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3">
+        <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
           {(Object.keys(counts) as MagicUpJob["status"][]).map((s) => (
-            <button
+            <StatCard
               key={s}
+              inline
+              value={isError ? "—" : counts[s]}
+              label={STATUS_FILTERS.find((f) => f.value === s)?.label ?? s}
+              active={statusFilter === s}
               onClick={() => setStatusFilter(statusFilter === s ? "all" : s)}
-              className={`rounded-lg border p-2 text-left transition-colors ${
-                statusFilter === s
-                  ? "border-primary bg-primary/5"
-                  : "border-border bg-card hover:border-primary/30"
-              }`}
-            >
-              <p className="text-base font-bold text-foreground">{counts[s]}</p>
-              <p className="text-caption text-muted-foreground">
-                {STATUS_FILTERS.find((f) => f.value === s)?.label}
-              </p>
-            </button>
+            />
           ))}
         </div>
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="flex gap-2 flex-wrap">
           {STATUS_FILTERS.map((f) => (
-            <button
+            <FilterChip
               key={f.value}
+              active={statusFilter === f.value}
               onClick={() => setStatusFilter(f.value)}
-              className={`px-3 py-1 rounded-full text-xs transition-colors ${
-                statusFilter === f.value
-                  ? "bg-primary/20 text-primary"
-                  : "bg-surface-2 text-muted-foreground hover:text-foreground"
-              }`}
             >
               {f.label}
-            </button>
+            </FilterChip>
           ))}
         </div>
       </div>
@@ -146,26 +144,23 @@ const MagicUpJobs = () => {
       {/* Lista */}
       <div className="flex-1 overflow-auto p-4">
         {isLoading && jobs.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-muted-foreground text-sm">
-            <Loader2 className="w-4 h-4 animate-spin mr-2" /> Carregando jobs...
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4" role="status" aria-busy="true">
+            <span className="sr-only">Carregando</span>
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-28 rounded-lg" />
+            ))}
           </div>
         ) : isError ? (
-          <div className="h-full flex items-center justify-center">
-            <div className="text-center text-muted-foreground" role="alert">
-              <AlertTriangle className="w-8 h-8 mx-auto mb-2 text-destructive opacity-70" />
-              <p className="text-sm font-display font-semibold text-foreground mb-1">
-                Não foi possível carregar a fila
-              </p>
-              <p className="text-xs">
-                {error instanceof Error ? error.message : "Tente novamente em instantes."}
-              </p>
-            </div>
-          </div>
+          <ErrorState
+            size="page"
+            title="Não foi possível carregar a fila"
+            onRetry={() => void refetch()}
+          />
         ) : filtered.length === 0 ? (
           jobs.length === 0 ? (
             <EmptyState
               icon={Layers}
-              title="Nenhum job ainda"
+              title="Nenhuma geração na fila"
               description={'Use "Gerar" ou "Gerar lote" no gerador para criar jobs em lote.'}
               actionLabel="Gerar imagem"
               actionPath="/magicup/generate"
@@ -173,24 +168,39 @@ const MagicUpJobs = () => {
           ) : (
             <EmptyState
               icon={Layers}
-              title="Nenhum job neste filtro"
+              title="Nenhuma geração neste filtro"
               actionLabel="Limpar filtros"
               onAction={() => setStatusFilter("all")}
             />
           )
         ) : (
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
             {filtered.map((job) => (
-              <div key={job.id} className="rounded-xl border border-border bg-card p-3 flex gap-3">
+              <div
+                key={job.id}
+                className="rounded-lg border border-border bg-card p-4 flex gap-4 min-w-0"
+              >
                 <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-2 border border-border flex items-center justify-center">
                   {job.result_image_url && job.result_image_url !== "/placeholder.svg" ? (
-                    <img
-                      src={job.result_image_url}
-                      alt={`Resultado ${job.style}`}
-                      className="w-full h-full object-cover"
-                    />
+                    <a
+                      href={job.result_image_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Abrir a imagem pronta do estilo ${styleLabels[job.style] ?? job.style}`}
+                      className="relative block w-full h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <img
+                        src={job.result_image_url}
+                        alt={`Imagem pronta do estilo ${styleLabels[job.style] ?? job.style}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
+                        <ExternalLink className="w-4 h-4" aria-hidden />
+                      </span>
+                    </a>
                   ) : (
-                    <ImageIcon className="w-6 h-6 text-muted-foreground/50" />
+                    <ImageIcon className="w-6 h-6 text-muted-foreground" aria-hidden />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -200,33 +210,33 @@ const MagicUpJobs = () => {
                       <span className="text-xs font-semibold text-foreground">
                         {styleLabels[job.style] ?? job.style}
                       </span>
-                      {isFinal(job) && job.completed_at && (
-                        <span className="text-caption text-muted-foreground">
-                          {format(new Date(job.completed_at), "dd/MM/yyyy HH:mm")}
-                        </span>
-                      )}
+                      <span className="text-xs text-muted-foreground">
+                        {isFinal(job) && job.completed_at
+                          ? format(new Date(job.completed_at), "dd/MM/yyyy HH:mm")
+                          : `Pedido em ${format(new Date(job.created_at), "dd/MM/yyyy HH:mm")}`}
+                      </span>
                     </div>
                     {!isFinal(job) && (
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7 text-xs text-muted-foreground shrink-0"
+                        size="xs"
+                        className="text-muted-foreground shrink-0"
                         disabled={cancelJob.isPending}
                         onClick={() => cancelJob.mutate(job.id)}
                       >
-                        <XCircle className="w-3.5 h-3.5" /> Cancelar
+                        <XCircle className="w-4.5 h-4.5" /> Cancelar
                       </Button>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{job.prompt}</p>
                   {(job.product_name || job.product_sku) && (
-                    <p className="text-caption leading-[18px] text-muted-foreground/70 mt-0.5">
+                    <p className="text-caption leading-[18px] text-muted-foreground mt-0.5">
                       {[job.product_name, job.product_sku].filter(Boolean).join(" · ")}
                     </p>
                   )}
                   {job.error_message && (
-                    <p className="text-caption leading-[18px] text-red-500 mt-1 flex items-center gap-1">
-                      <AlertCircle className="w-3 h-3 shrink-0" />
+                    <p className="text-caption leading-[18px] text-destructive mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-4 h-4 shrink-0" />
                       {job.error_message}
                     </p>
                   )}

@@ -27,7 +27,11 @@ export function PreviewThumbStrip({
   useEffect(() => {
     const el = itemRefs.current[activeIndex];
     if (el && containerRef.current) {
-      el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      el.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
     }
   }, [activeIndex]);
 
@@ -55,7 +59,7 @@ export function PreviewThumbStrip({
             ref={(el) => (itemRefs.current[i] = el)}
             onClick={handleClick}
             className={cn(
-              "relative shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition-all",
+              "relative shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity]",
               isSelected
                 ? "border-primary ring-2 ring-primary/40"
                 : isActive
@@ -78,7 +82,7 @@ export function PreviewThumbStrip({
                 )}
                 aria-hidden="true"
               >
-                {isSelected && <Check className="w-3 h-3" />}
+                {isSelected && <Check className="w-4 h-4 shrink-0" />}
               </span>
             )}
           </button>

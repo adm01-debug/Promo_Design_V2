@@ -13,3 +13,6 @@ supabase/functions/eventos-despachante
 # Checagem da copia do kit promo-tarefas: vem pronta do kit, nao se formata aqui.
 scripts/check-promo-tarefas.mjs
 scripts/check-migrations.mjs
+
+# Cache da ferramenta impeccable (gerado em tempo de execucao).
+.impeccable

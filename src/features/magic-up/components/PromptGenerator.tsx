@@ -3,37 +3,37 @@ import { Wand2, Target, MessageSquare, Users, CalendarDays } from "lucide-react"
 import { Button } from "@/components/ui/button";
 
 const OBJECTIVES = [
-  { id: "awareness", label: "Reconhecimento", emoji: "📢" },
-  { id: "conversion", label: "Conversão", emoji: "🎯" },
-  { id: "engagement", label: "Engajamento", emoji: "💬" },
-  { id: "branding", label: "Branding", emoji: "✨" },
+  { id: "awareness", label: "Reconhecimento" },
+  { id: "conversion", label: "Conversão" },
+  { id: "engagement", label: "Engajamento" },
+  { id: "branding", label: "Branding" },
 ];
 
 const TONES = [
-  { id: "professional", label: "Profissional", emoji: "💼" },
-  { id: "playful", label: "Descontraído", emoji: "🎉" },
-  { id: "luxurious", label: "Luxuoso", emoji: "👑" },
-  { id: "minimalist", label: "Minimalista", emoji: "◻️" },
-  { id: "bold", label: "Impactante", emoji: "⚡" },
-  { id: "warm", label: "Acolhedor", emoji: "☀️" },
+  { id: "professional", label: "Profissional" },
+  { id: "playful", label: "Descontraído" },
+  { id: "luxurious", label: "Luxuoso" },
+  { id: "minimalist", label: "Minimalista" },
+  { id: "bold", label: "Impactante" },
+  { id: "warm", label: "Acolhedor" },
 ];
 
 const AUDIENCES = [
-  { id: "corporate", label: "Corporativo", emoji: "🏢" },
-  { id: "young", label: "Jovem", emoji: "🎓" },
-  { id: "premium", label: "Premium", emoji: "💎" },
-  { id: "general", label: "Público Geral", emoji: "👥" },
+  { id: "corporate", label: "Corporativo" },
+  { id: "young", label: "Jovem" },
+  { id: "premium", label: "Premium" },
+  { id: "general", label: "Público Geral" },
 ];
 
 const SEASONS = [
-  { id: "none", label: "Atemporal", emoji: "♾️" },
-  { id: "christmas", label: "Natal", emoji: "🎄" },
-  { id: "easter", label: "Páscoa", emoji: "🐣" },
-  { id: "mothers", label: "Dia das Mães", emoji: "💐" },
-  { id: "fathers", label: "Dia dos Pais", emoji: "👔" },
-  { id: "valentines", label: "Namorados", emoji: "❤️" },
-  { id: "blackfriday", label: "Black Friday", emoji: "🏷️" },
-  { id: "summer", label: "Verão", emoji: "🌊" },
+  { id: "none", label: "Atemporal" },
+  { id: "christmas", label: "Natal" },
+  { id: "easter", label: "Páscoa" },
+  { id: "mothers", label: "Dia das Mães" },
+  { id: "fathers", label: "Dia dos Pais" },
+  { id: "valentines", label: "Namorados" },
+  { id: "blackfriday", label: "Black Friday" },
+  { id: "summer", label: "Verão" },
 ];
 
 interface Props {
@@ -85,25 +85,28 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
     <div className="space-y-4">
       {axes.map((axis) => (
         <div key={axis.label}>
-          <div className="flex items-center gap-1.5 mb-2">
-            <axis.icon className="w-3.5 h-3.5 text-primary" />
-            <h4 className="text-caption font-mono text-muted-foreground uppercase tracking-wider">
+          <div className="flex items-center gap-2 mb-2">
+            <axis.icon className="w-4.5 h-4.5 text-primary" />
+            <h4 className="text-caption text-muted-foreground uppercase tracking-wider">
               {axis.label}
             </h4>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {axis.options.map((opt) => (
-              <button
+              <Button
                 key={opt.id}
+                variant="outline"
+                size="xs"
                 onClick={() => axis.onChange(opt.id)}
-                className={`px-2.5 py-1.5 rounded-md text-xs transition-all ${
+                aria-pressed={axis.value === opt.id}
+                className={`bg-surface-2 ${
                   axis.value === opt.id
-                    ? "bg-primary/20 text-primary border border-primary/40"
-                    : "bg-surface-2 text-muted-foreground border border-border hover:text-foreground hover:border-primary/30"
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {opt.emoji} {opt.label}
-              </button>
+                {opt.label}
+              </Button>
             ))}
           </div>
         </div>
@@ -111,20 +114,20 @@ const PromptGenerator = ({ onGenerate, productName }: Props) => {
 
       {/* Preview */}
       <div className="mt-3">
-        <h4 className="text-caption font-mono text-muted-foreground uppercase tracking-wider mb-1.5">
+        <h4 className="text-caption text-muted-foreground uppercase tracking-wider mb-2">
           Prompt Gerado
         </h4>
-        <p className="text-caption leading-[18px] text-muted-foreground font-mono bg-surface-2 rounded-lg p-2.5 border border-border">
+        <p className="text-caption leading-[18px] text-muted-foreground bg-surface-2 rounded-lg p-2 border border-border">
           {generatedPrompt}
         </p>
       </div>
 
       <Button
         size="sm"
-        className="w-full gap-1.5 text-xs bg-gradient-primary text-primary-foreground"
+        className="w-full gap-2 text-xs"
         onClick={() => onGenerate(generatedPrompt)}
       >
-        <Wand2 className="w-3.5 h-3.5" /> Usar este Prompt
+        <Wand2 className="w-4.5 h-4.5" /> Usar este Prompt
       </Button>
     </div>
   );

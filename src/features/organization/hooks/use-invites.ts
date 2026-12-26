@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import type { AppRole } from "@/hooks/use-organization";
 import { toast } from "sonner";
 import { ErrorLogger } from "@/lib/error-logger";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface OrganizationInvite {
   id: string;
@@ -83,8 +84,8 @@ export function useOrganizationInvites(organizationId: string | null) {
       qc.invalidateQueries({ queryKey });
       toast.success("Convite enviado com sucesso!");
     },
-    onError: (error: Error) => {
-      toast.error(error.message);
+    onError: (err) => {
+      toast.error(mensagemErro(err, "enviar o convite"));
     },
   });
 

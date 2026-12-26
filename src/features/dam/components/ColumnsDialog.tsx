@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { plural } from "@/lib/plural";
 import {
   Dialog,
   DialogContent,
@@ -86,11 +87,12 @@ export function ColumnsDialog<Id extends string>({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle className="text-base">{title}</DialogTitle>
           <DialogDescription className="text-xs">
-            {description ?? "Selecione quais colunas incluir no arquivo."} {assetCount} asset(s)
+            {description ?? "Selecione quais colunas incluir no arquivo."}{" "}
+            {plural(assetCount, "arquivo", "arquivos")}
             serão exportados.
           </DialogDescription>
         </DialogHeader>
@@ -98,8 +100,8 @@ export function ColumnsDialog<Id extends string>({
         <div className="flex items-center gap-2 -mt-2">
           <Button
             variant="ghost"
-            size="sm"
-            className="h-7 text-xs"
+            size="xs"
+
             onClick={selectAll}
             disabled={allChecked}
           >
@@ -107,17 +109,17 @@ export function ColumnsDialog<Id extends string>({
           </Button>
           <Button
             variant="ghost"
-            size="sm"
-            className="h-7 text-xs"
+            size="xs"
+
             onClick={selectNone}
             disabled={noneChecked}
           >
             Limpar
           </Button>
-          <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={selectDefault}>
+          <Button variant="ghost" size="xs" onClick={selectDefault}>
             Padrão
           </Button>
-          <span className="ml-auto text-[11px] text-muted-foreground tabular-nums">
+          <span className="ml-auto text-caption text-muted-foreground tabular-nums">
             {selected.size}/{allIds.length}
           </span>
         </div>

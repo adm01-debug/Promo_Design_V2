@@ -1,3 +1,4 @@
+import { ASSET_TYPE_LABEL } from "@/features/dam/lib/dam-constants";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,16 +14,18 @@ import {
   PinOff,
   Sparkles,
   ImageIcon,
-  Loader2,
   GitCompare,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { formatBytes } from "@/lib/format";
 import { ptBR } from "date-fns/locale";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { AssetThumbnail } from "./AssetThumbnail";
 import { getAssetSignedUrl, useLatestAssetVersion, type Asset } from "../hooks/use-assets";
 import type { Client } from "@/features/clients/hooks/use-clients";
+import { FilterChip } from "@/components/FilterChip";
 import { QuickVersionCompareDialog } from "./QuickVersionCompareDialog";
+import { Spinner } from "@/components/ui/spinner";
 
 interface QuickPreviewPanelProps {
   asset: Asset | null;
@@ -34,13 +37,6 @@ interface QuickPreviewPanelProps {
   onApplyTag?: (tag: string) => void;
   /** Active sort label (e.g. "Maior arquivo"), shown as context in the panel header. */
   sortLabel?: string;
-}
-
-function formatBytes(bytes: number | null | undefined): string {
-  if (!bytes || bytes <= 0) return "—";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
 function PanelBody({
@@ -84,15 +80,15 @@ function PanelBody({
   if (!asset) {
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 text-muted-foreground gap-2">
-        <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center">
-          <ImageIcon className="w-7 h-7" />
+        <div className="w-14 h-14 rounded-lg bg-muted flex items-center justify-center">
+          <ImageIcon className="w-8 h-8" />
         </div>
         <p className="text-sm font-medium">Prévia rápida</p>
         <p className="text-xs max-w-[220px]">
           Passe o mouse sobre um asset ou clique para fixar e ver os detalhes aqui.
         </p>
         {sortLabel && (
-          <p className="text-caption uppercase tracking-wide text-muted-foreground/70 mt-1">
+          <p className="text-caption uppercase tracking-wide text-muted-foreground mt-1">
             Ordenação: {sortLabel}
           </p>
         )}
@@ -109,9 +105,9 @@ function PanelBody({
     if (!url) return;
     try {
       await navigator.clipboard.writeText(url);
-      toast({ title: "Link copiado", description: "URL temporária válida por 1 hora." });
+      toast.success("Link copiado", { description: "URL temporária válida por 1 hora." });
     } catch {
-      toast({ title: "Não foi possível copiar", variant: "destructive" });
+      toast.error("Não foi possível copiar");
     }
   };
 
@@ -130,9 +126,9 @@ function PanelBody({
     <div className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="secondary" className="capitalize">
-              {asset.asset_type}
+              {ASSET_TYPE_LABEL[asset.asset_type] ?? asset.asset_type}
             </Badge>
             {asset.version > 1 && <Badge variant="outline">v{asset.version}</Badge>}
             {sortLabel && (
@@ -150,29 +146,29 @@ function PanelBody({
                 className="gap-1 text-muted-foreground"
                 aria-label="Verificando versão"
               >
-                <Loader2 className="w-3 h-3 animate-spin" />
+                <Spinner size="sm" />
                 Verificando…
               </Badge>
             )}
             {!versionLoading && hasUpdate && (
               <Badge className="gap-1 bg-primary/15 text-primary hover:bg-primary/15 border-primary/30">
-                <Sparkles className="w-3 h-3" /> Nova versão
+                <Sparkles className="w-4 h-4 shrink-0" /> Nova versão
               </Badge>
             )}
           </div>
-          <h3 className="font-semibold text-sm mt-1.5 truncate" title={asset.name}>
+          <h3 className="font-semibold text-section mt-2 truncate" title={asset.name}>
             {asset.name}
           </h3>
         </div>
         <Button
           variant={pinned ? "default" : "outline"}
-          size="icon"
+          size="icon-sm"
           onClick={onTogglePin}
           aria-label={pinned ? "Desafixar" : "Fixar"}
           title={pinned ? "Desafixar" : "Fixar"}
-          className="h-8 w-8 shrink-0"
+          className="shrink-0"
         >
-          {pinned ? <PinOff className="w-3.5 h-3.5" /> : <Pin className="w-3.5 h-3.5" />}
+          {pinned ? <PinOff className="w-4.5 h-4.5" /> : <Pin className="w-4.5 h-4.5" />}
         </Button>
       </div>
 
@@ -183,7 +179,7 @@ function PanelBody({
 
       <Separator />
 
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-xs">
         <dt className="text-muted-foreground">Cliente</dt>
         <dd className="text-right truncate">{clientName ?? "—"}</dd>
         <dt className="text-muted-foreground">Tamanho</dt>
@@ -207,7 +203,7 @@ function PanelBody({
         <dt className="text-muted-foreground">Versão atual</dt>
         <dd className="text-right">
           {versionLoading ? (
-            <Skeleton className="inline-block h-3 w-10 align-middle" />
+            <Skeleton className="inline-block h-4 w-10 align-middle" />
           ) : (
             `v${latestQuery.data?.latest?.version ?? asset.version}`
           )}
@@ -220,30 +216,26 @@ function PanelBody({
           <div className="flex flex-wrap gap-1">
             {visibleTags.map((t) =>
               onApplyTag ? (
-                <button
+                <FilterChip
                   key={t}
-                  type="button"
                   onClick={() => {
                     onApplyTag(t);
-                    toast({
-                      title: "Filtro aplicado",
+                    toast.success("Filtro aplicado", {
                       description: `Tag "${t}" adicionada aos filtros.`,
                     });
                   }}
-                  className="text-caption px-1.5 py-0 inline-flex items-center rounded-md border border-border bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
                   title={`Filtrar por tag "${t}"`}
-                  aria-label={`Filtrar biblioteca pela tag ${t}`}
                 >
                   {t}
-                </button>
+                </FilterChip>
               ) : (
-                <Badge key={t} variant="outline" className="text-caption px-1.5 py-0">
+                <Badge key={t} variant="outline" className="px-2 ">
                   {t}
                 </Badge>
               ),
             )}
             {moreTags > 0 && (
-              <Badge variant="outline" className="text-caption px-1.5 py-0">
+              <Badge variant="outline" className="px-2 ">
                 +{moreTags}
               </Badge>
             )}
@@ -252,7 +244,7 @@ function PanelBody({
       )}
 
       {asset.dominant_colors.length > 0 && (
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           {asset.dominant_colors.slice(0, 4).map((c, i) => (
             <div
               key={i}
@@ -266,9 +258,9 @@ function PanelBody({
 
       <Separator />
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <Button size="sm" onClick={onOpenDetails} className="w-full">
-          <ExternalLink className="w-3.5 h-3.5 mr-2" /> Abrir detalhes
+          <ExternalLink className="w-4.5 h-4.5 " /> Abrir detalhes
         </Button>
         <Button
           size="sm"
@@ -278,9 +270,9 @@ function PanelBody({
           disabled={!canCompare}
           title={canCompare ? "Comparar com versão anterior" : "Nenhuma versão anterior disponível"}
         >
-          <GitCompare className="w-3.5 h-3.5 mr-2" /> Comparar versões
+          <GitCompare className="w-4.5 h-4.5 " /> Comparar versões
         </Button>
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           <Button
             size="sm"
             variant="outline"
@@ -288,7 +280,7 @@ function PanelBody({
             onClick={handleCopy}
             disabled={!url}
           >
-            <Copy className="w-3.5 h-3.5 mr-1.5" /> Copiar URL
+            <Copy className="w-4.5 h-4.5 " /> Copiar URL
           </Button>
           <Button
             size="sm"
@@ -297,7 +289,7 @@ function PanelBody({
             onClick={handleDownload}
             disabled={!url}
           >
-            <Download className="w-3.5 h-3.5 mr-1.5" /> Baixar
+            <Download className="w-4.5 h-4.5 " /> Baixar
           </Button>
         </div>
       </div>

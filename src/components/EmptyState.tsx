@@ -60,7 +60,6 @@ const EmptyState = ({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
       className={cn(
         "flex flex-col items-center justify-center px-4 text-center",
         size === "compact" ? "py-8" : "py-16",
@@ -71,9 +70,7 @@ const EmptyState = ({
       <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-muted">
         <Icon className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
       </div>
-      <h3 className="max-w-full break-words font-body text-base font-semibold text-foreground">
-        {title}
-      </h3>
+      <h2 className="max-w-full break-words text-section font-semibold text-foreground">{title}</h2>
       {description && (
         <p className="mt-1 max-w-prose text-sm text-muted-foreground">{description}</p>
       )}

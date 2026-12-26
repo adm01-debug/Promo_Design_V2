@@ -5,7 +5,7 @@ import {
   Upload,
   GripVertical,
   Grid3X3,
-  Maximize,
+  Crosshair,
   FlipHorizontal,
   FlipVertical,
   RotateCw,
@@ -17,9 +17,9 @@ import {
   Trash2,
   Square,
   Share2,
-  Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { ErrorLogger } from "@/lib/error-logger";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
@@ -95,7 +95,8 @@ const VIRTUAL_CANVAS_SIZE = 800;
 const MockupEditor = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { saveDraft, isSaving } = useMockupDrafts();
+  const { saveDraft } = useMockupDrafts();
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const isMobile = useIsMobile();
 
   const draftId = searchParams.get("id") || searchParams.get("edit");
@@ -210,7 +211,7 @@ const MockupEditor = () => {
         if (state.selectedClientId !== undefined) setSelectedClientId(state.selectedClientId);
 
         draftLoadedRef.current = true;
-        toast.success("Rascunho carregado");
+        toast.success("Rascunho carregado", { position: "bottom-left", duration: 2000 });
       }
     }
     // Callbacks abaixo são omitidas propositalmente: são estáveis do hook e
@@ -362,27 +363,80 @@ const MockupEditor = () => {
     },
     [handleLogoUpload],
   );
+  const resizeStart = useRef<{ clientX: number; escala: number } | null>(null);
+  const handleResizeStart = (e: React.MouseEvent | React.PointerEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    resizeStart.current = { clientX: e.clientX, escala: currentPlacement.scale };
+  };
+  const handleResizeMove = (e: React.MouseEvent | React.PointerEvent) => {
+    const inicio = resizeStart.current;
+    if (!inicio) return;
+    e.stopPropagation();
+    const escala = Math.max(0.1, Math.min(1.5, inicio.escala + (e.clientX - inicio.clientX) / 240));
+    updatePlacement({ scale: escala });
+  };
+  const handleResizeEnd = () => {
+    if (!resizeStart.current) return;
+    resizeStart.current = null;
+    updatePlacement({ scale: currentPlacement.scale });
+  };
+  const handleResizeKeyDown = (e: React.KeyboardEvent) => {
+    const passo = e.shiftKey ? 0.1 : 0.02;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      e.stopPropagation();
+      updatePlacement({ scale: Math.min(1.5, currentPlacement.scale + passo) });
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      e.stopPropagation();
+      updatePlacement({ scale: Math.max(0.1, currentPlacement.scale - passo) });
+    }
+  };
+
   const handleLogoMouseDown = (e: React.MouseEvent) => {
     e.stopPropagation();
+    iniciarArraste(e.clientX, e.clientY);
+  };
+
+  /** Mesma lógica do mouse, usada também pelo toque (dedo não tem `clientX` de MouseEvent). */
+  const iniciarArraste = (clientX: number, clientY: number) => {
     setIsDragging(true);
     const scaleFactor = displayScale * (zoom / 100);
     setDragStart({
-      x: e.clientX / scaleFactor - currentPlacement.x,
-      y: e.clientY / scaleFactor - currentPlacement.y,
+      x: clientX / scaleFactor - currentPlacement.x,
+      y: clientY / scaleFactor - currentPlacement.y,
     });
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const moverArraste = (clientX: number, clientY: number) => {
     if (!isDragging) return;
     const scaleFactor = displayScale * (zoom / 100);
-    let newX = e.clientX / scaleFactor - dragStart.x;
-    let newY = e.clientY / scaleFactor - dragStart.y;
+    let newX = clientX / scaleFactor - dragStart.x;
+    let newY = clientY / scaleFactor - dragStart.y;
 
     // Snap to center logic (threshold of 5px)
     if (Math.abs(newX - 0) < 5) newX = 0; // Relative to area origin
     if (Math.abs(newY - 0) < 5) newY = 0;
 
     updatePlacement({ x: newX, y: newY });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => moverArraste(e.clientX, e.clientY);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const toque = e.touches[0];
+    if (!toque) return;
+    e.stopPropagation();
+    iniciarArraste(toque.clientX, toque.clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const toque = e.touches[0];
+    if (!toque) return;
+    // Sem isto o navegador rola a página em vez de mover a logo.
+    if (isDragging) e.preventDefault();
+    moverArraste(toque.clientX, toque.clientY);
   };
 
   const handleMouseUp = () => setIsDragging(false);
@@ -446,10 +500,11 @@ const MockupEditor = () => {
     if (!logoPreview) return;
 
     const timer = setTimeout(async () => {
+      setSaveState("saving");
       try {
         await saveDraft({
           id: draftId || undefined,
-          name: `Draft ${productName}`,
+          name: `Rascunho — ${productName}`,
           productName,
           productSku,
           editorState: {
@@ -465,8 +520,11 @@ const MockupEditor = () => {
             selectedClientId,
           },
         });
+        setSaveState("saved");
       } catch (error) {
-        console.error("Auto-save failed:", error);
+        setSaveState("error");
+        ErrorLogger.error("Falha ao salvar o rascunho automaticamente", error);
+        toast.error("Não foi possível salvar o rascunho.");
       }
     }, 2000); // 2s debounce
 
@@ -499,7 +557,7 @@ const MockupEditor = () => {
     try {
       const saved = await saveDraft({
         id: draftId || undefined,
-        name: `Draft ${productName}`,
+        name: `Rascunho — ${productName}`,
         productName,
         productSku,
         editorState: {
@@ -544,9 +602,10 @@ const MockupEditor = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
       <EditorTopBar
         productName={productName}
+        saveState={saveState}
         allApproved={allApproved}
         onExportPdf={handleExportPdf}
         onExportPng={handleExportPng}
@@ -560,7 +619,6 @@ const MockupEditor = () => {
         }}
         onTogglePanel={() => setShowRightPanel(!showRightPanel)}
         isExporting={isExporting}
-        isSaving={isSaving}
         isCreatingApproval={isCreatingApproval}
       />
 
@@ -579,119 +637,129 @@ const MockupEditor = () => {
           <div
             className="h-10 bg-card border-b border-border flex items-center justify-between px-3"
             role="toolbar"
-            aria-label="Ferramentas de Edição"
+            aria-label="Ferramentas de edição"
           >
-            <div className="flex items-center gap-1.5">
-              <button
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={undo}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
                 title="Desfazer (Ctrl+Z)"
                 aria-label="Desfazer"
                 disabled={historyIndex[activeView] <= 0}
               >
-                <Undo2 className="w-4 h-4" />
-              </button>
-              <button
+                <Undo2 className="w-4 h-4 shrink-0" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={redo}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
                 title="Refazer (Ctrl+Y)"
                 aria-label="Refazer"
                 disabled={historyIndex[activeView] >= (history[activeView]?.length || 0) - 1}
               >
-                <Redo2 className="w-4 h-4" />
-              </button>
-              <div className="w-px h-5 bg-border xl:mx-1" />
-              <button
+                <Redo2 className="w-4 h-4 shrink-0" />
+              </Button>
+              <div className="w-px h-5 bg-border xl:mx-1 shrink-0" />
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setShowGrid(!showGrid)}
-                className={`p-1.5 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+                className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
                 title="Grade"
                 aria-pressed={showGrid}
                 aria-label="Alternar grade"
               >
-                <Grid3X3 className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <div className="w-px h-5 bg-border xl:mx-1" />
-              <button
+                <Grid3X3 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <div className="w-px h-5 bg-border xl:mx-1 shrink-0 max-xl:hidden" />
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={centerLogo}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Centralizar"
                 aria-label="Centralizar logo"
               >
-                <Maximize className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
+                <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="max-xl:hidden"
                 onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar horizontal"
                 aria-label="Espelhar horizontal"
                 tabIndex={-1}
               >
-                <FlipHorizontal className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
+                <FlipHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="max-xl:hidden"
                 onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Espelhar vertical"
                 aria-label="Espelhar vertical"
                 tabIndex={-1}
               >
-                <FlipVertical className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
+                <FlipVertical className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="max-xl:hidden"
                 onClick={() => updatePlacement({ rotation: currentPlacement.rotation + 15 })}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 title="Rotacionar"
                 aria-label="Rotacionar logo"
                 tabIndex={-1}
               >
-                <RotateCw className="w-4 h-4" aria-hidden="true" />
-              </button>
+                <RotateCw className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
 
-              <div className="w-px h-5 bg-border xl:mx-1" />
-              <span className="text-caption font-mono text-primary">{currentView.label}</span>
-              <span className="text-caption font-mono text-muted-foreground ml-1">
+              <div className="w-px h-5 bg-border xl:mx-1 shrink-0 max-md:hidden" />
+              <span className="text-caption text-primary max-md:hidden">{currentView.label}</span>
+              <span className="text-caption text-muted-foreground ml-1 max-md:hidden">
                 ({areaW}×{areaH}cm)
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setZoom(Math.max(50, zoom - 25))}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Diminuir zoom"
               >
-                <ZoomOut className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <span
-                className="text-xs font-mono text-muted-foreground w-12 text-center"
-                aria-live="polite"
-              >
+                <ZoomOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <span className="text-xs text-muted-foreground w-12 text-center" aria-live="polite">
                 {zoom}%
               </span>
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setZoom(Math.min(300, zoom + 25))}
-                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                 aria-label="Aumentar zoom"
               >
-                <ZoomIn className="w-4 h-4" aria-hidden="true" />
-              </button>
+                <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Button>
             </div>
           </div>
 
           <div
             ref={containerRef}
-            className="flex-1 flex items-center justify-center overflow-hidden relative p-4"
-            style={{
-              background:
-                "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
-            }}
+            className="flex-1 flex items-center justify-center overflow-hidden relative p-4 bg-checkerboard"
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleMouseUp}
+            onTouchCancel={handleMouseUp}
+            style={{ touchAction: isDragging ? "none" : undefined }}
           >
             <div
-              className="relative bg-white rounded-xl border border-border shadow-2xl select-none"
+              className="relative bg-white rounded-xl border border-border shadow-elevated select-none"
               style={{
                 width: VIRTUAL_CANVAS_SIZE,
                 height: VIRTUAL_CANVAS_SIZE,
@@ -703,7 +771,7 @@ const MockupEditor = () => {
               <img
                 src={productImage}
                 alt={productName}
-                className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+                className={`w-full h-full object-contain pointer-events-none transition-opacity duration-200 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
                 draggable={false}
                 style={{
                   transform: currentView.bgRotation
@@ -718,7 +786,7 @@ const MockupEditor = () => {
               />
               {showGrid && (
                 <div
-                  className="absolute inset-0 pointer-events-none z-[5]"
+                  className="absolute inset-0 pointer-events-none "
                   style={{
                     backgroundImage:
                       "linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px)",
@@ -736,13 +804,13 @@ const MockupEditor = () => {
                   height: `${currentView.areaPercent.h}%`,
                 }}
               >
-                <span className="absolute -top-5 left-0 text-[9px] font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                <span className="absolute -top-5 left-0 whitespace-nowrap text-primary bg-primary/10 px-2 .5 rounded">
                   {currentView.label}
                 </span>
-                <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-[8px] font-mono text-muted-foreground">
+                <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">
                   {areaW}cm
                 </span>
-                <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-[8px] font-mono text-muted-foreground rotate-90">
+                <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption text-muted-foreground rotate-90">
                   {areaH}cm
                 </span>
                 {logoPreview && showLogo && (
@@ -755,6 +823,7 @@ const MockupEditor = () => {
                         width: `${currentPlacement.scale * 100}%`,
                       }}
                       onMouseDown={handleLogoMouseDown}
+                      onTouchStart={handleTouchStart}
                       role="button"
                       aria-label="Ajustar posição da logo"
                       tabIndex={0}
@@ -784,14 +853,22 @@ const MockupEditor = () => {
                         />
                       )}
                       <div
-                        className="absolute -bottom-1.5 -right-1.5 w-4 h-4 bg-primary rounded-sm cursor-se-resize flex items-center justify-center border border-primary-foreground"
+                        className="absolute -bottom-3 -right-3 flex h-11 w-11 cursor-se-resize items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                         role="button"
-                        aria-label="Redimensionar logo"
+                        tabIndex={0}
+                        aria-label={`Redimensionar logo (${Math.round(currentPlacement.scale * 100)}% da área)`}
+                        onPointerDown={handleResizeStart}
+                        onPointerMove={handleResizeMove}
+                        onPointerUp={handleResizeEnd}
+                        onPointerCancel={handleResizeEnd}
+                        onKeyDown={handleResizeKeyDown}
                       >
-                        <GripVertical
-                          className="w-2.5 h-2.5 text-primary-foreground rotate-[-45deg]"
-                          aria-hidden="true"
-                        />
+                        <span className="flex h-5 w-5 items-center justify-center rounded-sm border border-primary-foreground bg-primary pointer-events-none">
+                          <GripVertical
+                            className="w-4 h-4 text-primary-foreground rotate-[-45deg]"
+                            aria-hidden="true"
+                          />
+                        </span>
                       </div>
                       <div
                         className="absolute inset-0 border border-primary/60 rounded-sm pointer-events-none"
@@ -807,7 +884,7 @@ const MockupEditor = () => {
                         }}
                         disabled={historyIndex[activeView] <= 0}
                       >
-                        <Undo2 className="mr-2 h-4 w-4" /> <span>Desfazer</span>
+                        <Undo2 className=" h-4 w-4" /> <span>Desfazer</span>
                         <ContextMenuShortcut>Ctrl+Z</ContextMenuShortcut>
                       </ContextMenuItem>
                       <ContextMenuItem
@@ -819,29 +896,29 @@ const MockupEditor = () => {
                           historyIndex[activeView] >= (history[activeView]?.length || 0) - 1
                         }
                       >
-                        <Redo2 className="mr-2 h-4 w-4" /> <span>Refazer</span>
+                        <Redo2 className=" h-4 w-4" /> <span>Refazer</span>
                         <ContextMenuShortcut>Ctrl+Y</ContextMenuShortcut>
                       </ContextMenuItem>
 
                       <ContextMenuSeparator />
                       <ContextMenuItem onClick={centerLogo}>
-                        <Maximize className="mr-2 h-4 w-4" /> <span>Centralizar</span>
+                        <Crosshair className=" h-4 w-4" /> <span>Centralizar</span>
                       </ContextMenuItem>
                       <ContextMenuItem
                         onClick={() => updatePlacement({ rotation: 0, flipH: false, flipV: false })}
                       >
-                        <Square className="mr-2 h-4 w-4" /> <span>Resetar Transformação</span>
+                        <Square className=" h-4 w-4" /> <span>Resetar Transformação</span>
                       </ContextMenuItem>
                       <ContextMenuSeparator />
                       <ContextMenuItem
                         onClick={() => updatePlacement({ flipH: !currentPlacement.flipH })}
                       >
-                        <FlipHorizontal className="mr-2 h-4 w-4" /> <span>Espelhar Horizontal</span>
+                        <FlipHorizontal className=" h-4 w-4" /> <span>Espelhar Horizontal</span>
                       </ContextMenuItem>
                       <ContextMenuItem
                         onClick={() => updatePlacement({ flipV: !currentPlacement.flipV })}
                       >
-                        <FlipVertical className="mr-2 h-4 w-4" /> <span>Espelhar Vertical</span>
+                        <FlipVertical className=" h-4 w-4" /> <span>Espelhar Vertical</span>
                       </ContextMenuItem>
                       <ContextMenuSeparator />
                       <ContextMenuItem
@@ -851,7 +928,7 @@ const MockupEditor = () => {
                         }}
                         className="text-destructive focus:text-destructive"
                       >
-                        <Trash2 className="mr-2 h-4 w-4" /> <span>Remover Logo</span>
+                        <Trash2 className=" h-4 w-4" /> <span>Remover Logo</span>
                         <ContextMenuShortcut>Del</ContextMenuShortcut>
                       </ContextMenuItem>
                     </ContextMenuContent>
@@ -859,89 +936,64 @@ const MockupEditor = () => {
                 )}
 
                 {!logoPreview && (
-                  <div
-                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/10 transition-colors rounded"
+                  <button
+                    type="button"
+                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer rounded transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     onClick={() => fileInputRef.current?.click()}
+                    aria-label="Escolher logo"
                   >
-                    <Upload className="w-5 h-5 text-primary/60 mb-1" />
-                    <span className="text-[9px] text-primary/60 font-mono">Soltar logo aqui</span>
-                  </div>
+                    <Upload className="w-5 h-5 text-primary mb-1" aria-hidden="true" />
+                    <span className="text-caption text-primary">
+                      Arraste a logo ou selecione um arquivo
+                    </span>
+                  </button>
                 )}
               </div>
               <div className="absolute top-2 left-2 bg-card/80 backdrop-blur-sm px-2 py-1 rounded text-caption font-semibold text-foreground">
-                {currentView.icon} {currentView.label}
+                {currentView.label}
               </div>
             </div>
           </div>
 
           <section
-            className="h-[140px] bg-card border-t border-border flex items-center gap-3 px-4 overflow-x-auto shrink-0"
-            aria-label="Navegação rápida de vistas"
+            className={`bg-card border-t border-border flex items-center px-4 shrink-0 ${
+              isMobile ? "h-14 gap-2 overflow-x-auto" : "h-10 gap-2 text-xs"
+            }`}
+            aria-label={isMobile ? "Navegação rápida de vistas" : "Progresso de aprovação"}
           >
-            <nav className="flex items-center gap-3">
-              {VIEWS.map((view) => (
-                <motion.button
-                  key={view.id}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => setActiveView(view.id)}
-                  className={`relative shrink-0 w-[110px] rounded-lg border-2 transition-all overflow-hidden ${activeView === view.id ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/40"}`}
-                  aria-label={`Mudar para vista ${view.label}`}
-                  aria-current={activeView === view.id ? "page" : undefined}
-                >
-                  <div className="aspect-square bg-white flex items-center justify-center relative">
-                    <img
-                      src={productImage}
-                      alt={`Miniatura da vista ${view.label}`}
-                      className="w-full h-full object-contain p-1"
-                      style={{
-                        transform: view.bgRotation ? `rotate(${view.bgRotation}deg)` : undefined,
-                      }}
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/placeholder.svg";
-                      }}
-                    />
-                    <div
-                      className="absolute border border-dashed border-primary/30 bg-primary/5 rounded-sm"
-                      style={{
-                        left: `${view.areaPercent.x}%`,
-                        top: `${view.areaPercent.y}%`,
-                        width: `${view.areaPercent.w}%`,
-                        height: `${view.areaPercent.h}%`,
-                      }}
-                      aria-hidden="true"
-                    />
-                    {approvedViews.has(view.id) && (
-                      <div
-                        className="absolute top-1 right-1 w-5 h-5 rounded-full bg-green-500 flex items-center justify-center shadow"
-                        title="Aprovado"
-                      >
-                        <Check className="w-3 h-3 text-white" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-1.5 bg-card text-center">
-                    <span className="text-caption font-semibold text-foreground">{view.label}</span>
-                  </div>
-                </motion.button>
-              ))}
-            </nav>
-            <div className="shrink-0 w-px h-20 bg-border mx-2" role="separator" />
+            {isMobile && (
+              <nav className="flex items-center gap-2">
+                {VIEWS.map((view) => (
+                  <button
+                    key={view.id}
+                    type="button"
+                    onClick={() => setActiveView(view.id)}
+                    className={`shrink-0 h-11 px-3 text-xs rounded-lg border transition-colors inline-flex items-center gap-2 ${
+                      activeView === view.id
+                        ? "border-primary text-foreground"
+                        : "border-border text-muted-foreground hover:border-primary/40"
+                    }`}
+                    aria-label={`Mudar para vista ${view.label}`}
+                    aria-current={activeView === view.id ? "page" : undefined}
+                  >
+                    {view.label}
+                    {approvedViews.has(view.id) && <Check className="h-4 w-4 text-success" />}
+                  </button>
+                ))}
+              </nav>
+            )}
             <div
-              className="shrink-0 flex flex-col items-center justify-center px-4"
+              className={`shrink-0 flex items-center gap-2 ${
+                isMobile ? "text-xs text-muted-foreground ml-auto" : "text-xs text-muted-foreground"
+              }`}
               role="status"
               aria-label="Progresso de aprovação"
+              aria-live="polite"
             >
-              <div className="text-caption font-mono text-muted-foreground uppercase mb-2">
-                Aprovação
-              </div>
-              <div className="text-2xl font-bold text-foreground" aria-live="polite">
-                {approvedViews.size}
-                <span className="text-muted-foreground text-lg">/{VIEWS.length}</span>
-              </div>
-              {allApproved && (
-                <span className="text-[9px] text-green-400 font-semibold mt-1">✓ Completo</span>
-              )}
+              {allApproved && <Check className="h-4 w-4 text-success" aria-hidden="true" />}
+              <span>
+                Aprovação: {approvedViews.size} de {VIEWS.length} vistas
+              </span>
             </div>
           </section>
         </div>
@@ -952,8 +1004,7 @@ const MockupEditor = () => {
               initial={{ x: 300, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: 300, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-12 right-0 z-40 lg:relative lg:inset-y-0"
+              className="fixed inset-y-12 right-0 z-floating lg:relative lg:inset-y-0"
             >
               <MockupEditorProvider
                 value={{
@@ -1035,10 +1086,7 @@ const MockupEditor = () => {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Continuar processando</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={confirmCancelAIRequest}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              >
+              <AlertDialogAction onClick={confirmCancelAIRequest} variant="destructive">
                 Confirmar cancelamento
               </AlertDialogAction>
             </AlertDialogFooter>
@@ -1046,7 +1094,7 @@ const MockupEditor = () => {
         </AlertDialog>
 
         <Dialog open={approvalDialogOpen} onOpenChange={setApprovalDialogOpen}>
-          <DialogContent className="sm:max-w-md">
+          <DialogContent size="sm">
             <DialogHeader>
               <DialogTitle>Aprovação do cliente</DialogTitle>
               <DialogDescription>
@@ -1056,7 +1104,7 @@ const MockupEditor = () => {
             </DialogHeader>
             {approvalLink ? (
               <div className="space-y-3">
-                <div className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-600">
+                <div className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/10 p-3 text-sm text-success">
                   <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                   <span>Link criado! Envie ao cliente para ele aprovar ou rejeitar a arte.</span>
                 </div>
@@ -1065,7 +1113,7 @@ const MockupEditor = () => {
                     readOnly
                     value={approvalLink}
                     aria-label="Link de aprovação"
-                    className="font-mono text-xs"
+                    className="font-mono"
                   />
                   <Button
                     variant="outline"
@@ -1083,9 +1131,9 @@ const MockupEditor = () => {
                     }}
                   >
                     {copiedApproval ? (
-                      <Check className="w-3.5 h-3.5 text-green-500" aria-hidden="true" />
+                      <Check className="w-4.5 h-4.5 text-success" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Copy className="w-4.5 h-4.5" aria-hidden="true" />
                     )}{" "}
                     {copiedApproval ? "Copiado" : "Copiar"}
                   </Button>
@@ -1093,7 +1141,7 @@ const MockupEditor = () => {
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor="approval-client-name">Nome do cliente (opcional)</Label>
                   <Input
                     id="approval-client-name"
@@ -1108,11 +1156,7 @@ const MockupEditor = () => {
                     disabled={isCreatingApproval}
                     className="w-full"
                   >
-                    {isCreatingApproval ? (
-                      <Loader2 className="w-4 h-4 animate-spin mr-2" aria-hidden="true" />
-                    ) : (
-                      <Share2 className="w-4 h-4 mr-2" aria-hidden="true" />
-                    )}
+                    <Share2 className="w-4 h-4 " aria-hidden="true" />
                     Gerar link de aprovação
                   </Button>
                 </DialogFooter>

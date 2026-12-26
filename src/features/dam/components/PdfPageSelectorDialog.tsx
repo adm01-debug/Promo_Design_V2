@@ -10,11 +10,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { rasterizePdfFirstPage } from "../lib/file-preview";
 import { parsePagesString, formatPagesString, MAX_PDF_PAGES_PER_ASSET } from "../lib/pdf-pages";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
+import { plural } from "@/lib/plural";
 
 interface Props {
   open: boolean;
@@ -135,7 +137,7 @@ export function PdfPageSelectorDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Selecionar páginas — {file.name}</DialogTitle>
           <DialogDescription>
@@ -159,12 +161,12 @@ export function PdfPageSelectorDialog({
               aria-describedby={textError ? "pages-input-err" : undefined}
             />
             {textError ? (
-              <div id="pages-input-err" role="alert" className="text-[11px] text-destructive">
+              <div id="pages-input-err" role="alert" className="text-caption text-destructive">
                 {textError}
               </div>
             ) : (
-              <div className="text-[11px] text-muted-foreground">
-                {selected.length} página(s) selecionada(s)
+              <div className="text-caption text-muted-foreground">
+                {plural(selected.length, "página selecionada", "páginas selecionadas")}
                 {totalPages ? ` · total ${totalPages}` : ""}
                 {selected.length > 0 && <> · primária: pág. {selected[0]}</>}
               </div>
@@ -174,7 +176,7 @@ export function PdfPageSelectorDialog({
           <div className="border rounded-md p-2 max-h-[50vh] overflow-y-auto">
             {!totalPages ? (
               <div className="flex items-center gap-2 text-xs text-muted-foreground p-4 justify-center">
-                <Loader2 className="w-4 h-4 animate-spin" /> Lendo PDF…
+                <Spinner size="sm" /> Lendo PDF…
               </div>
             ) : (
               <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
@@ -199,15 +201,15 @@ export function PdfPageSelectorDialog({
                       {url ? (
                         <img src={url} alt={`Pág. ${p}`} className="w-full h-full object-contain" />
                       ) : (
-                        <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />
+                        <Spinner size="sm" className="text-muted-foreground" />
                       )}
-                      <span className="absolute bottom-0 left-0 right-0 bg-background/80 text-caption px-1 py-0.5 text-center tabular-nums">
+                      <span className="absolute bottom-0 left-0 right-0 bg-background/80 .5 text-center tabular-nums">
                         {p}
-                        {isPrimary && " ★"}
+                        {isPrimary && <Check aria-label="capa" className="ml-1 inline h-3 w-3" />}
                       </span>
                       {isSel && (
                         <span className="absolute top-1 right-1 bg-primary text-primary-foreground rounded-full p-0.5">
-                          <Check className="w-3 h-3" />
+                          <Check className="w-4 h-4 shrink-0" />
                         </span>
                       )}
                     </button>
@@ -216,7 +218,7 @@ export function PdfPageSelectorDialog({
               </div>
             )}
             {thumbsLoading && totalPages && (
-              <div className="text-[11px] text-muted-foreground text-center pt-2">
+              <div className="text-caption text-muted-foreground text-center pt-2">
                 Renderizando previews…
               </div>
             )}

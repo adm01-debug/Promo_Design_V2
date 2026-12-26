@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useClients, type Client, type ClientInput } from "../hooks/use-clients";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,16 +26,14 @@ import {
 import {
   Users,
   Plus,
-  Search,
   Pencil,
   Trash2,
   Palette,
   FileDown,
-  Loader2,
   ContactRound,
   MoreHorizontal,
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -47,17 +45,28 @@ import {
 import type { Tables } from "@/integrations/supabase/types";
 import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOverlay";
 import ClientContactsDialog from "../components/ClientContactsDialog";
+import { maskPhoneInput } from "@/lib/format";
+import { SearchField } from "@/components/SearchField";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { PageTitle } from "../../../components/PageHeader";
+import PageContainer from "../../../components/PageContainer";
+import { useUrlFilters } from "@/hooks/use-url-filters";
+import { plural } from "@/lib/plural";
 
 type ServiceOrderRow = Tables<"service_orders">;
 
 const empty: ClientInput = { name: "", company: "", email: "", phone: "", notes: "" };
 
+const FILTROS_DE_CLIENTES = { q: "" };
+
 const ClientsPage = () => {
   const { currentOrgId, can } = useOrganizations();
   const { clients, addClient, updateClient, deleteClient, isLoading, isError, refetch } =
     useClients(currentOrgId);
-  const { toast } = useToast();
-  const [search, setSearch] = useState("");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_CLIENTES);
+  const search = filtros.q;
+  const setSearch = (v: string) => mudarFiltros({ q: v });
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ClientInput>(empty);
@@ -71,12 +80,24 @@ const ClientsPage = () => {
   const [summaryProgress, setSummaryProgress] = useState<PdfProgress | null>(null);
   const [summaryTitle, setSummaryTitle] = useState<string>("");
   const [contactsClient, setContactsClient] = useState<Client | null>(null);
+  // Cancelamento do PDF: o overlay fecha na hora; o laço para no próximo passo.
+  const summaryAbortRef = useRef<AbortController | null>(null);
+
+  const cancelSummary = () => {
+    summaryAbortRef.current?.abort();
+    summaryAbortRef.current = null;
+    setGeneratingSummary(false);
+    setSummaryProgress(null);
+    toast.info("Resumo cancelado");
+  };
 
   const handleGenerateSummary = async () => {
     if (!summaryClient) return;
     const clientName = summaryClient.name;
     setGeneratingSummary(true);
     setSummaryTitle(`Gerando resumo — ${clientName}`);
+    const controller = new AbortController();
+    summaryAbortRef.current = controller;
     setSummaryProgress({ stage: "Buscando OSs", current: 0, total: 0, percent: 0 });
     // Fechar o diálogo de seleção de período — overlay assume o controle visual
     setSummaryClient(null);
@@ -101,11 +122,7 @@ const ClientsPage = () => {
         if (batch.length < CHUNK) break;
       }
       if (data.length === 0) {
-        toast({
-          title: "Sem dados",
-          description: "Cliente não tem OSs no período selecionado.",
-          variant: "destructive",
-        });
+        toast.error("Sem dados", { description: "Cliente não tem OSs no período selecionado." });
         return;
       }
       setSummaryProgress({
@@ -127,13 +144,17 @@ const ClientsPage = () => {
         summaryPeriod,
         logo,
         (p) => setSummaryProgress(p),
+        controller.signal,
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
-      toast({ title: "Resumo gerado", description: `${orders.length} OS(s) incluídas.` });
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.success("Resumo gerado", {
+        description: `${orders.length} ${orders.length === 1 ? "OS incluída" : "OS incluídas"}.`,
+      });
+    } catch (err) {
+      if (!controller.signal.aborted) toast.error(mensagemErro(err, "salvar o cliente"));
     } finally {
+      if (summaryAbortRef.current === controller) summaryAbortRef.current = null;
       setGeneratingSummary(false);
       setSummaryProgress(null);
     }
@@ -172,26 +193,33 @@ const ClientsPage = () => {
 
   const handleSave = async () => {
     if (!form.name.trim()) {
-      toast({ title: "Nome obrigatório", variant: "destructive" });
+      toast.error("Nome obrigatório");
       return;
     }
     try {
       if (editingId) await updateClient.mutateAsync({ id: editingId, patch: form });
       else await addClient.mutateAsync(form);
-      toast({ title: editingId ? "Cliente atualizado" : "Cliente criado" });
+      toast.success(editingId ? "Cliente atualizado" : "Cliente criado");
       setOpen(false);
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+    } catch (err) {
+      toast.error(mensagemErro(err, "exportar os clientes"));
     }
   };
 
+  const askConfirm = useConfirm();
   const handleDelete = async (id: string) => {
-    if (!confirm("Excluir este cliente?")) return;
+    const alvo = clients.find((c) => c.id === id);
+    const ok = await askConfirm({
+      title: `Excluir o cliente ${alvo?.name ?? "sem nome"}?`,
+      description: "Esta ação não pode ser desfeita.",
+      confirmLabel: "Excluir",
+    });
+    if (!ok) return;
     try {
       await deleteClient.mutateAsync(id);
-      toast({ title: "Cliente excluído" });
-    } catch (e) {
-      toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+      toast.success("Cliente excluído");
+    } catch (err) {
+      toast.error(mensagemErro(err, "remover o cliente"));
     }
   };
 
@@ -214,39 +242,41 @@ const ClientsPage = () => {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
+    <PageContainer variant="largo">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Users className="h-8 w-8" /> Clientes
-          </h1>
+          <PageTitle>
+            <Users className="w-5 h-5" /> Clientes
+          </PageTitle>
           <p className="text-muted-foreground">CRM compartilhado da organização.</p>
         </div>
         {canEdit && (
           <Button onClick={openNew}>
-            <Plus className="h-4 w-4 mr-2" /> Novo cliente
+            <Plus className="h-4 w-4 " /> Novo cliente
           </Button>
         )}
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          className="pl-9"
-          placeholder="Buscar por nome, empresa ou e-mail…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      <SearchField
+        value={search}
+        onValueChange={(v) => setSearch(v)}
+        label="Buscar"
+        placeholder="Buscar por nome, empresa ou e-mail…"
+        className="max-w-md"
+      />
 
       <Card>
         <CardHeader>
-          <CardTitle>
+          <CardTitle
+            className={
+              isLoading || semDados ? undefined : "text-body font-medium text-muted-foreground"
+            }
+          >
             {isLoading
               ? "Carregando clientes…"
               : semDados
                 ? "Clientes"
-                : `${filtered.length} cliente(s)`}
+                : plural(filtered.length, "cliente", "clientes")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -278,7 +308,7 @@ const ClientsPage = () => {
               />
             )
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3">
               {filtered.map((c) => (
                 <div
                   key={c.id}
@@ -306,18 +336,18 @@ const ClientsPage = () => {
                   <div className="mt-auto flex flex-wrap items-center gap-1 pt-2">
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/clients/${c.id}/brand`}>
-                        <Palette className="h-3 w-3 mr-1" /> Brand
+                        <Palette className="h-4 w-4 " /> Brand
                       </Link>
                     </Button>
                     <Button variant="ghost" size="sm" onClick={() => setContactsClient(c)}>
-                      <ContactRound className="h-3 w-3 mr-1" /> Contatos
+                      <ContactRound className="h-4 w-4 " /> Contatos
                     </Button>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="ml-auto h-9 w-9"
+                          className="ml-auto h-9w-9"
                           aria-label={`Ações de ${c.name}`}
                         >
                           <MoreHorizontal />
@@ -330,11 +360,11 @@ const ClientsPage = () => {
                             setSummaryPeriod(90);
                           }}
                         >
-                          <FileDown className="h-4 w-4 mr-2" /> Resumo PDF
+                          <FileDown className="h-4 w-4 " /> Resumo PDF
                         </DropdownMenuItem>
                         {canEdit && (
                           <DropdownMenuItem onClick={() => openEdit(c)}>
-                            <Pencil className="h-4 w-4 mr-2" /> Editar
+                            <Pencil className="h-4 w-4 " /> Editar
                           </DropdownMenuItem>
                         )}
                         {canDelete && (
@@ -344,7 +374,7 @@ const ClientsPage = () => {
                               className="text-destructive"
                               onClick={() => handleDelete(c.id)}
                             >
-                              <Trash2 className="h-4 w-4 mr-2" /> Excluir
+                              <Trash2 className="h-4 w-4 " /> Excluir
                             </DropdownMenuItem>
                           </>
                         )}
@@ -359,45 +389,51 @@ const ClientsPage = () => {
       </Card>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>{editingId ? "Editar cliente" : "Novo cliente"}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div>
-              <Label>Nome *</Label>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="cliente-nome">Nome *</Label>
               <Input
+                id="cliente-nome"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
-            <div>
-              <Label>Empresa</Label>
+            <div className="space-y-2">
+              <Label htmlFor="cliente-empresa">Empresa</Label>
               <Input
+                id="cliente-empresa"
                 value={form.company ?? ""}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <div>
-                <Label>E-mail</Label>
+              <div className="space-y-2">
+                <Label htmlFor="cliente-e-mail">E-mail</Label>
                 <Input
+                  id="cliente-e-mail"
                   type="email"
                   value={form.email ?? ""}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                 />
               </div>
-              <div>
-                <Label>Telefone</Label>
+              <div className="space-y-2">
+                <Label htmlFor="cliente-telefone">Telefone</Label>
                 <Input
+                  id="cliente-telefone"
+                  inputMode="tel"
                   value={form.phone ?? ""}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onChange={(e) => setForm({ ...form, phone: maskPhoneInput(e.target.value) })}
                 />
               </div>
             </div>
-            <div>
-              <Label>Observações</Label>
+            <div className="space-y-2">
+              <Label htmlFor="cliente-observa-es">Observações</Label>
               <Textarea
+                id="cliente-observa-es"
                 rows={3}
                 value={form.notes ?? ""}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -421,7 +457,7 @@ const ClientsPage = () => {
             <DialogTitle>Resumo do Projeto — {summaryClient?.name}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
-            <Label>Período</Label>
+            <Label htmlFor="cliente-per-odo">Período</Label>
             <div className="flex gap-2">
               {([30, 90, 365] as const).map((d) => (
                 <Button
@@ -448,11 +484,7 @@ const ClientsPage = () => {
               Cancelar
             </Button>
             <Button onClick={handleGenerateSummary} disabled={generatingSummary}>
-              {generatingSummary ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              ) : (
-                <FileDown className="h-4 w-4 mr-2" />
-              )}
+              <FileDown className="h-4 w-4 " />
               Gerar PDF
             </Button>
           </DialogFooter>
@@ -470,8 +502,9 @@ const ClientsPage = () => {
         open={!!summaryProgress}
         title={summaryTitle}
         progress={summaryProgress}
+        onCancel={generatingSummary ? cancelSummary : undefined}
       />
-    </div>
+    </PageContainer>
   );
 };
 

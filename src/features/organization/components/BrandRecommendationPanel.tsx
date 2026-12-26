@@ -51,7 +51,7 @@ export function BrandRecommendationPanel() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" />
             Adoção de recomendações de marca
           </CardTitle>
@@ -74,12 +74,12 @@ export function BrandRecommendationPanel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex flex-wrap items-center gap-2 text-base">
+        <CardTitle className="flex flex-wrap items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" />
           Adoção de recomendações de marca
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <Select value={clientId} onValueChange={setClientId}>
-              <SelectTrigger className="h-7 w-[180px] text-xs">
+              <SelectTrigger className="h-9 w-[180px]" aria-label="Filtrar por cliente">
                 <SelectValue placeholder="Todos os clientes" />
               </SelectTrigger>
               <SelectContent>
@@ -96,9 +96,9 @@ export function BrandRecommendationPanel() {
                 <Button
                   key={p}
                   type="button"
-                  size="sm"
+                  size="xs"
                   variant={days === p ? "secondary" : "ghost"}
-                  className="h-8 font-mono text-caption px-3"
+                  className="font-mono"
                   onClick={() => setDays(p)}
                   aria-pressed={days === p}
                 >
@@ -108,14 +108,14 @@ export function BrandRecommendationPanel() {
             </div>
             <Button
               type="button"
-              size="sm"
+              size="xs"
               variant="outline"
-              className="h-7 px-2 text-xs"
+
               onClick={handleExportCsv}
               disabled={daily.length === 0}
               aria-label="Exportar CSV das aplicações por dia"
             >
-              <Download className="mr-1 h-3.5 w-3.5" />
+              <Download className=" h-4.5 w-4.5" />
               CSV
             </Button>
             <Badge variant="outline" className="text-caption font-mono">
@@ -127,29 +127,29 @@ export function BrandRecommendationPanel() {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <MetricTile
-            icon={<TrendingUp className="h-3.5 w-3.5" />}
+            icon={<TrendingUp className="h-4.5 w-4.5" />}
             label="Aplicações"
             value={totals?.total_applied ?? 0}
           />
           <MetricTile
-            icon={<Users className="h-3.5 w-3.5" />}
+            icon={<Users className="h-4.5 w-4.5" />}
             label="Clientes únicos"
             value={totals?.unique_clients ?? 0}
           />
           <MetricTile
-            icon={<Target className="h-3.5 w-3.5" />}
+            icon={<Target className="h-4.5 w-4.5" />}
             label="Confiança média"
             value={`${confidencePct}%`}
           />
           <MetricTile
-            icon={<Sparkles className="h-3.5 w-3.5" />}
+            icon={<Sparkles className="h-4.5 w-4.5" />}
             label="Amostra média"
             value={totals?.avg_sample_size ?? 0}
           />
         </div>
 
         {daily.length > 0 && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">Aplicações por dia</p>
             <div className="flex h-14 items-end gap-0.5 rounded-md border border-border/60 bg-muted/20 p-2">
               {daily.map((d) => {
@@ -168,11 +168,11 @@ export function BrandRecommendationPanel() {
         )}
 
         {Object.keys(bySource).length > 0 && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">Origem</p>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {Object.entries(bySource).map(([source, count]) => (
-                <Badge key={source} variant="secondary" className="text-[11px]">
+                <Badge key={source} variant="secondary" className="text-caption">
                   {SOURCE_LABEL[source] ?? source} · {count}
                 </Badge>
               ))}
@@ -181,11 +181,11 @@ export function BrandRecommendationPanel() {
         )}
 
         {recent.length > 0 ? (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">Últimas aplicações</p>
             <ul className="divide-y divide-border/60 rounded-md border border-border/60 bg-muted/20">
               {recent.slice(0, 5).map((item, i) => (
-                <li key={i} className="flex items-center justify-between gap-2 px-3 py-1.5 text-xs">
+                <li key={i} className="flex items-center justify-between gap-2 px-3 py-1 text-xs">
                   <span className="text-muted-foreground">
                     {formatDistanceToNow(new Date(item.created_at), {
                       locale: ptBR,
@@ -224,8 +224,8 @@ function MetricTile({
   value: number | string;
 }) {
   return (
-    <div className="rounded-md border border-border/60 bg-muted/20 p-2.5">
-      <div className="flex items-center gap-1.5 text-caption uppercase tracking-wide text-muted-foreground">
+    <div className="rounded-md border border-border/60 bg-muted/20 p-2">
+      <div className="flex items-center gap-2 text-caption uppercase tracking-wide text-muted-foreground">
         {icon}
         {label}
       </div>

@@ -77,7 +77,7 @@ describe("IntegrationsPage", () => {
     mockQueue([buildEvent({ last_error: "non-2xx response", attempts: 3 })]);
     renderPage();
 
-    expect(screen.getByText("A fila nao esta sendo enviada")).toBeTruthy();
+    expect(screen.getByText("A fila não está sendo enviada")).toBeTruthy();
     expect(screen.getByText(/mais de 15 minutos/)).toBeTruthy();
     expect(screen.getByText("non-2xx response")).toBeTruthy();
     expect(screen.getByText("Pendente")).toBeTruthy();
@@ -87,7 +87,7 @@ describe("IntegrationsPage", () => {
     mockQueue([]);
     renderPage();
 
-    expect(screen.queryByText("A fila nao esta sendo enviada")).toBeNull();
+    expect(screen.queryByText("A fila não está sendo enviada")).toBeNull();
     expect(screen.getByText("Nenhum evento na fila")).toBeTruthy();
   });
 

@@ -21,6 +21,7 @@ import {
   useEndpointTelemetryComparison,
   type TelemetryDelta,
 } from "../hooks/use-endpoint-telemetry";
+import { plural } from "@/lib/plural";
 
 const PERIODS = [7, 30, 90] as const;
 type Period = (typeof PERIODS)[number];
@@ -70,7 +71,7 @@ function DeltaBadge({ delta, invert = false, className }: DeltaBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-medium",
+        "inline-flex shrink-0 items-center gap-0.5 rounded-full px-2 py-0.5 text-caption font-medium",
         good && "bg-primary/10 text-primary",
         bad && "bg-destructive/10 text-destructive",
         !good && !bad && "bg-muted text-muted-foreground",
@@ -78,7 +79,7 @@ function DeltaBadge({ delta, invert = false, className }: DeltaBadgeProps) {
       )}
       title={`Atual: ${delta.current} · Período anterior: ${delta.previous}`}
     >
-      <Icon className="h-3 w-3" aria-hidden />
+      <Icon className="h-4 w-4 shrink-0" aria-hidden />
       {label}
     </span>
   );
@@ -115,7 +116,7 @@ export function EndpointTelemetryPanel() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-primary" />
             Telemetria por endpoint e conformidade
           </CardTitle>
@@ -138,7 +139,7 @@ export function EndpointTelemetryPanel() {
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
         <div>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-primary" />
             Telemetria por endpoint e conformidade
           </CardTitle>
@@ -165,7 +166,7 @@ export function EndpointTelemetryPanel() {
             disabled={endpoints.length === 0}
             aria-label="Exportar telemetria em CSV"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4 shrink-0" />
           </Button>
         </div>
       </CardHeader>
@@ -209,7 +210,8 @@ export function EndpointTelemetryPanel() {
                       <DeltaBadge delta={comparison?.byEndpoint[e.endpoint]} />
                     </span>
                     <span className="shrink-0 text-muted-foreground">
-                      {e.calls} · {e.unique_users} usuário(s) · {relative(e.last_call)}
+                      {e.calls} · {plural(e.unique_users, "usuário", "usuários")} ·{" "}
+                      {relative(e.last_call)}
                     </span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">

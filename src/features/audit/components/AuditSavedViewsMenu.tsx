@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bookmark, BookmarkPlus, Check, Loader2, RefreshCw, Trash2 } from "lucide-react";
+import { Bookmark, BookmarkPlus, Check, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   useAuditSavedViews,
   useCreateAuditSavedView,
@@ -29,6 +29,9 @@ import {
   type AuditSavedViewFilters,
 } from "../hooks/use-audit-views";
 import type { AuditFilterState } from "./AuditFilters";
+import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
 const MAX_VIEWS = 50;
 
@@ -104,7 +107,7 @@ export function resolveSaveAction(
   return { kind: "create" };
 }
 
-function hasActiveFilters(s: AuditFilterState): boolean {
+export function hasActiveFilters(s: AuditFilterState): boolean {
   return (
     !!s.from ||
     !!s.to ||
@@ -134,7 +137,6 @@ export function AuditSavedViewsMenu({
   currentPageSize,
   onApply,
 }: Props) {
-  const { toast } = useToast();
   const { data: views = [], isLoading } = useAuditSavedViews(organizationId);
   const create = useCreateAuditSavedView();
   const remove = useDeleteAuditSavedView();
@@ -142,6 +144,7 @@ export function AuditSavedViewsMenu({
 
   const [saveOpen, setSaveOpen] = useState(false);
   const [name, setName] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState<AuditSavedView | null>(null);
 
   const currentPayload = useMemo(
     () => toFiltersPayload(currentFilters, currentPage, currentPageSize),
@@ -161,20 +164,16 @@ export function AuditSavedViewsMenu({
   const handleSave = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      toast({ title: "Dê um nome para a vista", variant: "destructive" });
+      toast.error("Dê um nome para a vista");
       return;
     }
     const action = resolveSaveAction(views, saveTarget, trimmed);
     if (action.kind === "limit") {
-      toast({
-        title: "Limite atingido",
-        description: `Você já tem ${MAX_VIEWS} vistas salvas.`,
-        variant: "destructive",
-      });
+      toast.error("Limite atingido", { description: `Você já tem ${MAX_VIEWS} vistas salvas.` });
       return;
     }
     if (action.kind === "name_taken") {
-      toast({ title: "Já existe uma vista com esse nome", variant: "destructive" });
+      toast.error("Já existe uma vista com esse nome");
       return;
     }
     try {
@@ -183,23 +182,23 @@ export function AuditSavedViewsMenu({
           id: action.view.id,
           patch: { name: trimmed, filters: currentPayload },
         });
-        toast({ title: "Vista atualizada", description: trimmed });
+        toast.success("Vista atualizada", { description: trimmed });
       } else {
         await create.mutateAsync({
           organization_id: organizationId,
           name: trimmed,
           filters: currentPayload,
         });
-        toast({ title: "Vista salva", description: trimmed });
+        toast.success("Vista salva", { description: trimmed });
       }
       setName("");
       setSaveOpen(false);
-    } catch (err) {
-      toast({
-        title: action.kind === "update" ? "Erro ao atualizar vista" : "Erro ao salvar vista",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+    } catch {
+      toast.error(
+        "Não foi possível " +
+          (action.kind === "update" ? "atualizar a vista" : "salvar a vista") +
+          ". Tente novamente.",
+      );
     }
   };
 
@@ -208,22 +207,37 @@ export function AuditSavedViewsMenu({
     e.stopPropagation();
     try {
       await remove.mutateAsync(v.id);
-      toast({ title: "Vista removida", description: v.name });
+      toast.success("Vista removida", { description: v.name });
     } catch (err) {
-      toast({
-        title: "Erro ao remover",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error(mensagemErro(err, "salvar a visualização"));
     }
   };
 
   return (
     <>
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmDelete(null);
+        }}
+        title={`Excluir a vista ${confirmDelete?.name ?? ""}?`}
+        confirmLabel="Excluir"
+        variant="destructive"
+        loading={remove.isPending}
+        onConfirm={() => {
+          const alvo = confirmDelete;
+          setConfirmDelete(null);
+          if (alvo)
+            void handleDelete(alvo, {
+              preventDefault() {},
+              stopPropagation() {},
+            } as React.MouseEvent);
+        }}
+      />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" data-testid="audit-views-button">
-            <Bookmark className="h-4 w-4" />
+          <Button variant="outline" size="sm" data-testid="audit-views-button">
+            <Bookmark className="h-4 w-4 shrink-0" />
             {activeView ? activeView.name : "Vistas"}
           </Button>
         </DropdownMenuTrigger>
@@ -238,13 +252,17 @@ export function AuditSavedViewsMenu({
             disabled={!canSave}
             data-testid="audit-views-save-current"
           >
-            {saveTarget ? <RefreshCw className="h-4 w-4" /> : <BookmarkPlus className="h-4 w-4" />}
+            {saveTarget ? (
+              <RefreshCw className="h-4 w-4 shrink-0" />
+            ) : (
+              <BookmarkPlus className="h-4 w-4 shrink-0" />
+            )}
             {saveTarget ? "Atualizar vista ativa…" : "Salvar filtros atuais…"}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           {isLoading ? (
             <div className="py-3 text-center text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin mx-auto" />
+              <Spinner size="sm" className="mx-auto" />
             </div>
           ) : views.length === 0 ? (
             <div className="px-2 py-3 text-xs text-muted-foreground text-center">
@@ -269,21 +287,27 @@ export function AuditSavedViewsMenu({
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     {isActive ? (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
+                      <Check className="h-4.5 w-4.5 shrink-0 text-primary" />
                     ) : (
-                      <span className="w-3.5" />
+                      <span className="w-4.5" />
                     )}
                     <span className="truncate">{v.name}</span>
                   </span>
-                  <button
+                  <Button
                     type="button"
-                    onClick={(e) => handleDelete(v, e)}
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setConfirmDelete(v);
+                    }}
                     className="rounded p-1 hover:bg-muted text-muted-foreground hover:text-destructive transition-colors"
                     aria-label={`Remover vista ${v.name}`}
                     data-testid={`audit-view-delete-${v.id}`}
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                    <Trash2 className="h-4.5 w-4.5" />
+                  </Button>
                 </DropdownMenuItem>
               );
             })
@@ -292,7 +316,7 @@ export function AuditSavedViewsMenu({
       </DropdownMenu>
 
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
-        <DialogContent className="max-w-sm" data-testid="audit-views-save-dialog">
+        <DialogContent size="sm" data-testid="audit-views-save-dialog">
           <DialogHeader>
             <DialogTitle>{saveTarget ? "Atualizar vista" : "Salvar vista"}</DialogTitle>
             <DialogDescription>
@@ -321,7 +345,6 @@ export function AuditSavedViewsMenu({
               Cancelar
             </Button>
             <Button onClick={handleSave} disabled={isSaving} data-testid="audit-views-save-submit">
-              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {saveTarget ? "Atualizar" : "Salvar"}
             </Button>
           </DialogFooter>

@@ -3,7 +3,7 @@ import {
   Grid3X3,
   Ruler,
   AlignCenter,
-  Maximize,
+  Crosshair,
   FlipHorizontal,
   FlipVertical,
   RotateCw,
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { DbProduct, DbPrintAreaTechnique } from "@/features/mockup";
 import type { Placement } from "@/features/mockup/hooks/use-mockup-editor";
+import { Button } from "@/components/ui/button";
 
 interface MockupCanvasProps {
   selectedProduct: DbProduct;
@@ -120,107 +121,115 @@ const MockupCanvas = ({
         aria-label="Ferramentas de edição de mockup"
       >
         <div className="flex items-center gap-1">
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setShowGrid(!showGrid)}
-            className={`p-1.5 rounded transition-colors ${showGrid ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showGrid ? "bg-primary/10 text-primary" : ""}`}
             title="Grid (G)"
             aria-label={showGrid ? "Esconder grade" : "Mostrar grade"}
             aria-pressed={showGrid}
           >
-            <Grid3X3 className="w-4 h-4" />
-          </button>
-          <button
+            <Grid3X3 className="w-4 h-4 shrink-0" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setShowRulers(!showRulers)}
-            className={`p-1.5 rounded transition-colors ${showRulers ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showRulers ? "bg-primary/10 text-primary" : ""}`}
             title="Réguas (R)"
             aria-label={showRulers ? "Esconder réguas" : "Mostrar réguas"}
             aria-pressed={showRulers}
           >
-            <Ruler className="w-4 h-4" />
-          </button>
-          <button
+            <Ruler className="w-4 h-4 shrink-0" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setShowGuides(!showGuides)}
-            className={`p-1.5 rounded transition-colors ${showGuides ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+            className={`${showGuides ? "bg-primary/10 text-primary" : ""}`}
             title="Guias"
             aria-label={showGuides ? "Esconder guias" : "Mostrar guias"}
             aria-pressed={showGuides}
           >
-            <AlignCenter className="w-4 h-4" />
-          </button>
+            <AlignCenter className="w-4 h-4 shrink-0" />
+          </Button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={centerLogo}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Centralizar logo"
             aria-label="Centralizar logo"
           >
-            <Maximize className="w-4 h-4" />
-          </button>
-          <button
+            <Crosshair className="w-4 h-4 shrink-0" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipH: !p.flipH }))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
-            title="Espelhar Horizontal"
-            aria-label="Espelhar Horizontal"
+            title="Espelhar horizontal"
+            aria-label="Espelhar horizontal"
           >
-            <FlipHorizontal className="w-4 h-4" />
-          </button>
-          <button
+            <FlipHorizontal className="w-4 h-4 shrink-0" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipV: !p.flipV }))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
-            title="Espelhar Vertical"
-            aria-label="Espelhar Vertical"
+            title="Espelhar vertical"
+            aria-label="Espelhar vertical"
           >
-            <FlipVertical className="w-4 h-4" />
-          </button>
-          <button
+            <FlipVertical className="w-4 h-4 shrink-0" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, rotation: p.rotation + 15 }))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             title="Rotacionar"
             aria-label="Rotacionar 15 graus"
           >
-            <RotateCw className="w-4 h-4" />
-          </button>
+            <RotateCw className="w-4 h-4 shrink-0" />
+          </Button>
           <div className="w-px h-5 bg-border mx-1" role="separator" />
           <span
-            className="text-caption font-mono text-muted-foreground"
+            className="text-caption text-muted-foreground"
             aria-label={`Área de impressão: ${selectedArea.location_name}`}
           >
             {selectedArea.location_name} ({selectedArea.max_width}×{selectedArea.max_height}cm)
           </span>
         </div>
-        <div className="flex items-center gap-2" role="group" aria-label="Controle de Zoom">
-          <button
+        <div className="flex items-center gap-2" role="group" aria-label="Controle de zoom">
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setZoom(Math.max(25, zoom - 25))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Diminuir zoom"
           >
-            <ZoomOut className="w-4 h-4" />
-          </button>
+            <ZoomOut className="w-4 h-4 shrink-0" />
+          </Button>
           <span
-            className="text-xs font-mono text-muted-foreground w-12 text-center"
+            className="text-xs text-muted-foreground w-12 text-center"
             aria-live="polite"
             aria-label={`Zoom atual: ${zoom}%`}
           >
             {zoom}%
           </span>
-          <button
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setZoom(Math.min(400, zoom + 25))}
-            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
             aria-label="Aumentar zoom"
           >
-            <ZoomIn className="w-4 h-4" />
-          </button>
+            <ZoomIn className="w-4 h-4 shrink-0" />
+          </Button>
         </div>
       </div>
 
       {/* Canvas area */}
       <div
         ref={canvasContainerRef}
-        className="flex-1 flex items-center justify-center overflow-auto relative"
-        style={{
-          background:
-            "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--background)) 0% 50%) 50% / 20px 20px",
-        }}
+        className="flex-1 flex items-center justify-center overflow-auto relative isolate bg-checkerboard"
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
         onMouseMove={handleMouseMove}
@@ -229,7 +238,7 @@ const MockupCanvas = ({
       >
         {showRulers && (
           <>
-            <div className="absolute top-0 left-8 right-0 h-6 bg-card/90 border-b border-border z-20 flex items-end overflow-hidden">
+            <div className="absolute top-0 left-8 right-0 h-6 bg-card/90 border-b border-border z-sticky flex items-end overflow-hidden">
               {Array.from({ length: Math.ceil((CANVAS_SIZE * (zoom / 100)) / 20) + 1 }).map(
                 (_, i) => (
                   <div
@@ -237,13 +246,17 @@ const MockupCanvas = ({
                     className="flex flex-col items-center"
                     style={{ position: "absolute", left: i * 20 }}
                   >
-                    <span className="text-[7px] font-mono text-muted-foreground">{i}</span>
+                    <span
+                      className={`text-caption text-muted-foreground ${i % 5 !== 0 ? "invisible" : ""}`}
+                    >
+                      {i}
+                    </span>
                     <div className="w-px h-2 bg-border" />
                   </div>
                 ),
               )}
             </div>
-            <div className="absolute top-6 left-0 bottom-0 w-6 bg-card/90 border-r border-border z-20 flex flex-col items-end overflow-hidden">
+            <div className="absolute top-6 left-0 bottom-0 w-6 bg-card/90 border-r border-border z-sticky flex flex-col items-end overflow-hidden">
               {Array.from({ length: Math.ceil((CANVAS_SIZE * (zoom / 100)) / 20) + 1 }).map(
                 (_, i) => (
                   <div
@@ -251,8 +264,12 @@ const MockupCanvas = ({
                     className="flex items-center"
                     style={{ position: "absolute", top: i * 20 }}
                   >
-                    <span className="text-[7px] font-mono text-muted-foreground mr-1">{i}</span>
-                    <div className="h-px w-2 bg-border" />
+                    <span
+                      className={`text-caption text-muted-foreground mr-0.5 ${i % 5 !== 0 ? "invisible" : ""}`}
+                    >
+                      {i}
+                    </span>
+                    <div className="h-px w-1 bg-border" />
                   </div>
                 ),
               )}
@@ -261,7 +278,7 @@ const MockupCanvas = ({
         )}
 
         <div
-          className="relative bg-white rounded-xl border border-border shadow-lg select-none"
+          className="relative bg-white rounded-xl border border-border shadow-elevated select-none"
           style={{
             width: CANVAS_SIZE,
             height: CANVAS_SIZE,
@@ -282,7 +299,7 @@ const MockupCanvas = ({
           )}
           {showGrid && (
             <div
-              className="absolute inset-0 pointer-events-none z-5"
+              className="absolute inset-0 pointer-events-none z-base"
               style={{
                 backgroundImage:
                   "linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px)",
@@ -292,8 +309,8 @@ const MockupCanvas = ({
           )}
           {showGuides && (
             <>
-              <div className="absolute top-0 bottom-0 left-1/2 w-px bg-primary/20 pointer-events-none z-5" />
-              <div className="absolute left-0 right-0 top-1/2 h-px bg-primary/20 pointer-events-none z-5" />
+              <div className="absolute top-0 bottom-0 left-1/2 w-px bg-primary/20 pointer-events-none z-base" />
+              <div className="absolute left-0 right-0 top-1/2 h-px bg-primary/20 pointer-events-none z-base" />
             </>
           )}
 
@@ -308,13 +325,13 @@ const MockupCanvas = ({
               height: areaH,
             }}
           >
-            <span className="absolute -top-5 left-0 text-[9px] font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+            <span className="absolute -top-5 left-0 whitespace-nowrap text-primary bg-primary/10 px-2 .5 rounded">
               {selectedArea.location_name}
             </span>
-            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-[8px] font-mono text-muted-foreground">
+            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-caption text-muted-foreground">
               {selectedArea.max_width}cm
             </span>
-            <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-[8px] font-mono text-muted-foreground rotate-90">
+            <span className="absolute -right-10 top-1/2 -translate-y-1/2 whitespace-nowrap text-caption text-muted-foreground rotate-90">
               {selectedArea.max_height}cm
             </span>
 
@@ -354,7 +371,7 @@ const MockupCanvas = ({
                   aria-label="Redimensionar logo"
                 >
                   <GripVertical
-                    className="w-2.5 h-2.5 text-primary-foreground rotate-[-45deg]"
+                    className="w-4 h-4 text-primary-foreground rotate-[-45deg]"
                     aria-hidden="true"
                   />
                 </button>
@@ -385,8 +402,8 @@ const MockupCanvas = ({
                       : {}),
                   }}
                 />
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[8px] px-1 rounded flex items-center gap-1">
-                  <Sparkles className="w-2.5 h-2.5" /> Sugestão IA
+                <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground rounded flex items-center gap-1">
+                  <Sparkles className="w-4 h-4 shrink-0" /> Sugestão IA
                 </div>
               </div>
             )}
@@ -395,11 +412,13 @@ const MockupCanvas = ({
               <button
                 className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/10 transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset focus-visible:outline-none"
                 onClick={() => fileInputRef.current?.click()}
-                aria-label="Upload de logo"
+                aria-label="Enviar logo"
               >
-                <Upload className="w-6 h-6 text-primary/60 mb-1" aria-hidden="true" />
-                <span className="text-caption text-primary/60 font-mono">Soltar logo aqui</span>
-                <span className="text-[8px] text-muted-foreground mt-1">ou clique para upload</span>
+                <Upload className="w-6 h-6 text-primary mb-1" aria-hidden="true" />
+                <span className="text-caption text-primary ">Soltar logo aqui</span>
+                <span className="text-caption text-muted-foreground mt-1">
+                  ou clique para upload
+                </span>
               </button>
             )}
           </div>

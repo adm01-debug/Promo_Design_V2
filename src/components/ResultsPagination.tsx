@@ -27,8 +27,10 @@ export interface ResultsPaginationProps {
   totalPages: number;
   onPageChange: (page: number) => void;
   className?: string;
-  /** Singular noun used in counter (default: "resultado"). Plural is `${noun}s`. */
+  /** Singular noun used in counter (default: "resultado"). */
   itemNoun?: string;
+  /** Plural noun used in counter (default: `${itemNoun}s`). */
+  itemNounPlural?: string;
   /** Optional page-size selector options. When provided with `onPageSizeChange`, renders a select. */
   pageSizeOptions?: number[];
   onPageSizeChange?: (size: number) => void;
@@ -48,7 +50,7 @@ function buildPageList(current: number, total: number): (number | "ellipsis")[] 
 
 /**
  * Reusable pagination footer: shows "X–Y de Z resultados" + numbered page links
- * with ellipses. Disables Previous/Next at limits (visually + `aria-disabled`).
+ * with ellipses. Disables Anterior/Próxima at the limits via `disabled`.
  */
 export function ResultsPagination({
   page,
@@ -58,6 +60,7 @@ export function ResultsPagination({
   onPageChange,
   className,
   itemNoun = "resultado",
+  itemNounPlural,
   pageSizeOptions,
   onPageSizeChange,
 }: ResultsPaginationProps) {
@@ -66,6 +69,7 @@ export function ResultsPagination({
   const to = Math.min(safePage * pageSize, total);
   const isFirst = safePage <= 1;
   const isLast = safePage >= totalPages;
+  const nounLabel = total === 1 ? itemNoun : (itemNounPlural ?? `${itemNoun}s`);
 
   let counter: React.ReactNode;
   if (total === 0) {
@@ -74,7 +78,7 @@ export function ResultsPagination({
     counter = (
       <span>
         <strong className="font-semibold text-foreground">{total.toLocaleString("pt-BR")}</strong>{" "}
-        {total === 1 ? itemNoun : `${itemNoun}s`}
+        {nounLabel}
       </span>
     );
   } else {
@@ -86,7 +90,7 @@ export function ResultsPagination({
         </strong>{" "}
         de{" "}
         <strong className="font-semibold text-foreground">{total.toLocaleString("pt-BR")}</strong>{" "}
-        {total === 1 ? itemNoun : `${itemNoun}s`}
+        {nounLabel}
       </span>
     );
   }
@@ -110,7 +114,7 @@ export function ResultsPagination({
             Por página
           </label>
           <Select value={String(pageSize)} onValueChange={(v) => onPageSizeChange(Number(v))}>
-            <SelectTrigger id="page-size" className="h-8 w-20" aria-label="Resultados por página">
+            <SelectTrigger id="page-size" className="h-9 w-20" aria-label="Resultados por página">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -128,15 +132,9 @@ export function ResultsPagination({
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
-                href="#"
-                aria-disabled={isFirst}
-                aria-label={`Ir para página anterior${isFirst ? " (desabilitado)" : ""}`}
-                tabIndex={isFirst ? -1 : undefined}
-                className={cn(isFirst && "pointer-events-none opacity-50")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (!isFirst) go(safePage - 1);
-                }}
+                disabled={isFirst}
+                aria-label="Ir para página anterior"
+                onClick={() => go(safePage - 1)}
               />
             </PaginationItem>
             {buildPageList(safePage, totalPages).map((p, i) =>
@@ -147,14 +145,9 @@ export function ResultsPagination({
               ) : (
                 <PaginationItem key={p}>
                   <PaginationLink
-                    href="#"
                     isActive={p === safePage}
-                    aria-current={p === safePage ? "page" : undefined}
                     aria-label={p === safePage ? `Página ${p}, atual` : `Ir para página ${p}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      go(p);
-                    }}
+                    onClick={() => go(p)}
                   >
                     {p}
                   </PaginationLink>
@@ -163,15 +156,9 @@ export function ResultsPagination({
             )}
             <PaginationItem>
               <PaginationNext
-                href="#"
-                aria-disabled={isLast}
-                aria-label={`Ir para próxima página${isLast ? " (desabilitado)" : ""}`}
-                tabIndex={isLast ? -1 : undefined}
-                className={cn(isLast && "pointer-events-none opacity-50")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (!isLast) go(safePage + 1);
-                }}
+                disabled={isLast}
+                aria-label="Ir para próxima página"
+                onClick={() => go(safePage + 1)}
               />
             </PaginationItem>
           </PaginationContent>
@@ -224,11 +211,11 @@ function GoToPage({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onBlur={submit}
-        className="h-8 w-16 text-center"
+        className="h-9 w-16 text-center"
         aria-label={`Ir para página (1 a ${totalPages})`}
       />
       <span className="text-xs text-muted-foreground whitespace-nowrap">de {totalPages}</span>
-      <Button type="submit" size="sm" variant="outline" className="h-8">
+      <Button type="submit" size="xs" variant="outline">
         Ir
       </Button>
     </form>

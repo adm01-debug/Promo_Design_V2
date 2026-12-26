@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { plural } from "@/lib/plural";
 import { useQuery } from "@tanstack/react-query";
+import ErrorState from "@/components/ErrorState";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -14,18 +16,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Folder,
-  FolderPlus,
-  FolderOpen,
-  Loader2,
-  Trash2,
-  Pencil,
-  Images,
-  ArrowLeft,
-  X,
-  AlertCircle,
-} from "lucide-react";
+import { Folder, FolderPlus, FolderOpen, Trash2, Pencil, Images, ArrowLeft, X } from "lucide-react";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,13 +26,19 @@ import { useAssets, type Asset } from "../hooks/use-assets";
 import { AssetCard } from "../components/AssetCard";
 import { AssetGridSkeleton } from "../components/AssetGridSkeleton";
 import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
+import { Spinner } from "@/components/ui/spinner";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { PageTitle } from "../../../components/PageHeader";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 export default function DamCollectionsPage() {
+  const askConfirm = useConfirm();
   const { currentOrgId, can } = useOrganizations();
   const {
     items,
     isLoading,
     isError,
+    refetch,
     create,
     rename,
     remove,
@@ -54,7 +52,21 @@ export default function DamCollectionsPage() {
   const [createDesc, setCreateDesc] = useState("");
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [renameName, setRenameName] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Colecao aberta no endereco: recarregar mantem e o Voltar fecha
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedId = searchParams.get("colecao");
+  const setSelectedId = (id: string | null) => {
+    setSearchParams(
+      (atual) => {
+        const proximo = new URLSearchParams(atual);
+        if (id) proximo.set("colecao", id);
+        else proximo.delete("colecao");
+        return proximo;
+      },
+      { state: location.state },
+    );
+  };
   const [detail, setDetail] = useState<Asset | null>(null);
 
   const selected = items.find((c) => c.id === selectedId) ?? null;
@@ -94,11 +106,11 @@ export default function DamCollectionsPage() {
   const handleCreate = async () => {
     try {
       await create.mutateAsync({ name: createName, description: createDesc || null });
-      setCreateOpen(false);
+      toast.success(`Coleção “${createName}” criada`);
       setCreateName("");
       setCreateDesc("");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Falha ao criar coleção");
+    } catch (err) {
+      toast.error(mensagemErro(err, "criar a coleção"));
     }
   };
 
@@ -106,19 +118,25 @@ export default function DamCollectionsPage() {
     if (!renaming) return;
     try {
       await rename.mutateAsync({ id: renaming.id, name: renameName });
-      setRenaming(null);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Falha ao renomear");
+      toast.success(`Coleção “${renameName}” renomeada`);
+    } catch (err) {
+      toast.error(mensagemErro(err, "renomear a coleção"));
     }
   };
 
   const handleRemove = async (id: string, name: string) => {
-    if (!confirm(`Excluir a coleção "${name}"? Os assets não serão apagados.`)) return;
+    const ok = await askConfirm({
+      title: `Excluir a coleção ${name}?`,
+      description: "Os assets não serão apagados.",
+      confirmLabel: "Excluir",
+    });
+    if (!ok) return;
     try {
       await remove.mutateAsync(id);
+      toast.success(`Coleção “${name}” excluída`);
       if (selectedId === id) setSelectedId(null);
     } catch {
-      toast.error("Falha ao excluir coleção");
+      toast.error("Não foi possível excluir a coleção. Tente novamente.");
     }
   };
 
@@ -133,7 +151,7 @@ export default function DamCollectionsPage() {
         toast.success(`Adicionado a "${selected?.name}"`);
       }
     } catch {
-      toast.error("Falha ao atualizar coleção");
+      toast.error("Não foi possível atualizar a coleção. Tente novamente.");
     }
   };
 
@@ -141,26 +159,26 @@ export default function DamCollectionsPage() {
     <div className="p-6 space-y-6">
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
+          <PageTitle>
             <Folder className="w-6 h-6" />
             {selected ? selected.name : "Coleções"}
-          </h1>
+          </PageTitle>
           <p className="text-sm text-muted-foreground">
             {selected
-              ? `${assetIds.length} asset(s) na coleção`
+              ? `${plural(assetIds.length, "arquivo", "arquivos")} na coleção`
               : "Organize seus assets em coleções"}
           </p>
         </div>
         <div className="flex items-center gap-2">
           {selected ? (
             <Button variant="outline" size="sm" onClick={() => setSelectedId(null)}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
+              <ArrowLeft className="w-4 h-4 " />
               Voltar
             </Button>
           ) : (
             canManage && (
               <Button size="sm" onClick={() => setCreateOpen(true)}>
-                <FolderPlus className="w-4 h-4 mr-2" />
+                <FolderPlus className="w-4 h-4 " />
                 Nova coleção
               </Button>
             )
@@ -174,22 +192,18 @@ export default function DamCollectionsPage() {
             <AssetGridSkeleton viewMode="grid" count={8} />
           ) : collectionAssets.data && collectionAssets.data.length > 0 ? (
             <>
-              <h2 className="text-lg font-semibold flex items-center gap-2">
-                <FolderOpen className="w-5 h-5 text-muted-foreground" />
-                {assetIds.length} asset(s) na coleção
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
                 {collectionAssets.data.map((a) => (
                   <div key={a.id} className="relative group">
                     {canManage && (
                       <Button
                         variant="secondary"
-                        size="icon"
-                        className="absolute top-2 right-2 z-10 h-7 w-7 bg-background/80 shadow-sm"
+                        size="icon-sm"
+                        className="absolute top-2 right-2 z-base bg-background/80 shadow-card"
                         aria-label={`Remover ${a.name} da coleção`}
                         onClick={() => handleToggleAsset(a)}
                       >
-                        <X className="w-4 h-4" />
+                        <X className="w-4 h-4 shrink-0" />
                       </Button>
                     )}
                     <AssetCard asset={a} onClick={() => setDetail(a)} />
@@ -206,22 +220,21 @@ export default function DamCollectionsPage() {
           {canManage && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold flex items-center gap-2">
+                <h2 className="text-section font-semibold flex items-center gap-2">
                   <Images className="w-5 h-5 text-muted-foreground" />
                   Biblioteca para adicionar
                 </h2>
-                {allLoading && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
               </div>
               {allLoading ? (
                 <Card className="p-8 text-center text-muted-foreground flex items-center justify-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Carregando biblioteca...
+                  <Spinner size="sm" /> Carregando biblioteca…
                 </Card>
               ) : allAssets.length === 0 ? (
                 <Card className="p-8 text-center text-muted-foreground">
                   Nenhum asset disponível na biblioteca.
                 </Card>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
                   {allAssets
                     .filter((a) => !isInSelected(a.id))
                     .slice(0, 20)
@@ -229,13 +242,13 @@ export default function DamCollectionsPage() {
                       <div key={a.id} className="relative group">
                         <Button
                           variant="secondary"
-                          size="icon"
-                          className="absolute top-2 right-2 z-10 h-7 w-7 bg-background/80 shadow-sm"
+                          size="icon-sm"
+                          className="absolute top-2 right-2 z-base bg-background/80 shadow-card"
                           aria-label={`Adicionar ${a.name} à coleção`}
                           onClick={() => handleToggleAsset(a)}
                           disabled={addAsset.isPending || removeAsset.isPending}
                         >
-                          <FolderPlus className="w-4 h-4" />
+                          <FolderPlus className="w-4 h-4 shrink-0" />
                         </Button>
                         <AssetCard asset={a} onClick={() => setDetail(a)} />
                       </div>
@@ -248,15 +261,11 @@ export default function DamCollectionsPage() {
       ) : isLoading ? (
         <AssetGridSkeleton viewMode="grid" count={8} />
       ) : isError ? (
-        <Card className="p-12 text-center" role="alert">
-          <AlertCircle className="w-8 h-8 mx-auto mb-2 text-destructive" />
-          <p className="text-sm font-medium text-foreground">
-            Não foi possível carregar as coleções
-          </p>
-          <p className="text-xs text-muted-foreground mt-1">
-            Verifique sua conexão e tente novamente em instantes.
-          </p>
-        </Card>
+        <ErrorState
+          size="page"
+          title="Não foi possível carregar as coleções"
+          onRetry={() => void refetch()}
+        />
       ) : items.length === 0 ? (
         <EmptyState
           icon={Folder}
@@ -268,7 +277,7 @@ export default function DamCollectionsPage() {
           onAction={() => setCreateOpen(true)}
         />
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
           {items.map((c) => (
             <Card
               key={c.id}
@@ -281,7 +290,7 @@ export default function DamCollectionsPage() {
                   setSelectedId(c.id);
                 }
               }}
-              className="p-5 cursor-pointer hover:shadow-elegant transition-all flex flex-col gap-3"
+              className="p-4 cursor-pointer hover:shadow-elevated transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col gap-3"
             >
               <div className="flex items-start justify-between">
                 <FolderOpen className="w-8 h-8 text-muted-foreground" />
@@ -289,36 +298,37 @@ export default function DamCollectionsPage() {
                   <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
+                      size="icon-sm"
                       aria-label={`Renomear ${c.name}`}
                       onClick={() => {
                         setRenaming({ id: c.id, name: c.name });
                         setRenameName(c.name);
                       }}
                     >
-                      <Pencil className="w-3.5 h-3.5" />
+                      <Pencil className="w-4.5 h-4.5" />
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 text-destructive"
+                      size="icon-sm"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                       aria-label={`Excluir ${c.name}`}
                       onClick={() => handleRemove(c.id, c.name)}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4.5 h-4.5" />
                     </Button>
                   </div>
                 )}
               </div>
               <div>
-                <div className="font-medium truncate">{c.name}</div>
+                <div className="font-medium line-clamp-2" title={c.name}>
+                  {c.name}
+                </div>
                 {c.description && (
                   <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{c.description}</p>
                 )}
               </div>
               <Badge variant="secondary" className="self-start">
-                {c.assetCount} asset(s)
+                {plural(c.assetCount, "arquivo", "arquivos")}
               </Badge>
             </Card>
           ))}
@@ -365,7 +375,6 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleCreate} disabled={!createName.trim() || create.isPending}>
-              {create.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Criar
             </Button>
           </DialogFooter>
@@ -393,7 +402,6 @@ export default function DamCollectionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleRename} disabled={!renameName.trim() || rename.isPending}>
-              {rename.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>

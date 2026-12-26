@@ -32,34 +32,34 @@ function ActionBadge({ entry }: { entry: LibraryActivityEntry }) {
   if (entry.is_restore) {
     return (
       <Badge variant="default" className="text-caption gap-1">
-        <ArchiveRestore className="w-3 h-3" /> Restaurado
+        <ArchiveRestore className="w-4 h-4 shrink-0" /> Restaurado
       </Badge>
     );
   }
   if (entry.is_archive_change) {
     return (
       <Badge variant="secondary" className="text-caption gap-1">
-        <Archive className="w-3 h-3" /> Arquivado
+        <Archive className="w-4 h-4 shrink-0" /> Arquivado
       </Badge>
     );
   }
   if (entry.action === "INSERT") {
     return (
       <Badge variant="default" className="text-caption gap-1">
-        <Plus className="w-3 h-3" /> Upload
+        <Plus className="w-4 h-4 shrink-0" /> Upload
       </Badge>
     );
   }
   if (entry.action === "DELETE") {
     return (
       <Badge variant="destructive" className="text-caption gap-1">
-        <Trash2 className="w-3 h-3" /> Removido
+        <Trash2 className="w-4 h-4 shrink-0" /> Removido
       </Badge>
     );
   }
   return (
     <Badge variant="secondary" className="text-caption gap-1">
-      <Pencil className="w-3 h-3" /> Atualizado
+      <Pencil className="w-4 h-4 shrink-0" /> Atualizado
     </Badge>
   );
 }
@@ -84,7 +84,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <History className="w-5 h-5" />
@@ -102,19 +102,19 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
           className="justify-start flex-wrap gap-1"
           size="sm"
         >
-          <ToggleGroupItem value="ALL" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="ALL" className="h-9 px-2 text-xs">
             Todos
           </ToggleGroupItem>
-          <ToggleGroupItem value="UPLOAD" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="UPLOAD" className="h-9 px-2 text-xs">
             Uploads
           </ToggleGroupItem>
-          <ToggleGroupItem value="UPDATE" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="UPDATE" className="h-9 px-2 text-xs">
             Edições
           </ToggleGroupItem>
-          <ToggleGroupItem value="ARCHIVE" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="ARCHIVE" className="h-9 px-2 text-xs">
             Arquivar/Restaurar
           </ToggleGroupItem>
-          <ToggleGroupItem value="DELETE" className="h-7 px-2 text-xs">
+          <ToggleGroupItem value="DELETE" className="h-9 px-2 text-xs">
             Removidos
           </ToggleGroupItem>
         </ToggleGroup>
@@ -137,7 +137,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                 return (
                   <li
                     key={e.id}
-                    className="rounded-md border border-border bg-card/50 p-2.5 flex items-start justify-between gap-3"
+                    className="rounded-md border border-border bg-card/50 p-2 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -162,12 +162,12 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
                     <Button
                       asChild
                       variant="ghost"
-                      size="sm"
-                      className="h-7 px-2 text-xs shrink-0"
+                      size="xs"
+                      className="shrink-0"
                       title="Abrir evento de auditoria"
                     >
                       <Link to={`/audit/event/${e.id}`}>
-                        <ExternalLink className="w-3 h-3 mr-1" />
+                        <ExternalLink className="w-4 h-4 " />
                         Detalhes
                       </Link>
                     </Button>
@@ -185,7 +185,7 @@ export function LibraryActivityDialog({ open, onOpenChange, organizationId }: Pr
           <Button asChild variant="outline" size="sm">
             <Link to="/audit?table=assets">
               Ver auditoria completa
-              <ExternalLink className="w-3 h-3 ml-1" />
+              <ExternalLink className="w-4 h-4 " />
             </Link>
           </Button>
         </div>

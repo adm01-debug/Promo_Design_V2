@@ -1,5 +1,7 @@
 import { useId } from "react";
 import { ImageOff, Flag, FlagOff, Sparkles } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 /** Uma URL só é aceita como âncora se for http(s) — espelha o trigger do banco. */
 export function isValidFrameUrl(value: string): boolean {
@@ -45,24 +47,26 @@ const FrameField = ({
   const invalid = trimmed.length > 0 && !isValidFrameUrl(trimmed);
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={inputId}
-          className="flex items-center gap-1.5 text-[11px] font-medium text-foreground"
+          className="flex items-center gap-2 text-caption font-medium text-foreground"
         >
-          <Icon className="h-3 w-3 text-primary" aria-hidden="true" />
+          <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
           {label}
         </label>
         <div className="flex items-center gap-2">
           {suggestedUrl && (
-            <button
+            <Button
+              variant="link"
+              size="xs"
               type="button"
               onClick={() => onChange(suggestedUrl)}
               className="flex items-center gap-1 text-caption text-primary hover:underline"
             >
-              <Sparkles className="h-3 w-3" aria-hidden="true" /> usar produto
-            </button>
+              <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" /> usar produto
+            </Button>
           )}
           {trimmed && (
             <button
@@ -70,7 +74,7 @@ const FrameField = ({
               onClick={() => onChange("")}
               className="flex items-center gap-1 text-caption text-muted-foreground hover:text-destructive"
             >
-              <FlagOff className="h-3 w-3" aria-hidden="true" /> limpar
+              <FlagOff className="h-4 w-4 shrink-0" aria-hidden="true" /> limpar
             </button>
           )}
         </div>
@@ -83,7 +87,7 @@ const FrameField = ({
             <ImageOff className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
           )}
         </div>
-        <input
+        <Input
           id={inputId}
           type="url"
           inputMode="url"
@@ -91,9 +95,7 @@ const FrameField = ({
           onChange={(e) => onChange(e.target.value)}
           placeholder="https://..."
           aria-invalid={invalid}
-          className={`w-full rounded-lg border bg-surface-2 px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none ${
-            invalid ? "border-destructive" : "border-border focus:border-primary"
-          }`}
+          className={invalid ? "border-destructive" : undefined}
         />
       </div>
       <p className={`text-caption ${invalid ? "text-destructive" : "text-muted-foreground"}`}>
@@ -117,9 +119,7 @@ const FrameAnchorsPicker = ({
   className,
 }: FrameAnchorsPickerProps) => (
   <div className={className}>
-    <p className="mb-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
-      Âncoras de Frame
-    </p>
+    <p className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">Âncoras de Frame</p>
     <div className="space-y-3 rounded-xl border border-border bg-surface-2/40 p-3">
       <FrameField
         label="Primeiro frame"

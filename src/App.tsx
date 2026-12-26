@@ -4,10 +4,10 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { OrganizationProvider } from "./contexts/OrganizationContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { ConfirmProvider } from "@/components/ConfirmDialog";
 import OnlineIndicator from "@/components/OnlineIndicator";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import ModuleErrorBoundary from "@/components/ModuleErrorBoundary";
@@ -79,6 +79,7 @@ const BrandSharePublicPage = lazyWithRetry(
   () => import("./features/dam/pages/BrandSharePublicPage"),
 );
 const ArchitectureDocs = lazyWithRetry(() => import("./pages/ArchitectureDocs"));
+const DesignReference = lazyWithRetry(() => import("./pages/DesignReference"));
 const ClientApprovalPage = lazyWithRetry(
   () => import("./features/mockup/pages/ClientApprovalPage"),
 );
@@ -93,184 +94,204 @@ const App = () => (
     <AuthProvider>
       <OrganizationProvider>
         <ThemeProvider>
-          <TooltipProvider>
-            <MotionConfig reducedMotion="user">
-              <OnlineIndicator />
-              <Toaster />
-              <Sonner />
-              <BrowserRouter>
-                <RouteErrorBoundary>
-                  <Suspense fallback={<LoadingScreen />}>
-                    <Routes>
-                      <Route path="/auth" element={<Auth />} />
-                      <Route path="/reset-password" element={<ResetPassword />} />
-                      <Route
-                        path="/mockup/approve/:token"
-                        element={guard("Aprovação de Mockup", <ClientApprovalPage />)}
-                      />
-                      <Route
-                        path="/brand/public/:token"
-                        element={guard(
-                          "Brand Share",
-                          <Suspense fallback={<LoadingScreen />}>
-                            <BrandSharePublicPage />
-                          </Suspense>,
-                        )}
-                      />
-                      <Route
-                        element={
-                          <ProtectedRoute>
-                            <AppLayout />
-                          </ProtectedRoute>
-                        }
-                      >
-                        <Route path="/" element={guard("Dashboard", <Dashboard />)} />
+          <ConfirmProvider>
+            <TooltipProvider>
+              <MotionConfig
+                reducedMotion="user"
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <OnlineIndicator />
+                <Toaster />
+                <BrowserRouter>
+                  <RouteErrorBoundary>
+                    <Suspense fallback={<LoadingScreen />}>
+                      <Routes>
+                        <Route path="/auth" element={<Auth />} />
+                        <Route path="/reset-password" element={<ResetPassword />} />
                         <Route
-                          path="/dashboard/widgets"
-                          element={guard("Widgets", <DashboardWidgetsPage />)}
+                          path="/mockup/approve/:token"
+                          element={guard("Aprovação de mockup", <ClientApprovalPage />)}
                         />
                         <Route
-                          path="/dashboard/analytics"
-                          element={guard("Analytics", <DashboardAnalyticsPage />)}
-                        />
-                        <Route path="/mockup" element={<Navigate to="/mockup/new" replace />} />
-                        <Route path="/mockup/new" element={guard("Mockup", <MockupNew />)} />
-                        <Route path="/mockup/drafts" element={guard("Mockup", <MockupDrafts />)} />
-                        <Route
-                          path="/mockup/templates"
-                          element={guard("Templates de Mockup", <MockupTemplates />)}
+                          path="/brand/public/:token"
+                          element={guard(
+                            "Compartilhar marca",
+                            <Suspense fallback={<LoadingScreen />}>
+                              <BrandSharePublicPage />
+                            </Suspense>,
+                          )}
                         />
                         <Route
-                          path="/mockup/compare"
-                          element={guard("Comparador de Mockups", <MockupCompare />)}
-                        />
-                        <Route
-                          path="/mockup/history"
-                          element={guard("Mockup", <MockupHistory />)}
-                        />
-                        <Route
-                          path="/mockup/editor"
-                          element={guard("Editor de Mockup", <MockupEditor />)}
-                        />
-                        <Route
-                          path="/mockup/service-order"
-                          element={guard("Ordem de Serviço", <ServiceOrder />)}
-                        />
-                        <Route
-                          path="/mockup/service-orders"
-                          element={guard("Ordens de Serviço", <ServiceOrderList />)}
-                        />
-                        <Route
-                          path="/mockup/service-dashboard"
-                          element={guard("Dashboard OS", <ServiceOrderDashboard />)}
-                        />
-                        <Route path="/catalog" element={guard("Catálogo", <CatalogPage />)} />
-                        <Route
-                          path="/magicup"
-                          element={<Navigate to="/magicup/generate" replace />}
-                        />
-                        <Route
-                          path="/magicup/generate"
-                          element={guard("Magic Up", <MagicUpGenerate />)}
-                        />
-                        <Route
-                          path="/magicup/prompts"
-                          element={guard("Magic Up", <MagicUpPrompts />)}
-                        />
-                        <Route
-                          path="/magicup/history"
-                          element={guard("Magic Up", <MagicUpHistory />)}
-                        />
-                        <Route
-                          path="/magicup/favorites"
-                          element={guard("Magic Up Favoritos", <MagicUpFavorites />)}
-                        />
-                        <Route
-                          path="/magicup/styles"
-                          element={guard("Magic Up Estilos", <MagicUpStyles />)}
-                        />
-                        <Route
-                          path="/magicup/jobs"
-                          element={guard("Magic Up Jobs", <MagicUpJobs />)}
-                        />
-                        <Route path="/video" element={<Navigate to="/video/new" replace />} />
-                        <Route path="/video/new" element={guard("Video Studio", <VideoNew />)} />
-                        <Route
-                          path="/video/moodboard"
-                          element={guard("Video Moodboard", <VideoMoodboard />)}
-                        />
-                        <Route
-                          path="/video/photodump"
-                          element={guard("Video Photodump", <VideoPhotodump />)}
-                        />
-                        <Route
-                          path="/video/gallery"
-                          element={<Navigate to="/video/inspiration" replace />}
-                        />
-                        <Route
-                          path="/video/cinema"
-                          element={guard("Video Cinema", <VideoCinema />)}
-                        />
-                        <Route
-                          path="/video/inspiration"
-                          element={guard("Feed de Inspiração", <VideoInspiration />)}
-                        />
-                        <Route
-                          path="/video/characters"
-                          element={guard("Character Studio", <CharacterStudio />)}
-                        />
-                        <Route
-                          path="/video/history"
-                          element={guard("Histórico de Vídeo", <VideoHistory />)}
-                        />
-                        <Route path="/settings" element={guard("Configurações", <Settings />)} />
-                        <Route
-                          path="/templates"
-                          element={<Navigate to="/mockup/templates" replace />}
-                        />
-                        <Route path="/editor" element={<Navigate to="/mockup/editor" replace />} />
-                        <Route
-                          path="/organization"
-                          element={guard("Organização", <OrganizationPage />)}
-                        />
-                        <Route path="/clients" element={guard("Clientes", <ClientsPage />)} />
-                        <Route
-                          path="/clients/:clientId/brand"
-                          element={guard("Brand Guidelines", <BrandGuidelinesPage />)}
-                        />
-                        <Route
-                          path="/clients/:clientId/brand/history"
-                          element={guard("Histórico de Brand", <BrandHistoryPage />)}
-                        />
-                        <Route path="/dam" element={guard("DAM", <DamLibraryPage />)} />
-                        <Route
-                          path="/dam/collections"
-                          element={guard("Coleções DAM", <DamCollectionsPage />)}
-                        />
-                        <Route path="/dam/trash" element={guard("Lixeira DAM", <DamTrashPage />)} />
-                        <Route
-                          path="/dam/preview"
-                          element={guard("DAM Preview", <DamPreviewPage />)}
-                        />
-                        <Route
-                          path="/integrations"
-                          element={guard("Integrações", <IntegrationsPage />)}
-                        />
-                        <Route path="/audit" element={guard("Auditoria", <AuditLogPage />)} />
-                        <Route
-                          path="/audit/event/:eventId"
-                          element={guard("Auditoria", <AuditEventDetailPage />)}
-                        />
-                        <Route path="/docs" element={guard("Documentação", <ArchitectureDocs />)} />
-                      </Route>
+                          element={
+                            <ProtectedRoute>
+                              <AppLayout />
+                            </ProtectedRoute>
+                          }
+                        >
+                          <Route path="/" element={guard("Dashboard", <Dashboard />)} />
+                          <Route
+                            path="/dashboard/widgets"
+                            element={guard("Widgets", <DashboardWidgetsPage />)}
+                          />
+                          <Route
+                            path="/dashboard/analytics"
+                            element={guard("Analytics", <DashboardAnalyticsPage />)}
+                          />
+                          <Route path="/mockup" element={<Navigate to="/mockup/new" replace />} />
+                          <Route path="/mockup/new" element={guard("Mockup", <MockupNew />)} />
+                          <Route
+                            path="/mockup/drafts"
+                            element={guard("Mockup", <MockupDrafts />)}
+                          />
+                          <Route
+                            path="/mockup/templates"
+                            element={guard("Templates de mockup", <MockupTemplates />)}
+                          />
+                          <Route
+                            path="/mockup/compare"
+                            element={guard("Comparador de mockups", <MockupCompare />)}
+                          />
+                          <Route
+                            path="/mockup/history"
+                            element={guard("Mockup", <MockupHistory />)}
+                          />
+                          <Route
+                            path="/mockup/editor"
+                            element={guard("Editor de mockup", <MockupEditor />)}
+                          />
+                          <Route
+                            path="/mockup/service-order"
+                            element={guard("Ordem de serviço", <ServiceOrder />)}
+                          />
+                          <Route
+                            path="/mockup/service-orders"
+                            element={guard("Ordens de serviço", <ServiceOrderList />)}
+                          />
+                          <Route
+                            path="/mockup/service-dashboard"
+                            element={guard("Dashboard OS", <ServiceOrderDashboard />)}
+                          />
+                          <Route path="/catalog" element={guard("Catálogo", <CatalogPage />)} />
+                          <Route
+                            path="/magicup"
+                            element={<Navigate to="/magicup/generate" replace />}
+                          />
+                          <Route
+                            path="/magicup/generate"
+                            element={guard("Magic Up", <MagicUpGenerate />)}
+                          />
+                          <Route
+                            path="/magicup/prompts"
+                            element={guard("Magic Up", <MagicUpPrompts />)}
+                          />
+                          <Route
+                            path="/magicup/history"
+                            element={guard("Magic Up", <MagicUpHistory />)}
+                          />
+                          <Route
+                            path="/magicup/favorites"
+                            element={guard("Magic Up favoritos", <MagicUpFavorites />)}
+                          />
+                          <Route
+                            path="/magicup/styles"
+                            element={guard("Magic Up estilos", <MagicUpStyles />)}
+                          />
+                          <Route
+                            path="/magicup/jobs"
+                            element={guard("Magic Up jobs", <MagicUpJobs />)}
+                          />
+                          <Route path="/video" element={<Navigate to="/video/new" replace />} />
+                          <Route path="/video/new" element={guard("Video Studio", <VideoNew />)} />
+                          <Route
+                            path="/video/moodboard"
+                            element={guard("Video Moodboard", <VideoMoodboard />)}
+                          />
+                          <Route
+                            path="/video/photodump"
+                            element={guard("Video Photodump", <VideoPhotodump />)}
+                          />
+                          <Route
+                            path="/video/gallery"
+                            element={<Navigate to="/video/inspiration" replace />}
+                          />
+                          <Route
+                            path="/video/cinema"
+                            element={guard("Video Cinema", <VideoCinema />)}
+                          />
+                          <Route
+                            path="/video/inspiration"
+                            element={guard("Feed de inspiração", <VideoInspiration />)}
+                          />
+                          <Route
+                            path="/video/characters"
+                            element={guard("Character Studio", <CharacterStudio />)}
+                          />
+                          <Route
+                            path="/video/history"
+                            element={guard("Histórico de vídeo", <VideoHistory />)}
+                          />
+                          <Route path="/settings" element={guard("Configurações", <Settings />)} />
+                          <Route
+                            path="/templates"
+                            element={<Navigate to="/mockup/templates" replace />}
+                          />
+                          <Route
+                            path="/editor"
+                            element={<Navigate to="/mockup/editor" replace />}
+                          />
+                          <Route
+                            path="/organization"
+                            element={guard("Organização", <OrganizationPage />)}
+                          />
+                          <Route path="/clients" element={guard("Clientes", <ClientsPage />)} />
+                          <Route
+                            path="/clients/:clientId/brand"
+                            element={guard("Guia da marca", <BrandGuidelinesPage />)}
+                          />
+                          <Route
+                            path="/clients/:clientId/brand/history"
+                            element={guard("Histórico de marca", <BrandHistoryPage />)}
+                          />
+                          <Route path="/dam" element={guard("DAM", <DamLibraryPage />)} />
+                          <Route
+                            path="/dam/collections"
+                            element={guard("Coleções DAM", <DamCollectionsPage />)}
+                          />
+                          <Route
+                            path="/dam/trash"
+                            element={guard("Lixeira DAM", <DamTrashPage />)}
+                          />
+                          <Route
+                            path="/dam/preview"
+                            element={guard("Preview DAM", <DamPreviewPage />)}
+                          />
+                          <Route
+                            path="/integrations"
+                            element={guard("Integrações", <IntegrationsPage />)}
+                          />
+                          <Route path="/audit" element={guard("Auditoria", <AuditLogPage />)} />
+                          <Route
+                            path="/audit/event/:eventId"
+                            element={guard("Auditoria", <AuditEventDetailPage />)}
+                          />
+                          <Route
+                            path="/docs"
+                            element={guard("Documentação", <ArchitectureDocs />)}
+                          />
+                          <Route
+                            path="/docs/padrao"
+                            element={guard("Padrão visual", <DesignReference />)}
+                          />
+                        </Route>
 
-                      <Route path="*" element={<NotFound />} />
-                    </Routes>
-                  </Suspense>
-                </RouteErrorBoundary>
-              </BrowserRouter>
-            </MotionConfig>
-          </TooltipProvider>
+                        <Route path="*" element={<NotFound />} />
+                      </Routes>
+                    </Suspense>
+                  </RouteErrorBoundary>
+                </BrowserRouter>
+              </MotionConfig>
+            </TooltipProvider>
+          </ConfirmProvider>
         </ThemeProvider>
       </OrganizationProvider>
     </AuthProvider>

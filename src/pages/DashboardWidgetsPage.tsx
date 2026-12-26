@@ -17,6 +17,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useWidgetLayout, type WidgetId } from "@/hooks/use-widget-layout";
+import { PageTitle } from "../components/PageHeader";
+import PageContainer from "../components/PageContainer";
 
 const WIDGET_META: Record<WidgetId, { label: string; description: string; icon: React.ReactNode }> =
   {
@@ -31,13 +33,13 @@ const WIDGET_META: Record<WidgetId, { label: string; description: string; icon: 
       icon: <Flame className="w-5 h-5" />,
     },
     "activity-chart": {
-      label: "Atividade recente",
+      label: "Atividade semanal",
       description: "Gráfico de atividade semanal",
       icon: <BarChart3 className="w-5 h-5" />,
     },
     heatmap: {
       label: "Mapa de calor",
-      description: "Distribuição de atividade por dia e hora",
+      description: "Atividade por dia do mês",
       icon: <CalendarDays className="w-5 h-5" />,
     },
     "recent-projects": {
@@ -89,9 +91,9 @@ const DashboardWidgetsPage = () => {
   }, [replaceHidden]);
 
   return (
-    <div className="container mx-auto max-w-3xl py-6 sm:py-10 px-4 sm:px-6">
+    <PageContainer variant="leitura">
       <header className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">Widgets do Dashboard</h1>
+        <PageTitle>Widgets</PageTitle>
         <p className="text-muted-foreground mt-2">
           Escolha quais widgets aparecem no seu dashboard e a ordem em que são exibidos.
         </p>
@@ -99,7 +101,7 @@ const DashboardWidgetsPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Layout do dashboard</CardTitle>
+          <CardTitle>Layout do dashboard</CardTitle>
           <CardDescription>
             {visibleCount} de {widgetOrder.length} widgets visíveis
           </CardDescription>
@@ -112,7 +114,7 @@ const DashboardWidgetsPage = () => {
               return (
                 <li
                   key={id}
-                  className="flex items-center gap-3 py-2.5 rounded-lg px-2 hover:bg-muted/50 transition-colors"
+                  className="flex items-center gap-3 py-2 rounded-lg px-2 hover:bg-muted/50 transition-colors"
                 >
                   <div
                     className="shrink-0 w-10 h-10 grid place-items-center rounded-lg bg-muted text-muted-foreground"
@@ -122,28 +124,26 @@ const DashboardWidgetsPage = () => {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{meta.label}</p>
-                    <p className="text-xs text-muted-foreground truncate">{meta.description}</p>
+                    <p className="text-xs text-muted-foreground sm:truncate">{meta.description}</p>
                   </div>
                   <div className="flex items-center gap-1">
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
+                      size="icon-sm"
                       onClick={() => move(index, -1)}
                       disabled={index === 0}
                       aria-label={`Mover ${meta.label} para cima`}
                     >
-                      <ArrowUp className="w-4 h-4" />
+                      <ArrowUp className="w-4 h-4 shrink-0" />
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
+                      size="icon-sm"
                       onClick={() => move(index, 1)}
                       disabled={index === widgetOrder.length - 1}
                       aria-label={`Mover ${meta.label} para baixo`}
                     >
-                      <ArrowDown className="w-4 h-4" />
+                      <ArrowDown className="w-4 h-4 shrink-0" />
                     </Button>
                   </div>
                   <Switch
@@ -161,27 +161,27 @@ const DashboardWidgetsPage = () => {
 
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleReset} disabled={isDefault}>
-              <RotateCcw className="w-4 h-4 mr-2" />
+              <RotateCcw className="w-4 h-4 " />
               Restaurar padrão
             </Button>
             {hiddenWidgets.length > 0 && (
               <Button variant="outline" size="sm" onClick={handleShowAll}>
-                <Eye className="w-4 h-4 mr-2" />
+                <Eye className="w-4 h-4 " />
                 Mostrar todos
               </Button>
             )}
-            <p className="text-xs text-muted-foreground ml-auto flex items-center gap-1.5">
+            <p className="text-xs text-muted-foreground ml-auto flex items-center gap-2">
               {hiddenWidgets.length > 0 ? (
-                <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                <EyeOff className="w-4.5 h-4.5" aria-hidden="true" />
               ) : (
-                <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                <Eye className="w-4.5 h-4.5" aria-hidden="true" />
               )}
               As mudanças são salvas automaticamente
             </p>
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };
 

@@ -1,25 +1,25 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useEffect, useMemo } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
   Plus,
-  Search,
   Trash2,
   Eye,
+  Pencil,
   MoreHorizontal,
   Package,
   Calendar,
   ArrowUpDown,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Download,
-  Loader2,
   X,
   Copy,
+  Clock,
+  ArrowRight,
+  XCircle,
 } from "lucide-react";
+import { ResultsPagination } from "@/components/ResultsPagination";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -58,19 +58,31 @@ import {
 } from "@/features/service-orders";
 import { toast } from "sonner";
 import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOverlay";
+import { formatDateBr, formatNumberBr } from "@/lib/format";
 import {
   buildServiceOrderListParams,
   parseServiceOrderListParams,
   hasActiveFilters as hasActiveFiltersFn,
   toDateRangeIso,
 } from "@/features/service-orders/lib/list-url-state";
+import { isOverdue } from "@/features/service-orders/lib/dashboard-metrics";
+import { SearchField } from "@/components/SearchField";
+import { Skeleton } from "@/components/ui/skeleton";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { FilterChip } from "@/components/FilterChip";
+import { Label } from "@/components/ui/label";
+import { PageTitle } from "../../../components/PageHeader";
+import { plural } from "@/lib/plural";
 
 const PAGE_SIZE = 20;
 
 const STATUS_FILTERS: { value: OsStatus | "all"; label: string }[] = [
   { value: "all", label: "Todas" },
   { value: "aberta", label: "Abertas" },
-  { value: "em_producao", label: "Em Produção" },
+  { value: "aprovada", label: "Aprovadas" },
+  { value: "em_producao", label: "Em produção" },
+  { value: "pronta", label: "Prontas" },
+  { value: "entregue", label: "Entregues" },
   { value: "concluida", label: "Concluídas" },
   { value: "cancelada", label: "Canceladas" },
 ];
@@ -84,11 +96,27 @@ const ServiceOrderList = () => {
   const [statusFilter, setStatusFilter] = useState<OsStatus | "all">(initial.statusFilter);
   const [sortDesc, setSortDesc] = useState(initial.sortDesc);
   const [page, setPage] = useState(initial.page);
+
+  const irParaPagina = (p: number) => {
+    setPage(p);
+    window.scrollTo({ top: 0 });
+  };
   const [productQuery, setProductQuery] = useState(initial.productQuery);
   const [dateFrom, setDateFrom] = useState<Date | undefined>(initial.dateFrom);
   const [dateTo, setDateTo] = useState<Date | undefined>(initial.dateTo);
   const [exporting, setExporting] = useState(false);
   const [pdfProgress, setPdfProgress] = useState<PdfProgress | null>(null);
+  // Cancelamento do PDF: o overlay fecha na hora; o laço para no próximo passo.
+  const pdfAbortRef = useRef<AbortController | null>(null);
+
+  const cancelExportPdf = () => {
+    pdfAbortRef.current?.abort();
+    pdfAbortRef.current = null;
+    setExporting(false);
+    setPdfProgress(null);
+    toast.info("Geração cancelada");
+  };
+  const [cancelTarget, setCancelTarget] = useState<StoredServiceOrder | null>(null);
 
   // Convert local Date -> inclusive day range ISO bounds for the query.
   const { dateFromIso, dateToIso } = useMemo(
@@ -173,18 +201,23 @@ const ServiceOrderList = () => {
     void refetchAllFiltered();
   };
 
-  const handleChangeStatus = (id: string, status: OsStatus) => {
+  const handleChangeStatus = async (id: string, status: OsStatus) => {
+    setCancelTarget(null);
     try {
-      updateStatus(id, status);
+      await updateStatus(id, status);
       toast.success(`Status atualizado para "${STATUS_CONFIG[status].label}"`);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Erro ao atualizar status");
+    } catch (err) {
+      toast.error(mensagemErro(err, "mudar a situação"));
     }
   };
 
-  const handleDelete = (id: string) => {
-    deleteOrder(id);
-    toast.success("Ordem de Serviço excluída");
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteOrder(id);
+      toast.success("Ordem de Serviço excluída");
+    } catch {
+      toast.error("Não foi possível excluir a OS. Tente novamente.");
+    }
   };
 
   const handleDuplicate = async (order: StoredServiceOrder) => {
@@ -207,12 +240,14 @@ const ServiceOrderList = () => {
       toast.success(`OS ${osNumber} duplicada com sucesso!`);
       navigate(`/mockup/service-order?edit=${newOrder.id}`);
     } catch {
-      toast.error("Erro ao duplicar OS");
+      toast.error("Não foi possível duplicar a OS. Tente novamente.");
     }
   };
 
   const handleExportPdf = async () => {
     setExporting(true);
+    const controller = new AbortController();
+    pdfAbortRef.current = controller;
     setPdfProgress({ stage: "Buscando OSs", current: 0, total: 0, percent: 0 });
     try {
       const data = allFilteredOrders;
@@ -266,15 +301,20 @@ const ServiceOrderList = () => {
         updatedAt: row.updatedAt,
       }));
       const logo = await getLogoDataUrl().catch(() => undefined);
-      const doc = await generateBatchPdf(orders, { status: statusFilter, search }, logo, (p) =>
-        setPdfProgress(p),
+      const doc = await generateBatchPdf(
+        orders,
+        { status: statusFilter, search },
+        logo,
+        (p) => setPdfProgress(p),
+        controller.signal,
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       doc.save(`ordens-servico-${today}.pdf`);
-      toast.success(`PDF gerado com ${orders.length} OS(s)`);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Erro ao gerar PDF");
+      toast.success(`PDF gerado com ${orders.length} ${orders.length === 1 ? "OS" : "OSs"}`);
+    } catch (err) {
+      if (!controller.signal.aborted) toast.error(mensagemErro(err, "gerar o PDF"));
     } finally {
+      if (pdfAbortRef.current === controller) pdfAbortRef.current = null;
       setExporting(false);
       setPdfProgress(null);
     }
@@ -324,18 +364,18 @@ const ServiceOrderList = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background">
       {/* Header */}
-      <div className="sticky top-0 z-30 bg-card/80 backdrop-blur-xl border-b border-border px-6 py-4">
-        <div className="flex items-center justify-between mb-4">
+      <div className="lg:sticky lg:top-0 z-sticky bg-card/80 backdrop-blur-sm border-b border-border px-4 md:px-6 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <div>
-            <h1 className="text-lg font-display font-bold text-foreground">Ordens de Serviço</h1>
+            <PageTitle>Ordens de Serviço</PageTitle>
             <p className="text-xs text-muted-foreground">
               {isLoading || loadingTotal
                 ? "Carregando ordens…"
                 : semLista || semTotal
                   ? "Total indisponível"
-                  : `${total} de ${allTotal} ordem(ns)`}
+                  : `${total} de ${plural(allTotal, "ordem", "ordens")}`}
             </p>
           </div>
           <div className="flex gap-2">
@@ -346,83 +386,81 @@ const ServiceOrderList = () => {
               onClick={handleExportPdf}
               disabled={exporting || total === 0 || loadingAllFiltered}
             >
-              {exporting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Download className="w-3.5 h-3.5" />
-              )}
+              <Download className="w-4.5 h-4.5" />
               Exportar PDF
             </Button>
             <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-order")}>
-              <Plus className="w-3.5 h-3.5" /> Nova OS
+              <Plus className="w-4.5 h-4.5" /> Nova OS
             </Button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              placeholder="Buscar por nº, cliente ou produto..."
-              value={search}
-              onChange={(e) => handleSearch(e.target.value)}
-              className="pl-9"
-            />
-          </div>
-          <div className="flex gap-2">
-            {STATUS_FILTERS.map((f) => (
-              <Button
-                key={f.value}
-                variant={statusFilter === f.value ? "default" : "outline"}
-                size="sm"
-                className="text-xs"
-                onClick={() => handleFilterChange(f.value)}
-              >
-                {f.label}
-              </Button>
-            ))}
+        <div className="flex flex-col xl:flex-row gap-3">
+          <SearchField
+            value={search}
+            onValueChange={(v) => handleSearch(v)}
+            label="Buscar"
+            placeholder="Buscar por nº, cliente ou produto…"
+            size="sm"
+            className="flex-1"
+          />
+          <div className="flex items-center gap-2">
+            <div className="flex w-0 flex-1 gap-2 overflow-x-auto xl:w-auto xl:flex-none xl:overflow-visible">
+              {STATUS_FILTERS.map((f) => (
+                <FilterChip
+                  key={f.value}
+                  active={statusFilter === f.value}
+                  className="shrink-0"
+                  onClick={() => handleFilterChange(f.value)}
+                >
+                  {f.label}
+                </FilterChip>
+              ))}
+            </div>
             <Button
               variant="ghost"
               size="icon"
+              className="shrink-0"
               aria-label={sortDesc ? "Ordenar por data crescente" : "Ordenar por data decrescente"}
               onClick={() => setSortDesc(!sortDesc)}
             >
-              <ArrowUpDown className="w-4 h-4" />
+              <ArrowUpDown className="w-4 h-4 shrink-0" />
             </Button>
           </div>
         </div>
 
         {/* Advanced filters: product + creation date range — all URL-synced */}
-        <div className="flex flex-wrap items-end gap-2 mt-3">
-          <div className="flex flex-col">
-            <label className="text-caption font-mono text-muted-foreground uppercase mb-1">
+        <div className="flex flex-wrap items-center gap-2 mt-2">
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-produto" className="text-xs text-muted-foreground">
               Produto
-            </label>
+            </Label>
             <div className="relative">
-              <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+              <Package className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
               <Input
+                id="lista-produto"
                 value={productQuery}
                 onChange={(e) => handleProductChange(e.target.value)}
                 placeholder="Nome ou SKU…"
-                className="h-8 w-[200px] pl-7 text-xs"
+                className="h-9 w-full pl-7 lg:w-[200px]"
               />
             </div>
           </div>
-          <div className="flex flex-col">
-            <label className="text-caption font-mono text-muted-foreground uppercase mb-1">
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-criada-de" className="text-xs text-muted-foreground">
               Criada de
-            </label>
+            </Label>
             <Popover>
-              <PopoverTrigger asChild>
+              <PopoverTrigger asChild id="lista-criada-de">
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="xs"
                   className={cn(
-                    "h-8 w-[160px] justify-start text-left text-xs font-normal",
+                    "w-full justify-start text-left font-normal lg:w-[160px]",
                     !dateFrom && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                  <Calendar className="w-4.5 h-4.5 " />
                   {dateFrom ? formatDate(dateFrom, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>
@@ -437,21 +475,21 @@ const ServiceOrderList = () => {
               </PopoverContent>
             </Popover>
           </div>
-          <div className="flex flex-col">
-            <label className="text-caption font-mono text-muted-foreground uppercase mb-1">
+          <div className="flex items-center gap-2">
+            <Label htmlFor="lista-criada-at" className="text-xs text-muted-foreground">
               Criada até
-            </label>
+            </Label>
             <Popover>
-              <PopoverTrigger asChild>
+              <PopoverTrigger asChild id="lista-criada-at">
                 <Button
                   variant="outline"
-                  size="sm"
+                  size="xs"
                   className={cn(
-                    "h-8 w-[160px] justify-start text-left text-xs font-normal",
+                    "w-full justify-start text-left font-normal lg:w-[160px]",
                     !dateTo && "text-muted-foreground",
                   )}
                 >
-                  <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                  <Calendar className="w-4.5 h-4.5 " />
                   {dateTo ? formatDate(dateTo, "dd/MM/yyyy") : "Selecionar"}
                 </Button>
               </PopoverTrigger>
@@ -469,21 +507,26 @@ const ServiceOrderList = () => {
           {hasActiveFilters && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 gap-1 text-xs text-muted-foreground ml-auto"
+              size="xs"
+              className="gap-1 text-muted-foreground ml-auto"
               onClick={clearAllFilters}
               title="Remove todos os filtros e limpa a URL"
             >
-              <X className="w-3.5 h-3.5" /> Limpar filtros
+              <X className="w-4.5 h-4.5" /> Limpar filtros
             </Button>
           )}
         </div>
       </div>
 
       {/* List */}
-      <div className="max-w-5xl mx-auto p-6">
+      <div className="px-4 md:px-6 pt-3 pb-6 md:pb-20">
         {isLoading ? (
-          <div className="min-h-64" aria-busy="true" />
+          <div className="space-y-2" role="status" aria-busy="true">
+            <span className="sr-only">Carregando</span>
+            {Array.from({ length: 8 }).map((_, i) => (
+              <Skeleton key={i} className="h-16 rounded-lg" />
+            ))}
+          </div>
         ) : semLista ? (
           <ErrorState
             size="page"
@@ -512,7 +555,7 @@ const ServiceOrderList = () => {
           )
         ) : (
           <>
-            <div className="space-y-3">
+            <div className="space-y-2">
               <AnimatePresence>
                 {paginated.map((order) => {
                   const cfg = STATUS_CONFIG[order.status] ?? STATUS_CONFIG.aberta;
@@ -524,78 +567,113 @@ const ServiceOrderList = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="bg-card border border-border rounded-xl p-4 hover:border-primary/30 transition-colors group cursor-pointer"
-                      onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
+                      className="group relative bg-card border border-border rounded-xl px-4 py-2 hover:border-primary/30 transition-colors"
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-3 mb-1">
-                            <span className="font-mono text-sm font-semibold text-foreground">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <Link
+                              to={`/mockup/service-order?edit=${order.id}`}
+                              className="font-mono text-sm text-foreground after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                            >
                               {order.osNumber}
-                            </span>
+                            </Link>
                             <Badge
                               variant="outline"
-                              className={`${cfg.bg} ${cfg.color} border-0 text-caption whitespace-nowrap`}
+                              className={`${cfg.bg} ${cfg.color} border-0 text-caption whitespace-nowrap inline-flex items-center`}
                             >
+                              {cfg.icon && (
+                                <cfg.icon className=" h-4 w-4 shrink-0" aria-hidden="true" />
+                              )}
                               {cfg.label}
                             </Badge>
                           </div>
-                          <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
-                            <span className="flex items-center gap-1">
-                              <Package className="w-3 h-3" />
-                              {order.productName || "Sem produto"}
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                            {isOverdue(order) ? (
+                              <span className="inline-flex items-center gap-1 text-xs font-medium text-destructive">
+                                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                Atrasada · {formatDateBr(order.deliveryDate)}
+                              </span>
+                            ) : order.deliveryDate ? (
+                              <span className="text-xs text-muted-foreground">
+                                Entrega:{" "}
+                                <span className="font-medium text-foreground">
+                                  {formatDateBr(order.deliveryDate)}
+                                </span>
+                              </span>
+                            ) : null}
+                            {order.quantity && (
+                              <span>Qtd: {formatNumberBr(Number(order.quantity))}</span>
+                            )}
+                            <span className="inline-flex items-center gap-1">
+                              <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+                              {new Date(order.createdAt).toLocaleDateString("pt-BR")}
+                            </span>
+                          </div>
+                          <div className="flex min-w-0 items-center gap-3 text-sm">
+                            <span
+                              className="flex min-w-0 items-center gap-2"
+                              title={order.productName || "Sem produto"}
+                            >
+                              <Package
+                                className="h-4 w-4 shrink-0 text-muted-foreground"
+                                aria-hidden="true"
+                              />
+                              <span className="truncate text-sm text-foreground">
+                                {order.productName || "Sem produto"}
+                              </span>
                             </span>
                             {order.clientName && (
-                              <span className="flex items-center gap-1">
-                                <FileText className="w-3 h-3" />
-                                {order.clientName}
-                                {order.clientCompany && ` • ${order.clientCompany}`}
+                              <span
+                                className="flex min-w-0 items-center gap-2"
+                                title={`${order.clientName}${order.clientCompany ? ` • ${order.clientCompany}` : ""}`}
+                              >
+                                <FileText
+                                  className="h-4 w-4 shrink-0 text-muted-foreground"
+                                  aria-hidden="true"
+                                />
+                                <span className="truncate text-sm text-muted-foreground">
+                                  {order.clientName}
+                                  {order.clientCompany && ` • ${order.clientCompany}`}
+                                </span>
                               </span>
                             )}
                             {order.technique && (
-                              <span className="hidden md:inline">{order.technique}</span>
+                              <span className="hidden shrink-0 text-sm text-muted-foreground md:inline">
+                                {order.technique}
+                              </span>
                             )}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-x-4 text-caption text-muted-foreground/60 mt-1">
-                            <span className="flex items-center gap-1">
-                              <Calendar className="w-3 h-3" />
-                              Criada: {new Date(order.createdAt).toLocaleDateString("pt-BR")}
-                            </span>
-                            {order.deliveryDate && <span>Entrega: {order.deliveryDate}</span>}
-                            {order.quantity && <span>Qtd: {order.quantity}</span>}
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1">
+                        <div className="relative z-10 flex items-center gap-1">
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-8 w-8"
+                            size="icon-sm"
                             onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
-                            aria-label={`Abrir OS ${order.osNumber}`}
+                            aria-label={`Editar OS ${order.osNumber}`}
                           >
-                            <Eye className="w-3.5 h-3.5" />
+                            <Pencil className="w-4.5 h-4.5" />
                           </Button>
 
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon"
-                                className="h-8 w-8"
+                                size="icon-sm"
                                 aria-label={`Ações da OS ${order.osNumber}`}
                               >
-                                <MoreHorizontal className="w-3.5 h-3.5" />
+                                <MoreHorizontal className="w-4.5 h-4.5" />
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
                               <DropdownMenuItem
                                 onClick={() => navigate(`/mockup/service-order?edit=${order.id}`)}
                               >
-                                <Eye className="w-3.5 h-3.5 mr-2" /> Visualizar / Editar
+                                <Eye className="w-4.5 h-4.5 " /> Visualizar / Editar
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => handleDuplicate(order)}>
-                                <Copy className="w-3.5 h-3.5 mr-2" /> Duplicar OS
+                                <Copy className="w-4.5 h-4.5 " /> Duplicar OS
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               {nextStatuses.length > 0 ? (
@@ -603,12 +681,22 @@ const ServiceOrderList = () => {
                                   {nextStatuses.map((s) => (
                                     <DropdownMenuItem
                                       key={s}
-                                      onClick={() => handleChangeStatus(order.id, s)}
+                                      onClick={() =>
+                                        s === "cancelada"
+                                          ? setCancelTarget(order)
+                                          : handleChangeStatus(order.id, s)
+                                      }
                                     >
-                                      <CheckCircle2
-                                        className={`w-3.5 h-3.5 mr-2 ${STATUS_CONFIG[s].color}`}
-                                      />
-                                      {STATUS_CONFIG[s].label}
+                                      {s === "cancelada" ? (
+                                        <XCircle className="w-4.5 h-4.5 text-destructive" />
+                                      ) : (
+                                        <ArrowRight
+                                          className={`w-4.5 h-4.5 ${STATUS_CONFIG[s].color}`}
+                                        />
+                                      )}
+                                      {s === "cancelada"
+                                        ? "Cancelar OS"
+                                        : `Mudar para ${STATUS_CONFIG[s].label}`}
                                     </DropdownMenuItem>
                                   ))}
                                   <DropdownMenuSeparator />
@@ -627,7 +715,7 @@ const ServiceOrderList = () => {
                                     onSelect={(e) => e.preventDefault()}
                                     className="text-destructive"
                                   >
-                                    <Trash2 className="w-3.5 h-3.5 mr-2" /> Excluir
+                                    <Trash2 className="w-4.5 h-4.5 " /> Excluir
                                   </DropdownMenuItem>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
@@ -641,7 +729,10 @@ const ServiceOrderList = () => {
                                   </AlertDialogHeader>
                                   <AlertDialogFooter>
                                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                    <AlertDialogAction onClick={() => handleDelete(order.id)}>
+                                    <AlertDialogAction
+                                      variant="destructive"
+                                      onClick={() => handleDelete(order.id)}
+                                    >
                                       Excluir
                                     </AlertDialogAction>
                                   </AlertDialogFooter>
@@ -659,27 +750,16 @@ const ServiceOrderList = () => {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 mt-6">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 1}
-                  onClick={() => setPage(page - 1)}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </Button>
-                <span className="text-sm text-muted-foreground font-mono">
-                  {page} / {totalPages}
-                </span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page >= totalPages}
-                  onClick={() => setPage(page + 1)}
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              </div>
+              <ResultsPagination
+                className="mt-6"
+                page={page}
+                pageSize={PAGE_SIZE}
+                total={total}
+                totalPages={totalPages}
+                onPageChange={irParaPagina}
+                itemNoun="ordem"
+                itemNounPlural="ordens"
+              />
             )}
           </>
         )}
@@ -689,7 +769,31 @@ const ServiceOrderList = () => {
         open={!!pdfProgress}
         title="Gerando PDF consolidado…"
         progress={pdfProgress}
+        onCancel={exporting ? cancelExportPdf : undefined}
       />
+
+      <AlertDialog
+        open={!!cancelTarget}
+        onOpenChange={(aberto) => !aberto && setCancelTarget(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancelar {cancelTarget?.osNumber}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A ordem sai da produção. Você ainda poderá consultá-la na lista.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() => cancelTarget && handleChangeStatus(cancelTarget.id, "cancelada")}
+            >
+              Cancelar OS
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };

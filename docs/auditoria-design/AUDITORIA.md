@@ -2452,7 +2452,7 @@ Heurísticas de Nielsen: 1 visibilidade, 2 linguagem do usuário, 3 controle, 4 
 | M53  | Usar uma coluna nos rascunhos do celular           | `src/features/mockup/pages/MockupDrafts.tsx:156` +1    | M       | visto | E139    |
 | M54  | Mostrar o fim do nome do mockup nos cartões        | `src/features/mockup/pages/MockupDrafts.tsx:183` +2    | A       | visto | E146    |
 | M55  | Usar o mesmo formato de data nas três listas       | `src/features/mockup/pages/MockupDrafts.tsx:191` +2    | B       | visto | E144    |
-| M56  | Acrescentar busca em Rascunhos                     | `src/features/mockup/pages/MockupDrafts.tsx:158` +1    | M       | visto | backlog |
+| M56  | Acrescentar busca em Rascunhos                     | `src/features/mockup/pages/MockupDrafts.tsx:158` +1    | M       | visto | feito   |
 | M57  | Desfazer botão dentro de link                      | `src/features/mockup/pages/MockupDrafts.tsx:81` +3     | B       | visto | backlog |
 
 ### mockup-templates (`/mockup/templates`)
@@ -2504,7 +2504,7 @@ Heurísticas de Nielsen: 1 visibilidade, 2 linguagem do usuário, 3 controle, 4 
 | M20  | Dar nome aos controles deslizantes                               | `src/features/mockup/components/EditorRightPanel.tsx:584` +4    | M       | visto  | E131    |
 | M21  | Trocar a área de soltar logo por botão legível                   | `src/features/mockup/pages/MockupEditor.tsx:862` +2             | M       | visto  | backlog |
 | M22  | Aumentar a alça de redimensionar a logo                          | `src/features/mockup/pages/MockupEditor.tsx:787` +1             | M       | visto  | backlog |
-| M23  | Aceitar toque para mover a logo                                  | `src/features/mockup/pages/MockupEditor.tsx:689` +3             | M       | código | backlog |
+| M23  | Aceitar toque para mover a logo                                  | `src/features/mockup/pages/MockupEditor.tsx:689` +3             | M       | código | feito   |
 | M24  | Encurtar a opção padrão do seletor de cliente                    | `src/features/mockup/components/ClientSelector.tsx:56`          | B       | visto  | E086    |
 | M25  | Trocar o ícone de Centralizar logo                               | `src/features/mockup/components/MockupCanvas.tsx:157` +2        | B       | visto  | E086    |
 | M26  | Retirar o botão Voltar repetido do editor                        | `src/features/mockup/components/EditorTopBar.tsx:56` +2         | B       | visto  | E086    |
@@ -2816,7 +2816,7 @@ Heurísticas de Nielsen: 1 visibilidade, 2 linguagem do usuário, 3 controle, 4 
 | O83  | Rótulos dos diálogos de cliente e produto sem associação                    | `src/features/clients/pages/ClientsPage.tsx:294` +2            | M       | código | E065           |
 | O84  | Rótulo colado no campo nos diálogos de cliente                              | `src/features/clients/pages/ClientsPage.tsx:292` +1            | B       | visto  | E058           |
 | O94  | Excluir cliente e contato usa janela do navegador sem citar o nome          | `src/features/clients/pages/ClientsPage.tsx:175` +1            | A       | visto  | E067           |
-| O117 | Diálogo de contatos põe o formulário antes dos contatos                     | `src/features/clients/components/ClientContactsDialog.tsx:133` | M       | visto  | backlog        |
+| O117 | Diálogo de contatos põe o formulário antes dos contatos                     | `src/features/clients/components/ClientContactsDialog.tsx:133` | M       | visto  | feito          |
 | O119 | Clientes carrega todos de uma vez numa página de 28 mil px                  | `src/features/clients/pages/ClientsPage.tsx:239`               | M       | visto  | fora de escopo |
 | O122 | Clientes e catálogo carregando não reservam o espaço real                   | `src/features/clients/pages/ClientsPage.tsx:234` +2            | M       | visto  | E113           |
 
@@ -2951,7 +2951,7 @@ Heurísticas de Nielsen: 1 visibilidade, 2 linguagem do usuário, 3 controle, 4 
 | B94  | Recolher os filtros técnicos da Auditoria              | `src/features/audit/components/AuditFilters.tsx:89` +3        | M       | visto  | E095    |
 | B95  | Caber o texto dentro dos filtros da Auditoria          | `src/features/audit/components/AuditFilters.tsx:214` +2       | M       | visto  | E095    |
 | B96  | Traduzir ação e tabela na Auditoria                    | `src/features/audit/pages/AuditLogPage.tsx:367` +6            | A       | visto  | E143    |
-| B97  | Mostrar o que mudou na lista da Auditoria              | `src/features/audit/pages/AuditLogPage.tsx:343` +1            | A       | visto  | backlog |
+| B97  | Mostrar o que mudou na lista da Auditoria              | `src/features/audit/pages/AuditLogPage.tsx:343` +1            | A       | visto  | feito   |
 | B98  | Deixar uma só forma de abrir o evento                  | `src/features/audit/pages/AuditLogPage.tsx:386` +1            | M       | visto  | backlog |
 | B99  | Reduzir o título da Auditoria e da Organização         | `src/features/audit/pages/AuditLogPage.tsx:182` +3            | M       | visto  | E048    |
 | B100 | Dizer em palavras os atalhos da Auditoria              | `src/features/audit/pages/AuditLogPage.tsx:197` +2            | B       | visto  | backlog |
@@ -3378,7 +3378,7 @@ Heurísticas de Nielsen: 1 visibilidade, 2 linguagem do usuário, 3 controle, 4 
 | A65  | Escrever OS e Ordem de Serviço sempre do mesmo jeito                    | `src/features/mockup/components/EditorTopBar.tsx:101` +2               | M       | visto  | E142    |
 | A66  | Usar o mesmo nome no menu, na busca e no título da tela                 | `src/components/AppSidebar.tsx:118` +9                                 | M       | visto  | E126    |
 | A67  | Trocar "Template" por "Modelo"                                          | `src/components/AppSidebar.tsx:81` +14                                 | B       | visto  | E142    |
-| A68  | Traduzir Analytics, Widgets e Dashboard no menu                         | `src/components/AppSidebar.tsx:62` +3                                  | M       | visto  | backlog |
+| A68  | Traduzir Analytics, Widgets e Dashboard no menu                         | `src/components/AppSidebar.tsx:62` +3                                  | M       | visto  | feito   |
 | A69  | Trocar a frase de amostra em inglês do cartão de marca                  | `src/features/dam/components/BrandPreviewCard.tsx:127`                 | B       | código | backlog |
 | A70  | Escrever botões com maiúscula só na primeira palavra                    | `src/components/MfaChallenge.tsx:103` +29                              | M       | visto  | E145    |
 | A71  | Escrever títulos com maiúscula só na primeira palavra                   | `src/components/KeyboardShortcutsDialog.tsx:28` +66                    | M       | visto  | E145    |

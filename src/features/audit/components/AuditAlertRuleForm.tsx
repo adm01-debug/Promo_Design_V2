@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, Plus, Trash2, ChevronDown } from "lucide-react";
+import { Plus, Trash2, ChevronDown } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -26,11 +26,13 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useCreateAuditAlertRule } from "../hooks/use-audit-alerts";
 import type { AuditAdvancedCondition, AuditAdvancedOp } from "../hooks/use-audit-alerts";
 import type { AuditAction } from "../hooks/use-audit-log";
 import type { AuditFilterState } from "./AuditFilters";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { plural } from "@/lib/plural";
 
 const ALL_ACTIONS: AuditAction[] = ["INSERT", "UPDATE", "DELETE"];
 const SENTINEL_ANY = "__any__";
@@ -62,7 +64,6 @@ export function AuditAlertRuleForm({
   members,
   prefill,
 }: Props) {
-  const { toast } = useToast();
   const create = useCreateAuditAlertRule();
 
   const [name, setName] = useState("");
@@ -92,7 +93,7 @@ export function AuditAlertRuleForm({
   const handleSubmit = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      toast({ title: "Dê um nome para a regra", variant: "destructive" });
+      toast.error("Dê um nome para a regra");
       return;
     }
     try {
@@ -110,15 +111,11 @@ export function AuditAlertRuleForm({
           .map((c) => ({ ...c, key: c.key.trim(), value: c.value.trim() }))
           .filter((c) => c.key.length > 0),
       });
-      toast({ title: "Regra criada", description: trimmed });
+      toast.success("Regra criada", { description: trimmed });
       reset();
       onOpenChange(false);
     } catch (err) {
-      toast({
-        title: "Erro ao criar regra",
-        description: (err as Error).message,
-        variant: "destructive",
-      });
+      toast.error(mensagemErro(err, "criar a regra"));
     }
   };
 
@@ -127,7 +124,7 @@ export function AuditAlertRuleForm({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg" data-testid="audit-alert-rule-dialog">
+      <DialogContent size="sm" data-testid="audit-alert-rule-dialog">
         <DialogHeader>
           <DialogTitle>Nova regra de alerta</DialogTitle>
           <DialogDescription>
@@ -136,7 +133,7 @@ export function AuditAlertRuleForm({
         </DialogHeader>
 
         <div className="space-y-4 py-2">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="alert-name">Nome</Label>
             <Input
               id="alert-name"
@@ -149,10 +146,10 @@ export function AuditAlertRuleForm({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label>Ações</Label>
+            <div className="space-y-2">
+              <Label htmlFor="regra-a-es">Ações</Label>
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger asChild id="regra-a-es">
                   <Button
                     variant="outline"
                     className="w-full justify-start font-normal"
@@ -175,13 +172,13 @@ export function AuditAlertRuleForm({
               </DropdownMenu>
             </div>
 
-            <div className="space-y-1.5">
-              <Label>Tabela</Label>
+            <div className="space-y-2">
+              <Label htmlFor="regra-tabela">Tabela</Label>
               <Select
                 value={tableName ?? SENTINEL_ANY}
                 onValueChange={(v) => setTableName(v === SENTINEL_ANY ? undefined : v)}
               >
-                <SelectTrigger data-testid="audit-alert-rule-table">
+                <SelectTrigger data-testid="audit-alert-rule-table" id="regra-tabela">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -196,13 +193,13 @@ export function AuditAlertRuleForm({
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label>Usuário-alvo (opcional)</Label>
+          <div className="space-y-2">
+            <Label htmlFor="regra-usu-rio-alvo-opcional">Usuário-alvo (opcional)</Label>
             <Select
               value={targetUserId ?? SENTINEL_ANY}
               onValueChange={(v) => setTargetUserId(v === SENTINEL_ANY ? undefined : v)}
             >
-              <SelectTrigger>
+              <SelectTrigger id="regra-usu-rio-alvo-opcional">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -217,7 +214,7 @@ export function AuditAlertRuleForm({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="alert-vk">Chave JSON (opcional)</Label>
               <Input
                 id="alert-vk"
@@ -226,7 +223,7 @@ export function AuditAlertRuleForm({
                 placeholder="Ex.: status"
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="alert-vq">Valor contém</Label>
               <Input
                 id="alert-vq"
@@ -241,23 +238,23 @@ export function AuditAlertRuleForm({
             <CollapsibleTrigger asChild>
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-7 px-2 text-xs gap-1.5"
+                size="xs"
+                className="gap-2"
                 data-testid="audit-alert-rule-advanced-toggle"
               >
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform ${advancedOpen ? "rotate-180" : ""}`}
+                  className={`h-4.5 w-4.5 transition-transform ${advancedOpen ? "rotate-180" : ""}`}
                 />
                 Condições avançadas
                 {advancedConditions.length > 0 && (
-                  <Badge variant="secondary" className="h-5 px-2 text-caption">
+                  <Badge variant="secondary" className="px-2">
                     {advancedConditions.length}
                   </Badge>
                 )}
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 space-y-2">
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 Todas as condições devem ser verdadeiras (AND) para a regra disparar.
               </p>
               {advancedConditions.map((cond, idx) => (
@@ -274,8 +271,8 @@ export function AuditAlertRuleForm({
                       )
                     }
                     placeholder="chave"
-                    className="h-8"
-                    aria-label="Chave"
+                    className="h-9"
+                    aria-label={`Chave da condição ${idx + 1}`}
                   />
                   <Select
                     value={cond.op}
@@ -285,7 +282,7 @@ export function AuditAlertRuleForm({
                       )
                     }
                   >
-                    <SelectTrigger className="h-8">
+                    <SelectTrigger className="h-9">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -304,46 +301,48 @@ export function AuditAlertRuleForm({
                       )
                     }
                     placeholder="valor"
-                    className="h-8"
-                    aria-label="Valor"
+                    className="h-9"
+                    aria-label={`Valor da condição ${idx + 1}`}
                   />
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
                     onClick={() =>
                       setAdvancedConditions((prev) => prev.filter((_, i) => i !== idx))
                     }
                     aria-label="Remover condição"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4.5 w-4.5" />
                   </Button>
                 </div>
               ))}
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                className="h-8 gap-1.5"
+                size="xs"
+                className="gap-2"
                 onClick={() =>
                   setAdvancedConditions((prev) => [...prev, { key: "", op: "contains", value: "" }])
                 }
                 data-testid="audit-alert-rule-advanced-add"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-4.5 w-4.5" />
                 Adicionar condição
               </Button>
             </CollapsibleContent>
           </Collapsible>
 
-          <div className="space-y-1.5">
-            <Label>Quem recebe a notificação</Label>
+          <div className="space-y-2">
+            <Label htmlFor="regra-quem-recebe-a-notifica-o">Quem recebe a notificação</Label>
             <Select
               value={recipientsMode}
               onValueChange={(v) => setRecipientsMode(v as RecipientsMode)}
             >
-              <SelectTrigger data-testid="audit-alert-rule-recipients-mode">
+              <SelectTrigger
+                data-testid="audit-alert-rule-recipients-mode"
+                id="regra-quem-recebe-a-notifica-o"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -355,10 +354,10 @@ export function AuditAlertRuleForm({
           </div>
 
           {recipientsMode === "users" && (
-            <div className="space-y-1.5">
-              <Label>Selecione os usuários</Label>
+            <div className="space-y-2">
+              <Label htmlFor="regra-selecione-os-usu-rios">Selecione os usuários</Label>
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger asChild id="regra-selecione-os-usu-rios">
                   <Button
                     variant="outline"
                     className="w-full justify-start font-normal"
@@ -366,7 +365,7 @@ export function AuditAlertRuleForm({
                   >
                     {recipientUserIds.length === 0
                       ? "Nenhum selecionado"
-                      : `${recipientUserIds.length} usuário(s)`}
+                      : plural(recipientUserIds.length, "usuário", "usuários")}
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="max-h-72 overflow-y-auto">
@@ -387,14 +386,14 @@ export function AuditAlertRuleForm({
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 Você sempre receberá suas próprias regras, mesmo que não esteja na lista.
               </p>
             </div>
           )}
 
           {(actions.length > 0 || tableName || targetUserId) && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1">
               {actions.map((a) => (
                 <Badge key={a} variant="secondary">
                   {a}
@@ -419,7 +418,6 @@ export function AuditAlertRuleForm({
             disabled={create.isPending}
             data-testid="audit-alert-rule-submit"
           >
-            {create.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
             Criar regra
           </Button>
         </DialogFooter>

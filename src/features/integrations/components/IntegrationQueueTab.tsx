@@ -1,13 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock3,
-  ListPlus,
-  Loader2,
-  RefreshCw,
-  Send,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock3, ListPlus, RefreshCw, Send } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -29,6 +21,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import ErrorState from "@/components/ErrorState";
+import { StatCard } from "@/components/StatCard";
 import { useOrganizations } from "@/hooks/use-organization";
 import { IntegrationQueueTable } from "./IntegrationQueueTable";
 import { TechniqueMapFormDialog } from "./TechniqueMapFormDialog";
@@ -46,6 +40,7 @@ import {
   type TechniqueMapEntry,
   type TechniqueMapInput,
 } from "../hooks/use-technique-map";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 type StatusFilter = IntegrationStatus | "all";
 type DestinationFilter = IntegrationDestination | "all";
@@ -64,20 +59,25 @@ const CLOSED_MAP_DIALOG: MapDialogState = {
 
 /**
  * Fila multi-destino: cada evento de OS ou design que precisa chegar em
- * Promo Champions, Fast Gravacoes ou Promo Supply. Destino sem credencial
+ * Promo Champions, Fast Gravações ou Promo Supply. Destino sem credencial
  * (CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL, FAST_GRAVACOES_API_URL) fica
  * pendente para sempre - e o alerta abaixo denuncia isso.
  */
+const FILTROS_DA_FILA = { situacao: "all", destino: "all" };
+
 export function IntegrationQueueTab() {
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [destinationFilter, setDestinationFilter] = useState<DestinationFilter>("all");
+  const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_FILA);
+  const statusFilter = (filtros.situacao || "all") as StatusFilter;
+  const destinationFilter = (filtros.destino || "all") as DestinationFilter;
+  const setStatusFilter = (value: StatusFilter) => mudarFiltros({ situacao: value });
+  const setDestinationFilter = (value: DestinationFilter) => mudarFiltros({ destino: value });
   const [mapDialog, setMapDialog] = useState<MapDialogState>(CLOSED_MAP_DIALOG);
   const [entryToDelete, setEntryToDelete] = useState<TechniqueMapEntry | null>(null);
 
   const { can } = useOrganizations();
   const canManageMap = can(["owner", "admin"]);
 
-  const { data, isLoading, isError, error, refetch, isFetching } = useIntegrationQueue({
+  const { data, isLoading, isError, refetch, isFetching } = useIntegrationQueue({
     status: statusFilter,
     destination: destinationFilter,
   });
@@ -92,7 +92,7 @@ export function IntegrationQueueTab() {
   const unmapped = data?.unmappedTechnique ?? 0;
   const skipped = data?.skipped ?? 0;
 
-  // Ids de tecnica ja usados no Fast Gravacoes: viram sugestao no formulario
+  // Ids de tecnica ja usados no Fast Gravações: viram sugestao no formulario
   // (id inventado faz a entrega falhar no destino).
   const destinations = useMemo(
     () => Array.from(new Set(entries.map((entry) => entry.fg_technique_id))).sort(),
@@ -150,59 +150,64 @@ export function IntegrationQueueTab() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {stuck > 0 && (
         <Alert variant="destructive">
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-          <AlertTitle>A fila nao esta sendo enviada</AlertTitle>
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertTitle>A fila não está sendo enviada</AlertTitle>
           <AlertDescription>
             {stuck === 1
-              ? "1 evento esta pendente ha mais de 15 minutos e o envio ja deveria ter acontecido."
-              : `${stuck} eventos estao pendentes ha mais de 15 minutos e o envio ja deveria ter acontecido.`}{" "}
-            Confira as credenciais do destino (CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL,
-            FAST_GRAVACOES_API_URL) na edge function integration-dispatcher.
+              ? "1 evento está pendente há mais de 15 minutos e o envio já deveria ter acontecido."
+              : `${stuck} eventos estão pendentes há mais de 15 minutos e o envio já deveria ter acontecido.`}{" "}
+            Avise o administrador: o envio está parado.
           </AlertDescription>
+          <details className="mt-2 text-caption">
+            <summary>Detalhe técnico</summary>
+            <p className="mt-1 break-words font-mono">
+              CHAMPIONS_WEBHOOK_URL, SUPPLY_WEBHOOK_URL, FAST_GRAVACOES_API_URL (edge function
+              integration-dispatcher)
+            </p>
+          </details>
         </Alert>
       )}
 
       {unmapped > 0 && (
         <Alert>
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-          <AlertTitle>Tecnica sem mapeamento para o Fast Gravacoes</AlertTitle>
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertTitle>Técnica sem mapeamento para o Fast Gravações</AlertTitle>
           <AlertDescription>
             {unmapped === 1
-              ? "1 evento vai para o Fast Gravacoes com a tecnica da OS fora do mapa e nao gera job la."
-              : `${unmapped} eventos vao para o Fast Gravacoes com a tecnica da OS fora do mapa e nao geram job la.`}{" "}
-            Cadastre a tecnica no mapa abaixo (Mapear, na linha do evento) e clique em Reprocessar
-            para reenviar o evento com a tecnica nova.
+              ? "1 evento vai para o Fast Gravações com a técnica da OS fora do mapa e não gera job la."
+              : `${unmapped} eventos vao para o Fast Gravações com a técnica da OS fora do mapa e não geram job la.`}{" "}
+            Cadastre a técnica no mapa abaixo (Mapear, na linha do evento) e clique em Reprocessar
+            para reenviar o evento com a técnica nova.
           </AlertDescription>
         </Alert>
       )}
 
       {skipped > 0 && (
         <Alert>
-          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <AlertTitle>Eventos ignorados pelo dispatcher</AlertTitle>
           <AlertDescription>
             {skipped === 1
-              ? "1 evento foi marcado como ignorado e nao sera reenviado automaticamente."
-              : `${skipped} eventos foram marcados como ignorados e nao serao reenviados automaticamente.`}{" "}
-            Veja o motivo na coluna Ultimo erro e reprocese se ainda fizer sentido.
+              ? "1 evento foi marcado como ignorado e não será reenviado automaticamente."
+              : `${skipped} eventos foram marcados como ignorados e não serão reenviados automaticamente.`}{" "}
+            Veja o motivo na coluna Último erro e reprocesse se ainda fizer sentido.
           </AlertDescription>
         </Alert>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {summary.map((item) => (
-          <Card key={item.label}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{item.label}</CardTitle>
-              <item.icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{item.value}</p>
-            </CardContent>
-          </Card>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {summary.map((item, i) => (
+          <StatCard
+            key={item.label}
+            index={i}
+            icon={item.icon}
+            value={isLoading ? "—" : isError ? "—" : item.value}
+            label={item.label}
+            inline
+          />
         ))}
       </div>
 
@@ -221,13 +226,13 @@ export function IntegrationQueueTab() {
             <SelectContent>
               <SelectItem value="all">Todos</SelectItem>
               <SelectItem value="champions">Promo Champions</SelectItem>
-              <SelectItem value="fast_gravacoes">Fast Gravacoes</SelectItem>
+              <SelectItem value="fast_gravacoes">Fast Gravações</SelectItem>
               <SelectItem value="supply">Promo Supply</SelectItem>
             </SelectContent>
           </Select>
 
           <label className="text-sm font-medium" htmlFor="filtro-situacao-integracao">
-            Situacao
+            Situação
           </label>
           <Select
             value={statusFilter}
@@ -248,32 +253,24 @@ export function IntegrationQueueTab() {
         </div>
 
         <Button type="button" variant="outline" onClick={() => refetch()} disabled={isFetching}>
-          {isFetching ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
-          )}
+          <RefreshCw className=" h-4 w-4" aria-hidden="true" />
           Atualizar
         </Button>
       </div>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="p-0">
           {isLoading ? (
-            <div className="space-y-3" aria-busy="true" aria-live="polite">
+            <div className="space-y-3 p-4" aria-busy="true" aria-live="polite">
               <span className="sr-only">Carregando a fila de integracao</span>
               <Skeleton className="h-8 w-full" />
               <Skeleton className="h-8 w-full" />
               <Skeleton className="h-8 w-full" />
             </div>
           ) : isError ? (
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-              <AlertTitle>Nao foi possivel carregar a fila</AlertTitle>
-              <AlertDescription>
-                {error instanceof Error ? error.message : "Erro desconhecido ao consultar a fila."}
-              </AlertDescription>
-            </Alert>
+            <div className="p-4">
+              <ErrorState title="Não foi possível carregar a fila" onRetry={() => void refetch()} />
+            </div>
           ) : (
             <IntegrationQueueTable
               events={events}
@@ -288,17 +285,17 @@ export function IntegrationQueueTab() {
 
       <Card>
         <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
-          <div className="space-y-1.5">
-            <CardTitle>Mapeamento de tecnicas do Fast Gravacoes</CardTitle>
+          <div className="space-y-2">
+            <CardTitle>Mapeamento de técnicas do Fast Gravações</CardTitle>
             <CardDescription>
-              Tecnica escrita na ordem de servico e a tecnica correspondente no Fast Gravacoes. O
-              que nao estiver aqui nao gera job no Fast Gravacoes, e quem mantem o mapa e owner ou
-              admin da organizacao.
+              Técnica escrita na ordem de serviço e a técnica correspondente no Fast Gravações. O
+              que não estiver aqui não gera job no Fast Gravações, e quem mantém o mapa é owner ou
+              admin da organização.
             </CardDescription>
           </div>
           {canManageMap && (
             <Button type="button" size="sm" onClick={() => openNewMapDialog()}>
-              <ListPlus className="mr-2 h-4 w-4" aria-hidden="true" />
+              <ListPlus className=" h-4 w-4" aria-hidden="true" />
               Novo mapeamento
             </Button>
           )}
@@ -306,20 +303,15 @@ export function IntegrationQueueTab() {
         <CardContent>
           {techniqueMap.isLoading ? (
             <div className="space-y-3" aria-busy="true" aria-live="polite">
-              <span className="sr-only">Carregando o mapa de tecnicas</span>
+              <span className="sr-only">Carregando o mapa de técnicas</span>
               <Skeleton className="h-8 w-full" />
               <Skeleton className="h-8 w-full" />
             </div>
           ) : techniqueMap.isError ? (
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-              <AlertTitle>Nao foi possivel carregar o mapa de tecnicas</AlertTitle>
-              <AlertDescription>
-                {techniqueMap.error instanceof Error
-                  ? techniqueMap.error.message
-                  : "Erro desconhecido ao consultar o mapa de tecnicas."}
-              </AlertDescription>
-            </Alert>
+            <ErrorState
+              title="Não foi possível carregar o mapa de técnicas"
+              onRetry={() => void techniqueMap.refetch()}
+            />
           ) : (
             <TechniqueMapTable
               entries={entries}
@@ -352,14 +344,15 @@ export function IntegrationQueueTab() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir mapeamento</AlertDialogTitle>
             <AlertDialogDescription>
-              A tecnica "{entryToDelete?.promo_technique}" deixa de gerar job no Fast Gravacoes: as
-              OS com essa tecnica passam a ir sem a tecnica e aparecem como Tecnica nao mapeada na
+              A técnica "{entryToDelete?.promo_technique}" deixa de gerar job no Fast Gravações: as
+              OS com essa técnica passam a ir sem a técnica e aparecem como Técnica não mapeada na
               fila.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleteEntry.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               disabled={deleteEntry.isPending}
               onClick={(event) => {
                 event.preventDefault();

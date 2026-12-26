@@ -7,8 +7,9 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { CalendarClock, Clock, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { CalendarClock, Clock, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { format } from "date-fns";
@@ -16,6 +17,8 @@ import { ptBR } from "date-fns/locale";
 import { BrandPreviewCard } from "../components/BrandPreviewCard";
 import { RuleChips } from "../components/RuleChips";
 import type { ColorEntry, FontEntry } from "../hooks/use-brand-guidelines";
+import { Spinner } from "@/components/ui/spinner";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 const EDGE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/brand-share";
 
@@ -44,25 +47,24 @@ const TOKEN_RE = /^[0-9a-f]{48}$/;
 function useShareLookup(token: string | undefined) {
   const [state, setState] = useState<{
     loading: boolean;
-    error: string | null;
+    error: "ínvalido" | "falha" | null;
     data: BrandShareSnapshot | null;
   }>({ loading: true, error: null, data: null });
 
   const reload = useCallback(async () => {
     if (!token || !TOKEN_RE.test(token)) {
-      setState({ loading: false, error: "Link inválido", data: null });
+      setState({ loading: false, error: "ínvalido", data: null });
       return;
     }
     setState({ loading: true, error: null, data: null });
     try {
       const res = await fetch(`${EDGE_URL}?token=${encodeURIComponent(token)}`);
       if (res.status === 404) {
-        setState({ loading: false, error: "Link inválido ou expirado", data: null });
+        setState({ loading: false, error: "ínvalido", data: null });
         return;
       }
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        setState({ loading: false, error: body.error ?? "Erro ao carregar o manual", data: null });
+        setState({ loading: false, error: "falha", data: null });
         return;
       }
       const body = await res.json();
@@ -70,7 +72,7 @@ function useShareLookup(token: string | undefined) {
     } catch {
       setState({
         loading: false,
-        error: "Erro de conexão. Verifique sua internet e tente novamente.",
+        error: "falha",
         data: null,
       });
     }
@@ -84,14 +86,15 @@ function useShareLookup(token: string | undefined) {
 }
 
 const BrandSharePublicPage = () => {
+  usePageTitle("Guia da marca");
   const { token = "" } = useParams<{ token: string }>();
-  const { loading, error, data } = useShareLookup(token);
+  const { loading, error, data, reload } = useShareLookup(token);
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex items-center gap-3 text-muted-foreground">
-          <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+        <div className="flex items-center gap-3 text-muted-foreground" role="status">
+          <Spinner size="md" />
           Carregando manual…
         </div>
       </div>
@@ -99,16 +102,16 @@ const BrandSharePublicPage = () => {
   }
 
   if (error) {
+    const invalid = error !== "falha";
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-6">
-        <Card className="w-full max-w-md text-center p-8">
-          <Lock className="w-10 h-10 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-          <h1 className="text-lg font-semibold">Link indisponível</h1>
-          <p className="text-sm text-muted-foreground mt-2">{error}</p>
-          <Button variant="outline" className="mt-6" asChild>
-            <Link to="https://promo-design-v2.vercel.app">Ir para o site</Link>
-          </Button>
-        </Card>
+        <ErrorState
+          size="page"
+          retrySize="lg"
+          title={invalid ? "Link inválido ou expirado" : "Não foi possível abrir o manual"}
+          description={invalid ? "Peça um link novo a quem enviou este guia." : undefined}
+          onRetry={invalid ? undefined : () => void reload()}
+        />
       </div>
     );
   }
@@ -122,7 +125,9 @@ const BrandSharePublicPage = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-6">
         <Card className="w-full max-w-md text-center p-8">
           <Clock className="w-10 h-10 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-          <h1 className="text-lg font-semibold">Manual indisponível</h1>
+          <h1 className="font-display text-title-sm font-semibold md:text-title md:font-semibold text-foreground">
+            Manual indisponível
+          </h1>
           <p className="text-sm text-muted-foreground mt-2">
             {data ? (statusLabel[data.status] ?? "Manual indisponível.") : "Manual indisponível."}
           </p>
@@ -149,15 +154,15 @@ const BrandSharePublicPage = () => {
       <header className="border-b bg-card">
         <div className="max-w-3xl mx-auto px-6 py-6 flex items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <h1 className="text-2xl font-bold">Manual de Marca</h1>
-              <Badge variant="secondary" className="gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2 mb-1">
+              <h1 className="text-title font-semibold whitespace-nowrap">Guia da marca</h1>
+              <Badge variant="secondary" className="gap-2">
+                <ShieldCheck className="w-4.5 h-4.5" aria-hidden="true" />
                 {clientName}
               </Badge>
             </div>
-            <p className="text-sm text-muted-foreground flex items-center gap-1.5">
-              <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" />
+            <p className="text-sm text-muted-foreground flex items-center gap-2">
+              <CalendarClock className="w-4.5 h-4.5" aria-hidden="true" />
               Atualizado em{" "}
               {format(new Date(g.updated_at), "d 'de' MMMM 'de' yyyy", { locale: ptBR })}
             </p>
@@ -177,7 +182,7 @@ const BrandSharePublicPage = () => {
         {hasRules ? (
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Regras</CardTitle>
+              <CardTitle as="h3">Regras</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <RuleChips items={doRules} variant="do" editable={false} />
@@ -189,7 +194,7 @@ const BrandSharePublicPage = () => {
         {g.notes ? (
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Notas</CardTitle>
+              <CardTitle as="h3">Notas</CardTitle>
             </CardHeader>
             <CardContent className="whitespace-pre-wrap text-sm text-muted-foreground">
               {g.notes}

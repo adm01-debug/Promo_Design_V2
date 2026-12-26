@@ -57,7 +57,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   // ── Câmera ────────────────────────────────────────────────
   {
     id: "crash-zoom",
-    label: "Crash Zoom",
+    label: "Zoom rápido",
     description: "Zoom violento e instantâneo no produto",
     group: "camera",
     icon: ZoomIn,
@@ -65,7 +65,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "dolly-in",
-    label: "Dolly In",
+    label: "Aproximação (dolly in)",
     description: "Aproximação suave e contínua",
     group: "camera",
     icon: ArrowDownToLine,
@@ -73,7 +73,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "dolly-out",
-    label: "Dolly Out",
+    label: "Afastamento (dolly out)",
     description: "Afastamento revelando o cenário",
     group: "camera",
     icon: ArrowUpFromLine,
@@ -89,7 +89,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "arc-shot",
-    label: "Arc Shot",
+    label: "Arco lateral",
     description: "Arco lateral parcial",
     group: "camera",
     icon: Compass,
@@ -97,7 +97,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "crane-up",
-    label: "Crane Up",
+    label: "Subida (grua)",
     description: "Elevação de guindaste",
     group: "camera",
     icon: MoveDiagonal,
@@ -105,7 +105,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "fpv-drone",
-    label: "FPV Drone",
+    label: "Voo de drone",
     description: "Voo agressivo de drone FPV",
     group: "camera",
     icon: Rocket,
@@ -113,7 +113,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "whip-pan",
-    label: "Whip Pan",
+    label: "Giro rápido (whip pan)",
     description: "Giro rápido com motion blur",
     group: "camera",
     icon: MoveHorizontal,
@@ -129,7 +129,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "top-down",
-    label: "Top Down",
+    label: "Vista de cima",
     description: "Plano zenital descendo",
     group: "camera",
     icon: Scan,
@@ -139,7 +139,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   // ── Ritmo ─────────────────────────────────────────────────
   {
     id: "bullet-time",
-    label: "Bullet Time",
+    label: "Tempo congelado",
     description: "Tempo congelado com câmera em movimento",
     group: "ritmo",
     icon: Crosshair,
@@ -147,7 +147,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "slow-motion",
-    label: "Slow Motion",
+    label: "Câmera lenta",
     description: "Alta taxa de quadros, movimento lento",
     group: "ritmo",
     icon: Timer,
@@ -155,7 +155,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "speed-ramp",
-    label: "Speed Ramp",
+    label: "Mudança de ritmo",
     description: "Aceleração e desaceleração dramática",
     group: "ritmo",
     icon: Gauge,
@@ -197,7 +197,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "rack-focus",
-    label: "Rack Focus",
+    label: "Troca de foco",
     description: "Transferência de foco entre planos",
     group: "lente",
     icon: Layers,
@@ -213,7 +213,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   },
   {
     id: "fisheye",
-    label: "Fisheye",
+    label: "Olho de peixe",
     description: "Distorção grande-angular",
     group: "lente",
     icon: Scan,
@@ -223,7 +223,7 @@ export const MOTION_PRESETS: readonly MotionPreset[] = [
   // ── Ambiente ──────────────────────────────────────────────
   {
     id: "golden-hour",
-    label: "Golden Hour",
+    label: "Hora dourada",
     description: "Luz quente de fim de tarde",
     group: "ambiente",
     icon: Sun,

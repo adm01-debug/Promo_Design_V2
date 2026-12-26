@@ -65,35 +65,37 @@ export const ProductFormDialog = ({
   isSaving,
 }: ProductFormProps) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="sm:max-w-md">
+    <DialogContent size="sm">
       <DialogHeader>
-        <DialogTitle>{editingId ? "Editar Produto" : "Novo Produto"}</DialogTitle>
+        <DialogTitle>{editingId ? "Editar produto" : "Novo produto"}</DialogTitle>
       </DialogHeader>
       <div className="space-y-4">
         <div>
-          <Label>Nome *</Label>
+          <Label htmlFor="produto-nome">Nome *</Label>
           <Input
+            id="produto-nome"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="Ex: Caneca Cerâmica 300ml"
+            placeholder="Ex.: Caneca cerâmica 300 ml"
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>SKU</Label>
+            <Label htmlFor="produto-sku">SKU</Label>
             <Input
+              id="produto-sku"
               value={form.sku}
               onChange={(e) => setForm({ ...form, sku: e.target.value })}
               placeholder="ABC-001"
             />
           </div>
           <div>
-            <Label>Categoria</Label>
+            <Label htmlFor="produto-categoria">Categoria</Label>
             <Select
               value={form.categoryId || "none"}
               onValueChange={(v) => setForm({ ...form, categoryId: v === "none" ? "" : v })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="produto-categoria">
                 <SelectValue placeholder="Selecionar" />
               </SelectTrigger>
               <SelectContent>
@@ -108,24 +110,27 @@ export const ProductFormDialog = ({
           </div>
         </div>
         <div>
-          <Label>Material</Label>
+          <Label htmlFor="produto-material">Material</Label>
           <Input
+            id="produto-material"
             value={form.material}
             onChange={(e) => setForm({ ...form, material: e.target.value })}
-            placeholder="Ex: Cerâmica, Algodão, Metal"
+            placeholder="Ex.: Cerâmica, algodão, metal"
           />
         </div>
         <div>
-          <Label>Cores disponíveis</Label>
+          <Label htmlFor="produto-cores-dispon-veis">Cores disponíveis</Label>
           <Input
+            id="produto-cores-dispon-veis"
             value={form.colors}
             onChange={(e) => setForm({ ...form, colors: e.target.value })}
-            placeholder="Ex: Branco, Preto, Azul"
+            placeholder="Ex.: Branco, preto, azul"
           />
         </div>
         <div>
-          <Label>URL da imagem</Label>
+          <Label htmlFor="produto-url-da-imagem">URL da imagem</Label>
           <Input
+            id="produto-url-da-imagem"
             value={form.imageUrl}
             onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
             placeholder="https://..."
@@ -136,8 +141,8 @@ export const ProductFormDialog = ({
         <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
         </DialogClose>
-        <Button onClick={onSave} disabled={isSaving}>
-          {isSaving ? "Salvando..." : "Salvar"}
+        <Button onClick={onSave} disabled={isSaving} loading={isSaving}>
+          Salvar
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -170,7 +175,7 @@ export const CategoryDialog = ({
   isAdding,
 }: CategoryDialogProps) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="sm:max-w-sm">
+    <DialogContent size="sm">
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2">
           <Tag className="w-5 h-5 text-primary" />
@@ -194,24 +199,24 @@ export const CategoryDialog = ({
                 <AlertDialogTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 text-destructive"
+                    size="icon-sm"
+                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                     aria-label={`Excluir categoria ${c.name}`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4.5 h-4.5" />
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Excluir categoria?</AlertDialogTitle>
+                    <AlertDialogTitle>Excluir a categoria "{c.name}"?</AlertDialogTitle>
                     <AlertDialogDescription>
                       Produtos dessa categoria ficarão sem categoria.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onDeleteCategory(c.id)}>
-                      Excluir
+                    <AlertDialogAction variant="destructive" onClick={() => onDeleteCategory(c.id)}>
+                      variant="destructive" Excluir
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -221,22 +226,26 @@ export const CategoryDialog = ({
         )}
         <div className="border-t pt-3 space-y-2">
           <Input
+            id="categoria-nome"
+            aria-label="Nome da categoria"
             placeholder="Nome da categoria"
             value={newCatName}
             onChange={(e) => setNewCatName(e.target.value)}
           />
           <Input
+            id="categoria-descricao"
+            aria-label="Descrição da categoria"
             placeholder="Descrição (opcional)"
             value={newCatDesc}
             onChange={(e) => setNewCatDesc(e.target.value)}
           />
           <Button
             size="sm"
-            className="w-full gap-1.5"
+            className="w-full gap-2"
             onClick={onAddCategory}
             disabled={!newCatName.trim() || isAdding}
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             Criar categoria
           </Button>
         </div>

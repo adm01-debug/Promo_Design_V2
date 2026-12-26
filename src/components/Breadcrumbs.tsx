@@ -1,65 +1,65 @@
 import { useLocation, Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
+import { useOrganizations } from "@/hooks/use-organization";
+import { useClients } from "@/features/clients/hooks/use-clients";
 import { BackButton } from "./BackButton";
+import { montarTrilha } from "./nav-items";
+import { cn } from "@/lib/utils";
 
-const LABEL_MAP: Record<string, string> = {
-  "": "Dashboard",
-  mockup: "Mockup Studio",
-  new: "Novo",
-  drafts: "Rascunhos",
-  history: "Histórico",
-  editor: "Editor",
-  "service-order": "Ordem de Serviço",
-  "service-orders": "Ordens de Serviço",
-  "service-dashboard": "Dashboard OS",
-  magicup: "Magic Up",
-  generate: "Gerar Imagem",
-  prompts: "Prompts",
-  video: "Video Studio",
-  cinema: "Cinema Mode",
-  moodboard: "Moodboard",
-  photodump: "Photodump",
-  gallery: "Inspiração",
-  characters: "Character Studio",
-  settings: "Configurações",
-  templates: "Templates",
-};
+interface BreadcrumbsProps {
+  className?: string;
+}
 
-const Breadcrumbs = () => {
+const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
   const location = useLocation();
-  const segments = location.pathname.split("/").filter(Boolean);
+  const { currentOrgId } = useOrganizations();
+  // Só busca clientes quando a tela é de uma marca: nas demais a consulta fica desligada.
+  const clientId = location.pathname.match(/^\/clients\/([^/]+)\/brand/)?.[1] ?? null;
+  const { clients } = useClients(clientId ? currentOrgId : null);
+  const nomeCliente = clientId ? clients.find((c) => c.id === clientId)?.name : undefined;
+  const trilha = montarTrilha(location.pathname, nomeCliente);
 
-  if (segments.length === 0) return null;
+  if (trilha.length === 0) return null;
 
   return (
     <nav
-      className="flex items-center gap-3 text-xs text-muted-foreground mb-4 px-1"
+      className={cn(
+        "flex h-[var(--app-topbar)] min-w-0 items-center gap-2 px-6 text-xs text-muted-foreground",
+        className,
+      )}
       aria-label="Navegação"
     >
-      <BackButton />
-      <div className="flex items-center gap-1.5">
+      {/* Em /dam/preview a seta da própria tela guarda os filtros da Biblioteca. */}
+      {location.pathname !== "/dam/preview" && <BackButton />}
+      <div className="flex min-w-0 items-center gap-2">
         <Link
           to="/"
-          className="hover:text-foreground transition-colors"
-          aria-label="Ir para o Dashboard"
+          className="inline-flex min-h-6 items-center coarse:min-h-11 hover:text-foreground transition-colors"
+          aria-label="Ir para o painel"
         >
-          <Home className="w-3.5 h-3.5" />
+          <Home className="w-4.5 h-4.5" aria-hidden="true" />
         </Link>
 
-        {segments.map((seg, i) => {
-          const path = "/" + segments.slice(0, i + 1).join("/");
-          const label = LABEL_MAP[seg] || seg;
-          const isLast = i === segments.length - 1;
+        {trilha.map((item, i) => {
+          const isLast = i === trilha.length - 1;
 
           return (
-            <span key={path} className="flex items-center gap-1.5">
-              <ChevronRight className="w-3 h-3 text-muted-foreground/50" />
-              {isLast ? (
-                <span className="text-foreground font-medium">{label}</span>
-              ) : (
-                <Link to={path} className="hover:text-foreground transition-colors">
-                  {label}
+            <span key={`${i}-${item.rotulo}`} className="flex min-w-0 items-center gap-2">
+              <ChevronRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+              {item.to && !isLast ? (
+                <Link
+                  to={item.to}
+                  className="inline-flex min-h-6 items-center coarse:min-h-11 truncate hover:text-foreground transition-colors"
+                >
+                  {item.rotulo}
                 </Link>
+              ) : (
+                <span
+                  className="truncate text-foreground font-medium"
+                  aria-current={isLast ? "page" : undefined}
+                >
+                  {item.rotulo}
+                </span>
               )}
             </span>
           );

@@ -14,6 +14,7 @@ import type {
   DbCategory,
   DbProductVariant,
 } from "../lib/db-types";
+import { plural } from "@/lib/plural";
 
 /**
  * `catalog_products` guarda só produtos de demonstração (dezenas de linhas, quase nenhuma
@@ -70,7 +71,7 @@ function variantGroupToProduct(productId: string, group: ExternalVariantListing[
     id: productId,
     name,
     description: null,
-    short_description: colors[0] ? `Disponível em ${colors.length} cor(es)` : null,
+    short_description: colors[0] ? `Disponível em ${plural(colors.length, "cor", "cores")}` : null,
     sku,
     category_id: null,
     supplier_id: null,
@@ -397,13 +398,18 @@ async function fetchProductsWithFallback(opts: {
 
   // Cache por aba: se o externo falhou, não repetir a tentativa a cada render.
   const cacheKey = `external_supabase_failed_${opts.page}_${opts.pageSize}`;
-  if (typeof window !== "undefined" && sessionStorage.getItem(cacheKey)) {
-    return fallbackToMain(opts);
+  if (CATALOG_PLACEHOLDER_ENABLED && typeof window !== "undefined") {
+    if (sessionStorage.getItem(cacheKey)) return fallbackToMain(opts);
   }
 
   try {
     const result = await fetchExternalProducts(opts);
     if (!result) {
+      // A UI precisa saber que a busca falhou: lista vazia faria o vendedor
+      // concluir que o cat?logo n?o tem produtos.
+      if (!CATALOG_PLACEHOLDER_ENABLED) {
+        throw new Error("Catálogo indisponível");
+      }
       if (typeof window !== "undefined") sessionStorage.setItem(cacheKey, "1");
       return fallbackToMain(opts);
     }
@@ -421,6 +427,13 @@ async function fetchProductsWithFallback(opts: {
       "[useProducts] Catálogo externo lançou exceção:",
       err instanceof Error ? err.message : err,
     );
+    if (!CATALOG_PLACEHOLDER_ENABLED) {
+      const causa = new Error(
+        `Catálogo indisponível: ${err instanceof Error ? err.message : String(err)}`,
+      );
+      (causa as Error & { cause?: unknown }).cause = err;
+      throw causa;
+    }
     if (typeof window !== "undefined") sessionStorage.setItem(cacheKey, "1");
     return fallbackToMain(opts);
   }
@@ -533,6 +546,7 @@ export function useProducts(options?: {
     queryFn: () =>
       fetchProductsWithFallback({ search, categoryId, page, pageSize, onlyWithImages }),
     staleTime: 5 * 60 * 1000,
+    retry: 1,
   });
 }
 
