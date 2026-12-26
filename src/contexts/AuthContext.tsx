@@ -10,6 +10,8 @@ interface AuthContextType {
   isMfaAuthenticated: boolean;
   aal: string;
   isMfaStrong: boolean;
+  /** false enquanto o nível real do segundo fator ainda não foi lido do JWT. */
+  aalResolved: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -18,6 +20,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [aal, setAal] = useState<string | null>(null);
+
+  // O nível do segundo fator vive no JWT (claim `aal`), nunca em
+  // `user.app_metadata` — ler de lá deixava `isMfaStrong` sempre false e
+  // trancava quem tinha fator verificado num loop entre / e /auth.
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (!cancelled) setAal(data?.currentLevel ?? "aal1");
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [session?.access_token]);
 
   useEffect(() => {
     // Check active sessions and sets the user
@@ -44,7 +61,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const isMfaAuthenticated = session?.user?.factors?.some((f) => f.status === "verified") ?? false;
-  const aal = (session?.user?.app_metadata?.aal as string) || "aal1";
+  const aalResolved = !!session && aal !== null;
+  const effectiveAal = session ? (aal ?? "aal1") : "aal1";
 
   const value = {
     user,
@@ -52,8 +70,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     signOut,
     isMfaAuthenticated,
-    aal,
-    isMfaStrong: aal === "aal2",
+    aal: effectiveAal,
+    isMfaStrong: effectiveAal === "aal2",
+    aalResolved,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

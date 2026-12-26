@@ -26,7 +26,7 @@ type AuthMode = "login" | "forgot";
 const Auth = () => {
   usePageTitle("Entrar");
   const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, isMfaStrong, aalResolved } = useAuth();
   const [mode, setMode] = useState<AuthMode | "mfa">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,8 +50,14 @@ const Auth = () => {
     return password.length < 10 ? "Mínimo de 10 caracteres" : "";
   }, [password, touched.password, mode]);
 
+  const hasVerifiedFactor = !!user?.factors?.some((f) => f.status === "verified");
+
   if (authLoading) return <LoadingScreen fullScreen />;
-  if (user) return <Navigate to="/" replace />;
+  // Enquanto o nível do segundo fator não foi lido do JWT, não sabemos se a
+  // sessão está completa (AAL2) ou pendente (AAL1) — redirecionar aqui é o que
+  // devolvia o usuário ao painel sem nunca mostrar o desafio do autenticador.
+  if (user && hasVerifiedFactor && !aalResolved) return <LoadingScreen fullScreen />;
+  if (user && !(hasVerifiedFactor && !isMfaStrong)) return <Navigate to="/" replace />;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
