@@ -131,7 +131,7 @@ const ArtUploadField = ({
       ) : uploading ? (
         <div className="rounded-lg border-2 border-dashed border-primary/50 bg-muted/20 p-8 flex flex-col items-center justify-center">
           <Spinner size="lg" className="text-primary mb-2" />
-          <p className="text-sm text-muted-foreground">Enviando arte para a nuvem...</p>
+          <p className="text-sm text-muted-foreground">Enviando arte para a nuvem…</p>
         </div>
       ) : (
         <div

@@ -142,7 +142,7 @@ const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPalettePr
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen} title="Busca rápida">
-      <CommandInput placeholder="Buscar páginas, ações..." />
+      <CommandInput placeholder="Buscar páginas, ações…" />
       <CommandList>
         <CommandEmpty>Nenhum resultado encontrado.</CommandEmpty>
         {groups.map((group, gi) => (

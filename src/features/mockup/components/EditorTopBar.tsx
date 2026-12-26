@@ -54,7 +54,7 @@ const EditorTopBar = ({
                 <>
                   <Spinner size="sm" className="text-muted-foreground" />
                   <span className="text-caption text-muted-foreground font-medium">
-                    Salvando...
+                    Salvando…
                   </span>
                 </>
               ) : saveState === "saved" ? (

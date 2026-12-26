@@ -381,7 +381,7 @@ const ServiceOrderList = () => {
             value={search}
             onValueChange={(v) => handleSearch(v)}
             label="Buscar"
-            placeholder="Buscar por nº, cliente ou produto..."
+            placeholder="Buscar por nº, cliente ou produto…"
             size="sm"
             className="flex-1"
           />

@@ -168,8 +168,8 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipH: !p.flipH }))}
-            title="Espelhar Horizontal"
-            aria-label="Espelhar Horizontal"
+            title="Espelhar horizontal"
+            aria-label="Espelhar horizontal"
           >
             <FlipHorizontal className="w-4 h-4 shrink-0" />
           </Button>
@@ -177,8 +177,8 @@ const MockupCanvas = ({
             variant="ghost"
             size="icon-sm"
             onClick={() => setPlacement((p) => ({ ...p, flipV: !p.flipV }))}
-            title="Espelhar Vertical"
-            aria-label="Espelhar Vertical"
+            title="Espelhar vertical"
+            aria-label="Espelhar vertical"
           >
             <FlipVertical className="w-4 h-4 shrink-0" />
           </Button>
@@ -199,7 +199,7 @@ const MockupCanvas = ({
             {selectedArea.location_name} ({selectedArea.max_width}×{selectedArea.max_height}cm)
           </span>
         </div>
-        <div className="flex items-center gap-2" role="group" aria-label="Controle de Zoom">
+        <div className="flex items-center gap-2" role="group" aria-label="Controle de zoom">
           <Button
             variant="ghost"
             size="icon-sm"

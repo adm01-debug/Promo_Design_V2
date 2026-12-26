@@ -260,7 +260,7 @@ const VideoInspiration = () => {
           value={search}
           onValueChange={setSearch}
           label="Buscar receitas de inspiração"
-          placeholder="Buscar por estilo, técnica ou tag..."
+          placeholder="Buscar por estilo, técnica ou tag…"
           className="flex-1"
         />
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">

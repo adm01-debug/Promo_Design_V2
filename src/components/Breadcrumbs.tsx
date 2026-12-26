@@ -35,7 +35,7 @@ const Breadcrumbs = ({ className }: BreadcrumbsProps) => {
         <Link
           to="/"
           className="inline-flex min-h-6 items-center coarse:min-h-11 hover:text-foreground transition-colors"
-          aria-label="Ir para o Dashboard"
+          aria-label="Ir para o painel"
         >
           <Home className="w-4.5 h-4.5" aria-hidden="true" />
         </Link>

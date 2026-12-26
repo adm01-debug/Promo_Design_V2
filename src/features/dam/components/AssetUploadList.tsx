@@ -145,7 +145,7 @@ export function AssetUploadList({
                       <Layers className="w-4 h-4 shrink-0" />
                       {e.pdfPages && e.pdfPages.length > 1
                         ? `${e.pdfPages.length} selecionadas`
-                        : "Selecionar..."}
+                        : "Selecionar…"}
                     </Button>
                   </div>
                   {e.pdfPages && e.pdfPages.length > 1 && (

@@ -109,12 +109,12 @@ const App = () => (
                       <Route path="/reset-password" element={<ResetPassword />} />
                       <Route
                         path="/mockup/approve/:token"
-                        element={guard("Aprovação de Mockup", <ClientApprovalPage />)}
+                        element={guard("Aprovação de mockup", <ClientApprovalPage />)}
                       />
                       <Route
                         path="/brand/public/:token"
                         element={guard(
-                          "Brand Share",
+                          "Compartilhar marca",
                           <Suspense fallback={<LoadingScreen />}>
                             <BrandSharePublicPage />
                           </Suspense>,
@@ -141,11 +141,11 @@ const App = () => (
                         <Route path="/mockup/drafts" element={guard("Mockup", <MockupDrafts />)} />
                         <Route
                           path="/mockup/templates"
-                          element={guard("Templates de Mockup", <MockupTemplates />)}
+                          element={guard("Templates de mockup", <MockupTemplates />)}
                         />
                         <Route
                           path="/mockup/compare"
-                          element={guard("Comparador de Mockups", <MockupCompare />)}
+                          element={guard("Comparador de mockups", <MockupCompare />)}
                         />
                         <Route
                           path="/mockup/history"
@@ -153,15 +153,15 @@ const App = () => (
                         />
                         <Route
                           path="/mockup/editor"
-                          element={guard("Editor de Mockup", <MockupEditor />)}
+                          element={guard("Editor de mockup", <MockupEditor />)}
                         />
                         <Route
                           path="/mockup/service-order"
-                          element={guard("Ordem de Serviço", <ServiceOrder />)}
+                          element={guard("Ordem de serviço", <ServiceOrder />)}
                         />
                         <Route
                           path="/mockup/service-orders"
-                          element={guard("Ordens de Serviço", <ServiceOrderList />)}
+                          element={guard("Ordens de serviço", <ServiceOrderList />)}
                         />
                         <Route
                           path="/mockup/service-dashboard"
@@ -186,15 +186,15 @@ const App = () => (
                         />
                         <Route
                           path="/magicup/favorites"
-                          element={guard("Magic Up Favoritos", <MagicUpFavorites />)}
+                          element={guard("Magic Up favoritos", <MagicUpFavorites />)}
                         />
                         <Route
                           path="/magicup/styles"
-                          element={guard("Magic Up Estilos", <MagicUpStyles />)}
+                          element={guard("Magic Up estilos", <MagicUpStyles />)}
                         />
                         <Route
                           path="/magicup/jobs"
-                          element={guard("Magic Up Jobs", <MagicUpJobs />)}
+                          element={guard("Magic Up jobs", <MagicUpJobs />)}
                         />
                         <Route path="/video" element={<Navigate to="/video/new" replace />} />
                         <Route path="/video/new" element={guard("Video Studio", <VideoNew />)} />
@@ -216,7 +216,7 @@ const App = () => (
                         />
                         <Route
                           path="/video/inspiration"
-                          element={guard("Feed de Inspiração", <VideoInspiration />)}
+                          element={guard("Feed de inspiração", <VideoInspiration />)}
                         />
                         <Route
                           path="/video/characters"
@@ -224,7 +224,7 @@ const App = () => (
                         />
                         <Route
                           path="/video/history"
-                          element={guard("Histórico de Vídeo", <VideoHistory />)}
+                          element={guard("Histórico de vídeo", <VideoHistory />)}
                         />
                         <Route path="/settings" element={guard("Configurações", <Settings />)} />
                         <Route
@@ -243,7 +243,7 @@ const App = () => (
                         />
                         <Route
                           path="/clients/:clientId/brand/history"
-                          element={guard("Histórico de Brand", <BrandHistoryPage />)}
+                          element={guard("Histórico de marca", <BrandHistoryPage />)}
                         />
                         <Route path="/dam" element={guard("DAM", <DamLibraryPage />)} />
                         <Route
@@ -253,7 +253,7 @@ const App = () => (
                         <Route path="/dam/trash" element={guard("Lixeira DAM", <DamTrashPage />)} />
                         <Route
                           path="/dam/preview"
-                          element={guard("DAM Preview", <DamPreviewPage />)}
+                          element={guard("Preview DAM", <DamPreviewPage />)}
                         />
                         <Route
                           path="/integrations"

@@ -54,7 +54,7 @@ const MockupProductStep = ({
           setPage(() => 0);
         }}
         label="Buscar"
-        placeholder="Buscar produto por nome ou SKU... (6.100+ produtos)"
+        placeholder="Buscar produto por nome ou SKU… (6.100+ produtos)"
       />
     </div>
     <div className="flex-1 overflow-auto p-4">

@@ -147,7 +147,7 @@ export function RecentIncidentsPanel() {
 
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground py-8 justify-center">
-          <Spinner size="sm" /> Carregando incidentes...
+          <Spinner size="sm" /> Carregando incidentes…
         </div>
       ) : error ? (
         <div className="text-sm text-destructive">Erro ao carregar: {(error as Error).message}</div>

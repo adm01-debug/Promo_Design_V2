@@ -469,7 +469,7 @@ export default function BrandGuidelinesPage() {
 
   const handleExportPdf = async () => {
     setIsExporting(true);
-    const tId = toast.loading("Gerando PDF...");
+    const tId = toast.loading("Gerando PDF…");
     try {
       let logoDataUrl: string | null = null;
       if (logoAsset) {
@@ -740,7 +740,7 @@ export default function BrandGuidelinesPage() {
                     value={doRules}
                     onChange={(e) => setDoRules(e.target.value)}
                     rows={6}
-                    placeholder="Use sempre o logo em fundo branco..."
+                    placeholder="Use sempre o logo em fundo branco…"
                   />
                   <p className="text-caption text-muted-foreground">
                     Uma regra por linha. As mudanças são aplicadas automaticamente.
@@ -775,7 +775,7 @@ export default function BrandGuidelinesPage() {
                     value={dontRules}
                     onChange={(e) => setDontRules(e.target.value)}
                     rows={6}
-                    placeholder="Não distorça o logo..."
+                    placeholder="Não distorça o logo…"
                   />
                   <p className="text-caption text-muted-foreground">
                     Uma regra por linha. As mudanças são aplicadas automaticamente.

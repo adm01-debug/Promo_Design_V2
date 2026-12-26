@@ -67,7 +67,7 @@ export const ProductFormDialog = ({
   <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent size="sm">
       <DialogHeader>
-        <DialogTitle>{editingId ? "Editar Produto" : "Novo Produto"}</DialogTitle>
+        <DialogTitle>{editingId ? "Editar produto" : "Novo produto"}</DialogTitle>
       </DialogHeader>
       <div className="space-y-4">
         <div>
@@ -76,7 +76,7 @@ export const ProductFormDialog = ({
             id="produto-nome"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="Ex: Caneca Cerâmica 300ml"
+            placeholder="Ex.: Caneca cerâmica 300 ml"
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -115,7 +115,7 @@ export const ProductFormDialog = ({
             id="produto-material"
             value={form.material}
             onChange={(e) => setForm({ ...form, material: e.target.value })}
-            placeholder="Ex: Cerâmica, Algodão, Metal"
+            placeholder="Ex.: Cerâmica, algodão, metal"
           />
         </div>
         <div>
@@ -124,7 +124,7 @@ export const ProductFormDialog = ({
             id="produto-cores-dispon-veis"
             value={form.colors}
             onChange={(e) => setForm({ ...form, colors: e.target.value })}
-            placeholder="Ex: Branco, Preto, Azul"
+            placeholder="Ex.: Branco, preto, azul"
           />
         </div>
         <div>

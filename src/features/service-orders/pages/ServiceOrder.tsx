@@ -602,7 +602,7 @@ const ServiceOrder = () => {
                     className="font-mono bg-muted/50"
                   />
                 </FormField>
-                <FormField id="os-data-de-solicita-o" label="Data de Solicitação">
+                <FormField id="os-data-de-solicita-o" label="Data de solicitação">
                   <Input
                     id="os-data-de-solicita-o"
                     type="date"
@@ -610,7 +610,7 @@ const ServiceOrder = () => {
                     onChange={(e) => update("date", e.target.value)}
                   />
                 </FormField>
-                <FormField id="os-data-de-entrega" label="Data de Entrega">
+                <FormField id="os-data-de-entrega" label="Data de entrega">
                   <Input
                     id="os-data-de-entrega"
                     type="date"
@@ -631,11 +631,11 @@ const ServiceOrder = () => {
 
             {/* Client */}
             <section className="bg-card rounded-xl border border-border p-6">
-              <SectionTitle icon={User} title="Dados do Cliente" />
+              <SectionTitle icon={User} title="Dados do cliente" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   id="os-nome-do-contato"
-                  label="Nome do Contato"
+                  label="Nome do contato"
                   required
                   error={errors.clientName}
                 >
@@ -677,7 +677,7 @@ const ServiceOrder = () => {
             {/* Product */}
             <section className="bg-card rounded-xl border border-border p-6">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <SectionTitle icon={Package} title="Dados do Produto" />
+                <SectionTitle icon={Package} title="Dados do produto" />
                 <ProductPicker
                   value={{
                     name: form.productName,
@@ -696,7 +696,7 @@ const ServiceOrder = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   id="os-nome-do-produto"
-                  label="Nome do Produto"
+                  label="Nome do produto"
                   required
                   error={errors.productName}
                 >
@@ -717,15 +717,15 @@ const ServiceOrder = () => {
                 <FormField id="os-material" label="Material">
                   <Input
                     id="os-material"
-                    placeholder="Plástico, Metal, Tecido..."
+                    placeholder="Plástico, Metal, Tecido…"
                     value={form.productMaterial}
                     onChange={(e) => update("productMaterial", e.target.value)}
                   />
                 </FormField>
-                <FormField id="os-cor-do-produto" label="Cor do Produto">
+                <FormField id="os-cor-do-produto" label="Cor do produto">
                   <Input
                     id="os-cor-do-produto"
-                    placeholder="Branco, Preto, Azul..."
+                    placeholder="Branco, Preto, Azul…"
                     value={form.productColors}
                     onChange={(e) => update("productColors", e.target.value)}
                   />
@@ -735,17 +735,17 @@ const ServiceOrder = () => {
 
             {/* Print specs */}
             <section className="bg-card rounded-xl border border-border p-6">
-              <SectionTitle icon={Palette} title="Especificações de Gravação" />
+              <SectionTitle icon={Palette} title="Especificações de gravação" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   id="os-t-cnica-de-grava-o"
-                  label="Técnica de Gravação"
+                  label="Técnica de gravação"
                   required
                   error={errors.technique}
                 >
                   <Select value={form.technique} onValueChange={(v) => update("technique", v)}>
                     <SelectTrigger id="os-t-cnica-de-grava-o">
-                      <SelectValue placeholder="Selecione..." />
+                      <SelectValue placeholder="Selecione…" />
                     </SelectTrigger>
                     <SelectContent>
                       {TECHNIQUES.map((t) => (
@@ -756,18 +756,18 @@ const ServiceOrder = () => {
                     </SelectContent>
                   </Select>
                 </FormField>
-                <FormField id="os-detalhe-da-grava-o" label="Detalhe da Gravação">
+                <FormField id="os-detalhe-da-grava-o" label="Detalhe da gravação">
                   <Input
                     id="os-detalhe-da-grava-o"
-                    placeholder="Gravação Laser Escuro, Serigrafia 2 cores..."
+                    placeholder="Gravação Laser Escuro, Serigrafia 2 cores…"
                     value={form.gravacaoDetalhe}
                     onChange={(e) => update("gravacaoDetalhe", e.target.value)}
                   />
                 </FormField>
-                <FormField id="os-rea-de-grava-o" label="Área de Gravação">
+                <FormField id="os-rea-de-grava-o" label="Área de gravação">
                   <Input
                     id="os-rea-de-grava-o"
-                    placeholder="Lado A, Frente, Tampa..."
+                    placeholder="Lado A, Frente, Tampa…"
                     value={form.areaName}
                     onChange={(e) => update("areaName", e.target.value)}
                   />
@@ -775,7 +775,7 @@ const ServiceOrder = () => {
                 <FormField id="os-formato-da-rea" label="Formato da Área">
                   <Input
                     id="os-formato-da-rea"
-                    placeholder="Retangular, Circular..."
+                    placeholder="Retangular, Circular…"
                     value={form.areaShape}
                     onChange={(e) => update("areaShape", e.target.value)}
                   />
@@ -803,7 +803,7 @@ const ServiceOrder = () => {
                 <FormField id="os-cores-da-arte-pantone" label="Cores da Arte (Pantone)">
                   <Input
                     id="os-cores-da-arte-pantone"
-                    placeholder="Pantone 186C, Pantone 300C..."
+                    placeholder="Pantone 186C, Pantone 300C…"
                     value={form.artColors}
                     onChange={(e) => update("artColors", e.target.value)}
                   />
@@ -853,7 +853,7 @@ const ServiceOrder = () => {
                     className="font-mono"
                   />
                 </FormField>
-                <FormField id="os-qtd-compra" label="Qtd. Compra">
+                <FormField id="os-qtd-compra" label="Qtd. compra">
                   <Input
                     id="os-qtd-compra"
                     type="number"
@@ -866,7 +866,7 @@ const ServiceOrder = () => {
                 </FormField>
                 <FormField
                   id="os-qtd-liberada-para-personaliza-o"
-                  label="Qtd. Liberada para Personalização"
+                  label="Qtd. liberada para personalização"
                 >
                   <Input
                     id="os-qtd-liberada-para-personaliza-o"
@@ -906,7 +906,7 @@ const ServiceOrder = () => {
 
             {form.mockupImageUrl && (
               <section className="bg-card rounded-xl border border-border p-6">
-                <SectionTitle icon={ImageIcon} title="Mockup Aprovado" />
+                <SectionTitle icon={ImageIcon} title="Mockup aprovado" />
                 <div className="rounded-lg overflow-hidden border border-border bg-muted/30">
                   <img
                     src={form.mockupImageUrl}
@@ -918,11 +918,11 @@ const ServiceOrder = () => {
             )}
 
             <section className="bg-card rounded-xl border border-border p-6">
-              <SectionTitle icon={MessageSquare} title="Observações Técnicas" />
+              <SectionTitle icon={MessageSquare} title="Observações técnicas" />
               <Textarea
                 id="os-observacoes"
                 aria-label="Observações"
-                placeholder="Informações adicionais sobre acabamento, embalagem, tratamento de cores, cuidados especiais..."
+                placeholder="Informações adicionais sobre acabamento, embalagem, tratamento de cores, cuidados especiais…"
                 rows={4}
                 value={form.observations}
                 onChange={(e) => update("observations", e.target.value)}

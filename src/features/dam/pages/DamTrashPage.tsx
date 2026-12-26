@@ -135,7 +135,7 @@ export default function DamTrashPage() {
             setPage(1);
           }}
           label="Buscar na lixeira"
-          placeholder="Buscar na lixeira..."
+          placeholder="Buscar na lixeira…"
           size="sm"
         />
       </div>

@@ -41,7 +41,7 @@ const InspirationGallery = ({ onUsePrompt }: Props) => {
         value={search}
         onValueChange={(v) => setSearch(v)}
         label="Buscar"
-        placeholder="Buscar inspiração..."
+        placeholder="Buscar inspiração…"
         size="sm"
       />
 

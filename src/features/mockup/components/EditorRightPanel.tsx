@@ -307,7 +307,7 @@ const EditorRightPanel = () => {
             aria-label="Escolher da biblioteca DAM"
           >
             <Library className="w-4.5 h-4.5 " aria-hidden="true" />
-            {isLoadingFromDam ? "Carregando..." : "DAM"}
+            {isLoadingFromDam ? "Carregando…" : "DAM"}
           </Button>
         </div>
         {isLoadingFromDam && (
@@ -456,7 +456,7 @@ const EditorRightPanel = () => {
                 ) : (
                   <Eye className="w-4 h-4 shrink-0" />
                 )}
-                {isPreviewingAI ? "Ver Atual" : "Ver Sugestão"}
+                {isPreviewingAI ? "Ver atual" : "Ver sugestão"}
               </Button>
               <Button
                 size="xs"
@@ -469,7 +469,7 @@ const EditorRightPanel = () => {
           </div>
         )}
         {logoColors.length > 0 && (
-          <FormField id="editor-cores-detectadas" label="Cores Detectadas">
+          <FormField id="editor-cores-detectadas" label="Cores detectadas">
             <div id="editor-cores-detectadas" className="flex gap-1 mt-2 flex-wrap">
               {logoColors.slice(0, 6).map((color, i) => (
                 <div
@@ -484,7 +484,7 @@ const EditorRightPanel = () => {
         )}
         {aiSuggestions.length > 0 && (
           <div className="mt-4 pt-3 border-t border-border">
-            <FormField id="editor-hist-rico-ia" label="Histórico IA">
+            <FormField id="editor-hist-rico-ia" label="Histórico da IA">
               <Button
                 id="editor-hist-rico-ia"
                 variant="ghost"

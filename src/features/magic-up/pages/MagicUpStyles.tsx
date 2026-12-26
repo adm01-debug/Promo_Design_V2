@@ -168,7 +168,7 @@ const MagicUpStyles = () => {
               <Input
                 id="style-slug"
                 ref={slugRef}
-                placeholder="ex.: black-friday"
+                placeholder="Ex.: black-friday"
                 value={form.slug}
                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
                 disabled={Boolean(editing)}
@@ -185,7 +185,7 @@ const MagicUpStyles = () => {
               <Label htmlFor="style-name">Nome</Label>
               <Input
                 id="style-name"
-                placeholder="ex.: Black Friday"
+                placeholder="Ex.: Black Friday"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
@@ -209,7 +209,7 @@ const MagicUpStyles = () => {
               id="style-prompt"
               rows={3}
               className={cn("resize-y", form.prompt ? "h-24" : "h-10 min-h-10")}
-              placeholder="ex.: black friday themed product photography, red and black accents, lightning bolt graphics, sales energy"
+              placeholder="Ex.: black friday themed product photography, red and black accents, lightning bolt graphics, sales energy"
               value={form.prompt}
               onChange={(e) => setForm({ ...form, prompt: e.target.value })}
               aria-invalid={Boolean(form.prompt && form.prompt.trim().length < 3)}

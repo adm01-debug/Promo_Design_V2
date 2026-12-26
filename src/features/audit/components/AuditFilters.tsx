@@ -292,7 +292,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
 
           {/* User agent */}
           <Input
-            placeholder="Navegador (ex: Chrome)"
+            placeholder="Navegador (ex.: Chrome)"
             value={state.userAgentQuery}
             onChange={(e) => onChange({ ...state, userAgentQuery: e.target.value })}
             className="h-9 w-[220px]"
@@ -326,10 +326,7 @@ export function AuditFilters({ state, onChange, tables, members }: Props) {
             >{`Até: ${format(state.to, "dd/MM/yyyy")}`}</FilterChip>
           )}
           {state.actions.map((a) => (
-            <FilterChip
-              onRemove={() => toggleAction(a)}
-              removeLabel={`Remover ${actionLabel(a)}`}
-            >
+            <FilterChip onRemove={() => toggleAction(a)} removeLabel={`Remover ${actionLabel(a)}`}>
               {actionLabel(a)}
             </FilterChip>
           ))}

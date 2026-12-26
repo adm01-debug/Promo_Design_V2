@@ -127,7 +127,7 @@ describe("CompareGrid — transform válido em mudanças 2↔3↔4 e ações de 
     expect(imgTransform()).not.toBe("translate(0px, 0px) scale(1)");
 
     // Reset
-    fireEvent.click(screen.getByRole("button", { name: /^reset$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^restaurar zoom$/i }));
     expect(imgTransform()).toBe("translate(0px, 0px) scale(1)");
   });
 

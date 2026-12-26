@@ -233,7 +233,7 @@ export function AssetPicker(props: AssetPickerProps) {
               value={search}
               onValueChange={setSearch}
               label="Buscar"
-              placeholder="Buscar por nome ou descrição..."
+              placeholder="Buscar por nome ou descrição…"
               autoFocus
             />
             {search.trim().length > 0 && search.trim().length < MIN_SEARCH_LENGTH && (

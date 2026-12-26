@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useMoodboardStore } from "@/hooks/use-moodboard-preferences";
+import { TONE_LABELS, useMoodboardStore } from "@/hooks/use-moodboard-preferences";
 import {
   Palette,
   Sparkles,
@@ -74,7 +74,7 @@ const MOODS: { value: Mood; label: string; colors: string[]; desc: string }[] = 
 
 const REFERENCE_SCENES = [
   { id: "studio", label: "Estúdio", emoji: "📸", desc: "Fundo infinito, iluminação profissional" },
-  { id: "outdoor", label: "Ao Ar Livre", emoji: "🌿", desc: "Natureza, luz natural" },
+  { id: "outdoor", label: "Ao ar livre", emoji: "🌿", desc: "Natureza, luz natural" },
   { id: "urban", label: "Urbano", emoji: "🏙️", desc: "Cidade, concreto, moderno" },
   { id: "abstract", label: "Abstrato", emoji: "🎨", desc: "Formas, gradientes, texturas" },
   { id: "lifestyle", label: "Lifestyle", emoji: "☕", desc: "Contexto de uso real" },
@@ -354,7 +354,7 @@ const VideoMoodboard = () => {
                 value={newKeyword}
                 onChange={(e) => setNewKeyword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addKeyword()}
-                placeholder="Ex: promoção, verão, premium..."
+                placeholder="Ex.: promoção, verão, premium…"
                 className="flex-1"
               />
               <Button
@@ -441,8 +441,8 @@ const VideoMoodboard = () => {
                   <span className="text-caption text-muted-foreground uppercase">Tom</span>
                   {selectedTone ? (
                     <div className="p-3 rounded-lg bg-surface-2 border border-border">
-                      <span className="text-sm font-semibold text-foreground capitalize">
-                        {selectedTone}
+                      <span className="text-sm font-semibold text-foreground">
+                        {TONE_LABELS[selectedTone]}
                       </span>
                     </div>
                   ) : (
@@ -473,8 +473,8 @@ const VideoMoodboard = () => {
                           />
                         ))}
                       </div>
-                      <span className="text-caption text-muted-foreground capitalize">
-                        {selectedMood}
+                      <span className="text-caption text-muted-foreground">
+                        {MOODS.find((m) => m.value === selectedMood)?.label ?? selectedMood}
                       </span>
                     </div>
                   ) : (

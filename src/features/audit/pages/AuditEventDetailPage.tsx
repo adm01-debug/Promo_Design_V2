@@ -222,7 +222,9 @@ const AuditEventDetailPage = () => {
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <MetaRow label="ID do evento" value={event.id} mono copyable />
           <div className="flex flex-col gap-1 min-w-0">
-            <span className="text-xs uppercase tracking-wide text-muted-foreground">ID do registro</span>
+            <span className="text-xs uppercase tracking-wide text-muted-foreground">
+              ID do registro
+            </span>
             <div className="flex items-center gap-2 flex-wrap min-w-0">
               <span className="font-mono text-xs break-all">{event.record_id ?? "—"}</span>
               {event.record_id && (

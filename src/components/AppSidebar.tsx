@@ -221,7 +221,7 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
         <Link
           to="/"
           className="flex items-center gap-2 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
-          aria-label="Ir para o Dashboard — Promo Design"
+          aria-label="Ir para o painel — Promo Design"
         >
           <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center shrink-0">
             <Layers className="w-4 h-4 text-primary-foreground" aria-hidden="true" />

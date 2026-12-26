@@ -102,7 +102,7 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
               key={zoom}
               src={`${pdfUrl}#toolbar=0&navpanes=0&zoom=${zoom}`}
               className="w-full h-full border-0"
-              title="PDF Preview"
+              title="Prévia do PDF"
               onLoad={() => setIframeLoading(false)}
             />
           ) : (

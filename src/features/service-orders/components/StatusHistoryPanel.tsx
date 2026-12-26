@@ -39,7 +39,7 @@ const StatusHistoryPanel = ({ serviceOrderId }: StatusHistoryPanelProps) => {
 
       {isLoading && (
         <p role="status" className="text-xs text-muted-foreground">
-          Carregando histórico...
+          Carregando histórico…
         </p>
       )}
 

@@ -173,7 +173,7 @@ const MockupNew = () => {
                   is_curved: false,
                   shape: "rectangle",
                   location_code: "FRONTAL",
-                  location_name: "Área Manual",
+                  location_name: "Área manual",
                   location_order: 1,
                   gravacao_largura_max: selectedProduct.width_cm || 10,
                   gravacao_altura_max: selectedProduct.height_cm || 10,

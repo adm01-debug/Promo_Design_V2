@@ -16,5 +16,4 @@ export const TABLE_LABEL: Record<string, string> = {
 
 export const actionLabel = (value: string): string => ACTION_LABEL[value] ?? value;
 
-export const tableLabel = (value: string): string =>
-  TABLE_LABEL[value] ?? value.replace(/_/g, " ");
+export const tableLabel = (value: string): string => TABLE_LABEL[value] ?? value.replace(/_/g, " ");

@@ -210,7 +210,9 @@ function PollingMetricsPanel() {
     <section className="bg-card rounded-xl border border-border p-6">
       <div className="flex items-center gap-2 mb-4">
         <Activity className="w-4 h-4 text-primary" />
-        <h2 className="text-section font-semibold text-foreground">Atualização automática e limites</h2>
+        <h2 className="text-section font-semibold text-foreground">
+          Atualização automática e limites
+        </h2>
         <Badge variant="secondary" className="text-xs">
           {metrics.length} canais
         </Badge>
@@ -472,7 +474,8 @@ const Settings = () => {
                 <MfaEnrollmentPanel isMfaStrong={isMfaStrong} />
                 {!isMfaStrong && (
                   <p className="text-caption text-muted-foreground mt-2 italic">
-                    Nível de segurança atual: <span className="font-mono uppercase">{aalLabel(aal)}</span>
+                    Nível de segurança atual:{" "}
+                    <span className="font-mono uppercase">{aalLabel(aal)}</span>
                   </p>
                 )}
               </div>

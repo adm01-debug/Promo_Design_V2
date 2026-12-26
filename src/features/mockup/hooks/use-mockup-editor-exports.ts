@@ -118,7 +118,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
           views,
           watermarkOptions: watermarkConfig,
         };
-        toast.loading(`Renderizando multi-vistas (${1200 * exportScale}px)...`, {
+        toast.loading(`Renderizando multi-vistas (${1200 * exportScale}px)…`, {
           id: exportToast,
         });
         await exportMockupImage(options);
@@ -161,7 +161,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
 
   const handleExportPdf = useCallback(async () => {
     setIsExporting(true);
-    const pdfToast = toast.loading("Gerando PDF de Aprovação...");
+    const pdfToast = toast.loading("Gerando PDF de Aprovação…");
     try {
       await exportMockupPdf({
         productImage,
@@ -269,7 +269,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
 
   const handleOpenServiceOrder = useCallback(async () => {
     setIsExporting(true);
-    const loadingToast = toast.loading("Preparando dados para Ordem de Serviço...");
+    const loadingToast = toast.loading("Preparando dados para Ordem de Serviço…");
     try {
       const canvas = await renderMultiViewCanvas({
         productImage,

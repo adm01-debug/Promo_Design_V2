@@ -37,7 +37,7 @@ const LoadingScreen = ({ fullScreen = false }: { fullScreen?: boolean }) => (
       transition={{ delay: 0.3 }}
       className="text-sm text-muted-foreground font-mono"
     >
-      Carregando...
+      Carregando…
     </motion.p>
   </div>
 );

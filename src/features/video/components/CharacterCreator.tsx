@@ -74,7 +74,7 @@ const CharacterCreator = ({
       <Input
         id="personagem-nome-do-personagem"
         type="text"
-        placeholder="Ex: Ana — Embaixadora Premium"
+        placeholder="Ex.: Ana — Embaixadora Premium"
         value={newName}
         onChange={(e) => setNewName(e.target.value)}
       />

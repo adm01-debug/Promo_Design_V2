@@ -584,7 +584,7 @@ const MockupEditor = () => {
           <div
             className="h-10 bg-card border-b border-border flex items-center justify-between px-3"
             role="toolbar"
-            aria-label="Ferramentas de Edição"
+            aria-label="Ferramentas de edição"
           >
             <div className="flex items-center gap-2">
               <Button

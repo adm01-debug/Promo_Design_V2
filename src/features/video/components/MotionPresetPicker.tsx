@@ -68,7 +68,7 @@ export function MotionPresetPicker({
         value={query}
         onValueChange={setQuery}
         label="Buscar movimento cinematográfico"
-        placeholder="Buscar movimento, lente ou ambiente..."
+        placeholder="Buscar movimento, lente ou ambiente…"
         size="sm"
       />
 
