@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Layers, Palette, BarChart3, Users } from "lucide-react";
+import { Layers, Palette, BarChart3, Package } from "lucide-react";
 
 const features = [
   {
@@ -8,7 +8,7 @@ const features = [
     description: "Crie apresentações visuais de produtos",
   },
   { icon: BarChart3, title: "Ordens de serviço", description: "Gerencie todo o fluxo de produção" },
-  { icon: Users, title: "Catálogo inteligente", description: "Organize produtos e categorias" },
+  { icon: Package, title: "Catálogo inteligente", description: "Organize produtos e categorias" },
 ];
 
 const AuthLeftPanel = () => (

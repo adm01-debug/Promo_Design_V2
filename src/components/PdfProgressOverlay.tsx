@@ -3,6 +3,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui/spinner";
+import { Button } from "@/components/ui/button";
 
 export interface PdfProgress {
   stage: string;
@@ -15,9 +16,11 @@ interface PdfProgressOverlayProps {
   open: boolean;
   title: string;
   progress: PdfProgress | null;
+  /** Quando presente, mostra "Cancelar" e devolve o controle para a tela. */
+  onCancel?: () => void;
 }
 
-const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) => {
+const PdfProgressOverlay = ({ open, title, progress, onCancel }: PdfProgressOverlayProps) => {
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
@@ -51,7 +54,7 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
           onEscapeKeyDown={(e) => e.preventDefault()}
           onInteractOutside={(e) => e.preventDefault()}
           className={cn(
-            "fixed left-[50%] top-[50%] z-overlay grid w-full max-w-md translate-x-[-50%] translate-y-[-50%]",
+            "fixed left-[50%] top-[50%] z-overlay grid w-[calc(100%-2rem)] max-w-md translate-x-[-50%] translate-y-[-50%]",
             "gap-4 border border-border bg-card p-6 shadow-elevated rounded-lg",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -80,8 +83,15 @@ const PdfProgressOverlay = ({ open, title, progress }: PdfProgressOverlayProps) 
             Não feche esta aba. O download começa automaticamente.
           </DialogPrimitive.Description>
 
-          <div className="text-caption text-muted-foreground font-mono text-right">
-            Tempo decorrido: {elapsed}s
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-caption text-muted-foreground font-mono">
+              Tempo decorrido: {elapsed}s
+            </div>
+            {onCancel && (
+              <Button variant="outline" size="sm" onClick={onCancel}>
+                Cancelar
+              </Button>
+            )}
           </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

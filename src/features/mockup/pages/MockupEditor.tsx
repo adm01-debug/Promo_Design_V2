@@ -373,27 +373,24 @@ const MockupEditor = () => {
     const inicio = resizeStart.current;
     if (!inicio) return;
     e.stopPropagation();
-    const escala = Math.max(
-      0.1,
-      Math.min(1.5, inicio.escala + (e.clientX - inicio.clientX) / 240),
-    );
+    const escala = Math.max(0.1, Math.min(1.5, inicio.escala + (e.clientX - inicio.clientX) / 240));
     updatePlacement({ scale: escala });
   };
   const handleResizeEnd = () => {
     if (!resizeStart.current) return;
     resizeStart.current = null;
-    updatePlacement({ scale: currentPlacement.scale }, true);
+    updatePlacement({ scale: currentPlacement.scale });
   };
   const handleResizeKeyDown = (e: React.KeyboardEvent) => {
     const passo = e.shiftKey ? 0.1 : 0.02;
     if (e.key === "ArrowRight" || e.key === "ArrowUp") {
       e.preventDefault();
       e.stopPropagation();
-      updatePlacement({ scale: Math.min(1.5, currentPlacement.scale + passo) }, true);
+      updatePlacement({ scale: Math.min(1.5, currentPlacement.scale + passo) });
     } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
       e.preventDefault();
       e.stopPropagation();
-      updatePlacement({ scale: Math.max(0.1, currentPlacement.scale - passo) }, true);
+      updatePlacement({ scale: Math.max(0.1, currentPlacement.scale - passo) });
     }
   };
 
@@ -923,7 +920,9 @@ const MockupEditor = () => {
                     aria-label="Escolher logo"
                   >
                     <Upload className="w-5 h-5 text-primary mb-1" aria-hidden="true" />
-                    <span className="text-caption text-primary">Arraste a logo ou selecione um arquivo</span>
+                    <span className="text-caption text-primary">
+                      Arraste a logo ou selecione um arquivo
+                    </span>
                   </button>
                 )}
               </div>

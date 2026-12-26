@@ -147,7 +147,11 @@ export async function generateClientSummaryPdf(
   periodDays: number,
   logoDataUrl?: string,
   onProgress?: ClientSummaryProgressCallback,
+  signal?: AbortSignal,
 ): Promise<jsPDF> {
+  const abortar = () => {
+    if (signal?.aborted) throw new DOMException("Resumo cancelado", "AbortError");
+  };
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const pw = doc.internal.pageSize.getWidth();
   const m = 12;
@@ -307,19 +311,18 @@ export async function generateClientSummaryPdf(
       total: withMockups.length,
       percent: 30,
     });
-    const dataUrls = await Promise.all(
-      withMockups.map(async (o) => {
-        const url = await fetchAsDataUrl(o.mockupImageUrl);
-        done++;
-        onProgress?.({
-          stage: "Baixando mockups",
-          current: done,
-          total: withMockups.length,
-          percent: 30 + (done / withMockups.length) * 50,
-        });
-        return url;
-      }),
-    );
+    const dataUrls: (string | null)[] = [];
+    for (const o of withMockups) {
+      abortar();
+      dataUrls.push(await fetchAsDataUrl(o.mockupImageUrl));
+      done++;
+      onProgress?.({
+        stage: "Baixando mockups",
+        current: done,
+        total: withMockups.length,
+        percent: 30 + (done / withMockups.length) * 50,
+      });
+    }
     onProgress?.({
       stage: "Montando galeria",
       current: withMockups.length,
@@ -373,6 +376,7 @@ export async function generateClientSummaryPdf(
   onProgress?.({ stage: "Finalizando", current: 0, total: 0, percent: 95 });
   const total = doc.getNumberOfPages();
   for (let i = 1; i <= total; i++) {
+    abortar();
     doc.setPage(i);
     drawFooter(doc, i, total);
   }
