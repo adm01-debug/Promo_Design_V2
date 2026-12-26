@@ -2423,7 +2423,7 @@ Nesta ordem nenhuma depende de etapa que ficou de fora.
 - Aceite: `eslint . --max-warnings=0` termina com 0 problemas. Num arquivo de prova, fora do commit, cada um dos 6 casos (text-[10px], bg-emerald-600, bg-[#fff], Button com h-7, window.confirm e <button>) é acusado uma vez com a mensagem em português; um fillStyle = "#1e3a8a" de canvas não é acusado. Comando: `rg -l 'no-restricted-syntax' eslint.config.js | wc -l` devolve hoje `0` e deve devolver `1`.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: E028, E034, E036, E043, E044, E045, E059, E061, E062, E064, E067, E072, E073, E074
-- Status: [ ]
+- Status: [x]
 
 <a id="e148"></a>
 
