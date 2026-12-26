@@ -945,7 +945,7 @@ const MockupEditor = () => {
                     key={view.id}
                     type="button"
                     onClick={() => setActiveView(view.id)}
-                    className={`shrink-0 h-11 px-3 text-xs rounded-lg border-2 transition-colors inline-flex items-center gap-2 ${
+                    className={`shrink-0 h-11 px-3 text-xs rounded-lg border transition-colors inline-flex items-center gap-2 ${
                       activeView === view.id
                         ? "border-primary text-foreground"
                         : "border-border text-muted-foreground hover:border-primary/40"

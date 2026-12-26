@@ -290,7 +290,7 @@ const AuditLogPage = () => {
                 aria-live="polite"
                 data-testid="audit-page-loading"
               >
-                <Spinner size="sm" className=".5 .5" />
+                <Spinner size="sm" />
                 Atualizando…
               </span>
             )}

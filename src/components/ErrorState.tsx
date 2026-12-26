@@ -39,7 +39,7 @@ const ErrorState = ({
     <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-destructive/10">
       {icon ?? <AlertCircle className="h-6 w-6 text-destructive" aria-hidden="true" />}
     </div>
-    <h2 className="font-body text-section font-semibold text-foreground">{title}</h2>
+    <h2 className="text-section font-semibold text-foreground">{title}</h2>
     <p className="mt-1 max-w-md text-sm text-muted-foreground">{description}</p>
     {onRetry && (
       <Button

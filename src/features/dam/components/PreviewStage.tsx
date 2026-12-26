@@ -198,7 +198,7 @@ export function PreviewStage({
                 onClick={() => setZoom("fit")}
                 aria-pressed={zoom === "fit"}
                 title="Ajustar à tela (Z)"
-                className="h-8 px-2 text-xs gap-1"
+                className="h-9 px-2 text-xs gap-1"
               >
                 <Minimize2 className="w-4.5 h-4.5" />
                 Ajustar
@@ -209,7 +209,7 @@ export function PreviewStage({
                 onClick={() => setZoom("actual")}
                 aria-pressed={zoom === "actual"}
                 title="Tamanho real 100% (Z)"
-                className="h-8 px-2 text-xs gap-1"
+                className="h-9 px-2 text-xs gap-1"
               >
                 <Maximize2 className="w-4.5 h-4.5" />
                 100%

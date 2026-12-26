@@ -32,7 +32,7 @@ const EditorViewThumbnails = ({
         onClick={() => setActiveView(view.id)}
         aria-label={`Mudar para vista ${view.label}`}
         aria-pressed={activeView === view.id}
-        className={`relative rounded-lg border-2 p-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-center ${
+        className={`relative rounded-lg border p-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-center ${
           activeView === view.id
             ? "border-primary bg-primary/10"
             : "border-border hover:border-primary/40"

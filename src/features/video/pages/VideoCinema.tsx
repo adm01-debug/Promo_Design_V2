@@ -271,7 +271,7 @@ const VideoCinema = () => {
                   key={p.id}
                   onClick={() => setSelectedProductIdx(i)}
                   aria-pressed={selectedProductIdx === i}
-                  className={`w-10 h-10 rounded-lg border-2 overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
+                  className={`w-10 h-10 rounded-lg border overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] ${selectedProductIdx === i ? "border-primary scale-110" : "border-white/20 hover:border-white/50"}`}
                 >
                   <img
                     src={getProductImageUrl(p)}

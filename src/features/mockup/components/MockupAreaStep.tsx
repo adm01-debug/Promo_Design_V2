@@ -71,7 +71,7 @@ const MockupAreaStep = ({
               onClick={() =>
                 setSelectedVariant(selectedVariant?.id === variant.id ? null : variant)
               }
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left ${
                 selectedVariant?.id === variant.id
                   ? "border-primary bg-primary/10"
                   : "border-border hover:border-primary/40 bg-card"
@@ -122,7 +122,7 @@ const MockupAreaStep = ({
               key={area.id}
               onClick={() => onSelectArea(area)}
               aria-pressed={selectedArea?.id === area.id}
-              className={`p-4 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+              className={`p-4 rounded-xl border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 selectedArea?.id === area.id
                   ? "border-primary bg-primary/10"
                   : "border-border hover:border-primary/40 bg-card"
@@ -156,7 +156,7 @@ const MockupAreaStep = ({
             key={t.id}
             onClick={() => onSelectTemplate(t.id)}
             aria-pressed={selectedTemplate === t.id}
-            className={`p-3 rounded-xl border-2 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
+            className={`p-3 rounded-xl border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               selectedTemplate === t.id
                 ? "border-primary bg-primary/10"
                 : "border-border hover:border-primary/40"

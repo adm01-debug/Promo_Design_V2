@@ -219,14 +219,28 @@ export function MaintenanceFailuresPanel() {
                 : isDegraded
                   ? "bg-destructive"
                   : "bg-muted-foreground/40";
+              const health = isHealthy ? "Saudável" : isDegraded ? "Com falha" : "Sem dados";
               return (
                 <div
                   key={src}
                   className="flex flex-wrap items-center justify-between gap-x-2 p-2 rounded-md border text-xs"
                 >
                   <div className="flex items-center gap-2">
-                    <span className={`h-2 w-2 rounded-full shrink-0 ${dot}`} />
+                    <span className={`h-2 w-2 rounded-full shrink-0 ${dot}`} aria-hidden />
                     <span className="font-mono">{SOURCE_LABELS[src]}</span>
+                    <span className="sr-only">{health}</span>
+                    <span
+                      aria-hidden
+                      className={`text-caption font-medium ${
+                        isHealthy
+                          ? "text-success"
+                          : isDegraded
+                            ? "text-destructive"
+                            : "text-muted-foreground"
+                      }`}
+                    >
+                      {health}
+                    </span>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <span className="text-caption text-muted-foreground font-mono">
