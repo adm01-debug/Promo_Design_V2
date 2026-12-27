@@ -22,7 +22,7 @@ import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { cabecalhosAssinados } from './assinatura.ts';
 import { criarHandlerApi, PedidoApiSchema } from './api.ts';
 import type { BancoTarefas, ResultadoAtualizacao } from './banco.ts';
-import { ESQUEMAS, REGISTRO } from './contratos.gerado.ts';
+import { ESQUEMAS, REGISTRO, type Registro } from './contratos.gerado.ts';
 import { validarContrato } from './contrato.ts';
 import {
   criarHandlerDespachante,
@@ -100,11 +100,14 @@ function api(atualizar?: (p: { patch: Record<string, unknown> }) => ResultadoAtu
   return { handler: criarHandlerApi({ segredos: [SEGREDO], banco, logErro: () => {} }), chamadas };
 }
 
+/** Registro sem versão de saída: aqui se testa o defeito, não o aviso de `pedido.criado@1` (0.23.0). */
+const EM_DIA: Registro = { ...REGISTRO, eventos: REGISTRO.eventos.map(({ descontinuado: _sai, ...e }) => e) };
+
 function tarefasInbox(modoContrato: ModoContrato = 'off') {
   const { banco, chamadas } = bancoFalso();
   const avisos: string[] = [];
   const handler = criarHandlerInbox({
-    segredos: [SEGREDO], banco, modoContrato, logErro: (...a) => avisos.push(a.map(String).join(' ')),
+    segredos: [SEGREDO], banco, modoContrato, registro: EM_DIA, logErro: (...a) => avisos.push(a.map(String).join(' ')),
   });
   return { handler, chamadas, avisos };
 }
@@ -113,7 +116,7 @@ function eventosInbox(modoContrato: ModoContrato = 'off', modoEnvelope: ModoEnve
   const { caixa, recebidos } = caixaFalsa();
   const avisos: string[] = [];
   const handler = criarHandlerRecebedor({
-    segredos: [SEGREDO], caixa, modoContrato, modoEnvelope, logErro: (...a) => avisos.push(a.map(String).join(' ')),
+    segredos: [SEGREDO], caixa, modoContrato, modoEnvelope, registro: EM_DIA, logErro: (...a) => avisos.push(a.map(String).join(' ')),
   });
   return { handler, recebidos, avisos };
 }

@@ -149,7 +149,9 @@ Deno.serve(async (req) => {
   // Cliente admin para marcar processamento/resultado (RLS da tabela não dá UPDATE ao app).
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY")!,
+    Deno.env.get("SUPABASE_SECRET_KEY") ??
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ??
+      Deno.env.get("SUPABASE_ANON_KEY")!,
   );
 
   // Rate limit por usuário só no enqueue: é aqui que a imagem passa a ser gerada.

@@ -2,19 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Activity,
-  Download,
-  ShieldCheck,
-  ShieldAlert,
-  TrendingUp,
-  TrendingDown,
-  Minus,
-} from "lucide-react";
+import { Activity, ShieldCheck, ShieldAlert, TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
-import { downloadCsv } from "@/features/audit/lib/audit-csv";
 import { usePersistedPreference } from "@/hooks/use-persisted-preference";
 import {
   useEndpointTelemetry,
@@ -90,6 +81,7 @@ export function EndpointTelemetryPanel() {
   const { data, isLoading } = useEndpointTelemetry(days);
   const { comparison } = useEndpointTelemetryComparison(days);
 
+  /* Exportação de lista sai da tela (regra do dono). Função preservada para uso interno.
   function handleExportCsv() {
     const rows = data?.endpoints ?? [];
     const csv = [
@@ -112,6 +104,7 @@ export function EndpointTelemetryPanel() {
     downloadCsv(`telemetria-endpoints-${days}d.csv`, csv);
   }
 
+  */
   if (isLoading) {
     return (
       <Card>
@@ -159,15 +152,6 @@ export function EndpointTelemetryPanel() {
               {p}d
             </Button>
           ))}
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={handleExportCsv}
-            disabled={endpoints.length === 0}
-            aria-label="Exportar telemetria em CSV"
-          >
-            <Download className="h-4 w-4 shrink-0" />
-          </Button>
         </div>
       </CardHeader>
 

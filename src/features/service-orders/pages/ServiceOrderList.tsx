@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useEffect, useMemo } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,7 +12,6 @@ import {
   Package,
   Calendar,
   ArrowUpDown,
-  Download,
   X,
   Copy,
   Clock,
@@ -53,11 +52,8 @@ import {
   getNextStatuses,
   type OsStatus,
   type StoredServiceOrder,
-  generateBatchPdf,
-  getLogoDataUrl,
 } from "@/features/service-orders";
 import { toast } from "sonner";
-import PdfProgressOverlay, { type PdfProgress } from "@/components/PdfProgressOverlay";
 import { formatDateBr, formatNumberBr } from "@/lib/format";
 import {
   buildServiceOrderListParams,
@@ -104,18 +100,6 @@ const ServiceOrderList = () => {
   const [productQuery, setProductQuery] = useState(initial.productQuery);
   const [dateFrom, setDateFrom] = useState<Date | undefined>(initial.dateFrom);
   const [dateTo, setDateTo] = useState<Date | undefined>(initial.dateTo);
-  const [exporting, setExporting] = useState(false);
-  const [pdfProgress, setPdfProgress] = useState<PdfProgress | null>(null);
-  // Cancelamento do PDF: o overlay fecha na hora; o laço para no próximo passo.
-  const pdfAbortRef = useRef<AbortController | null>(null);
-
-  const cancelExportPdf = () => {
-    pdfAbortRef.current?.abort();
-    pdfAbortRef.current = null;
-    setExporting(false);
-    setPdfProgress(null);
-    toast.info("Geração cancelada");
-  };
   const [cancelTarget, setCancelTarget] = useState<StoredServiceOrder | null>(null);
 
   // Convert local Date -> inclusive day range ISO bounds for the query.
@@ -174,31 +158,14 @@ const ServiceOrderList = () => {
     refetch: refetchTotal,
   } = useServiceOrders({ pageSize: 1 });
 
-  // Dataset completo com os mesmos filtros da tela, para o PDF nao truncar em
-  // uma unica pagina nem ignorar produto/periodo.
-  const {
-    orders: allFilteredOrders,
-    isLoading: loadingAllFiltered,
-    refetch: refetchAllFiltered,
-  } = useServiceOrders({
-    fetchAll: true,
-    search,
-    status: statusFilter,
-    sortAsc: !sortDesc,
-    productQuery,
-    dateFrom: dateFromIso,
-    dateTo: dateToIso,
-  });
-
   /** Falha sem nada guardado para mostrar: vem antes do estado vazio. */
   const semLista = isError && paginated.length === 0;
   const semTotal = totalError && allTotal === 0;
 
-  // As três consultas caem juntas; refazer só a da lista deixaria o contador e o PDF sem dados.
+  // Lista e contador caem juntos; refazer só a lista deixaria o total sem dados.
   const handleRetry = () => {
     void refetch();
     void refetchTotal();
-    void refetchAllFiltered();
   };
 
   const handleChangeStatus = async (id: string, status: OsStatus) => {
@@ -241,82 +208,6 @@ const ServiceOrderList = () => {
       navigate(`/mockup/service-order?edit=${newOrder.id}`);
     } catch {
       toast.error("Não foi possível duplicar a OS. Tente novamente.");
-    }
-  };
-
-  const handleExportPdf = async () => {
-    setExporting(true);
-    const controller = new AbortController();
-    pdfAbortRef.current = controller;
-    setPdfProgress({ stage: "Buscando OSs", current: 0, total: 0, percent: 0 });
-    try {
-      const data = allFilteredOrders;
-      if (!data || data.length === 0) {
-        toast.warning("Nenhuma OS para exportar com os filtros atuais");
-        return;
-      }
-      setPdfProgress({
-        stage: "Preparando dados",
-        current: data.length,
-        total: data.length,
-        percent: 3,
-      });
-      const orders = data.map((row) => ({
-        id: row.id,
-        osNumber: row.osNumber,
-        status: row.status as OsStatus,
-        date: row.date,
-        deliveryDate: row.deliveryDate ?? "",
-        clientName: row.clientName,
-        clientCompany: row.clientCompany ?? "",
-        clientPhone: row.clientPhone ?? "",
-        clientEmail: row.clientEmail ?? "",
-        productName: row.productName,
-        productSku: row.productSku ?? "",
-        productMaterial: row.productMaterial ?? "",
-        productColors: row.productColors ?? "",
-        technique: row.technique,
-        areaName: row.areaName ?? "",
-        areaWidth: row.areaWidth ?? "",
-        areaHeight: row.areaHeight ?? "",
-        areaShape: row.areaShape ?? "",
-        artColors: row.artColors ?? "",
-        artDpi: row.artDpi ?? "",
-        artFile: row.artFile ?? "",
-        artFileDataUrl: row.artFileDataUrl ?? "",
-        quantity: String(row.quantity),
-        observations: row.observations ?? "",
-        mockupImageUrl: row.mockupImageUrl ?? "",
-        identificacaoCaixa: row.identificacaoCaixa ?? "",
-        materialEvento: row.materialEvento ?? false,
-        aprovarPrimeiraPeca: row.aprovarPrimeiraPeca ?? false,
-        qtdCompra: row.qtdCompra ?? "",
-        qtdLiberada: row.qtdLiberada ?? "",
-        fazParteKit: row.fazParteKit ?? false,
-        gravacaoDetalhe: row.gravacaoDetalhe ?? "",
-        artAssetId: row.artAssetId ?? null,
-        lockVersion: row.lockVersion ?? 1,
-        deletedAt: row.deletedAt,
-        createdAt: row.createdAt,
-        updatedAt: row.updatedAt,
-      }));
-      const logo = await getLogoDataUrl().catch(() => undefined);
-      const doc = await generateBatchPdf(
-        orders,
-        { status: statusFilter, search },
-        logo,
-        (p) => setPdfProgress(p),
-        controller.signal,
-      );
-      const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-      doc.save(`ordens-servico-${today}.pdf`);
-      toast.success(`PDF gerado com ${orders.length} ${orders.length === 1 ? "OS" : "OSs"}`);
-    } catch (err) {
-      if (!controller.signal.aborted) toast.error(mensagemErro(err, "gerar o PDF"));
-    } finally {
-      if (pdfAbortRef.current === controller) pdfAbortRef.current = null;
-      setExporting(false);
-      setPdfProgress(null);
     }
   };
 
@@ -379,16 +270,6 @@ const ServiceOrderList = () => {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              className="gap-2"
-              onClick={handleExportPdf}
-              disabled={exporting || total === 0 || loadingAllFiltered}
-            >
-              <Download className="w-4.5 h-4.5" />
-              Exportar PDF
-            </Button>
             <Button size="sm" className="gap-2" onClick={() => navigate("/mockup/service-order")}>
               <Plus className="w-4.5 h-4.5" /> Nova OS
             </Button>
@@ -764,13 +645,6 @@ const ServiceOrderList = () => {
           </>
         )}
       </div>
-
-      <PdfProgressOverlay
-        open={!!pdfProgress}
-        title="Gerando PDF consolidado…"
-        progress={pdfProgress}
-        onCancel={exporting ? cancelExportPdf : undefined}
-      />
 
       <AlertDialog
         open={!!cancelTarget}

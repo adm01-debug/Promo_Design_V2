@@ -31,7 +31,6 @@ import {
 import type { AuditFilterState } from "./AuditFilters";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { mensagemErro } from "@/lib/mensagem-erro";
 
 const MAX_VIEWS = 50;
 
@@ -202,14 +201,18 @@ export function AuditSavedViewsMenu({
     }
   };
 
-  const handleDelete = async (v: AuditSavedView, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  // Preferência pessoal (nome + filtros do próprio usuário): pode ser removida por
+  // quem criou, com confirmação. O que é registro de trabalho continua sem excluir.
+  const handleDelete = async () => {
+    const alvo = confirmDelete;
+    if (!alvo) return;
     try {
-      await remove.mutateAsync(v.id);
-      toast.success("Vista removida", { description: v.name });
-    } catch (err) {
-      toast.error(mensagemErro(err, "salvar a visualização"));
+      await remove.mutateAsync(alvo.id);
+      toast.success("Vista removida", { description: alvo.name });
+    } catch {
+      toast.error("Não foi possível remover a vista. Tente novamente.");
+    } finally {
+      setConfirmDelete(null);
     }
   };
 
@@ -220,19 +223,12 @@ export function AuditSavedViewsMenu({
         onOpenChange={(aberto) => {
           if (!aberto) setConfirmDelete(null);
         }}
-        title={`Excluir a vista ${confirmDelete?.name ?? ""}?`}
-        confirmLabel="Excluir"
+        title={`Remover a vista ${confirmDelete?.name ?? ""}?`}
+        description="Os filtros salvos por você nesta vista deixam de aparecer. O log de auditoria não é afetado."
+        confirmLabel="Remover"
         variant="destructive"
         loading={remove.isPending}
-        onConfirm={() => {
-          const alvo = confirmDelete;
-          setConfirmDelete(null);
-          if (alvo)
-            void handleDelete(alvo, {
-              preventDefault() {},
-              stopPropagation() {},
-            } as React.MouseEvent);
-        }}
+        onConfirm={() => void handleDelete()}
       />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -304,7 +300,8 @@ export function AuditSavedViewsMenu({
                     }}
                     className="rounded p-1 hover:bg-muted text-muted-foreground hover:text-destructive transition-colors"
                     aria-label={`Remover vista ${v.name}`}
-                    data-testid={`audit-view-delete-${v.id}`}
+                    title="Remover vista"
+                    data-testid={`audit-view-remove-${v.id}`}
                   >
                     <Trash2 className="h-4.5 w-4.5" />
                   </Button>

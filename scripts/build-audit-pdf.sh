@@ -16,6 +16,15 @@ if [ ! -f "$SRC" ]; then
   exit 1
 fi
 
+# Sem pandoc o loop de motores falha em todos e a mensagem final culparia o
+# LaTeX, que pode estar instalado. Faltando a ferramenta, diz qual falta.
+for ferramenta in pandoc python3; do
+  if ! command -v "$ferramenta" >/dev/null 2>&1; then
+    echo "ferramenta necessaria nao encontrada: $ferramenta" >&2
+    exit 1
+  fi
+done
+
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

@@ -1,7 +1,8 @@
 // deno test edge/_shared/ — versionamento de contrato (v1/v2) e de envelope,
 // com compatibilidade retroativa enquanto uma versão está descontinuada.
 //
-// O registro real não tem versão descontinuada: os testes injetam uma cópia em
+// Fora os dois casos reais (pedido.formalizado@1 e pedido.criado@1, no fim do
+// arquivo), os testes injetam uma cópia em
 // que `tarefa.concluida@1` sai em favor da v2, sem mexer em contratos/.
 import { assert, assertEquals } from 'jsr:@std/assert@1';
 import { cabecalhosAssinados } from './assinatura.ts';
@@ -172,9 +173,10 @@ Deno.test('registro: a marca vale só para a versão marcada; a v2 e os outros t
   assertEquals(descontinuacaoDo('tarefa.cancelada', 1, REGISTRO_COM_V1_SAINDO), null);
   assertEquals(descontinuacaoDo('tarefa.concluida', 9, REGISTRO_COM_V1_SAINDO), null);
   assertEquals(avisoDoContrato('tarefa.concluida', 1, REGISTRO_COM_V1_SAINDO)?.alvo, 'contrato tarefa.concluida@1');
-  // Toda marca do registro real aponta para versão registrada do mesmo tipo (check-contratos garante).
+  // Toda marca do registro real aponta para versão registrada (check-contratos garante).
   for (const e of REGISTRO.eventos.filter((x) => x.descontinuado)) {
-    assert(REGISTRO.eventos.some((x) => x.tipo === e.tipo && x.versao === e.descontinuado!.substituto), e.tipo);
+    const tipo = e.descontinuado!.substituto_tipo ?? e.tipo;
+    assert(REGISTRO.eventos.some((x) => x.tipo === tipo && x.versao === e.descontinuado!.substituto), e.tipo);
   }
 });
 
@@ -240,7 +242,7 @@ Deno.test('versão que não existe (v3) continua recusada em exigir como contrat
   }
 });
 
-Deno.test('registro real: toda versão antiga de tipo com v2 segue aceita em exigir nas duas edges (nada descontinuado hoje)', async () => {
+Deno.test('registro real: toda versão antiga de tipo com v2 segue aceita em exigir nas duas edges, com aviso só na que sai', async () => {
   const comV2 = [...new Set(REGISTRO.eventos.filter((e) => e.versao > 1).map((e) => e.tipo))];
   assert(comV2.length >= 3, comV2.join(','));
   for (const tipo of comV2) {
@@ -337,4 +339,24 @@ Deno.test('despachante → recebedor com v1 descontinuada: entregue (2xx), e o a
   assertEquals(finais, [{ ok: true, erro: null }, { ok: true, erro: null }]);
   assertEquals(corpo.detalhes[0].descontinuado, 'contrato tarefa.concluida@1; substituto=2; remover_apos=2027-06-30');
   assertEquals('descontinuado' in corpo.detalhes[1], false);
+});
+
+// -----------------------------------------------------------------------------
+// 0.23.0: o pedido completo. A v1 e o pedido.criado continuam entrando, com aviso
+// -----------------------------------------------------------------------------
+Deno.test('pedido.formalizado@1 e pedido.criado@1: aceitos em exigir nas duas edges, e o aviso aponta o pedido completo', async () => {
+  const esperado: Array<[string, string]> = [
+    ['pedido.formalizado', 'contrato pedido.formalizado@1; substituto=2; remover_apos=2027-06-30'],
+    ['pedido.criado', 'contrato pedido.criado@1; substituto=pedido.formalizado@2; remover_apos=2027-06-30'],
+  ];
+  for (const [tipo, aviso] of esperado) {
+    for (const { nome, handler } of inboxes({ modoContrato: 'exigir' }).lista) {
+      const r = await postar(handler, envelopeDe(tipo, 1));
+      assertEquals([r.status, r.cabecalhos.get(CABECALHO_DESCONTINUADO)], [200, aviso], `${nome} ${tipo}`);
+    }
+  }
+  for (const { nome, handler } of inboxes({ modoContrato: 'exigir' }).lista) {
+    const r = await postar(handler, envelopeDe('pedido.formalizado', 2));
+    assertEquals([r.status, r.cabecalhos.get(CABECALHO_DESCONTINUADO)], [200, null], nome);
+  }
 });

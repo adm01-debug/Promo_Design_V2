@@ -87,6 +87,8 @@ export function criarHandlerInbox(opts: {
         // ids universais (Parte 2.5) ficam disponíveis às regras como campos de `dados`
         dados: { ...ids, ...dados },
       });
+      // Tipo que nada aqui usa: 200 (a entrega deu certo), com o motivo na resposta e no log.
+      if (resultado.sem_tratador) log('tarefas-inbox: sem_tratador', tipo, evento_id);
       return comAvisos(json({ ok: true, ...resultado }), avisos);
     } catch (erro) {
       // 500 = o remetente tenta de novo; a trava 1 garante que a nova tentativa não duplica.

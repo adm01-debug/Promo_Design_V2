@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { History, Link2, ScanText, Plus, RotateCcw, FolderArchive, PanelRight } from "lucide-react";
 import { SavedSearchesMenu } from "./SavedSearchesMenu";
-import { LibraryExportMenu } from "./LibraryExportMenu";
 import { Toggle } from "@/components/ui/toggle";
 import {
   Select,
@@ -18,9 +17,8 @@ import { MIN_SEARCH_LENGTH } from "../hooks/use-assets";
 import { SORT_OPTIONS, SIZE_RANGE_OPTIONS, UPDATED_RANGE_OPTIONS } from "../lib/dam-constants";
 import type { SizeRangeKey, UpdatedRangeKey } from "../lib/dam-constants";
 import type { UseDamFiltersReturn } from "../hooks/use-dam-filters";
-import type { Asset, AssetType } from "../hooks/use-assets";
+import type { AssetType } from "../hooks/use-assets";
 import type { SortValue } from "../lib/dam-constants";
-import type { Client } from "@/features/clients/hooks/use-clients";
 import { FilterChip } from "@/components/FilterChip";
 import { PageTitle } from "../../../components/PageHeader";
 
@@ -32,12 +30,8 @@ interface Props {
   onOpenBatchOcr: () => void;
   onOpenReset: () => void;
   quickPreview: { enabled: boolean; toggleEnabled: () => void };
-  assets: Asset[];
-  clients: Client[];
-  total: number;
   ocrFilteredOut: number;
   debouncedSearch: string;
-  organizationId: string;
 }
 
 export function DamLibraryHeader({
@@ -47,11 +41,7 @@ export function DamLibraryHeader({
   onOpenActivity,
   onOpenReset,
   quickPreview,
-  assets,
-  clients,
-  total,
   debouncedSearch,
-  organizationId,
 }: Props) {
   const {
     state,
@@ -198,14 +188,6 @@ export function DamLibraryHeader({
           <History className="w-4 h-4 " />
           Atividade
         </Button>
-        <LibraryExportMenu
-          assets={assets}
-          clients={clients}
-          total={total}
-          organizationId={organizationId}
-          filters={state}
-          filtersSummary={currentSavedFilters}
-        />
         <Toggle
           pressed={quickPreview.enabled}
           onPressedChange={quickPreview.toggleEnabled}

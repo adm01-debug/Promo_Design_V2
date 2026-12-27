@@ -13,7 +13,8 @@
  *   - `Deprecation: @<epoch>`  (RFC 9745) — desde quando está descontinuada;
  *   - `Sunset: <data HTTP>`    (RFC 8594) — data prometida para sair;
  *   - `x-promo-descontinuado: contrato tarefa.concluida@1; substituto=2; remover_apos=2027-06-30`
- *     (vários avisos vêm separados por vírgula).
+ *     (vários avisos vêm separados por vírgula; `substituto=pedido.formalizado@2`
+ *     quando quem substitui é outro tipo).
  * O despachante lê esse cabeçalho no 2xx e o devolve no resumo do lote.
  *
  * Sair de vez (apagar a versão do registro) continua barrado pela trava
@@ -27,6 +28,8 @@ export interface AvisoDeDescontinuacao {
   /** `contrato <tipo>@<versao>` ou `envelope@1`. */
   alvo: string;
   substituto: number;
+  /** Quando quem substitui é OUTRO tipo (pedido.criado@1 -> pedido.formalizado@2). */
+  substituto_tipo?: string;
   desde?: string;
   remover_apos?: string;
   /** Por que o aviso (ex.: a falta do v2 que o modo `transicao` deixou passar). */
@@ -55,7 +58,13 @@ export function avisoDoContrato(
 ): AvisoDeDescontinuacao | null {
   const d = descontinuacaoDo(tipo, versao, registro);
   if (!d) return null;
-  return { alvo: `contrato ${tipo}@${versao}`, substituto: d.substituto, desde: d.desde, remover_apos: d.remover_apos };
+  return {
+    alvo: `contrato ${tipo}@${versao}`,
+    substituto: d.substituto,
+    ...(d.substituto_tipo ? { substituto_tipo: d.substituto_tipo } : {}),
+    desde: d.desde,
+    remover_apos: d.remover_apos,
+  };
 }
 
 /** Envelope v1 aceito no modo `transicao`: avisa que o v2 é o substituto. */
@@ -68,7 +77,7 @@ function epoch(data: string): number {
 }
 
 function textoDoAviso(a: AvisoDeDescontinuacao): string {
-  let t = `${a.alvo}; substituto=${a.substituto}`;
+  let t = `${a.alvo}; substituto=${a.substituto_tipo ? `${a.substituto_tipo}@${a.substituto}` : a.substituto}`;
   if (a.remover_apos) t += `; remover_apos=${a.remover_apos}`;
   if (a.motivo) t += `; motivo=${a.motivo}`;
   return t;

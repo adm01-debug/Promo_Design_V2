@@ -27,7 +27,7 @@ const walk = (d, o = []) => {
   return o;
 };
 const allFiles = walk(SRC).filter((f) => EXTS.includes(path.extname(f)));
-const rel = (f) => path.relative(ROOT, f);
+const rel = (f) => path.relative(ROOT, f).split(path.sep).join("/");
 const code = new Map(allFiles.map((f) => [f, fs.readFileSync(f, "utf8")]));
 
 function resolve(spec, fromFile) {
@@ -258,14 +258,36 @@ const ORFAOS_PERMITIDOS = [
   "src/features/integrations/index.ts",
   "src/features/organization/index.ts",
   "src/features/video/index.ts",
+  // Exportacao de lista saiu das telas (regra do dono, tarefa 211/PM-E144:
+  // nada de exportar, baixar ou copiar em massa). As funcoes seguem no repo,
+  // sem consumidor, para nao se perder trabalho — ver
+  // docs/pendencias/_exportar-excluir-2026-12-26.md.
+  "src/features/audit/hooks/use-audit-export.ts",
+  "src/features/audit/lib/audit-csv.ts",
+  "src/features/dam/components/ExportMenu.tsx",
+  "src/features/dam/components/LibraryExportMenu.tsx",
+  "src/features/dam/components/ColumnsDialog.tsx",
+  "src/features/dam/components/CsvColumnsDialog.tsx",
+  "src/features/dam/lib/asset-export.ts",
+  "src/features/dam/lib/asset-pdf.ts",
+  "src/features/dam/lib/fetch-all-filtered-assets.ts",
 ];
 
 if (process.argv.includes("--gate")) {
-  const permitidos = new Set(ORFAOS_PERMITIDOS);
-  const novos = out.orphans.filter((f) => !permitidos.has(f));
   const sumiram = ORFAOS_PERMITIDOS.filter((f) => !out.orphans.includes(f));
+  // Tolerado que nao e mais orfao sai do conjunto ANTES de classificar os orfaos:
+  // assim, se ele reaparecer orfao um dia, cai em ORFAO NOVO e reprova.
+  const permitidos = new Set(ORFAOS_PERMITIDOS.filter((f) => !sumiram.includes(f)));
+  const novos = out.orphans.filter((f) => !permitidos.has(f));
+  // A lista apodrece para o outro lado: um arquivo que voltou a ter consumidor
+  // continua tolerado e, se um dia ficar orfao de novo, o gate aprova calado. Por
+  // isso o tolerado que "sumiu" sai do conjunto de permitidos: se ele reaparecer
+  // orfao, cai em ORFAO NOVO e reprova. Hoje todos os 7 ja estao ligados, entao
+  // sobra apenas o aviso para tirar as linhas mortas da lista.
   if (sumiram.length) {
-    console.log("\n--- ja nao sao orfaos, tire de ORFAOS_PERMITIDOS (" + sumiram.length + ") ---");
+    console.log(
+      "\n--- nao sao mais orfaos, ja podem sair de ORFAOS_PERMITIDOS (" + sumiram.length + ") ---",
+    );
     console.log(sumiram.join("\n"));
   }
   if (novos.length) {

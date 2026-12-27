@@ -13,7 +13,7 @@
  * O roteamento vem de `event.destination`, gravado pela trigger no banco —
  * a edge function nao decide negocio, so entrega.
  *
- * Auth: Bearer SUPABASE_SERVICE_ROLE_KEY ou x-cron-secret == CRON_SECRET.
+ * Auth: Bearer SUPABASE_SECRET_KEY (ou SUPABASE_SERVICE_ROLE_KEY) ou x-cron-secret == CRON_SECRET.
  */
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
@@ -92,7 +92,8 @@ serve(async (req) => {
   const log = logWith(requestId);
 
   const bearer = req.headers.get("Authorization") || "";
-  const serviceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  const serviceRole =
+    (Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) || "";
   const cronHeader = req.headers.get("x-cron-secret") || "";
   const cronSecret = Deno.env.get("CRON_SECRET") || "";
   const authorized =
@@ -104,7 +105,7 @@ serve(async (req) => {
 
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
 
   const summary: Record<string, { delivered: number; failed: number; skipped: number }> = {};

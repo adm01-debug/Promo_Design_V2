@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Plus, Copy, Wand2, Pencil, Trash2, Check, X, BookOpen } from "lucide-react";
+import { Plus, Copy, Wand2, Pencil, Check, X, BookOpen } from "lucide-react";
 import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorLogger } from "@/lib/error-logger";
 import { SAMPLE_PROMPTS, PROMPT_CATEGORIES } from "@/features/magic-up";
 import {
@@ -29,7 +28,7 @@ const FILTROS_DE_PROMPTS = { q: "", cat: "Todos" };
 
 const MagicUpPrompts = () => {
   const navigate = useNavigate();
-  const { prompts, isLoading, isError, refetch, create, update, remove } = useMagicUpPrompts();
+  const { prompts, isLoading, isError, refetch, create, update } = useMagicUpPrompts();
 
   const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_PROMPTS);
   const search = filtros.q;
@@ -39,15 +38,7 @@ const MagicUpPrompts = () => {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<MagicUpPrompt | null>(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
-  const [confirmDelete, setConfirmDelete] = useState<MagicUpPrompt | null>(null);
-  const deleteTriggerRefs = useRef(new Map<string, HTMLButtonElement>());
   const formRef = useRef<HTMLFormElement>(null);
-
-  const closeDelete = () => {
-    setConfirmDelete(null);
-    const trigger = confirmDelete ? deleteTriggerRefs.current.get(confirmDelete.id) : null;
-    if (trigger) requestAnimationFrame(() => trigger.focus());
-  };
 
   const resetForm = () => {
     setForm({ ...EMPTY_FORM });
@@ -132,19 +123,6 @@ const MagicUpPrompts = () => {
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Erro ao salvar prompt";
       ErrorLogger.error("magic_up_prompt_save_failed", { message: msg });
-      toast.error(msg);
-    }
-  };
-
-  const handleDelete = async () => {
-    if (!confirmDelete) return;
-    try {
-      await remove.mutateAsync(confirmDelete.id);
-      toast.success("Prompt excluído");
-      closeDelete();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Erro ao excluir prompt";
-      ErrorLogger.error("magic_up_prompt_delete_failed", { message: msg });
       toast.error(msg);
     }
   };
@@ -349,20 +327,6 @@ const MagicUpPrompts = () => {
                       <Pencil className="w-4.5 h-4.5" />
                       <span className="sr-only">Editar {p.title}</span>
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                      title="Excluir"
-                      ref={(node) => {
-                        if (node) deleteTriggerRefs.current.set(p.id, node);
-                        else deleteTriggerRefs.current.delete(p.id);
-                      }}
-                      onClick={() => setConfirmDelete(p as MagicUpPrompt)}
-                    >
-                      <Trash2 className="w-4.5 h-4.5" />
-                      <span className="sr-only">Excluir {p.title}</span>
-                    </Button>
                   </div>
                 )}
               </div>
@@ -403,19 +367,6 @@ const MagicUpPrompts = () => {
           ))}
         </div>
       )}
-
-      <ConfirmDialog
-        open={!!confirmDelete}
-        onOpenChange={(aberto) => {
-          if (!aberto) closeDelete();
-        }}
-        variant="destructive"
-        title={confirmDelete ? "Excluir o prompt “{confirmDelete.title}”?" : "Excluir prompt?"}
-        description="Gerações já feitas permanecem no histórico."
-        confirmLabel="Excluir"
-        onConfirm={() => void handleDelete()}
-        loading={remove.isPending}
-      />
     </PageContainer>
   );
 };

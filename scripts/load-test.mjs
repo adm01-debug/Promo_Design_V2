@@ -1,95 +1,245 @@
 /**
- * Load and Stress Test Script for Freight-Quest
- * This script simulates multiple concurrent requests to Edge Functions to measure latency and stability.
+ * Teste de carga e estresse das Edge Functions (Freight-Quest / Promo Design V2).
+ *
+ * Mede latencia e estabilidade com requisicoes concorrentes e **reprova** (saida 1)
+ * quando a funcao nao aguenta a carga. Antes so imprimia aviso e saia com 0, entao
+ * o job `Load tests` do CI era verde mesmo com todas as requisicoes falhando.
+ *
+ * Variaveis de ambiente:
+ *   SUPABASE_URL              base do projeto (sem `/functions/v1`). Padrao: local.
+ *   SUPABASE_ANON_KEY         chave publica usada no Bearer.
+ *   LOAD_TEST_ALLOW_PROD=1    obrigatorio para mirar host que nao seja local.
+ *   LOAD_TEST_CONCURRENCY     requisicoes simultaneas (padrao 50).
+ *   LOAD_TEST_TOTAL           requisicoes por funcao (padrao 500).
+ *   LOAD_TEST_MAX_ERROR_RATE  fracao de falha tolerada, 0..1 (padrao 0.01).
+ *   LOAD_TEST_MAX_P95_MS      p95 de latencia tolerado em ms (padrao 5000).
+ *   LOAD_TEST_FUNCTIONS       lista separada por virgula; padrao `mockup-ai,asset-ocr`.
+ *
+ * Guarda de producao: sem `LOAD_TEST_ALLOW_PROD=1` o script recusa qualquer host
+ * que nao seja localhost/127.0.0.1/::1. Um `SUPABASE_URL` de producao exportado no
+ * shell nao vira 500 requisicoes reais por acidente.
+ *
+ * Uso: `npm run test:load` (local) ou `LOAD_TEST_ALLOW_PROD=1 npm run test:load`.
  */
 
-import { randomUUID } from "crypto";
+import { randomUUID } from "node:crypto";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
-const BASE_URL = process.env.SUPABASE_URL
-  ? `\${process.env.SUPABASE_URL}/functions/v1`
-  : "http://localhost:54321/functions/v1";
+const HOSTS_LOCAIS = new Set(["localhost", "127.0.0.1", "::1", "[::1]", "0.0.0.0"]);
 
-const TOKEN = process.env.SUPABASE_ANON_KEY || "mock-token";
+function inteiroDaEnv(nome, padrao, { min = 1, max = Number.MAX_SAFE_INTEGER } = {}) {
+  const bruto = process.env[nome];
+  if (bruto === undefined || bruto === "") return padrao;
+  const n = Number.parseInt(bruto, 10);
+  if (!Number.isFinite(n) || n < min || n > max) {
+    throw new Error(`${nome} invalido: ${JSON.stringify(bruto)} (esperado inteiro ${min}..${max})`);
+  }
+  return n;
+}
 
-const CONCURRENCY = 50; // Requests at once
-const TOTAL_REQUESTS = 500; // Total per run
+function fracaoDaEnv(nome, padrao) {
+  const bruto = process.env[nome];
+  if (bruto === undefined || bruto === "") return padrao;
+  const n = Number.parseFloat(bruto);
+  if (!Number.isFinite(n) || n < 0 || n > 1) {
+    throw new Error(`${nome} invalido: ${JSON.stringify(bruto)} (esperado 0..1)`);
+  }
+  return n;
+}
 
-async function runTest(functionName, body) {
-  const start = Date.now();
+/** Base das functions. Devolve `{ base, local }` ja normalizada e sem barra final. */
+export function resolverBase(env = process.env) {
+  const bruta = (env.SUPABASE_URL || "").trim();
+  const base = bruta
+    ? `${bruta.replace(/\/+$/, "")}/functions/v1`
+    : "http://localhost:54321/functions/v1";
+  let host;
   try {
-    const res = await fetch(`\${BASE_URL}/\${functionName}`, {
+    host = new URL(base).hostname;
+  } catch {
+    throw new Error(`SUPABASE_URL nao e uma URL valida: ${JSON.stringify(bruta)}`);
+  }
+  return { base, host, local: HOSTS_LOCAIS.has(host) };
+}
+
+/** Percentil por interpolacao mais proxima. Lista vazia devolve 0. */
+export function percentil(valores, p) {
+  if (!valores.length) return 0;
+  const ordenado = [...valores].sort((a, b) => a - b);
+  const indice = Math.min(
+    ordenado.length - 1,
+    Math.max(0, Math.ceil((p / 100) * ordenado.length) - 1),
+  );
+  return ordenado[indice];
+}
+
+/** Conta status e resume os numeros que decidem aprovacao. */
+export function resumir(resultados) {
+  const duracoes = resultados.map((r) => r.duration);
+  const statusCodes = {};
+  for (const r of resultados) statusCodes[r.status] = (statusCodes[r.status] || 0) + 1;
+  const total = resultados.length;
+  const sucesso = resultados.filter((r) => r.ok).length;
+  return {
+    total,
+    sucesso,
+    falha: total - sucesso,
+    taxaErro: total ? (total - sucesso) / total : 0,
+    media: duracoes.reduce((a, b) => a + b, 0) / (total || 1),
+    p50: percentil(duracoes, 50),
+    p95: percentil(duracoes, 95),
+    max: duracoes.length ? Math.max(...duracoes) : 0,
+    min: duracoes.length ? Math.min(...duracoes) : 0,
+    statusCodes,
+  };
+}
+
+/** Regras de reprovacao. Lista vazia = aprovado. */
+export function avaliar(resumo, limites) {
+  const problemas = [];
+  if (resumo.total === 0) problemas.push("nenhuma requisicao executada");
+  if (resumo.taxaErro > limites.maxErrorRate) {
+    problemas.push(
+      `taxa de erro ${(resumo.taxaErro * 100).toFixed(2)}% acima do limite ` +
+        `${(limites.maxErrorRate * 100).toFixed(2)}%`,
+    );
+  }
+  if (resumo.p95 > limites.maxP95Ms) {
+    problemas.push(`p95 ${resumo.p95}ms acima do limite ${limites.maxP95Ms}ms`);
+  }
+  return problemas;
+}
+
+async function requisitar(base, token, functionName, body) {
+  const inicio = Date.now();
+  try {
+    const res = await fetch(`${base}/${functionName}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer \${TOKEN}`,
+        Authorization: `Bearer ${token}`,
         "X-Request-Id": randomUUID(),
       },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
     });
-    const duration = Date.now() - start;
-    return { status: res.status, duration, ok: res.ok };
+    // O corpo precisa ser consumido para liberar a conexao.
+    await res.text();
+    return { status: res.status, duration: Date.now() - inicio, ok: res.ok };
   } catch (e) {
-    return { status: 500, duration: Date.now() - start, ok: false, error: e.message };
+    return {
+      status: 0,
+      duration: Date.now() - inicio,
+      ok: false,
+      error: e?.name === "TimeoutError" ? "timeout" : (e?.message ?? String(e)),
+    };
   }
 }
 
-async function stressTest(functionName, payloadGenerator) {
-  console.log(`--- Stress Testing \${functionName} ---`);
-  console.log(`Concurrency: \${CONCURRENCY}, Total: \${TOTAL_REQUESTS}`);
+export async function stressTest(functionName, payloadGenerator, opcoes) {
+  const { base, token, concurrency, total } = opcoes;
+  console.log(`--- Stress Testing ${functionName} ---`);
+  console.log(`Concurrency: ${concurrency}, Total: ${total}`);
 
-  const results = [];
-  const batches = Math.ceil(TOTAL_REQUESTS / CONCURRENCY);
+  const resultados = [];
+  const lotes = Math.ceil(total / concurrency);
 
-  for (let i = 0; i < batches; i++) {
+  for (let i = 0; i < lotes; i++) {
     const promises = [];
-    for (let j = 0; j < CONCURRENCY; j++) {
-      if (i * CONCURRENCY + j >= TOTAL_REQUESTS) break;
-      promises.push(runTest(functionName, payloadGenerator()));
+    for (let j = 0; j < concurrency; j++) {
+      if (i * concurrency + j >= total) break;
+      promises.push(requisitar(base, token, functionName, payloadGenerator()));
     }
-    const batchResults = await Promise.all(promises);
-    results.push(...batchResults);
+    resultados.push(...(await Promise.all(promises)));
     process.stdout.write(".");
   }
 
+  const resumo = resumir(resultados);
   console.log("\n--- Results ---");
-  const successful = results.filter((r) => r.ok).length;
-  const failed = results.length - successful;
-  const avgDuration = results.reduce((acc, r) => acc + r.duration, 0) / results.length;
-  const maxDuration = Math.max(...results.map((r) => r.duration));
-  const minDuration = Math.min(...results.map((r) => r.duration));
+  console.log(`Successful: ${resumo.sucesso}`);
+  console.log(`Failed: ${resumo.falha}`);
+  console.log(`Avg Latency: ${resumo.media.toFixed(2)}ms`);
+  console.log(`p50: ${resumo.p50}ms  p95: ${resumo.p95}ms`);
+  console.log(`Max Latency: ${resumo.max}ms`);
+  console.log(`Min Latency: ${resumo.min}ms`);
+  console.log(`Status Codes:`, resumo.statusCodes);
 
-  const statusCodes = results.reduce((acc, r) => {
-    acc[r.status] = (acc[r.status] || 0) + 1;
-    return acc;
-  }, {});
-
-  console.log(`Successful: \${successful}`);
-  console.log(`Failed: \${failed}`);
-  console.log(`Avg Latency: \${avgDuration.toFixed(2)}ms`);
-  console.log(`Max Latency: \${maxDuration}ms`);
-  console.log(`Min Latency: \${minDuration}ms`);
-  console.log(`Status Codes:`, statusCodes);
-
-  if (failed > 0) {
-    console.warn("WARNING: Some requests failed during stress test!");
+  const erros = resultados.filter((r) => r.error).map((r) => r.error);
+  if (erros.length) {
+    const porMotivo = erros.reduce((acc, e) => ({ ...acc, [e]: (acc[e] || 0) + 1 }), {});
+    console.log(`Erros de transporte:`, porMotivo);
   }
+
+  return resumo;
 }
 
-// Run
-(async () => {
-  // Test mockup-ai (suggest-placement is lightweight and easier to simulate)
-  await stressTest("mockup-ai", () => ({
+const GERADORES = {
+  "mockup-ai": () => ({
     action: "suggest-placement",
     productName: "Stress Test Product",
     templateId: "custom",
     areaWidth: Math.random() * 100,
     areaHeight: Math.random() * 100,
-  }));
+  }),
+  // IDs invalidos de proposito: mede o caminho de erro rapido, nao a IA.
+  "asset-ocr": () => ({ assetId: randomUUID(), filePath: "test.png", mimeType: "image/png" }),
+};
 
-  // Test asset-ocr with invalid IDs (to trigger fast error paths and measure overhead)
-  await stressTest("asset-ocr", () => ({
-    assetId: randomUUID(),
-    filePath: "test.png",
-    mimeType: "image/png",
-  }));
-})();
+async function main() {
+  const { base, host, local } = resolverBase();
+  const permitirProducao = process.env.LOAD_TEST_ALLOW_PROD === "1";
+  if (!local && !permitirProducao) {
+    throw new Error(
+      `host ${host} nao e local. Teste de carga derruba funcao de verdade; ` +
+        `para mirar esse host exporte LOAD_TEST_ALLOW_PROD=1. Nada foi enviado.`,
+    );
+  }
+
+  const concurrency = inteiroDaEnv("LOAD_TEST_CONCURRENCY", 50);
+  const total = inteiroDaEnv("LOAD_TEST_TOTAL", 500);
+  const limites = {
+    maxErrorRate: fracaoDaEnv("LOAD_TEST_MAX_ERROR_RATE", 0.01),
+    maxP95Ms: inteiroDaEnv("LOAD_TEST_MAX_P95_MS", 5000),
+  };
+  const token = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.anon";
+  const nomes = (process.env.LOAD_TEST_FUNCTIONS || "mockup-ai,asset-ocr")
+    .split(",")
+    .map((n) => n.trim())
+    .filter(Boolean);
+
+  const desconhecidas = nomes.filter((n) => !(n in GERADORES));
+  if (desconhecidas.length) {
+    throw new Error(`funcao sem gerador de payload: ${desconhecidas.join(", ")}`);
+  }
+
+  console.log(`Alvo: ${base}${local ? "" : "  (PRODUCAO autorizada)"}`);
+  console.log(
+    `Limites: erro <= ${(limites.maxErrorRate * 100).toFixed(2)}% · p95 <= ${limites.maxP95Ms}ms`,
+  );
+
+  const problemas = [];
+  for (const nome of nomes) {
+    const resumo = await stressTest(nome, GERADORES[nome], { base, token, concurrency, total });
+    for (const p of avaliar(resumo, limites)) problemas.push(`${nome}: ${p}`);
+  }
+
+  if (problemas.length) {
+    console.error("\n--- REPROVADO ---");
+    for (const p of problemas) console.error(`  ${p}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log("\n--- APROVADO --- todas as funcoes dentro dos limites.");
+}
+
+// So executa a carga quando chamado como programa; `import` do modulo nao dispara nada.
+const executadoDiretamente = process.argv[1]
+  ? pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url
+  : false;
+if (executadoDiretamente) {
+  main().catch((erro) => {
+    console.error(`load-test: ${erro.message}`);
+    process.exitCode = 1;
+  });
+}

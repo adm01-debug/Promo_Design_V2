@@ -10,7 +10,6 @@ import {
   Legend,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
@@ -19,26 +18,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Clapperboard, Download } from "lucide-react";
-import { downloadCsv } from "@/features/audit/lib/audit-csv";
+import { Clapperboard } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useRemixOriginTimeseries } from "@/features/video/hooks/use-remix-origin-timeseries";
-import { useRemixPopularity } from "@/features/video/hooks/use-remix-popularity";
 import { chartLegend, chartTick, chartTooltip } from "@/lib/chart-theme";
 
 const PERIODS = [7, 30, 90] as const;
-
-/** Escapa campos para CSV (RFC 4180) — nomes de receita podem conter vírgula. */
-const csvCell = (value: string | number): string => {
-  const text = String(value);
-  return /[",\n]/.test(text) ? `"${text.split('"').join('""')}"` : text;
-};
 
 export function RemixOriginPanel() {
   const { currentOrgId } = useOrganizations();
   const [days, setDays] = useState<number>(30);
   const { data, isLoading } = useRemixOriginTimeseries(currentOrgId ?? null, days);
-  const { data: popularity } = useRemixPopularity(currentOrgId ?? null, days);
 
   const chartData = useMemo(
     () =>
@@ -51,6 +41,7 @@ export function RemixOriginPanel() {
     [data],
   );
 
+  /* Exportação de lista sai da tela (regra do dono). Função preservada para uso interno.
   function handleExportCsv() {
     const header = "Receita,Remixes,UsuariosUnicos,Feed,Sugestao,Link,UltimoUso";
     const rows = (popularity?.items ?? []).map((item) =>
@@ -67,6 +58,7 @@ export function RemixOriginPanel() {
     downloadCsv(`remixes-por-origem-${days}d.csv`, [header, ...rows].join("\n"));
   }
 
+  */
   const totals = data?.totals;
 
   return (
@@ -89,16 +81,6 @@ export function RemixOriginPanel() {
               ))}
             </SelectContent>
           </Select>
-          <Button
-            size="xs"
-            variant="outline"
-
-            onClick={handleExportCsv}
-            disabled={!popularity || popularity.items.length === 0}
-          >
-            <Download className=" h-4.5 w-4.5" aria-hidden="true" />
-            CSV
-          </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">

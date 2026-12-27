@@ -22,7 +22,7 @@ import {
   DialogTrigger,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Building2, Plus, Trash2, Crown, Mail, Send, X as XIcon, Clock } from "lucide-react";
+import { Building2, Plus, Crown, Mail, Send, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizationInvites } from "../hooks/use-invites";
 import { AiUsagePanel } from "../components/AiUsagePanel";
@@ -32,7 +32,6 @@ import { BrandRecommendationPanel } from "../components/BrandRecommendationPanel
 import { EndpointTelemetryPanel } from "../components/EndpointTelemetryPanel";
 import { RemixOriginPanel } from "../components/RemixOriginPanel";
 import { MfaPolicyPanel } from "../components/MfaPolicyPanel";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -53,15 +52,13 @@ const OrganizationPage = () => {
   const { user } = useAuth();
   const { organizations, currentOrgId, currentRole, switchOrg, createOrg, can, isLoading } =
     useOrganizations();
-  const { members, updateRole, removeMember } = useOrgMembers(currentOrgId);
-  const { invites, createInvite, deleteInvite } = useOrganizationInvites(currentOrgId);
+  const { members, updateRole } = useOrgMembers(currentOrgId);
+  const { invites, createInvite } = useOrganizationInvites(currentOrgId);
   const [open, setOpen] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<AppRole>("viewer");
-  const [membroAlvo, setMembroAlvo] = useState<string | null>(null);
-  const [conviteAlvo, setConviteAlvo] = useState<string | null>(null);
 
   const handleCreate = async () => {
     if (!newName.trim()) return;
@@ -88,41 +85,8 @@ const OrganizationPage = () => {
 
   const canManage = can(["owner", "admin"]);
 
-  const membro = members.find((m) => m.id === membroAlvo);
-  const convite = invites.find((i) => i.id === conviteAlvo);
-
   return (
     <>
-      <ConfirmDialog
-        open={!!membroAlvo}
-        onOpenChange={(aberto) => {
-          if (!aberto) setMembroAlvo(null);
-        }}
-        title="Remover este membro da organização?"
-        description={`Membro ${membro?.user_id.slice(0, 8) ?? ""}…, papel ${membro ? ROLE_LABEL[membro.role as AppRole] : ""}. A pessoa perde o acesso.`}
-        confirmLabel="Remover"
-        variant="destructive"
-        loading={removeMember.isPending}
-        onConfirm={() => {
-          if (membroAlvo) removeMember.mutate(membroAlvo, { onSuccess: () => setMembroAlvo(null) });
-        }}
-      />
-      <ConfirmDialog
-        open={!!conviteAlvo}
-        onOpenChange={(aberto) => {
-          if (!aberto) setConviteAlvo(null);
-        }}
-        title={`Cancelar o convite de ${convite?.email ?? ""}?`}
-        description="O link enviado deixa de valer."
-        confirmLabel="Cancelar convite"
-        cancelLabel="Voltar"
-        variant="destructive"
-        loading={deleteInvite.isPending}
-        onConfirm={() => {
-          if (conviteAlvo)
-            deleteInvite.mutate(conviteAlvo, { onSuccess: () => setConviteAlvo(null) });
-        }}
-      />
       <PageContainer variant="largo">
         <div className="flex items-center justify-between">
           <div>
@@ -329,16 +293,6 @@ const OrganizationPage = () => {
                           ) : (
                             <Badge variant="secondary">{ROLE_LABEL[m.role as AppRole]}</Badge>
                           )}
-                          {canManage && !isMe && (
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => setMembroAlvo(m.id)}
-                              aria-label="Remover"
-                            >
-                              <Trash2 className="h-4 w-4 shrink-0" />
-                            </Button>
-                          )}
                         </div>
                       </div>
                     );
@@ -377,18 +331,6 @@ const OrganizationPage = () => {
                               })}
                             </p>
                           </div>
-                          {canManage && (
-                            <Button
-                              variant="ghost"
-                              size="icon-sm"
-                              className="text-muted-foreground hover:text-destructive"
-                              onClick={() => setConviteAlvo(inv.id)}
-                              title="Cancelar convite"
-                              aria-label="Cancelar convite"
-                            >
-                              <XIcon className="h-4.5 w-4.5" />
-                            </Button>
-                          )}
                         </div>
                       ))}
                   </div>
