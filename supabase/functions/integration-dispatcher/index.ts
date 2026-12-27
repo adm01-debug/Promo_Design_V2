@@ -92,7 +92,8 @@ serve(async (req) => {
   const log = logWith(requestId);
 
   const bearer = req.headers.get("Authorization") || "";
-  const serviceRole = (Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) || "";
+  const serviceRole =
+    (Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) || "";
   const cronHeader = req.headers.get("x-cron-secret") || "";
   const cronSecret = Deno.env.get("CRON_SECRET") || "";
   const authorized =
