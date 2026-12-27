@@ -22,7 +22,17 @@ import {
   DialogTrigger,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Building2, Plus, Crown, Mail, Send, Clock } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Building2, Plus, Crown, Mail, Send, Clock, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizationInvites } from "../hooks/use-invites";
 import { AiUsagePanel } from "../components/AiUsagePanel";
@@ -52,13 +62,14 @@ const OrganizationPage = () => {
   const { user } = useAuth();
   const { organizations, currentOrgId, currentRole, switchOrg, createOrg, can, isLoading } =
     useOrganizations();
-  const { members, updateRole } = useOrgMembers(currentOrgId);
+  const { members, updateRole, removeMember } = useOrgMembers(currentOrgId);
   const { invites, createInvite } = useOrganizationInvites(currentOrgId);
   const [open, setOpen] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<AppRole>("viewer");
+  const [removeTarget, setRemoveTarget] = useState<{ id: string; userId: string } | null>(null);
 
   const handleCreate = async () => {
     if (!newName.trim()) return;
@@ -293,6 +304,17 @@ const OrganizationPage = () => {
                           ) : (
                             <Badge variant="secondary">{ROLE_LABEL[m.role as AppRole]}</Badge>
                           )}
+                          {canManage && !isMe && m.role !== "owner" && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label={`Remover membro ${m.user_id.slice(0, 8)}`}
+                              title="Remover membro da organização"
+                              onClick={() => setRemoveTarget({ id: m.id, userId: m.user_id })}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          )}
                         </div>
                       </div>
                     );
@@ -344,6 +366,35 @@ const OrganizationPage = () => {
           </Card>
         )}
       </PageContainer>
+
+      <AlertDialog
+        open={!!removeTarget}
+        onOpenChange={(open) => {
+          if (!open) setRemoveTarget(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remover este membro?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O acesso de {removeTarget?.userId.slice(0, 8)}… a esta organização será revogado. As
+              ordens e os mockups já criados por essa pessoa continuam na organização.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (removeTarget) removeMember.mutate(removeTarget.id);
+                setRemoveTarget(null);
+              }}
+            >
+              Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 };

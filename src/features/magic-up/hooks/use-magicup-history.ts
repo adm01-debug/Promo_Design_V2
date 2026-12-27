@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import type { Tables } from "@/integrations/supabase/types";
 import { toast } from "sonner";
 
@@ -31,6 +32,7 @@ function rowToItem(row: Tables<"magicup_history">): MagicUpHistoryItem {
 
 export function useMagicUpHistory() {
   const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
   const queryClient = useQueryClient();
 
   const {
@@ -57,8 +59,12 @@ export function useMagicUpHistory() {
   const addMutation = useMutation({
     mutationFn: async (entry: Omit<MagicUpHistoryItem, "id" | "createdAt" | "favorite">) => {
       if (!user) throw new Error("Sessao ausente");
+      // Sem organization_id o trigger de padroes nao dispara e favoritar nao
+      // alimenta a IA: o insert e aceito e a gravacao fica sem efeito.
+      if (!currentOrgId) throw new Error("Nenhuma organizacao ativa");
       const { error } = await supabase.from("magicup_history").insert({
         user_id: user.id,
+        organization_id: currentOrgId,
         prompt: entry.prompt,
         image_url: entry.imageUrl,
         product_name: entry.productName || null,
