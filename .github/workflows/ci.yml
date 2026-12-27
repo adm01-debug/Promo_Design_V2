@@ -302,6 +302,11 @@ jobs:
           # sai verde sem inventar alvo.
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # As funcoes resolvem o usuario pelo Bearer: sem login a chave publica
+          # volta 401 em 100% das requisicoes e o teste reprova por falta de
+          # sessao. Usa o mesmo usuario dos testes E2E.
+          SUPABASE_EMAIL: ${{ secrets.E2E_EMAIL }}
+          SUPABASE_PASSWORD: ${{ secrets.E2E_PASSWORD }}
           # O host do projeto e producao: o script se recusa a mirar ali sem esta
           # flag, que aqui e a autorizacao explicita do dono para o teste pos-merge.
           LOAD_TEST_ALLOW_PROD: "1"
