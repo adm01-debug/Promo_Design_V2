@@ -302,6 +302,14 @@ jobs:
           # sai verde sem inventar alvo.
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # O host do projeto e producao: o script se recusa a mirar ali sem esta
+          # flag, que aqui e a autorizacao explicita do dono para o teste pos-merge.
+          LOAD_TEST_ALLOW_PROD: "1"
+          # `mockup-ai` chama IA paga por requisicao: 50x500 no padrao seriam ~500
+          # chamadas reais a cada push na main. Aqui o objetivo e provar o caminho
+          # ponta a ponta (auth, gateway, funcao viva), nao achar o ponto de ruptura.
+          LOAD_TEST_CONCURRENCY: "5"
+          LOAD_TEST_TOTAL: "10"
 
   e2e:
     name: E2E (Playwright)
