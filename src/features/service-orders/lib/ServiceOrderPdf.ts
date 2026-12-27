@@ -33,15 +33,7 @@ export interface PdfFormData {
   qtdLiberada: string;
   fazParteKit: boolean;
   gravacaoDetalhe: string;
-  /** Onde a peça é gravada; ausente/vazio no PDF até a OS informar. */
-  execucao?: "interna" | "externa" | "" | null;
 }
-
-/** Rótulo curto de `execucao` para o rodapé do PDF. */
-const EXECUCAO_PDF: Record<string, string> = {
-  interna: "Interna (Fast)",
-  externa: "Externa (fabricado/gravadora)",
-};
 
 // Cores do template real
 const GREEN = [34, 139, 34] as const; // Verde Promo Brindes
@@ -278,7 +270,6 @@ export function generateServiceOrderPdf(form: PdfFormData, logoDataUrl?: string)
   doc.text(`Qtd Compra: ${val(form.qtdCompra)}`, footerCol1, footerY + 7);
   doc.text(`Qtd Liberada: ${val(form.qtdLiberada)}`, footerCol1, footerY + 13);
   doc.text(`Faz parte de Kit: ${sim(form.fazParteKit)}`, footerCol1, footerY + 19);
-  doc.text(`Execução: ${val(EXECUCAO_PDF[form.execucao ?? ""])}`, footerCol1, footerY + 25);
 
   doc.setFont("helvetica", "bold");
   doc.text("OBSERVAÇÕES TÉCNICAS:", footerCol2, footerY);

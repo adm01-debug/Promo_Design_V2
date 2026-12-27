@@ -2115,7 +2115,6 @@ export type Database = {
           date: string
           deleted_at: string | null
           delivery_date: string | null
-          execucao: string | null
           faz_parte_kit: boolean | null
           gravacao_detalhe: string | null
           id: string
@@ -2158,7 +2157,6 @@ export type Database = {
           date?: string
           deleted_at?: string | null
           delivery_date?: string | null
-          execucao?: string | null
           faz_parte_kit?: boolean | null
           gravacao_detalhe?: string | null
           id?: string
@@ -2201,7 +2199,6 @@ export type Database = {
           date?: string
           deleted_at?: string | null
           delivery_date?: string | null
-          execucao?: string | null
           faz_parte_kit?: boolean | null
           gravacao_detalhe?: string | null
           id?: string

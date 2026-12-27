@@ -1083,11 +1083,6 @@
       "arquivo": "20261226220000_barramento_kit_eventos_0230.sql",
       "aplicada_em": null,
       "sha256": "abd09c484ec95e9df08a3b9b407a6294fe5948b4d9a4903d06d7b6f4a9915939"
-    },
-    {
-      "arquivo": "20261228000000_os_execucao_interna_externa.sql",
-      "aplicada_em": null,
-      "sha256": "b9f4b0a4777d1477cec74abc043c206ae3d41255f121dabcfa3e8788bcf489c5"
     }
   ]
 }
