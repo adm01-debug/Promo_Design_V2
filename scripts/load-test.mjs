@@ -189,13 +189,15 @@ const GERADORES = {
 };
 
 async function login(base, email, password) {
-  const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+  // `base` termina em `/functions/v1`; o login mora na raiz do projeto.
+  const raiz = base.replace(/\/functions\/v1$/, "");
+  const res = await fetch(`${raiz}/auth/v1/token?grant_type=password`, {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: process.env.SUPABASE_ANON_KEY ?? "" },
     body: JSON.stringify({ email, password }),
   }).catch((e) => e);
   if (res instanceof Error) {
-    throw new Error(`login em ${base} falhou (${res.message}); nada foi enviado.`);
+    throw new Error(`login em ${raiz} falhou (${res.message}); nada foi enviado.`);
   }
   const dados = await res.json().catch(() => ({}));
   if (!res.ok || !dados.access_token) {
