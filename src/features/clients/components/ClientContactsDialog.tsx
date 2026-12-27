@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import { AlertTriangle, Mail, Pencil, Phone, Plus, Star, Trash2, UserRound } from "lucide-react";
+import { AlertTriangle, Mail, Pencil, Phone, Plus, Star, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import {
   useClientContacts,
@@ -21,7 +21,6 @@ import {
 import type { Client } from "../hooks/use-clients";
 import { maskPhoneInput } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
-import { useConfirm } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 
 const emptyDraft: ClientContactInput = {
@@ -58,10 +57,8 @@ const ClientContactsDialog = ({
     addContact,
     updateContact,
     setPrimary,
-    deleteContact,
   } = useClientContacts(client?.id ?? null, organizationId);
   const [draft, setDraft] = useState<ClientContactInput>(emptyDraft);
-  const askConfirm = useConfirm();
   const [editingId, setEditingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -99,22 +96,6 @@ const ClientContactsDialog = ({
       resetDraft();
     } catch (err) {
       toast.error(mensagemErro(err, "salvar o contato"));
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    const ok = await askConfirm({
-      title: "Excluir este contato?",
-      description: "Esta ação não pode ser desfeita.",
-      confirmLabel: "Excluir",
-    });
-    if (!ok) return;
-    try {
-      await deleteContact.mutateAsync(id);
-      if (editingId === id) resetDraft();
-      toast.success("Contato excluído");
-    } catch (err) {
-      toast.error(mensagemErro(err, "alterar o contato"));
     }
   };
 
@@ -211,15 +192,6 @@ const ClientContactsDialog = ({
                           onClick={() => startEdit(contact)}
                         >
                           <Pencil className="h-4.5 w-4.5" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          aria-label={`Excluir ${contact.name}`}
-                          disabled={deleteContact.isPending}
-                          onClick={() => void handleDelete(contact.id)}
-                        >
-                          <Trash2 className="h-4.5 w-4.5" />
                         </Button>
                       </div>
                     )}

@@ -26,7 +26,6 @@ import { AssetDetailDrawer } from "../components/AssetDetailDrawer";
 import { CompareGrid } from "../components/CompareGrid";
 import { CompareTopBar } from "../components/CompareTopBar";
 import { useCompareSelection } from "../hooks/use-compare-selection";
-import { ExportMenu } from "../components/ExportMenu";
 import { ExportProgressPanel } from "../components/ExportProgressPanel";
 import { ActiveFiltersSummaryPanel } from "../components/ActiveFiltersSummaryPanel";
 import { usePreviewSync } from "../hooks/use-preview-sync";
@@ -448,12 +447,6 @@ export default function DamPreviewPage() {
             )}{" "}
             {copied ? "Copiado" : "Compartilhar"}
           </Button>
-          <ExportMenu
-            assets={assets}
-            selectedAssets={selectedAssets}
-            clients={clients}
-            compareMode={compareMode}
-          />
         </div>
       </header>
 

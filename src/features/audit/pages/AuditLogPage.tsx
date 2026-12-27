@@ -4,7 +4,6 @@ import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
   ScrollText,
-  Download,
   Eye,
   Copy,
   ExternalLink,
@@ -45,7 +44,6 @@ import { ResultsPagination } from "@/components/ResultsPagination";
 import { cn } from "@/lib/utils";
 import { useAuditFilters } from "../hooks/use-audit-filters";
 import { useAuditShortcuts } from "../hooks/use-audit-shortcuts";
-import { useAuditExport } from "../hooks/use-audit-export";
 import { Spinner } from "@/components/ui/spinner";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
@@ -133,12 +131,6 @@ const AuditLogPage = () => {
     page,
     pageSize,
   };
-
-  const { exporting, handleExport } = useAuditExport({
-    currentOrgId,
-    queryFilters,
-    userLabel,
-  });
 
   const {
     data,
@@ -263,17 +255,6 @@ const AuditLogPage = () => {
           >
             <Bell className="h-4 w-4 shrink-0" />
             Alertas
-          </Button>
-          <Button
-            onClick={handleExport}
-            disabled={exporting || !currentOrgId || total === 0}
-            loading={exporting}
-            variant="outline"
-            size="sm"
-            data-testid="audit-export-button"
-          >
-            <Download className="h-4 w-4 shrink-0" />
-            {exporting ? "Exportando…" : "Exportar CSV"}
           </Button>
         </div>
       </div>

@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { useRef } from "react";
-import { Bookmark, Pin, PinOff, Pencil, Trash2, Plus, Check, Download, Upload } from "lucide-react";
-import { toast as sonnerToast } from "sonner";
+import { Bookmark, Pin, PinOff, Pencil, Plus, Check, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -22,16 +21,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useAuth } from "@/hooks/use-auth";
@@ -41,7 +30,6 @@ import {
   type SavedSearch,
   PINNED_LIMIT,
   SAVED_SEARCH_LIMIT,
-  SAVED_FILTERS_VERSION,
   migrateSavedFilters,
 } from "../hooks/use-saved-searches";
 import { mensagemErro } from "@/lib/mensagem-erro";
@@ -83,42 +71,13 @@ function diffFilters(a: SavedFiltersPayload, b: SavedFiltersPayload): string[] {
 export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const { currentOrgId } = useOrganizations();
   const { user } = useAuth();
-  const { items, isLoading, create, update, remove } = useSavedSearches(
-    currentOrgId,
-    user?.id ?? null,
-  );
+  const { items, isLoading, create, update } = useSavedSearches(currentOrgId, user?.id ?? null);
 
   const [saveOpen, setSaveOpen] = useState(false);
   const [name, setName] = useState("");
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleExportFilters = () => {
-    try {
-      const payload = {
-        _v: SAVED_FILTERS_VERSION,
-        exportedAt: new Date().toISOString(),
-        filters: currentFilters,
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {
-        type: "application/json",
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const ts = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `dam-filtros-${ts}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      toast.success("Filtros exportados", { description: "JSON baixado com sucesso." });
-    } catch (err) {
-      toast.error(mensagemErro(err, "exportar as buscas"));
-    }
-  };
 
   const handleImportFile = async (file: File) => {
     try {
@@ -212,34 +171,8 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const target = items.find((s) => s.id === id);
-    if (!target) return;
-    try {
-      await remove.mutateAsync(id);
-      setConfirmDeleteId(null);
-      sonnerToast.success(`"${target.name}" excluído`, {
-        duration: 6000,
-        action: {
-          label: "Desfazer",
-          onClick: async () => {
-            try {
-              await create.mutateAsync({
-                name: target.name,
-                filters: target.filters,
-                is_pinned: target.is_pinned,
-              });
-              sonnerToast.success(`"${target.name}" restaurado`);
-            } catch (e) {
-              sonnerToast.error(`Falha ao restaurar: ${(e as Error).message}`);
-            }
-          },
-        },
-      });
-    } catch (err) {
-      toast.error(mensagemErro(err, "remover a busca"));
-    }
-  };
+  // Exclusão de filtro salvo sai da tela: a tabela dam_saved_searches não tem coluna
+  // de arquivamento. A função remove() segue disponível em use-saved-searches.
 
   const sorted = useMemo(() => {
     const pinned = items.filter((s) => s.is_pinned);
@@ -276,10 +209,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
             <DropdownMenuItem onSelect={() => setSaveOpen(true)} className="cursor-pointer">
               <Plus className="w-4 h-4 " />
               Salvar filtros atuais…
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={handleExportFilters} className="cursor-pointer">
-              <Download className="w-4 h-4 " />
-              Exportar filtros (JSON)
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={(e) => {
@@ -390,16 +319,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         >
                           <Pencil className="w-4.5 h-4.5" />
                         </Button>
-                        <Button
-                          size="icon-sm"
-                          variant="ghost"
-                          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                          onClick={() => setConfirmDeleteId(s.id)}
-                          aria-label="Excluir"
-                          title="Excluir"
-                        >
-                          <Trash2 className="w-4.5 h-4.5" />
-                        </Button>
                       </div>
                     </div>
                   )}
@@ -451,38 +370,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
         </DialogContent>
       </Dialog>
 
-      <AlertDialog
-        open={confirmDeleteId !== null}
-        onOpenChange={(open) => {
-          if (!open) setConfirmDeleteId(null);
-        }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Excluir filtro salvo?</AlertDialogTitle>
-            <AlertDialogDescription>
-              {(() => {
-                const target = items.find((s) => s.id === confirmDeleteId);
-                return target
-                  ? `"${target.name}" será removido. Você terá alguns segundos para desfazer.`
-                  : "Esta ação não poderá ser desfeita após o tempo de undo.";
-              })()}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                if (confirmDeleteId) handleDelete(confirmDeleteId);
-              }}
-              variant="destructive"
-              disabled={remove.isPending}
-            >
-              Excluir
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { Plus, Tag, Trash2 } from "lucide-react";
+import { Plus, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,17 +17,6 @@ import {
   DialogFooter,
   DialogClose,
 } from "@/components/ui/dialog";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 
 interface ProductFormProps {
   open: boolean;
@@ -158,7 +147,6 @@ interface CategoryDialogProps {
   newCatDesc: string;
   setNewCatDesc: (s: string) => void;
   onAddCategory: () => void;
-  onDeleteCategory: (id: string) => void;
   isAdding: boolean;
 }
 
@@ -171,7 +159,6 @@ export const CategoryDialog = ({
   newCatDesc,
   setNewCatDesc,
   onAddCategory,
-  onDeleteCategory,
   isAdding,
 }: CategoryDialogProps) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
@@ -195,32 +182,6 @@ export const CategoryDialog = ({
                 <p className="text-sm font-medium">{c.name}</p>
                 {c.description && <p className="text-xs text-muted-foreground">{c.description}</p>}
               </div>
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                    aria-label={`Excluir categoria ${c.name}`}
-                  >
-                    <Trash2 className="w-4.5 h-4.5" />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Excluir a categoria "{c.name}"?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      Produtos dessa categoria ficarão sem categoria.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction variant="destructive" onClick={() => onDeleteCategory(c.id)}>
-                      variant="destructive" Excluir
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
             </div>
           ))
         )}
