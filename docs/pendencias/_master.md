@@ -52,7 +52,7 @@ dependencies`, `Edge Functions (Deno)`, `Typecheck`, `Lint (ESLint)`, `Format (P
   `Promo_Champions_V2.1` 44, `Promo_Finance_V2` 42, `Estoki_V2` 37) contra ~26 jobs `in_progress`.
   No #298 o job de instalacao rodou em 13s e os outros 6 do Quality Gate ficaram `queued` por
   8+ min, entao o merge saiu com `--admin`. Entre 22:40 e 23:25 de 12/12 a fila ficou 45 min
-  parada e voltou sozinha. O `cancel-stale-runs.yml` (cron de 6h) cancela o que passar de 6h em
+  parada e voltou sozinha. O `cancel-stale-runs.yml` (cron de 6h) cancela o que passar de 24h em
   `queued`, para um run travado nao segurar a `concurrency` dos proximos. Remedido em 13/12 as 21:00 **neste repositorio**: os runs de 20:14 concluiram com `success`
   (`c6a6338a`, `fdc669f1`) e a fila parou de novo em seguida — 4 runs `queued` e **0
   `in_progress`**, o mais antigo (`6673b511`, 20:35) ainda esperando as 21:00. Consumo de minutos nao

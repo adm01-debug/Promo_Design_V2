@@ -63,7 +63,7 @@ const OrganizationPage = () => {
   const { organizations, currentOrgId, currentRole, switchOrg, createOrg, can, isLoading } =
     useOrganizations();
   const { members, updateRole, removeMember } = useOrgMembers(currentOrgId);
-  const { invites, createInvite } = useOrganizationInvites(currentOrgId);
+  const { invites, createInvite, deleteInvite } = useOrganizationInvites(currentOrgId);
   const [open, setOpen] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [newName, setNewName] = useState("");
@@ -353,14 +353,26 @@ const OrganizationPage = () => {
                               })}
                             </p>
                           </div>
+                          {canManage && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label={`Cancelar convite de ${inv.email}`}
+                              title="Cancelar convite"
+                              onClick={() => deleteInvite.mutate(inv.id)}
+                              disabled={deleteInvite.isPending}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          )}
                         </div>
                       ))}
                   </div>
                 </div>
               )}
               <p className="text-xs text-muted-foreground mt-6 pt-4 border-t border-border/50">
-                Os membros convidados podem aceitar o convite através do link enviado por e-mail ou
-                na tela de login.
+                O convite aparece no dashboard do convidado assim que ele entra com este e-mail, e
+                ele aceita com um clique. Não há envio de e-mail: avise a pessoa por outro canal.
               </p>
             </CardContent>
           </Card>

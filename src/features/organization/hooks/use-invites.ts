@@ -30,12 +30,14 @@ export function useOrganizationInvites(organizationId: string | null) {
     queryKey,
     enabled: !!user,
     queryFn: async (): Promise<OrganizationInvite[]> => {
+      // Os dois ramos sao necessarios: admin ve os da org; o convidado so ve o
+      // proprio convite e nao e membro da org, entao precisa filtrar por e-mail.
       let q = supabase.from("organization_invites").select("*, organizations(name)");
 
       if (organizationId) {
         q = q.eq("organization_id", organizationId);
       } else if (user?.email) {
-        q = q.eq("email", user.email);
+        q = q.eq("email", user.email).is("accepted_at", null).gt("expires_at", new Date().toISOString());
       } else {
         return [];
       }
