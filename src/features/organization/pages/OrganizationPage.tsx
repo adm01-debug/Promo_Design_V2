@@ -347,7 +347,7 @@ const OrganizationPage = () => {
                               </Badge>
                             </div>
                             <p className="text-caption text-muted-foreground mt-0.5">
-                              Enviado em{" "}
+                              Registrado em{" "}
                               {format(new Date(inv.created_at), "dd/MM/yyyy 'às' HH:mm", {
                                 locale: ptBR,
                               })}
