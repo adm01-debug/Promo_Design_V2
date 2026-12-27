@@ -341,6 +341,7 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                           variant="ghost"
                           className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                           onClick={() => setConfirmDelete(s)}
+                          data-testid={`saved-search-remove-${s.id}`}
                           aria-label={`Remover busca ${s.name}`}
                           title="Remover busca"
                         >
