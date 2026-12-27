@@ -180,7 +180,8 @@ Deno.serve(async (req) => {
   // magic_up_styles, o prompt do estilo é o que foi cadastrado na página
   // /magicup/styles. Estilos padrão continuam no STYLE_PROMPT embutido.
   const customPromptMap: Record<string, string> = {};
-  const { data: customRows, error: customError } = await admin
+  // Lido com a sessão do usuário: estilo arquivado não entra, como na lista.
+  const { data: customRows, error: customError } = await userClient
     .from("magic_up_styles")
     .select("slug, prompt")
     .in("slug", body.styles)

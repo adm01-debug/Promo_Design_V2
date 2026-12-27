@@ -563,6 +563,10 @@ const MagicUpHistory = () => {
                           variant="ghost"
                           size="icon-sm"
                           className={`p-0 ${item.favorite ? "text-accent" : "text-white"}`}
+                          aria-label={
+                            item.favorite ? "Remover dos favoritos" : "Adicionar aos favoritos"
+                          }
+                          aria-pressed={item.favorite}
                           onClick={() => toggleFavorite(item.id)}
                         >
                           <Heart className={`w-4 h-4 ${item.favorite ? "fill-current" : ""}`} />

@@ -38,9 +38,13 @@ export function useVideos(options: { search?: string } = {}) {
         .order("created_at", { ascending: false });
 
       if (options.search) {
-        q = q.or(
-          `name.ilike.%${options.search}%,product_name.ilike.%${options.search}%,product_sku.ilike.%${options.search}%`,
-        );
+        // Virgula e parenteses fecham o `or()` do PostgREST e derrubam a lista.
+        const term = options.search.replace(/[%(),]/g, "").trim();
+        if (term) {
+          q = q.or(
+            `name.ilike.%${term}%,product_name.ilike.%${term}%,product_sku.ilike.%${term}%`,
+          );
+        }
       }
 
       const { data, error } = await q;

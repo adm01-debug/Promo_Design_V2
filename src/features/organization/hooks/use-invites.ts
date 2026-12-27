@@ -37,7 +37,10 @@ export function useOrganizationInvites(organizationId: string | null) {
       if (organizationId) {
         q = q.eq("organization_id", organizationId);
       } else if (user?.email) {
-        q = q.eq("email", user.email).is("accepted_at", null).gt("expires_at", new Date().toISOString());
+        q = q
+          .eq("email", user.email)
+          .is("accepted_at", null)
+          .gt("expires_at", new Date().toISOString());
       } else {
         return [];
       }
@@ -70,8 +73,9 @@ export function useOrganizationInvites(organizationId: string | null) {
         .select()
         .single();
 
-      // Nao existe provedor de e-mail no projeto: o convite fica registrado e o
-      // convidado ve o aviso no dashboard (RLS propria). Dizer "enviado" era mentira.
+      // Nao existe provedor de e-mail no projeto. O convite fica registrado e o
+      // convidado ve o aviso no dashboard: sem a policy de SELECT para o proprio
+      // e-mail (migration 20261227210000) o aviso nunca aparecia.
 
       if (error) {
         if (error.code === "23505")
