@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useRef } from "react";
-import { Bookmark, Pin, PinOff, Pencil, Plus, Check, Upload } from "lucide-react";
+import { Bookmark, Pin, PinOff, Pencil, Plus, Check, Upload, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +32,7 @@ import {
   SAVED_SEARCH_LIMIT,
   migrateSavedFilters,
 } from "../hooks/use-saved-searches";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { plural } from "@/lib/plural";
 
@@ -71,12 +72,16 @@ function diffFilters(a: SavedFiltersPayload, b: SavedFiltersPayload): string[] {
 export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
   const { currentOrgId } = useOrganizations();
   const { user } = useAuth();
-  const { items, isLoading, create, update } = useSavedSearches(currentOrgId, user?.id ?? null);
+  const { items, isLoading, create, update, remove } = useSavedSearches(
+    currentOrgId,
+    user?.id ?? null,
+  );
 
   const [saveOpen, setSaveOpen] = useState(false);
   const [name, setName] = useState("");
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState<SavedSearch | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImportFile = async (file: File) => {
@@ -171,8 +176,20 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
     }
   };
 
-  // Exclusão de filtro salvo sai da tela: a tabela dam_saved_searches não tem coluna
-  // de arquivamento. A função remove() segue disponível em use-saved-searches.
+  // Preferência pessoal (critérios de busca do próprio usuário): pode ser removida por
+  // quem criou, com confirmação. O que é registro de trabalho continua sem excluir.
+  const handleDelete = async () => {
+    const alvo = confirmDelete;
+    if (!alvo) return;
+    try {
+      await remove.mutateAsync(alvo.id);
+      toast.success(`"${alvo.name}" removido`);
+    } catch (err) {
+      toast.error(mensagemErro(err, "remover a busca"));
+    } finally {
+      setConfirmDelete(null);
+    }
+  };
 
   const sorted = useMemo(() => {
     const pinned = items.filter((s) => s.is_pinned);
@@ -319,6 +336,17 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
                         >
                           <Pencil className="w-4.5 h-4.5" />
                         </Button>
+                        <Button
+                          size="icon-sm"
+                          variant="ghost"
+                          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                          onClick={() => setConfirmDelete(s)}
+                          data-testid={`saved-search-remove-${s.id}`}
+                          aria-label={`Remover busca ${s.name}`}
+                          title="Remover busca"
+                        >
+                          <Trash2 className="w-4.5 h-4.5" />
+                        </Button>
                       </div>
                     </div>
                   )}
@@ -328,6 +356,19 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
           </DropdownMenuContent>
         </DropdownMenu>
       </TooltipProvider>
+
+      <ConfirmDialog
+        open={!!confirmDelete}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmDelete(null);
+        }}
+        title={`Remover a busca ${confirmDelete?.name ?? ""}?`}
+        description="Os critérios salvos por você deixam de aparecer. Nenhum arquivo da biblioteca é afetado."
+        confirmLabel="Remover"
+        variant="destructive"
+        loading={remove.isPending}
+        onConfirm={() => void handleDelete()}
+      />
 
       <input
         ref={fileInputRef}

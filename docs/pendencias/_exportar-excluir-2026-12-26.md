@@ -3,7 +3,7 @@
 > Regra do dono: guardar tudo, para sempre; nada de exportar, baixar ou copiar em massa. Baixar a
 > própria arte para produção é o trabalho do setor e continua.
 >
-> Medido em `main` (26/12, `97eb41490`). Uma linha por linha citada na tarefa; "a" = arte ou prévia
+> Medido em `main` (26/12, `97eb41490`); itens 5 e 33 revistos a pedido do coordenador (26/12). Uma linha por linha citada na tarefa; "a" = arte ou prévia
 > para produzir (fica), "b" = lista ou relatório com dado de cliente ou pedido (tira o botão, mantém a
 > função), "c" = apagar registro (vira arquivar onde há coluna; senão tira o botão e a tabela é
 > listada na coluna "Tabela sem arquivamento"), "d" = limpeza técnica de rascunho próprio (fica, com
@@ -17,7 +17,7 @@
 | 2 | `src/features/audit/hooks/use-audit-export.ts:5` | Importa `buildAuditCsv`/`downloadCsv` para baixar o log de auditoria | **b** | Botão "Exportar" sai de `/audit`. Hook e arquivo ficam, sem uso na tela. |
 | 3 | `src/features/audit/hooks/use-audit-export.ts:34` | `downloadCsv` do log de auditoria (até 5.000 eventos com usuário) | **b** | idem #2. |
 | 4 | `src/features/audit/hooks/use-audit-export.ts:37` | Erro de "exportar a auditoria" | **b** | idem #2. |
-| 5 | `src/features/audit/hooks/use-audit-views.ts:92` | `delete` em `audit_saved_views` (visão salva: nome + filtros) | **c** | Tabela sem coluna de arquivamento (§6). Botão "Excluir" sai da lista de visões; cada visão mostra os filtros no `title` para achar o registro. Hook e arquivo ficam. |
+| 5 | `src/features/audit/hooks/use-audit-views.ts:92` | `delete` em `audit_saved_views` (visão salva: nome + filtros do próprio usuário) | **d** | Preferência pessoal, não registro de trabalho: a remoção **fica**, por quem criou, com confirmação (`ConfirmDialog`, "Remover"). O log de auditoria não é tocado. |
 | 6 | `src/features/audit/index.ts:18` | Barrel publica `buildAuditCsv`/`downloadCsv` | **b** | Fica: é o barrel público da feature (`docs/adr/0003-feature-folders.md`), não é tela. |
 | 7 | `src/features/audit/lib/audit-csv.ts:33` | Função `downloadCsv` (baixa CSV) | **b** | Fica como função (regra: sem apagar a função). As telas que a chamavam (#2, #10-#17, #25-#28) deixam de chamá-la. |
 | 8 | `src/features/catalog/hooks/use-catalog.ts:183` | `delete` em `catalog_products` | **c** | Tabela tem `active` (types.ts) e a tela já alterna Ativo/Inativo: produto sai da tela pela situação. Botão "Excluir" sai do cartão; função e arquivo ficam. |
@@ -45,7 +45,7 @@
 | 30 | `src/features/dam/hooks/use-assets.ts:290` | `delete` em vários assets arquivados (purge da Lixeira) | **c** | idem #29. |
 | 31 | `src/features/dam/hooks/use-dam-collections.ts:123` | `delete` em `dam_collections` (coleção) | **c** | Tabela sem arquivamento. Botão "Excluir coleção" sai; as coleções continuam listadas por nome. |
 | 32 | `src/features/dam/hooks/use-dam-collections.ts:149` | `delete` em `dam_collection_assets` (tirar o asset da coleção) | **c** | Vínculo, não registro: o asset e a coleção continuam. Sai o "remover da coleção"; o vínculo continua listado. |
-| 33 | `src/features/dam/hooks/use-saved-searches.ts:162` | `delete` em `dam_saved_searches` (filtro salvo) | **c** | Tabela sem arquivamento. Botão "Excluir filtro salvo" sai; cada filtro mostra seus critérios no `title` para achar o registro. |
+| 33 | `src/features/dam/hooks/use-saved-searches.ts:162` | `delete` em `dam_saved_searches` (filtro salvo do próprio usuário) | **d** | Preferência pessoal: a remoção **fica**, por quem criou, com confirmação (`ConfirmDialog`, "Remover"). Nenhum arquivo da biblioteca é afetado. |
 | 34 | `src/features/dam/lib/asset-export.ts:143` | `downloadCsv` usada pelos dois menus de DAM | **b** | Fica como função (#7). |
 | 35 | `src/features/integrations/hooks/use-technique-map.ts:121` | `delete` em `integration_technique_map` (técnica → job) | **c** | Tabela sem arquivamento. Botão "Remover mapeamento" sai; os pares técnica → job continuam listados. |
 | 36 | `src/features/magic-up/hooks/use-magic-up-prompts.ts:124` | `delete` em `magic_up_prompts` | **c** | Tabela sem arquivamento. Botão "Excluir prompt" sai; prompts continuam listados por título. |
@@ -81,7 +81,7 @@
 
 Estas tabelas só perdem o botão porque não têm coluna de arquivar e esta PR não toca em migration:
 
-`audit_saved_views` · `product_categories` · `client_contacts` · `dam_collections` ·
+`product_categories` · `client_contacts` · `dam_collections` ·
 `dam_saved_searches` · `integration_technique_map` · `magic_up_prompts` · `magic_up_styles` ·
 `magicup_history` · `character_profiles` · `organization_members`
 
@@ -96,3 +96,6 @@ Já têm arquivamento e passam a usá-lo: `audit_alert_rules` (`is_active`), `ca
 - Copiar **um** arquivo do DAM (card, prévia e drawer do asset): é o asset indo para produção, não a
   lista.
 - Baixar rascunho próprio (mockup) excluir e "Limpar tudo" da própria caixa de avisos.
+- Remover a **própria** preferência salva, com confirmação: vista salva da auditoria
+  (`AuditSavedViewsMenu`) e filtro salvo da biblioteca (`SavedSearchesMenu`). É ajuste pessoal de
+  tela, não dado de cliente, pedido, produto, arte ou histórico.
