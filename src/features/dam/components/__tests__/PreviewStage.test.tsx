@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { PreviewStage } from "../PreviewStage";
 import type { Asset } from "../../hooks/use-assets";
@@ -78,6 +78,9 @@ describe("PreviewStage — atalhos C/D respeitam contexto de digitação e modif
       configurable: true,
       value: { writeText },
     });
+    // O cleanup do RTL não restaura `navigator.clipboard` sozinho: sem o spy,
+    // um teste novo pode observar o `writeText` de outro arquivo/roda.
+    vi.spyOn(navigator, "clipboard", "get").mockReturnValue({ writeText } as unknown as Clipboard);
     // Resolve URL imediatamente para habilitar atalhos C/D.
     mockedGetSignedUrl.mockImplementationOnce(() => Promise.resolve("https://signed/url"));
     render(
@@ -156,10 +159,12 @@ describe("PreviewStage — atalhos C/D respeitam contexto de digitação e modif
 
   it("dispara C (copiar) quando sem foco em input e sem modificadores", async () => {
     const { writeText } = setupWithUrl();
-    // Espera o useEffect popular `url`
-    await new Promise((r) => setTimeout(r, 0));
+    // O handler de teclado s\u00f3 enxerga a URL ap\u00f3s o estado virar e o React
+    // re-renderizar: espera o botao Copiar sair do estado desabilitado.
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /copiar url/i })).not.toBeDisabled();
+    });
     fireEvent.keyDown(window, { key: "c" });
-    await Promise.resolve();
-    expect(writeText).toHaveBeenCalledWith("https://signed/url");
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith("https://signed/url"));
   });
 });
