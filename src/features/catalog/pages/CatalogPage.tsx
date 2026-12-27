@@ -51,9 +51,7 @@ const CatalogPage = () => {
     refetch,
     addProduct,
     updateProduct,
-    deleteProduct,
     addCategory,
-    deleteCategory,
   } = useCatalog({
     search: deferredSearch,
     categoryId: deferredCatFilter,
@@ -121,14 +119,6 @@ const CatalogPage = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteProduct.mutateAsync(id);
-      toast.success("Produto excluído");
-    } catch {
-      toast.error("Não foi possível excluir o produto. Tente novamente.");
-    }
-  };
   const handleToggleActive = async (p: CatalogProduct) => {
     try {
       await updateProduct.mutateAsync({ ...p, id: p.id, name: p.name, active: !p.active });
@@ -147,14 +137,6 @@ const CatalogPage = () => {
       setCatDialogOpen(false);
     } catch {
       toast.error("Não foi possível criar a categoria. Tente novamente.");
-    }
-  };
-  const handleDeleteCategory = async (id: string) => {
-    try {
-      await deleteCategory.mutateAsync(id);
-      toast.success("Categoria excluída");
-    } catch {
-      toast.error("Não foi possível excluir a categoria. Tente novamente.");
     }
   };
 
@@ -238,7 +220,6 @@ const CatalogPage = () => {
         }}
         onOpenNew={openNew}
         onEdit={openEdit}
-        onDelete={handleDelete}
         onToggleActive={handleToggleActive}
       />
 
@@ -273,7 +254,6 @@ const CatalogPage = () => {
         newCatDesc={newCatDesc}
         setNewCatDesc={setNewCatDesc}
         onAddCategory={handleAddCategory}
-        onDeleteCategory={handleDeleteCategory}
         isAdding={addCategory.isPending}
       />
     </PageContainer>

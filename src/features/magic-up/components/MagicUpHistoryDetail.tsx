@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { X, Heart, Trash2 } from "lucide-react";
+import { X, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -11,15 +11,9 @@ interface MagicUpHistoryDetailProps {
   item: MagicUpHistoryItem;
   onClose: () => void;
   onToggleFavorite: (id: string) => void;
-  onDelete: (id: string) => void;
 }
 
-const MagicUpHistoryDetail = ({
-  item,
-  onClose,
-  onToggleFavorite,
-  onDelete,
-}: MagicUpHistoryDetailProps) => (
+const MagicUpHistoryDetail = ({ item, onClose, onToggleFavorite }: MagicUpHistoryDetailProps) => (
   <motion.div
     initial={{ width: 0, opacity: 0 }}
     animate={{ width: 280, opacity: 1 }}
@@ -110,14 +104,6 @@ const MagicUpHistoryDetail = ({
         >
           <Heart className={`w-4.5 h-4.5 ${item.favorite ? "fill-current" : ""}`} />
           {item.favorite ? "Remover favorito" : "Favoritar"}
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          className="text-destructive hover:bg-destructive/10 hover:text-destructive flex-1 gap-2 text-xs text-destructive hover:bg-destructive/10"
-          onClick={() => onDelete(item.id)}
-        >
-          <Trash2 className="w-4.5 h-4.5" /> Excluir
         </Button>
       </div>
     </div>

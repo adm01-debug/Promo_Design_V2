@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Eye, Trash2, X } from "lucide-react";
+import { Heart, Eye, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -9,7 +9,6 @@ import { format } from "date-fns";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import MagicUpHistoryDetail from "@/features/magic-up/components/MagicUpHistoryDetail";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SearchField } from "@/components/SearchField";
 import { PageTitle } from "../../../components/PageHeader";
 import { useUrlFilters } from "@/hooks/use-url-filters";
@@ -17,7 +16,7 @@ import { useUrlFilters } from "@/hooks/use-url-filters";
 const FILTRO_DE_BUSCA_MAGICUPFAVORITES = { q: "" };
 
 const MagicUpFavorites = () => {
-  const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
+  const { items, isLoading, isError, refetch, toggleFavorite } = useMagicUpHistory();
   const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_MAGICUPFAVORITES);
   const search = filtros.q;
   const setSearch = (v: string) => mudarFiltros({ q: v });
@@ -38,40 +37,11 @@ const MagicUpFavorites = () => {
 
   const favCount = items.filter((i) => i.favorite).length;
 
-  const [confirmDelete, setConfirmDelete] = useState<MagicUpHistoryItem | null>(null);
-  const handleDelete = (id: string) => {
-    const alvo = items.find((i) => i.id === id) ?? null;
-    setConfirmDelete(alvo);
-  };
-  const confirmarExclusao = () => {
-    const alvo = confirmDelete;
-    setConfirmDelete(null);
-    if (!alvo) return;
-    deleteItem(alvo.id);
-    if (selectedItem?.id === alvo.id) setSelectedItem(null);
-  };
+  // Excluir imagem gerada sai da tela (a tabela não tem coluna de arquivamento);
+  // deleteItem segue disponível em use-magicup-history.
 
   return (
     <>
-      <ConfirmDialog
-        open={!!confirmDelete}
-        onOpenChange={(aberto) => {
-          if (!aberto) setConfirmDelete(null);
-        }}
-        title={
-          confirmDelete
-            ? `Excluir a imagem de ${confirmDelete.productName ?? "sem produto"}?`
-            : "Excluir esta imagem?"
-        }
-        description={
-          confirmDelete
-            ? `${confirmDelete.productName ?? "Sem produto"}, gerada em ${format(new Date(confirmDelete.createdAt), "dd/MM/yyyy")}. Não dá para desfazer.`
-            : ""
-        }
-        confirmLabel="Excluir"
-        variant="destructive"
-        onConfirm={confirmarExclusao}
-      />
       <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
         <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
           <div className="flex items-center gap-2">
@@ -184,16 +154,6 @@ const MagicUpFavorites = () => {
                         >
                           <Heart className="w-4 h-4 fill-current" aria-hidden="true" />
                         </Button>
-                        <Button
-                          aria-label="Excluir imagem"
-                          title="Excluir imagem"
-                          variant="ghost"
-                          size="xs"
-                          className="text-white p-0 hover:text-destructive"
-                          onClick={() => handleDelete(item.id)}
-                        >
-                          <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        </Button>
                       </div>
                       <div className="pointer-events-none absolute top-2 left-2 z-10 flex gap-1">
                         {item.style && (
@@ -229,7 +189,6 @@ const MagicUpFavorites = () => {
                 item={selectedItem}
                 onClose={() => setSelectedItem(null)}
                 onToggleFavorite={toggleFavorite}
-                onDelete={handleDelete}
               />
             )}
           </AnimatePresence>

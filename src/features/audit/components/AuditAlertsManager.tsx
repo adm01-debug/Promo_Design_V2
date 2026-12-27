@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bell, Plus, Trash2 } from "lucide-react";
+import { Bell, Plus } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -13,14 +13,12 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import {
   useAuditAlertRules,
-  useDeleteAuditAlertRule,
   useUpdateAuditAlertRule,
   type AuditAlertRule,
 } from "../hooks/use-audit-alerts";
 import { AuditAlertRuleForm } from "./AuditAlertRuleForm";
 import type { AuditFilterState } from "./AuditFilters";
 import { Spinner } from "@/components/ui/spinner";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { plural } from "@/lib/plural";
 
@@ -45,9 +43,7 @@ export function AuditAlertsManager({
 }: Props) {
   const { data: rules = [], isLoading } = useAuditAlertRules(organizationId);
   const update = useUpdateAuditAlertRule();
-  const remove = useDeleteAuditAlertRule();
   const [formOpen, setFormOpen] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
   // Só anuncia "a partir dos filtros" quando há filtro de verdade — `prefill` pode vir como
   // `{}` e o estado padrão (página 1, sem aba) também ocupa espaço.
@@ -67,33 +63,8 @@ export function AuditAlertsManager({
     }
   };
 
-  const handleDelete = async (id: string) => {
-    setConfirmDelete(null);
-    try {
-      await remove.mutateAsync(id);
-      toast.success("Regra removida");
-    } catch (err) {
-      toast.error(mensagemErro(err, "remover a regra"));
-    }
-  };
-
   return (
     <>
-      <ConfirmDialog
-        open={!!confirmDelete}
-        onOpenChange={(aberto) => {
-          if (!aberto) setConfirmDelete(null);
-        }}
-        title={`Excluir a regra ${rules.find((r) => r.id === confirmDelete)?.name ?? ""}?`}
-        confirmLabel="Excluir"
-        variant="destructive"
-        loading={remove.isPending}
-        onConfirm={() => {
-          const alvo = confirmDelete;
-          setConfirmDelete(null);
-          if (alvo) void handleDelete(alvo);
-        }}
-      />
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent
           className="w-full sm:max-w-md overflow-y-auto"
@@ -139,7 +110,6 @@ export function AuditAlertsManager({
                   rules={ownRules}
                   isOwner
                   onToggle={handleToggle}
-                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
                 <RuleSection
@@ -147,7 +117,6 @@ export function AuditAlertsManager({
                   rules={teamRules}
                   isOwner={false}
                   onToggle={handleToggle}
-                  onDelete={setConfirmDelete}
                   pendingUpdate={update.isPending}
                 />
               </>
@@ -173,14 +142,12 @@ function RuleSection({
   rules,
   isOwner,
   onToggle,
-  onDelete,
   pendingUpdate,
 }: {
   title: string;
   rules: AuditAlertRule[];
   isOwner: boolean;
   onToggle: (r: AuditAlertRule, v: boolean) => void;
-  onDelete: (id: string) => void;
   pendingUpdate: boolean;
 }) {
   if (rules.length === 0) return null;
@@ -207,18 +174,6 @@ function RuleSection({
                     data-testid={`audit-alert-rule-toggle-${r.id}`}
                     aria-label={`Ativar regra ${r.name}`}
                   />
-                )}
-                {isOwner && (
-                  <Button
-                    size="icon-sm"
-                    variant="ghost"
-                    onClick={() => onDelete(r.id)}
-                    data-testid={`audit-alert-rule-delete-${r.id}`}
-                    aria-label={`Excluir regra ${r.name}`}
-                    title="Excluir regra"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
                 )}
               </div>
             </div>

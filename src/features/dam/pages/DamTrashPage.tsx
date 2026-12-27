@@ -7,7 +7,6 @@ import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { useConfirm } from "@/components/ConfirmDialog";
 import { toast } from "sonner";
 import { Trash2, ArchiveRestore } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
@@ -32,28 +31,18 @@ export default function DamTrashPage() {
   // Mudar a busca volta para a primeira pagina
   const setSearch = (v: string) => mudarFiltros({ q: v, page: "1" });
   const setPage = (p: number) => mudarFiltros({ page: String(p) });
-  const askConfirm = useConfirm();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [detail, setDetail] = useState<Asset | null>(null);
   const debouncedSearch = useDebounce(search, 300);
 
-  const {
-    assets,
-    total,
-    totalPages,
-    isLoading,
-    isFetching,
-    isError,
-    refetch,
-    restoreMany,
-    purgeMany,
-  } = useAssets(currentOrgId || "", {
-    archivedOnly: true,
-    includeArchived: true,
-    search: debouncedSearch.trim() || undefined,
-    page,
-    pageSize: PAGE_SIZE,
-  });
+  const { assets, total, totalPages, isLoading, isFetching, isError, refetch, restoreMany } =
+    useAssets(currentOrgId || "", {
+      archivedOnly: true,
+      includeArchived: true,
+      search: debouncedSearch.trim() || undefined,
+      page,
+      pageSize: PAGE_SIZE,
+    });
 
   if (!currentOrgId)
     return (
@@ -86,24 +75,6 @@ export default function DamTrashPage() {
       setSelectedIds(new Set());
     } catch {
       toast.error("Não foi possível restaurar. Tente novamente.");
-    }
-  };
-
-  const handlePurgeSelected = async () => {
-    const count = selectedIds.size;
-    const confirmed = await askConfirm({
-      title: `Excluir definitivamente ${plural(count, "arquivo", "arquivos")}?`,
-      description: "Os arquivos serão removidos do storage. Isso não pode ser desfeito.",
-      confirmLabel: "Excluir",
-    });
-    if (!confirmed) return;
-
-    try {
-      await purgeMany.mutateAsync(Array.from(selectedIds));
-      toast.success("Arquivos excluídos definitivamente");
-      setSelectedIds(new Set());
-    } catch {
-      toast.error("Não foi possível excluir. Tente novamente.");
     }
   };
 
@@ -192,15 +163,6 @@ export default function DamTrashPage() {
                 >
                   <ArchiveRestore className="w-4 h-4 " />
                   Restaurar selecionados
-                </Button>
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  disabled={!canDelete || purgeMany.isPending}
-                  onClick={handlePurgeSelected}
-                >
-                  <Trash2 className="w-4 h-4 " />
-                  Excluir definitivamente
                 </Button>
               </div>
             )}

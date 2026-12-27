@@ -1,16 +1,7 @@
 import { useState, useMemo, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  History,
-  Heart,
-  Eye,
-  Trash2,
-  Calendar,
-  X,
-  SlidersHorizontal,
-  TrendingUp,
-} from "lucide-react";
+import { History, Heart, Eye, Calendar, X, SlidersHorizontal, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,7 +19,6 @@ import {
 import { cn } from "@/lib/utils";
 import { useMagicUpHistory, type MagicUpHistoryItem } from "@/features/magic-up";
 import DownloadMenu from "@/features/magic-up/components/DownloadMenu";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 import {
   XAxis,
   YAxis,
@@ -50,7 +40,7 @@ import { Label } from "@/components/ui/label";
 import { PageTitle } from "../../../components/PageHeader";
 
 const MagicUpHistory = () => {
-  const { items, isLoading, isError, refetch, toggleFavorite, deleteItem } = useMagicUpHistory();
+  const { items, isLoading, isError, refetch, toggleFavorite } = useMagicUpHistory();
   const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState(() => searchParams.get("q") ?? "");
   const [filterFavorites, setFilterFavorites] = useState<boolean>(
@@ -167,18 +157,6 @@ const MagicUpHistory = () => {
     [items, search, filterFavorites, filterProduct, dateFrom, dateTo],
   );
 
-  const [confirmDelete, setConfirmDelete] = useState<MagicUpHistoryItem | null>(null);
-  const handleDelete = (id: string) => {
-    const alvo = items.find((i) => i.id === id) ?? null;
-    setConfirmDelete(alvo);
-  };
-  const confirmarExclusao = () => {
-    const alvo = confirmDelete;
-    setConfirmDelete(null);
-    if (!alvo) return;
-    deleteItem(alvo.id);
-    if (selectedItem?.id === alvo.id) setSelectedItem(null);
-  };
   /** Resets every filter and clears all related URL params in one shot. */
   const clearFilters = () => {
     setFilterFavorites(false);
@@ -221,25 +199,6 @@ const MagicUpHistory = () => {
 
   return (
     <>
-      <ConfirmDialog
-        open={!!confirmDelete}
-        onOpenChange={(aberto) => {
-          if (!aberto) setConfirmDelete(null);
-        }}
-        title={
-          confirmDelete
-            ? `Excluir a imagem de ${confirmDelete.productName ?? "sem produto"}?`
-            : "Excluir esta imagem?"
-        }
-        description={
-          confirmDelete
-            ? `${confirmDelete.productName ?? "Sem produto"}, gerada em ${format(new Date(confirmDelete.createdAt), "dd/MM/yyyy")}. Não dá para desfazer.`
-            : ""
-        }
-        confirmLabel="Excluir"
-        variant="destructive"
-        onConfirm={confirmarExclusao}
-      />
       <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
         <div className="h-12 bg-surface-1 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0">
           <div className="flex items-center gap-2">
@@ -608,16 +567,6 @@ const MagicUpHistory = () => {
                         >
                           <Heart className={`w-4 h-4 ${item.favorite ? "fill-current" : ""}`} />
                         </Button>
-                        <Button
-                          aria-label="Excluir imagem"
-                          title="Excluir imagem"
-                          variant="ghost"
-                          size="xs"
-                          className="text-white p-0 hover:text-destructive"
-                          onClick={() => handleDelete(item.id)}
-                        >
-                          <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        </Button>
                       </div>
                       <div className="pointer-events-none absolute top-2 left-2 z-10 flex gap-1">
                         {item.favorite && (
@@ -658,7 +607,6 @@ const MagicUpHistory = () => {
                 item={selectedItem}
                 onClose={() => setSelectedItem(null)}
                 onToggleFavorite={toggleFavorite}
-                onDelete={handleDelete}
               />
             )}
           </AnimatePresence>

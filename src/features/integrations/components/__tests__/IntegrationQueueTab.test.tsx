@@ -246,7 +246,7 @@ describe("IntegrationQueueTab", () => {
     );
   });
 
-  it("exclui o mapeamento somente depois de confirmar", () => {
+  it("nao oferece excluir o mapeamento: o registro fica guardado", () => {
     mockTechniqueMap([
       {
         promo_technique: "laser co2",
@@ -256,16 +256,9 @@ describe("IntegrationQueueTab", () => {
     ]);
     renderTab();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Excluir mapeamento da técnica laser co2" }),
-    );
-
+    expect(screen.queryByRole("button", { name: /Excluir mapeamento/i })).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(deleteMutate).not.toHaveBeenCalled();
-    expect(screen.getByRole("alertdialog")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("button", { name: "Excluir mapeamento" }));
-
-    expect(deleteMutate).toHaveBeenCalledWith("laser co2", expect.any(Object));
   });
 
   it("nao mostra a manutencao do mapa para quem nao e owner nem admin", () => {
