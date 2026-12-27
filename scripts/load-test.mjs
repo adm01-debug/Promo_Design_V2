@@ -187,6 +187,12 @@ const GERADORES = {
 };
 
 async function main() {
+  // Sem alvo configurado nao existe Supabase local no runner da CI: bater em
+  // localhost:54321 so produz "fetch failed" e reprova a main por motivo falso.
+  if (!(process.env.SUPABASE_URL || "").trim()) {
+    console.log("load-test: SUPABASE_URL nao configurada; nada para medir. PULADO (exit 0).");
+    return;
+  }
   const { base, host, local } = resolverBase();
   const permitirProducao = process.env.LOAD_TEST_ALLOW_PROD === "1";
   if (!local && !permitirProducao) {

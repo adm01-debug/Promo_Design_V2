@@ -296,8 +296,12 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run test:load
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          # `secrets.SUPABASE_URL`/`SUPABASE_ANON_KEY` nunca existiram no repo: o
+          # job caia para localhost:54321, onde nao ha Supabase, e reprovava a main
+          # com 100% de erro de transporte. Usa os secrets que existem e, sem eles,
+          # sai verde sem inventar alvo.
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
   e2e:
     name: E2E (Playwright)
