@@ -7,7 +7,9 @@
  *
  * Variaveis de ambiente:
  *   SUPABASE_URL              base do projeto (sem `/functions/v1`). Padrao: local.
- *   SUPABASE_ANON_KEY         chave publica usada no Bearer.
+ *   SUPABASE_ANON_KEY         chave publica (apikey do login).
+ *   SUPABASE_EMAIL            usuario de teste: o Bearer passa a ser o token dele.
+ *   SUPABASE_PASSWORD         senha do usuario de teste.
  *   LOAD_TEST_ALLOW_PROD=1    obrigatorio para mirar host que nao seja local.
  *   LOAD_TEST_CONCURRENCY     requisicoes simultaneas (padrao 50).
  *   LOAD_TEST_TOTAL           requisicoes por funcao (padrao 500).
@@ -186,6 +188,22 @@ const GERADORES = {
   "asset-ocr": () => ({ assetId: randomUUID(), filePath: "test.png", mimeType: "image/png" }),
 };
 
+async function login(base, email, password) {
+  const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: process.env.SUPABASE_ANON_KEY ?? "" },
+    body: JSON.stringify({ email, password }),
+  }).catch((e) => e);
+  if (res instanceof Error) {
+    throw new Error(`login em ${base} falhou (${res.message}); nada foi enviado.`);
+  }
+  const dados = await res.json().catch(() => ({}));
+  if (!res.ok || !dados.access_token) {
+    throw new Error(`login falhou (${res.status} ${dados.error_description ?? dados.msg ?? ""})`);
+  }
+  return dados.access_token;
+}
+
 async function main() {
   // Sem alvo configurado nao existe Supabase local no runner da CI: bater em
   // localhost:54321 so produz "fetch failed" e reprova a main por motivo falso.
@@ -208,7 +226,19 @@ async function main() {
     maxErrorRate: fracaoDaEnv("LOAD_TEST_MAX_ERROR_RATE", 0.01),
     maxP95Ms: inteiroDaEnv("LOAD_TEST_MAX_P95_MS", 5000),
   };
-  const token = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.anon";
+  // `mockup-ai` e `asset-ocr` resolvem o usuario pelo Bearer (`auth.getUser()`).
+  // A chave publica nao e um usuario: mandar ela como Bearer da 401 em todas as
+  // requisicoes e o teste reprova por falta de login, nao por carga. Com
+  // SUPABASE_EMAIL/SUPABASE_PASSWORD o script faz login e usa o token do usuario.
+  const token = process.env.SUPABASE_EMAIL
+    ? await login(base, process.env.SUPABASE_EMAIL, process.env.SUPABASE_PASSWORD || "")
+    : (process.env.SUPABASE_ANON_KEY ?? "");
+  if (!token) {
+    console.log(
+      "load-test: sem SUPABASE_EMAIL nem SUPABASE_ANON_KEY; nada para medir. PULADO (exit 0).",
+    );
+    return;
+  }
   const nomes = (process.env.LOAD_TEST_FUNCTIONS || "mockup-ai,asset-ocr")
     .split(",")
     .map((n) => n.trim())
