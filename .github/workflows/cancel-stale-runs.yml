@@ -6,8 +6,11 @@ name: Cancelar runs parados na fila
 # verificacao — foi o que aconteceu em 08/12/2026: um run de 14/11 preso na
 # fila segurou o Quality Gate da `main` por semanas.
 #
-# Este workflow cancela runs que passaram de 6 horas ainda em `queued`. Run
-# legitimo comeca em minutos; o que passa disso nao vai rodar sozinho.
+# Este workflow cancela runs que passaram de 24 horas ainda em `queued`. Eram 6
+# horas, mas em 27/12/2026 a fila da conta passou disso com runs legitimos
+# esperando. Run da `main` nunca e cancelado: so aparece como aviso, porque e ele
+# que prova o que ja entrou. A idade conta do ultimo disparo, nao da criacao, para
+# nao derrubar um run antigo que acabou de ser refeito.
 # `cancel-in-progress: false` para nao cancelar a propria verificacao em curso.
 
 on:
@@ -25,7 +28,7 @@ concurrency:
 
 jobs:
   cancelar:
-    name: Cancelar runs em queued ha mais de 6 horas
+    name: Cancelar runs em queued ha mais de 24 horas
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,7 +36,8 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
-            const LIMITE_HORAS = 6;
+            const LIMITE_HORAS = 24;
+            const PRINCIPAL = context.payload.repository?.default_branch ?? "main";
             const corte = Date.now() - LIMITE_HORAS * 60 * 60 * 1000;
 
             const runs = await github.paginate(
@@ -48,8 +52,14 @@ jobs:
 
             let cancelados = 0;
             for (const run of runs) {
-              const criadoEm = Date.parse(run.created_at);
-              if (!Number.isFinite(criadoEm) || criadoEm > corte) continue;
+              const desde = Date.parse(run.run_started_at ?? run.created_at);
+              if (!Number.isFinite(desde) || desde > corte) continue;
+              if (run.head_branch === PRINCIPAL) {
+                core.warning(
+                  `Parado ha mais de ${LIMITE_HORAS} h na ${PRINCIPAL}, nao cancelado: ${run.id} "${run.name}" ${run.html_url}`,
+                );
+                continue;
+              }
 
               await github.rest.actions.cancelWorkflowRun({
                 owner: context.repo.owner,
@@ -57,7 +67,7 @@ jobs:
                 run_id: run.id,
               });
               core.info(
-                `Cancelado ${run.id} "${run.name}" (${run.head_branch}) criado em ${run.created_at}`,
+                `Cancelado ${run.id} "${run.name}" (${run.head_branch}) na fila desde ${run.run_started_at ?? run.created_at}`,
               );
               cancelados += 1;
             }
