@@ -16,6 +16,8 @@
  *   LOAD_TEST_MAX_ERROR_RATE  fracao de falha tolerada, 0..1 (padrao 0.01).
  *   LOAD_TEST_MAX_P95_MS      p95 de latencia tolerado em ms (padrao 5000).
  *   LOAD_TEST_FUNCTIONS       lista separada por virgula; padrao `mockup-ai,asset-ocr`.
+ *   LOAD_TEST_ASSET_ID        id real em `assets` que o asset-ocr pode ler. Sem ele a
+ *                             funcao e pulada (uuid inventado so produz 404).
  *
  * Guarda de producao: sem `LOAD_TEST_ALLOW_PROD=1` o script recusa qualquer host
  * que nao seja localhost/127.0.0.1/::1. Um `SUPABASE_URL` de producao exportado no
@@ -184,8 +186,13 @@ const GERADORES = {
     areaWidth: Math.random() * 100,
     areaHeight: Math.random() * 100,
   }),
-  // IDs invalidos de proposito: mede o caminho de erro rapido, nao a IA.
-  "asset-ocr": () => ({ assetId: randomUUID(), filePath: "test.png", mimeType: "image/png" }),
+  // asset-ocr valida `assets.id` no banco antes de qualquer IA e devolve 404 para
+  // uuid inventado: sem um asset real (LOAD_TEST_ASSET_ID) nao ha o que medir.
+  "asset-ocr": () => ({
+    assetId: process.env.LOAD_TEST_ASSET_ID,
+    filePath: process.env.LOAD_TEST_ASSET_PATH || "test.png",
+    mimeType: "image/png",
+  }),
 };
 
 async function login(base, email, password) {
@@ -244,7 +251,12 @@ async function main() {
   const nomes = (process.env.LOAD_TEST_FUNCTIONS || "mockup-ai,asset-ocr")
     .split(",")
     .map((n) => n.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter((n) => {
+      if (n !== "asset-ocr" || process.env.LOAD_TEST_ASSET_ID) return true;
+      console.log("load-test: asset-ocr pulado (defina LOAD_TEST_ASSET_ID com um asset real).");
+      return false;
+    });
 
   const desconhecidas = nomes.filter((n) => !(n in GERADORES));
   if (desconhecidas.length) {
