@@ -120,7 +120,9 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
           _limit: limit,
           _offset: offset,
         };
-        if (!onlyWithoutClient(filters.clientId) && filters.clientId) {
+        if (onlyWithoutClient(filters.clientId)) {
+          rpcArgs._only_without_client = true;
+        } else if (filters.clientId) {
           rpcArgs._client_id = filters.clientId;
         }
         const types =
@@ -133,6 +135,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
         if (filters.tags && filters.tags.length > 0) rpcArgs._tags = filters.tags;
         if (typeof filters.minSize === "number") rpcArgs._min_size = filters.minSize;
         if (typeof filters.maxSize === "number") rpcArgs._max_size = filters.maxSize;
+        if (filters.updatedAfter) rpcArgs._updated_after = filters.updatedAfter;
         const { data, error } = await supabase.rpc("search_assets_ranked", rpcArgs);
         if (error) throw error;
         const rows = data ?? [];

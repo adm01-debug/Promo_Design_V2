@@ -41,9 +41,7 @@ export function useVideos(options: { search?: string } = {}) {
         // Virgula e parenteses fecham o `or()` do PostgREST e derrubam a lista.
         const term = options.search.replace(/[%(),]/g, "").trim();
         if (term) {
-          q = q.or(
-            `name.ilike.%${term}%,product_name.ilike.%${term}%,product_sku.ilike.%${term}%`,
-          );
+          q = q.or(`name.ilike.%${term}%,product_name.ilike.%${term}%,product_sku.ilike.%${term}%`);
         }
       }
 

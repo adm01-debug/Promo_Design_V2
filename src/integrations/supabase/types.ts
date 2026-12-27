@@ -2785,10 +2785,12 @@ export type Database = {
           _max_size?: number
           _min_size?: number
           _offset?: number
+          _only_without_client?: boolean
           _org_id: string
           _query: string
           _tags?: string[]
           _tags_mode?: string
+          _updated_after?: string
         }
         Returns: {
           asset_type: Database["public"]["Enums"]["asset_type"]
