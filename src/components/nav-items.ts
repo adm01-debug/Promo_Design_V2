@@ -170,6 +170,8 @@ export function montarTrilha(pathname: string, nomeCliente?: string | null): Tri
     if (limpo === "/audit") return [{ rotulo: rodapeItem.label }];
     if (limpo.startsWith("/audit/event/"))
       return [{ rotulo: rodapeItem.label, to: rodapeItem.path }, { rotulo: "Evento" }];
+    if (limpo === "/organization/archived")
+      return [{ rotulo: rodapeItem.label, to: rodapeItem.path }, { rotulo: "Arquivados" }];
     return [{ rotulo: rodapeItem.label }];
   }
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FolderOpen, Clock, Trash2, Edit3, Package, Star, Search } from "lucide-react";
+import { FolderOpen, Clock, Archive, Edit3, Package, Star, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
@@ -54,9 +54,9 @@ const MockupDrafts = () => {
     if (!deleteId) return;
     try {
       await deleteDraft(deleteId);
-      toast.success("Rascunho excluído!");
+      toast.success("Rascunho arquivado!");
     } catch {
-      toast.error("Não foi possível excluir o rascunho. Tente novamente.");
+      toast.error("Não foi possível arquivar o rascunho. Tente novamente.");
     }
     setDeleteId(null);
   };
@@ -231,12 +231,11 @@ const MockupDrafts = () => {
                         <Button
                           variant="ghost"
                           size="icon-sm"
-                          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                          aria-label={`Excluir rascunho ${draft.name}`}
-                          title="Excluir rascunho"
+                          aria-label={`Arquivar rascunho ${draft.name}`}
+                          title="Arquivar rascunho"
                           onClick={() => setDeleteId(draft.id)}
                         >
-                          <Trash2 className="w-4 h-4 shrink-0" />
+                          <Archive className="w-4 h-4 shrink-0" />
                         </Button>
                       </div>
                     </div>
@@ -252,17 +251,16 @@ const MockupDrafts = () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Excluir o rascunho "{drafts.find((d) => d.id === deleteId)?.name}"?
+              Arquivar o rascunho "{drafts.find((d) => d.id === deleteId)?.name}"?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Confirma a exclusão deste rascunho seu? Esta ação não pode ser desfeita.
+              Ele sai da lista e o link de aprovação aberto deixa de funcionar. Nada é apagado: o
+              dono ou um administrador pode devolver em Arquivados.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={handleDelete}>
-              Excluir
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleDelete}>Arquivar</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
