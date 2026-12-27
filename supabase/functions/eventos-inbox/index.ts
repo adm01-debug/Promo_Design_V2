@@ -18,7 +18,7 @@ import { lerData } from '../_shared/promo-tarefas/versionamento.ts';
 // Dentro do guarda: assim o módulo pode ser importado em teste sem subir porta
 // nem exigir SUPABASE_URL (EX-03).
 if (import.meta.main) {
-  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SECRET_KEY') ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false },
   });
 
