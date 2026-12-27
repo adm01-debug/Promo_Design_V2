@@ -77,17 +77,14 @@ export function useMagicUpHistory() {
   });
 
   const toggleFavMutation = useMutation({
-    mutationFn: async (id: string) => {
-      const current = queryClient.getQueryData<MagicUpHistoryItem[]>(["magicup-history", user?.id]);
-      const item = current?.find((i) => i.id === id);
-      if (!item) return;
-      const { error } = await supabase
-        .from("magicup_history")
-        .update({ favorite: !item.favorite })
-        .eq("id", id);
+    // `variables` traz o valor que o usuario queria gravar, capturado no clique:
+    // ler do cache aqui devolvia o valor ja invertido pelo onMutate e a estrela
+    // voltava ao estado original depois do refetch.
+    mutationFn: async ({ id, favorite }: { id: string; favorite: boolean }) => {
+      const { error } = await supabase.from("magicup_history").update({ favorite }).eq("id", id);
       if (error) throw error;
     },
-    onMutate: async (id: string) => {
+    onMutate: async ({ id }: { id: string; favorite: boolean }) => {
       const queryKey = ["magicup-history", user?.id] as const;
       await queryClient.cancelQueries({ queryKey });
       const previous = queryClient.getQueryData<MagicUpHistoryItem[]>(queryKey);
@@ -126,9 +123,13 @@ export function useMagicUpHistory() {
 
   const toggleFavorite = useCallback(
     (id: string) => {
-      toggleFavMutation.mutate(id);
+      const item = queryClient
+        .getQueryData<MagicUpHistoryItem[]>(["magicup-history", user?.id])
+        ?.find((i) => i.id === id);
+      if (!item) return;
+      toggleFavMutation.mutate({ id, favorite: !item.favorite });
     },
-    [toggleFavMutation],
+    [toggleFavMutation, queryClient, user?.id],
   );
 
   const deleteItem = useCallback(
