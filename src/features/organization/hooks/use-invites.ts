@@ -68,6 +68,9 @@ export function useOrganizationInvites(organizationId: string | null) {
         .select()
         .single();
 
+      // Nao existe provedor de e-mail no projeto: o convite fica registrado e o
+      // convidado ve o aviso no dashboard (RLS propria). Dizer "enviado" era mentira.
+
       if (error) {
         if (error.code === "23505")
           throw new Error("Já existe um convite pendente para este e-mail.");
@@ -80,9 +83,11 @@ export function useOrganizationInvites(organizationId: string | null) {
       }
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (data: { email?: string } | null) => {
       qc.invalidateQueries({ queryKey });
-      toast.success("Convite enviado com sucesso!");
+      toast.success("Convite registrado", {
+        description: `${data?.email ?? "O convidado"} entra com o próprio e-mail e aceita o convite no dashboard.`,
+      });
     },
     onError: (err) => {
       toast.error(mensagemErro(err, "enviar o convite"));
