@@ -258,7 +258,9 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
     mutationFn: async (asset: Asset) => {
       const paths = [asset.file_path];
       if (asset.thumbnail_path) paths.push(asset.thumbnail_path);
-      await supabase.storage.from("assets").remove(paths);
+      const { error: storageError } = await supabase.storage.from("assets").remove(paths);
+      // Falha no storage antes era engolida: o registro sumia e o arquivo ficava orfao.
+      if (storageError) throw storageError;
       const { error } = await supabase.from("assets").delete().eq("id", asset.id);
       if (error) throw error;
     },
