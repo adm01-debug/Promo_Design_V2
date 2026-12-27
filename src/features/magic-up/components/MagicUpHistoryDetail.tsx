@@ -13,11 +13,7 @@ interface MagicUpHistoryDetailProps {
   onToggleFavorite: (id: string) => void;
 }
 
-const MagicUpHistoryDetail = ({
-  item,
-  onClose,
-  onToggleFavorite,
-}: MagicUpHistoryDetailProps) => (
+const MagicUpHistoryDetail = ({ item, onClose, onToggleFavorite }: MagicUpHistoryDetailProps) => (
   <motion.div
     initial={{ width: 0, opacity: 0 }}
     animate={{ width: 280, opacity: 1 }}

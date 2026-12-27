@@ -306,7 +306,6 @@ const MagicUpStyles = () => {
           )}
         </div>
       </div>
-
     </div>
   );
 };

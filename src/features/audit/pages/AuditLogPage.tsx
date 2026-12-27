@@ -2,16 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import {
-  ScrollText,
-  Eye,
-  Copy,
-  ExternalLink,
-  Bell,
-  Keyboard,
-  SearchX,
-  Inbox,
-} from "lucide-react";
+import { ScrollText, Eye, Copy, ExternalLink, Bell, Keyboard, SearchX, Inbox } from "lucide-react";
 import { useOrganizations, useOrgMembers } from "@/hooks/use-organization";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent } from "@/components/ui/card";

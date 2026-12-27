@@ -75,12 +75,17 @@ describe("telas da tarefa 211 — sem exportar lista e sem apagar registro", () 
     expect(fonte, `${arquivo} exporta filtros salvos`).not.toMatch(/Exportar filtros/i);
   });
 
-  it.each(telas)("%s não chama exclusão em dado de cliente, pedido, arte ou histórico", (arquivo) => {
-    const fonte = semComentarios(ler(arquivo));
-    // As funções de exclusão continuam existindo nos hooks; a tela não as usa.
-    // `.delete()` de `Set`/`Map` (seleção na tela) não apaga registro no banco.
-    expect(fonte, `${arquivo} apaga registro no banco`).not.toMatch(/supabase[\s\S]{0,80}?\.delete\s*\(/);
-  });
+  it.each(telas)(
+    "%s não chama exclusão em dado de cliente, pedido, arte ou histórico",
+    (arquivo) => {
+      const fonte = semComentarios(ler(arquivo));
+      // As funções de exclusão continuam existindo nos hooks; a tela não as usa.
+      // `.delete()` de `Set`/`Map` (seleção na tela) não apaga registro no banco.
+      expect(fonte, `${arquivo} apaga registro no banco`).not.toMatch(
+        /supabase[\s\S]{0,80}?\.delete\s*\(/,
+      );
+    },
+  );
 
   it("a Lixeira do DAM não oferece exclusão definitiva", () => {
     const fonte = semComentarios(ler("src/features/dam/pages/DamTrashPage.tsx"));
@@ -89,7 +94,11 @@ describe("telas da tarefa 211 — sem exportar lista e sem apagar registro", () 
   });
 
   it("a lista de OS e a de clientes não exportam CSV", () => {
-    expect(semComentarios(ler("src/features/service-orders/pages/ServiceOrderList.tsx"))).not.toMatch(/Exportar CSV/i);
-    expect(semComentarios(ler("src/features/clients/pages/ClientsPage.tsx"))).not.toMatch(/Exportar/i);
+    expect(
+      semComentarios(ler("src/features/service-orders/pages/ServiceOrderList.tsx")),
+    ).not.toMatch(/Exportar CSV/i);
+    expect(semComentarios(ler("src/features/clients/pages/ClientsPage.tsx"))).not.toMatch(
+      /Exportar/i,
+    );
   });
 });

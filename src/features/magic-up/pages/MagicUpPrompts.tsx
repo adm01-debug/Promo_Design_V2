@@ -367,7 +367,6 @@ const MagicUpPrompts = () => {
           ))}
         </div>
       )}
-
     </PageContainer>
   );
 };

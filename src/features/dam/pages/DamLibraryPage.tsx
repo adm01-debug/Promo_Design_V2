@@ -160,7 +160,6 @@ export default function DamLibraryPage() {
           onOpenBatchOcr={() => setBatchOcrOpen(true)}
           onOpenReset={() => setResetOpen(true)}
           quickPreview={quickPreview}
-          assets={assets}
           ocrFilteredOut={0}
           debouncedSearch={debouncedSearch}
         />

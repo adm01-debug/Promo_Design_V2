@@ -35,22 +35,14 @@ export default function DamTrashPage() {
   const [detail, setDetail] = useState<Asset | null>(null);
   const debouncedSearch = useDebounce(search, 300);
 
-  const {
-    assets,
-    total,
-    totalPages,
-    isLoading,
-    isFetching,
-    isError,
-    refetch,
-    restoreMany,
-  } = useAssets(currentOrgId || "", {
-    archivedOnly: true,
-    includeArchived: true,
-    search: debouncedSearch.trim() || undefined,
-    page,
-    pageSize: PAGE_SIZE,
-  });
+  const { assets, total, totalPages, isLoading, isFetching, isError, refetch, restoreMany } =
+    useAssets(currentOrgId || "", {
+      archivedOnly: true,
+      includeArchived: true,
+      search: debouncedSearch.trim() || undefined,
+      page,
+      pageSize: PAGE_SIZE,
+    });
 
   if (!currentOrgId)
     return (

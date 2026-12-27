@@ -310,7 +310,6 @@ export function IntegrationQueueTab() {
         isSaving={saveEntry.isPending}
         onSubmit={submitMapEntry}
       />
-
     </div>
   );
 }

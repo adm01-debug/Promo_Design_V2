@@ -17,7 +17,7 @@ import { MIN_SEARCH_LENGTH } from "../hooks/use-assets";
 import { SORT_OPTIONS, SIZE_RANGE_OPTIONS, UPDATED_RANGE_OPTIONS } from "../lib/dam-constants";
 import type { SizeRangeKey, UpdatedRangeKey } from "../lib/dam-constants";
 import type { UseDamFiltersReturn } from "../hooks/use-dam-filters";
-import type { Asset, AssetType } from "../hooks/use-assets";
+import type { AssetType } from "../hooks/use-assets";
 import type { SortValue } from "../lib/dam-constants";
 import { FilterChip } from "@/components/FilterChip";
 import { PageTitle } from "../../../components/PageHeader";
@@ -30,7 +30,6 @@ interface Props {
   onOpenBatchOcr: () => void;
   onOpenReset: () => void;
   quickPreview: { enabled: boolean; toggleEnabled: () => void };
-  assets: Asset[];
   ocrFilteredOut: number;
   debouncedSearch: string;
 }
@@ -42,7 +41,6 @@ export function DamLibraryHeader({
   onOpenActivity,
   onOpenReset,
   quickPreview,
-  assets,
   debouncedSearch,
 }: Props) {
   const {

@@ -49,15 +49,8 @@ const ClientContactsDialog = ({
   canEdit,
   onOpenChange,
 }: ClientContactsDialogProps) => {
-  const {
-    contacts,
-    isLoading,
-    isError,
-    error,
-    addContact,
-    updateContact,
-    setPrimary,
-  } = useClientContacts(client?.id ?? null, organizationId);
+  const { contacts, isLoading, isError, error, addContact, updateContact, setPrimary } =
+    useClientContacts(client?.id ?? null, organizationId);
   const [draft, setDraft] = useState<ClientContactInput>(emptyDraft);
   const [editingId, setEditingId] = useState<string | null>(null);
 

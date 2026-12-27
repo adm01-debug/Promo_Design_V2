@@ -1,15 +1,7 @@
 import { useState, useMemo, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  History,
-  Heart,
-  Eye,
-  Calendar,
-  X,
-  SlidersHorizontal,
-  TrendingUp,
-} from "lucide-react";
+import { History, Heart, Eye, Calendar, X, SlidersHorizontal, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";

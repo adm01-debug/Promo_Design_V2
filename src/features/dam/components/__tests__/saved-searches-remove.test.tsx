@@ -19,7 +19,16 @@ const estado = {
       organization_id: "org-1",
       user_id: "user-1",
       name: "Logos do cliente Acme",
-      filters: { _v: 1, search: "acme", assetTypes: [], clientId: "all", tags: [], tagsMode: "all", includeArchived: false, sort: "created_desc" },
+      filters: {
+        _v: 1,
+        search: "acme",
+        assetTypes: [],
+        clientId: "all",
+        tags: [],
+        tagsMode: "all",
+        includeArchived: false,
+        sort: "created_desc",
+      },
       is_pinned: false,
       created_at: "2026-01-01T00:00:00Z",
       updated_at: "2026-01-01T00:00:00Z",
@@ -62,7 +71,14 @@ vi.mock("@/components/ui/dropdown-menu", () => {
     DropdownMenu: Pass,
     DropdownMenuTrigger: Pass,
     DropdownMenuContent: Pass,
-    DropdownMenuItem: ({ children, onSelect, ...rest }: { children?: React.ReactNode; onSelect?: (e: Event) => void }) => (
+    DropdownMenuItem: ({
+      children,
+      onSelect,
+      ...rest
+    }: {
+      children?: React.ReactNode;
+      onSelect?: (e: Event) => void;
+    }) => (
       <button type="button" onClick={() => onSelect?.(new Event("select"))} {...rest}>
         {children}
       </button>
@@ -87,7 +103,8 @@ const filtrosAtuais = {
 
 // Radix abre o menu por botão (precisa de PointerEvent, ausente no jsdom); o
 // botão de remover e o diálogo de confirmação são o que esta tela adicionou.
-const renderizar = () => render(<SavedSearchesMenu currentFilters={filtrosAtuais} onApply={vi.fn()} />);
+const renderizar = () =>
+  render(<SavedSearchesMenu currentFilters={filtrosAtuais} onApply={vi.fn()} />);
 
 const abrirConfirmacao = () => {
   const botao = document.querySelector<HTMLButtonElement>('[data-testid="saved-search-remove-s1"]');

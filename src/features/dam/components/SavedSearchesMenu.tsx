@@ -410,7 +410,6 @@ export function SavedSearchesMenu({ currentFilters, onApply }: Props) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-
     </>
   );
 }

@@ -258,6 +258,19 @@ const ORFAOS_PERMITIDOS = [
   "src/features/integrations/index.ts",
   "src/features/organization/index.ts",
   "src/features/video/index.ts",
+  // Exportacao de lista saiu das telas (regra do dono, tarefa 211/PM-E144:
+  // nada de exportar, baixar ou copiar em massa). As funcoes seguem no repo,
+  // sem consumidor, para nao se perder trabalho — ver
+  // docs/pendencias/_exportar-excluir-2026-12-26.md.
+  "src/features/audit/hooks/use-audit-export.ts",
+  "src/features/audit/lib/audit-csv.ts",
+  "src/features/dam/components/ExportMenu.tsx",
+  "src/features/dam/components/LibraryExportMenu.tsx",
+  "src/features/dam/components/ColumnsDialog.tsx",
+  "src/features/dam/components/CsvColumnsDialog.tsx",
+  "src/features/dam/lib/asset-export.ts",
+  "src/features/dam/lib/asset-pdf.ts",
+  "src/features/dam/lib/fetch-all-filtered-assets.ts",
 ];
 
 if (process.argv.includes("--gate")) {
