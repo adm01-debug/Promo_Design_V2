@@ -148,6 +148,7 @@ const ServiceOrder = () => {
         qtdLiberada: existingOrder.qtdLiberada || "",
         fazParteKit: existingOrder.fazParteKit || false,
         gravacaoDetalhe: existingOrder.gravacaoDetalhe || "",
+        execucao: existingOrder.execucao ?? "",
       });
       setCurrentStatus(existingOrder.status);
       setSaved(true);
@@ -231,6 +232,7 @@ const ServiceOrder = () => {
         qtdLiberada: existingOrder.qtdLiberada || "",
         fazParteKit: existingOrder.fazParteKit || false,
         gravacaoDetalhe: existingOrder.gravacaoDetalhe || "",
+        execucao: existingOrder.execucao ?? "",
       };
     }
     return {
@@ -265,6 +267,7 @@ const ServiceOrder = () => {
       qtdLiberada: "",
       fazParteKit: false,
       gravacaoDetalhe: "",
+      execucao: "",
     };
   });
 

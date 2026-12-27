@@ -39,8 +39,16 @@ export const serviceOrderSchema = z.object({
   qtdLiberada: z.string(),
   fazParteKit: z.boolean(),
   gravacaoDetalhe: z.string(),
+  // Onde a peça é gravada. Vazio = não informado (comportamento anterior).
+  execucao: z.enum(["interna", "externa"]).or(z.literal("")),
   artAssetId: z.string().uuid("artAssetId deve ser um UUID válido").nullable().optional(),
 });
+
+/** Rótulos de `execucao` para a tela e o PDF. */
+export const EXECUCAO_LABELS: Record<"interna" | "externa", string> = {
+  interna: "Interna (gravada no Fast)",
+  externa: "Externa (fabricado/gravadora)",
+};
 
 // ─── Types (derived from Zod) ──────────────────────────────
 export type ServiceOrderData = z.infer<typeof serviceOrderSchema>;
