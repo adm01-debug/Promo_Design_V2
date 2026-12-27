@@ -42,6 +42,7 @@ function makeValidForm(overrides: Partial<ServiceOrderData> = {}): ServiceOrderD
     qtdLiberada: "",
     fazParteKit: false,
     gravacaoDetalhe: "",
+    execucao: "",
     artAssetId: null,
     ...overrides,
   };
@@ -82,6 +83,7 @@ function makeRow(overrides: Partial<Tables<"service_orders">> = {}): Tables<"ser
     qtd_liberada: null,
     faz_parte_kit: false,
     gravacao_detalhe: null,
+    execucao: null,
     art_asset_id: null,
     lock_version: 1,
     deleted_at: null,

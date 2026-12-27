@@ -135,7 +135,7 @@ export function rowToOrder(row: Tables<"service_orders">): StoredServiceOrder {
     qtdLiberada: row.qtd_liberada ?? "",
     fazParteKit: row.faz_parte_kit ?? false,
     gravacaoDetalhe: row.gravacao_detalhe ?? "",
-    execucao: ((row as unknown as { execucao?: Execucao | null }).execucao ?? null),
+    execucao: (row as unknown as { execucao?: Execucao | null }).execucao ?? null,
     artAssetId: (row as unknown as { art_asset_id?: string | null }).art_asset_id ?? null,
     lockVersion: (row as unknown as { lock_version?: number }).lock_version ?? 1,
     deletedAt: (row as unknown as { deleted_at?: string | null }).deleted_at,

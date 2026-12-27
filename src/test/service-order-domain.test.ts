@@ -177,6 +177,7 @@ describe("validateForm — comprehensive", () => {
     qtdLiberada: "",
     fazParteKit: false,
     gravacaoDetalhe: "",
+    execucao: "",
     ...overrides,
   });
 
@@ -349,6 +350,7 @@ describe("validateForm — comprehensive", () => {
         productSku: "",
         observations: "",
         gravacaoDetalhe: "",
+        execucao: "",
       }),
     );
     expect(Object.keys(errors)).toHaveLength(0);
@@ -427,6 +429,7 @@ describe("ServiceOrderData type completeness", () => {
       qtdLiberada: "100",
       fazParteKit: true,
       gravacaoDetalhe: "Gravação Laser Escuro",
+      execucao: "",
     };
 
     // Verify all fields are accessible

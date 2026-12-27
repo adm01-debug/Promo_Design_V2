@@ -39,8 +39,8 @@ export const serviceOrderSchema = z.object({
   qtdLiberada: z.string(),
   fazParteKit: z.boolean(),
   gravacaoDetalhe: z.string(),
-  // Onde a peça é gravada. Vazio = não informado (comportamento anterior).
-  execucao: z.enum(["interna", "externa"]).or(z.literal("")),
+  // Onde a peça é gravada. Vazio/ausente = não informado (comportamento anterior).
+  execucao: z.enum(["interna", "externa"]).or(z.literal("")).optional(),
   artAssetId: z.string().uuid("artAssetId deve ser um UUID válido").nullable().optional(),
 });
 
