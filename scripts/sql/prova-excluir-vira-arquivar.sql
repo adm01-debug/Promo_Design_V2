@@ -114,6 +114,27 @@ SET LOCAL ROLE service_role;
 DELETE FROM public.notifications WHERE id='00000000-0000-4000-8000-000000000101';
 RESET ROLE;
 INSERT INTO r(caso,ok) SELECT 'chave de serviço segue como antes', count(*)=0 FROM public.notifications WHERE id='00000000-0000-4000-8000-000000000101';
+-- link novo só para o que está ativo
+INSERT INTO public.brand_guidelines(id, organization_id, client_id) VALUES
+ ('00000000-0000-4000-8000-000000000114','00000000-0000-4000-8000-00000000000a','00000000-0000-4000-8000-0000000000c1') ON CONFLICT DO NOTHING;
+INSERT INTO r(caso,ok) SELECT 'rascunho ativo ganha link novo', length(public.create_approval_token('00000000-0000-4000-8000-0000000000d2',NULL,'00000000-0000-4000-8000-0000000000a2'))=48;
+UPDATE public.mockup_drafts SET archived_at=now() WHERE id='00000000-0000-4000-8000-0000000000d2';
+DO $$ BEGIN PERFORM public.create_approval_token('00000000-0000-4000-8000-0000000000d2',NULL,'00000000-0000-4000-8000-0000000000a2'); INSERT INTO r(caso,ok) VALUES('rascunho arquivado não ganha link novo',false);
+EXCEPTION WHEN raise_exception THEN INSERT INTO r(caso,ok) VALUES('rascunho arquivado não ganha link novo',true); END $$;
+DO $$ BEGIN PERFORM public.create_approval_token('00000000-0000-4000-8000-0000000000d2',NULL,NULL); INSERT INTO r(caso,ok) VALUES('nem pela chave de serviço',false);
+EXCEPTION WHEN raise_exception THEN INSERT INTO r(caso,ok) VALUES('nem pela chave de serviço',true); END $$;
+DO $$ BEGIN PERFORM public.create_brand_share_token((SELECT id FROM public.brand_guidelines WHERE client_id='00000000-0000-4000-8000-0000000000c1'),'00000000-0000-4000-8000-00000000000a','00000000-0000-4000-8000-0000000000a1'); INSERT INTO r(caso,ok) VALUES('marca de cliente arquivado não ganha link novo',false);
+EXCEPTION WHEN raise_exception THEN INSERT INTO r(caso,ok) VALUES('marca de cliente arquivado não ganha link novo', SQLERRM LIKE 'manual nao encontrado%'); END $$;
+UPDATE public.clients SET archived_at=NULL WHERE id='00000000-0000-4000-8000-0000000000c1';
+INSERT INTO r(caso,ok) SELECT 'marca de cliente ativo ganha link novo', length(public.create_brand_share_token((SELECT id FROM public.brand_guidelines WHERE client_id='00000000-0000-4000-8000-0000000000c1'),'00000000-0000-4000-8000-00000000000a','00000000-0000-4000-8000-0000000000a1'))=48;
+
+-- o que não se exclui pela API, nem pelo dono
+SET LOCAL ROLE authenticated; SELECT pg_temp.entra('a1');
+DO $$ BEGIN DELETE FROM public.organizations WHERE id='00000000-0000-4000-8000-00000000000a'; INSERT INTO r(caso,ok) VALUES('organização não se exclui pela API',false);
+EXCEPTION WHEN insufficient_privilege THEN INSERT INTO r(caso,ok) VALUES('organização não se exclui pela API',true); END $$;
+DO $$ BEGIN DELETE FROM public.brand_guidelines_history; INSERT INTO r(caso,ok) VALUES('histórico da marca não se exclui',false);
+EXCEPTION WHEN insufficient_privilege THEN INSERT INTO r(caso,ok) VALUES('histórico da marca não se exclui',true); END $$;
+RESET ROLE;
 -- todas as 17 tabelas têm o gatilho
 INSERT INTO r(caso,ok) SELECT 'gatilho nas 17 tabelas', count(*)=17 FROM pg_trigger WHERE tgname='trg_aa_arquivar_no_lugar_de_excluir';
 

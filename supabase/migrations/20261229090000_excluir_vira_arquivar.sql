@@ -11,6 +11,7 @@
 --   * dam_collection_assets e integration_technique_map: são ligações, a chave primária é o próprio
 --     par, e a linha arquivada impediria ligar de novo. A exclusão já fica inteira no audit_log.
 --   * organization_members e organization_invites: tirar alguém tem de cortar o acesso na hora.
+--   * organizations: não se exclui pela API (item 5).
 
 -- 1. Colunas -----------------------------------------------------------------------------------
 DO $$
@@ -128,8 +129,11 @@ BEGIN
   END LOOP;
 END $$;
 
--- 5. Diretriz de marca não se exclui: há uma por cliente, e a tela grava por cima dela.
-REVOKE DELETE ON public.brand_guidelines FROM anon, authenticated;
+-- 5. O que não se exclui pela API -----------------------------------------------------------------
+-- Diretriz de marca: há uma por cliente, e a tela grava por cima dela. O histórico dela é registro.
+-- Organização: a cascata levaria junto tudo o que é dela, arquivado ou não.
+REVOKE DELETE ON public.brand_guidelines, public.brand_guidelines_history, public.organizations
+  FROM anon, authenticated;
 
 -- 6. Ver e devolver o que foi arquivado (dono e administrador da organização) ---------------------
 CREATE OR REPLACE FUNCTION public.listar_arquivados(_organization_id uuid, _tabela text)
@@ -199,3 +203,90 @@ REVOKE ALL ON FUNCTION public.listar_arquivados(uuid, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.restaurar_arquivado(text, uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.listar_arquivados(uuid, text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.restaurar_arquivado(text, uuid) TO authenticated;
+
+-- 7. Link novo só para o que está ativo -----------------------------------------------------------
+-- Os dois corpos são os atuais, com a condição de arquivado a mais.
+CREATE OR REPLACE FUNCTION public.create_approval_token(_mockup_id uuid, _organization_id uuid, _created_by uuid, _client_name text DEFAULT NULL::text, _valid_days integer DEFAULT 7)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'extensions'
+AS $function$
+DECLARE
+  _token text;
+BEGIN
+  IF _valid_days < 1 OR _valid_days > 90 THEN
+    RAISE EXCEPTION 'valid_days fora do intervalo permitido (1..90)';
+  END IF;
+
+  -- Only the draft owner (or a service account) may mint a share link.
+  IF _created_by IS NOT NULL THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM public.mockup_drafts d
+      WHERE d.id = _mockup_id AND d.user_id = _created_by AND d.archived_at IS NULL
+    ) THEN
+      RAISE EXCEPTION 'mockup nao encontrado ou sem permissao';
+    END IF;
+  ELSIF NOT EXISTS (SELECT 1 FROM public.mockup_drafts WHERE id = _mockup_id AND archived_at IS NULL) THEN
+    RAISE EXCEPTION 'mockup nao encontrado';
+  END IF;
+
+  _token := encode(gen_random_bytes(24), 'hex');
+
+  INSERT INTO public.approval_tokens
+    (token, mockup_id, organization_id, created_by, client_name, expires_at)
+  VALUES
+    (_token, _mockup_id, _organization_id, _created_by, _client_name,
+     now() + make_interval(days => _valid_days))
+  RETURNING token INTO _token;
+
+  RETURN _token;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.create_brand_share_token(_brand_guideline_id uuid, _organization_id uuid, _created_by uuid, _valid_days integer DEFAULT 30)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'extensions'
+AS $function$
+DECLARE
+  _token text;
+BEGIN
+  IF _valid_days < 1 OR _valid_days > 90 THEN
+    RAISE EXCEPTION 'valid_days fora do intervalo permitido (1..90)';
+  END IF;
+
+  -- Only a member with designer+ role in the org may mint a share link.
+  IF _created_by IS NOT NULL THEN
+    IF NOT has_any_role(
+      _created_by, _organization_id,
+      ARRAY['owner'::app_role, 'admin'::app_role, 'designer'::app_role]
+    ) THEN
+      RAISE EXCEPTION 'sem permissao para compartilhar o manual da marca';
+    END IF;
+  END IF;
+
+  -- The guideline must exist and belong to the same org.
+  IF NOT EXISTS (
+    SELECT 1 FROM public.brand_guidelines g
+    WHERE g.id = _brand_guideline_id
+      AND g.organization_id = _organization_id
+      AND NOT EXISTS (SELECT 1 FROM public.clients c
+                       WHERE c.id = g.client_id AND c.archived_at IS NOT NULL)
+  ) THEN
+    RAISE EXCEPTION 'manual nao encontrado ou sem permissao';
+  END IF;
+
+  _token := encode(gen_random_bytes(24), 'hex');
+
+  INSERT INTO public.brand_share_tokens
+    (token, brand_guideline_id, organization_id, created_by, expires_at)
+  VALUES
+    (_token, _brand_guideline_id, _organization_id, _created_by,
+     now() + make_interval(days => _valid_days))
+  RETURNING token INTO _token;
+
+  RETURN _token;
+END;
+$function$;
