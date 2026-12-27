@@ -58,7 +58,9 @@ Deno.serve(async (req) => {
     // Client service_role para RPCs SECDEF
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY")!,
+      Deno.env.get("SUPABASE_SECRET_KEY") ??
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ??
+        Deno.env.get("SUPABASE_ANON_KEY")!,
     );
 
     // Verificação de acesso: o cliente pertence a alguma organização da qual o usuário é membro

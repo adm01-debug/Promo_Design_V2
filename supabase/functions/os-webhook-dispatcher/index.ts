@@ -81,7 +81,8 @@ serve(async (req) => {
 
   // Only internal callers (cron, service-role) may drain the queue.
   const auth = req.headers.get("Authorization") || "";
-  const expected = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  const expected =
+    (Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) || "";
   const cronSecret = req.headers.get("x-cron-secret") || "";
   const expectedCron = Deno.env.get("CRON_SECRET") || "";
   if (auth !== `Bearer ${expected}` && !(expectedCron && cronSecret === expectedCron)) {
@@ -93,7 +94,7 @@ serve(async (req) => {
 
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
 
   const disabledReason = blockedReason(url, secret);
