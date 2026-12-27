@@ -8,7 +8,13 @@ import {
   isInlineArt,
 } from "@/hooks/use-file-upload";
 import { motion } from "framer-motion";
-import { useServiceOrders, type OsStatus, type ValidationErrors } from "@/features/service-orders";
+import {
+  useServiceOrders,
+  EXECUCAO_LABELS,
+  type Execucao,
+  type OsStatus,
+  type ValidationErrors,
+} from "@/features/service-orders";
 import { ProductPicker } from "@/features/catalog";
 import {
   FileText,
@@ -148,6 +154,7 @@ const ServiceOrder = () => {
         qtdLiberada: existingOrder.qtdLiberada || "",
         fazParteKit: existingOrder.fazParteKit || false,
         gravacaoDetalhe: existingOrder.gravacaoDetalhe || "",
+        execucao: existingOrder.execucao ?? "",
       });
       setCurrentStatus(existingOrder.status);
       setSaved(true);
@@ -231,6 +238,7 @@ const ServiceOrder = () => {
         qtdLiberada: existingOrder.qtdLiberada || "",
         fazParteKit: existingOrder.fazParteKit || false,
         gravacaoDetalhe: existingOrder.gravacaoDetalhe || "",
+        execucao: existingOrder.execucao ?? "",
       };
     }
     return {
@@ -265,6 +273,7 @@ const ServiceOrder = () => {
       qtdLiberada: "",
       fazParteKit: false,
       gravacaoDetalhe: "",
+      execucao: "",
     };
   });
 
@@ -412,7 +421,11 @@ const ServiceOrder = () => {
     }
     try {
       if (editId) {
-        await updateOrder(editId, { ...form, status: currentStatus });
+        await updateOrder(editId, {
+          ...form,
+          status: currentStatus,
+          execucao: form.execucao || undefined,
+        });
         toast.success("Ordem de Serviço atualizada!");
         setSaved(true);
         setAlterado(false);
@@ -422,7 +435,10 @@ const ServiceOrder = () => {
           deletedAt: _da,
           ...formWithoutMeta
         } = form as typeof form & { lockVersion?: number; deletedAt?: string | null };
-        const newOrder = await addOrder(formWithoutMeta);
+        const newOrder = await addOrder({
+          ...formWithoutMeta,
+          execucao: form.execucao || undefined,
+        });
         setAbertaId(newOrder.id);
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
         toast.success("Ordem de Serviço salva!");
@@ -900,6 +916,29 @@ const ServiceOrder = () => {
                     checked={form.fazParteKit}
                     onCheckedChange={(v) => update("fazParteKit", v)}
                   />
+                </FormField>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-border">
+                <FormField
+                  id="os-execu-o"
+                  label="Execução"
+                  hint="Define quem produz: o Fast grava ou a compra vai para o Supply."
+                >
+                  <Select
+                    value={form.execucao || "nao-informada"}
+                    onValueChange={(v) =>
+                      update("execucao", v === "nao-informada" ? "" : (v as Execucao))
+                    }
+                  >
+                    <SelectTrigger id="os-execu-o">
+                      <SelectValue placeholder="Não informada" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="nao-informada">Não informada</SelectItem>
+                      <SelectItem value="interna">{EXECUCAO_LABELS.interna}</SelectItem>
+                      <SelectItem value="externa">{EXECUCAO_LABELS.externa}</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </FormField>
               </div>
             </section>

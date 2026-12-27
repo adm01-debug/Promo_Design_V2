@@ -54,6 +54,10 @@ export async function deliverToSupply(
           empresa: cleanText(p.client_company) ?? cleanText(p.client_name) ?? null,
           prazo_entrega: toIsoDate(p.delivery_date) ?? null,
           observacoes: cleanText(p.observations) ?? null,
+          // Onde a peca e gravada. O receptor usa isto nas regras R-17/R-18:
+          // `externa` (fabricado/gravadora) abre compra no Supply; `interna`
+          // so passa pela gravacao do Fast. Ausente = nao informado.
+          execucao: p.execucao === "interna" || p.execucao === "externa" ? p.execucao : null,
           // Usado pelo receptor para resolver tenant_id (service_role nao dispara
           // fill_tenant_id_from_profile). Nao cria usuario nem vendedor: e so o
           // dono da OS, quando conhecido.
