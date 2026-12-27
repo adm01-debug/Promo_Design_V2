@@ -82,7 +82,7 @@
 Estas tabelas só perdem o botão porque não têm coluna de arquivar e esta PR não toca em migration:
 
 `product_categories` · `client_contacts` · `dam_collections` ·
-`dam_saved_searches` · `integration_technique_map` · `magic_up_prompts` · `magic_up_styles` ·
+`integration_technique_map` · `magic_up_prompts` · `magic_up_styles` ·
 `magicup_history` · `character_profiles` · `organization_members`
 
 Já têm arquivamento e passam a usá-lo: `audit_alert_rules` (`is_active`), `catalog_products`
