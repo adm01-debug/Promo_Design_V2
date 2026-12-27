@@ -211,8 +211,10 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
         }
 
         if (search) {
+          // Virgula e parenteses fecham o `or()` e derrubam a consulta inteira.
+          const term = search.replace(/[%(),]/g, "");
           query = query.or(
-            `os_number.ilike.%${search}%,client_name.ilike.%${search}%,client_company.ilike.%${search}%,product_name.ilike.%${search}%`,
+            `os_number.ilike.%${term}%,client_name.ilike.%${term}%,client_company.ilike.%${term}%,product_name.ilike.%${term}%`,
           );
         }
 

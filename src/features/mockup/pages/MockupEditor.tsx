@@ -99,7 +99,11 @@ const MockupEditor = () => {
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const isMobile = useIsMobile();
 
-  const draftId = searchParams.get("id") || searchParams.get("edit");
+  const draftIdFromUrl = searchParams.get("id") || searchParams.get("edit");
+  // Guardado em estado para o primeiro autosave fixar o id criado; sem isso
+  // cada edicao seguinte criava outro rascunho.
+  const [createdDraftId, setCreatedDraftId] = useState<string | null>(null);
+  const draftId = draftIdFromUrl ?? createdDraftId;
 
   const productName = searchParams.get("product") || "Produto";
   const productSku = searchParams.get("sku") || "";
@@ -502,7 +506,7 @@ const MockupEditor = () => {
     const timer = setTimeout(async () => {
       setSaveState("saving");
       try {
-        await saveDraft({
+        const saved = await saveDraft({
           id: draftId || undefined,
           name: `Rascunho — ${productName}`,
           productName,
@@ -520,6 +524,7 @@ const MockupEditor = () => {
             selectedClientId,
           },
         });
+        setCreatedDraftId(saved.id);
         setSaveState("saved");
       } catch (error) {
         setSaveState("error");
