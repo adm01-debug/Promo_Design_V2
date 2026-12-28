@@ -1,0 +1,5 @@
+# Sem isto o git converte para CRLF no checkout (Windows) ou LF no clone (Linux/CI),
+# e o sha256 de `scripts/check-migrations.mjs` muda de uma maquina para outra.
+# O ledger guarda o sha do texto normalizado em LF: o arquivo no disco tambem fica LF.
+*.sql text eol=lf
+supabase/migrations/*.sql text eol=lf

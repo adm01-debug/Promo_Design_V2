@@ -92,10 +92,14 @@ function sha256(texto) {
 }
 
 /** `readFileSync` tolerante a BOM: o editor do Windows grava UTF-8 com BOM e o
- * `JSON.parse` recusaria o arquivo inteiro. O sha256 continua sobre o BINARIO,
- * byte a byte; so o texto lido e que perde o BOM. */
+ * `JSON.parse` recusaria o arquivo inteiro. Quebra de linha vai para LF: sem isso o
+ * sha256 muda conforme o `core.autocrlf` da maquina (Windows grava CRLF no checkout,
+ * Linux/CI grava LF) e o ledger so confere em um dos dois. */
 function lerTexto(caminho) {
-  return fs.readFileSync(caminho, 'utf8').replace(/^\uFEFF/, '');
+  return fs
+    .readFileSync(caminho, 'utf8')
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n/g, '\n');
 }
 
 /** Le o `project_id` do config.toml sem depender de parser de TOML. */

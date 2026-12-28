@@ -568,14 +568,65 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     ],
   );
 
+  // Autosave so grava quando algo mudou de fato: sem isso o editor regravava o
+  // estado inteiro (logo em base64 incluido) a cada 30 s, mesmo parado, e cada
+  // gravacao ainda invalidava a lista inteira de rascunhos.
+  const ultimoSalvoRef = useRef<string | null>(null);
+
   useEffect(() => {
     if (!selectedProduct && !logoPreview) return;
     const interval = setInterval(() => {
+      const estadoAtual = JSON.stringify({
+        placement,
+        logoPreview,
+        logoColors,
+        step,
+        zoom,
+        showGrid,
+        showRulers,
+        showGuides,
+        lockAspect,
+        showLogo,
+        surfaceType,
+        selectedTemplate,
+        blendMode,
+        logoOpacity,
+        shadowEnabled,
+        shadowIntensity,
+        productId: selectedProduct?.id ?? null,
+        areaId: selectedArea?.id ?? null,
+        variantId: selectedVariant?.id ?? null,
+        imagem: selectedProductImage ?? null,
+      });
+      if (estadoAtual === ultimoSalvoRef.current) return;
+      ultimoSalvoRef.current = estadoAtual;
       autoSaveRef.current = true;
       handleSaveDraft(true);
     }, 30_000);
     return () => clearInterval(interval);
-  }, [handleSaveDraft, selectedProduct, logoPreview]);
+  }, [
+    handleSaveDraft,
+    selectedProduct,
+    logoPreview,
+    placement,
+    logoColors,
+    step,
+    zoom,
+    showGrid,
+    showRulers,
+    showGuides,
+    lockAspect,
+    showLogo,
+    surfaceType,
+    selectedTemplate,
+    blendMode,
+    logoOpacity,
+    shadowEnabled,
+    shadowIntensity,
+    selectedArea,
+    selectedVariant,
+    selectedProductImage,
+  ]);
 
   const draftRestoredRef = useRef(false);
   const restoreDraft = useCallback(

@@ -52,6 +52,23 @@ const LEDGER_OK = {
   migrations: [{ arquivo: "20260101000000_a.sql", aplicada_em: null, sha256: null }],
 };
 
+it("confere o mesmo sha em checkout COM e SEM CR (Windows x Linux/CI)", () => {
+  const { caminhoLedger, dirMig } = cenario({
+    ledger: { migrations: [] },
+    arquivos: { "20260101000000_a.sql": "select 1 from t;\n" },
+  });
+  // Ledger gravado num clone Linux (LF).
+  rodar(["--ledger", caminhoLedger, "--registrar"]);
+  const lf = JSON.parse(fs.readFileSync(caminhoLedger, "utf8")).migrations[0];
+  expect(lf.sha256).toMatch(/^[0-9a-f]{64}$/);
+
+  // Mesmo arquivo, agora num clone Windows com core.autocrlf=true (CRLF).
+  fs.writeFileSync(path.join(dirMig, "20260101000000_a.sql"), "select 1 from t;\r\n");
+  const r = rodar(["--ledger", caminhoLedger]);
+  expect(r.status).toBe(0);
+  expect(r.stderr).not.toContain("migration_imutavel");
+});
+
 describe("check-migrations", () => {
   it("aceita o ledger real do repositorio (nenhum problema)", () => {
     const saida = execFileSync(
