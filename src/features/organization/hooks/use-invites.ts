@@ -82,7 +82,12 @@ export function useOrganizationInvites(organizationId: string | null) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey });
-      toast.success("Convite enviado com sucesso!");
+      // Nenhum e-mail sai daqui: o convite aparece no painel da pessoa assim
+      // que ela entrar com este e-mail. Dizer "enviado" fazia o admin achar
+      // que o convidado tinha sido avisado.
+      toast.success(
+        "Convite criado! Ele aparece no painel da pessoa quando ela entrar com este e-mail.",
+      );
     },
     onError: (err) => {
       toast.error(mensagemErro(err, "enviar o convite"));
