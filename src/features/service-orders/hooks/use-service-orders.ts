@@ -204,7 +204,11 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
       if (!user) return { orders: [] as StoredServiceOrder[], total: 0 };
 
       const buildQuery = () => {
-        let query = supabase.from("service_orders").select("*", { count: "exact" });
+        // Arquivada sai da lista, dos contadores e do editor; volta por Arquivados.
+        let query = supabase
+          .from("service_orders")
+          .select("*", { count: "exact" })
+          .is("deleted_at", null);
 
         // Leitura restrita à organização ativa: a policy de SELECT deixa passar
         // ordens do dono mesmo sem organização, o que misturaria times na tela.
