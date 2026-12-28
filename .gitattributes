@@ -3,3 +3,7 @@
 # O ledger guarda o sha do texto normalizado em LF: o arquivo no disco tambem fica LF.
 *.sql text eol=lf
 supabase/migrations/*.sql text eol=lf
+
+# Mesmo motivo para todo texto: sem isto o checkout no Windows gera CRLF
+# e `prettier --check` acusa 10 arquivos so no Windows.
+* text=auto eol=lf

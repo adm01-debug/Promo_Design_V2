@@ -203,7 +203,7 @@ const MockupTemplates = () => {
                         void handleClone(t.id);
                       }}
                     >
-                      <Copy className="w-4 h-4 shrink-0" /> Clonar
+                      <Copy className="w-4 h-4 shrink-0" /> Duplicar
                     </Button>
                     <Button
                       variant="ghost"
