@@ -62,7 +62,7 @@ export function useNotifications() {
     useInfiniteQuery({
       queryKey: listKey,
       enabled: !!user,
-      initialPageParam: null as { createdAt: string; id: string } | null,
+      initialPageParam: null as string | null,
       queryFn: async ({ pageParam }) => {
         if (!user) return [] as Notification[];
         let q = supabase
@@ -72,12 +72,7 @@ export function useNotifications() {
           .order("id", { ascending: false })
           .limit(PAGE_SIZE);
         if (pageParam) {
-          // Cursor composto: duas notificacoes criadas no mesmo segundo tinham
-          // o mesmo `created_at` e o `lt` simples pulava todas as que vinham
-          // depois da primeira. Agora desempata pelo `id`.
-          q = q.or(
-            `created_at.lt.${pageParam.createdAt},and(created_at.eq.${pageParam.createdAt},id.lt.${pageParam.id})`,
-          );
+          q = q.lt("created_at", pageParam);
         }
         const { data: rows, error } = await q;
         if (error) throw error;
@@ -85,8 +80,7 @@ export function useNotifications() {
       },
       getNextPageParam: (lastPage) => {
         if (lastPage.length < PAGE_SIZE) return undefined;
-        const last = lastPage[lastPage.length - 1];
-        return { createdAt: last.createdAt, id: last.id };
+        return lastPage[lastPage.length - 1].createdAt;
       },
       refetchInterval: false,
     });

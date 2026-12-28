@@ -4,7 +4,6 @@
  */
 export {
   useServiceOrders,
-  useContadorOsAbertas,
   STATUS_CONFIG,
   STATUS_TRANSITIONS,
   canTransition,
