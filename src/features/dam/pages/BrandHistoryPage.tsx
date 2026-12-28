@@ -56,9 +56,8 @@ const stringify = (v: unknown) => {
 
 export default function BrandHistoryPage() {
   const { clientId } = useParams<{ clientId: string }>();
-  const { organizations } = useOrganizations();
-  const currentOrg = organizations?.[0] ?? null;
-  const organizationId = currentOrg?.id ?? null;
+  const { currentOrgId } = useOrganizations();
+  const organizationId = currentOrgId ?? null;
   const { clients } = useClients(organizationId);
   const client = clients?.find((c) => c.id === clientId);
   usePageTitle(
