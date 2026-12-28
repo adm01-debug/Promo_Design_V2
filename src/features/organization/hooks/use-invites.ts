@@ -82,9 +82,8 @@ export function useOrganizationInvites(organizationId: string | null) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey });
-      // Nenhum e-mail sai daqui: o convite aparece no painel da pessoa assim
-      // que ela entrar com este e-mail. Dizer "enviado" fazia o admin achar
-      // que o convidado tinha sido avisado.
+      // Nenhuma funcao do projeto envia e-mail: o convite aparece no painel
+      // da pessoa quando ela entra com este endereco (Dashboard.tsx).
       toast.success(
         "Convite criado! Ele aparece no painel da pessoa quando ela entrar com este e-mail.",
       );

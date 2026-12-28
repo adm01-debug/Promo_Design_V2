@@ -115,7 +115,7 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
     return () => window.clearTimeout(t);
   }, [location.pathname, expandedModule, collapsed]);
 
-  // Contador do banco: antes baixava a tabela inteira so para somar dois status.
+  // Badge counts (contados no banco: nao baixa a tabela so para somar)
   const osAbertas = useContadorOsAbertas();
   const badgeCounts = useMemo(() => ({ mockup: osAbertas }), [osAbertas]);
 

@@ -77,12 +77,12 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                     setBusyId(c.id);
                     try {
                       await addAsset.mutateAsync({ collection_id: c.id, asset_id: asset.id });
-                      await refetch();
-                      // Sem invalidar, reabrir o dialogo mostrava a colecao
-                      // recem-adicionada como se ainda nao tivesse o arquivo.
+                      // Sem isso, reabrir o dialogo mostra "Adicionar" de novo
+                      // para um arquivo que ja esta na colecao.
                       await qc.invalidateQueries({
                         queryKey: ["dam-collection-membership", asset.id],
                       });
+                      await refetch();
                       toast.success(`Adicionado a "${c.name}"`);
                     } catch {
                       toast.error("Não foi possível adicionar à coleção. Tente novamente.");

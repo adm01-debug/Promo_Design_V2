@@ -4,8 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
 import { useVisibilityPolling } from "@/hooks/use-visibility-polling";
-import { ErrorLogger } from "@/lib/error-logger";
 import { STATUS_CONFIG, type OsStatus } from "./use-service-orders";
+import { ErrorLogger } from "@/lib/error-logger";
 
 const POLL_INTERVAL = 10_000; // 10 seconds
 
@@ -26,11 +26,9 @@ export function useServiceOrderRealtime() {
   const poll = useCallback(async () => {
     if (!user) return;
 
-    // O marcador so avanca depois de a consulta dar certo. Antes ele subia
-    // primeiro: se a rede ou o banco falhassem, as OS daquela janela eram
-    // perdidas para sempre (a proxima consulta comecava depois delas) e o
-    // erro era descartado em silencio.
     const since = lastCheckRef.current;
+    // Marcado ANTES da consulta: um `updated_at` gravado entre o disparo e a
+    // resposta precisa cair na janela da proxima consulta, senao a OS se perde.
     const checkedAt = new Date().toISOString();
 
     const { data, error } = await supabase
@@ -39,7 +37,11 @@ export function useServiceOrderRealtime() {
       .gt("updated_at", since);
 
     if (error) {
-      ErrorLogger.warn("Falha ao verificar OS atualizadas; tentando de novo", { error, since });
+      // Marcador nao avanca: a janela [since, agora] sera conferida de novo.
+      ErrorLogger.warn("Falha ao consultar OS atualizadas; janela mantida", {
+        error,
+        since,
+      });
       return;
     }
 

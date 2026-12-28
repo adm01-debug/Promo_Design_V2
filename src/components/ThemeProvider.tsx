@@ -19,8 +19,8 @@ export function useTheme() {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === "undefined") return "dark";
-    // Em modo privado ou com cookies bloqueados o acesso a localStorage lanca,
-    // e sem o try o app inteiro nao renderiza por causa de uma preferencia.
+    // Navegador com storage bloqueado (modo privado, politica de cookies)
+    // lanca aqui; sem o try a tela inteira fica em branco.
     try {
       return (localStorage.getItem("mockstudio-theme") as Theme) || "dark";
     } catch {
@@ -35,7 +35,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem("mockstudio-theme", theme);
     } catch {
-      // Sem storage a preferencia so vale para esta aba, mas a tela funciona.
+      // tema so nao persiste; a tela segue funcionando
     }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#0e0e11");
