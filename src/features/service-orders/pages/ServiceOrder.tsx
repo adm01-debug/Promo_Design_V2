@@ -88,6 +88,8 @@ const ServiceOrder = () => {
   /** O endereço pede uma OS que ainda não temos: nada de formulário em branco editável. */
   const semOrdem = !!editId && !existingOrder && abertaId !== editId;
   const [saved, setSaved] = useState(!!existingOrder);
+  // Dois toques rapidos disparavam dois INSERT/UPDATE e o segundo virava erro de banco.
+  const [salvando, setSalvando] = useState(false);
   // Diferente de `saved`: a OS nova já nasce com saved = false, o que não é alteração.
   const [alterado, setAlterado] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
@@ -421,11 +423,13 @@ const ServiceOrder = () => {
   }, [form, artPreviewUrl]);
 
   const handleSave = useCallback(async () => {
+    if (salvando) return;
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
       mostrarErros(validationErrors);
       return;
     }
+    setSalvando(true);
     try {
       if (editId) {
         await updateOrder(editId, { ...formParaSalvar(), status: currentStatus });
@@ -448,8 +452,20 @@ const ServiceOrder = () => {
     } catch (err) {
       ErrorLogger.error("Failed to save service order", err, { editId, osNumber: form.osNumber });
       toast.error(mensagemErro(err, "salvar a OS"));
+    } finally {
+      setSalvando(false);
     }
-  }, [form, formParaSalvar, editId, currentStatus, updateOrder, addOrder, navigate, mostrarErros]);
+  }, [
+    salvando,
+    form,
+    formParaSalvar,
+    editId,
+    currentStatus,
+    updateOrder,
+    addOrder,
+    navigate,
+    mostrarErros,
+  ]);
 
   // PDF recebe a URL resolvida (assinatura nova), nunca o caminho cru do Storage.
   const artResolvedForm = useCallback(
@@ -960,8 +976,14 @@ const ServiceOrder = () => {
             {editId && <StatusHistoryPanel serviceOrderId={editId} />}
 
             <div className="flex justify-end pb-6">
-              <Button className="gap-2" onClick={handleSave} disabled={saved}>
-                <CheckCircle2 className="w-4 h-4 shrink-0" /> {saved ? "Salvo" : "Salvar"}
+              <Button
+                className="gap-2"
+                onClick={handleSave}
+                disabled={saved || salvando}
+                aria-busy={salvando}
+              >
+                <CheckCircle2 className="w-4 h-4 shrink-0" />{" "}
+                {salvando ? "Salvando…" : saved ? "Salvo" : "Salvar"}
               </Button>
             </div>
           </motion.div>
