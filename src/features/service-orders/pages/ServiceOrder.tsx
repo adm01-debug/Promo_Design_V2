@@ -88,6 +88,8 @@ const ServiceOrder = () => {
   /** O endereço pede uma OS que ainda não temos: nada de formulário em branco editável. */
   const semOrdem = !!editId && !existingOrder && abertaId !== editId;
   const [saved, setSaved] = useState(!!existingOrder);
+  // Dois toques rapidos disparavam dois INSERT/UPDATE e o segundo virava erro de banco.
+  const [salvando, setSalvando] = useState(false);
   // Diferente de `saved`: a OS nova já nasce com saved = false, o que não é alteração.
   const [alterado, setAlterado] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
@@ -102,6 +104,8 @@ const ServiceOrder = () => {
   // URL exibida (assinatura 1h ou base64 na abertura da OS). O formulario guarda o
   // CAMINHO no Storage (ou o base64 legado) e o PDF recebe esta URL resolvida.
   const [artPreviewUrl, setArtPreviewUrl] = useState("");
+  // Caminho do Storage cuja assinatura ainda esta a caminho: o PDF espera em vez de sair sem arte.
+  const [artResolvendo, setArtResolvendo] = useState("");
 
   useEffect(() => {
     getLogoDataUrl()
@@ -273,21 +277,30 @@ const ServiceOrder = () => {
   // A assinatura do Storage expira em 1h: renova ao abrir a OS e ao trocar de arte.
   useEffect(() => {
     const value = form.artFileDataUrl;
+    // A assinatura e assincrona: se a arte mudar (ou a tela desmontar) antes da resposta,
+    // a URL antiga sobrescrevia a nova e o PDF saia com a arte anterior.
+    let cancelled = false;
     if (!value || isInlineArt(value)) {
       setArtPreviewUrl(value);
+      setArtResolvendo("");
       return;
     }
-    if (/^https?:\/\//i.test(value)) {
-      // URL assinada legada gravada antes da correcao: troca por uma nova.
-      setArtPreviewUrl("");
-      const path = artStoragePathFromValue(value);
-      if (path) resolveArtSignedUrl(path).then((signed) => setArtPreviewUrl(signed ?? ""));
-      return;
-    }
-    // Formato atual: caminho do objeto no bucket privado (ex.: <uid>/art-files/x.png).
-    // Sem assinar, o <img> recebe um caminho relativo e a arte nao aparece na OS.
     setArtPreviewUrl("");
-    resolveArtSignedUrl(value).then((signed) => setArtPreviewUrl(signed ?? ""));
+    const path = /^https?:\/\//i.test(value) ? artStoragePathFromValue(value) : value;
+    // Sem assinar, o <img> recebe um caminho relativo e a arte nao aparece na OS.
+    if (!path) {
+      setArtResolvendo("");
+      return;
+    }
+    setArtResolvendo(path);
+    resolveArtSignedUrl(path).then((signed) => {
+      if (cancelled) return;
+      setArtPreviewUrl(signed ?? "");
+      setArtResolvendo("");
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [form.artFileDataUrl]);
 
   const update = (field: keyof ServiceOrderData, value: string | boolean) => {
@@ -404,15 +417,22 @@ const ServiceOrder = () => {
     });
   }, []);
 
+  /** O banco guarda o caminho no Storage (ou o base64 legado), nunca a URL assinada: ela expira em 1h. */
+  const formParaSalvar = useCallback((): ServiceOrderData => {
+    return artPreviewUrl ? form : { ...form, artFileDataUrl: "" };
+  }, [form, artPreviewUrl]);
+
   const handleSave = useCallback(async () => {
+    if (salvando) return;
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
       mostrarErros(validationErrors);
       return;
     }
+    setSalvando(true);
     try {
       if (editId) {
-        await updateOrder(editId, { ...form, status: currentStatus });
+        await updateOrder(editId, { ...formParaSalvar(), status: currentStatus });
         toast.success("Ordem de Serviço atualizada!");
         setSaved(true);
         setAlterado(false);
@@ -421,7 +441,7 @@ const ServiceOrder = () => {
           lockVersion: _lv,
           deletedAt: _da,
           ...formWithoutMeta
-        } = form as typeof form & { lockVersion?: number; deletedAt?: string | null };
+        } = formParaSalvar() as typeof form & { lockVersion?: number; deletedAt?: string | null };
         const newOrder = await addOrder(formWithoutMeta);
         setAbertaId(newOrder.id);
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
@@ -432,8 +452,20 @@ const ServiceOrder = () => {
     } catch (err) {
       ErrorLogger.error("Failed to save service order", err, { editId, osNumber: form.osNumber });
       toast.error(mensagemErro(err, "salvar a OS"));
+    } finally {
+      setSalvando(false);
     }
-  }, [form, editId, currentStatus, updateOrder, addOrder, navigate, mostrarErros]);
+  }, [
+    salvando,
+    form,
+    formParaSalvar,
+    editId,
+    currentStatus,
+    updateOrder,
+    addOrder,
+    navigate,
+    mostrarErros,
+  ]);
 
   // PDF recebe a URL resolvida (assinatura nova), nunca o caminho cru do Storage.
   const artResolvedForm = useCallback(
@@ -448,9 +480,13 @@ const ServiceOrder = () => {
         mostrarErros(validationErrors);
         return null;
       }
+      if (artResolvendo === form.artFileDataUrl) {
+        toast.info("Preparando a arte, tente em 1 segundo");
+        return null;
+      }
       return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
     },
-    [form, artResolvedForm, mostrarErros],
+    [form, artResolvedForm, artResolvendo, mostrarErros],
   );
 
   const handlePreviewPdf = useCallback(() => {
@@ -473,15 +509,23 @@ const ServiceOrder = () => {
       mostrarErros(validationErrors);
       return;
     }
+    if (artResolvendo === form.artFileDataUrl) {
+      toast.info("Preparando a arte, tente em 1 segundo");
+      return;
+    }
     const doc = generateFinalArtPdf(artResolvedForm());
     doc.save(`ARTE_FINAL_${form.osNumber}.pdf`);
     toast.success("Arte Final gerada com sucesso!");
-  }, [form, artResolvedForm, mostrarErros]);
+  }, [form, artResolvedForm, artResolvendo, mostrarErros]);
 
   const handlePrint = useCallback(() => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
       mostrarErros(validationErrors);
+      return;
+    }
+    if (artResolvendo === form.artFileDataUrl) {
+      toast.info("Preparando a arte, tente em 1 segundo");
       return;
     }
     const doc = generateServiceOrderPdf(artResolvedForm(), logoRef.current);
@@ -502,7 +546,7 @@ const ServiceOrder = () => {
       URL.revokeObjectURL(url);
       toast.error("Habilite popups para imprimir a OS");
     }
-  }, [form, artResolvedForm, mostrarErros]);
+  }, [form, artResolvedForm, artResolvendo, mostrarErros]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -932,8 +976,14 @@ const ServiceOrder = () => {
             {editId && <StatusHistoryPanel serviceOrderId={editId} />}
 
             <div className="flex justify-end pb-6">
-              <Button className="gap-2" onClick={handleSave} disabled={saved}>
-                <CheckCircle2 className="w-4 h-4 shrink-0" /> {saved ? "Salvo" : "Salvar"}
+              <Button
+                className="gap-2"
+                onClick={handleSave}
+                disabled={saved || salvando}
+                aria-busy={salvando}
+              >
+                <CheckCircle2 className="w-4 h-4 shrink-0" />{" "}
+                {salvando ? "Salvando…" : saved ? "Salvo" : "Salvar"}
               </Button>
             </div>
           </motion.div>

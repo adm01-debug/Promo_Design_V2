@@ -110,16 +110,13 @@ export function useAuditDistinctTables(organizationId: string | null) {
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<string[]> => {
       if (!organizationId) throw new Error("missing_scope");
-      const { data, error } = await supabase
-        .from("audit_log")
-        .select("table_name")
-        .eq("organization_id", organizationId)
-        .order("table_name", { ascending: true })
-        .limit(2000);
+      // RPC em vez de baixar 2.000 linhas: com auditoria movimentada a lista
+      // vinha truncada e tabelas do fim do alfabeto ficavam sem filtro.
+      const { data, error } = await supabase.rpc("audit_distinct_tables", {
+        _org: organizationId,
+      });
       if (error) throw error;
-      const set = new Set<string>();
-      for (const r of data ?? []) set.add((r as { table_name: string }).table_name);
-      return Array.from(set).sort();
+      return (data ?? []) as string[];
     },
   });
 }

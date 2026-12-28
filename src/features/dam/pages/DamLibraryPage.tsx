@@ -328,6 +328,7 @@ export default function DamLibraryPage() {
                     onClick={() => setSelected(a)}
                     onHover={() => quickPreview.setHoverAsset(a)}
                     onHoverEnd={() => quickPreview.setHoverAsset(null)}
+                    showOcr
                   />
                 ))}
               </div>

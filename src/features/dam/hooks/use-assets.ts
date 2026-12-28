@@ -79,6 +79,11 @@ function sanitizeSearchTerm(term: string): string {
   return term.replace(/[%,()]/g, " ").trim();
 }
 
+/** Opcao "Sem cliente" da UI: assets cujo `client_id` esta vazio. */
+function onlyWithoutClient(clientId: string | null | undefined): boolean {
+  return clientId === "none";
+}
+
 export function useAssets(organizationId: string | null, filters: AssetFilters = {}) {
   const qc = useQueryClient();
   const { user } = useAuth();
@@ -115,7 +120,11 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
           _limit: limit,
           _offset: offset,
         };
-        if (filters.clientId) rpcArgs._client_id = filters.clientId;
+        if (onlyWithoutClient(filters.clientId)) {
+          rpcArgs._only_without_client = true;
+        } else if (filters.clientId) {
+          rpcArgs._client_id = filters.clientId;
+        }
         const types =
           filters.assetTypes && filters.assetTypes.length > 0
             ? filters.assetTypes
@@ -126,6 +135,7 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
         if (filters.tags && filters.tags.length > 0) rpcArgs._tags = filters.tags;
         if (typeof filters.minSize === "number") rpcArgs._min_size = filters.minSize;
         if (typeof filters.maxSize === "number") rpcArgs._max_size = filters.maxSize;
+        if (filters.updatedAfter) rpcArgs._updated_after = filters.updatedAfter;
         const { data, error } = await supabase.rpc("search_assets_ranked", rpcArgs);
         if (error) throw error;
         const rows = data ?? [];
@@ -146,7 +156,11 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
       } else if (!filters.includeArchived) {
         q = q.eq("is_archived", false);
       }
-      if (filters.clientId) q = q.eq("client_id", filters.clientId);
+      if (onlyWithoutClient(filters.clientId)) {
+        q = q.is("client_id", null);
+      } else if (filters.clientId) {
+        q = q.eq("client_id", filters.clientId);
+      }
       if (filters.assetTypes && filters.assetTypes.length > 0) {
         q = q.in("asset_type", filters.assetTypes);
       } else if (filters.assetType && filters.assetType !== "all") {
@@ -247,7 +261,9 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
     mutationFn: async (asset: Asset) => {
       const paths = [asset.file_path];
       if (asset.thumbnail_path) paths.push(asset.thumbnail_path);
-      await supabase.storage.from("assets").remove(paths);
+      const { error: storageError } = await supabase.storage.from("assets").remove(paths);
+      // Falha no storage antes era engolida: o registro sumia e o arquivo ficava orfao.
+      if (storageError) throw storageError;
       const { error } = await supabase.from("assets").delete().eq("id", asset.id);
       if (error) throw error;
     },

@@ -204,7 +204,7 @@ const MockupDrafts = () => {
                           })}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1 mt-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
+                      <div className="flex flex-wrap items-center gap-1 mt-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity [@media(hover:none)]:opacity-100">
                         <Button
                           variant="ghost"
                           size="xs"
