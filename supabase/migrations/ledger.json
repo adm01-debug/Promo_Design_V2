@@ -1098,6 +1098,11 @@
       "arquivo": "20261229110000_arte_enviada_nao_muda.sql",
       "aplicada_em": null,
       "sha256": "2118b9ebc89e8c6967e77b770b30a6c50c5d23b4cf09defc7cf141a21937100c"
+    },
+    {
+      "arquivo": "20261230100000_chaves_mestras_e039.sql",
+      "aplicada_em": null,
+      "sha256": "39db31fd81153d3643a88f2be99b9890375dd6f75326451836ef96785c5eae35"
     }
   ]
 }
