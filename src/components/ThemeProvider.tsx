@@ -19,14 +19,24 @@ export function useTheme() {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === "undefined") return "dark";
-    return (localStorage.getItem("mockstudio-theme") as Theme) || "dark";
+    // Em modo privado ou com cookies bloqueados o acesso a localStorage lanca,
+    // e sem o try o app inteiro nao renderiza por causa de uma preferencia.
+    try {
+      return (localStorage.getItem("mockstudio-theme") as Theme) || "dark";
+    } catch {
+      return "dark";
+    }
   });
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    localStorage.setItem("mockstudio-theme", theme);
+    try {
+      localStorage.setItem("mockstudio-theme", theme);
+    } catch {
+      // Sem storage a preferencia so vale para esta aba, mas a tela funciona.
+    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#0e0e11");
   }, [theme]);
