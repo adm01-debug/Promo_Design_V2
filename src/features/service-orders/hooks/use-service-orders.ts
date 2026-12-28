@@ -169,6 +169,40 @@ export interface UseServiceOrdersOptions {
 /** Tamanho máximo por requisição na paginação de `fetchAll`. */
 const ALL_CHUNK_SIZE = 1000;
 
+const STATUS_ABERTOS: OsStatus[] = ["aberta", "em_producao"];
+
+/**
+ * Quantidade de OS em aberto ou em producao, contada no banco.
+ *
+ * O menu lateral usava `useServiceOrders({ fetchAll: true })` so para somar
+ * duas condicoes: baixava a tabela inteira em blocos de 1000 linhas para
+ * chegar a um numero que o banco responde numa consulta com `head: true`.
+ */
+export function useContadorOsAbertas() {
+  const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
+
+  const query = useQuery({
+    queryKey: ["service-orders", "contador-abertas", currentOrgId],
+    enabled: !!user,
+    queryFn: async () => {
+      let q = supabase
+        .from("service_orders")
+        .select("id", { count: "exact", head: true })
+        .is("deleted_at", null)
+        .in("status", STATUS_ABERTOS);
+
+      if (currentOrgId) q = q.eq("organization_id", currentOrgId);
+
+      const { count, error } = await q;
+      if (error) throw error;
+      return count ?? 0;
+    },
+  });
+
+  return query.data ?? 0;
+}
+
 export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
   const {
     page = 1,
