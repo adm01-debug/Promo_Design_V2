@@ -204,23 +204,34 @@ export function useAssetUpload(organizationId: string | null) {
         (parent ? `${parent.name.replace(/\s+v\d+$/, "")} v${nextVersion}` : file.name);
 
       emit("saving-record");
-      const asset = await create.mutateAsync({
-        organization_id: options.organizationId,
-        client_id: options.clientId ?? parent?.client_id ?? null,
-        name: versionedName,
-        description: options.description ?? null,
-        asset_type: options.assetType ?? parent?.asset_type ?? "other",
-        file_path: filePath,
-        file_size: file.size,
-        mime_type: file.type,
-        width: meta?.width ?? null,
-        height: meta?.height ?? null,
-        dominant_colors: meta?.dominantColors ?? [],
-        thumbnail_path: thumbnailPath,
-        tags: options.tags ?? parent?.tags ?? [],
-        parent_asset_id: parentRootId ?? options.parentAssetId ?? null,
-        version: nextVersion,
-      });
+      let asset: Asset;
+      try {
+        asset = await create.mutateAsync({
+          organization_id: options.organizationId,
+          client_id: options.clientId ?? parent?.client_id ?? null,
+          name: versionedName,
+          description: options.description ?? null,
+          asset_type: options.assetType ?? parent?.asset_type ?? "other",
+          file_path: filePath,
+          file_size: file.size,
+          mime_type: file.type,
+          width: meta?.width ?? null,
+          height: meta?.height ?? null,
+          dominant_colors: meta?.dominantColors ?? [],
+          thumbnail_path: thumbnailPath,
+          tags: options.tags ?? parent?.tags ?? [],
+          parent_asset_id: parentRootId ?? options.parentAssetId ?? null,
+          version: nextVersion,
+        });
+      } catch (err) {
+        // Sem o registro o arquivo fica invisivel na biblioteca: remove o que subiu.
+        const sobras = thumbnailPath ? [filePath, thumbnailPath] : [filePath];
+        await supabase.storage
+          .from("assets")
+          .remove(sobras)
+          .catch(() => undefined);
+        throw err;
+      }
       setProgress(100);
       emit("done");
 

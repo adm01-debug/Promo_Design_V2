@@ -48,6 +48,7 @@ interface MockupCanvasProps {
   handleLogoMouseDown: (e: React.MouseEvent) => void;
   handleMouseMove: (e: React.MouseEvent) => void;
   handleMouseUp: () => void;
+  handleLogoKeyDown: (e: React.KeyboardEvent) => void;
   handleDrop: (e: React.DragEvent) => void;
   setIsResizing: (v: boolean) => void;
   fileInputRef: React.RefObject<HTMLInputElement>;
@@ -88,6 +89,7 @@ const MockupCanvas = ({
   handleLogoMouseDown,
   handleMouseMove,
   handleMouseUp,
+  handleLogoKeyDown,
   handleDrop,
   setIsResizing,
   fileInputRef,
@@ -340,8 +342,9 @@ const MockupCanvas = ({
                 className={`absolute cursor-move focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${isDragging ? "opacity-80" : ""} ${isWarping ? "animate-pulse" : ""}`}
                 style={{ left: placement.x, top: placement.y, width: `${placement.scale * 100}%` }}
                 onMouseDown={handleLogoMouseDown}
+                onKeyDown={handleLogoKeyDown}
                 role="img"
-                aria-label="Logo posicionada no produto"
+                aria-label="Logo posicionada no produto. Use as setas para mover e mais e menos para redimensionar."
                 tabIndex={0}
               >
                 <img

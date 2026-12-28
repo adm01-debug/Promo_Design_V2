@@ -30,12 +30,17 @@ export function useOrganizationInvites(organizationId: string | null) {
     queryKey,
     enabled: !!user,
     queryFn: async (): Promise<OrganizationInvite[]> => {
+      // Os dois ramos sao necessarios: admin ve os da org; o convidado so ve o
+      // proprio convite e nao e membro da org, entao precisa filtrar por e-mail.
       let q = supabase.from("organization_invites").select("*, organizations(name)");
 
       if (organizationId) {
         q = q.eq("organization_id", organizationId);
       } else if (user?.email) {
-        q = q.eq("email", user.email);
+        q = q
+          .eq("email", user.email)
+          .is("accepted_at", null)
+          .gt("expires_at", new Date().toISOString());
       } else {
         return [];
       }
@@ -68,6 +73,10 @@ export function useOrganizationInvites(organizationId: string | null) {
         .select()
         .single();
 
+      // Nao existe provedor de e-mail no projeto. O convite fica registrado e o
+      // convidado ve o aviso no dashboard: sem a policy de SELECT para o proprio
+      // e-mail (migration 20261227210000) o aviso nunca aparecia.
+
       if (error) {
         if (error.code === "23505")
           throw new Error("Já existe um convite pendente para este e-mail.");
@@ -80,13 +89,11 @@ export function useOrganizationInvites(organizationId: string | null) {
       }
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (data: { email?: string } | null) => {
       qc.invalidateQueries({ queryKey });
-      // Nenhuma funcao do projeto envia e-mail: o convite aparece no painel
-      // da pessoa quando ela entra com este endereco (Dashboard.tsx).
-      toast.success(
-        "Convite criado! Ele aparece no painel da pessoa quando ela entrar com este e-mail.",
-      );
+      toast.success("Convite registrado", {
+        description: `${data?.email ?? "O convidado"} entra com o próprio e-mail e aceita o convite no dashboard.`,
+      });
     },
     onError: (err) => {
       toast.error(mensagemErro(err, "enviar o convite"));

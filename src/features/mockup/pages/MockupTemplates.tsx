@@ -172,7 +172,7 @@ const MockupTemplates = () => {
                   <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white font-medium px-2 .5 rounded-md">
                     <LayoutTemplate className="w-4 h-4 shrink-0" /> Template
                   </div>
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity" />
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity [@media(hover:none)]:hidden" />
                 </div>
                 <div className="p-3">
                   <h2
@@ -203,7 +203,7 @@ const MockupTemplates = () => {
                         void handleClone(t.id);
                       }}
                     >
-                      <Copy className="w-4 h-4 shrink-0" /> Clonar
+                      <Copy className="w-4 h-4 shrink-0" /> Duplicar
                     </Button>
                     <Button
                       variant="ghost"
