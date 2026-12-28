@@ -369,6 +369,28 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     setIsResizing(false);
   };
 
+  /** Mesmos movimentos do mouse, pelo teclado: setas movem, +/- escalam. */
+  const handleLogoKeyDown = (e: React.KeyboardEvent) => {
+    const passo = e.shiftKey ? 10 : 2;
+    const escala = e.shiftKey ? 0.1 : 0.02;
+    const alvo: Record<string, Partial<Placement>> = {
+      ArrowLeft: { x: placement.x - passo },
+      ArrowRight: { x: placement.x + passo },
+      ArrowUp: { y: placement.y - passo },
+      ArrowDown: { y: placement.y + passo },
+      "+": { scale: Math.min(2, placement.scale + escala) },
+      "-": { scale: Math.max(0.1, placement.scale - escala) },
+    };
+    const mudanca = alvo[e.key];
+    if (!mudanca) return;
+    // Impeça que o atalho global de nudge aplique o mesmo movimento duas vezes.
+    e.preventDefault();
+    e.stopPropagation();
+    const novo = { ...placement, ...mudanca };
+    setPlacement(novo);
+    pushHistory(novo, logoPreview);
+  };
+
   const handleExportImage = useCallback(
     async (format: ExportFormat = "png") => {
       if (!selectedProduct || !selectedProductImage) return;
@@ -706,6 +728,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     handleLogoMouseDown,
     handleMouseMove,
     handleMouseUp,
+    handleLogoKeyDown,
     handleDrop,
     handleExportPdf,
     handleExportPng,
