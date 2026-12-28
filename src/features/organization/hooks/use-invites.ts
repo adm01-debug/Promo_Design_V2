@@ -82,7 +82,11 @@ export function useOrganizationInvites(organizationId: string | null) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey });
-      toast.success("Convite enviado com sucesso!");
+      // Nenhuma funcao do projeto envia e-mail: o convite aparece no painel
+      // da pessoa quando ela entra com este endereco (Dashboard.tsx).
+      toast.success(
+        "Convite criado! Ele aparece no painel da pessoa quando ela entrar com este e-mail.",
+      );
     },
     onError: (err) => {
       toast.error(mensagemErro(err, "enviar o convite"));

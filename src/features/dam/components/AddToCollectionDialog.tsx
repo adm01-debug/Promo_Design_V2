@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { plural } from "@/lib/plural";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Dialog,
   DialogContent,
@@ -25,6 +25,7 @@ interface Props {
 
 export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
   const { items, addAsset, refetch } = useDamCollections();
+  const qc = useQueryClient();
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const membership = useQuery({
@@ -76,6 +77,11 @@ export function AddToCollectionDialog({ open, onOpenChange, asset }: Props) {
                     setBusyId(c.id);
                     try {
                       await addAsset.mutateAsync({ collection_id: c.id, asset_id: asset.id });
+                      // Sem isso, reabrir o dialogo mostra "Adicionar" de novo
+                      // para um arquivo que ja esta na colecao.
+                      await qc.invalidateQueries({
+                        queryKey: ["dam-collection-membership", asset.id],
+                      });
                       await refetch();
                       toast.success(`Adicionado a "${c.name}"`);
                     } catch {
