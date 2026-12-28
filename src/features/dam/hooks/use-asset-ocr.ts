@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { ErroAviso, mensagemErro } from "@/lib/mensagem-erro";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeErrorMessage } from "@/lib/functions-client";
@@ -7,6 +8,7 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import type { Asset } from "../hooks/use-assets";
 
 export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
+  const qc = useQueryClient();
   const [ocrText, setOcrText] = useState<string | null>(null);
   const [ocrStatus, setOcrStatus] = useState<string>("none");
   const [ocrLoading, setOcrLoading] = useState(false);
@@ -69,6 +71,9 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
         setOcrText((row as { ocr_text: string | null }).ocr_text);
         setOcrStatus((row as { ocr_status: string }).ocr_status);
       }
+      // O texto foi gravado em `assets`: sem isso a lista continua com o
+      // `ocr_text` velho no cache e o texto some ao fechar e reabrir o asset.
+      qc.invalidateQueries({ queryKey: ["assets"] });
 
       if (result?.skipped) {
         toast.info("Tipo de arquivo não suporta OCR");
@@ -106,6 +111,7 @@ export function useAssetOcr(asset: Asset | null, searchQuery?: string) {
       setOcrText(null);
       setOcrStatus("none");
       setOcrOpen(false);
+      qc.invalidateQueries({ queryKey: ["assets"] });
       toast.success("OCR removido");
     } catch (err) {
       toast.error(mensagemErro(err, "limpar o OCR"));
