@@ -2411,6 +2411,7 @@ export type Database = {
     }
     Functions: {
       accept_organization_invite: { Args: { _token: string }; Returns: Json }
+      audit_distinct_tables: { Args: { _org: string }; Returns: string[] }
       cancel_magic_up_job: {
         Args: { _job_id: string; _user_id: string }
         Returns: {

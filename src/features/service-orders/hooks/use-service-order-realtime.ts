@@ -26,12 +26,16 @@ export function useServiceOrderRealtime() {
     if (!user) return;
 
     const since = lastCheckRef.current;
-    lastCheckRef.current = new Date().toISOString();
 
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("service_orders")
       .select("os_number, product_name, status, updated_at")
       .gt("updated_at", since);
+
+    // Falha de rede nao pode queimar o intervalo: os avisos daquele periodo
+    // seriam perdidos para sempre, mesmo depois da conexao voltar.
+    if (error) return;
+    lastCheckRef.current = new Date().toISOString();
 
     if (data && data.length > 0) {
       queryClient.invalidateQueries({ queryKey: ["service-orders"] });

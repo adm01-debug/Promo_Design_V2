@@ -1098,6 +1098,11 @@
       "arquivo": "20261229090000_excluir_vira_arquivar.sql",
       "aplicada_em": null,
       "sha256": "bec97369493848004254ca089fb26c82b453ad862a027f0d3744031df5b843b1"
+    },
+    {
+      "arquivo": "20261229100000_audit_tabelas_distintas.sql",
+      "sha256": "aab2a9ee465f92b42fb296a1abc88adc582b7aaa0f74b5d04beccf30337018ab",
+      "aplicada_em": null
     }
   ]
 }
