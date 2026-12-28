@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const SCRIPT = path.resolve(__dirname, "check-migrations.mjs");
 const RAIZ = path.resolve(__dirname, "..");
@@ -52,21 +53,50 @@ const LEDGER_OK = {
   migrations: [{ arquivo: "20260101000000_a.sql", aplicada_em: null, sha256: null }],
 };
 
-it("confere o mesmo sha em checkout COM e SEM CR (Windows x Linux/CI)", () => {
-  const { caminhoLedger, dirMig } = cenario({
-    ledger: { migrations: [] },
-    arquivos: { "20260101000000_a.sql": "select 1 from t;\n" },
+describe("checkout com CRLF (Windows) x LF (Linux/CI)", () => {
+  afterEach(() => {
+    vi.useRealTimers();
   });
-  // Ledger gravado num clone Linux (LF).
-  rodar(["--ledger", caminhoLedger, "--registrar"]);
-  const lf = JSON.parse(fs.readFileSync(caminhoLedger, "utf8")).migrations[0];
-  expect(lf.sha256).toMatch(/^[0-9a-f]{64}$/);
 
-  // Mesmo arquivo, agora num clone Windows com core.autocrlf=true (CRLF).
-  fs.writeFileSync(path.join(dirMig, "20260101000000_a.sql"), "select 1 from t;\r\n");
-  const r = rodar(["--ledger", caminhoLedger]);
-  expect(r.status).toBe(0);
-  expect(r.stderr).not.toContain("migration_imutavel");
+  it("confere o mesmo sha nos dois e o --registrar nao diverge entre eles", () => {
+    const corpoLf = "select 1 from t;\n";
+    const corpoCrlf = corpoLf.replace(/\n/g, "\r\n");
+    const sha = (texto) => crypto.createHash("sha256").update(texto).digest("hex");
+
+    const linux = cenario({
+      ledger: { migrations: [] },
+      arquivos: { "20260101000000_a.sql": corpoLf },
+    });
+    rodar(["--ledger", linux.caminhoLedger, "--registrar"]);
+    const lf = JSON.parse(fs.readFileSync(linux.caminhoLedger, "utf8")).migrations[0];
+
+    const windows = cenario({
+      ledger: { migrations: [] },
+      arquivos: { "20260101000000_a.sql": corpoCrlf },
+    });
+    rodar(["--ledger", windows.caminhoLedger, "--registrar"]);
+    const crlf = JSON.parse(fs.readFileSync(windows.caminhoLedger, "utf8")).migrations[0];
+
+    const normalizado = sha(corpoLf);
+    expect(lf.sha256).toBe(normalizado);
+    expect(crlf.sha256).toBe(normalizado);
+
+    // O mesmo ledger tem que passar depois de um deploy (aplicada_em preenchido)
+    // e num checkout com CRLF: e onde o gate de imutabilidade roda de verdade.
+    const aplicado = {
+      confirm_project_ref: "abcdefghijklmnopqrst",
+      migrations: [
+        { arquivo: "20260101000000_a.sql", aplicada_em: "2026-01-01T00:00:00Z", sha256: lf.sha256 },
+      ],
+    };
+    const { caminhoLedger } = cenario({
+      ledger: aplicado,
+      arquivos: { "20260101000000_a.sql": corpoCrlf },
+    });
+    const r = rodar(["--ledger", caminhoLedger]);
+    expect(r.codigo).toBe(0);
+    expect(r.saida).not.toContain("migration_imutavel");
+  });
 });
 
 describe("check-migrations", () => {
