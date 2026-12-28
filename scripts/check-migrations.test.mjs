@@ -63,11 +63,17 @@ describe("checkout com CRLF (Windows) x LF (Linux/CI)", () => {
     const corpoCrlf = corpoLf.replace(/\n/g, "\r\n");
     const sha = (texto) => crypto.createHash("sha256").update(texto).digest("hex");
 
-    const linux = cenario({ ledger: { migrations: [] }, arquivos: { "20260101000000_a.sql": corpoLf } });
+    const linux = cenario({
+      ledger: { migrations: [] },
+      arquivos: { "20260101000000_a.sql": corpoLf },
+    });
     rodar(["--ledger", linux.caminhoLedger, "--registrar"]);
     const lf = JSON.parse(fs.readFileSync(linux.caminhoLedger, "utf8")).migrations[0];
 
-    const windows = cenario({ ledger: { migrations: [] }, arquivos: { "20260101000000_a.sql": corpoCrlf } });
+    const windows = cenario({
+      ledger: { migrations: [] },
+      arquivos: { "20260101000000_a.sql": corpoCrlf },
+    });
     rodar(["--ledger", windows.caminhoLedger, "--registrar"]);
     const crlf = JSON.parse(fs.readFileSync(windows.caminhoLedger, "utf8")).migrations[0];
 
@@ -79,9 +85,14 @@ describe("checkout com CRLF (Windows) x LF (Linux/CI)", () => {
     // e num checkout com CRLF: e onde o gate de imutabilidade roda de verdade.
     const aplicado = {
       confirm_project_ref: "abcdefghijklmnopqrst",
-      migrations: [{ arquivo: "20260101000000_a.sql", aplicada_em: "2026-01-01T00:00:00Z", sha256: lf.sha256 }],
+      migrations: [
+        { arquivo: "20260101000000_a.sql", aplicada_em: "2026-01-01T00:00:00Z", sha256: lf.sha256 },
+      ],
     };
-    const { caminhoLedger } = cenario({ ledger: aplicado, arquivos: { "20260101000000_a.sql": corpoCrlf } });
+    const { caminhoLedger } = cenario({
+      ledger: aplicado,
+      arquivos: { "20260101000000_a.sql": corpoCrlf },
+    });
     const r = rodar(["--ledger", caminhoLedger]);
     expect(r.codigo).toBe(0);
     expect(r.saida).not.toContain("migration_imutavel");
