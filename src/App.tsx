@@ -72,6 +72,7 @@ const AuditEventDetailPage = lazyWithRetry(
 const DamLibraryPage = lazyWithRetry(() => import("./features/dam/pages/DamLibraryPage"));
 const DamCollectionsPage = lazyWithRetry(() => import("./features/dam/pages/DamCollectionsPage"));
 const DamTrashPage = lazyWithRetry(() => import("./features/dam/pages/DamTrashPage"));
+const ArquivadosPage = lazyWithRetry(() => import("./features/organization/pages/ArquivadosPage"));
 const DamPreviewPage = lazyWithRetry(() => import("./features/dam/pages/DamPreviewPage"));
 const BrandGuidelinesPage = lazyWithRetry(() => import("./features/dam/pages/BrandGuidelinesPage"));
 const BrandHistoryPage = lazyWithRetry(() => import("./features/dam/pages/BrandHistoryPage"));
@@ -242,6 +243,10 @@ const App = () => (
                           <Route
                             path="/organization"
                             element={guard("Organização", <OrganizationPage />)}
+                          />
+                          <Route
+                            path="/organization/archived"
+                            element={guard("Arquivados", <ArquivadosPage />)}
                           />
                           <Route path="/clients" element={guard("Clientes", <ClientsPage />)} />
                           <Route

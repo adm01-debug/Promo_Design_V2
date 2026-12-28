@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useServiceOrders } from "@/features/service-orders";
 import { motion, AnimatePresence } from "framer-motion";
@@ -17,6 +18,7 @@ import {
   Building2,
   ScrollText,
   Webhook,
+  Archive,
 } from "lucide-react";
 import { modules } from "./nav-items";
 import { tecla } from "@/lib/tecla-atalho";
@@ -77,6 +79,7 @@ interface AppSidebarProps {
 
 const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: AppSidebarProps) => {
   const { user, signOut } = useAuth();
+  const { can } = useOrganizations();
   const location = useLocation();
 
   const [collapsedLocal, setCollapsedState] = useState(() => (naGaveta ? false : lerRecolhido()));
@@ -416,6 +419,23 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
           <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Organização</span>}
         </NavLink>
+
+        {can(["owner", "admin"]) && (
+          <NavLink
+            end
+            to="/organization/archived"
+            aria-label="Arquivados"
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
+              )
+            }
+          >
+            <Archive className="w-4 h-4 shrink-0" aria-hidden="true" />
+            {!collapsed && <span className="text-sm">Arquivados</span>}
+          </NavLink>
+        )}
 
         <NavLink
           end
