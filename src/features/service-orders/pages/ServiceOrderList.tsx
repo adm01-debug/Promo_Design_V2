@@ -491,9 +491,9 @@ const ServiceOrderList = () => {
                               {new Date(order.createdAt).toLocaleDateString("pt-BR")}
                             </span>
                           </div>
-                          <div className="flex min-w-0 items-center gap-3 text-sm">
+                          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                             <span
-                              className="flex min-w-0 items-center gap-2"
+                              className="flex min-w-0 max-w-full items-center gap-2"
                               title={order.productName || "Sem produto"}
                             >
                               <Package
@@ -506,7 +506,7 @@ const ServiceOrderList = () => {
                             </span>
                             {order.clientName && (
                               <span
-                                className="flex min-w-0 items-center gap-2"
+                                className="flex min-w-0 max-w-full items-center gap-2"
                                 title={`${order.clientName}${order.clientCompany ? ` • ${order.clientCompany}` : ""}`}
                               >
                                 <FileText

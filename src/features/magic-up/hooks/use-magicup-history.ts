@@ -109,9 +109,9 @@ export function useMagicUpHistory() {
     },
     onSuccess: () => {
       invalidate();
-      toast.success("Imagem excluída");
+      toast.success("Imagem arquivada");
     },
-    onError: () => toast.error("Não foi possível excluir a imagem. Tente novamente."),
+    onError: () => toast.error("Não foi possível arquivar a imagem. Tente novamente."),
   });
 
   const addGeneration = useCallback(
