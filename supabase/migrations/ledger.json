@@ -1090,6 +1090,11 @@
       "sha256": "cab749395bd197ed6ce3b46b4b5e4e8e64009174a9cefdc03ff1c420d7ec2353"
     },
     {
+      "arquivo": "20261227220000_dam_relevancia_sem_cliente_e_modificado_em.sql",
+      "aplicada_em": null,
+      "sha256": "543f9147661df5fe5f534239f498c1462c63244d8f9f7855d61ddd4303911956"
+    },
+    {
       "arquivo": "20261229090000_excluir_vira_arquivar.sql",
       "aplicada_em": null,
       "sha256": "bec97369493848004254ca089fb26c82b453ad862a027f0d3744031df5b843b1"

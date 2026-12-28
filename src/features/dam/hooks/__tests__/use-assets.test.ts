@@ -164,6 +164,23 @@ describe("useAssets — relevance sorting", () => {
     expect(result.current.total).toBe(3);
   });
 
+  it("manda 'sem cliente' e 'modificado em' no ramo de relevancia", async () => {
+    rpcResult = { data: [{ id: "a1", organization_id: "org1", total_count: 1 }], error: null };
+    const { result } = renderUseAssets({
+      search: "logo azul",
+      sortBy: "relevance",
+      clientId: "none",
+      updatedAfter: "2026-12-01T00:00:00.000Z",
+      page: 1,
+      pageSize: 24,
+    });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    const [, args] = rpcSpy.mock.calls[0] as [string, Record<string, unknown>];
+    expect(args._only_without_client).toBe(true);
+    expect(args._client_id).toBeUndefined();
+    expect(args._updated_after).toBe("2026-12-01T00:00:00.000Z");
+  });
+
   it("falls back to builder (no RPC) when search has < 3 chars", async () => {
     terminalResult = { data: [], error: null, count: 0 };
     const { result } = renderUseAssets({ search: "ab", sortBy: "relevance" });
