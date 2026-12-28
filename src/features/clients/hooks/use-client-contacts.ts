@@ -59,7 +59,9 @@ export function useClientContacts(clientId: string | null, organizationId: strin
       if (!user || !clientId || !organizationId) {
         throw new Error("Selecione uma organização e um cliente");
       }
-      if (input.is_primary) await clearOtherPrimaries(null);
+      // Insere primeiro e so depois desmarca os outros: se o insert falhar, o
+      // cliente continua com o contato principal que ja tinha, em vez de ficar
+      // sem nenhum.
       const { data, error } = await supabase
         .from("client_contacts")
         .insert({
@@ -74,6 +76,7 @@ export function useClientContacts(clientId: string | null, organizationId: strin
         .select()
         .single();
       if (error) throw error;
+      if (input.is_primary) await clearOtherPrimaries((data as ClientContact).id);
       return data as ClientContact;
     },
     onSuccess: invalidate,
