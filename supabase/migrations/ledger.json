@@ -1088,6 +1088,16 @@
       "arquivo": "20261229090000_excluir_vira_arquivar.sql",
       "aplicada_em": null,
       "sha256": "bec97369493848004254ca089fb26c82b453ad862a027f0d3744031df5b843b1"
+    },
+    {
+      "arquivo": "20261229100000_arquivo_da_arte_nao_se_apaga.sql",
+      "aplicada_em": null,
+      "sha256": "f7e7b1deed7e9fae51eeb2b18f5d7294e70f72e8fd0cfcba9f53c3cfb3064283"
+    },
+    {
+      "arquivo": "20261229110000_arte_enviada_nao_muda.sql",
+      "aplicada_em": null,
+      "sha256": "2118b9ebc89e8c6967e77b770b30a6c50c5d23b4cf09defc7cf141a21937100c"
     }
   ]
 }
