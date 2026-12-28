@@ -112,6 +112,7 @@ const ClientsPage = () => {
         const { data: rows, error } = await supabase
           .from("service_orders")
           .select("*")
+          .is("deleted_at", null)
           .ilike("client_name", clientName)
           .gte("created_at", since.toISOString())
           .order("created_at", { ascending: false })

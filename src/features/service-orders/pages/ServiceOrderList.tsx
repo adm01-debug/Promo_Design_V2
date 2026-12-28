@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
   Plus,
-  Trash2,
+  Archive,
   Eye,
   Pencil,
   MoreHorizontal,
@@ -181,9 +181,9 @@ const ServiceOrderList = () => {
   const handleDelete = async (id: string) => {
     try {
       await deleteOrder(id);
-      toast.success("Ordem de Serviço excluída");
+      toast.success("Ordem de Serviço arquivada");
     } catch {
-      toast.error("Não foi possível excluir a OS. Tente novamente.");
+      toast.error("Não foi possível arquivar a OS. Tente novamente.");
     }
   };
 
@@ -592,29 +592,24 @@ const ServiceOrderList = () => {
                               )}
                               <AlertDialog>
                                 <AlertDialogTrigger asChild>
-                                  <DropdownMenuItem
-                                    onSelect={(e) => e.preventDefault()}
-                                    className="text-destructive"
-                                  >
-                                    <Trash2 className="w-4.5 h-4.5 " /> Excluir
+                                  <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                    <Archive className="w-4.5 h-4.5 " /> Arquivar
                                   </DropdownMenuItem>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
                                   <AlertDialogHeader>
                                     <AlertDialogTitle>
-                                      Excluir OS {order.osNumber}?
+                                      Arquivar OS {order.osNumber}?
                                     </AlertDialogTitle>
                                     <AlertDialogDescription>
-                                      Esta ação não pode ser desfeita.
+                                      Ela sai da lista e dos contadores. Nada é apagado: o dono ou
+                                      um administrador pode devolver em Arquivados.
                                     </AlertDialogDescription>
                                   </AlertDialogHeader>
                                   <AlertDialogFooter>
                                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                    <AlertDialogAction
-                                      variant="destructive"
-                                      onClick={() => handleDelete(order.id)}
-                                    >
-                                      Excluir
+                                    <AlertDialogAction onClick={() => handleDelete(order.id)}>
+                                      Arquivar
                                     </AlertDialogAction>
                                   </AlertDialogFooter>
                                 </AlertDialogContent>

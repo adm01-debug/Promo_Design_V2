@@ -37,6 +37,10 @@ vi.mock("@/integrations/supabase/client", () => {
         filtros.push([coluna, valor]);
         return builder;
       },
+      is: (coluna: string, valor: unknown) => {
+        filtros.push([coluna, valor]);
+        return builder;
+      },
       or: () => builder,
       gte: () => builder,
       lte: () => builder,
@@ -44,7 +48,7 @@ vi.mock("@/integrations/supabase/client", () => {
       range: async () => {
         if (estado.erroSelect) return { data: null, error: estado.erroSelect, count: null };
         const visiveis = estado.linhas.filter((l) =>
-          filtros.every(([coluna, valor]) => l[coluna] === valor),
+          filtros.every(([coluna, valor]) => (l[coluna] ?? null) === valor),
         );
         return { data: visiveis, error: null, count: visiveis.length };
       },
@@ -178,6 +182,23 @@ describe("useServiceOrders — O.S. presa à organização ativa", () => {
 
     await waitFor(() => expect(result.current.orders).toHaveLength(1));
     expect(result.current.orders.map((o) => o.id)).toEqual(["os-a"]);
+  });
+
+  it("O.S. arquivada sai da lista e do total", async () => {
+    estado.linhas = [
+      { id: "os-ativa", organization_id: "org-a", status: "aberta" },
+      {
+        id: "os-arquivada",
+        organization_id: "org-a",
+        status: "aberta",
+        deleted_at: "2026-12-28T12:00:00Z",
+      },
+    ];
+    const { result } = renderHook(() => useServiceOrders({ fetchAll: true }), { wrapper });
+
+    await waitFor(() => expect(result.current.orders).toHaveLength(1));
+    expect(result.current.orders[0].id).toBe("os-ativa");
+    expect(result.current.total).toBe(1);
   });
 
   it("a O.S. criada por um integrante aparece para outro da mesma equipe", async () => {

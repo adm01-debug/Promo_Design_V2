@@ -842,7 +842,7 @@
     {
       "arquivo": "20261126180000_captura_user_belongs_to_org.sql",
       "aplicada_em": null,
-      "sha256": "36dae9978b3fcd4563403e3e05b4ff8553c2ef85ac83a4f518802b086d1cfc16"
+      "sha256": "8938329806cc26d7398c74772f0f4569f6eeabd82aa00a546c2054a162339159"
     },
     {
       "arquivo": "20261126183500_fix_ambiguidade_search_assets_e_hardening.sql",
@@ -1100,9 +1100,19 @@
       "sha256": "bec97369493848004254ca089fb26c82b453ad862a027f0d3744031df5b843b1"
     },
     {
+      "arquivo": "20261229100000_arquivo_da_arte_nao_se_apaga.sql",
+      "aplicada_em": null,
+      "sha256": "f7e7b1deed7e9fae51eeb2b18f5d7294e70f72e8fd0cfcba9f53c3cfb3064283"
+    },
+    {
       "arquivo": "20261229100000_audit_tabelas_distintas.sql",
       "aplicada_em": null,
       "sha256": "6460cab27541348bd03f17fb4a691d20cccd4470783ef97dae7f4b62c6e01bdd"
+    },
+    {
+      "arquivo": "20261229110000_arte_enviada_nao_muda.sql",
+      "aplicada_em": null,
+      "sha256": "2118b9ebc89e8c6967e77b770b30a6c50c5d23b4cf09defc7cf141a21937100c"
     }
   ]
 }
