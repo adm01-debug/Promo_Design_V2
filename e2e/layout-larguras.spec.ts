@@ -48,6 +48,7 @@ const ROTAS = [
   "/video/history",
   "/settings",
   "/organization",
+  "/organization/archived",
   "/clients",
   "/dam",
   "/dam/collections",
