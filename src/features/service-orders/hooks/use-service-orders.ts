@@ -8,6 +8,9 @@ import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 import { checkOrderEdit, OrderEditError, type OrderEditViolation } from "../lib/order-edit-guard";
 import { ErroAviso } from "@/lib/mensagem-erro";
 
+/** Onde a peça é gravada: `interna` (Fast) ou `externa` (fabricado/gravadora). */
+export type Execucao = "interna" | "externa";
+
 /**
  * Telemetria de conformidade: registra tentativas bloqueadas pela guarda de edição.
  * Nunca bloqueia a UX — falhas de log são silenciadas de propósito.
@@ -89,6 +92,8 @@ export interface StoredServiceOrder {
   qtdLiberada: string;
   fazParteKit: boolean;
   gravacaoDetalhe: string;
+  /** `interna` = Fast; `externa` = fabricado/gravadora. `null` = não informado. */
+  execucao?: Execucao | null;
   artAssetId?: string | null;
   lockVersion: number;
   deletedAt?: string | null;
@@ -130,6 +135,7 @@ export function rowToOrder(row: Tables<"service_orders">): StoredServiceOrder {
     qtdLiberada: row.qtd_liberada ?? "",
     fazParteKit: row.faz_parte_kit ?? false,
     gravacaoDetalhe: row.gravacao_detalhe ?? "",
+    execucao: (row as unknown as { execucao?: Execucao | null }).execucao ?? null,
     artAssetId: (row as unknown as { art_asset_id?: string | null }).art_asset_id ?? null,
     lockVersion: (row as unknown as { lock_version?: number }).lock_version ?? 1,
     deletedAt: (row as unknown as { deleted_at?: string | null }).deleted_at,
@@ -198,7 +204,11 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
       if (!user) return { orders: [] as StoredServiceOrder[], total: 0 };
 
       const buildQuery = () => {
-        let query = supabase.from("service_orders").select("*", { count: "exact" });
+        // Arquivada sai da lista, dos contadores e do editor; volta por Arquivados.
+        let query = supabase
+          .from("service_orders")
+          .select("*", { count: "exact" })
+          .is("deleted_at", null);
 
         // Leitura restrita à organização ativa: a policy de SELECT deixa passar
         // ordens do dono mesmo sem organização, o que misturaria times na tela.
@@ -211,8 +221,10 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
         }
 
         if (search) {
+          // Virgula e parenteses fecham o `or()` e derrubam a consulta inteira.
+          const term = search.replace(/[%(),]/g, "");
           query = query.or(
-            `os_number.ilike.%${search}%,client_name.ilike.%${search}%,client_company.ilike.%${search}%,product_name.ilike.%${search}%`,
+            `os_number.ilike.%${term}%,client_name.ilike.%${term}%,client_company.ilike.%${term}%,product_name.ilike.%${term}%`,
           );
         }
 
@@ -311,6 +323,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
           faz_parte_kit: order.fazParteKit,
           gravacao_detalhe: order.gravacaoDetalhe || null,
           art_asset_id: order.artAssetId ?? null,
+          execucao: (order as { execucao?: Execucao | null }).execucao ?? null,
         })
         .select()
         .single();
@@ -379,6 +392,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
       if (updates.gravacaoDetalhe !== undefined)
         dbUpdates.gravacao_detalhe = updates.gravacaoDetalhe || null;
       if (updates.artAssetId !== undefined) dbUpdates.art_asset_id = updates.artAssetId ?? null;
+      if (updates.execucao !== undefined) dbUpdates.execucao = updates.execucao ?? null;
 
       if (Object.keys(dbUpdates).length === 0) return;
 

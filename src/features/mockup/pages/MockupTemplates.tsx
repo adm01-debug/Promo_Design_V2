@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LayoutTemplate, Clock, Copy, Trash2, Package, Check } from "lucide-react";
+import { LayoutTemplate, Clock, Copy, Archive, Package, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -53,9 +53,9 @@ const MockupTemplates = () => {
     if (!deleteId) return;
     try {
       await deleteDraft(deleteId);
-      toast.success("Template excluído!");
+      toast.success("Modelo arquivado!");
     } catch {
-      toast.error("Não foi possível excluir o modelo. Tente novamente.");
+      toast.error("Não foi possível arquivar o modelo. Tente novamente.");
     }
     setDeleteId(null);
   };
@@ -208,13 +208,13 @@ const MockupTemplates = () => {
                     <Button
                       variant="ghost"
                       size="xs"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive gap-1"
+                      className="gap-1"
                       onClick={(e) => {
                         e.stopPropagation();
                         setDeleteId(t.id);
                       }}
                     >
-                      <Trash2 className="w-4 h-4 shrink-0" /> Excluir
+                      <Archive className="w-4 h-4 shrink-0" /> Arquivar
                     </Button>
                   </div>
                 </div>
@@ -239,18 +239,16 @@ const MockupTemplates = () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Excluir o modelo "{templates.find((t) => t.id === deleteId)?.name}"?
+              Arquivar o modelo "{templates.find((t) => t.id === deleteId)?.name}"?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Este template será removido permanentemente. Rascunhos criados a partir dele não são
-              afetados.
+              Ele sai da lista, e os rascunhos criados a partir dele não mudam. Nada é apagado: o
+              dono ou um administrador pode devolver em Arquivados.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={handleDelete}>
-              Excluir
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleDelete}>Arquivar</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

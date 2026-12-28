@@ -24,8 +24,20 @@ export function isDraftTemplate(editorState: Record<string, unknown> | null): bo
   return meta?.isTemplate === true;
 }
 
-function rowToDraft(row: Tables<"mockup_drafts">): MockupDraft {
-  const editorState = row.editor_state as Record<string, unknown> | null;
+/**
+ * So a listagem do dashboard usa este hook, e ela precisa apenas de id, nome,
+ * miniatura e datas. Baixar `editor_state` trazia o logo em base64 inteiro.
+ */
+const DRAFT_LIST_COLUMNS =
+  "id, name, product_name, product_sku, thumbnail_url, created_at, updated_at";
+
+type DraftListRow = Pick<
+  Tables<"mockup_drafts">,
+  "id" | "name" | "product_name" | "product_sku" | "thumbnail_url" | "created_at" | "updated_at"
+>;
+
+function rowToDraft(row: DraftListRow): MockupDraft {
+  const editorState = null as Record<string, unknown> | null;
   return {
     id: row.id,
     name: row.name,
@@ -56,7 +68,7 @@ export function useMockupDrafts() {
       if (!user) return [];
       const { data, error } = await supabase
         .from("mockup_drafts")
-        .select("*")
+        .select(DRAFT_LIST_COLUMNS)
         .order("updated_at", { ascending: false });
       if (error) throw error;
       return (data ?? []).map(rowToDraft);
