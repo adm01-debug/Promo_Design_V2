@@ -3,3 +3,17 @@
 # O ledger guarda o sha do texto normalizado em LF: o arquivo no disco tambem fica LF.
 *.sql text eol=lf
 supabase/migrations/*.sql text eol=lf
+
+# Binarios: nunca normalizar.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+
+# O repo exige LF (o prettier --check roda no Linux/CI): sem esta regra arquivos
+# gravados com CRLF no Windows entram com CR no objeto git e o check falha.
+* text=auto eol=lf
