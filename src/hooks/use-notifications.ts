@@ -43,6 +43,12 @@ function rowToNotification(row: NotificationRow): Notification {
   };
 }
 
+/** Cursor composto: sem o id, notificacoes do mesmo instante se perdem. */
+interface NotificationCursor {
+  createdAt: string;
+  id: string;
+}
+
 const POLL_INTERVAL = 15_000; // 15 seconds
 const PAGE_SIZE = 20;
 
@@ -54,15 +60,18 @@ export function useNotifications() {
 
   /**
    * Keyset-paginated notifications list.
-   * Each page is fetched with `created_at < lastSeenCreatedAt` (or no cursor for
-   * the first page). This avoids OFFSET scans on large inboxes and keeps each
-   * request O(PAGE_SIZE) regardless of total count.
+   * Each page is fetched with `(created_at, id) < (cursor.createdAt, cursor.id)`
+   * (or no cursor for the first page). The id is part of the cursor because
+   * created_at ties are common (triggers insert in batches): with created_at
+   * alone, the second row of a tie falls between two pages and is never shown.
+   * This avoids OFFSET scans on large inboxes and keeps each request
+   * O(PAGE_SIZE) regardless of total count.
    */
   const { data, isLoading, isFetching, isFetchingNextPage, hasNextPage, fetchNextPage } =
     useInfiniteQuery({
       queryKey: listKey,
       enabled: !!user,
-      initialPageParam: null as string | null,
+      initialPageParam: null as NotificationCursor | null,
       queryFn: async ({ pageParam }) => {
         if (!user) return [] as Notification[];
         let q = supabase
@@ -72,7 +81,9 @@ export function useNotifications() {
           .order("id", { ascending: false })
           .limit(PAGE_SIZE);
         if (pageParam) {
-          q = q.lt("created_at", pageParam);
+          q = q.or(
+            `created_at.lt.${pageParam.createdAt},and(created_at.eq.${pageParam.createdAt},id.lt.${pageParam.id})`,
+          );
         }
         const { data: rows, error } = await q;
         if (error) throw error;
@@ -80,7 +91,8 @@ export function useNotifications() {
       },
       getNextPageParam: (lastPage) => {
         if (lastPage.length < PAGE_SIZE) return undefined;
-        return lastPage[lastPage.length - 1].createdAt;
+        const last = lastPage[lastPage.length - 1];
+        return { createdAt: last.createdAt, id: last.id };
       },
       refetchInterval: false,
     });

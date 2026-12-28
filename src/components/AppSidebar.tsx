@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useOrganizations } from "@/hooks/use-organization";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useServiceOrders } from "@/features/service-orders";
+import { useContadorOsAbertas } from "@/features/service-orders";
 import { motion, AnimatePresence } from "framer-motion";
 
 import {
@@ -115,14 +115,9 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
     return () => window.clearTimeout(t);
   }, [location.pathname, expandedModule, collapsed]);
 
-  // Badge counts (sobre o conjunto completo de ordens, não só a 1ª página)
-  const { orders } = useServiceOrders({ fetchAll: true });
-  const badgeCounts = useMemo(() => {
-    const abertas = orders.filter(
-      (o) => o.status === "aberta" || o.status === "em_producao",
-    ).length;
-    return { mockup: abertas };
-  }, [orders]);
+  // Badge counts (contados no banco: nao baixa a tabela so para somar)
+  const osAbertas = useContadorOsAbertas();
+  const badgeCounts = useMemo(() => ({ mockup: osAbertas }), [osAbertas]);
 
   const userInitials = useMemo(() => {
     const email = user?.email ?? "";

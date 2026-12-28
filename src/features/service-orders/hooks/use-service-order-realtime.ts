@@ -5,6 +5,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
 import { useVisibilityPolling } from "@/hooks/use-visibility-polling";
 import { STATUS_CONFIG, type OsStatus } from "./use-service-orders";
+import { ErrorLogger } from "@/lib/error-logger";
 
 const POLL_INTERVAL = 10_000; // 10 seconds
 
@@ -26,12 +27,25 @@ export function useServiceOrderRealtime() {
     if (!user) return;
 
     const since = lastCheckRef.current;
-    lastCheckRef.current = new Date().toISOString();
+    // Marcado ANTES da consulta: um `updated_at` gravado entre o disparo e a
+    // resposta precisa cair na janela da proxima consulta, senao a OS se perde.
+    const checkedAt = new Date().toISOString();
 
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("service_orders")
       .select("os_number, product_name, status, updated_at")
       .gt("updated_at", since);
+
+    if (error) {
+      // Marcador nao avanca: a janela [since, agora] sera conferida de novo.
+      ErrorLogger.warn("Falha ao consultar OS atualizadas; janela mantida", {
+        error,
+        since,
+      });
+      return;
+    }
+
+    lastCheckRef.current = checkedAt;
 
     if (data && data.length > 0) {
       queryClient.invalidateQueries({ queryKey: ["service-orders"] });
