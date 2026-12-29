@@ -1150,6 +1150,11 @@
       "sha256": "f5bc1c732dc5eee7ecb28bfe0bc313b587a1e6483fd47593dd7d51abdc6cb8de"
     },
     {
+      "arquivo": "20261231130000_reenviar_evento_pelo_contrato.sql",
+      "aplicada_em": null,
+      "sha256": "b8a46c5c35e7cd1a5723936e5182b5914b9e6a14b575b1a458ff336051f27e1f"
+    },
+    {
       "arquivo": "20261231140000_manutencao_da_plataforma.sql",
       "aplicada_em": null,
       "sha256": "3276d080f5f355af959479276893e9b8d9d47b08b24e3c44a991db6f74a91670"
