@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import MagicUpGenerate from "../MagicUpGenerate";
@@ -40,6 +40,11 @@ const renderPage = () =>
       <MagicUpGenerate />
     </MemoryRouter>,
   );
+
+// A pagina consome a organizacao pelo contexto; nos testes basta o id.
+vi.mock("@/hooks/use-organization", () => ({
+  useOrganizations: () => ({ currentOrgId: "org-teste" }),
+}));
 
 // ---- Tests ----------------------------------------------------------------
 
