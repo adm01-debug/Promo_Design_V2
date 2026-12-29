@@ -37,7 +37,7 @@ describe("clonar modelo", () => {
   });
 
   it("o resto do modelo continua na copia", () => {
-    const copia = estadoDaCopia(originalDoModelo, false);
+    const copia = estadoDaCopia(originalDoModelo, false) ?? {};
     expect(copia.canvas).toEqual({ width: 100 });
     expect((copia.meta as Record<string, unknown>).nome).toBe("Cartaz");
   });
