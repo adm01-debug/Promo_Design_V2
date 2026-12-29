@@ -6,7 +6,7 @@ import {
   DecideSchema,
   isCreatePayload,
   isValidToken,
-  parseJwtSub,
+  podeCompartilharRascunho,
   tokenValidationError,
 } from "./lib.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
@@ -69,16 +69,44 @@ Deno.test("CreateSchema validates create payload", () => {
   assertEquals(notUuid.success, false);
 });
 
-Deno.test("parseJwtSub extracts sub from a signed fake JWT", () => {
-  // header.payload.sig — payload is base64url of {"sub":"user-123"}
-  const b64 = (s: string) => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const jwt = `${b64("{}")}.${b64(JSON.stringify({ sub: "user-123" }))}.sig`;
-  assertEquals(parseJwtSub(jwt), "user-123");
-});
+// --- quem pode criar link de um rascunho ---
 
-Deno.test("parseJwtSub returns null on garbage", () => {
-  assertEquals(parseJwtSub(""), null);
-  assertEquals(parseJwtSub("a.b.c"), null);
+function bancoDeTeste(tabelas: Record<string, Record<string, unknown>[]>) {
+  return {
+    from: (tabela: string) => ({
+      select: () => {
+        let linhas = tabelas[tabela] ?? [];
+        const consulta = {
+          eq(coluna: string, valor: string) {
+            linhas = linhas.filter((l) => l[coluna] === valor);
+            return consulta;
+          },
+          maybeSingle: () => Promise.resolve({ data: linhas[0] ?? null, error: null }),
+        };
+        return consulta;
+      },
+    }),
+  };
+}
+
+Deno.test("só o dono do rascunho que segue na organização cria link", async () => {
+  const banco = bancoDeTeste({
+    mockup_drafts: [
+      { id: "r1", user_id: "dona", organization_id: "org-a" },
+      { id: "r2", user_id: "saiu", organization_id: "org-a" },
+      { id: "r3", user_id: "dona", organization_id: null },
+    ],
+    organization_members: [
+      { organization_id: "org-a", user_id: "dona" },
+      { organization_id: "org-a", user_id: "colega" },
+      { organization_id: "org-b", user_id: "saiu" },
+    ],
+  });
+  assertEquals(await podeCompartilharRascunho(banco, "r1", "dona"), true);
+  assertEquals(await podeCompartilharRascunho(banco, "r1", "colega"), false);
+  assertEquals(await podeCompartilharRascunho(banco, "r2", "saiu"), false);
+  assertEquals(await podeCompartilharRascunho(banco, "r3", "dona"), false);
+  assertEquals(await podeCompartilharRascunho(banco, "nao-existe", "dona"), false);
 });
 
 // --- contrato de erro de validacao (envelope unico) ---

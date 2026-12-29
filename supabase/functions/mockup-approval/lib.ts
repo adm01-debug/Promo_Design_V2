@@ -64,14 +64,47 @@ export function isCreatePayload(body: unknown): boolean {
   );
 }
 
-export function parseJwtSub(jwt: string): string | null {
-  try {
-    const payload = JSON.parse(atob(jwt.split(".")[1] ?? ""));
-    if (payload?.sub && typeof payload.sub === "string") return payload.sub;
-    return null;
-  } catch {
-    return null;
-  }
+interface Consulta {
+  eq(coluna: string, valor: string): Consulta;
+  maybeSingle(): PromiseLike<{
+    data: Record<string, unknown> | null;
+    error: { message: string } | null;
+  }>;
+}
+
+export interface BancoDeLeitura {
+  from(tabela: string): { select(colunas: string): unknown };
+}
+
+async function umaLinha(
+  banco: BancoDeLeitura,
+  tabela: string,
+  colunas: string,
+  filtros: Record<string, string>,
+) {
+  let consulta = banco.from(tabela).select(colunas) as Consulta;
+  for (const [coluna, valor] of Object.entries(filtros)) consulta = consulta.eq(coluna, valor);
+  const { data, error } = await consulta.maybeSingle();
+  if (error) throw new Error(`${tabela}: ${error.message}`);
+  return data;
+}
+
+/** Só o dono do rascunho, enquanto fizer parte da organização, cria link dele. */
+export async function podeCompartilharRascunho(
+  banco: BancoDeLeitura,
+  rascunhoId: string,
+  usuarioId: string,
+): Promise<boolean> {
+  const rascunho = await umaLinha(banco, "mockup_drafts", "organization_id", {
+    id: rascunhoId,
+    user_id: usuarioId,
+  });
+  if (typeof rascunho?.organization_id !== "string") return false;
+  const membro = await umaLinha(banco, "organization_members", "user_id", {
+    organization_id: rascunho.organization_id,
+    user_id: usuarioId,
+  });
+  return membro !== null;
 }
 
 export type ApprovalStatus = "pending" | "approved" | "rejected" | "expired";

@@ -1261,6 +1261,7 @@ export type Database = {
           created_at: string
           created_by: string
           document: string | null
+          eh_teste: boolean
           email: string | null
           id: string
           is_active: boolean
@@ -1280,6 +1281,7 @@ export type Database = {
           created_at?: string
           created_by: string
           document?: string | null
+          eh_teste?: boolean
           email?: string | null
           id?: string
           is_active?: boolean
@@ -1299,6 +1301,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           document?: string | null
+          eh_teste?: boolean
           email?: string | null
           id?: string
           is_active?: boolean
@@ -2107,6 +2110,8 @@ export type Database = {
           art_dpi: string | null
           art_file: string | null
           art_file_data_url: string | null
+          champions_item_id: string | null
+          champions_pedido_id: string | null
           client_company: string | null
           client_email: string | null
           client_name: string
@@ -2115,6 +2120,7 @@ export type Database = {
           date: string
           deleted_at: string | null
           delivery_date: string | null
+          execucao: string | null
           faz_parte_kit: boolean | null
           gravacao_detalhe: string | null
           id: string
@@ -2149,6 +2155,8 @@ export type Database = {
           art_dpi?: string | null
           art_file?: string | null
           art_file_data_url?: string | null
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
           client_company?: string | null
           client_email?: string | null
           client_name: string
@@ -2157,6 +2165,7 @@ export type Database = {
           date?: string
           deleted_at?: string | null
           delivery_date?: string | null
+          execucao?: string | null
           faz_parte_kit?: boolean | null
           gravacao_detalhe?: string | null
           id?: string
@@ -2191,6 +2200,8 @@ export type Database = {
           art_dpi?: string | null
           art_file?: string | null
           art_file_data_url?: string | null
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
           client_company?: string | null
           client_email?: string | null
           client_name?: string
@@ -2199,6 +2210,7 @@ export type Database = {
           date?: string
           deleted_at?: string | null
           delivery_date?: string | null
+          execucao?: string | null
           faz_parte_kit?: boolean | null
           gravacao_detalhe?: string | null
           id?: string
@@ -2411,6 +2423,7 @@ export type Database = {
     }
     Functions: {
       accept_organization_invite: { Args: { _token: string }; Returns: Json }
+      audit_distinct_tables: { Args: { _org: string }; Returns: string[] }
       cancel_magic_up_job: {
         Args: { _job_id: string; _user_id: string }
         Returns: {
@@ -2760,6 +2773,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      registrar_saida: {
+        Args: {
+          _detalhe?: string
+          _organizacao?: string
+          _registro?: string
+          _tipo: string
+        }
+        Returns: undefined
+      }
       requeue_integration_event: { Args: { _event_id: string }; Returns: Json }
       requeue_os_webhook: { Args: { _event_id: string }; Returns: Json }
       run_integration_dispatcher: { Args: never; Returns: Json }
@@ -2785,10 +2807,12 @@ export type Database = {
           _max_size?: number
           _min_size?: number
           _offset?: number
+          _only_without_client?: boolean
           _org_id: string
           _query: string
           _tags?: string[]
           _tags_mode?: string
+          _updated_after?: string
         }
         Returns: {
           asset_type: Database["public"]["Enums"]["asset_type"]

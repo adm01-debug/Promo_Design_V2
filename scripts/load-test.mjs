@@ -7,13 +7,17 @@
  *
  * Variaveis de ambiente:
  *   SUPABASE_URL              base do projeto (sem `/functions/v1`). Padrao: local.
- *   SUPABASE_ANON_KEY         chave publica usada no Bearer.
+ *   SUPABASE_ANON_KEY         chave publica (apikey do login).
+ *   SUPABASE_EMAIL            usuario de teste: o Bearer passa a ser o token dele.
+ *   SUPABASE_PASSWORD         senha do usuario de teste.
  *   LOAD_TEST_ALLOW_PROD=1    obrigatorio para mirar host que nao seja local.
  *   LOAD_TEST_CONCURRENCY     requisicoes simultaneas (padrao 50).
  *   LOAD_TEST_TOTAL           requisicoes por funcao (padrao 500).
  *   LOAD_TEST_MAX_ERROR_RATE  fracao de falha tolerada, 0..1 (padrao 0.01).
  *   LOAD_TEST_MAX_P95_MS      p95 de latencia tolerado em ms (padrao 5000).
  *   LOAD_TEST_FUNCTIONS       lista separada por virgula; padrao `mockup-ai,asset-ocr`.
+ *   LOAD_TEST_ASSET_ID        id real em `assets` que o asset-ocr pode ler. Sem ele a
+ *                             funcao e pulada (uuid inventado so produz 404).
  *
  * Guarda de producao: sem `LOAD_TEST_ALLOW_PROD=1` o script recusa qualquer host
  * que nao seja localhost/127.0.0.1/::1. Um `SUPABASE_URL` de producao exportado no
@@ -174,19 +178,55 @@ export async function stressTest(functionName, payloadGenerator, opcoes) {
   return resumo;
 }
 
-const GERADORES = {
+// Exportado para o teste conferir cada payload contra o schema de producao:
+// foi um payload inventado aqui (`Math.random() * 100` chegando a 0.0x) que
+// reprovou a main com 422 da mockup-ai em 29/12.
+export const GERADORES = {
   "mockup-ai": () => ({
     action: "suggest-placement",
     productName: "Stress Test Product",
     templateId: "custom",
-    areaWidth: Math.random() * 100,
-    areaHeight: Math.random() * 100,
+    // O schema de producao (`mockup-ai/lib.ts`) exige `min(0.1)`: `Math.random() * 100`
+    // devolve 0.0x em ~0.1% das vezes e o 422 resultante reprovava a main por um
+    // payload que o teste inventou. 0.1 + sorteio em [0, 199.9] fica dentro de
+    // `min(0.1).max(200)` sem perder a variacao que o teste de carga quer.
+    areaWidth: 0.1 + Math.random() * 199.9,
+    areaHeight: 0.1 + Math.random() * 199.9,
   }),
-  // IDs invalidos de proposito: mede o caminho de erro rapido, nao a IA.
-  "asset-ocr": () => ({ assetId: randomUUID(), filePath: "test.png", mimeType: "image/png" }),
+  // asset-ocr valida `assets.id` no banco antes de qualquer IA e devolve 404 para
+  // uuid inventado: sem um asset real (LOAD_TEST_ASSET_ID) nao ha o que medir.
+  "asset-ocr": () => ({
+    assetId: process.env.LOAD_TEST_ASSET_ID,
+    filePath: process.env.LOAD_TEST_ASSET_PATH || "test.png",
+    mimeType: "image/png",
+  }),
 };
 
+async function login(base, email, password) {
+  // `base` termina em `/functions/v1`; o login mora na raiz do projeto.
+  const raiz = base.replace(/\/functions\/v1$/, "");
+  const res = await fetch(`${raiz}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: process.env.SUPABASE_ANON_KEY ?? "" },
+    body: JSON.stringify({ email, password }),
+  }).catch((e) => e);
+  if (res instanceof Error) {
+    throw new Error(`login em ${raiz} falhou (${res.message}); nada foi enviado.`);
+  }
+  const dados = await res.json().catch(() => ({}));
+  if (!res.ok || !dados.access_token) {
+    throw new Error(`login falhou (${res.status} ${dados.error_description ?? dados.msg ?? ""})`);
+  }
+  return dados.access_token;
+}
+
 async function main() {
+  // Sem alvo configurado nao existe Supabase local no runner da CI: bater em
+  // localhost:54321 so produz "fetch failed" e reprova a main por motivo falso.
+  if (!(process.env.SUPABASE_URL || "").trim()) {
+    console.log("load-test: SUPABASE_URL nao configurada; nada para medir. PULADO (exit 0).");
+    return;
+  }
   const { base, host, local } = resolverBase();
   const permitirProducao = process.env.LOAD_TEST_ALLOW_PROD === "1";
   if (!local && !permitirProducao) {
@@ -202,11 +242,28 @@ async function main() {
     maxErrorRate: fracaoDaEnv("LOAD_TEST_MAX_ERROR_RATE", 0.01),
     maxP95Ms: inteiroDaEnv("LOAD_TEST_MAX_P95_MS", 5000),
   };
-  const token = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.anon";
+  // `mockup-ai` e `asset-ocr` resolvem o usuario pelo Bearer (`auth.getUser()`).
+  // A chave publica nao e um usuario: mandar ela como Bearer da 401 em todas as
+  // requisicoes e o teste reprova por falta de login, nao por carga. Com
+  // SUPABASE_EMAIL/SUPABASE_PASSWORD o script faz login e usa o token do usuario.
+  const token = process.env.SUPABASE_EMAIL
+    ? await login(base, process.env.SUPABASE_EMAIL, process.env.SUPABASE_PASSWORD || "")
+    : (process.env.SUPABASE_ANON_KEY ?? "");
+  if (!token) {
+    console.log(
+      "load-test: sem SUPABASE_EMAIL nem SUPABASE_ANON_KEY; nada para medir. PULADO (exit 0).",
+    );
+    return;
+  }
   const nomes = (process.env.LOAD_TEST_FUNCTIONS || "mockup-ai,asset-ocr")
     .split(",")
     .map((n) => n.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter((n) => {
+      if (n !== "asset-ocr" || process.env.LOAD_TEST_ASSET_ID) return true;
+      console.log("load-test: asset-ocr pulado (defina LOAD_TEST_ASSET_ID com um asset real).");
+      return false;
+    });
 
   const desconhecidas = nomes.filter((n) => !(n in GERADORES));
   if (desconhecidas.length) {

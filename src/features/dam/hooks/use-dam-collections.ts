@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
+import { ErrorLogger } from "@/lib/error-logger";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type DamCollection = Tables<"dam_collections">;
@@ -37,16 +38,26 @@ export function useDamCollections() {
       if (error) throw error;
 
       const rows = data ?? [];
-      const withCounts = await Promise.all(
-        rows.map(async (row) => {
-          const { data: count, error: countError } = await supabase.rpc("count_collection_assets", {
-            _collection_id: row.id,
-          });
-          if (countError) throw countError;
-          return { ...row, assetCount: count ?? 0 };
-        }),
-      );
-      return withCounts;
+      if (rows.length === 0) return [];
+      // Uma RPC por colecao era N+1 e uma falha derrubava a lista inteira: a contagem
+      // saiu do proprio vinculo e a falha vira 0 em vez de tela vazia.
+      const { data: links, error: linksError } = await supabase
+        .from("dam_collection_assets")
+        .select("collection_id")
+        .in(
+          "collection_id",
+          rows.map((row) => row.id),
+        );
+      const counts = new Map<string, number>();
+      if (linksError) {
+        ErrorLogger.error("Failed to count collection assets", linksError);
+      } else {
+        for (const link of links ?? []) {
+          const id = (link as { collection_id: string }).collection_id;
+          counts.set(id, (counts.get(id) ?? 0) + 1);
+        }
+      }
+      return rows.map((row) => ({ ...row, assetCount: counts.get(row.id) ?? 0 }));
     },
   });
 

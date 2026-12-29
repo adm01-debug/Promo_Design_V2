@@ -13,13 +13,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { corsPreflight } from "../_shared/cors.ts";
 import { jsonWith, logWith, requestIdFrom } from "../_shared/request-id.ts";
+import { usuarioDaSessao } from "../_shared/sessao.ts";
 import { parseJsonBody, parseValue, VALIDATION_STATUS } from "../_shared/validation.ts";
 import {
   CreateSchema,
   DecideSchema,
   isCreatePayload,
   isValidToken,
-  parseJwtSub,
+  podeCompartilharRascunho,
   tokenValidationError,
 } from "./lib.ts";
 
@@ -87,13 +88,14 @@ serve(async (req) => {
       return json({ ok: true, requestId });
     }
 
-    // Private create -> requires a valid user JWT (sub = draft owner)
+    // Private create -> sessao valida do dono do rascunho, ainda membro da organizacao
     const create = parseValue(body, CreateSchema, requestId);
     if (!create.ok) return json(create.body, create.status);
-    const authHeader = req.headers.get("Authorization") || "";
-    const jwt = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-    const userId = parseJwtSub(jwt);
+    const userId = await usuarioDaSessao(sb.auth, req.headers.get("Authorization"));
     if (!userId) return json({ error: "Não autorizado", requestId }, 401);
+    if (!(await podeCompartilharRascunho(sb, create.data.mockup_id, userId))) {
+      return json({ error: "Sem permissão", requestId }, 403);
+    }
 
     const { data: created, error: createError } = await sb.rpc("create_approval_token", {
       _mockup_id: create.data.mockup_id,

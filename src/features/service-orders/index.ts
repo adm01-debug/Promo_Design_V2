@@ -4,6 +4,7 @@
  */
 export {
   useServiceOrders,
+  useContadorOsAbertas,
   STATUS_CONFIG,
   STATUS_TRANSITIONS,
   canTransition,
@@ -26,8 +27,15 @@ export type { BatchPdfFilters } from "./lib/ServiceOrderBatchPdf";
 export { generateClientSummaryPdf, clientSlug, STATUS_PDF_RGB } from "./lib/ClientSummaryPdf";
 export type { ClientSummaryClient } from "./lib/ClientSummaryPdf";
 export { getLogoDataUrl } from "./lib/logo-loader";
-export { validateForm, generateOsNumber, TECHNIQUES, serviceOrderSchema } from "./types";
+export {
+  validateForm,
+  generateOsNumber,
+  TECHNIQUES,
+  serviceOrderSchema,
+  EXECUCAO_LABELS,
+} from "./types";
 export type { ServiceOrderData, ValidationErrors } from "./types";
+export type { Execucao } from "./hooks/use-service-orders";
 export {
   ERR_ORDER_EDIT,
   LOCKED_EDIT_STATUSES,

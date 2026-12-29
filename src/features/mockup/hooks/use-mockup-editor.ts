@@ -8,8 +8,9 @@ import {
   type SurfaceType,
 } from "@/features/mockup";
 import { getWarpedPreview, clearWarpCache, applyMeshWarp } from "@/features/mockup";
-import { generateApprovalPdf } from "@/features/mockup";
+import { generateApprovalPdf } from "@/features/mockup/lib/pdf-export";
 import { toast } from "sonner";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { useMockupDrafts } from "@/features/mockup";
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";
 import {
@@ -95,6 +96,7 @@ interface UseMockupEditorOptions {
 }
 
 export function useMockupEditor(options: UseMockupEditorOptions) {
+  const registrarSaida = useRegistrarSaida();
   const {
     selectedProduct,
     selectedArea,
@@ -369,9 +371,33 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     setIsResizing(false);
   };
 
+  /** Mesmos movimentos do mouse, pelo teclado: setas movem, +/- escalam. */
+  const handleLogoKeyDown = (e: React.KeyboardEvent) => {
+    const passo = e.shiftKey ? 10 : 2;
+    const escala = e.shiftKey ? 0.1 : 0.02;
+    const alvo: Record<string, Partial<Placement>> = {
+      ArrowLeft: { x: placement.x - passo },
+      ArrowRight: { x: placement.x + passo },
+      ArrowUp: { y: placement.y - passo },
+      ArrowDown: { y: placement.y + passo },
+      "+": { scale: Math.min(2, placement.scale + escala) },
+      "-": { scale: Math.max(0.1, placement.scale - escala) },
+    };
+    const mudanca = alvo[e.key];
+    if (!mudanca) return;
+    // Impeça que o atalho global de nudge aplique o mesmo movimento duas vezes.
+    e.preventDefault();
+    e.stopPropagation();
+    const novo = { ...placement, ...mudanca };
+    setPlacement(novo);
+    pushHistory(novo, logoPreview);
+  };
+
   const handleExportImage = useCallback(
     async (format: ExportFormat = "png") => {
       if (!selectedProduct || !selectedProductImage) return;
+      if (!(await registrarSaida({ tipo: "mockup", detalhe: `${selectedProduct.sku} ${format}` })))
+        return;
       setIsExporting(true);
       try {
         const productImg = await loadImageWithFallback(selectedProductImage);
@@ -450,6 +476,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
       logoOpacity,
       shadowEnabled,
       shadowIntensity,
+      registrarSaida,
     ],
   );
 
@@ -458,8 +485,9 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     [handleExportImage, exportFormat],
   );
 
-  const handleExportPdf = () => {
+  const handleExportPdf = async () => {
     if (!selectedProduct || !selectedArea) return;
+    if (!(await registrarSaida({ tipo: "mockup", detalhe: `${selectedProduct.sku} pdf` }))) return;
     const pdf = generateApprovalPdf({
       productName: selectedProduct.name,
       technique: selectedProduct.engraving_type || "N/A",
@@ -568,14 +596,65 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     ],
   );
 
+  // Autosave so grava quando algo mudou de fato: sem isso o editor regravava o
+  // estado inteiro (logo em base64 incluido) a cada 30 s, mesmo parado, e cada
+  // gravacao ainda invalidava a lista inteira de rascunhos.
+  const ultimoSalvoRef = useRef<string | null>(null);
+
   useEffect(() => {
     if (!selectedProduct && !logoPreview) return;
     const interval = setInterval(() => {
+      const estadoAtual = JSON.stringify({
+        placement,
+        logoPreview,
+        logoColors,
+        step,
+        zoom,
+        showGrid,
+        showRulers,
+        showGuides,
+        lockAspect,
+        showLogo,
+        surfaceType,
+        selectedTemplate,
+        blendMode,
+        logoOpacity,
+        shadowEnabled,
+        shadowIntensity,
+        productId: selectedProduct?.id ?? null,
+        areaId: selectedArea?.id ?? null,
+        variantId: selectedVariant?.id ?? null,
+        imagem: selectedProductImage ?? null,
+      });
+      if (estadoAtual === ultimoSalvoRef.current) return;
+      ultimoSalvoRef.current = estadoAtual;
       autoSaveRef.current = true;
       handleSaveDraft(true);
     }, 30_000);
     return () => clearInterval(interval);
-  }, [handleSaveDraft, selectedProduct, logoPreview]);
+  }, [
+    handleSaveDraft,
+    selectedProduct,
+    logoPreview,
+    placement,
+    logoColors,
+    step,
+    zoom,
+    showGrid,
+    showRulers,
+    showGuides,
+    lockAspect,
+    showLogo,
+    surfaceType,
+    selectedTemplate,
+    blendMode,
+    logoOpacity,
+    shadowEnabled,
+    shadowIntensity,
+    selectedArea,
+    selectedVariant,
+    selectedProductImage,
+  ]);
 
   const draftRestoredRef = useRef(false);
   const restoreDraft = useCallback(
@@ -655,6 +734,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     handleLogoMouseDown,
     handleMouseMove,
     handleMouseUp,
+    handleLogoKeyDown,
     handleDrop,
     handleExportPdf,
     handleExportPng,

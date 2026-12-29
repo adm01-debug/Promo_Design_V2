@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
-import type { Tables } from "@/integrations/supabase/types";
+import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 
 export interface CatalogProduct {
   id: string;
@@ -161,18 +161,18 @@ export function useCatalog(params: CatalogQueryParams = {}) {
       categoryId?: string | null;
       active?: boolean;
     }) => {
-      const { error } = await supabase
-        .from("catalog_products")
-        .update({
-          name: p.name,
-          sku: p.sku || null,
-          material: p.material || null,
-          colors: p.colors || null,
-          image_url: p.imageUrl || null,
-          category_id: p.categoryId || null,
-          active: p.active ?? true,
-        })
-        .eq("id", p.id);
+      // `active` so vai no update quando a acao e de ativar/desativar; senao
+      // editar o nome reativava em silencio um produto desativado.
+      const patch: TablesUpdate<"catalog_products"> = {
+        name: p.name,
+        sku: p.sku || null,
+        material: p.material || null,
+        colors: p.colors || null,
+        image_url: p.imageUrl || null,
+        category_id: p.categoryId || null,
+      };
+      if (typeof p.active === "boolean") patch.active = p.active;
+      const { error } = await supabase.from("catalog_products").update(patch).eq("id", p.id);
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["catalog-products"] }),

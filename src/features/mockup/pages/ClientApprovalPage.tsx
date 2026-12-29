@@ -456,9 +456,11 @@ const ClientApprovalPage = () => {
           }}
           title={confirmar === "approved" ? "Confirmar aprovação?" : "Confirmar rejeição?"}
           description={
-            confirmar === "rejected" && !note.trim()
-              ? "Você não escreveu o que precisa mudar. Depois de enviar, a resposta não pode ser alterada."
-              : "Depois de enviar, a resposta não pode ser alterada."
+            confirmar === "rejected"
+              ? note.trim()
+                ? "Essa resposta é definitiva: o link não poderá ser usado de novo."
+                : "Você não escreveu o que precisa mudar. Depois de enviar, esta resposta é definitiva e o link não poderá ser usado de novo."
+              : "Essa resposta é definitiva: o mockup será marcado como aprovado e o link não poderá ser usado de novo."
           }
           confirmLabel={confirmar === "approved" ? "Aprovar" : "Rejeitar"}
           variant={confirmar === "approved" ? "success" : "destructive"}

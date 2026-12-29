@@ -215,7 +215,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -296,8 +296,25 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run test:load
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          # `secrets.SUPABASE_URL`/`SUPABASE_ANON_KEY` nunca existiram no repo: o
+          # job caia para localhost:54321, onde nao ha Supabase, e reprovava a main
+          # com 100% de erro de transporte. Usa os secrets que existem e, sem eles,
+          # sai verde sem inventar alvo.
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # As funcoes resolvem o usuario pelo Bearer: sem login a chave publica
+          # volta 401 em 100% das requisicoes e o teste reprova por falta de
+          # sessao. Usa o mesmo usuario dos testes E2E.
+          SUPABASE_EMAIL: ${{ secrets.E2E_EMAIL }}
+          SUPABASE_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+          # O host do projeto e producao: o script se recusa a mirar ali sem esta
+          # flag, que aqui e a autorizacao explicita do dono para o teste pos-merge.
+          LOAD_TEST_ALLOW_PROD: "1"
+          # `mockup-ai` chama IA paga por requisicao: 50x500 no padrao seriam ~500
+          # chamadas reais a cada push na main. Aqui o objetivo e provar o caminho
+          # ponta a ponta (auth, gateway, funcao viva), nao achar o ponto de ruptura.
+          LOAD_TEST_CONCURRENCY: "5"
+          LOAD_TEST_TOTAL: "10"
 
   e2e:
     name: E2E (Playwright)

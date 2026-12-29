@@ -50,9 +50,11 @@ const telas = [
   "src/features/organization/components/BrandRecommendationPanel.tsx",
   "src/features/organization/components/EndpointTelemetryPanel.tsx",
   "src/features/organization/components/MaintenanceDurationPanel.tsx",
+  "src/features/organization/components/MaintenanceFailuresPanel.tsx",
   "src/features/organization/components/RemixOriginPanel.tsx",
   "src/features/organization/pages/OrganizationPage.tsx",
   "src/features/service-orders/pages/ServiceOrderList.tsx",
+  "src/pages/Settings.tsx",
   "src/features/video/pages/CharacterStudio.tsx",
   "src/features/video/pages/VideoHistory.tsx",
 ];
@@ -70,7 +72,8 @@ describe("telas da tarefa 211 — sem exportar lista e sem apagar registro", () 
     for (const exportador of exportadores) {
       expect(fonte, `${arquivo} importa ${exportador}`).not.toContain(exportador);
     }
-    expect(fonte, `${arquivo} baixa CSV`).not.toMatch(/\bdownloadCsv\s*\(/);
+    expect(fonte, `${arquivo} baixa CSV`).not.toMatch(/\bdownloadCsv\s*\(|text\/csv/);
+    expect(fonte, `${arquivo} baixa arquivo de dados`).not.toMatch(/type: "application\/json"/);
     // O item "Exportar filtros (JSON)" saía do menu de filtros salvos.
     expect(fonte, `${arquivo} exporta filtros salvos`).not.toMatch(/Exportar filtros/i);
   });

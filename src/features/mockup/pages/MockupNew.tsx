@@ -222,6 +222,7 @@ const MockupNew = () => {
                 handleLogoMouseDown={editor.handleLogoMouseDown}
                 handleMouseMove={editor.handleMouseMove}
                 handleMouseUp={editor.handleMouseUp}
+                handleLogoKeyDown={editor.handleLogoKeyDown}
                 handleDrop={editor.handleDrop}
                 setIsResizing={editor.setIsResizing}
                 fileInputRef={editor.fileInputRef}

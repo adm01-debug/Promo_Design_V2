@@ -1,7 +1,7 @@
 /** Unit tests for the brand-share edge logic. */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
-import { CreateSchema, isValidToken, parseJwtSub, tokenValidationError } from "./lib.ts";
+import { CreateSchema, isValidToken, tokenValidationError } from "./lib.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
 
 Deno.test("isValidToken accepts a 48-char lowercase hex token", () => {
@@ -62,18 +62,6 @@ Deno.test("CreateSchema rejects bad payloads", () => {
     valid_days: 0,
   });
   assertEquals(daysZero.success, false);
-});
-
-Deno.test("parseJwtSub extracts sub from a signed fake JWT", () => {
-  const b64 = (s: string) => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const jwt = `${b64("{}")}.${b64(JSON.stringify({ sub: "user-123" }))}.sig`;
-  assertEquals(parseJwtSub(jwt), "user-123");
-});
-
-Deno.test("parseJwtSub returns null on garbage", () => {
-  assertEquals(parseJwtSub(""), null);
-  assertEquals(parseJwtSub("a.b.c"), null);
-  assertEquals(parseJwtSub("eyJ9.eyJzdWIiOiJ1c2VyIn0.sig"), "user");
 });
 
 // --- contrato de erro de validacao (envelope unico) ---

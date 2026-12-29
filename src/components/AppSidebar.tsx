@@ -1,7 +1,10 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useServiceOrders } from "@/features/service-orders";
+// Import direto do modulo: o barrel `service-orders` reexporta os geradores de PDF
+// (jspdf + jspdf-autotable estaticos) e arrastava ~800 kB para o pacote inicial do menu.
+import { useContadorOsAbertas } from "@/features/service-orders/hooks/use-service-orders";
 import { motion, AnimatePresence } from "framer-motion";
 
 import {
@@ -17,6 +20,7 @@ import {
   Building2,
   ScrollText,
   Webhook,
+  Archive,
 } from "lucide-react";
 import { modules } from "./nav-items";
 import { tecla } from "@/lib/tecla-atalho";
@@ -77,6 +81,7 @@ interface AppSidebarProps {
 
 const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: AppSidebarProps) => {
   const { user, signOut } = useAuth();
+  const { can } = useOrganizations();
   const location = useLocation();
 
   const [collapsedLocal, setCollapsedState] = useState(() => (naGaveta ? false : lerRecolhido()));
@@ -112,14 +117,9 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
     return () => window.clearTimeout(t);
   }, [location.pathname, expandedModule, collapsed]);
 
-  // Badge counts (sobre o conjunto completo de ordens, não só a 1ª página)
-  const { orders } = useServiceOrders({ fetchAll: true });
-  const badgeCounts = useMemo(() => {
-    const abertas = orders.filter(
-      (o) => o.status === "aberta" || o.status === "em_producao",
-    ).length;
-    return { mockup: abertas };
-  }, [orders]);
+  // Badge counts (contados no banco: nao baixa a tabela so para somar)
+  const osAbertas = useContadorOsAbertas();
+  const badgeCounts = useMemo(() => ({ mockup: osAbertas }), [osAbertas]);
 
   const userInitials = useMemo(() => {
     const email = user?.email ?? "";
@@ -416,6 +416,23 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
           <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!collapsed && <span className="text-sm">Organização</span>}
         </NavLink>
+
+        {can(["owner", "admin"]) && (
+          <NavLink
+            end
+            to="/organization/archived"
+            aria-label="Arquivados"
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
+              )
+            }
+          >
+            <Archive className="w-4 h-4 shrink-0" aria-hidden="true" />
+            {!collapsed && <span className="text-sm">Arquivados</span>}
+          </NavLink>
+        )}
 
         <NavLink
           end

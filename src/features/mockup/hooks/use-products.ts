@@ -467,8 +467,11 @@ async function fallbackToMain(opts: {
       .order("name")
       .range(page * pageSize, (page + 1) * pageSize - 1);
 
-    if (search) {
-      q = q.or(`name.ilike.%${search}%,sku.ilike.%${search}%`);
+    // Virgula e parenteses fecham o `or()` do PostgREST e o erro caia no catch,
+    // devolvendo catalogo vazio em silencio.
+    const term = search.replace(/[%(),]/g, "").trim();
+    if (term) {
+      q = q.or(`name.ilike.%${term}%,sku.ilike.%${term}%`);
     }
     if (onlyWithImages) {
       q = q.not("image_url", "is", null);

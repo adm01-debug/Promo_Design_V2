@@ -59,7 +59,6 @@ export function useClientContacts(clientId: string | null, organizationId: strin
       if (!user || !clientId || !organizationId) {
         throw new Error("Selecione uma organização e um cliente");
       }
-      if (input.is_primary) await clearOtherPrimaries(null);
       const { data, error } = await supabase
         .from("client_contacts")
         .insert({
@@ -74,6 +73,9 @@ export function useClientContacts(clientId: string | null, organizationId: strin
         .select()
         .single();
       if (error) throw error;
+      // Desmarca o anterior so depois de gravar o novo: se o insert falhar,
+      // o cliente continua com o contato principal que ja tinha.
+      if (input.is_primary) await clearOtherPrimaries(data.id);
       return data as ClientContact;
     },
     onSuccess: invalidate,
@@ -81,7 +83,6 @@ export function useClientContacts(clientId: string | null, organizationId: strin
 
   const updateContact = useMutation({
     mutationFn: async ({ id, patch }: { id: string; patch: ClientContactInput }) => {
-      if (patch.is_primary) await clearOtherPrimaries(id);
       const { error } = await supabase
         .from("client_contacts")
         .update({
@@ -93,6 +94,7 @@ export function useClientContacts(clientId: string | null, organizationId: strin
         })
         .eq("id", id);
       if (error) throw error;
+      if (patch.is_primary) await clearOtherPrimaries(id);
     },
     onSuccess: invalidate,
   });

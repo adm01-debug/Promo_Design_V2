@@ -20,6 +20,7 @@ import { formatDistanceToNow } from "date-fns";
 import { formatBytes } from "@/lib/format";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { AssetThumbnail } from "./AssetThumbnail";
 import { getAssetSignedUrl, useLatestAssetVersion, type Asset } from "../hooks/use-assets";
 import type { Client } from "@/features/clients/hooks/use-clients";
@@ -48,6 +49,7 @@ function PanelBody({
   onApplyTag,
   sortLabel,
 }: QuickPreviewPanelProps) {
+  const registrarSaida = useRegistrarSaida();
   const [url, setUrl] = useState<string | null>(null);
   const [urlLoading, setUrlLoading] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
@@ -103,6 +105,10 @@ function PanelBody({
 
   const handleCopy = async () => {
     if (!url) return;
+    if (
+      !(await registrarSaida({ tipo: "link_do_arquivo", registro: asset.id, detalhe: asset.name }))
+    )
+      return;
     try {
       await navigator.clipboard.writeText(url);
       toast.success("Link copiado", { description: "URL temporária válida por 1 hora." });
@@ -111,8 +117,12 @@ function PanelBody({
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!url) return;
+    if (
+      !(await registrarSaida({ tipo: "arquivo_original", registro: asset.id, detalhe: asset.name }))
+    )
+      return;
     const a = document.createElement("a");
     a.href = url;
     a.download = asset.name;

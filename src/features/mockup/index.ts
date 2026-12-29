@@ -14,8 +14,9 @@ export {
   useCategories,
   getProductImageUrl,
 } from "./hooks/use-products";
-export { generateApprovalPdf } from "./lib/pdf-export";
-export { generateFinalArtPdf } from "../service-orders/lib/ServiceOrderPdf";
+// PDFs NAO saem por aqui: jspdf/jspdf-autotable sao estaticos e o barrel e importado
+// por telas sempre carregadas (Dashboard via useMockupDrafts). Importe de ./lib/pdf-export
+// ou de ../service-orders/lib/ServiceOrderPdf.
 export {
   loadImageWithFallback,
   cmToPx,

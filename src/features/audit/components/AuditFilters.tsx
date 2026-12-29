@@ -19,7 +19,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { AuditAction } from "../hooks/use-audit-log";
+import { AUDIT_ACTIONS, type AuditAction } from "../hooks/use-audit-log";
 import { cn } from "@/lib/utils";
 import { FilterChip } from "@/components/FilterChip";
 import { actionLabel, tableLabel } from "../lib/audit-labels";
@@ -49,7 +49,7 @@ interface Props {
   members: MemberOpt[];
 }
 
-const ALL_ACTIONS: AuditAction[] = ["INSERT", "UPDATE", "DELETE"];
+const ALL_ACTIONS: readonly AuditAction[] = AUDIT_ACTIONS;
 const SENTINEL_ALL = "__all__";
 
 export function AuditFilters({ state, onChange, tables, members }: Props) {

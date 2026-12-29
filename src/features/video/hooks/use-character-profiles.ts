@@ -160,7 +160,7 @@ export function useCharacterProfiles() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["character-profiles", currentOrgId] });
     },
-    onError: (err) => toast.error(mensagemErro(err, "excluir o personagem")),
+    onError: (err) => toast.error(mensagemErro(err, "arquivar o personagem")),
   });
 
   const toggleFavorite = useMutation({

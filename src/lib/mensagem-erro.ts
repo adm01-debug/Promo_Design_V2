@@ -30,6 +30,9 @@ export function mensagemErro(erro: unknown, acao: string): string {
       return "Você não tem permissão para " + acao + ".";
     }
     if (code === "23505") {
+      if (erro.message.includes("uq_service_orders_item_do_pedido")) {
+        return "Este item do pedido já tem outra O.S. ativa. Cancele a outra antes.";
+      }
       return "Já existe um registro com esses dados.";
     }
   }

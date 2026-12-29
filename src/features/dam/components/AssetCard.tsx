@@ -15,6 +15,8 @@ interface AssetCardProps {
   isQuickActive?: boolean;
   onRestore?: (asset: Asset) => void;
   badgeClassName?: string;
+  /** Mostra o texto OCR extraido no card (usado na lista/busca). */
+  showOcr?: boolean;
 }
 
 export function AssetCard({
@@ -25,7 +27,12 @@ export function AssetCard({
   isQuickActive,
   onRestore,
   badgeClassName,
+  showOcr,
 }: AssetCardProps) {
+  // A grade ja baixa `ocr_text` (preciso para diagnosticar busca); mostrar o trecho
+  // em todo card gastava espaco a toa, entao so aparece quando pedido ou na busca.
+  const showOcrSnippet =
+    (showOcr && (asset.ocr_text ?? "").trim().length > 0) || Boolean(asset.ocr_match);
   return (
     <Card
       role={onClick ? "button" : undefined}
@@ -106,6 +113,12 @@ export function AssetCard({
         <div className="font-medium text-sm truncate" title={asset.name}>
           {asset.name}
         </div>
+        {showOcrSnippet && (
+          <p className="text-caption text-muted-foreground line-clamp-2">
+            <ScanText className="w-3 h-3 inline shrink-0 mr-1" aria-hidden />
+            {asset.ocr_text}
+          </p>
+        )}
         {asset.tags.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {asset.tags.slice(0, 3).map((t) => (

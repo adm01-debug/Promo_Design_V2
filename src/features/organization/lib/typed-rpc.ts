@@ -10,4 +10,5 @@ export type TypedRpc = <T>(
   args: Record<string, unknown>,
 ) => Promise<{ data: T | null; error: { message: string } | null }>;
 
-export const typedRpc = supabase.rpc as unknown as TypedRpc;
+// `supabase.rpc` usa `this`: guardado solto numa constante, falha em toda chamada.
+export const typedRpc = ((fn: never, args: never) => supabase.rpc(fn, args)) as unknown as TypedRpc;

@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import "./index.css";
 import * as Sentry from "@sentry/react";
 import { installGlobalErrorHandlers } from "./lib/global-error-handlers";
@@ -31,6 +32,10 @@ if (!rootEl) throw new Error("Elemento #root ausente no index.html");
 
 createRoot(rootEl).render(
   <React.StrictMode>
-    <App />
+    {/* Fora de <App/>: se um provedor de tema ou sessao quebrar, a pessoa ve
+        a tela de erro em vez de uma pagina em branco. */}
+    <RouteErrorBoundary>
+      <App />
+    </RouteErrorBoundary>
   </React.StrictMode>,
 );

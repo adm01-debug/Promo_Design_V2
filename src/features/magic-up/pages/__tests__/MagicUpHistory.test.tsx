@@ -107,6 +107,11 @@ function getCounter() {
   return screen.getByText(/^\d+ de \d+$/);
 }
 
+// A pagina consome a organizacao pelo contexto; nos testes basta o id.
+vi.mock("@/hooks/use-organization", () => ({
+  useOrganizations: () => ({ currentOrgId: "org-teste" }),
+}));
+
 // ---- Tests ----------------------------------------------------------------
 
 describe("MagicUpHistory — URL ↔ state sync", () => {

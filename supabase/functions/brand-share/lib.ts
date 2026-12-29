@@ -38,14 +38,4 @@ export function tokenValidationError(requestId: string): ContractErrorBody {
   return contractError(VALIDATION_FAILED, "Link inválido", fields, requestId);
 }
 
-export function parseJwtSub(jwt: string): string | null {
-  try {
-    const payload = JSON.parse(atob(jwt.split(".")[1] ?? ""));
-    if (payload?.sub && typeof payload.sub === "string") return payload.sub;
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 export type BrandShareStatus = "active" | "revoked" | "expired";

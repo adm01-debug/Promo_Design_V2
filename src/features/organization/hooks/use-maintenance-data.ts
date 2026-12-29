@@ -1,21 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 import { invokeMaintenance } from "@/features/organization/lib/invoke-maintenance";
-import { mensagemErro } from "@/lib/mensagem-erro";
 
 export interface MaintenanceStats {
   audit_log_total: number;
   audit_log_older_180d: number;
   notifications_read_older_90d: number;
   status_audit_older_365d: number;
-}
-
-export interface CleanupResult {
-  audit_log_deleted: number;
-  notifications_deleted: number;
-  status_audit_deleted: number;
-  duration_ms?: number;
-  executed_at: string;
 }
 
 export interface MaintenanceRun {
@@ -50,8 +40,6 @@ export function sumPending(stats: PendingStats | undefined): number {
 }
 
 export function useMaintenanceData() {
-  const qc = useQueryClient();
-
   const statsQuery = useQuery({
     queryKey: ["maintenance-stats"],
     staleTime: 60_000,
@@ -68,24 +56,6 @@ export function useMaintenanceData() {
       }),
   });
 
-  const cleanupMutation = useMutation({
-    mutationFn: () => invokeMaintenance<{ ok: true; result: CleanupResult }>({ action: "cleanup" }),
-    onSuccess: (data) => {
-      const r = data.result;
-      const total =
-        (r.audit_log_deleted ?? 0) + (r.notifications_deleted ?? 0) + (r.status_audit_deleted ?? 0);
-      toast.success(
-        total > 0
-          ? `Limpeza concluída: ${total} registros removidos${r.duration_ms ? ` em ${r.duration_ms}ms` : ""}`
-          : "Limpeza executada — nenhum registro elegível",
-      );
-      qc.invalidateQueries({ queryKey: ["maintenance-stats"] });
-      qc.invalidateQueries({ queryKey: ["maintenance-history"] });
-      qc.invalidateQueries({ queryKey: ["maintenance-table-sizes"] });
-    },
-    onError: (err) => toast.error(mensagemErro(err, "limpar os dados antigos")),
-  });
-
   const stats = statsQuery.data?.stats;
   const history = historyQuery.data?.history ?? [];
   const totalPending = sumPending(stats);
@@ -99,7 +69,6 @@ export function useMaintenanceData() {
     stats,
     history,
     totalPending,
-    cleanupMutation,
     refetchAll,
     isFetchingAny: statsQuery.isFetching || historyQuery.isFetching,
     isStatsLoading: statsQuery.isLoading,

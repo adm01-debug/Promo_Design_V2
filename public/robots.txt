@@ -1,4 +1,4 @@
-Sitemap: https://render-canvas-dreams.lovable.app/sitemap.xml
+Sitemap: https://promo-design-v2.vercel.app/sitemap.xml
 
 User-agent: Googlebot
 Allow: /

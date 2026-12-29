@@ -28,8 +28,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (!cancelled) setAal(data?.currentLevel ?? "aal1");
+      try {
+        const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (!cancelled) setAal(data?.currentLevel ?? "aal1");
+      } catch {
+        // Token fora do formato JWT (o SDK lança AuthInvalidJwtError em vez de
+        // devolver erro): sem nível legível, segue como AAL1. Sem isto o
+        // ProtectedRoute esperava o nível para sempre e a tela ficava carregando.
+        if (!cancelled) setAal("aal1");
+      }
     })();
     return () => {
       cancelled = true;

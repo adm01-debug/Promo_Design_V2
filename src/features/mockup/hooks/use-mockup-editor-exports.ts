@@ -7,8 +7,9 @@ import {
   renderMultiViewCanvas,
   type ExportOptions,
 } from "../lib/export-service";
-import { generateFinalArtPdf as generateArtPdf } from "@/features/mockup";
+import { generateFinalArtPdf as generateArtPdf } from "@/features/service-orders/lib/ServiceOrderPdf";
 import { ErrorLogger } from "@/lib/error-logger";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import type { Placement } from "./use-mockup-editor-state";
 import type { SurfaceType } from "@/features/mockup";
 
@@ -63,6 +64,7 @@ export interface UseMockupEditorExportsOptions {
  * PNG/JPEG/WebP, PDF de aprovação, Arte Final e envio para Ordem de Serviço.
  */
 export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
+  const registrarSaida = useRegistrarSaida();
   const [isExporting, setIsExporting] = useState(false);
 
   const {
@@ -95,6 +97,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
 
   const handleExportImage = useCallback(
     async (format: ExportFormat = "png") => {
+      if (!(await registrarSaida({ tipo: "mockup", detalhe: `${productSku} ${format}` }))) return;
       setIsExporting(true);
       const exportToast = toast.loading(`Iniciando exportação ${format.toUpperCase()}...`);
       try {
@@ -154,6 +157,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
       approvedViews,
       views,
       watermarkConfig,
+      registrarSaida,
     ],
   );
 
@@ -163,6 +167,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
   );
 
   const handleExportPdf = useCallback(async () => {
+    if (!(await registrarSaida({ tipo: "mockup", detalhe: `${productSku} pdf` }))) return;
     setIsExporting(true);
     const pdfToast = toast.loading("Gerando PDF de Aprovação…");
     try {
@@ -221,9 +226,11 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
     logoColors,
     areaName,
     technique,
+    registrarSaida,
   ]);
 
-  const handleExportArt = useCallback(() => {
+  const handleExportArt = useCallback(async () => {
+    if (!(await registrarSaida({ tipo: "arte_final", detalhe: `mockup ${productSku}` }))) return;
     const pdf = generateArtPdf({
       osNumber: `ART-${productSku || "NEW"}`,
       date: new Date().toLocaleDateString("pt-BR"),
@@ -255,6 +262,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
       qtdLiberada: "",
       fazParteKit: false,
       gravacaoDetalhe: "",
+      execucao: "",
     });
     pdf.save(`arte-final-${productSku || "export"}.pdf`);
     toast.success("Arte Final exportada!");
@@ -268,6 +276,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
     logoColors,
     logoFile,
     logoPreview,
+    registrarSaida,
   ]);
 
   const handleOpenServiceOrder = useCallback(async () => {

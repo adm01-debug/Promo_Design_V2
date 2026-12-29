@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { Bell, CheckCheck, Trash2, ClipboardList, ArrowRight, ShieldAlert } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNotifications, type Notification } from "@/hooks/use-notifications";
-import { STATUS_CONFIG, type OsStatus } from "@/features/service-orders";
+// Direto do modulo: o barrel reexporta geradores de PDF (jspdf) e os leva ao pacote inicial.
+import { STATUS_CONFIG } from "@/features/service-orders/hooks/use-service-orders";
+import type { OsStatus } from "@/features/service-orders/hooks/use-service-orders";
 import { supabase } from "@/integrations/supabase/client";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";

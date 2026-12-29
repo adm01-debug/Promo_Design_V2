@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import type { Tables } from "@/integrations/supabase/types";
 import { toast } from "sonner";
 
@@ -31,6 +32,7 @@ function rowToItem(row: Tables<"magicup_history">): MagicUpHistoryItem {
 
 export function useMagicUpHistory() {
   const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
   const queryClient = useQueryClient();
 
   const {
@@ -57,8 +59,12 @@ export function useMagicUpHistory() {
   const addMutation = useMutation({
     mutationFn: async (entry: Omit<MagicUpHistoryItem, "id" | "createdAt" | "favorite">) => {
       if (!user) throw new Error("Sessao ausente");
+      // Sem organization_id o trigger de padroes nao dispara e favoritar nao
+      // alimenta a IA: o insert e aceito e a gravacao fica sem efeito.
+      if (!currentOrgId) throw new Error("Nenhuma organizacao ativa");
       const { error } = await supabase.from("magicup_history").insert({
         user_id: user.id,
+        organization_id: currentOrgId,
         prompt: entry.prompt,
         image_url: entry.imageUrl,
         product_name: entry.productName || null,
@@ -71,17 +77,14 @@ export function useMagicUpHistory() {
   });
 
   const toggleFavMutation = useMutation({
-    mutationFn: async (id: string) => {
-      const current = queryClient.getQueryData<MagicUpHistoryItem[]>(["magicup-history", user?.id]);
-      const item = current?.find((i) => i.id === id);
-      if (!item) return;
-      const { error } = await supabase
-        .from("magicup_history")
-        .update({ favorite: !item.favorite })
-        .eq("id", id);
+    // `variables` traz o valor que o usuario queria gravar, capturado no clique:
+    // ler do cache aqui devolvia o valor ja invertido pelo onMutate e a estrela
+    // voltava ao estado original depois do refetch.
+    mutationFn: async ({ id, favorite }: { id: string; favorite: boolean }) => {
+      const { error } = await supabase.from("magicup_history").update({ favorite }).eq("id", id);
       if (error) throw error;
     },
-    onMutate: async (id: string) => {
+    onMutate: async ({ id }: { id: string; favorite: boolean }) => {
       const queryKey = ["magicup-history", user?.id] as const;
       await queryClient.cancelQueries({ queryKey });
       const previous = queryClient.getQueryData<MagicUpHistoryItem[]>(queryKey);
@@ -106,9 +109,9 @@ export function useMagicUpHistory() {
     },
     onSuccess: () => {
       invalidate();
-      toast.success("Imagem excluída");
+      toast.success("Imagem arquivada");
     },
-    onError: () => toast.error("Não foi possível excluir a imagem. Tente novamente."),
+    onError: () => toast.error("Não foi possível arquivar a imagem. Tente novamente."),
   });
 
   const addGeneration = useCallback(
@@ -120,9 +123,13 @@ export function useMagicUpHistory() {
 
   const toggleFavorite = useCallback(
     (id: string) => {
-      toggleFavMutation.mutate(id);
+      const item = queryClient
+        .getQueryData<MagicUpHistoryItem[]>(["magicup-history", user?.id])
+        ?.find((i) => i.id === id);
+      if (!item) return;
+      toggleFavMutation.mutate({ id, favorite: !item.favorite });
     },
-    [toggleFavMutation],
+    [toggleFavMutation, queryClient, user?.id],
   );
 
   const deleteItem = useCallback(

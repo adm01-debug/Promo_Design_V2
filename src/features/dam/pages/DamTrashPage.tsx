@@ -35,14 +35,16 @@ export default function DamTrashPage() {
   const [detail, setDetail] = useState<Asset | null>(null);
   const debouncedSearch = useDebounce(search, 300);
 
-  const { assets, total, totalPages, isLoading, isFetching, isError, refetch, restoreMany } =
-    useAssets(currentOrgId || "", {
+  const { assets, total, totalPages, isLoading, isError, refetch, restoreMany } = useAssets(
+    currentOrgId || "",
+    {
       archivedOnly: true,
       includeArchived: true,
       search: debouncedSearch.trim() || undefined,
       page,
       pageSize: PAGE_SIZE,
-    });
+    },
+  );
 
   if (!currentOrgId)
     return (
@@ -111,7 +113,7 @@ export default function DamTrashPage() {
         />
       </div>
 
-      {isLoading && !isFetching ? (
+      {isLoading ? (
         <div
           className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"
           role="status"
