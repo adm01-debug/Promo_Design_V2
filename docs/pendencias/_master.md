@@ -499,3 +499,24 @@ um registro de chaves proprio (`supabase/promo-tarefas/modelo_chaves_mestras.sql
 
 **Regra que fica:** nenhuma funcionalidade nova pode depender do Bitrix24. Se algo novo precisar
 de identificador cruzado entre sistemas, usa o E039.
+
+## Codigo que parece orfao mas e proibicao (2026-12-30)
+
+Levantamento de exports sem consumidor na `main`: **um** resultado,
+`src/features/audit/hooks/use-audit-export.ts`. Parecia trabalho pela metade — o
+hook exporta a auditoria em CSV, tem `fetchAuditExport`, `buildAuditCsv` e
+`downloadCsv` prontos, e nenhum botao o chama.
+
+**Nao e trabalho pela metade. E proibicao testada.** A tarefa 211 (PM-E144)
+tirou o "exportar lista" das telas de dado de cliente e o teste
+`src/features/__tests__/exportar-excluir-telas.test.ts:61-65` lista
+`use-audit-export` entre os **exportadores proibidos** e reprova qualquer tela que
+o importe, baixe CSV ou ofereca "Exportar filtros". Plugar o botao numa tela da
+lista `telas` (que inclui `AuditLogPage.tsx`) quebra a CI de proposito.
+
+Tentei plugar o botao em 30/12 e o teste barrou; a tentativa foi revertida sem
+deixar branch. Se o produto quiser exportar auditoria de volta, quem muda e o
+teste **e** a decisao de dado — nao a tela.
+
+Mesma leitura para `DamLibraryPage.tsx`, `ServiceOrderList.tsx` e
+`ClientsPage.tsx`: a ausencia de exportar ali e decisao registrada, nao esquecimento.
