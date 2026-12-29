@@ -178,13 +178,20 @@ export async function stressTest(functionName, payloadGenerator, opcoes) {
   return resumo;
 }
 
-const GERADORES = {
+// Exportado para o teste conferir cada payload contra o schema de producao:
+// foi um payload inventado aqui (`Math.random() * 100` chegando a 0.0x) que
+// reprovou a main com 422 da mockup-ai em 29/12.
+export const GERADORES = {
   "mockup-ai": () => ({
     action: "suggest-placement",
     productName: "Stress Test Product",
     templateId: "custom",
-    areaWidth: Math.random() * 100,
-    areaHeight: Math.random() * 100,
+    // O schema de producao (`mockup-ai/lib.ts`) exige `min(0.1)`: `Math.random() * 100`
+    // devolve 0.0x em ~0.1% das vezes e o 422 resultante reprovava a main por um
+    // payload que o teste inventou. 0.1 + sorteio em [0, 199.9] fica dentro de
+    // `min(0.1).max(200)` sem perder a variacao que o teste de carga quer.
+    areaWidth: 0.1 + Math.random() * 199.9,
+    areaHeight: 0.1 + Math.random() * 199.9,
   }),
   // asset-ocr valida `assets.id` no banco antes de qualquer IA e devolve 404 para
   // uuid inventado: sem um asset real (LOAD_TEST_ASSET_ID) nao ha o que medir.
