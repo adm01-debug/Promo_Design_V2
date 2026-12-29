@@ -464,3 +464,38 @@ do Bitrix, IA no DeepSeek).
 - **PRs abertas:** #364 (smoke do host publico no deploy + esta varredura). **Issues abertas:** #264
   (rotacao da `service_role`). A #233 foi fechada em 22/12: os secrets de IA existem no projeto. A #360
   tambem foi fechada (o diagnostico estava errado; o host responde — ver a secao de 22/12 acima).
+
+## Bitrix24 — estado final do mapeamento (2026-12-30)
+
+Varredura `grep -ril bitrix` sobre a `main` (`12c3ccbfd`): **11 arquivos**, nenhum deles integracao
+viva. Registrado aqui para que nenhum agente futuro "descubra" dependencia onde so ha legado
+preservado de proposito e leia isto antes de reabrir a questao.
+
+**Nao esta em uso por ninguem:**
+
+- `supabase/functions/_shared/bitrix-call.ts` e `bitrix_call_test.ts` — a #358 descomissionou o
+  Bitrix e manteve os dois arquivos **byte a byte** porque o unico consumidor era o proprio teste.
+  Nenhum import em lugar nenhum. Codigo morto conhecido; apagar exige decisao do coordenador.
+- `supabase/functions/_shared/external-supabase-types.ts` — `bitrix_product_id` (L63),
+  `bitrix_id` / `bitrix_modified_at` (L97-98): colunas do banco externo que nunca receberam valor,
+  comentadas como tal.
+- `supabase/functions/promo-tarefas/contratos.gerado.ts` — cita `bitrix_deal_id` como **campo
+  proibido** (ha teste garantindo que o contrato rejeita) e `importacao_bitrix` /
+  `bitrix_contact_id` como flags de **exclusao** de eventos de sincronismo. Ou seja: o codigo usa a
+  palavra para dizer "isto nao entra".
+
+**Historico e justificativa:**
+
+- `docs/pendencias/_master.md` (esta secao, acima) — o descomissionamento feito nas PRs #353..#359.
+- `BACKEND_AUDIT_REPORT.md` L274 — "o caminho de execucao e agnostico de fornecedor: nao ha
+  dependencia de Bitrix24".
+- Migrations do barramento (`20261224100000`, `20261225100000`, `20261226220000`) — citam o Bitrix
+  como **licao do legado** ("21 chamadas Bitrix -> n8n sem credencial"), que e o motivo do HMAC.
+
+**O substituto, e ele esta vivo:** o barramento proprio — `eventos-inbox` e `eventos-despachante`
+importando `_shared/promo-tarefas/*`, com 15 edge functions ativas. E o E039 (chaves mestras) da
+PR #432 resolve o que o `id` do Bitrix amarrava: substitui a chave estrangeira entre 10 sistemas por
+um registro de chaves proprio (`supabase/promo-tarefas/modelo_chaves_mestras.sql`).
+
+**Regra que fica:** nenhuma funcionalidade nova pode depender do Bitrix24. Se algo novo precisar
+de identificador cruzado entre sistemas, usa o E039.
