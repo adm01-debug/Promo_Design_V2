@@ -21,6 +21,18 @@
 -- Nao apaga nada. Idempotente: as duas guardas (`cnpj is null` e
 -- `cnpj is distinct from`) fazem a segunda execucao nao encontrar linha.
 --
+-- GATILHO DESLIGADO SO NESTA TRANSACAO: `trg_validate_client_org`
+-- (20260513184438) exige que `auth.uid()` seja membro da organizacao do registro,
+-- e numa migration nao ha usuario logado - o deploy de 2026-12-29 morreu tres
+-- vezes com `User is not a member of the specified organization` (SQLSTATE P0001)
+-- por causa disso. O proprio repo ja resolve assim: `scripts/seed-database.mjs`
+-- e `scripts/sql/seed-database.sql` desligam e religam este mesmo gatilho para
+-- escrever sem usuario. `ENABLE` e transacional no Postgres, entao a guarda volta
+-- ligada no mesmo commit - nao fica desligada nem por um instante depois dele.
+-- A guarda em si NAO muda: requisicao de usuario continua exatamente como era.
+-- Desligar gatilho exige ser dono da tabela (no Supabase, `postgres`; e quem
+-- aplica a migration); se nao for, o ALTER falha e a migration inteira desfaz.
+--
 -- VOLTA:
 --   update public.clients c
 --      set cnpj = null
@@ -33,12 +45,17 @@
 --   --            where created_at < '<data desta migration>';`
 -- =============================================================================
 
+-- `ENABLE TRIGGER` e transacional: se o UPDATE falhar, o DESLIGA tambem desfaz.
+alter table public.clients disable trigger trg_validate_client_org;
+
 update public.clients c
    set cnpj = upper(regexp_replace(c.document, '[^0-9A-Za-z]', '', 'g'))
  where c.cnpj is null
    and c.document is not null
    and length(regexp_replace(upper(c.document), '[^0-9A-Z]', '', 'g')) = 14
    and c.cnpj is distinct from upper(regexp_replace(c.document, '[^0-9A-Za-z]', '', 'g'));
+
+alter table public.clients enable trigger trg_validate_client_org;
 
 comment on column public.clients.cnpj is
   'E039: chave do dono (cliente). CNPJ alfanumerico de 14 posicoes, sem mascara; preenchido de `document` pela 20261231180000. Letra faz parte da chave.';
