@@ -1123,6 +1123,11 @@
       "arquivo": "20261230100000_chaves_mestras_e039.sql",
       "aplicada_em": null,
       "sha256": "39db31fd81153d3643a88f2be99b9890375dd6f75326451836ef96785c5eae35"
+    },
+    {
+      "arquivo": "20261231100000_auditoria_amostral_os.sql",
+      "aplicada_em": null,
+      "sha256": "6085775c3e95061762aa9c5bc5b0b87e79b76c5df835b95b6d54f4e42b812c7c"
     }
   ]
 }
