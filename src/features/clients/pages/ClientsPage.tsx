@@ -331,6 +331,11 @@ const ClientsPage = () => {
                         </p>
                       )}
                     </div>
+                    {c.eh_teste && (
+                      <Badge variant="outline" className="shrink-0" title="Cadastro de demonstração">
+                        Teste
+                      </Badge>
+                    )}
                     {!c.is_active && (
                       <Badge variant="secondary" className="shrink-0">
                         Inativo

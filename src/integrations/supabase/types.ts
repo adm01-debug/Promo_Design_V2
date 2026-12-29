@@ -1261,6 +1261,7 @@ export type Database = {
           created_at: string
           created_by: string
           document: string | null
+          eh_teste: boolean
           email: string | null
           id: string
           is_active: boolean
@@ -1280,6 +1281,7 @@ export type Database = {
           created_at?: string
           created_by: string
           document?: string | null
+          eh_teste?: boolean
           email?: string | null
           id?: string
           is_active?: boolean
@@ -1299,6 +1301,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           document?: string | null
+          eh_teste?: boolean
           email?: string | null
           id?: string
           is_active?: boolean
