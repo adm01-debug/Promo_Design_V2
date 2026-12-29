@@ -1173,6 +1173,11 @@
       "arquivo": "20261231193000_cnpj_so_com_digito_verificador.sql",
       "aplicada_em": null,
       "sha256": "4b4538b102514f52391a4fb913bf5a0d2a199cc12562bd4afa69a4d980504a03"
+    },
+    {
+      "arquivo": "20261231200000_clientes_de_exemplo_marcados.sql",
+      "aplicada_em": null,
+      "sha256": "eca712a2b0e25508e6ae3fe93ee34db1b96547727f3420c541292054201717f7"
     }
   ]
 }
