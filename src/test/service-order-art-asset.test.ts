@@ -85,7 +85,7 @@ function makeRow(overrides: Partial<Tables<"service_orders">> = {}): Tables<"ser
     qtd_liberada: null,
     faz_parte_kit: false,
     gravacao_detalhe: null,
-    execucao: null,  // coluna criada pela migration 20261228000000
+    execucao: null, // coluna criada pela migration 20261228000000
     art_asset_id: null,
     lock_version: 1,
     deleted_at: null,
