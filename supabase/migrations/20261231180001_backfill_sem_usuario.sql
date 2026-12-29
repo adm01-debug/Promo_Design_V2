@@ -1,9 +1,9 @@
--- O backfill da chave do dono (20261231160000) nao consegue rodar: o gatilho
+-- O backfill da chave do dono (20261231180000) nao consegue rodar: o gatilho
 -- `trg_validate_client_org` (20260513184438) exige que `auth.uid()` seja membro
 -- da organizacao DO REGISTRO em toda escrita em `clients`. Sem usuario logado
 -- (migration, job, service_role) `auth.uid()` e nulo, o EXISTS nunca casa e a
 -- escrita morre com `User is not a member of the specified organization`
--- (SQLSTATE P0001). O deploy de 2026-12-29 16:24 falhou exatamente ai:
+-- (SQLSTATE P0001). O deploy de 2026-12-29 16:24 e o de 16:48 falharam ai:
 --   ERROR: User is not a member of the specified organization (SQLSTATE P0001)
 --
 -- A protecao existe para impedir que um usuario logado grave fora da propria
@@ -45,3 +45,8 @@ $function$;
 
 revoke execute on function public.validate_org_consistency() from public, anon;
 grant execute on function public.validate_org_consistency() to authenticated, service_role;
+
+-- ORDEM: o `supabase db push` aplica em ordem de nome de arquivo. Esta migration
+-- PRECISA vir antes de 20261231180000_chave_do_dono_preenchida.sql, senao o
+-- backfill roda com a guarda antiga e o deploy falha de novo (foi o que
+-- aconteceu em 2026-12-29 16:48, quando as duas estavam invertidas).

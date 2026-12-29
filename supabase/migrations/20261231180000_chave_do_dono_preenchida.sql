@@ -41,4 +41,4 @@ update public.clients c
    and c.cnpj is distinct from upper(regexp_replace(c.document, '[^0-9A-Za-z]', '', 'g'));
 
 comment on column public.clients.cnpj is
-  'E039: chave do dono (cliente). CNPJ alfanumerico de 14 posicoes, sem mascara; preenchido de `document` pela 20261231160000. Letra faz parte da chave.';
+  'E039: chave do dono (cliente). CNPJ alfanumerico de 14 posicoes, sem mascara; preenchido de `document` pela 20261231180000. Letra faz parte da chave.';
