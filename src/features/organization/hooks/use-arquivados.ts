@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { mensagemErro } from "@/lib/mensagem-erro";
 import { typedRpc } from "../lib/typed-rpc";
 
 /**
@@ -96,7 +97,7 @@ export function useArquivados(organizationId: string | null, tipo: TipoArquivado
       toast.error(
         erro.message.includes(NOME_REPETIDO)
           ? "Já existe um item ativo com esse nome. Mude o nome dele antes de devolver este."
-          : "Não foi possível devolver. Tente novamente.",
+          : mensagemErro(erro, "devolver"),
       ),
   });
 
