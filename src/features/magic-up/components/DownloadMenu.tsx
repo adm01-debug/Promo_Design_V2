@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 
 interface Props {
   imageUrl: string;
@@ -97,6 +98,16 @@ function shareWhatsApp(imageUrl: string, text?: string) {
 }
 
 const DownloadMenu = ({ imageUrl, fileName = "mockup", fullWidth = false, label }: Props) => {
+  const registrarSaida = useRegistrarSaida();
+  const baixar = async (format: "png" | "jpg") => {
+    if (!(await registrarSaida({ tipo: "mockup", detalhe: `${fileName}.${format}` }))) return;
+    baixarComAviso(imageUrl, fileName, format);
+  };
+  const enviarWhatsApp = async () => {
+    if (!(await registrarSaida({ tipo: "mockup", detalhe: `${fileName} por WhatsApp` }))) return;
+    shareWhatsApp(imageUrl);
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -111,20 +122,14 @@ const DownloadMenu = ({ imageUrl, fileName = "mockup", fullWidth = false, label 
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuItem
-          onClick={() => baixarComAviso(imageUrl, fileName, "png")}
-          className="gap-2 text-xs"
-        >
+        <DropdownMenuItem onClick={() => void baixar("png")} className="gap-2 text-xs">
           <ImageIcon className="w-4.5 h-4.5" aria-hidden="true" /> Baixar PNG
         </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={() => baixarComAviso(imageUrl, fileName, "jpg")}
-          className="gap-2 text-xs"
-        >
+        <DropdownMenuItem onClick={() => void baixar("jpg")} className="gap-2 text-xs">
           <FileImage className="w-4.5 h-4.5" aria-hidden="true" /> Baixar JPG
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => shareWhatsApp(imageUrl)} className="gap-2 text-xs">
+        <DropdownMenuItem onClick={() => void enviarWhatsApp()} className="gap-2 text-xs">
           <Share2 className="w-4.5 h-4.5" aria-hidden="true" /> Enviar WhatsApp
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -20,6 +20,7 @@ import { mensagemErro } from "@/lib/mensagem-erro";
 import { Skeleton } from "@/components/ui/skeleton";
 import ErrorState from "@/components/ErrorState";
 import { PageTitle } from "../../../components/PageHeader";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { useUrlFilters } from "@/hooks/use-url-filters";
 
 const TRAIT_OPTIONS = [
@@ -80,6 +81,7 @@ const CharacterStudio = () => {
   const [newPoses, setNewPoses] = useState<string[]>([]);
   const [newOutfits, setNewOutfits] = useState<string[]>([]);
   const [consistency, setConsistency] = useState(80);
+  const registrarSaida = useRegistrarSaida();
 
   // Transferência completa: o Video Studio relê o perfil pelo id em
   // character-studio-characters e reaproveita nome, traits e figurinos.
@@ -117,6 +119,7 @@ const CharacterStudio = () => {
 
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("Falha ao gerar PNG");
+      if (!(await registrarSaida({ tipo: "mockup", detalhe: `personagem ${char.name}` }))) return;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
