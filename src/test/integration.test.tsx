@@ -234,6 +234,7 @@ describe("Form validation — integration scenarios", () => {
     qtdLiberada: "",
     fazParteKit: false,
     gravacaoDetalhe: "",
+    execucao: "",
     ...overrides,
   });
 

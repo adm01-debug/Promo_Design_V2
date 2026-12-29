@@ -88,6 +88,13 @@ export interface OsPayload extends Record<string, unknown> {
   quantity: number | null;
   delivery_date: string | null;
   observations: string | null;
+  /**
+   * Onde a peca e gravada: `interna` (Fast Gravacoes) ou `externa`
+   * (fabricado/gravadora de terceiro, compra liberada pelo Supply).
+   * `null` em OS anterior a coluna — o destino trata ausencia como "nao
+   * informado" e nao infere producao propria.
+   */
+  execucao: "interna" | "externa" | null;
   owner_email: string | null;
 }
 

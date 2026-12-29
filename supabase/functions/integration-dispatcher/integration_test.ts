@@ -34,6 +34,7 @@ function osEvent(overrides: Partial<OsPayload> = {}, event = "os.closed"): Queue
     quantity: 10,
     delivery_date: "2026-12-01",
     observations: "urgente",
+    execucao: "interna",
     owner_email: "vendedor@promo.com",
     ...overrides,
   };
@@ -292,6 +293,20 @@ Deno.test("Supply: sem owner_email cai no client_email como solicitante", async 
   const r = await deliverToSupply(osEvent({ owner_email: null }), ctx(fetchImpl));
   assertEquals(r.outcome, "delivered");
   assertEquals(JSON.parse(calls[0].body).payload.solicitante_email, "cliente@acme.com");
+});
+
+Deno.test("Supply: leva a execucao da OS (interna/externa) para o receptor", async () => {
+  for (const execucao of ["interna", "externa"] as const) {
+    const { calls, fetchImpl } = captureFetch(201);
+    await deliverToSupply(osEvent({ execucao }), ctx(fetchImpl));
+    assertEquals(JSON.parse(calls[0].body).payload.execucao, execucao);
+  }
+});
+
+Deno.test("Supply: OS sem execucao informada nao inventa producao propria", async () => {
+  const { calls, fetchImpl } = captureFetch(201);
+  await deliverToSupply(osEvent({ execucao: null }), ctx(fetchImpl));
+  assertEquals(JSON.parse(calls[0].body).payload.execucao, null);
 });
 
 Deno.test("Supply: sem produto ou quantidade nao cria solicitacao", async () => {
