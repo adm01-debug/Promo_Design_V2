@@ -1193,6 +1193,11 @@
       "arquivo": "20261231230000_os_fechada_publica_de_verdade.sql",
       "aplicada_em": null,
       "sha256": "72fa2347d3d0e7dbc57b87b52f317f3cee4176095b9b314492948771c202a3f6"
+    },
+    {
+      "arquivo": "20261231230000_os_fechada_publica_de_verdade.sql",
+      "aplicada_em": null,
+      "sha256": "72fa2347d3d0e7dbc57b87b52f317f3cee4176095b9b314492948771c202a3f6"
     }
   ]
 }
