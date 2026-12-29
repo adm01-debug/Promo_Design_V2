@@ -15,11 +15,19 @@ interface PdfPreviewDialogProps {
   onOpenChange: (open: boolean) => void;
   pdfBlob: Blob | null;
   fileName: string;
+  /** Registra a saída; `false` cancela o download ou a impressão. */
+  aoSair: (tipo: "os_pdf" | "os_impressao") => Promise<boolean>;
 }
 
 const ZOOM_LEVELS = [50, 100, 150] as const;
 
-const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewDialogProps) => {
+const PdfPreviewDialog = ({
+  open,
+  onOpenChange,
+  pdfBlob,
+  fileName,
+  aoSair,
+}: PdfPreviewDialogProps) => {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [zoom, setZoom] = useState<(typeof ZOOM_LEVELS)[number]>(100);
   const [iframeLoading, setIframeLoading] = useState(true);
@@ -41,21 +49,21 @@ const PdfPreviewDialog = ({ open, onOpenChange, pdfBlob, fileName }: PdfPreviewD
     }
   }, [open]);
 
-  const handleDownload = useCallback(() => {
-    if (!pdfBlob) return;
+  const handleDownload = useCallback(async () => {
+    if (!pdfBlob || !(await aoSair("os_pdf"))) return;
     const url = URL.createObjectURL(pdfBlob);
     const a = document.createElement("a");
     a.href = url;
     a.download = fileName;
     a.click();
     URL.revokeObjectURL(url);
-  }, [pdfBlob, fileName]);
+  }, [pdfBlob, fileName, aoSair]);
 
-  const handlePrint = useCallback(() => {
-    if (!pdfUrl) return;
+  const handlePrint = useCallback(async () => {
+    if (!pdfUrl || !(await aoSair("os_impressao"))) return;
     const w = window.open(pdfUrl);
     if (w) w.onload = () => w.print();
-  }, [pdfUrl]);
+  }, [pdfUrl, aoSair]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

@@ -1148,6 +1148,11 @@
       "arquivo": "20261231120000_os_fechada_no_barramento.sql",
       "aplicada_em": null,
       "sha256": "f5bc1c732dc5eee7ecb28bfe0bc313b587a1e6483fd47593dd7d51abdc6cb8de"
+    },
+    {
+      "arquivo": "20261231150000_registro_de_saida.sql",
+      "aplicada_em": null,
+      "sha256": "3bd73312061a3b87311333c1fc230157972a71f5ca817d6c923b8fa3a2830385"
     }
   ]
 }

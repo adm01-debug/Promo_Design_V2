@@ -19,6 +19,7 @@ import {
 import { toast } from "sonner";
 import { formatBytes } from "@/lib/format";
 import { getAssetSignedUrl, type Asset } from "../hooks/use-assets";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
@@ -42,6 +43,7 @@ export function PreviewStage({
   isError = false,
   onRetry,
 }: Props) {
+  const registrarSaida = useRegistrarSaida();
   const [url, setUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [zoom, setZoom] = useState<"fit" | "actual">("fit");
@@ -70,7 +72,11 @@ export function PreviewStage({
   }, [asset]);
 
   const handleCopy = async () => {
-    if (!url) return;
+    if (!url || !asset) return;
+    if (
+      !(await registrarSaida({ tipo: "link_do_arquivo", registro: asset.id, detalhe: asset.name }))
+    )
+      return;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -81,8 +87,12 @@ export function PreviewStage({
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!url || !asset) return;
+    if (
+      !(await registrarSaida({ tipo: "arquivo_original", registro: asset.id, detalhe: asset.name }))
+    )
+      return;
     const a = document.createElement("a");
     a.href = url;
     a.download = asset.name;
@@ -114,7 +124,7 @@ export function PreviewStage({
       } else if (k === "d") {
         if (!url) return;
         e.preventDefault();
-        handleDownload();
+        void handleDownload();
       }
     };
     window.addEventListener("keydown", onKey);

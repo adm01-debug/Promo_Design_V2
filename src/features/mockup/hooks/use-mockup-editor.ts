@@ -10,6 +10,7 @@ import {
 import { getWarpedPreview, clearWarpCache, applyMeshWarp } from "@/features/mockup";
 import { generateApprovalPdf } from "@/features/mockup/lib/pdf-export";
 import { toast } from "sonner";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { useMockupDrafts } from "@/features/mockup";
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";
 import {
@@ -95,6 +96,7 @@ interface UseMockupEditorOptions {
 }
 
 export function useMockupEditor(options: UseMockupEditorOptions) {
+  const registrarSaida = useRegistrarSaida();
   const {
     selectedProduct,
     selectedArea,
@@ -394,6 +396,8 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
   const handleExportImage = useCallback(
     async (format: ExportFormat = "png") => {
       if (!selectedProduct || !selectedProductImage) return;
+      if (!(await registrarSaida({ tipo: "mockup", detalhe: `${selectedProduct.sku} ${format}` })))
+        return;
       setIsExporting(true);
       try {
         const productImg = await loadImageWithFallback(selectedProductImage);
@@ -472,6 +476,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
       logoOpacity,
       shadowEnabled,
       shadowIntensity,
+      registrarSaida,
     ],
   );
 
@@ -480,8 +485,9 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     [handleExportImage, exportFormat],
   );
 
-  const handleExportPdf = () => {
+  const handleExportPdf = async () => {
     if (!selectedProduct || !selectedArea) return;
+    if (!(await registrarSaida({ tipo: "mockup", detalhe: `${selectedProduct.sku} pdf` }))) return;
     const pdf = generateApprovalPdf({
       productName: selectedProduct.name,
       technique: selectedProduct.engraving_type || "N/A",

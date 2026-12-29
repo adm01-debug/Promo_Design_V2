@@ -59,7 +59,7 @@ export function AuditDiffView({
   showOnlyChanged = false,
 }: AuditDiffViewProps) {
   const highlight = action === "UPDATE" ? changedKeys(oldValues, newValues) : new Set<string>();
-  const showOld = action !== "INSERT";
+  const showOld = action !== "INSERT" && action !== "EXPORT";
   const showNew = action !== "DELETE";
 
   return (

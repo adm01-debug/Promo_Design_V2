@@ -44,6 +44,7 @@ const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive
   INSERT: "default",
   UPDATE: "secondary",
   DELETE: "destructive",
+  EXPORT: "secondary",
 };
 
 /** Resumo curto do que mudou: os nomes dos campos alterados, em texto. */

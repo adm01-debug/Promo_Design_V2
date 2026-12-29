@@ -52,7 +52,7 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   const [collectionDialogOpen, setCollectionDialogOpen] = useState(false);
 
-  const { url, handleCopyUrl } = useAssetDetailActions(asset, { toggleFavorite });
+  const { url, handleCopyUrl, handleDownload } = useAssetDetailActions(asset, { toggleFavorite });
   const { ocrText, ocrStatus, ocrLoading, ocrOpen, setOcrOpen, ocrClearing, runOcr, clearOcr } =
     useAssetOcr(asset, searchQuery);
 
@@ -120,11 +120,9 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
             {(url || !isOnPreviewPage) && (
               <div className="flex flex-wrap gap-2">
                 {url && (
-                  <Button size="sm" asChild>
-                    <a href={url} download={asset.name}>
-                      <Download className="w-4 h-4 " />
-                      Baixar
-                    </a>
+                  <Button size="sm" onClick={handleDownload}>
+                    <Download className="w-4 h-4 " />
+                    Baixar
                   </Button>
                 )}
                 {!isOnPreviewPage && (
