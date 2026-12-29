@@ -2,18 +2,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import {
-  Trash2,
   RefreshCcw,
   Database,
   Bell,
@@ -68,7 +56,6 @@ export function MaintenancePanel() {
     stats,
     history,
     totalPending,
-    cleanupMutation,
     refetchAll,
     isFetchingAny,
     isStatsLoading,
@@ -119,11 +106,6 @@ export function MaintenancePanel() {
         {/* Incidentes recentes (60 min) */}
         <RecentIncidentsPanel />
 
-        <p className="text-xs text-muted-foreground">
-          A limpeza automática roda todo domingo às 03:00 UTC. Apenas registros fora do período de
-          retenção são removidos.
-        </p>
-
         {/* Métricas de retenção */}
         {isStatsLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm py-6">
@@ -156,45 +138,8 @@ export function MaintenancePanel() {
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-2 border-t">
-          <div className="text-xs text-muted-foreground">
-            {totalPending > 0
-              ? `${totalPending.toLocaleString("pt-BR")} registros elegíveis para remoção`
-              : "Nenhum registro elegível no momento"}
-          </div>
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button
-                variant="destructive"
-                size="sm"
-                disabled={cleanupMutation.isPending || totalPending === 0}
-                className="gap-2"
-              >
-                <Trash2 className="h-4.5 w-4.5" />
-                Executar limpeza agora
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Confirmar limpeza manual</AlertDialogTitle>
-                <AlertDialogDescription>
-                  Isso removerá permanentemente registros fora do período de retenção (auditoria
-                  &gt; 180 dias, notificações lidas &gt; 90 dias, histórico &gt; 365 dias). Esta
-                  ação não pode ser desfeita.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction
-                  variant="destructive"
-                  disabled={cleanupMutation.isPending}
-                  onClick={() => cleanupMutation.mutate()}
-                >
-                  Executar
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+        <div className="pt-2 border-t text-xs text-muted-foreground">
+          {`${totalPending.toLocaleString("pt-BR")} registros antigos guardados`}
         </div>
 
         <MaintenanceStorageSection />
@@ -260,7 +205,6 @@ export function MaintenancePanel() {
           )}
         </div>
 
-        {/* Retenção configurável por organização */}
         <RetentionSettingsPanel />
 
         {/* Latência (percentis) */}

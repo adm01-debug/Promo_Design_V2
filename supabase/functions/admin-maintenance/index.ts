@@ -127,18 +127,16 @@ serve(async (req) => {
     if (userErr || !userData?.user) return json(req, { error: "Sessão inválida", requestId }, 401);
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-    const { data: memberships, error: mErr } = await admin
-      .from("organization_members")
-      .select("role")
-      .eq("user_id", userData.user.id)
-      .in("role", ["owner", "admin"])
-      .limit(1);
+    // As acoes daqui valem para o banco inteiro: a pergunta e se a pessoa administra a plataforma.
+    const { data: administra, error: mErr } = await admin.rpc("is_any_org_admin", {
+      _user_id: userData.user.id,
+    });
 
     if (mErr) {
       logger.error("membership check error:", { detail: mErr });
       return json(req, { error: "Falha na verificação de permissão", requestId }, 500);
     }
-    if (!memberships || memberships.length === 0) {
+    if (administra !== true) {
       return json(req, { error: "Permissão negada: requer owner ou admin", requestId }, 403);
     }
 
