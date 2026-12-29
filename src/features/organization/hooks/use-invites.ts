@@ -121,7 +121,7 @@ export function useOrganizationInvites(organizationId: string | null) {
       const requestId = crypto.randomUUID();
       const { data, error } = await supabase.rpc("accept_organization_invite", { _token: token });
       if (error) {
-        ErrorLogger.error("Failed to accept invite", error, { token, requestId });
+        ErrorLogger.error("Failed to accept invite", error, { requestId });
         throw error;
       }
       return data;

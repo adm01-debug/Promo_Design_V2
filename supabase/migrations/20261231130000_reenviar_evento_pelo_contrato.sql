@@ -2,6 +2,7 @@
 --
 -- A 20261231110000 mandava o reenvio para o destino `erp`, que a integration_queue nao aceita
 -- (integration_queue_destination_check) e o integration-dispatcher nao conhece: o botao dava erro.
+-- E gravava vazio em next_attempt_at, que e obrigatorio.
 -- Nao existe ERP generico: OS vai para o Fast Gravacoes, em dois momentos, como no gatilho
 -- tg_os_integration_enqueue: `pronta` -> os.closed e `entregue` -> os.completed.
 --
@@ -76,7 +77,6 @@ BEGIN
 
   UPDATE public.os_webhook_queue
      SET status = 'dead',
-         next_attempt_at = NULL,
          last_error = 'Reenviado pelo integration_queue (fast_gravacoes); esta fila foi aposentada.'
    WHERE event_id = _event_id;
 
