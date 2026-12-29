@@ -15,13 +15,16 @@ export type RequeueOsWebhookResult = z.infer<typeof requeueOsWebhookSchema>;
 const ERROR_MESSAGES: Record<string, string> = {
   ERR_EVENT_NOT_FOUND: "Este evento não existe mais na fila.",
   ERR_NOT_MEMBER: "Você não tem acesso a esta ordem de serviço.",
-  ERR_ALREADY_DELIVERED: "Este evento já foi entregue ao ERP.",
+  ERR_ALREADY_DELIVERED: "Este evento já foi entregue.",
+  ERR_SEM_DESTINO:
+    "A ordem de serviço só é enviada quando fica pronta ou entregue. Nesta situação não há o que reenviar.",
 };
 
 /**
  * Reenvia um evento legado da fila aposentada pelo caminho vivo
- * (integration_queue, destino erp). A RPC requeue_os_webhook valida a
- * permissao no banco e marca a linha antiga como descartada.
+ * (integration_queue, destino fast_gravacoes), com a situacao atual da OS. A
+ * RPC requeue_os_webhook valida a permissao no banco e marca a linha antiga
+ * como descartada.
  */
 export function useRequeueOsWebhook() {
   const queryClient = useQueryClient();

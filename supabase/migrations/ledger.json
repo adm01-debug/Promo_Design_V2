@@ -1143,6 +1143,11 @@
       "arquivo": "20261231120000_os_fechada_no_barramento.sql",
       "aplicada_em": null,
       "sha256": "f5bc1c732dc5eee7ecb28bfe0bc313b587a1e6483fd47593dd7d51abdc6cb8de"
+    },
+    {
+      "arquivo": "20261231130000_reenviar_evento_pelo_contrato.sql",
+      "aplicada_em": null,
+      "sha256": "4d371656074a2f4e8984649952698ba4d28565c2c72d64a675b926f6659544b9"
     }
   ]
 }
