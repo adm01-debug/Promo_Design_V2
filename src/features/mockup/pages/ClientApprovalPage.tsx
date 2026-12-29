@@ -98,7 +98,7 @@ function useApprovalLookup(token: string | undefined) {
 }
 
 const ClientApprovalPage = () => {
-  usePageTitle("Aprovação do mockup");
+  usePageTitle("Aprovação do mockup", true);
   const { token = "" } = useParams<{ token: string }>();
   const { loading, error, data, reload } = useApprovalLookup(token);
   const [note, setNote] = useState("");
