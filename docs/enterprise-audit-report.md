@@ -112,7 +112,7 @@ O **Promo Design** é uma plataforma SaaS multi-tenant de alta performance proje
 ## 5. Checklist Operacional de Auditoria Contínua
 
 - [ ] **Semanal:** Revisão de logs de erro fatais no `DiagnosticsPanel`.
-- [ ] **Mensal:** Auditoria amostral de 5% das OSs concluídas vs. Trilha de Auditoria.
+- [x] **Mensal:** Auditoria amostral de 5% das OSs concluídas vs. Trilha de Auditoria. — automatizada em `supabase/migrations/20261231100000_auditoria_amostral_os.sql`: `public.auditoria_amostral_os(competencia, org)` sorteia 5% (mín. 1) das OS `entregue` do mês por hash do id, confronta com `status_audit_log` e grava veredito em `os_auditoria_amostral` + resumo em `os_auditoria_conformidade`. Idempotente e determinística. O `cron.schedule` mensal (dia 1, 06:00 UTC) fica comentado até a aprovação do DDL.
 - [ ] **Trimestral:** Rotação de chaves de API e revisão de permissões de membros.
 - [ ] **Sempre:** Monitoramento de uso de IA para evitar estouro de orçamento por organização.
 
