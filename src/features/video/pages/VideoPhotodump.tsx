@@ -17,6 +17,7 @@ import ErrorState from "@/components/ErrorState";
 import { useProducts, getProductImageUrl } from "@/features/mockup";
 import type { DbProduct } from "@/features/mockup";
 import { downloadUrl } from "@/lib/utils";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { renderPhotodumpScene } from "@/features/video/lib/photodump-scenes";
 import { SearchField } from "@/components/SearchField";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -75,6 +76,10 @@ const VideoPhotodump = () => {
   const search = filtros.q;
   const setSearch = (v: string) => mudarFiltros({ q: v });
   const [page, setPage] = useState(0);
+  const registrarSaida = useRegistrarSaida();
+  const baixar = async (url: string, arquivo: string) => {
+    if (await registrarSaida({ tipo: "mockup", detalhe: arquivo })) downloadUrl(url, arquivo);
+  };
   const [selectedProduct, setSelectedProduct] = useState<DbProduct | null>(null);
   const [selectedScenarios, setSelectedScenarios] = useState<string[]>([
     "studio-white",
@@ -408,7 +413,7 @@ const VideoPhotodump = () => {
                                 variant="outline"
                                 className="text-xs gap-1"
                                 onClick={() =>
-                                  downloadUrl(img.url, `photodump-${img.scenario}.png`)
+                                  void baixar(img.url, `photodump-${img.scenario}.png`)
                                 }
                               >
                                 <Download className="w-4 h-4 shrink-0" /> Baixar

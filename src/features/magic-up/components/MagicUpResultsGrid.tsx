@@ -8,6 +8,7 @@ import type { MagicUpJob } from "@/features/magic-up/hooks/use-magic-up-jobs";
 import type { DbProduct } from "@/features/mockup";
 import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 
 interface MagicUpResultsGridProps {
   jobs: MagicUpJob[];
@@ -24,6 +25,13 @@ const MagicUpResultsGrid = ({
   selectedProduct,
   onOpenProductPicker,
 }: MagicUpResultsGridProps) => {
+  const registrarSaida = useRegistrarSaida();
+  const copiarLink = async (job: MagicUpJob) => {
+    if (!(await registrarSaida({ tipo: "mockup", detalhe: `link de magicup-${job.id}` }))) return;
+    await navigator.clipboard.writeText(job.result_image_url as string);
+    toast.success("Link da imagem copiado");
+  };
+
   if (jobsLoading) {
     return (
       <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full" role="status" aria-busy="true">
@@ -106,10 +114,7 @@ const MagicUpResultsGrid = ({
                   size="xs"
                   className="text-white p-0"
                   aria-label="Copiar link da imagem"
-                  onClick={() => {
-                    void navigator.clipboard.writeText(job.result_image_url as string);
-                    toast.success("Link da imagem copiado");
-                  }}
+                  onClick={() => void copiarLink(job)}
                 >
                   <Copy className="w-4 h-4 shrink-0" />
                 </Button>
