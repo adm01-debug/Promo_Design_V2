@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useOrganizations } from "@/hooks/use-organization";
 import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 import { checkOrderEdit, OrderEditError, type OrderEditViolation } from "../lib/order-edit-guard";
+import { execucaoPayload } from "../lib/execucao-payload";
 import { ErroAviso } from "@/lib/mensagem-erro";
 
 /** Onde a peça é gravada: `interna` (Fast) ou `externa` (fabricado/gravadora). */
@@ -357,7 +358,7 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
           faz_parte_kit: order.fazParteKit,
           gravacao_detalhe: order.gravacaoDetalhe || null,
           art_asset_id: order.artAssetId ?? null,
-          execucao: (order as { execucao?: Execucao | null }).execucao ?? null,
+          ...execucaoPayload((order as { execucao?: Execucao | null }).execucao),
         } as unknown as TablesInsert<"service_orders">)
         .select()
         .single();
