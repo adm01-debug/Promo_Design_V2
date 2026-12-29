@@ -19,9 +19,9 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 /**
- * Reenvia um evento legado da fila aposentada pelo caminho vivo
- * (integration_queue, destino erp). A RPC requeue_os_webhook valida a
- * permissao no banco e marca a linha antiga como descartada.
+ * Devolve um evento preso da fila para o próximo ciclo do dispatcher
+ * (status pending, tentativas zeradas). A RPC requeue_os_webhook valida
+ * a permissao no banco.
  */
 export function useRequeueOsWebhook() {
   const queryClient = useQueryClient();
@@ -37,8 +37,8 @@ export function useRequeueOsWebhook() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["os-webhook-queue"] });
-      toast.success("Evento reenviado", {
-        description: "A entrega agora segue pela fila de integração (aba Champions, Supply e Fast Gravações).",
+      toast.success("Evento reprocessado", {
+        description: "O evento voltou para a fila e será enviado no próximo ciclo.",
       });
     },
     onError: (error: Error) => {
