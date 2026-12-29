@@ -36,6 +36,16 @@ export async function deliverToSupply(
   const quantidade = positiveNumber(p.quantity);
   if (!quantidade) return { outcome: "skipped", reason: "quantity ausente ou nao positiva" };
 
+  // Sem o item, o Supply não reconhece a compra que o Champions já pediu e compraria de novo.
+  const championsPedidoId = cleanText(p.champions_pedido_id);
+  const championsItemId = cleanText(p.champions_item_id);
+  if (!championsPedidoId || !championsItemId) {
+    return {
+      outcome: "skipped",
+      reason: "O.S. sem item do pedido: a compra poderia sair em dobro",
+    };
+  }
+
   const version = ctx.contractVersion ?? OUTBOUND_CONTRACT_VERSION;
   const body = JSON.stringify(
     outboundBody(
@@ -45,6 +55,8 @@ export async function deliverToSupply(
         payload: {
           os_id: p.os_id,
           os_number: osNumber,
+          champions_pedido_id: championsPedidoId,
+          champions_item_id: championsItemId,
           produto,
           produto_sku: cleanText(p.product_sku) ?? null,
           quantidade,

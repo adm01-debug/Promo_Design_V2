@@ -95,6 +95,9 @@ export interface OsPayload extends Record<string, unknown> {
    * informado" e nao infere producao propria.
    */
   execucao: "interna" | "externa" | null;
+  /** Pedido e item do Champions. Ausentes na O.S. aberta à mão ou anterior às colunas. */
+  champions_pedido_id?: string | null;
+  champions_item_id?: string | null;
   owner_email: string | null;
 }
 

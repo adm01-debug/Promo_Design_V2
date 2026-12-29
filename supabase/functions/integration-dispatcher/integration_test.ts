@@ -1,5 +1,5 @@
 /** Testes dos adapters de destino e das primitivas de entrega. */
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assertEquals, assertStringIncludes } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 import {
   type AdapterContext,
@@ -35,6 +35,8 @@ function osEvent(overrides: Partial<OsPayload> = {}, event = "os.closed"): Queue
     delivery_date: "2026-12-01",
     observations: "urgente",
     execucao: "interna",
+    champions_pedido_id: "55555555-5555-4555-8555-555555555555",
+    champions_item_id: "66666666-6666-4666-8666-666666666666",
     owner_email: "vendedor@promo.com",
     ...overrides,
   };
@@ -307,6 +309,26 @@ Deno.test("Supply: OS sem execucao informada nao inventa producao propria", asyn
   const { calls, fetchImpl } = captureFetch(201);
   await deliverToSupply(osEvent({ execucao: null }), ctx(fetchImpl));
   assertEquals(JSON.parse(calls[0].body).payload.execucao, null);
+});
+
+Deno.test(
+  "Supply: leva o pedido e o item do Champions, para a compra nao sair em dobro",
+  async () => {
+    const { calls, fetchImpl } = captureFetch(201);
+    await deliverToSupply(osEvent(), ctx(fetchImpl));
+    const { payload } = JSON.parse(calls[0].body);
+    assertEquals(payload.champions_pedido_id, "55555555-5555-4555-8555-555555555555");
+    assertEquals(payload.champions_item_id, "66666666-6666-4666-8666-666666666666");
+  },
+);
+
+Deno.test("Supply: O.S. sem pedido ou sem item nao sai, e o motivo fica na fila", async () => {
+  for (const falta of [{ champions_item_id: null }, { champions_pedido_id: undefined }]) {
+    const { calls, fetchImpl } = captureFetch(201);
+    const r = await deliverToSupply(osEvent(falta), ctx(fetchImpl));
+    assertEquals([r.outcome, calls.length], ["skipped", 0]);
+    assertStringIncludes(r.reason ?? "", "sem item do pedido");
+  }
 });
 
 Deno.test("Supply: sem produto ou quantidade nao cria solicitacao", async () => {
