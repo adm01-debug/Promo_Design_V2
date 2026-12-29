@@ -51,6 +51,26 @@ ALTER TABLE public.organization_invites
 CREATE UNIQUE INDEX IF NOT EXISTS uq_organization_invites_vivo
   ON public.organization_invites (organization_id, email) WHERE arquivado_em IS NULL;
 
+-- add_creator_as_owner() fazia ON CONFLICT (organization_id, user_id), que exigia a
+-- constraint removida acima e passaria a falhar toda criação de organização.
+CREATE OR REPLACE FUNCTION public.add_creator_as_owner()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $function$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.organization_members
+     WHERE organization_id = NEW.id AND user_id = NEW.created_by
+  ) THEN
+    INSERT INTO public.organization_members (organization_id, user_id, role, invited_by)
+    VALUES (NEW.id, NEW.created_by, 'owner', NEW.created_by);
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
 -- 3. Acesso cortado na hora, linha guardada -----------------------------------------------------
 -- Recria os três ajudantes com a mesma assinatura; o corpo é o de
 -- 20260513184438_39508a12 com a condição de não arquivado.
@@ -194,6 +214,13 @@ CREATE POLICY "Owners can remove members" ON public.organization_members
 DROP POLICY IF EXISTS "Arquivado fica fora das listas" ON public.organization_members;
 CREATE POLICY "Arquivado fica fora das listas" ON public.organization_members AS RESTRICTIVE
   FOR SELECT TO authenticated USING (arquivado_em IS NULL);
+
+-- A restritiva sozinha zera a tabela: restritiva só vale junto de uma permissiva, e
+-- members nunca teve SELECT. Sem esta, ninguém enxergaria a própria equipe.
+DROP POLICY IF EXISTS "Members can view org members" ON public.organization_members;
+CREATE POLICY "Members can view org members" ON public.organization_members
+  FOR SELECT TO authenticated
+  USING (is_member_of((SELECT auth.uid()), organization_id));
 
 DROP POLICY IF EXISTS "Arquivado fica fora das listas" ON public.organization_invites;
 CREATE POLICY "Arquivado fica fora das listas" ON public.organization_invites AS RESTRICTIVE
