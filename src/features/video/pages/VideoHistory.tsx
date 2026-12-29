@@ -7,6 +7,7 @@ import { useState } from "react";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useVideos } from "../hooks/use-videos";
 import { downloadUrl } from "@/lib/utils";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { resolveVideoUrl } from "../lib/video-url";
 import { format, isSameDay, subDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -27,6 +28,7 @@ const VideoHistory = () => {
   const setSearch = (v: string) => mudarFiltros({ q: v });
   const [aExcluir, setAExcluir] = useState<string | null>(null);
   const { videos, isLoading, isError, refetch, archiveVideo } = useVideos({ search });
+  const registrarSaida = useRegistrarSaida();
 
   // videos.video_url pode ser um caminho no bucket privado: resolve sob demanda
   // em vez de a cada render, porque a assinatura é uma chamada de rede.
@@ -37,7 +39,8 @@ const VideoHistory = () => {
 
   const downloadVideo = async (videoUrl: string | null, filename: string) => {
     const url = await resolveVideoUrl(videoUrl);
-    if (url) downloadUrl(url, filename);
+    if (!url || !(await registrarSaida({ tipo: "mockup", detalhe: `vídeo ${filename}` }))) return;
+    downloadUrl(url, filename);
   };
 
   const stats = {

@@ -22,7 +22,6 @@ import {
   ChevronDown,
   ChevronRight,
   Bug,
-  Download,
 } from "lucide-react";
 import { format, parseISO, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -94,6 +93,7 @@ export function MaintenanceFailuresPanel() {
   const partialCount = data?.totals.partial ?? 0;
   const problems = errorCount + partialCount;
 
+  /* Exportação de lista sai da tela (regra do dono). Função preservada para uso interno.
   const exportCsv = () => {
     if (!data) return;
     const rows = data.failures;
@@ -126,6 +126,7 @@ export function MaintenanceFailuresPanel() {
     URL.revokeObjectURL(url);
   };
 
+  */
   return (
     <div className="space-y-3 pt-4 border-t">
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -144,16 +145,6 @@ export function MaintenanceFailuresPanel() {
               <SelectItem value="90">Últimos 90 dias</SelectItem>
             </SelectContent>
           </Select>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={exportCsv}
-            disabled={!data || (data.failures?.length ?? 0) === 0}
-            title="Exportar falhas em CSV"
-            aria-label="Exportar falhas em CSV"
-          >
-            <Download className="h-4.5 w-4.5" />
-          </Button>
           <Button
             variant="ghost"
             size="icon"
