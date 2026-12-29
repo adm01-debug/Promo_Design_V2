@@ -16,7 +16,7 @@ vi.mock("../../lib/export-service", () => ({
   renderMultiViewCanvas: (...args: unknown[]) => renderMultiViewCanvasMock(...args),
 }));
 
-vi.mock("@/features/mockup", () => ({
+vi.mock("@/features/service-orders/lib/ServiceOrderPdf", () => ({
   generateFinalArtPdf: (...args: unknown[]) => generateArtPdfMock(...args),
 }));
 

@@ -9,7 +9,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { STATUS_CONFIG, type OsStatus } from "@/features/service-orders";
+import { STATUS_CONFIG } from "@/features/service-orders/hooks/use-service-orders";
+import type { OsStatus } from "@/features/service-orders/hooks/use-service-orders";
 import {
   DropdownMenu,
   DropdownMenuContent,

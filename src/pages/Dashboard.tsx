@@ -26,7 +26,7 @@ import { getDefaultColumns, type ColumnCount } from "@/components/ColumnSelector
 import { useServiceOrders } from "@/features/service-orders";
 import { useOrganizations } from "@/hooks/use-organization";
 import { useMagicUpHistory } from "@/features/magic-up";
-import { useMockupDrafts } from "@/features/mockup";
+import { useMockupDrafts } from "@/features/mockup/hooks/use-mockup-drafts";
 import { useAuth } from "@/hooks/use-auth";
 import DashboardWidgetWrapper from "@/components/DashboardWidgetWrapper";
 import EmptyState from "@/components/EmptyState";

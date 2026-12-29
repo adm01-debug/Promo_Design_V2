@@ -7,7 +7,7 @@ import {
   renderMultiViewCanvas,
   type ExportOptions,
 } from "../lib/export-service";
-import { generateFinalArtPdf as generateArtPdf } from "@/features/mockup";
+import { generateFinalArtPdf as generateArtPdf } from "@/features/service-orders/lib/ServiceOrderPdf";
 import { ErrorLogger } from "@/lib/error-logger";
 import type { Placement } from "./use-mockup-editor-state";
 import type { SurfaceType } from "@/features/mockup";
