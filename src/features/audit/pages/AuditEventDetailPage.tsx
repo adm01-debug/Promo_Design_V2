@@ -24,6 +24,7 @@ const ACTION_VARIANT: Record<AuditAction, "default" | "secondary" | "destructive
   INSERT: "default",
   UPDATE: "secondary",
   DELETE: "destructive",
+  EXPORT: "secondary",
 };
 
 function MetaRow({

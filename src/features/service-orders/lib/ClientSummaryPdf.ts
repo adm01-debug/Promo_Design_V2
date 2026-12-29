@@ -30,8 +30,6 @@ export const STATUS_PDF_RGB: Record<OsStatus, [number, number, number]> = {
 export interface ClientSummaryClient {
   name: string;
   company?: string | null;
-  email?: string | null;
-  phone?: string | null;
 }
 
 export interface ClientSummaryProgress {

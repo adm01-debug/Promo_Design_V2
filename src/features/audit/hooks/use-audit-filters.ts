@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import type { AuditAction } from "../hooks/use-audit-log";
+import { isAuditAction, type AuditAction } from "../hooks/use-audit-log";
 import type { AuditFilterState } from "../components/AuditFilters";
 
 const PAGE_SIZE_KEY = "audit-page-size";
@@ -10,9 +10,7 @@ const LS_KEY = "audit-filters-v1";
 
 function parseActions(s: string | null): AuditAction[] {
   if (!s) return [];
-  return s
-    .split(",")
-    .filter((x): x is AuditAction => x === "INSERT" || x === "UPDATE" || x === "DELETE");
+  return s.split(",").filter(isAuditAction);
 }
 
 function parseDate(s: string | null): Date | undefined {

@@ -3,6 +3,7 @@ export const ACTION_LABEL: Record<string, string> = {
   INSERT: "Criou",
   UPDATE: "Alterou",
   DELETE: "Excluiu",
+  EXPORT: "Tirou do sistema",
 };
 
 export const TABLE_LABEL: Record<string, string> = {

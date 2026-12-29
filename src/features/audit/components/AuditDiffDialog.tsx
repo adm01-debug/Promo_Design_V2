@@ -17,6 +17,7 @@ const ACTION_VARIANT: Record<AuditEntry["action"], "default" | "secondary" | "de
   INSERT: "default",
   UPDATE: "secondary",
   DELETE: "destructive",
+  EXPORT: "secondary",
 };
 
 export function AuditDiffDialog({ entry, userLabel, onClose }: Props) {

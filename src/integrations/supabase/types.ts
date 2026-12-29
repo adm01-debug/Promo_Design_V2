@@ -2764,6 +2764,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      registrar_saida: {
+        Args: {
+          _detalhe?: string
+          _organizacao?: string
+          _registro?: string
+          _tipo: string
+        }
+        Returns: undefined
+      }
       requeue_integration_event: { Args: { _event_id: string }; Returns: Json }
       requeue_os_webhook: { Args: { _event_id: string }; Returns: Json }
       run_integration_dispatcher: { Args: never; Returns: Json }

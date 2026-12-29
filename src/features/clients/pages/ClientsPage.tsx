@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useOrganizations } from "@/hooks/use-organization";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { useClients, type Client, type ClientInput } from "../hooks/use-clients";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -62,6 +63,7 @@ const FILTROS_DE_CLIENTES = { q: "" };
 
 const ClientsPage = () => {
   const { currentOrgId, can } = useOrganizations();
+  const registrarSaida = useRegistrarSaida();
   const { clients, addClient, updateClient, isLoading, isError, refetch } =
     useClients(currentOrgId);
   const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_CLIENTES);
@@ -73,6 +75,7 @@ const ClientsPage = () => {
 
   const canEdit = can(["owner", "admin", "designer"]);
   const canDelete = can(["owner", "admin"]);
+  const podeResumo = canDelete;
 
   const [summaryClient, setSummaryClient] = useState<Client | null>(null);
   const [summaryPeriod, setSummaryPeriod] = useState<30 | 90 | 365>(90);
@@ -94,6 +97,7 @@ const ClientsPage = () => {
   const handleGenerateSummary = async () => {
     if (!summaryClient) return;
     const clientName = summaryClient.name;
+    const clientId = summaryClient.id;
     setGeneratingSummary(true);
     setSummaryTitle(`Gerando resumo — ${clientName}`);
     const controller = new AbortController();
@@ -138,8 +142,6 @@ const ClientsPage = () => {
         {
           name: clientName,
           company: summaryClient?.company ?? null,
-          email: summaryClient?.email ?? null,
-          phone: summaryClient?.phone ?? null,
         },
         orders,
         summaryPeriod,
@@ -148,6 +150,14 @@ const ClientsPage = () => {
         controller.signal,
       );
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      if (
+        !(await registrarSaida({
+          tipo: "resumo_do_cliente",
+          registro: clientId,
+          detalhe: `${clientName}, ${summaryPeriod} dias`,
+        }))
+      )
+        return;
       doc.save(`resumo-${clientSlug(clientName)}-${today}.pdf`);
       toast.success("Resumo gerado", {
         description: `${orders.length} ${orders.length === 1 ? "OS incluída" : "OS incluídas"}.`,
@@ -350,14 +360,16 @@ const ClientsPage = () => {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem
-                          onClick={() => {
-                            setSummaryClient(c);
-                            setSummaryPeriod(90);
-                          }}
-                        >
-                          <FileDown className="h-4 w-4 " /> Resumo PDF
-                        </DropdownMenuItem>
+                        {podeResumo && (
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setSummaryClient(c);
+                              setSummaryPeriod(90);
+                            }}
+                          >
+                            <FileDown className="h-4 w-4 " /> Resumo PDF
+                          </DropdownMenuItem>
+                        )}
                         {canEdit && (
                           <DropdownMenuItem onClick={() => openEdit(c)}>
                             <Pencil className="h-4 w-4 " /> Editar

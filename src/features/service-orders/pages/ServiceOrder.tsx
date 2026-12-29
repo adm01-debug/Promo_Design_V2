@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import {
   SectionTitle,
   ArtUploadField,
@@ -75,6 +76,7 @@ const ORDEM_CAMPOS = [
 ] as const;
 
 const ServiceOrder = () => {
+  const registrarSaida = useRegistrarSaida();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -487,37 +489,40 @@ const ServiceOrder = () => {
     [form, artPreviewUrl],
   );
 
-  const getValidatedPdfBlob = useCallback(
-    (_actionLabel: "visualizar" | "gerar") => {
-      const validationErrors = validateForm(form);
-      if (Object.keys(validationErrors).length > 0) {
-        mostrarErros(validationErrors);
-        return null;
-      }
-      if (artResolvendo === form.artFileDataUrl) {
-        toast.info("Preparando a arte, tente em 1 segundo");
-        return null;
-      }
-      return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
-    },
-    [form, artResolvedForm, artResolvendo, mostrarErros],
-  );
+  const getValidatedPdfBlob = useCallback(() => {
+    const validationErrors = validateForm(form);
+    if (Object.keys(validationErrors).length > 0) {
+      mostrarErros(validationErrors);
+      return null;
+    }
+    if (artResolvendo === form.artFileDataUrl) {
+      toast.info("Preparando a arte, tente em 1 segundo");
+      return null;
+    }
+    return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
+  }, [form, artResolvedForm, artResolvendo, mostrarErros]);
 
   const handlePreviewPdf = useCallback(() => {
-    const blob = getValidatedPdfBlob("visualizar");
+    const blob = getValidatedPdfBlob();
     if (!blob) return;
     setPreviewBlob(blob);
     setPreviewOpen(true);
   }, [getValidatedPdfBlob]);
 
   const handleDownloadPdf = useCallback(() => {
-    const blob = getValidatedPdfBlob("gerar");
+    const blob = getValidatedPdfBlob();
     if (!blob) return;
     setPreviewBlob(blob);
     setPreviewOpen(true);
   }, [getValidatedPdfBlob]);
 
-  const handleDownloadFinalArt = useCallback(() => {
+  const registrarOs = useCallback(
+    (tipo: "os_pdf" | "os_impressao" | "arte_final") =>
+      registrarSaida({ tipo, registro: editId, detalhe: form.osNumber }),
+    [registrarSaida, editId, form],
+  );
+
+  const handleDownloadFinalArt = useCallback(async () => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
       mostrarErros(validationErrors);
@@ -527,12 +532,13 @@ const ServiceOrder = () => {
       toast.info("Preparando a arte, tente em 1 segundo");
       return;
     }
+    if (!(await registrarOs("arte_final"))) return;
     const doc = generateFinalArtPdf(artResolvedForm());
     doc.save(`ARTE_FINAL_${form.osNumber}.pdf`);
     toast.success("Arte Final gerada com sucesso!");
-  }, [form, artResolvedForm, artResolvendo, mostrarErros]);
+  }, [form, artResolvedForm, artResolvendo, mostrarErros, registrarOs]);
 
-  const handlePrint = useCallback(() => {
+  const handlePrint = useCallback(async () => {
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
       mostrarErros(validationErrors);
@@ -542,6 +548,7 @@ const ServiceOrder = () => {
       toast.info("Preparando a arte, tente em 1 segundo");
       return;
     }
+    if (!(await registrarOs("os_impressao"))) return;
     const doc = generateServiceOrderPdf(artResolvedForm(), logoRef.current);
     const blob = doc.output("blob");
     const url = URL.createObjectURL(blob);
@@ -560,7 +567,7 @@ const ServiceOrder = () => {
       URL.revokeObjectURL(url);
       toast.error("Habilite popups para imprimir a OS");
     }
-  }, [form, artResolvedForm, artResolvendo, mostrarErros]);
+  }, [form, artResolvedForm, artResolvendo, mostrarErros, registrarOs]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -570,7 +577,7 @@ const ServiceOrder = () => {
       }
       if ((e.ctrlKey || e.metaKey) && e.key === "p") {
         e.preventDefault();
-        if (!semOrdem) handlePrint();
+        if (!semOrdem) void handlePrint();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -1031,6 +1038,7 @@ const ServiceOrder = () => {
           onOpenChange={setPreviewOpen}
           pdfBlob={previewBlob}
           fileName={`${form.osNumber}.pdf`}
+          aoSair={registrarOs}
         />
         <AssetPicker
           open={damPickerOpen}

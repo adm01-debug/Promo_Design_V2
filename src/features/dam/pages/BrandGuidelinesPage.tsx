@@ -22,6 +22,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronDown } from "lucide-react";
 import { useOrganizations } from "@/hooks/use-organization";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import ErrorState from "@/components/ErrorState";
 import { useClients } from "@/features/clients/hooks/use-clients";
 import { useBrandGuidelines, type ColorEntry, type FontEntry } from "../hooks/use-brand-guidelines";
@@ -240,6 +241,7 @@ function ColorList({
 export default function BrandGuidelinesPage() {
   const { clientId } = useParams<{ clientId: string }>();
   const { currentOrgId, can } = useOrganizations();
+  const registrarSaida = useRegistrarSaida();
   const { clients } = useClients(currentOrgId);
   const {
     guidelines,
@@ -472,6 +474,14 @@ export default function BrandGuidelinesPage() {
   };
 
   const handleExportPdf = async () => {
+    if (
+      !(await registrarSaida({
+        tipo: "manual_da_marca",
+        registro: clientId,
+        detalhe: client?.name,
+      }))
+    )
+      return;
     setIsExporting(true);
     const tId = toast.loading("Gerando PDF…");
     try {

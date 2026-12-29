@@ -24,6 +24,11 @@ const mockedGetSignedUrl = vi.mocked(getAssetSignedUrl);
 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+// O registrador de saida fala com a organizacao pelo contexto; aqui ele so precisa liberar.
+vi.mock("@/hooks/use-registrar-saida", () => ({
+  useRegistrarSaida: () => vi.fn(async () => true),
+}));
+
 const asset: Asset = {
   id: "a1",
   name: "img.png",
