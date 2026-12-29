@@ -84,7 +84,7 @@ const MockupListItem = ({
       </div>
 
       {/* Arrow */}
-      <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
         <ChevronRight className="h-5 w-5 text-primary" />
       </div>
     </motion.div>

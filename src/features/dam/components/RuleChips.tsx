@@ -61,7 +61,8 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
           variant="outline"
           className={`${colorClass} gap-2 py-1 pl-2 pr-1 text-xs font-normal items-start max-w-full`}
         >
-          <Icon className="w-4 h-4 flex-shrink-0" />
+          <Icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <span className="sr-only">{variant === "do" ? "Pode: " : "Não pode: "}</span>
           <span className="min-w-0 break-words whitespace-normal">{item}</span>
           {editable && onRemove && (
             <Button
