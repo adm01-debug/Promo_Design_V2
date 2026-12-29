@@ -489,21 +489,18 @@ const ServiceOrder = () => {
     [form, artPreviewUrl],
   );
 
-  const getValidatedPdfBlob = useCallback(
-    () => {
-      const validationErrors = validateForm(form);
-      if (Object.keys(validationErrors).length > 0) {
-        mostrarErros(validationErrors);
-        return null;
-      }
-      if (artResolvendo === form.artFileDataUrl) {
-        toast.info("Preparando a arte, tente em 1 segundo");
-        return null;
-      }
-      return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
-    },
-    [form, artResolvedForm, artResolvendo, mostrarErros],
-  );
+  const getValidatedPdfBlob = useCallback(() => {
+    const validationErrors = validateForm(form);
+    if (Object.keys(validationErrors).length > 0) {
+      mostrarErros(validationErrors);
+      return null;
+    }
+    if (artResolvendo === form.artFileDataUrl) {
+      toast.info("Preparando a arte, tente em 1 segundo");
+      return null;
+    }
+    return generateServiceOrderPdf(artResolvedForm(), logoRef.current).output("blob");
+  }, [form, artResolvedForm, artResolvendo, mostrarErros]);
 
   const handlePreviewPdf = useCallback(() => {
     const blob = getValidatedPdfBlob();
