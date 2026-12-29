@@ -331,11 +331,10 @@ const ClientsPage = () => {
                         </p>
                       )}
                     </div>
-                    {!c.is_active && (
-                      <Badge variant="secondary" className="shrink-0">
-                        Inativo
-                      </Badge>
-                    )}
+                    <div className="flex shrink-0 gap-1">
+                      {c.eh_teste && <Badge variant="outline">Teste</Badge>}
+                      {!c.is_active && <Badge variant="secondary">Inativo</Badge>}
+                    </div>
                   </div>
                   {c.email && <p className="text-xs text-muted-foreground">{c.email}</p>}
                   {c.phone && <p className="text-xs text-muted-foreground">{c.phone}</p>}

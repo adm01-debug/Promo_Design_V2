@@ -17,6 +17,8 @@ export interface Client {
   notes: string | null;
   tags: string[];
   is_active: boolean;
+  /** Cadastro de teste ou de demonstração. */
+  eh_teste: boolean;
   created_by: string;
   created_at: string;
   updated_at: string;

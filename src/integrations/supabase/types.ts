@@ -1261,6 +1261,7 @@ export type Database = {
           created_at: string
           created_by: string
           document: string | null
+          eh_teste: boolean
           email: string | null
           id: string
           is_active: boolean
@@ -1280,6 +1281,7 @@ export type Database = {
           created_at?: string
           created_by: string
           document?: string | null
+          eh_teste?: boolean
           email?: string | null
           id?: string
           is_active?: boolean
@@ -1299,6 +1301,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           document?: string | null
+          eh_teste?: boolean
           email?: string | null
           id?: string
           is_active?: boolean
@@ -2107,6 +2110,8 @@ export type Database = {
           art_dpi: string | null
           art_file: string | null
           art_file_data_url: string | null
+          champions_item_id: string | null
+          champions_pedido_id: string | null
           client_company: string | null
           client_email: string | null
           client_name: string
@@ -2150,6 +2155,8 @@ export type Database = {
           art_dpi?: string | null
           art_file?: string | null
           art_file_data_url?: string | null
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
           client_company?: string | null
           client_email?: string | null
           client_name: string
@@ -2193,6 +2200,8 @@ export type Database = {
           art_dpi?: string | null
           art_file?: string | null
           art_file_data_url?: string | null
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
           client_company?: string | null
           client_email?: string | null
           client_name?: string

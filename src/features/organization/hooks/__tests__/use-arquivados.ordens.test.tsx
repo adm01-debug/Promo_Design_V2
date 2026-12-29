@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const banco = vi.hoisted(() => ({
   linhas: [] as Record<string, unknown>[],
   podeMudar: true,
+  recusa: null as Error | null,
   rpc: vi.fn(),
   erro: vi.fn(),
 }));
@@ -30,6 +31,7 @@ vi.mock("@/integrations/supabase/client", () => ({
         update: (mudanca: Record<string, unknown>) => ({
           eq: (_coluna: string, id: unknown) => ({
             select: async () => {
+              if (banco.recusa) return { data: null, error: banco.recusa };
               const alvo = banco.podeMudar ? banco.linhas.filter((l) => l.id === id) : [];
               alvo.forEach((l) => Object.assign(l, mudanca));
               return { data: alvo.map((l) => ({ id: l.id })), error: null };
@@ -55,6 +57,7 @@ describe("useArquivados — ordens de serviço", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     banco.podeMudar = true;
+    banco.recusa = null;
     banco.linhas = [
       {
         id: "os-1",
@@ -86,5 +89,22 @@ describe("useArquivados — ordens de serviço", () => {
       await result.current.devolver.mutateAsync("os-1").catch(() => undefined);
     });
     expect(banco.erro).toHaveBeenCalledWith("Não foi possível devolver. Tente novamente.");
+  });
+
+  it("explica quando o item do pedido já tem outra O.S. ativa", async () => {
+    banco.recusa = Object.assign(
+      new Error(
+        'duplicate key value violates unique constraint "uq_service_orders_item_do_pedido"',
+      ),
+      { code: "23505" },
+    );
+    const { result } = abre();
+    await waitFor(() => expect(result.current.itens).toHaveLength(1));
+    await act(async () => {
+      await result.current.devolver.mutateAsync("os-1").catch(() => undefined);
+    });
+    expect(banco.erro).toHaveBeenCalledWith(
+      "Este item do pedido já tem outra O.S. ativa. Cancele a outra antes.",
+    );
   });
 });
