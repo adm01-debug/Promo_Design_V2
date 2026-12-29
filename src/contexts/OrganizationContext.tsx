@@ -54,9 +54,15 @@ function slugify(input: string): string {
 export function OrganizationProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const qc = useQueryClient();
-  const [currentOrgId, setCurrentOrgId] = useState<string | null>(() =>
-    typeof window !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null,
-  );
+  const [currentOrgId, setCurrentOrgId] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    // Navegador com storage bloqueado lanca aqui e a tela ficaria em branco.
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
 
   const membershipsQuery = useQuery({
     queryKey: ["org-memberships", user?.id],
