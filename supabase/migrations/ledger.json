@@ -1133,6 +1133,11 @@
       "arquivo": "20261231110000_fila_os_webhook_aposentada_para.sql",
       "aplicada_em": null,
       "sha256": "6d842482829f5bc166d4756176fc6d2407e32b31c6b8582cb888802f58e845b6"
+    },
+    {
+      "arquivo": "20261231120000_os_fechada_no_barramento.sql",
+      "aplicada_em": null,
+      "sha256": "f5bc1c732dc5eee7ecb28bfe0bc313b587a1e6483fd47593dd7d51abdc6cb8de"
     }
   ]
 }
