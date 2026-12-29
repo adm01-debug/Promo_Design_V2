@@ -19,17 +19,17 @@
 -- O QUE ENTRA:
 --   * `tg_os_fechada_publicar()` + gatilho `trg_os_fechada_publicar` em
 --     `service_orders`, só no UPDATE que passa de algo para `aprovada`;
---   * um destino `champions` INATIVO em `evento_destinos`, para o barramento
---     deixar de registrar `sem_destino_ativo` quando a publicacao acontecer
---     antes de o Champions ligar o webhook dele.
+--   * NENHUM destino em `evento_destinos`. Decisao de negocio ja registrada em
+--     `docs/pendencias/PND-10-webhooks-erp.md` item 4 e na migration
+--     `20261203160000_os_integracao_so_fast_gravacoes.sql`: a OS fechada tem
+--     UM destino, o Fast Gravacoes, entregue pelo `integration_queue`; o Supply
+--     e disparado pelo Champions quando o orcamento vira pedido; e o Champions
+--     recebe `design.created` / `design.updated` pelo `integration_queue`.
+--     Criar destino aqui inventaria uma terceira rota para o mesmo fato.
 --
--- O QUE **NAO** ENTRA, de proposito:
---   * destino `supply`: quem entrega o `os.fechada` para o Supply e a matriz do
---     coordenador; ligar agora entregaria em rota que nao combinou esquema.
---   * nada e entregue em producao enquanto o destino estiver `ativo = false`:
---     `eventos_publicar` grava em `evento_publicacao_falha` com motivo
---     `sem_destino` e aparece em `evento_fila_saude`, que e o rastro que o
---     coordenador le. Efeito em producao: zero.
+-- Efeito em producao: zero. Sem destino ativo, `eventos_publicar` grava em
+-- `evento_publicacao_falha` (motivo `sem_destino`) e o fato aparece em
+-- `evento_fila_saude` — o rastro que hoje nao existe em lugar nenhum.
 --
 -- Idempotente: `create or replace` e `on conflict do nothing`. Seguro reaplicar.
 -- =============================================================================
@@ -139,24 +139,6 @@ create trigger trg_os_fechada_publicar
   after update of status on public.service_orders
   for each row
   execute function public.tg_os_fechada_publicar();
-
--- -----------------------------------------------------------------------------
--- Destino `champions` declarado e INATIVO: o barramento reconhece o tipo sem
--- entregar nada. Ligar exige o webhook do Champions e é ação do coordenador.
--- -----------------------------------------------------------------------------
-do $$
-begin
-  if not exists (select 1 from public.evento_destinos where nome = 'champions') then
-    perform public.eventos_destino_salvar(
-      'champions',
-      'https://placeholder.invalid/eventos/champions',
-      array['os.fechada'],
-      'PROMO_EVENTOS_CHAMPIONS',
-      false
-    );
-  end if;
-end;
-$$;
 
 comment on function public.tg_os_fechada_publicar() is
   'Publica os.fechada quando a OS vira aprovada. Hoje registra o evento em evento_publicacao_falha com o motivo que falta; ligara de verdade quando o vinculo com Champions e o destino existirem.';

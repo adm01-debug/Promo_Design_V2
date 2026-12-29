@@ -73,12 +73,12 @@ describe("IntegrationsPage", () => {
     mockQueue([]);
   });
 
-  it("avisa quando a fila nao esta sendo enviada", () => {
+  it("avisa que a fila esta aposentada quando ha evento antigo preso", () => {
     mockQueue([buildEvent({ last_error: "non-2xx response", attempts: 3 })]);
     renderPage();
 
-    expect(screen.getByText("A fila não está sendo enviada")).toBeTruthy();
-    expect(screen.getByText(/mais de 15 minutos/)).toBeTruthy();
+    expect(screen.getByText("Fila aposentada — há evento antigo sem envio")).toBeTruthy();
+    expect(screen.getByText(/A entrega de ordens de serviço acontece na aba/)).toBeTruthy();
     expect(screen.getByText("non-2xx response")).toBeTruthy();
     expect(screen.getByText("Pendente")).toBeTruthy();
   });
@@ -87,7 +87,7 @@ describe("IntegrationsPage", () => {
     mockQueue([]);
     renderPage();
 
-    expect(screen.queryByText("A fila não está sendo enviada")).toBeNull();
+    expect(screen.queryByText("Fila aposentada — há evento antigo sem envio")).toBeNull();
     expect(screen.getByText("Nenhum evento na fila")).toBeTruthy();
   });
 
