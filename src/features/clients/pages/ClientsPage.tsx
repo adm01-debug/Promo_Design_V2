@@ -332,7 +332,11 @@ const ClientsPage = () => {
                       )}
                     </div>
                     {c.eh_teste && (
-                      <Badge variant="outline" className="shrink-0" title="Cadastro de demonstração">
+                      <Badge
+                        variant="outline"
+                        className="shrink-0"
+                        title="Cadastro de demonstração"
+                      >
                         Teste
                       </Badge>
                     )}
