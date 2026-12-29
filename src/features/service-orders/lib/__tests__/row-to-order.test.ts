@@ -142,6 +142,12 @@ describe("rowToOrder — optimistic-concurrency & soft-delete metadata", () => {
   it("normalizes art_asset_id null to null (not undefined)", () => {
     expect(rowToOrder(makeRow({ art_asset_id: null })).artAssetId).toBeNull();
   });
+
+  it("carrega a marca de demonstração (eh_teste) e assume false quando ausente", () => {
+    const marcada = { ...makeRow(), eh_teste: true } as unknown as Row;
+    expect(rowToOrder(marcada).ehTeste).toBe(true);
+    expect(rowToOrder(makeRow()).ehTeste).toBe(false);
+  });
 });
 
 describe("rowToOrder — status pass-through", () => {
