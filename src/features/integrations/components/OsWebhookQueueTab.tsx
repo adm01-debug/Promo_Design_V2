@@ -71,7 +71,7 @@ export function OsWebhookQueueTab() {
             <summary>Detalhe técnico</summary>
             <p className="mt-1 break-words font-mono">
               os_webhook_queue não recebe mais evento desde 20261231110000; o reenvio usa o
-              integration_queue (destino erp)
+              integration_queue (destino fast_gravacoes)
             </p>
           </details>
         </Alert>
