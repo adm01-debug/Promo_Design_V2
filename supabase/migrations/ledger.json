@@ -1123,6 +1123,11 @@
       "arquivo": "20261230100000_chaves_mestras_e039.sql",
       "aplicada_em": null,
       "sha256": "39db31fd81153d3643a88f2be99b9890375dd6f75326451836ef96785c5eae35"
+    },
+    {
+      "arquivo": "20261230110000_chaves_mestras_colunas.sql",
+      "aplicada_em": null,
+      "sha256": "4b0853f9e3b49a7eb5e0d15dba05f7f2cd3b94f5e5227b56a4a94fc43b94692e"
     }
   ]
 }
