@@ -86,7 +86,7 @@ function useShareLookup(token: string | undefined) {
 }
 
 const BrandSharePublicPage = () => {
-  usePageTitle("Guia da marca");
+  usePageTitle("Guia da marca", true);
   const { token = "" } = useParams<{ token: string }>();
   const { loading, error, data, reload } = useShareLookup(token);
 
