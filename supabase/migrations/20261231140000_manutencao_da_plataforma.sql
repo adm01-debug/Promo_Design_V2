@@ -209,3 +209,20 @@ BEGIN
     EXECUTE format('REVOKE DELETE, TRUNCATE ON %s FROM anon, authenticated, service_role', v_t);
   END LOOP;
 END $$;
+
+-- E a particao dos proximos meses nasce igual.
+DO $$
+DECLARE
+  v_def text := pg_get_functiondef('public.create_audit_log_partition(date)'::regprocedure);
+  v_antes constant text := 'ON public.%I FROM PUBLIC, anon, authenticated'', v_name);';
+  v_novo text;
+BEGIN
+  IF v_def ~ 'REVOKE DELETE, TRUNCATE ON public.%I FROM service_role' THEN
+    RETURN;
+  END IF;
+  v_novo := replace(v_def, v_antes, v_antes || E'\n  EXECUTE format(''REVOKE DELETE, TRUNCATE ON public.%I FROM service_role'', v_name);');
+  IF v_novo = v_def THEN
+    RAISE EXCEPTION 'trecho nao encontrado em create_audit_log_partition';
+  END IF;
+  EXECUTE v_novo;
+END $$;
