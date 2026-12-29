@@ -72,6 +72,9 @@ const MockupTemplates = () => {
         productSku: src.productSku,
         thumbnailUrl: src.thumbnailUrl,
         editorState: src.editorState ?? undefined,
+        // A cópia do modelo nasce rascunho comum: sem isso o `editorState`
+        // clonado carrega o selo de template e a biblioteca junta duplicatas.
+        isTemplate: false,
       });
       toast.success("Cópia criada em seus rascunhos.");
       navigate("/mockup/drafts");
