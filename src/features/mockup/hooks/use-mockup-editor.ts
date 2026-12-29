@@ -8,7 +8,7 @@ import {
   type SurfaceType,
 } from "@/features/mockup";
 import { getWarpedPreview, clearWarpCache, applyMeshWarp } from "@/features/mockup";
-import { generateApprovalPdf } from "@/features/mockup";
+import { generateApprovalPdf } from "@/features/mockup/lib/pdf-export";
 import { toast } from "sonner";
 import { useMockupDrafts } from "@/features/mockup";
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";

@@ -2,7 +2,9 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useOrganizations } from "@/hooks/use-organization";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useContadorOsAbertas } from "@/features/service-orders";
+// Import direto do modulo: o barrel `service-orders` reexporta os geradores de PDF
+// (jspdf + jspdf-autotable estaticos) e arrastava ~800 kB para o pacote inicial do menu.
+import { useContadorOsAbertas } from "@/features/service-orders/hooks/use-service-orders";
 import { motion, AnimatePresence } from "framer-motion";
 
 import {

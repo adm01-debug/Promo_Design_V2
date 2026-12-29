@@ -13,7 +13,8 @@ import KeyboardShortcutsDialog from "./KeyboardShortcutsDialog";
 import OnboardingTour from "./OnboardingTour";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useServiceOrderRealtime } from "@/features/service-orders";
+// Direto do modulo: o barrel reexporta geradores de PDF (jspdf) e os leva ao pacote inicial.
+import { useServiceOrderRealtime } from "@/features/service-orders/hooks/use-service-order-realtime";
 import { montarTrilha } from "./nav-items";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { useMediaQuery } from "@/hooks/use-media-query";
