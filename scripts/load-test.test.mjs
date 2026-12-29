@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { avaliar, percentil, resolverBase, resumir } from "./load-test.mjs";
+import { GERADORES, avaliar, percentil, resolverBase, resumir } from "./load-test.mjs";
 
 const LIMITES = { maxErrorRate: 0.01, maxP95Ms: 5000 };
 
@@ -91,5 +91,29 @@ describe("load-test: avaliar", () => {
 
   it("exatamente no limite ainda aprova", () => {
     expect(avaliar(resumir([req(5000, 200)]), LIMITES)).toEqual([]);
+  });
+});
+
+describe("load-test: GERADORES x schema de producao", () => {
+  // `mockup-ai/lib.ts` diz `areaWidth: z.number().min(0.1).max(200).optional()`.
+  // Reproduzido aqui em vez de importado: o import puxa `https://esm.sh/zod@3`
+  // dentro do vitest, e o que se quer travar e a faixa, nao a biblioteca.
+  const AREA_MIN = 0.1;
+  const AREA_MAX = 200;
+
+  it("mockup-ai: areaWidth/areaHeight ficam dentro da faixa aceita pela funcao", () => {
+    // 2000 amostras cobrem o problema real: `Math.random() * 100` caia abaixo
+    // de 0.1 em ~0.1% das vezes e foi exatamente essa requisicao que virou 422.
+    for (let i = 0; i < 2000; i += 1) {
+      const p = GERADORES["mockup-ai"]();
+      expect(p.areaWidth).toBeGreaterThanOrEqual(AREA_MIN);
+      expect(p.areaWidth).toBeLessThanOrEqual(AREA_MAX);
+      expect(p.areaHeight).toBeGreaterThanOrEqual(AREA_MIN);
+      expect(p.areaHeight).toBeLessThanOrEqual(AREA_MAX);
+    }
+  });
+
+  it("mockup-ai: payload sempre traz a action que o schema discrimina", () => {
+    expect(GERADORES["mockup-ai"]().action).toBe("suggest-placement");
   });
 });
