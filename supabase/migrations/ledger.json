@@ -1167,12 +1167,7 @@
     {
       "arquivo": "20261231180000_chave_do_dono_preenchida.sql",
       "aplicada_em": null,
-      "sha256": "b43954ccea32a07b83212c213c9c0bdb650166be1fd59a54fa2501ec3a2a6615"
-    },
-    {
-      "arquivo": "20261231180001_backfill_sem_usuario.sql",
-      "aplicada_em": null,
-      "sha256": "7d6cd723d9994e3cfe595243626b0e8e21b72a220a29ef0c6810f6922dd4fa6d"
+      "sha256": "305d7da66900836cdc63dc031cb342e1e672d39cf52eb746ab1cf2ac2042ccd4"
     }
   ]
 }
