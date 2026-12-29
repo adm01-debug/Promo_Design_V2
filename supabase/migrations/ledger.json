@@ -1130,6 +1130,11 @@
       "sha256": "63517c25363126de2543a009e64ae1f53338e8fbd469f35fdb480649e77fd9d1"
     },
     {
+      "arquivo": "20261230120000_convite_da_organizacao.sql",
+      "aplicada_em": null,
+      "sha256": "d2238b0d7bf77772259bcbfbe6e1d32e4c0bf39d77c31b5ca5f84addf9b5ff4d"
+    },
+    {
       "arquivo": "20261231100000_auditoria_amostral_os.sql",
       "aplicada_em": null,
       "sha256": "6085775c3e95061762aa9c5bc5b0b87e79b76c5df835b95b6d54f4e42b812c7c"
