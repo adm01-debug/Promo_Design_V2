@@ -490,7 +490,7 @@ const ServiceOrder = () => {
   );
 
   const getValidatedPdfBlob = useCallback(
-    (_actionLabel: "visualizar" | "gerar") => {
+    () => {
       const validationErrors = validateForm(form);
       if (Object.keys(validationErrors).length > 0) {
         mostrarErros(validationErrors);
@@ -506,14 +506,14 @@ const ServiceOrder = () => {
   );
 
   const handlePreviewPdf = useCallback(() => {
-    const blob = getValidatedPdfBlob("visualizar");
+    const blob = getValidatedPdfBlob();
     if (!blob) return;
     setPreviewBlob(blob);
     setPreviewOpen(true);
   }, [getValidatedPdfBlob]);
 
   const handleDownloadPdf = useCallback(() => {
-    const blob = getValidatedPdfBlob("gerar");
+    const blob = getValidatedPdfBlob();
     if (!blob) return;
     setPreviewBlob(blob);
     setPreviewOpen(true);
@@ -522,7 +522,7 @@ const ServiceOrder = () => {
   const registrarOs = useCallback(
     (tipo: "os_pdf" | "os_impressao" | "arte_final") =>
       registrarSaida({ tipo, registro: editId, detalhe: form.osNumber }),
-    [registrarSaida, editId, form.osNumber],
+    [registrarSaida, editId, form],
   );
 
   const handleDownloadFinalArt = useCallback(async () => {
