@@ -1165,14 +1165,14 @@
       "sha256": "3bd73312061a3b87311333c1fc230157972a71f5ca817d6c923b8fa3a2830385"
     },
     {
+      "arquivo": "20261231155000_backfill_sem_usuario.sql",
+      "aplicada_em": null,
+      "sha256": "df61d02b06dd7e25a0dfd1f113f8ffb84f398cb4fc95f0eec24aa5d9fc2fe13f"
+    },
+    {
       "arquivo": "20261231160000_chave_do_dono_preenchida.sql",
       "aplicada_em": null,
       "sha256": "c8c66f391ba19e9c00699199efd16879051dd41d49d97daa164e00dd39f0219b"
-    },
-    {
-      "arquivo": "20261231170000_backfill_sem_usuario.sql",
-      "aplicada_em": null,
-      "sha256": "df61d02b06dd7e25a0dfd1f113f8ffb84f398cb4fc95f0eec24aa5d9fc2fe13f"
     }
   ]
 }
