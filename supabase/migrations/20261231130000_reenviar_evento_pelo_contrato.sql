@@ -7,7 +7,10 @@
 -- tg_os_integration_enqueue: `pronta` -> os.closed e `entregue` -> os.completed.
 --
 -- O reenvio manda a situacao ATUAL da OS. Nos demais status nao ha o que entregar, e a pessoa
--- recebe o motivo. O que ja foi entregue nao vai de novo.
+-- recebe o motivo. O que ja foi entregue nao vai de novo, e OS excluida nao vai.
+--
+-- OS entregue so vai se o Fast Gravacoes ja recebeu o fechamento dela. Sem isso ele nao a conhece e
+-- abriria um servico novo para uma peca que ja saiu.
 --
 -- VOLTA: recriar requeue_os_webhook pela 20261231110000.
 
@@ -34,6 +37,7 @@ BEGIN
   SELECT so.* INTO v_os
     FROM public.service_orders so
    WHERE so.id = v_fila.os_id
+     AND so.deleted_at IS NULL
      AND (
        so.user_id = auth.uid()
        OR (
@@ -69,6 +73,18 @@ BEGIN
        AND i.status = 'delivered'
   ) THEN
     RAISE EXCEPTION 'ERR_ALREADY_DELIVERED';
+  END IF;
+
+  IF v_evento = 'os.completed' AND NOT EXISTS (
+    SELECT 1
+      FROM public.integration_queue i
+     WHERE i.entity = 'service_order'
+       AND i.entity_id = v_os.id
+       AND i.event = 'os.closed'
+       AND i.destination = 'fast_gravacoes'
+       AND i.status = 'delivered'
+  ) THEN
+    RAISE EXCEPTION 'ERR_OS_DESCONHECIDA_NO_DESTINO';
   END IF;
 
   PERFORM public.integration_enqueue(

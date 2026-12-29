@@ -18,6 +18,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   ERR_ALREADY_DELIVERED: "Este evento já foi entregue.",
   ERR_SEM_DESTINO:
     "A ordem de serviço só é enviada quando fica pronta ou entregue. Nesta situação não há o que reenviar.",
+  ERR_OS_DESCONHECIDA_NO_DESTINO:
+    "O Fast Gravações nunca recebeu esta ordem de serviço. Reenviar agora abriria um serviço novo para uma peça já entregue.",
 };
 
 /**
