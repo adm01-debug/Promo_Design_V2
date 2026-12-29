@@ -20,6 +20,7 @@ import {
 import { MaintenanceStorageSection } from "./MaintenanceStorageSection";
 import { MaintenanceFailuresPanel } from "./MaintenanceFailuresPanel";
 import { MaintenanceDurationPanel } from "./MaintenanceDurationPanel";
+import { RetentionSettingsPanel } from "./RetentionSettingsPanel";
 import { SloBaselinePanel } from "./SloBaselinePanel";
 import { HealthDashboardPanel } from "./HealthDashboardPanel";
 import { FailureHeatmapPanel } from "./FailureHeatmapPanel";
@@ -104,11 +105,6 @@ export function MaintenancePanel() {
 
         {/* Incidentes recentes (60 min) */}
         <RecentIncidentsPanel />
-
-        <p className="text-xs text-muted-foreground">
-          Auditoria, notificações e histórico de status ficam guardados. Nenhuma rotina apaga esses
-          registros.
-        </p>
 
         {/* Métricas de retenção */}
         {isStatsLoading ? (
@@ -208,6 +204,8 @@ export function MaintenancePanel() {
             </div>
           )}
         </div>
+
+        <RetentionSettingsPanel />
 
         {/* Latência (percentis) */}
         <MaintenanceDurationPanel />
