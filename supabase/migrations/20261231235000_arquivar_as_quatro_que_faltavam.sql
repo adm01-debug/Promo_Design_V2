@@ -39,6 +39,18 @@ ALTER TABLE public.integration_technique_map
 CREATE UNIQUE INDEX IF NOT EXISTS uq_integration_technique_map_vivo
   ON public.integration_technique_map (promo_technique) WHERE arquivado_em IS NULL;
 
+-- As duas tabelas com coluna própria guardam a chave em CONSTRAINT, que valeria
+-- também para a linha arquivada e impediria reconvidar/religar a mesma pessoa.
+ALTER TABLE public.organization_members
+  DROP CONSTRAINT IF EXISTS organization_members_organization_id_user_id_key;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_organization_members_vivo
+  ON public.organization_members (organization_id, user_id) WHERE arquivado_em IS NULL;
+
+ALTER TABLE public.organization_invites
+  DROP CONSTRAINT IF EXISTS organization_invites_organization_id_email_key;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_organization_invites_vivo
+  ON public.organization_invites (organization_id, email) WHERE arquivado_em IS NULL;
+
 -- 3. Acesso cortado na hora, linha guardada -----------------------------------------------------
 -- Recria os três ajudantes com a mesma assinatura; o corpo é o de
 -- 20260513184438_39508a12 com a condição de não arquivado.
@@ -171,6 +183,14 @@ BEGIN
 END $$;
 
 -- 6. Arquivado sai das listas (members e invites não tinham a policy restritiva) -----------------
+-- organization_members nunca teve policy de DELETE: o botão "Remover membro" da tela
+-- (src/hooks/use-organization.ts:47) é barrado pelo RLS. Sem a permissão abaixo o gatilho
+-- desta tabela nunca rodaria; o dono passa a poder remover, e remover arquiva.
+DROP POLICY IF EXISTS "Owners can remove members" ON public.organization_members;
+CREATE POLICY "Owners can remove members" ON public.organization_members
+  FOR DELETE TO authenticated
+  USING (has_role((SELECT auth.uid()), organization_id, 'owner'::app_role));
+
 DROP POLICY IF EXISTS "Arquivado fica fora das listas" ON public.organization_members;
 CREATE POLICY "Arquivado fica fora das listas" ON public.organization_members AS RESTRICTIVE
   FOR SELECT TO authenticated USING (arquivado_em IS NULL);
