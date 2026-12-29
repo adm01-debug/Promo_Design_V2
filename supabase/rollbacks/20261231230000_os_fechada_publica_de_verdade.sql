@@ -5,7 +5,7 @@
 -- vez de publicar). Nao mexe no barramento nem na `outbox`: os eventos que ja
 -- sairam ficam.
 --
--- Aplicar: psql "$SUPABASE_DB_URL" -f supabase/migrations/volta/20261231230000_os_fechada_publica_de_verdade.sql
+-- Aplicar: psql "$SUPABASE_DB_URL" -f supabase/rollbacks/20261231230000_os_fechada_publica_de_verdade.sql
 -- Depois:  reaplique a 20261231230000 para voltar ao estado atual.
 
 begin;
