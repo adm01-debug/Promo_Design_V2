@@ -255,6 +255,7 @@ export function useMockupEditorExports(opts: UseMockupEditorExportsOptions) {
       qtdLiberada: "",
       fazParteKit: false,
       gravacaoDetalhe: "",
+      execucao: "",
     });
     pdf.save(`arte-final-${productSku || "export"}.pdf`);
     toast.success("Arte Final exportada!");
