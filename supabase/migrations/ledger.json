@@ -1158,6 +1158,11 @@
       "arquivo": "20261231140000_manutencao_da_plataforma.sql",
       "aplicada_em": null,
       "sha256": "3276d080f5f355af959479276893e9b8d9d47b08b24e3c44a991db6f74a91670"
+    },
+    {
+      "arquivo": "20261231150000_registro_de_saida.sql",
+      "aplicada_em": null,
+      "sha256": "3bd73312061a3b87311333c1fc230157972a71f5ca817d6c923b8fa3a2830385"
     }
   ]
 }

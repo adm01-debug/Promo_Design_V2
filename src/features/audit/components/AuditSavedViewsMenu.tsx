@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { isAuditAction } from "../hooks/use-audit-log";
 import {
   useAuditSavedViews,
   useCreateAuditSavedView,
@@ -64,10 +65,7 @@ function fromFiltersPayload(f: AuditSavedViewFilters): AuditFilterState {
   return {
     from: parseDate(f.from),
     to: parseDate(f.to),
-    actions: (f.actions ?? []).filter(
-      (a): a is "INSERT" | "UPDATE" | "DELETE" =>
-        a === "INSERT" || a === "UPDATE" || a === "DELETE",
-    ),
+    actions: (f.actions ?? []).filter(isAuditAction),
     tableName: f.tableName,
     userId: f.userId,
     recordIdQuery: f.recordIdQuery ?? "",

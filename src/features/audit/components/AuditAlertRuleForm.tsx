@@ -29,12 +29,12 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { toast } from "sonner";
 import { useCreateAuditAlertRule } from "../hooks/use-audit-alerts";
 import type { AuditAdvancedCondition, AuditAdvancedOp } from "../hooks/use-audit-alerts";
-import type { AuditAction } from "../hooks/use-audit-log";
+import { AUDIT_ACTIONS, type AuditAction } from "../hooks/use-audit-log";
 import type { AuditFilterState } from "./AuditFilters";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { plural } from "@/lib/plural";
 
-const ALL_ACTIONS: AuditAction[] = ["INSERT", "UPDATE", "DELETE"];
+const ALL_ACTIONS: readonly AuditAction[] = AUDIT_ACTIONS;
 const SENTINEL_ANY = "__any__";
 
 type RecipientsMode = "owner" | "organization" | "users";

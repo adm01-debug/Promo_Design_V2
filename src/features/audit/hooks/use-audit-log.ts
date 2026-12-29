@@ -1,7 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export type AuditAction = "INSERT" | "UPDATE" | "DELETE";
+export const AUDIT_ACTIONS = ["INSERT", "UPDATE", "DELETE", "EXPORT"] as const;
+export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+export const isAuditAction = (x: string): x is AuditAction =>
+  (AUDIT_ACTIONS as readonly string[]).includes(x);
 
 export interface AuditEntry {
   id: string;
@@ -50,7 +53,7 @@ function applyFilters<Q>(query: Q, f: AuditFilters): Q {
   q = q.eq("organization_id", f.organizationId);
   if (f.from) q = q.gte("created_at", f.from);
   if (f.to) q = q.lte("created_at", f.to);
-  if (f.actions && f.actions.length > 0 && f.actions.length < 3) {
+  if (f.actions && f.actions.length > 0 && f.actions.length < AUDIT_ACTIONS.length) {
     q = q.in("action", f.actions);
   }
   if (f.tableName) q = q.eq("table_name", f.tableName);

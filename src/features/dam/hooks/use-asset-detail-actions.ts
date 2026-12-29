@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { downloadUrl } from "@/lib/utils";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { getAssetSignedUrl, type Asset } from "../hooks/use-assets";
 
 export function useAssetDetailActions(
@@ -11,6 +13,7 @@ export function useAssetDetailActions(
   },
 ) {
   const [url, setUrl] = useState<string | null>(null);
+  const registrarSaida = useRegistrarSaida();
 
   useEffect(() => {
     if (!asset) {
@@ -20,8 +23,21 @@ export function useAssetDetailActions(
     getAssetSignedUrl(asset.file_path, 3600).then(setUrl);
   }, [asset]);
 
+  const handleDownload = async () => {
+    if (!url || !asset) return;
+    if (
+      !(await registrarSaida({ tipo: "arquivo_original", registro: asset.id, detalhe: asset.name }))
+    )
+      return;
+    downloadUrl(url, asset.name);
+  };
+
   const handleCopyUrl = async () => {
-    if (!url) return;
+    if (!url || !asset) return;
+    if (
+      !(await registrarSaida({ tipo: "link_do_arquivo", registro: asset.id, detalhe: asset.name }))
+    )
+      return;
     try {
       await navigator.clipboard.writeText(url);
       toast.success("URL copiada");
@@ -53,5 +69,6 @@ export function useAssetDetailActions(
   return {
     url,
     handleCopyUrl,
+    handleDownload,
   };
 }
