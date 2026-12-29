@@ -6,7 +6,6 @@ import {
   Info,
   Bug,
   Trash2,
-  Download,
   ChevronDown,
   ChevronUp,
   Activity,
@@ -62,6 +61,7 @@ function DiagnosticsPanel() {
     refresh();
   };
 
+  /* Exportação sai da tela (regra do dono). Função preservada para uso interno.
   const exportJson = () => {
     const blob = new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -72,6 +72,7 @@ function DiagnosticsPanel() {
     URL.revokeObjectURL(url);
   };
 
+  */
   return (
     <>
       <ConfirmDialog
@@ -110,15 +111,6 @@ function DiagnosticsPanel() {
             </Button>
             <Button variant="ghost" size="sm" onClick={refresh} className="text-xs">
               Atualizar
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={exportJson}
-              disabled={entries.length === 0}
-              className="text-xs"
-            >
-              <Download className="w-4 h-4 " /> JSON
             </Button>
             <Button
               variant="ghost"
