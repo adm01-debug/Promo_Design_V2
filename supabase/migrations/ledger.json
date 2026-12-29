@@ -1168,6 +1168,11 @@
       "arquivo": "20261231180000_chave_do_dono_preenchida.sql",
       "aplicada_em": null,
       "sha256": "305d7da66900836cdc63dc031cb342e1e672d39cf52eb746ab1cf2ac2042ccd4"
+    },
+    {
+      "arquivo": "20261231193000_cnpj_so_com_digito_verificador.sql",
+      "aplicada_em": null,
+      "sha256": "4b4538b102514f52391a4fb913bf5a0d2a199cc12562bd4afa69a4d980504a03"
     }
   ]
 }
