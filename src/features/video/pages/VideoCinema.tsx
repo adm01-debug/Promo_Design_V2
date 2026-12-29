@@ -28,10 +28,12 @@ import {
   type GradingPreset,
 } from "@/features/video/components/CinemaConstants";
 import { mensagemErro } from "@/lib/mensagem-erro";
+import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { PageTitle } from "../../../components/PageHeader";
 
 const VideoCinema = () => {
   const navigate = useNavigate();
+  const registrarSaida = useRegistrarSaida();
   const location = useLocation();
   const volta = (location.state as { volta?: string } | null)?.volta;
   const setCinemaPrefs = useCinemaStore((s) => s.setPreferences);
@@ -141,6 +143,8 @@ const VideoCinema = () => {
 
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("Falha ao gerar PNG");
+      if (!(await registrarSaida({ tipo: "mockup", detalhe: `quadro ${selectedPreset.id}` })))
+        return;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
