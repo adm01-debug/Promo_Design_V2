@@ -27,9 +27,10 @@ type EventFilter = OsWebhookEventName | "all";
 const FILTROS_DA_FILA_OS = { situacao: "all", evento: "all" };
 
 /**
- * Fila de webhooks das ordens de servico para o ERP (os_webhook_queue). O
- * os-webhook-dispatcher roda em self-disable enquanto ERP_WEBHOOK_URL e
- * ERP_WEBHOOK_SECRET não existirem, por isso o alerta de fila parada.
+ * Fila de webhooks das ordens de servico para o ERP (os_webhook_queue).
+ * Aposentada: desde 20261231110000 o trigger parou de alimenta-la e o envio
+ * de OS acontece pelo integration_queue (aba "Champions, Supply e Fast
+ * Gravações"). As linhas que restarem sao legado; nao ha mais pendencia nova.
  */
 export function OsWebhookQueueTab() {
   const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DA_FILA_OS);
@@ -58,17 +59,19 @@ export function OsWebhookQueueTab() {
       {stuck > 0 && (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <AlertTitle>A fila não está sendo enviada</AlertTitle>
+          <AlertTitle>Fila aposentada — há evento antigo sem envio</AlertTitle>
           <AlertDescription>
             {stuck === 1
-              ? "1 evento está pendente há mais de 15 minutos e o envio já deveria ter acontecido."
-              : `${stuck} eventos estão pendentes há mais de 15 minutos e o envio já deveria ter acontecido.`}{" "}
-            Avise o administrador: o envio está parado.
+              ? "1 evento antigo ficou nesta fila sem ser enviado."
+              : `${stuck} eventos antigos ficaram nesta fila sem ser enviados.`}{" "}
+            A entrega de ordens de serviço acontece na aba "Champions, Supply e Fast Gravações". Use
+            "Reenviar" para entregar o evento por lá.
           </AlertDescription>
           <details className="mt-2 text-caption">
             <summary>Detalhe técnico</summary>
             <p className="mt-1 break-words font-mono">
-              ERP_WEBHOOK_URL, ERP_WEBHOOK_SECRET (edge function os-webhook-dispatcher)
+              os_webhook_queue não recebe mais evento desde 20261231110000; o reenvio usa o
+              integration_queue (destino erp)
             </p>
           </details>
         </Alert>

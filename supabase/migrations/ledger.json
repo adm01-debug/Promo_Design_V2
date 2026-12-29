@@ -1125,9 +1125,19 @@
       "sha256": "39db31fd81153d3643a88f2be99b9890375dd6f75326451836ef96785c5eae35"
     },
     {
+      "arquivo": "20261230110000_chaves_mestras_colunas.sql",
+      "aplicada_em": null,
+      "sha256": "63517c25363126de2543a009e64ae1f53338e8fbd469f35fdb480649e77fd9d1"
+    },
+    {
       "arquivo": "20261231100000_auditoria_amostral_os.sql",
       "aplicada_em": null,
       "sha256": "6085775c3e95061762aa9c5bc5b0b87e79b76c5df835b95b6d54f4e42b812c7c"
+    },
+    {
+      "arquivo": "20261231110000_fila_os_webhook_aposentada_para.sql",
+      "aplicada_em": null,
+      "sha256": "6d842482829f5bc166d4756176fc6d2407e32b31c6b8582cb888802f58e845b6"
     }
   ]
 }
