@@ -45,10 +45,15 @@ import {
   getLogoDataUrl,
   ServiceOrderData,
   TECHNIQUES,
+  EXECUCAO_LABELS,
   generateOsNumber,
   validateForm,
 } from "@/features/service-orders";
 import ServiceOrderTopBar from "@/features/service-orders/components/ServiceOrderTopBar";
+import type {
+  Execucao,
+  StoredServiceOrder,
+} from "@/features/service-orders/hooks/use-service-orders";
 import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
 import type { Asset } from "@/features/dam";
 import AssetVersionUpdateBanner from "@/features/service-orders/components/AssetVersionUpdateBanner";
@@ -152,6 +157,7 @@ const ServiceOrder = () => {
         qtdLiberada: existingOrder.qtdLiberada || "",
         fazParteKit: existingOrder.fazParteKit || false,
         gravacaoDetalhe: existingOrder.gravacaoDetalhe || "",
+        execucao: existingOrder.execucao ?? "",
       });
       setCurrentStatus(existingOrder.status);
       setSaved(true);
@@ -235,6 +241,7 @@ const ServiceOrder = () => {
         qtdLiberada: existingOrder.qtdLiberada || "",
         fazParteKit: existingOrder.fazParteKit || false,
         gravacaoDetalhe: existingOrder.gravacaoDetalhe || "",
+        execucao: existingOrder.execucao ?? "",
       };
     }
     return {
@@ -269,6 +276,7 @@ const ServiceOrder = () => {
       qtdLiberada: "",
       fazParteKit: false,
       gravacaoDetalhe: "",
+      execucao: "",
     };
   });
 
@@ -419,7 +427,8 @@ const ServiceOrder = () => {
 
   /** O banco guarda o caminho no Storage (ou o base64 legado), nunca a URL assinada: ela expira em 1h. */
   const formParaSalvar = useCallback((): ServiceOrderData => {
-    return artPreviewUrl ? form : { ...form, artFileDataUrl: "" };
+    const base = artPreviewUrl ? form : { ...form, artFileDataUrl: "" };
+    return { ...base, execucao: base.execucao || undefined };
   }, [form, artPreviewUrl]);
 
   const handleSave = useCallback(async () => {
@@ -432,7 +441,10 @@ const ServiceOrder = () => {
     setSalvando(true);
     try {
       if (editId) {
-        await updateOrder(editId, { ...formParaSalvar(), status: currentStatus });
+        await updateOrder(editId, {
+          ...(formParaSalvar() as unknown as Partial<StoredServiceOrder>),
+          status: currentStatus,
+        });
         toast.success("Ordem de Serviço atualizada!");
         setSaved(true);
         setAlterado(false);
@@ -442,7 +454,9 @@ const ServiceOrder = () => {
           deletedAt: _da,
           ...formWithoutMeta
         } = formParaSalvar() as typeof form & { lockVersion?: number; deletedAt?: string | null };
-        const newOrder = await addOrder(formWithoutMeta);
+        const newOrder = await addOrder(
+          formWithoutMeta as unknown as Parameters<typeof addOrder>[0],
+        );
         setAbertaId(newOrder.id);
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
         toast.success("Ordem de Serviço salva!");
@@ -944,6 +958,29 @@ const ServiceOrder = () => {
                     checked={form.fazParteKit}
                     onCheckedChange={(v) => update("fazParteKit", v)}
                   />
+                </FormField>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-border">
+                <FormField
+                  id="os-execu-o"
+                  label="Execu\u00e7\u00e3o"
+                  hint="Define quem produz: o Fast grava ou a compra vai para o Supply."
+                >
+                  <Select
+                    value={form.execucao || "nao-informada"}
+                    onValueChange={(v) =>
+                      update("execucao", v === "nao-informada" ? "" : (v as Execucao))
+                    }
+                  >
+                    <SelectTrigger id="os-execu-o">
+                      <SelectValue placeholder="N\u00e3o informada" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="nao-informada">N\u00e3o informada</SelectItem>
+                      <SelectItem value="interna">{EXECUCAO_LABELS.interna}</SelectItem>
+                      <SelectItem value="externa">{EXECUCAO_LABELS.externa}</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </FormField>
               </div>
             </section>

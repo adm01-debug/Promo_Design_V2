@@ -42,13 +42,16 @@ function makeValidForm(overrides: Partial<ServiceOrderData> = {}): ServiceOrderD
     qtdLiberada: "",
     fazParteKit: false,
     gravacaoDetalhe: "",
+    execucao: "",
     artAssetId: null,
     ...overrides,
   };
 }
 
 function makeRow(overrides: Partial<Tables<"service_orders">> = {}): Tables<"service_orders"> {
-  const base: Tables<"service_orders"> = {
+  // `execucao` vem da migration 20261228000000; o types.ts gerado so a conhece
+  // depois de ela ser aplicada, por isso o fixture e tipado pela sua propria forma.
+  const base = {
     id: "22222222-2222-4222-8222-222222222222",
     user_id: "33333333-3333-4333-8333-333333333333",
     os_number: "OS-0001",
@@ -82,6 +85,7 @@ function makeRow(overrides: Partial<Tables<"service_orders">> = {}): Tables<"ser
     qtd_liberada: null,
     faz_parte_kit: false,
     gravacao_detalhe: null,
+    execucao: null,  // coluna criada pela migration 20261228000000
     art_asset_id: null,
     lock_version: 1,
     deleted_at: null,
@@ -89,7 +93,7 @@ function makeRow(overrides: Partial<Tables<"service_orders">> = {}): Tables<"ser
     last_modified_by: null,
     created_at: "2025-01-01T00:00:00Z",
     updated_at: "2025-01-01T00:00:00Z",
-  };
+  } as unknown as Tables<"service_orders">;
   return { ...base, ...overrides };
 }
 

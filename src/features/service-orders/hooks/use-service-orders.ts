@@ -4,9 +4,12 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useOrganizations } from "@/hooks/use-organization";
-import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
+import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 import { checkOrderEdit, OrderEditError, type OrderEditViolation } from "../lib/order-edit-guard";
 import { ErroAviso } from "@/lib/mensagem-erro";
+
+/** Onde a peça é gravada: `interna` (Fast) ou `externa` (fabricado/gravadora). */
+export type Execucao = "interna" | "externa";
 
 /**
  * Telemetria de conformidade: registra tentativas bloqueadas pela guarda de edição.
@@ -89,6 +92,8 @@ export interface StoredServiceOrder {
   qtdLiberada: string;
   fazParteKit: boolean;
   gravacaoDetalhe: string;
+  /** `interna` = Fast; `externa` = fabricado/gravadora. `null` = não informado. */
+  execucao?: Execucao | null;
   artAssetId?: string | null;
   lockVersion: number;
   deletedAt?: string | null;
@@ -130,6 +135,7 @@ export function rowToOrder(row: Tables<"service_orders">): StoredServiceOrder {
     qtdLiberada: row.qtd_liberada ?? "",
     fazParteKit: row.faz_parte_kit ?? false,
     gravacaoDetalhe: row.gravacao_detalhe ?? "",
+    execucao: (row as unknown as { execucao?: Execucao | null }).execucao ?? null,
     artAssetId: (row as unknown as { art_asset_id?: string | null }).art_asset_id ?? null,
     lockVersion: (row as unknown as { lock_version?: number }).lock_version ?? 1,
     deletedAt: (row as unknown as { deleted_at?: string | null }).deleted_at,
@@ -351,7 +357,8 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
           faz_parte_kit: order.fazParteKit,
           gravacao_detalhe: order.gravacaoDetalhe || null,
           art_asset_id: order.artAssetId ?? null,
-        })
+          execucao: (order as { execucao?: Execucao | null }).execucao ?? null,
+        } as unknown as TablesInsert<"service_orders">)
         .select()
         .single();
       if (error) throw error;
@@ -419,6 +426,8 @@ export function useServiceOrders(options: UseServiceOrdersOptions = {}) {
       if (updates.gravacaoDetalhe !== undefined)
         dbUpdates.gravacao_detalhe = updates.gravacaoDetalhe || null;
       if (updates.artAssetId !== undefined) dbUpdates.art_asset_id = updates.artAssetId ?? null;
+      if (updates.execucao !== undefined)
+        (dbUpdates as Record<string, unknown>).execucao = updates.execucao ?? null;
 
       if (Object.keys(dbUpdates).length === 0) return;
 
