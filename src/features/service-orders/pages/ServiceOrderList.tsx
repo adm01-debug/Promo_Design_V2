@@ -468,6 +468,15 @@ const ServiceOrderList = () => {
                               )}
                               {cfg.label}
                             </Badge>
+                            {order.ehTeste && (
+                              <Badge
+                                variant="outline"
+                                className="shrink-0 text-caption"
+                                title="Ordem de demonstração"
+                              >
+                                Teste
+                              </Badge>
+                            )}
                           </div>
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                             {isOverdue(order) ? (

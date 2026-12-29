@@ -1183,6 +1183,11 @@
       "arquivo": "20261231210000_os_guarda_o_item_do_pedido.sql",
       "aplicada_em": null,
       "sha256": "626c3fca867504b689871ca48d2c3fad2cdee48c21dfd02909b373b015f0b1af"
+    },
+    {
+      "arquivo": "20261231220000_os_de_exemplo_marcadas.sql",
+      "aplicada_em": null,
+      "sha256": "e1db502bd38b4da8587203c9f5e4b4e5cfefb7f50b780b36bdc88fa40eb7c7a6"
     }
   ]
 }

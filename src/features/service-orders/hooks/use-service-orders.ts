@@ -95,6 +95,8 @@ export interface StoredServiceOrder {
   gravacaoDetalhe: string;
   /** `interna` = Fast; `externa` = fabricado/gravadora. `null` = não informado. */
   execucao?: Execucao | null;
+  /** Demonstração/teste: não é O.S. de verdade (migration `20261231220000`). */
+  ehTeste?: boolean;
   artAssetId?: string | null;
   lockVersion: number;
   deletedAt?: string | null;
@@ -137,6 +139,7 @@ export function rowToOrder(row: Tables<"service_orders">): StoredServiceOrder {
     fazParteKit: row.faz_parte_kit ?? false,
     gravacaoDetalhe: row.gravacao_detalhe ?? "",
     execucao: (row.execucao as Execucao | null) ?? null,
+    ehTeste: (row as unknown as { eh_teste?: boolean | null }).eh_teste ?? false,
     artAssetId: (row as unknown as { art_asset_id?: string | null }).art_asset_id ?? null,
     lockVersion: (row as unknown as { lock_version?: number }).lock_version ?? 1,
     deletedAt: (row as unknown as { deleted_at?: string | null }).deleted_at,
