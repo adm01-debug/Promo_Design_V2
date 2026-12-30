@@ -137,9 +137,14 @@ const MockupCompare = () => {
     );
   };
 
-  const selector = (value: string, onChange: (v: string) => void, exclude: Set<string>) => (
+  const selector = (
+    value: string,
+    onChange: (v: string) => void,
+    exclude: Set<string>,
+    label: string,
+  ) => (
     <Select value={value || "nenhuma"} onValueChange={(v) => onChange(v === "nenhuma" ? "" : v)}>
-      <SelectTrigger className="w-full">
+      <SelectTrigger className="w-full" aria-label={label}>
         <SelectValue placeholder="Selecionar versão…" />
       </SelectTrigger>
       <SelectContent>
@@ -171,13 +176,13 @@ const MockupCompare = () => {
             <p id="versao-a" className="text-xs font-semibold text-muted-foreground uppercase">
               Versão A
             </p>
-            {selector(leftId, setLeftId, selectedIds)}
+            {selector(leftId, setLeftId, selectedIds, "Versão da esquerda")}
           </div>
           <div className="space-y-2">
             <p id="versao-b" className="text-xs font-semibold text-muted-foreground uppercase">
               Versão B
             </p>
-            {selector(rightId, setRightId, selectedIds)}
+            {selector(rightId, setRightId, selectedIds, "Versão da direita")}
           </div>
         </div>
       )}

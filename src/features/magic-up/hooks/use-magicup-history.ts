@@ -6,6 +6,10 @@ import { useOrganizations } from "@/hooks/use-organization";
 import type { Tables } from "@/integrations/supabase/types";
 import { toast } from "sonner";
 
+// O historico crescia sem teto e a tela renderizava tudo de uma vez, travando
+// o scroll e o navegador no celular. 60 itens cabem na rolagem sem travar.
+const MAGICUP_HISTORY_LIMIT = 60;
+
 export interface MagicUpHistoryItem {
   id: string;
   prompt: string;
@@ -47,7 +51,8 @@ export function useMagicUpHistory() {
       const { data, error } = await supabase
         .from("magicup_history")
         .select("*")
-        .order("created_at", { ascending: false });
+        .order("created_at", { ascending: false })
+        .limit(MAGICUP_HISTORY_LIMIT);
       if (error) throw error;
       return (data ?? []).map(rowToItem);
     },
