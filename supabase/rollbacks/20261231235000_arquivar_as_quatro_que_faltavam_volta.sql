@@ -67,7 +67,6 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
-
 -- Ajudantes voltam sem a condição de arquivado
 CREATE OR REPLACE FUNCTION public.is_member_of(_user_id uuid, _org_id uuid)
 
@@ -148,7 +147,9 @@ BEGIN
           WHERE id = $1 AND archived_at IS NULL', TG_TABLE_NAME) USING OLD.id;
   END CASE;
 
+  -- O que a exclusão desligava em cascata continua sendo desligado.
   IF TG_TABLE_NAME = 'mockup_drafts' THEN
+    -- Link de aprovação aberto deixa de mostrar um rascunho que saiu da lista.
     UPDATE public.approval_tokens SET expires_at = now()
      WHERE mockup_id = OLD.id AND status = 'pending' AND expires_at > now();
   ELSIF TG_TABLE_NAME = 'clients' THEN
@@ -156,6 +157,7 @@ BEGIN
       FROM public.brand_guidelines g
      WHERE g.id = t.brand_guideline_id AND g.client_id = OLD.id AND t.revoked_at IS NULL;
   ELSIF TG_TABLE_NAME = 'audit_alert_rules' THEN
+    -- notify_audit_alert só olha is_active; regra arquivada não pode continuar avisando.
     UPDATE public.audit_alert_rules SET is_active = false WHERE id = OLD.id;
   ELSIF TG_TABLE_NAME = 'dam_collections' THEN
     WITH RECURSIVE filhas AS (
@@ -167,7 +169,7 @@ BEGIN
       FROM filhas f WHERE c.id = f.id AND c.archived_at IS NULL;
   END IF;
 
-  RETURN NULL;
+  RETURN NULL; -- a exclusão não acontece
 END;
 $$;
 REVOKE ALL ON FUNCTION public.tg_arquivar_no_lugar_de_excluir() FROM PUBLIC, anon, authenticated;
