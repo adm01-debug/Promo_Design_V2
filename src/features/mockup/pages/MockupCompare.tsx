@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { GitCompareArrows, Package, LayoutTemplate } from "lucide-react";
 import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
 import {
   Table,
   TableBody,
@@ -39,6 +40,10 @@ const MockupCompare = () => {
   const rightId = filtros.b;
   const setLeftId = (v: string) => mudarFiltros({ a: v });
   const setRightId = (v: string) => mudarFiltros({ b: v });
+
+  // Pôr as duas artes no mesmo quadro: a de baixo fica em opacidade reduzida,
+  // que é como se enxerga deslocamento e tamanho de logo errados.
+  const [sobrepor, setSobrepor] = useState(false);
 
   const left = drafts.find((d) => d.id === leftId) ?? null;
   const right = drafts.find((d) => d.id === rightId) ?? null;
@@ -96,9 +101,26 @@ const MockupCompare = () => {
     ];
   }, [left, right]);
 
-  const renderCanvas = (draft: MockupDraft) => {
+  const renderCanvas = (draft: MockupDraft, fantasma?: MockupDraft | null) => {
     const s = (draft.editorState ?? {}) as Record<string, unknown>;
     const p = (s.placement ?? {}) as Record<string, unknown>;
+    const sF = fantasma ? ((fantasma.editorState ?? {}) as Record<string, unknown>) : null;
+    const pF = sF ? ((sF.placement ?? {}) as Record<string, unknown>) : null;
+    const logo = (origem: string | null | undefined, pos: Record<string, unknown> | null) =>
+      origem && pos ? (
+        <img
+          src={origem}
+          alt=""
+          className="absolute"
+          style={{
+            left: Number(pos.x ?? 50),
+            top: Number(pos.y ?? 50),
+            width: `${Number(pos.scale ?? 0.6) * 100}%`,
+            transform: `rotate(${Number(pos.rotation ?? 0)}deg)`,
+            opacity: pos === pF ? 0.45 : 1,
+          }}
+        />
+      ) : null;
     return (
       <ScaledCanvas size={CANVAS_SIZE}>
         <div
@@ -119,19 +141,8 @@ const MockupCompare = () => {
               <Package className="w-12 h-12 text-muted-foreground" />
             </div>
           )}
-          {s.logoPreview ? (
-            <img
-              src={s.logoPreview as string}
-              alt="Logo aplicado"
-              className="absolute"
-              style={{
-                left: Number(p.x ?? 50),
-                top: Number(p.y ?? 50),
-                width: `${Number(p.scale ?? 0.6) * 100}%`,
-                transform: `rotate(${Number(p.rotation ?? 0)}deg)`,
-              }}
-            />
-          ) : null}
+          {pF ? logo(sF?.logoPreview as string | undefined, pF) : null}
+          {logo(s.logoPreview as string | undefined, p)}
         </div>
       </ScaledCanvas>
     );
@@ -166,9 +177,26 @@ const MockupCompare = () => {
         <GitCompareArrows className="w-5 h-5 text-primary" />
         <PageTitle>Comparador</PageTitle>
       </div>
-      <p className="text-sm text-muted-foreground mb-6">
+      <p className="text-sm text-muted-foreground mb-4">
         Compare duas versões lado a lado para revisão A/B.
       </p>
+
+      {left && right && (
+        <div className="mb-6 flex items-center gap-2">
+          <Switch
+            id="sobrepor-artes"
+            checked={sobrepor}
+            onCheckedChange={setSobrepor}
+            aria-describedby="sobrepor-ajuda"
+          />
+          <label htmlFor="sobrepor-artes" className="text-sm text-foreground">
+            Sobrepor as artes no mesmo quadro
+          </label>
+          <span id="sobrepor-ajuda" className="text-xs text-muted-foreground">
+            (a outra logo aparece esmaecida por baixo)
+          </span>
+        </div>
+      )}
 
       {drafts.length === 0 ? null : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -233,7 +261,7 @@ const MockupCompare = () => {
                 )}
               </div>
               {d ? (
-                renderCanvas(d)
+                renderCanvas(d, sobrepor ? (i === 0 ? right : left) : null)
               ) : (
                 <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
                   Escolha a versão {i === 0 ? "A" : "B"} no campo acima ou nas imagens abaixo

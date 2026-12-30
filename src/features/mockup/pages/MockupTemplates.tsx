@@ -136,7 +136,7 @@ const MockupTemplates = () => {
             <EmptyState
               icon={LayoutTemplate}
               title="Nenhum modelo salvo"
-              description="Em Rascunhos, use o botão com a estrela para transformar um mockup em modelo."
+              description="No Studio, use o botão Salvar como modelo para transformar um mockup pronto em modelo."
               actionLabel="Criar mockup"
               actionPath="/mockup/new"
             />
@@ -234,7 +234,7 @@ const MockupTemplates = () => {
         </h2>
         <p className="text-sm text-foreground">
           No Studio, use o botão <span className="font-semibold">Salvar como modelo</span> (na barra
-          superior, etapa Canvas) para transformar um mockup pronto em template reutilizável.
+          superior, etapa Canvas) para transformar um mockup pronto em modelo reutilizável.
         </p>
       </div>
 

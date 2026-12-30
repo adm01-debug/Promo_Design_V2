@@ -1,0 +1,17 @@
+import { chromium } from '@playwright/test';
+const BASE = 'http://127.0.0.1:5181';
+const b = await chromium.launch();
+const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
+page.on('response', async (r) => { if (r.url().includes('/auth/v1/token') || r.url().includes('/auth/v1/')) console.log('NET', r.status(), r.url().slice(0, 90)); });
+page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0, 200)));
+page.on('pageerror', (e) => console.log('PAGEERR', String(e).slice(0, 200)));
+await page.goto(`${BASE}/auth`, { waitUntil: 'domcontentloaded' });
+await page.fill('input[type=email]', 'teste@promo.local');
+await page.fill('input[type=password]', 'Prova123!');
+await page.click('button[type=submit]');
+await page.waitForTimeout(8000);
+console.log('URL', page.url());
+const txt = await page.locator('body').innerText();
+console.log('BODY', txt.slice(0, 400).replace(/\n+/g, ' / '));
+await page.screenshot({ path: '/tmp/dbg-login.png' });
+await b.close();
