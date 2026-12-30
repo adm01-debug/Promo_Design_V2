@@ -275,7 +275,8 @@ export function LibraryExportMenu({
     try {
       await new Promise((r) => setTimeout(r, 0));
       await withDeadline(
-        () => downloadAssetsPdf(assets, clients, { ...filtersSummary, shown: count, total }, pdfCols),
+        () =>
+          downloadAssetsPdf(assets, clients, { ...filtersSummary, shown: count, total }, pdfCols),
         PDF_TIMEOUT_MS,
       );
       recordExport({
