@@ -6,17 +6,16 @@ este inventario (GARIMPO.md §4).
 
 ## Vereditos
 
-| Letra | Significado                                                    |
-| ----- | -------------------------------------------------------------- |
-| A     | Incorporado a `main` — conteudo identico ou equivalente        |
-| B     | Superado por versao melhor que ja esta na `main`               |
-| C     | Trabalho real nao incorporado — **resgatado**                  |
-| D     | Planejado e **nunca feito** — deve ser implementado            |
-| E     | Descartado de proposito por ordem do dono ou por regra testada |
+- **A** — incorporado a `main`: conteudo identico ou equivalente.
+- **B** — superado por versao melhor que ja esta na `main` (o substituto vai na coluna Evidencia).
+- **C** — trabalho real nao incorporado, **resgatado**.
+- **D** — planejado e **nunca feito**: deve ser implementado.
+- **E** — descartado de proposito, por ordem do dono ou por regra testada.
 
 `D` nao e sinonimo de descartado: e trabalho planejado que ainda falta fazer. Neste
-repositorio nao sobrou nenhum item em `D` — cada um foi conferido e virou `B`
-(identificando o que substituiu) ou `E` (identificando a ordem/regra).
+repositorio **nao sobrou nenhum item em D** — cada um foi conferido e virou `B`
+(identificando o que substituiu) ou `E` (identificando a ordem/regra). A legenda saiu da
+forma de tabela justamente para que a contagem de vereditos conte so itens, nao a legenda.
 
 ## Numeros de antes
 
