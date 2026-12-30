@@ -302,7 +302,7 @@ export function AssetPicker(props: AssetPickerProps) {
           {isLoading ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {Array.from({ length: 8 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-square rounded-lg" />
+                <Skeleton key={i} className="aspect-[4/3] rounded-lg" />
               ))}
             </div>
           ) : assets.length === 0 ? (
