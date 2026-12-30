@@ -13,7 +13,12 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 
 const toastErro = vi.fn();
 vi.mock("sonner", () => ({
-  toast: { success: vi.fn(), error: (...a: unknown[]) => toastErro(...a), warning: vi.fn(), loading: vi.fn(() => "id") },
+  toast: {
+    success: vi.fn(),
+    error: (...a: unknown[]) => toastErro(...a),
+    warning: vi.fn(),
+    loading: vi.fn(() => "id"),
+  },
 }));
 
 import { withDeadline } from "../LibraryExportMenu";
