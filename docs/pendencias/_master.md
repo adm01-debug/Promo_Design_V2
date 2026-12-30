@@ -84,7 +84,9 @@ Nenhuma. As 2 que restavam foram fechadas em 2026-12-12:
 
 ## PRs abertas
 
-**Tres, todas DDL e aguardando `APROVADO`** (medido em 2026-12-14 as 13:05):
+**Nenhuma** (medido em 2026-12-30). As tres DDL que estavam aqui foram mergeadas em 2026-12-14 as
+17:07 (#320 `a9aee7620`, #321 `075e502e9`, #324 `cbcfd3422`) e as migrations correspondentes ja
+estao na `main` e aplicadas em producao. O historico de cada uma fica abaixo.
 
 - **#320** `fix(rls): revoga EXECUTE de anon nos tres helpers de policy` - `is_member_of(uuid,uuid)`,
   `has_any_role(uuid,uuid,app_role[])` e `has_role(uuid,uuid,app_role)` tinham `anon=X` no `proacl`
@@ -520,3 +522,26 @@ teste **e** a decisao de dado — nao a tela.
 
 Mesma leitura para `DamLibraryPage.tsx`, `ServiceOrderList.tsx` e
 `ClientsPage.tsx`: a ausencia de exportar ali e decisao registrada, nao esquecimento.
+
+## E039 — por que `clients.cnpj` esta vazio (investigado 2026-12-30)
+
+A E039 parecia aplicada sem efeito: a migration `20261231180000_chave_do_dono_preenchida.sql` esta no
+`schema_migrations` de producao e mesmo assim 8 de 8 `clients` continuam com `cnpj` nulo e `document`
+em formato CNPJ de 14 posicoes.
+
+**Nao e bug. E o comportamento correto, por substituicao.** A migration seguinte,
+`20261231193000_cnpj_so_com_digito_verificador.sql` (tambem aplicada e no ledger), **desfaz de
+proposito** o preenchimento da anterior e passa a exigir digito verificador. Motivo registrado no
+cabecalho dela: os 8 clientes de producao sao cadastro de demonstracao e o `document` deles tem
+digito errado (esperado `12345678000195`, gravado `12345678000190`, e assim nos oito). O backfill
+antigo conferia apenas o tamanho, entao gravou chave de dono falsa — que se propagaria ao Champions e
+ao Supply como identificador de empresa inexistente.
+
+**Prova de que a `193000` rodou:** `pg_attribute.col_description` da coluna `clients.cnpj` diz
+"preenchido de `document` pela 20261231193000"; e o `audit_log` de `clients` so tem UPDATE de
+`eh_teste` em 2026-12-29 18:59 — nenhum UPDATE de `cnpj` sobreviveu, que e exatamente o `set cnpj =
+null` da `193000`.
+
+**Estado esperado e correto hoje:** 0 de 8 com chave. Os oito aparecem em `vw_chaves_sem_dono` ate a
+empresa ser cadastrada de verdade no Singu e a chave entrar por la. Nao ha nada a corrigir; nao
+repita o backfill por tamanho, ele e o que a `193000` existe para impedir.
