@@ -1,0 +1,16 @@
+import { chromium } from '@playwright/test';
+const BASE='http://127.0.0.1:5181';
+const b=await chromium.launch(); const page=await b.newPage();
+page.on('request', r=>{ if(/auth\/v1|token/.test(r.url())) console.log('REQ', r.method(), r.url().slice(0,90)); });
+page.on('response', async r=>{ if(/auth\/v1/.test(r.url())) console.log('RES', r.status(), (await r.text().catch(()=>'' )).slice(0,160)); });
+await page.goto(`${BASE}/auth`,{waitUntil:'networkidle'});
+await page.waitForTimeout(2000);
+await page.fill('#email','teste@promo.local');
+await page.locator('input[type=password]').fill('Prova123!');
+console.log('vals', await page.inputValue('#email'), (await page.inputValue('input[type=password]')).length);
+await page.click('button[type=submit]');
+await page.waitForTimeout(7000);
+console.log('URL', page.url());
+const body = await page.locator('#auth-form').innerText().catch(()=>'(sem form)');
+console.log('FORM TEXT:', body.slice(0,300).replace(/\n+/g,' / '));
+await b.close();

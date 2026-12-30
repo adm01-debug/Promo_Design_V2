@@ -1,0 +1,17 @@
+import { chromium } from '@playwright/test';
+import fs from 'fs';
+const BASE='http://127.0.0.1:5181';
+const env=Object.fromEntries(fs.readFileSync('.env.local','utf8').trim().split('\n').map(l=>l.split('=')).map(([k,...v])=>[k,v.join('=')]));
+const tr=await fetch(`${env.VITE_SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:env.VITE_SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:'teste@promo.local',password:'Prova123!'})});
+const s=await tr.json();
+const b=await chromium.launch(); const page=await b.newPage();
+const seen=[];
+page.on('request', r=>{ if(/\/auth\/v1\//.test(r.url())) seen.push(r.method()+' '+r.url().split('/auth/v1/')[1].slice(0,70)); });
+await page.goto(`${BASE}/auth`,{waitUntil:'domcontentloaded'});
+await page.evaluate(([sess])=>{localStorage.setItem('promo-design-remember-device','true');localStorage.setItem('sb-fygxlswpkjtjpcefjfty-auth-token',JSON.stringify(sess));},[{access_token:s.access_token,token_type:'bearer',expires_in:s.expires_in,expires_at:Math.floor(Date.now()/1000)+3600,refresh_token:s.refresh_token,user:s.user}]);
+await page.goto(`${BASE}/dam`,{waitUntil:'networkidle'});
+await page.waitForTimeout(4000);
+console.log('URL', page.url());
+console.log('AUTH REQS:', seen.slice(0,8).join(' || ') || 'nenhuma');
+console.log('LS tem token?', await page.evaluate(()=>!!localStorage.getItem('sb-fygxlswpkjtjpcefjfty-auth-token')));
+await b.close();
