@@ -85,10 +85,12 @@ const Dashboard = () => {
 
   const userInvites = useMemo(() => {
     if (!userEmail) return [];
-    return invites
-      .filter((i) => i.email.toLowerCase() === userEmail.toLowerCase() && !i.accepted_at)
-      // Vencido nao pode ser aceito: sai do botao e aparece como aviso, para nao falhar calado.
-      .map((i) => ({ ...i, vencido: new Date(i.expires_at) <= new Date() }));
+    return (
+      invites
+        .filter((i) => i.email.toLowerCase() === userEmail.toLowerCase() && !i.accepted_at)
+        // Vencido nao pode ser aceito: sai do botao e aparece como aviso, para nao falhar calado.
+        .map((i) => ({ ...i, vencido: new Date(i.expires_at) <= new Date() }))
+    );
   }, [invites, userEmail]);
 
   const greeting = getGreeting();

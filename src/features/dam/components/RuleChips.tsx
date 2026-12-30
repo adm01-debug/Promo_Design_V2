@@ -113,11 +113,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
         </div>
       )}
       {showInput && invalid && (
-        <p
-          id={`${inputId}-duplicada`}
-          role="alert"
-          className="w-full text-xs text-destructive"
-        >
+        <p id={`${inputId}-duplicada`} role="alert" className="w-full text-xs text-destructive">
           Esta regra já existe.
         </p>
       )}
