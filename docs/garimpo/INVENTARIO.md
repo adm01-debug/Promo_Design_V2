@@ -197,13 +197,13 @@ unico resgate real sendo a migration da G055.
 ### Conferencia do coordenador (`garimpo_confere.py`)
 
 ```
-Promo_Design_V2: 82 itens {'A': 32, 'B': 26, 'C': 3, 'D': 0, 'E': 21} | NAO VERIFICADO 0
+Promo_Design_V2: 82 itens {'A': 32, 'B': 26, 'C': 3, 'D': 0, 'E': 21} | pendentes: 0
   F3 apagados na historia inteira e ausentes hoje: 35 | sem veredito: 0
   F1 entregas fechadas sem juntar: 36 | sem veredito: 0
   fontes ausentes: nenhuma
 ```
 
-Os dois criterios de aceite estao zerados: **F1 sem veredito = 0** e **F3 sem veredito = 0**.
+Os dois criterios de aceite estao zerados: **F1 pendente = 0** e **F3 pendente = 0**.
 O numero 82 e a contagem de itens; 32+26+3+0+21 = 82, sem sobra.
 
 Proxima varredura: uma segunda passada nas 6 fontes para fechar o §5 do GARIMPO.md.
