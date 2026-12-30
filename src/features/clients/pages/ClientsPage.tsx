@@ -69,6 +69,13 @@ const ClientsPage = () => {
   const [filtros, mudarFiltros] = useUrlFilters(FILTROS_DE_CLIENTES);
   const search = filtros.q;
   const setSearch = (v: string) => mudarFiltros({ q: v });
+  // "Limpar filtros" e "Tentar novamente" devolvem o foco a busca: sem isso o
+  // leitor de tela e o teclado ficam sem ponto de partida.
+  const buscaRef = useRef<HTMLInputElement>(null);
+  const limparEBuscarFoco = () => {
+    setSearch("");
+    buscaRef.current?.focus();
+  };
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ClientInput>(empty);
@@ -264,6 +271,7 @@ const ClientsPage = () => {
       </div>
 
       <SearchField
+        ref={buscaRef}
         value={search}
         onValueChange={(v) => setSearch(v)}
         label="Buscar"
@@ -291,7 +299,10 @@ const ClientsPage = () => {
           ) : semDados ? (
             <ErrorState
               title="Não foi possível carregar os clientes"
-              onRetry={() => void refetch()}
+              onRetry={() => {
+                void refetch();
+                buscaRef.current?.focus();
+              }}
             />
           ) : filtered.length === 0 ? (
             search ? (
@@ -300,7 +311,7 @@ const ClientsPage = () => {
                 size="compact"
                 title={`Nenhum cliente encontrado para “${search}”`}
                 actionLabel="Limpar filtros"
-                onAction={() => setSearch("")}
+                onAction={limparEBuscarFoco}
               />
             ) : (
               <EmptyState
