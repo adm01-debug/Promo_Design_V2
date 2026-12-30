@@ -53,7 +53,9 @@ DROP INDEX IF EXISTS public.uq_organization_invites_vivo;
 ALTER TABLE public.organization_invites
   ADD CONSTRAINT organization_invites_organization_id_email_key UNIQUE (organization_id, email);
 
--- add_creator_as_owner volta a poder usar ON CONFLICT
+-- O corpo tem de sair igual ao original: producao guarda prosrc terminando em 'END;'
+-- sem quebra de linha. Por isso o $function$ fecha na mesma linha do END; -- com quebra,
+-- o prosrc ganha um "\n" e o desfazer deixa de devolver o original.
 CREATE OR REPLACE FUNCTION public.add_creator_as_owner()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -65,8 +67,7 @@ BEGIN
   VALUES (NEW.id, NEW.created_by, 'owner', NEW.created_by)
   ON CONFLICT (organization_id, user_id) DO NOTHING;
   RETURN NEW;
-END;
-$function$;
+END;$function$;
 -- Ajudantes voltam sem a condição de arquivado
 CREATE OR REPLACE FUNCTION public.is_member_of(_user_id uuid, _org_id uuid)
 
