@@ -44,18 +44,20 @@ await page.screenshot({path:`${DIR}/e413-p2-busca-virgula.png`});
 console.log('ASIDE2:', (await page.locator('aside').last().innerText().catch(()=>'-')).slice(0,300).replace(/\n+/g,' / '));
 await busca.fill(''); await page.waitForTimeout(1500);
 
-const painel=page.locator('aside').nth(-2);
+const painel=page.locator('aside').filter({hasText:'Tipo'}).first();
 const chip=painel.getByText('Artes',{exact:true});
-log('P3 chip Artes count='+await chip.count());
-await chip.click({force:true}); await page.waitForTimeout(2200);
-await page.waitForTimeout(1500);
-const cont=await painel.innerText();
-const tot=(cont.match(/(\d+) assets?/)||[])[1]; log('ASIDE-2: '+cont.slice(0,220).replace(/\n+/g,' / '));
-log('P3 filtro Artes -> '+tot+' assets | url='+new URL(page.url()).searchParams.get('type')+' | chips='+cont.replace(/\n+/g,' / '));
+log('P3 chip Artes count='+await chip.count()+' painel='+(await painel.count())+' bb='+JSON.stringify(await chip.boundingBox().catch(()=>null))+' vp='+JSON.stringify(page.viewportSize()));
+await chip.scrollIntoViewIfNeeded(); const bb=await chip.boundingBox(); await page.mouse.click(bb.x+bb.width/2, bb.y+bb.height/2); await page.waitForTimeout(2500);
+await page.waitForTimeout(900);
 await page.screenshot({path:`${DIR}/e413-p3-filtro-artes.png`});
-await chip.click({force:true}); await page.waitForTimeout(1800);
+const cont=await painel.innerText({timeout:8000}).catch(e=>'ERR');
+const tot=(cont.match(/(\d+) assets?/)||[])[1]; log('ASIDE-2: '+cont.slice(0,220).replace(/\n+/g,' / '));
+log('P3 filtro Artes -> '+tot+' assets | url='+page.url()+' | chips='+cont.replace(/\n+/g,' / '));
+log('P3 URL='+page.url()+' title='+await page.title()); await page.screenshot({path:`${DIR}/e413-p3-after.png`});
+const bb2=await chip.boundingBox().catch(()=>null); if(bb2) await page.mouse.click(bb2.x+bb2.width/2, bb2.y+bb2.height/2); await page.waitForTimeout(1500);
 
 // P4 favorito
+await page.goto(`${BASE}/dam/preview`,{waitUntil:'networkidle'}); await page.waitForTimeout(2500);
 await page.getByRole('button',{name:'Abrir detalhes do asset'}).first().click();
 await page.waitForTimeout(1500);
 const fav=page.getByRole('button',{name:/Favoritar|Desfavoritar/}).first();
