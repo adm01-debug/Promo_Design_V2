@@ -1207,7 +1207,7 @@
     {
       "arquivo": "20270105100000_barramento_despacha_sozinho.sql",
       "aplicada_em": null,
-      "sha256": "a11c7d99261bfcf397479b55be313cbc4d279fae651be1f7d0e562557d992f06"
+      "sha256": "4f1c7c114ee7dbd498f54a281f96f5a16807b228f39721300cb55e5a5da34e51"
     },
     {
       "arquivo": "20270105110000_arte_ausente_nao_fica_perdida.sql",
@@ -1218,6 +1218,11 @@
       "arquivo": "20270105170000_falha_de_os_volta_para_a_fila.sql",
       "aplicada_em": null,
       "sha256": "6d037bb59eb2327b6c19767146f1c11dec9c1e77ee43b343382a8a9fcb280d1c"
+    },
+    {
+      "arquivo": "20270106100000_guarda_de_organizacao_sem_usuario.sql",
+      "aplicada_em": null,
+      "sha256": "ccf06937e50c3c1ecafd81ac30837ea238d9ea33d36b749ecddfa71b7a5ae856"
     }
   ]
 }
