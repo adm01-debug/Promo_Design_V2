@@ -1198,6 +1198,11 @@
       "arquivo": "20261231235000_arquivar_as_quatro_que_faltavam.sql",
       "aplicada_em": null,
       "sha256": "8d9ad760c98fece4edd4baf1f519643b25c48078fd5b8e7ae20b347216ebc0fa"
+    },
+    {
+      "arquivo": "20270104100000_arte_do_acervo_chega_ao_fast.sql",
+      "aplicada_em": null,
+      "sha256": "b5545749c78f64ae43446cd1daf97e936b215572a2b5c80cbfad49e31e835dba"
     }
   ]
 }
