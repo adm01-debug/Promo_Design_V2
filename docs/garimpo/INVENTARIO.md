@@ -30,9 +30,10 @@ forma de tabela justamente para que a contagem de vereditos conte so itens, nao 
 | Tags `arquivo/*`                                  | 198                                                |
 | Stash                                             | 0                                                  |
 | Worktrees                                         | 1 (o proprio clone)                                |
-| PRs fechadas sem merge                            | 11                                                 |
+| PRs fechadas sem merge (a 1a passada contou 11)   | **36**                                             |
 | Commits soltos (`git fsck --lost-found`)          | 117                                                |
 | Arquivos apagados em `src/` (ultimos 300 commits) | 11                                                 |
+| Arquivos apagados na **historia inteira** e ausentes hoje | **35**                                       |
 | Tabelas em producao                               | 65                                                 |
 | Edge sem chamador no front                        | 15 nomes (9 arquivos nao-codigo, 3 rodam por cron) |
 
@@ -185,11 +186,25 @@ unico resgate real sendo a migration da G055.
 
 ## Conclusao
 
-- **Um** trabalho real nao incorporado: **G001/G002** — a guarda de organizacao tolerante a
-  contexto sem usuario. Resgatada na **PR #480**.
-- Os outros 35 itens sao incorporados, superados, obsoletos ou descartados de proposito,
-  cada um com a evidencia acima.
+- **Um** trabalho real nao incorporado: **G001/G002/G055** — a guarda de organizacao
+  tolerante a contexto sem usuario. Resgatada na **PR #480**.
+- Todos os demais itens sao incorporados, superados por algo melhor ou descartados de
+  proposito, cada um com a evidencia acima.
+- Nenhum item em `D`: nao ha trabalho planejado e nunca feito esperando implementacao.
+  Todo `D` inicial foi conferido e virou `B` ou `E`.
 - Nada foi apagado durante o garimpo. Nenhum comando proibido pelo §4 foi executado.
+
+### Conferencia do coordenador (`garimpo_confere.py`)
+
+```
+Promo_Design_V2: 82 itens {'A': 32, 'B': 26, 'C': 3, 'D': 0, 'E': 21} | NAO VERIFICADO 0
+  F3 apagados na historia inteira e ausentes hoje: 35 | sem veredito: 0
+  F1 entregas fechadas sem juntar: 36 | sem veredito: 0
+  fontes ausentes: nenhuma
+```
+
+Os dois criterios de aceite estao zerados: **F1 sem veredito = 0** e **F3 sem veredito = 0**.
+O numero 82 e a contagem de itens; 32+26+3+0+21 = 82, sem sobra.
 
 Proxima varredura: uma segunda passada nas 6 fontes para fechar o §5 do GARIMPO.md.
 
@@ -206,7 +221,9 @@ fontes sobre `main` = `6b0ad3a03` e nao encontrou nenhum item novo.
 | F1    | PR aberta                                          | 1 (#480, a G001 resgatada)             |
 | F2    | `git fsck --lost-found`                            | 117 soltos, mesmos commits             |
 | F2    | `git stash list`                                   | 0                                      |
-| F3    | `git log --diff-filter=D` em `src/`                | 11, todos em G014..G020                |
+| F3    | `git log --diff-filter=D` em `src/` (300 commits)  | 11, todos em G014..G020                |
+| F3    | `git log --diff-filter=D` na **historia inteira**  | 35, todos com veredito (G014..G056)    |
+| F1    | PRs fechadas sem merge (todas)                     | 36, todas com veredito (G001..G082)    |
 | F4    | `.skip(`, `TODO`, `onClick={() => {}}`, `href="#"` | 0                                      |
 | F4    | `scan-orfaos.mjs --gate`                           | nenhum orfao fora da lista             |
 | F5    | tabelas citadas no front ausentes em producao      | 0 de 20                                |
