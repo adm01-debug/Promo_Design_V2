@@ -1,0 +1,16 @@
+import { chromium } from '@playwright/test';
+const BASE='http://127.0.0.1:5181';
+const b=await chromium.launch(); const page=await b.newPage({viewport:{width:1440,height:900}});
+await page.goto(`${BASE}/auth`,{waitUntil:'networkidle'});
+await page.fill('#email','teste@promo.local');
+await page.locator('input[type=password]').fill('ProvaLocal2026!');
+await page.click('button[type=submit]');
+await page.waitForURL(u=>!u.toString().includes('/auth'),{timeout:30000});
+await page.goto(`${BASE}/dam/preview`,{waitUntil:'networkidle'});
+await page.waitForTimeout(4000);
+console.log('URL', page.url());
+const aside = page.locator('aside').first();
+console.log('aside count', await page.locator('aside').count());
+console.log('ASIDE TEXT:', (await aside.innerText().catch(()=>'(sem aside)')).slice(0,400).replace(/\n+/g,' / '));
+await page.screenshot({path:'/tmp/dbg11.png', fullPage:false});
+await b.close();
