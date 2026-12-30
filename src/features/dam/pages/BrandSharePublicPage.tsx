@@ -185,8 +185,18 @@ const BrandSharePublicPage = () => {
               <CardTitle as="h3">Regras</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <RuleChips items={doRules} variant="do" editable={false} />
-              <RuleChips items={dontRules} variant="dont" editable={false} />
+              {doRules.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="text-sm font-semibold text-foreground">Pode</h4>
+                  <RuleChips items={doRules} variant="do" editable={false} />
+                </div>
+              )}
+              {dontRules.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="text-sm font-semibold text-foreground">Não pode</h4>
+                  <RuleChips items={dontRules} variant="dont" editable={false} />
+                </div>
+              )}
             </CardContent>
           </Card>
         ) : null}
