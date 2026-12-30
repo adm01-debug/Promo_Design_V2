@@ -117,3 +117,47 @@ Zero stash. Uma worktree (o clone).
 - Nada foi apagado durante o garimpo. Nenhum comando proibido pelo §4 foi executado.
 
 Proxima varredura: uma segunda passada nas 6 fontes para fechar o §5 do GARIMPO.md.
+
+## Segunda passada (2026-12-30, apos a primeira)
+
+O §5 do GARIMPO.md pede duas varreduras sem item novo. Esta segunda repetiu as seis
+fontes sobre `main` = `6b0ad3a03` e nao encontrou nenhum item novo.
+
+**Fontes conferidas de novo:**
+
+| Fonte | Medida                                             | Resultado                              |
+| ----- | -------------------------------------------------- | -------------------------------------- |
+| F1    | PRs fechadas sem merge                             | 11, todas ja catalogadas em G003..G006 |
+| F1    | PR aberta                                          | 1 (#480, a G001 resgatada)             |
+| F2    | `git fsck --lost-found`                            | 117 soltos, mesmos commits             |
+| F2    | `git stash list`                                   | 0                                      |
+| F3    | `git log --diff-filter=D` em `src/`                | 11, todos em G014..G020                |
+| F4    | `.skip(`, `TODO`, `onClick={() => {}}`, `href="#"` | 0                                      |
+| F4    | `scan-orfaos.mjs --gate`                           | nenhum orfao fora da lista             |
+| F5    | tabelas citadas no front ausentes em producao      | 0 de 20                                |
+| F5    | colunas com "bitrix" em producao                   | 0                                      |
+| F6    | `[ ]` em `docs/`                                   | 3, os checklists recorrentes do G034   |
+
+**Itens que a segunda passada abriu para nao ficarem sem veredito:**
+
+| ID   | Origem                                     | O que faz                                                                                  | Veredito | Evidencia                                                                                                                                      | Destino |
+| ---- | ------------------------------------------ | ------------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| G037 | `docs/enterprise-audit-report.md:114-117`  | Checklists "semanal / trimestral / sempre"                                                 | E        | Sao rotinas operacionais recorrentes, nao trabalho parado; reabrem a cada ciclo por desenho                                                    | —       |
+| G038 | E094 / C30 da auditoria de telas           | Entregue em verde, pendente em ambar nas filas                                             | A        | `src/features/integrations/components/IntegrationQueueTable.tsx:26-27` — `pending: warning`, `delivered: success`                              | —       |
+| G039 | E090 — um unico StatCard no sistema        | Aceite pedia 15 arquivos com `@/components/StatCard`                                       | A        | Comando do proprio aceite devolve **15**; `StatCardSkeleton` (em `DashboardSkeleton.tsx`) e o esqueleto de carregamento, nao um segundo cartao | —       |
+| G040 | `supabase/promo-tarefas/*.sql` (5 modelos) | Modelo do substituto do Bitrix: chaves mestras, acessos, eventos, tarefas e regras semente | A        | Lidos por `scripts/check-promo-tarefas.test.mjs`; o proprio `modelo_chaves_mestras.sql:8` registra que o id deixa de ser o do Bitrix           | —       |
+| G041 | `cleanup-expired-data` sem cron            | Mesma rotina do G021                                                                       | E        | Ja coberto: desagendada por ordem do dono em `20261215160000`                                                                                  | —       |
+
+**Bitrix24 — reconferido nesta passada:**
+
+- 0 variavel de ambiente com `BITRIX`.
+- 0 coluna com `bitrix` no nome em producao.
+- 6 arquivos citam a palavra; todos sao legado preservado de proposito ou **proibicao**
+  (`contratos.gerado.ts` usa `bitrix_deal_id` como campo que o contrato **rejeita**).
+  Detalhe em `docs/pendencias/_master.md`, secao "Bitrix24 — estado final do mapeamento".
+- O substituto esta vivo: `eventos-inbox` e `eventos-despachante` importam
+  `_shared/promo-tarefas/*`, e 3 rotinas de despacho rodam por cron em producao com
+  25 mil, 53 mil e 55 mil execucoes bem-sucedidas.
+
+**Criterio de termino do §5: cumprido.** Duas varreduras seguidas sem item novo. O unico
+trabalho real encontrado em toda a operacao continua sendo o G001/G002, ja resgatado na #480.
