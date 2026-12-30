@@ -253,13 +253,13 @@ const VideoInspiration = () => {
         )}
       </div>
 
-      <div className="p-4 border-b border-border shrink-0 flex flex-col gap-3 md:flex-row md:items-center">
+      <div className="p-4 border-b border-border shrink-0 flex flex-col gap-3 xl:flex-row xl:items-center flex-wrap">
         <SearchField
           value={search}
           onValueChange={setSearch}
           label="Buscar receitas de inspiração"
           placeholder="Buscar por estilo, técnica ou tag…"
-          className="w-full md:flex-1 md:min-w-[240px]"
+          className="w-full xl:flex-1 xl:min-w-[240px]"
         />
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
           {CATEGORIES.map((value) => (
@@ -273,7 +273,7 @@ const VideoInspiration = () => {
           onValueChange={(v) => setClientId(v === "todos" ? null : v)}
         >
           <SelectTrigger
-            className="w-full md:w-[200px]"
+            className="w-full xl:w-[200px]"
             aria-label="Cliente para sugestões personalizadas"
           >
             <SelectValue placeholder="Todos os clientes" />

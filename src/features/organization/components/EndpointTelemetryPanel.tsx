@@ -190,8 +190,10 @@ export function EndpointTelemetryPanel() {
                 <li key={e.endpoint} className="space-y-1">
                   <div className="flex items-center justify-between gap-2 text-sm">
                     <span className="flex min-w-0 items-center gap-2">
+                      <span className="shrink-0">
+                        <DeltaBadge delta={comparison?.byEndpoint[e.endpoint]} />
+                      </span>
                       <span className="truncate font-medium">{e.endpoint}</span>
-                      <DeltaBadge delta={comparison?.byEndpoint[e.endpoint]} />
                     </span>
                     <span className="shrink-0 text-muted-foreground">
                       {e.calls} · {plural(e.unique_users, "usuário", "usuários")} ·{" "}

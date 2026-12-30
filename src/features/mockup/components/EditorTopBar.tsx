@@ -69,7 +69,7 @@ const EditorTopBar = ({
 
         <div className="flex flex-wrap items-center gap-2">
           {allApproved && (
-            <span className="text-caption font-semibold text-success bg-success/10 px-2 py-1 rounded-md flex items-center gap-1">
+            <span className="text-caption font-semibold text-success bg-success/10 px-2 py-1 rounded-md flex items-center gap-1 shrink-0 whitespace-nowrap">
               <Check className="w-4 h-4 shrink-0" /> Todas as vistas aprovadas
             </span>
           )}
