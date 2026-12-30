@@ -108,6 +108,11 @@ DROP POLICY IF EXISTS "Arquivado fica fora das listas" ON public.organization_in
 DROP POLICY IF EXISTS "Arquivado fica fora das listas" ON public.dam_collection_assets;
 DROP POLICY IF EXISTS "Arquivado fica fora das listas" ON public.integration_technique_map;
 
+-- A policy de leitura volta ANTES de qualquer outra: sem ela a tabela some para os membros
+CREATE POLICY "Members can view org members" ON public.organization_members
+  FOR SELECT TO authenticated
+  USING (is_member_of((SELECT auth.uid()), organization_id));
+
 -- Colunas saem por último
 ALTER TABLE public.dam_collection_assets DROP COLUMN IF EXISTS arquivado_em, DROP COLUMN IF EXISTS arquivado_por;
 ALTER TABLE public.integration_technique_map DROP COLUMN IF EXISTS arquivado_em, DROP COLUMN IF EXISTS arquivado_por;
