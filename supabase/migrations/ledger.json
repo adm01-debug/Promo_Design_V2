@@ -1203,6 +1203,11 @@
       "arquivo": "20270104100000_arte_do_acervo_chega_ao_fast.sql",
       "aplicada_em": null,
       "sha256": "b5545749c78f64ae43446cd1daf97e936b215572a2b5c80cbfad49e31e835dba"
+    },
+    {
+      "arquivo": "20270105100000_barramento_despacha_sozinho.sql",
+      "aplicada_em": null,
+      "sha256": "a11c7d99261bfcf397479b55be313cbc4d279fae651be1f7d0e562557d992f06"
     }
   ]
 }
