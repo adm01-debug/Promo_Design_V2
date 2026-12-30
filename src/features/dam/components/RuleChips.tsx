@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useId, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Check, X, Plus } from "lucide-react";
@@ -24,12 +24,12 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
 
   const [draft, setDraft] = useState("");
   const [invalid, setInvalid] = useState(false);
-  const invalidTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inputId = useId();
 
-  const flashInvalid = () => {
+  // Permanece ate a proxima tentativa: some em 1s a mensagem passa despercebida,
+  // e leitor de tela nao anuncia mudanca tao rapida.
+  const flagInvalid = () => {
     setInvalid(true);
-    if (invalidTimer.current) clearTimeout(invalidTimer.current);
-    invalidTimer.current = setTimeout(() => setInvalid(false), 1000);
   };
 
   const submit = () => {
@@ -40,7 +40,7 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
     }
     const exists = items.some((it) => it.toLowerCase() === trimmed.toLowerCase());
     if (exists) {
-      flashInvalid();
+      flagInvalid();
       return;
     }
     onAdd?.(trimmed);
@@ -88,7 +88,10 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
           <input
             type="text"
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              if (invalid) setInvalid(false);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === ",") {
                 e.preventDefault();
@@ -104,8 +107,19 @@ export function RuleChips({ items, variant, editable, onRemove, onAdd }: RuleChi
             placeholder="Adicionar regra"
             className="w-[160px] rounded-sm bg-transparent text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
             aria-label={variant === "do" ? "Adicionar regra Do" : "Adicionar regra Don't"}
+            aria-invalid={invalid || undefined}
+            aria-describedby={invalid ? `${inputId}-duplicada` : undefined}
           />
         </div>
+      )}
+      {showInput && invalid && (
+        <p
+          id={`${inputId}-duplicada`}
+          role="alert"
+          className="w-full text-xs text-destructive"
+        >
+          Esta regra já existe.
+        </p>
       )}
     </div>
   );

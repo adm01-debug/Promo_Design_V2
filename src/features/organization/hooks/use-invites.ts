@@ -130,6 +130,10 @@ export function useOrganizationInvites(organizationId: string | null) {
       qc.invalidateQueries({ queryKey: ["org-memberships"] });
       toast.success("Convite aceito! Bem-vindo à organização.");
     },
+    onError: (err) => {
+      // Sem isto a recusa do RPC (convite vencido, ja usado) nao aparecia: o botao so "nao reagia".
+      toast.error(mensagemErro(err, "aceitar o convite"));
+    },
   });
 
   return {
