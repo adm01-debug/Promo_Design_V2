@@ -85,8 +85,11 @@ const Dashboard = () => {
 
   const userInvites = useMemo(() => {
     if (!userEmail) return [];
-    return invites.filter(
-      (i) => i.email.toLowerCase() === userEmail.toLowerCase() && !i.accepted_at,
+    return (
+      invites
+        .filter((i) => i.email.toLowerCase() === userEmail.toLowerCase() && !i.accepted_at)
+        // Vencido nao pode ser aceito: sai do botao e aparece como aviso, para nao falhar calado.
+        .map((i) => ({ ...i, vencido: new Date(i.expires_at) <= new Date() }))
     );
   }, [invites, userEmail]);
 
@@ -315,15 +318,21 @@ const Dashboard = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <Button
-                      size="sm"
-                      className="flex-1 sm:flex-none gap-2"
-                      onClick={() => acceptInvite.mutate(inv.token)}
-                      disabled={acceptInvite.isPending}
-                    >
-                      <Check className="h-4.5 w-4.5" />
-                      Aceitar Convite
-                    </Button>
+                    {inv.vencido ? (
+                      <p className="text-xs font-medium text-destructive text-center sm:text-right">
+                        Convite expirado — peça um novo a quem convidou.
+                      </p>
+                    ) : (
+                      <Button
+                        size="sm"
+                        className="flex-1 sm:flex-none gap-2"
+                        onClick={() => acceptInvite.mutate(inv.token)}
+                        disabled={acceptInvite.isPending}
+                      >
+                        <Check className="h-4.5 w-4.5" />
+                        Aceitar Convite
+                      </Button>
+                    )}
                   </div>
                 </motion.div>
               ))}
