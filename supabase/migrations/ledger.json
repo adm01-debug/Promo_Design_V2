@@ -1213,6 +1213,11 @@
       "arquivo": "20270105110000_arte_ausente_nao_fica_perdida.sql",
       "aplicada_em": null,
       "sha256": "aa42551d0ad338ae4f4abfe2839b48b9a3495bd8ebeb667a53d15bfcfdd11c9b"
+    },
+    {
+      "arquivo": "20270105170000_falha_de_os_volta_para_a_fila.sql",
+      "aplicada_em": null,
+      "sha256": "6d037bb59eb2327b6c19767146f1c11dec9c1e77ee43b343382a8a9fcb280d1c"
     }
   ]
 }
