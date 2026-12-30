@@ -31,3 +31,22 @@ verify_jwt = false
 
 [functions.eventos-despachante]
 verify_jwt = false
+
+# Portas deslocadas so nesta maquina de teste: outro projeto local ja ocupa as
+# portas padrao. Nao afeta o projeto hospedado.
+[db]
+port = 54422
+shadow_port = 54420
+
+[api]
+port = 54421
+
+[inbucket]
+port = 54424
+smtp_port = 54425
+
+[studio]
+port = 54423
+
+[analytics]
+port = 54427
