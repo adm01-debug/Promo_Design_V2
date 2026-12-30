@@ -1208,6 +1208,11 @@
       "arquivo": "20270105100000_barramento_despacha_sozinho.sql",
       "aplicada_em": null,
       "sha256": "a11c7d99261bfcf397479b55be313cbc4d279fae651be1f7d0e562557d992f06"
+    },
+    {
+      "arquivo": "20270105110000_arte_ausente_nao_fica_perdida.sql",
+      "aplicada_em": null,
+      "sha256": "aa42551d0ad338ae4f4abfe2839b48b9a3495bd8ebeb667a53d15bfcfdd11c9b"
     }
   ]
 }
