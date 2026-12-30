@@ -22,7 +22,7 @@ Auto-carregado por agentes compatíveis (Hermes, Claude Code, Codex, OpenCode).
 ## Sistema
 
 - **Repo:** adm01-debug/Promo_Design_V2
-- **Visibilidade:** privado
+- **Visibilidade:** público
 - **Descrição:** —
 - **Branch padrão:** main
 
