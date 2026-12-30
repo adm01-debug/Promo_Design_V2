@@ -70,6 +70,7 @@ $function$;
 
 -- Ajudantes voltam sem a condição de arquivado
 CREATE OR REPLACE FUNCTION public.is_member_of(_user_id uuid, _org_id uuid)
+
 RETURNS boolean
 LANGUAGE sql
 STABLE SECURITY DEFINER
@@ -119,4 +120,54 @@ ALTER TABLE public.integration_technique_map DROP COLUMN IF EXISTS arquivado_em,
 ALTER TABLE public.organization_members DROP COLUMN IF EXISTS arquivado_em, DROP COLUMN IF EXISTS arquivado_por;
 ALTER TABLE public.organization_invites DROP COLUMN IF EXISTS arquivado_em, DROP COLUMN IF EXISTS arquivado_por;
 
--- O gatilho principal perde os quatro casos (volta ao corpo de 20261229090000)
+-- O gatilho principal perde os quatro casos (volta ao corpo de 20261229090000).
+-- TEM de vir DEPOIS do DROP COLUMN acima: o corpo novo lê arquivado_em e arquivado_por
+-- nas quatro tabelas, e recriar antes deixaria o gatilho apontando para coluna apagada.
+DROP TRIGGER IF EXISTS trg_aa_arquivar_no_lugar_de_excluir ON public.dam_collection_assets;
+DROP TRIGGER IF EXISTS trg_aa_arquivar_no_lugar_de_excluir ON public.integration_technique_map;
+DROP TRIGGER IF EXISTS trg_aa_arquivar_no_lugar_de_excluir ON public.organization_members;
+DROP TRIGGER IF EXISTS trg_aa_arquivar_no_lugar_de_excluir ON public.organization_invites;
+
+CREATE OR REPLACE FUNCTION public.tg_arquivar_no_lugar_de_excluir()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $$
+BEGIN
+  CASE TG_TABLE_NAME
+    WHEN 'assets' THEN
+      UPDATE public.assets SET is_archived = true WHERE id = OLD.id AND NOT is_archived;
+    WHEN 'service_orders' THEN
+      UPDATE public.service_orders SET deleted_at = now() WHERE id = OLD.id AND deleted_at IS NULL;
+    WHEN 'videos' THEN
+      UPDATE public.videos SET deleted_at = now() WHERE id = OLD.id AND deleted_at IS NULL;
+    ELSE
+      EXECUTE format(
+        'UPDATE public.%I SET archived_at = now(), archived_by = auth.uid()
+          WHERE id = $1 AND archived_at IS NULL', TG_TABLE_NAME) USING OLD.id;
+  END CASE;
+
+  IF TG_TABLE_NAME = 'mockup_drafts' THEN
+    UPDATE public.approval_tokens SET expires_at = now()
+     WHERE mockup_id = OLD.id AND status = 'pending' AND expires_at > now();
+  ELSIF TG_TABLE_NAME = 'clients' THEN
+    UPDATE public.brand_share_tokens t SET revoked_at = now()
+      FROM public.brand_guidelines g
+     WHERE g.id = t.brand_guideline_id AND g.client_id = OLD.id AND t.revoked_at IS NULL;
+  ELSIF TG_TABLE_NAME = 'audit_alert_rules' THEN
+    UPDATE public.audit_alert_rules SET is_active = false WHERE id = OLD.id;
+  ELSIF TG_TABLE_NAME = 'dam_collections' THEN
+    WITH RECURSIVE filhas AS (
+      SELECT id FROM public.dam_collections WHERE parent_id = OLD.id
+      UNION
+      SELECT c.id FROM public.dam_collections c JOIN filhas f ON c.parent_id = f.id
+    )
+    UPDATE public.dam_collections c SET archived_at = now(), archived_by = auth.uid()
+      FROM filhas f WHERE c.id = f.id AND c.archived_at IS NULL;
+  END IF;
+
+  RETURN NULL;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.tg_arquivar_no_lugar_de_excluir() FROM PUBLIC, anon, authenticated;
