@@ -156,7 +156,7 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
       </motion.div>
     ),
 
-  heatmap: ({ heatmapData }) => {
+  heatmap: ({ heatmapData, hasError }) => {
     const WEEKDAY_NAMES = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "S\u00e1b"];
     const { days, maxCount, monthName, year, today, firstDayOfWeek } = heatmapData;
     const totalWeeks = Math.ceil((firstDayOfWeek + days.length) / 7);
@@ -215,9 +215,11 @@ export const WIDGET_RENDERERS: Record<WidgetId, (props: WidgetProps) => React.Re
                           {dayData.day}/{monthName.slice(0, 3)}
                         </span>
                         {" — "}
-                        {dayData.count === 0
-                          ? "Sem atividade"
-                          : `${dayData.count} atividade${dayData.count > 1 ? "s" : ""}`}
+                        {hasError
+                          ? "Atividade indisponível"
+                          : dayData.count === 0
+                            ? "Sem atividade"
+                            : `${dayData.count} atividade${dayData.count > 1 ? "s" : ""}`}
                       </TooltipContent>
                     </UITooltip>
                   );

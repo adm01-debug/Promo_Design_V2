@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
+import { escapeLike } from "@/lib/busca-postgrest";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import type { Database, Json } from "@/integrations/supabase/types";
@@ -174,7 +175,8 @@ export function useAssets(organizationId: string | null, filters: AssetFilters =
         }
       }
       if (effectiveSearch) {
-        q = q.or(`name.ilike.%${effectiveSearch}%,description.ilike.%${effectiveSearch}%`);
+        const term = escapeLike(effectiveSearch);
+        q = q.or(`name.ilike.%${term}%,description.ilike.%${term}%`);
       }
       if (typeof filters.minSize === "number") q = q.gte("file_size", filters.minSize);
       if (typeof filters.maxSize === "number") q = q.lte("file_size", filters.maxSize);

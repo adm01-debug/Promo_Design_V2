@@ -53,7 +53,7 @@ import {
   MAX_EXPORT_ROWS,
 } from "../lib/fetch-all-filtered-assets";
 import { format } from "date-fns";
-import { mensagemErro } from "@/lib/mensagem-erro";
+import { mensagemErro, ErroAviso } from "@/lib/mensagem-erro";
 
 interface Props {
   assets: Asset[];
@@ -78,6 +78,36 @@ const PDF_COLS_KEY = "dam-export-pdf-columns";
 
 /** localStorage key for the last-N export history (most recent first). */
 const HISTORY_KEY = "dam-export-history";
+
+/**
+ * Geração de PDF é síncrona (jsPDF) e não tem como ser interrompida no meio.
+ * Passando disso, assumimos que travou e devolvemos o controle para a tela em
+ * vez de deixar o botão "Exportando" girando para sempre.
+ */
+export const PDF_TIMEOUT_MS = 120_000;
+
+/** Promise de uma tarefa síncrona que nunca pode ser cancelada de fato. */
+async function withDeadline<T>(task: () => T, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      Promise.resolve().then(task),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () =>
+            reject(
+              new ErroAviso(
+                `A geração do PDF passou do limite de ${Math.round(ms / 1000)} segundos e foi encerrada. Reduza o período ou exporte em CSV.`,
+              ),
+            ),
+          ms,
+        );
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 const HISTORY_LIMIT = 5;
 
 /** Snapshot of an export — enough to repeat it with the same filters/columns. */
@@ -244,7 +274,10 @@ export function LibraryExportMenu({
     setBusy(true);
     try {
       await new Promise((r) => setTimeout(r, 0));
-      downloadAssetsPdf(assets, clients, { ...filtersSummary, shown: count, total }, pdfCols);
+      await withDeadline(
+        () => downloadAssetsPdf(assets, clients, { ...filtersSummary, shown: count, total }, pdfCols),
+        PDF_TIMEOUT_MS,
+      );
       recordExport({
         kind: "pdf",
         scope: "current",
@@ -303,15 +336,19 @@ export function LibraryExportMenu({
           columns: csvCols,
         });
       } else {
-        downloadAssetsPdf(
-          all,
-          clients,
-          {
-            ...filtersSummary,
-            shown: all.length,
-            total: totalReported || all.length,
-          },
-          pdfCols,
+        await withDeadline(
+          () =>
+            downloadAssetsPdf(
+              all,
+              clients,
+              {
+                ...filtersSummary,
+                shown: all.length,
+                total: totalReported || all.length,
+              },
+              pdfCols,
+            ),
+          PDF_TIMEOUT_MS,
         );
         recordExport({
           kind: "pdf",

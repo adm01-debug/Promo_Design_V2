@@ -72,9 +72,9 @@ const SheetContent = React.forwardRef<
         }}
       >
         {children}
-        <SheetPrimitive.Close className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md opacity-70 ring-offset-background transition-opacity data-[state=open]:bg-secondary hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
+        <SheetPrimitive.Close className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md opacity-70 ring-offset-background transition-opacity data-[state=open]:bg-secondary hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none before:absolute before:-inset-1.5 before:content-['']">
           <X className="h-4 w-4" />
-          <span className="sr-only">Fechar</span>
+          <span className="sr-only">Fechar painel</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>

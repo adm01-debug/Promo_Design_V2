@@ -1,9 +1,11 @@
-Sitemap: https://promo-design-v2.vercel.app/sitemap.xml
-
 User-agent: Googlebot
+Disallow: /mockup/approve/
+Disallow: /brand/public/
 Allow: /
 
 User-agent: Bingbot
+Disallow: /mockup/approve/
+Disallow: /brand/public/
 Allow: /
 
 User-agent: Twitterbot
@@ -13,4 +15,6 @@ User-agent: facebookexternalhit
 Allow: /
 
 User-agent: *
+Disallow: /mockup/approve/
+Disallow: /brand/public/
 Allow: /

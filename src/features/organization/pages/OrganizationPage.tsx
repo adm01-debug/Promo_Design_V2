@@ -32,7 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Building2, Plus, Crown, Mail, Send, Clock, Trash2 } from "lucide-react";
+import { Building2, Plus, Crown, Mail, Send, Clock, Trash2, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { useOrganizationInvites } from "../hooks/use-invites";
 import { AiUsagePanel } from "../components/AiUsagePanel";
@@ -354,16 +354,32 @@ const OrganizationPage = () => {
                             </p>
                           </div>
                           {canManage && (
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label={`Cancelar convite de ${inv.email}`}
-                              title="Cancelar convite"
-                              onClick={() => deleteInvite.mutate(inv.id)}
-                              disabled={deleteInvite.isPending}
-                            >
-                              <Trash2 className="h-4 w-4 text-destructive" />
-                            </Button>
+                            <div className="flex items-center gap-1">
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={`Copiar link do convite de ${inv.email}`}
+                                title="Copiar link para enviar à pessoa"
+                                onClick={() => {
+                                  void navigator.clipboard
+                                    .writeText(`${window.location.origin}/auth?convite=${inv.id}`)
+                                    .then(() => toast.success("Link do convite copiado"))
+                                    .catch(() => toast.error("Não foi possível copiar o link"));
+                                }}
+                              >
+                                <Copy className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={`Cancelar convite de ${inv.email}`}
+                                title="Cancelar convite"
+                                onClick={() => deleteInvite.mutate(inv.id)}
+                                disabled={deleteInvite.isPending}
+                              >
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                              </Button>
+                            </div>
                           )}
                         </div>
                       ))}

@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { escapeLike } from "@/lib/busca-postgrest";
 import { useAuth } from "@/hooks/use-auth";
 import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 
@@ -70,11 +71,6 @@ export interface CatalogPageResult {
   page: number;
   pageSize: number;
   pageCount: number;
-}
-
-/** Escapa `%`, `_` e `,` para uso dentro de um filtro `or(...)` do PostgREST. */
-function escapeLike(term: string): string {
-  return term.replace(/[\\%_,]/g, (c) => `\\${c}`);
 }
 
 export function useCatalog(params: CatalogQueryParams = {}) {

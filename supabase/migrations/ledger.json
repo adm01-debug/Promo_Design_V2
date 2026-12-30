@@ -1195,9 +1195,34 @@
       "sha256": "72fa2347d3d0e7dbc57b87b52f317f3cee4176095b9b314492948771c202a3f6"
     },
     {
-      "arquivo": "20261231230000_os_fechada_publica_de_verdade.sql",
+      "arquivo": "20261231235000_arquivar_as_quatro_que_faltavam.sql",
       "aplicada_em": null,
-      "sha256": "72fa2347d3d0e7dbc57b87b52f317f3cee4176095b9b314492948771c202a3f6"
+      "sha256": "8d9ad760c98fece4edd4baf1f519643b25c48078fd5b8e7ae20b347216ebc0fa"
+    },
+    {
+      "arquivo": "20270104100000_arte_do_acervo_chega_ao_fast.sql",
+      "aplicada_em": null,
+      "sha256": "b5545749c78f64ae43446cd1daf97e936b215572a2b5c80cbfad49e31e835dba"
+    },
+    {
+      "arquivo": "20270105100000_barramento_despacha_sozinho.sql",
+      "aplicada_em": null,
+      "sha256": "4f1c7c114ee7dbd498f54a281f96f5a16807b228f39721300cb55e5a5da34e51"
+    },
+    {
+      "arquivo": "20270105110000_arte_ausente_nao_fica_perdida.sql",
+      "aplicada_em": null,
+      "sha256": "aa42551d0ad338ae4f4abfe2839b48b9a3495bd8ebeb667a53d15bfcfdd11c9b"
+    },
+    {
+      "arquivo": "20270105170000_falha_de_os_volta_para_a_fila.sql",
+      "aplicada_em": null,
+      "sha256": "6d037bb59eb2327b6c19767146f1c11dec9c1e77ee43b343382a8a9fcb280d1c"
+    },
+    {
+      "arquivo": "20270106100000_guarda_de_organizacao_sem_usuario.sql",
+      "aplicada_em": null,
+      "sha256": "ccf06937e50c3c1ecafd81ac30837ea238d9ea33d36b749ecddfa71b7a5ae856"
     }
   ]
 }
