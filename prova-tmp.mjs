@@ -1,0 +1,20 @@
+import { chromium } from 'playwright';
+const OUT = process.argv[2];
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+p.on('console', m => { if (m.type() === 'error') console.log('CONSOLE-ERR', m.text().slice(0,160)); });
+await p.goto('http://127.0.0.1:5181/auth', { waitUntil: 'networkidle' });
+await p.fill('input[type=email]', 'teste@promo.local');
+await p.fill('input[type=password]', 'Teste@1234');
+await p.click('button[type=submit]');
+await p.waitForTimeout(6000);
+console.log('URL pos-login:', p.url());
+await p.screenshot({ path: OUT + '/00-pos-login.png' });
+
+await p.goto('http://127.0.0.1:5181/dam', { waitUntil: 'networkidle' });
+await p.waitForTimeout(12000);
+console.log('URL dam:', p.url());
+console.log('BODY:', (await p.locator('body').innerText()).slice(0, 600).replace(/\n+/g,' | '));
+await p.screenshot({ path: OUT + '/01-dam.png' });
+await b.close();
