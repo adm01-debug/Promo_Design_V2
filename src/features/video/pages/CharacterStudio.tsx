@@ -1,8 +1,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Plus, Copy, Camera, Palette, Heart, Video } from "lucide-react";
+import { User, Plus, Copy, Camera, Palette, Heart, Video, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import CharacterCreator from "@/features/video/components/CharacterCreator";
 import {
@@ -68,6 +79,7 @@ const CharacterStudio = () => {
     isError: charactersError,
     refetch: refetchCharacters,
     add: addCharacter,
+    remove,
     toggleFavorite,
   } = useCharacterProfiles();
   const [selectedChar, setSelectedChar] = useState<CharacterProfile | null>(null);
@@ -331,6 +343,40 @@ const CharacterStudio = () => {
                     >
                       <Copy className="w-4.5 h-4.5" /> Prompt
                     </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="xs"
+                          className="gap-1 text-destructive"
+                          aria-label={`Excluir ${atual.name}`}
+                        >
+                          <Trash2 aria-hidden className="w-4.5 h-4.5" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Excluir o personagem "{atual.name}"?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Essa ação não pode ser desfeita: nome, estilo, características e
+                            figurinos montados serão perdidos e o personagem terá de ser criado de
+                            novo.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                          <AlertDialogAction
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                            onClick={() => {
+                              remove(atual.id);
+                              setSelectedChar(null);
+                            }}
+                          >
+                            Excluir
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                   </div>
                 </div>
                 <div className="rounded-xl border border-border bg-muted p-4">
