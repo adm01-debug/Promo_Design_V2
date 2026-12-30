@@ -460,6 +460,9 @@ const ServiceOrder = () => {
           formWithoutMeta as unknown as Parameters<typeof addOrder>[0],
         );
         setAbertaId(newOrder.id);
+        // A OS acabou de ser criada com o que esta no formulario: marcar como carregada
+        // impede o efeito de hidratacao de sobrescrever o que o usuario digitar em seguida.
+        loadedRef.current = true;
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
         toast.success("Ordem de Serviço salva!");
         setSaved(true);
