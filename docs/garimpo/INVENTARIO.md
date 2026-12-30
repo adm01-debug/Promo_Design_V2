@@ -131,7 +131,7 @@ Removidos no mesmo commit, todos com **zero consumidor** no momento da remocao:
 | G049 | `src/components/ui/navigation-menu.tsx`      | **E**    | Idem — `AppSidebar.tsx` e `nav-items.ts` fazem a navegacao |
 | G050 | `src/components/ui/radio-group.tsx`          | **E**    | Idem — `switch.tsx` e `select.tsx` cobrem o caso |
 | G051 | `src/App.css`                                | **E**    | Nao importado: `src/index.css` + `tailwind.config.ts` sao a fonte de estilo. `git grep App.css` = 0 |
-| G052 | `src/components/ui/sidebar/*` (12 arquivos: `constants`, `context`, `index`, `sidebar-group`, `sidebar-menu-sub`, `sidebar-menu`, `sidebar-sections`, `sidebar`, `toast.tsx`, `toaster.tsx`, `use-toast.ts`) | **B** | PR #349 removeu o pacote shadcn sem consumidor; a barra lateral real e `src/components/AppSidebar.tsx` + `AppLayout.tsx` |
+| G052 | `src/components/ui/sidebar/` — pacote shadcn completo (12 arquivos) | **B** | PR #349 removeu sem consumidor; a barra lateral real e `src/components/AppSidebar.tsx` + `AppLayout.tsx`. Arquivos: `src/components/ui/sidebar/constants.ts`, `src/components/ui/sidebar/context.tsx`, `src/components/ui/sidebar/index.tsx`, `src/components/ui/sidebar/sidebar-group.tsx`, `src/components/ui/sidebar/sidebar-menu-sub.tsx`, `src/components/ui/sidebar/sidebar-menu.tsx`, `src/components/ui/sidebar/sidebar-sections.tsx`, `src/components/ui/sidebar/sidebar.tsx`, `src/components/ui/sidebar/toast.tsx`, `src/components/ui/sidebar/toaster.tsx`, `src/components/ui/sidebar/use-toast.ts` |
 
 ### Grupo 2 — commits pontuais
 
@@ -140,7 +140,7 @@ Removidos no mesmo commit, todos com **zero consumidor** no momento da remocao:
 | G017 | `src/hooks/use-keyboard-shortcuts.ts` — `a4c7c8dbe` (PR #87) | **E** | Sem consumidor; `CommandPalette.tsx` cobre atalhos |
 | G018 | `src/features/video/pages/VideoGallery.tsx` — `f2cff6c34` (PR #85) | **B** | Unificada em "Inspiracao" (`inspiration-recipes.ts`), rota viva em `App.tsx` |
 | G019 | `src/pages/Templates.tsx` — `786dd30b8` (PR #84) | **B** | `src/App.tsx:236-237` redireciona `/templates` para `/mockup/templates` |
-| G020 | `src/assets/product-{caderno,camiseta,caneca,squeeze}.png` — `393fc7ccd` (PR #260) | **B** | Banco de Prompts substituiu as imagens fixas (`use-magic-up-prompts.ts` + `20261204180000_magic_up_prompts.sql`); o mockup usa produto do catalogo. Zero referencia hoje |
+| G020 | 4 imagens de exemplo do Magic Up — `393fc7ccd` (PR #260): `src/assets/product-caderno.png`, `src/assets/product-camiseta.png`, `src/assets/product-caneca.png`, `src/assets/product-squeeze.png` | **B** | Banco de Prompts substituiu as imagens fixas (`use-magic-up-prompts.ts` + `20261204180000_magic_up_prompts.sql`); o mockup usa produto do catalogo. Zero referencia hoje |
 | G053 | `supabase/functions/migrate-helper/index.ts` — `6464352aa` (PR #119) | **E** | Removida porque **expunha a service role key** (seguranca). Residuo inofensivo em `deploy-supabase.yml` (`[ "$name" = "migrate-helper" ] && continue`) |
 | G054 | `supabase/functions/migrate-push/index.ts` — `94f2b3296` (PR #124) | **B** | Trabalho virou `.github/workflows/deploy-supabase.yml` + as 243 migrations aplicadas por `ledger.json` |
 | G055 | `supabase/migrations/20261231180001_backfill_sem_usuario.sql` — `58b2a2444` (PR #453) | **C** | Mesmo conserto da G001/G002; conteudo resgatado na PR **#480** |
