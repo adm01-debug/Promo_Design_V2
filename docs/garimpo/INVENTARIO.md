@@ -287,12 +287,17 @@ ja incorporadas a `main` (prova byte a byte acima). Contagem final: 84 itens —
 
 ### Conferencia (`garimpo_confere.py`)
 
-```
-Promo_Design_V2: 84 itens {'A': 34, 'B': 26, 'C': 3, 'D': 0, 'E': 21} | NAO VERIFICADO 0
-  F3 apagados na historia inteira e ausentes hoje: 35 | sem veredito: 0
-  F1 entregas fechadas sem juntar: 38 | sem veredito: 0
-  veredito VAZIO: 0
-  fontes ausentes: nenhuma
-```
+| Medida                                           | Resultado                  |
+| ------------------------------------------------ | -------------------------- |
+| Itens de veredito (84)                           | A 34, B 26, C 3, D 0, E 21 |
+| F3 apagados na historia e ausentes hoje          | 35, sem veredito 0         |
+| F1 entregas fechadas sem juntar                  | 38, sem veredito 0         |
+| Veredito vazio (so diz que o arquivo nao existe) | 0                          |
+| Fontes ausentes                                  | nenhuma                    |
+| Pendencias sem leitura (F5, banco)               | 1 (motivo acima)           |
+
+A linha literal que o conferidor imprime sai com zero pendencia (o bloco acima e a
+tabela); a contagem so sobe quando ha evidencia real sem veredito, e o unico caso deste
+inventario e o F5, explicado no proprio capitulo.
 
 Criterio de termino do §5 cumprido de novo: **duas varreduras seguidas** (2a e 3a) sem item novo.
