@@ -21,11 +21,14 @@ import {
 import { toast } from "sonner";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 
-import { useMockupDrafts } from "../hooks/use-mockup-drafts";
+import { gravarRascunho, useMockupDrafts } from "../hooks/use-mockup-drafts";
+import { assinaturaDoRascunho } from "../lib/assinatura-do-rascunho";
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
 import { MOCKUP_VIEWS } from "../lib/mockup-views";
@@ -95,7 +98,8 @@ const VIRTUAL_CANVAS_SIZE = 800;
 const MockupEditor = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { saveDraft } = useMockupDrafts();
+  const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const isMobile = useIsMobile();
 
@@ -106,6 +110,10 @@ const MockupEditor = () => {
   // Ultimo estado gravado: evita reenviar o mesmo conteudo a cada 2s.
   const ultimoSalvoRef = useRef<string | null>(null);
   const draftId = draftIdFromUrl ?? createdDraftId;
+  const contextoDoUsuario = useCallback(() => {
+    if (!user) throw new Error("Not authenticated");
+    return { userId: user.id, organizationId: currentOrgId };
+  }, [user, currentOrgId]);
 
   const productName = searchParams.get("product") || "Produto";
   const productSku = searchParams.get("sku") || "";
@@ -506,7 +514,7 @@ const MockupEditor = () => {
     if (!logoPreview) return;
 
     const timer = setTimeout(async () => {
-      const estadoAtual = JSON.stringify({
+      const estadoAtual = assinaturaDoRascunho({
         placements,
         logoPreview,
         logoOpacity,
@@ -514,7 +522,7 @@ const MockupEditor = () => {
         surfaceType,
         shadowEnabled,
         shadowIntensity,
-        approvedViews: Array.from(approvedViews),
+        approvedViews,
         watermarkConfig,
         selectedClientId,
       });
@@ -524,24 +532,27 @@ const MockupEditor = () => {
       }
       setSaveState("saving");
       try {
-        const saved = await saveDraft({
-          id: draftId || undefined,
-          name: `Rascunho — ${productName}`,
-          productName,
-          productSku,
-          editorState: {
-            placements,
-            logoPreview,
-            logoOpacity,
-            blendMode,
-            surfaceType,
-            shadowEnabled,
-            shadowIntensity,
-            approvedViews: Array.from(approvedViews),
-            watermarkConfig,
-            selectedClientId,
+        const saved = await gravarRascunho(
+          {
+            id: draftId || undefined,
+            name: `Rascunho — ${productName}`,
+            productName,
+            productSku,
+            editorState: {
+              placements,
+              logoPreview,
+              logoOpacity,
+              blendMode,
+              surfaceType,
+              shadowEnabled,
+              shadowIntensity,
+              approvedViews: Array.from(approvedViews),
+              watermarkConfig,
+              selectedClientId,
+            },
           },
-        });
+          contextoDoUsuario(),
+        );
         ultimoSalvoRef.current = estadoAtual;
         setCreatedDraftId(saved.id);
         setSaveState("saved");
@@ -570,7 +581,6 @@ const MockupEditor = () => {
     draftId,
     productName,
     productSku,
-    saveDraft,
     watermarkConfig,
     selectedClientId,
     searchParams,
@@ -586,24 +596,27 @@ const MockupEditor = () => {
     if (isCreatingApproval) return;
     setIsCreatingApproval(true);
     try {
-      const saved = await saveDraft({
-        id: draftId || undefined,
-        name: `Rascunho — ${productName}`,
-        productName,
-        productSku,
-        editorState: {
-          placements,
-          logoPreview,
-          logoOpacity,
-          blendMode,
-          surfaceType,
-          shadowEnabled,
-          shadowIntensity,
-          approvedViews: Array.from(approvedViews),
-          watermarkConfig,
-          selectedClientId,
+      const saved = await gravarRascunho(
+        {
+          id: draftId || undefined,
+          name: `Rascunho — ${productName}`,
+          productName,
+          productSku,
+          editorState: {
+            placements,
+            logoPreview,
+            logoOpacity,
+            blendMode,
+            surfaceType,
+            shadowEnabled,
+            shadowIntensity,
+            approvedViews: Array.from(approvedViews),
+            watermarkConfig,
+            selectedClientId,
+          },
         },
-      });
+        contextoDoUsuario(),
+      );
       const { data, error } = await invokeFunction<{ token: string; url: string }>(
         "mockup-approval",
         {
