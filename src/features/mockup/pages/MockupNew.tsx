@@ -1,4 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { ErrorLogger } from "@/lib/error-logger";
+import { renderEditorPreviewCanvas } from "@/features/mockup/lib/export-service";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   useProducts,
@@ -16,6 +20,11 @@ import MockupAreaStep from "@/features/mockup/components/MockupAreaStep";
 import MockupCanvas from "@/features/mockup/components/MockupCanvas";
 import MockupRightPanel from "@/features/mockup/components/MockupRightPanel";
 import { useUrlFilters } from "@/hooks/use-url-filters";
+import PageContainer from "@/components/PageContainer";
+import ErrorState from "@/components/ErrorState";
+
+// Mesmo tamanho virtual desenhado pelo MockupCanvas: a imagem da O.S. sai igual a tela.
+const CANVAS_SIZE = 500;
 
 const FILTRO_DE_BUSCA_MOCKUPNEW = { q: "" };
 
@@ -90,11 +99,91 @@ const MockupNew = () => {
     step,
   });
 
+  const navigate = useNavigate();
+
+  /**
+   * Leva o mockup montado no editor simples para a Ordem de Servico.
+   *
+   * O botao do painel so passava dados do produto por querystring, e a O.S.
+   * nascia sem imagem de mockup: a regra que barra O.S. sem mockup nunca
+   * disparava no dado real. Aqui desenhamos a mesma vista que o designer ve
+   * (MockupCanvas) e mandamos junto com cores e area no state, que a pagina
+   * da O.S. ja sabe ler (location.state.prefill).
+   */
+  const handleOpenServiceOrder = useCallback(async () => {
+    if (!selectedProduct || !selectedArea) return;
+
+    let mockupImageUrl = "";
+    if (selectedProductImage) {
+      try {
+        const canvas = await renderEditorPreviewCanvas({
+          productImage: selectedProductImage,
+          logoPreview: editor.logoPreview,
+          showLogo: editor.showLogo,
+          placement: editor.placement,
+          canvasSize: CANVAS_SIZE,
+          areaW: editor.areaW,
+          areaH: editor.areaH,
+          logoOpacity: editor.logoOpacity,
+          blendMode: editor.blendMode,
+          shadowEnabled: editor.shadowEnabled,
+          shadowIntensity: editor.shadowIntensity,
+          warpedLogoUrl: editor.warpedLogoUrl,
+          surfaceType: editor.surfaceType,
+          exportScale: 2,
+        });
+        mockupImageUrl = canvas.toDataURL("image/png");
+      } catch (error) {
+        ErrorLogger.error("Falha ao gerar o mockup para a Ordem de Servico", error, {
+          sku: selectedProduct.sku,
+        });
+        toast.error("Nao foi possivel gerar a imagem do mockup. A O.S. abre sem ela.");
+      }
+    }
+
+    navigate("/mockup/service-order", {
+      state: {
+        prefill: {
+          productName: selectedProduct.name,
+          productSku: selectedProduct.sku,
+          productMaterial: selectedProduct.materials?.join(", ") || "",
+          productColors: selectedProduct.colors?.join(", ") || "",
+          technique: selectedProduct.engraving_type || "",
+          areaName: selectedArea.location_name,
+          areaWidth: String(selectedArea.max_width),
+          areaHeight: String(selectedArea.max_height),
+          areaShape: selectedArea.shape || "",
+          artColors: editor.logoColors.join(", "),
+          artFileDataUrl: editor.logoPreview || "",
+          mockupImageUrl,
+          observations: mockupImageUrl
+            ? "Importado do Editor de Mockup, com a imagem do mockup"
+            : "Importado do Editor de Mockup",
+        },
+      },
+    });
+  }, [selectedProduct, selectedArea, selectedProductImage, editor, navigate]);
+
   // Restore draft (executa uma vez quando restoreDraft estabilizar).
   useEffect(() => {
     editor.restoreDraft(setStep);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editor.restoreDraft]);
+
+  // Rascunho do endereco que nao abriu: a gravacao esta travada de proposito para
+  // nao apagar o trabalho antigo, entao o dono do rascunho precisa saber.
+  if (editor.rascunhoFalhou) {
+    return (
+      <PageContainer variant="largo">
+        <ErrorState
+          size="page"
+          title="Não foi possível abrir este rascunho"
+          description="Nada foi gravado. O rascunho antigo continua intacto — tente abrir de novo."
+          onRetry={editor.tentarAbrirRascunho}
+        />
+      </PageContainer>
+    );
+  }
 
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
@@ -272,6 +361,7 @@ const MockupNew = () => {
                 setExportFormat={editor.setExportFormat}
                 handleExportPdf={editor.handleExportPdf}
                 handleExportPng={editor.handleExportPng}
+                handleOpenServiceOrder={handleOpenServiceOrder}
                 isExporting={editor.isExporting}
               />
             </motion.div>

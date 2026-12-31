@@ -272,3 +272,106 @@ export async function exportMockupPdf(
   canvas.width = 0;
   canvas.height = 0;
 }
+
+/**
+ * Preview unico do editor simples (MockupNew) no mesmo enquadramento da tela.
+ *
+ * O editor simples desenha o produto em CANVAS_SIZE x CANVAS_SIZE e a area de
+ * gravacao em areaW x areaH no centro; a logo fica em placement.x/placement.y,
+ * com largura placement.scale * areaW (ver MockupCanvas). Aqui so transportamos
+ * essa geometria para o canvas da Ordem de Servico, para o mockup da O.S. ser o
+ * que o designer montou e nao outro resultado.
+ */
+export interface EditorPreviewOptions {
+  productImage: string;
+  logoPreview: string | null;
+  showLogo: boolean;
+  placement: {
+    x: number;
+    y: number;
+    scale: number;
+    rotation: number;
+    flipH: boolean;
+    flipV: boolean;
+  };
+  canvasSize: number;
+  areaW: number;
+  areaH: number;
+  logoOpacity: number;
+  blendMode: string;
+  shadowEnabled: boolean;
+  shadowIntensity: number;
+  warpedLogoUrl: string | null;
+  surfaceType: string;
+  exportScale: number;
+}
+
+export async function renderEditorPreviewCanvas(
+  options: EditorPreviewOptions,
+): Promise<HTMLCanvasElement> {
+  const {
+    productImage,
+    logoPreview,
+    showLogo,
+    placement,
+    canvasSize,
+    areaW,
+    areaH,
+    logoOpacity,
+    blendMode,
+    shadowEnabled,
+    shadowIntensity,
+    warpedLogoUrl,
+    surfaceType,
+    exportScale,
+  } = options;
+
+  const productImg = await loadImageWithFallback(productImage);
+  const logoSource = warpedLogoUrl && surfaceType !== "flat" ? warpedLogoUrl : logoPreview;
+  const logoImg = logoSource ? await loadImageWithFallback(logoSource) : null;
+
+  const size = Math.round(canvasSize * exportScale);
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = get2dContext(canvas);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, size, size);
+
+  const fit = Math.min(size / productImg.width, size / productImg.height);
+  const productW = productImg.width * fit;
+  const productH = productImg.height * fit;
+  const dx = (size - productW) / 2;
+  const dy = (size - productH) / 2;
+  ctx.drawImage(productImg, dx, dy, productW, productH);
+
+  if (logoImg && showLogo) {
+    const scaleFactor = size / canvasSize;
+    const areaLeft = size / 2 - (areaW * scaleFactor) / 2;
+    const areaTop = size / 2 - (areaH * scaleFactor) / 2;
+    const logoW = placement.scale * areaW * scaleFactor;
+    const logoH = logoW / (logoImg.width / logoImg.height);
+
+    ctx.save();
+    ctx.globalAlpha = logoOpacity / 100;
+    ctx.globalCompositeOperation = blendMode as GlobalCompositeOperation;
+    ctx.translate(
+      areaLeft + placement.x * scaleFactor + logoW / 2,
+      areaTop + placement.y * scaleFactor + logoH / 2,
+    );
+    ctx.rotate((placement.rotation * Math.PI) / 180);
+    if (placement.flipH) ctx.scale(-1, 1);
+    if (placement.flipV) ctx.scale(1, -1);
+    if (shadowEnabled) {
+      ctx.shadowColor = `rgba(0, 0, 0, ${shadowIntensity / 100})`;
+      ctx.shadowBlur = 15 * exportScale;
+      ctx.shadowOffsetX = 4 * exportScale;
+      ctx.shadowOffsetY = 4 * exportScale;
+    }
+    ctx.drawImage(logoImg, -logoW / 2, -logoH / 2, logoW, logoH);
+    ctx.restore();
+  }
+
+  return canvas;
+}

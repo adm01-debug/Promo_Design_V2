@@ -76,6 +76,7 @@ interface MockupRightPanelProps {
   setExportFormat: (f: ExportFormat) => void;
   handleExportPdf: () => void;
   handleExportPng: () => void;
+  handleOpenServiceOrder: () => void;
   isExporting: boolean;
 }
 
@@ -125,6 +126,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
     setExportFormat,
     handleExportPdf,
     handleExportPng,
+    handleOpenServiceOrder,
     isExporting,
   } = props;
 
@@ -545,25 +547,7 @@ const MockupRightPanel = (props: MockupRightPanelProps) => {
 
       {/* Actions */}
       <div className="p-4 mt-auto space-y-2">
-        <Button
-          variant="outline"
-          className="w-full gap-2 text-xs"
-          onClick={() => {
-            const params = new URLSearchParams({
-              product: selectedProduct.name,
-              sku: selectedProduct.sku,
-              material: selectedProduct.materials?.join(", ") || "",
-              productColors: selectedProduct.colors?.join(", ") || "",
-              technique: selectedProduct.engraving_type || "",
-              area: selectedArea.location_name,
-              aw: String(selectedArea.max_width),
-              ah: String(selectedArea.max_height),
-              shape: selectedArea.shape || "",
-              artColors: logoColors.join(", "),
-            });
-            navigate(`/mockup/service-order?${params.toString()}`);
-          }}
-        >
+        <Button variant="outline" className="w-full gap-2 text-xs" onClick={handleOpenServiceOrder}>
           <FileText className="w-4.5 h-4.5" /> Gerar Ordem de Serviço
         </Button>
         <Button

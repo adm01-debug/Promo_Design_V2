@@ -8,7 +8,8 @@
  * Supabase. Estes testes provam que o proxy so entra em dev.
  */
 
-const ORIGINAL_URL = "https://fygxlswpkjtjpcefjfty.supabase.co/functions/v1/mockup-ai";
+const SUPABASE_URL = "https://fygxlswpkjtjpcefjfty.supabase.co";
+const ORIGINAL_URL = `${SUPABASE_URL}/functions/v1/mockup-ai`;
 
 async function loadClient() {
   vi.resetModules();
@@ -21,6 +22,12 @@ describe("integrations/supabase/client — proxy de Edge Functions", () => {
   beforeEach(() => {
     fetchSpy = vi.fn(async () => new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", fetchSpy);
+    // O endereco do projeto vem do ambiente, e um `.env.local` de quem roda o
+    // teste pode apontar para outro alvo (Supabase local, outro projeto). O
+    // teste e sobre o gate do proxy, nao sobre o valor configurado: fixa a URL
+    // para o resultado nao depender da maquina de quem roda.
+    vi.stubEnv("VITE_SUPABASE_URL", SUPABASE_URL);
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "chave-publica-de-teste");
   });
 
   afterEach(() => {

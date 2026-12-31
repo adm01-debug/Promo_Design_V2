@@ -167,18 +167,13 @@ test.describe("recuo do menu", () => {
           context,
           page,
         }) => {
-          await installSupabaseMock(context);
+          await installSupabaseMock(context, { tema });
           await page.goto("/dashboard/analytics", { waitUntil: "domcontentloaded" });
           await esperarTela(page, "/dashboard/analytics");
-          await page.evaluate((t) => {
-            window.localStorage.setItem("mockstudio-theme", t);
-            document.documentElement.classList.toggle("dark", t === "dark");
-            document.documentElement.classList.toggle("light", t === "light");
-          }, tema);
-          await page.waitForTimeout(100);
+          await page.waitForSelector('aside[data-sidebar="open"]', { timeout: 20000 });
 
           const medidas = await page.evaluate(() => {
-            const menu = document.querySelector("aside");
+            const menu = document.querySelector('aside[data-sidebar="open"]');
             const main = document.getElementById("main-content");
             if (!menu || !main) return null;
             return {
@@ -188,17 +183,6 @@ test.describe("recuo do menu", () => {
             };
           });
 
-          if (!medidas) {
-            const diag = await page.evaluate(() => ({
-              url: location.pathname,
-              asides: document.querySelectorAll("aside").length,
-              mains: document.querySelectorAll("main").length,
-              mainContent: !!document.getElementById("main-content"),
-              recuo: getComputedStyle(document.querySelector("main") ?? document.body).marginLeft,
-              texto: document.body.innerText.slice(0, 80),
-            }));
-            console.log("DIAG", JSON.stringify(diag));
-          }
           expect(medidas, "menu aberto e main visiveis").not.toBeNull();
           expect(medidas!.recuo, "o recuo do conteudo tem valor").not.toBe("0px");
           expect(

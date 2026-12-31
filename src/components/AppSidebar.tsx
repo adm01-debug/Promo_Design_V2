@@ -112,7 +112,10 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
   // Traz o item ativo à vista depois da animação de abertura (200 ms)
   useEffect(() => {
     const t = window.setTimeout(() => {
-      ativoRef.current?.scrollIntoView({ block: "nearest" });
+      // jsdom e navegadores antigos nao tem scrollIntoView: sem a checagem o
+      // timer de 220 ms estoura fora do ciclo do React e aparece como erro
+      // nao tratado no vitest.
+      ativoRef.current?.scrollIntoView?.({ block: "nearest" });
     }, 220);
     return () => window.clearTimeout(t);
   }, [location.pathname, expandedModule, collapsed]);

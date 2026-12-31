@@ -21,11 +21,14 @@ import {
 import { toast } from "sonner";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 
-import { useMockupDrafts } from "../hooks/use-mockup-drafts";
+import { gravarRascunho, useMockupDraft } from "../hooks/use-mockup-drafts";
+import { assinaturaDoRascunho } from "../lib/assinatura-do-rascunho";
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
 import { MOCKUP_VIEWS } from "../lib/mockup-views";
@@ -94,8 +97,9 @@ const VIRTUAL_CANVAS_SIZE = 800;
 
 const MockupEditor = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const { saveDraft } = useMockupDrafts();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const isMobile = useIsMobile();
 
@@ -103,7 +107,18 @@ const MockupEditor = () => {
   // Guardado em estado para o primeiro autosave fixar o id criado; sem isso
   // cada edicao seguinte criava outro rascunho.
   const [createdDraftId, setCreatedDraftId] = useState<string | null>(null);
+  // Ultimo estado gravado: evita reenviar o mesmo conteudo a cada 2s.
+  const ultimoSalvoRef = useRef<string | null>(null);
   const draftId = draftIdFromUrl ?? createdDraftId;
+  const contextoDoUsuario = useCallback(() => {
+    if (!user) throw new Error("Not authenticated");
+    return { userId: user.id, organizationId: currentOrgId };
+  }, [user, currentOrgId]);
+  // Rascunho aberto pelo endereco: o conteudo vem do servidor, porque a lista
+  // nao baixa `editor_state`. Sem ele o autosave gravava o estado vazio por
+  // cima do trabalho antigo.
+  const rascunhoCompleto = useMockupDraft(draftIdFromUrl);
+  const podeGravar = !draftIdFromUrl || !!rascunhoCompleto.data;
 
   const productName = searchParams.get("product") || "Produto";
   const productSku = searchParams.get("sku") || "";
@@ -179,14 +194,12 @@ const MockupEditor = () => {
     setShowRightPanel(!isMobile);
   }, [isMobile]);
 
-  const { drafts } = useMockupDrafts();
-
   // Load draft if draftId is present
   const draftLoadedRef = useRef(false);
   useEffect(() => {
     if (draftLoadedRef.current) return;
-    if (draftId && drafts.length > 0) {
-      const draft = drafts.find((d) => d.id === draftId);
+    if (draftId && rascunhoCompleto.data) {
+      const draft = rascunhoCompleto.data;
       if (draft && draft.editorState) {
         const state = draft.editorState as {
           placements?: Record<string, Placement>;
@@ -221,7 +234,7 @@ const MockupEditor = () => {
     // Callbacks abaixo são omitidas propositalmente: são estáveis do hook e
     // usar draftLoadedRef garante execução única.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draftId, drafts]);
+  }, [draftId, rascunhoCompleto.data]);
 
   const [displayScale, setDisplayScale] = useState(1);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -502,11 +515,96 @@ const MockupEditor = () => {
 
   useEffect(() => {
     if (!logoPreview) return;
+    // Enquanto o rascunho do endereco nao chegar, gravar apagaria o trabalho antigo.
+    if (!podeGravar) return;
 
     const timer = setTimeout(async () => {
+      const estadoAtual = assinaturaDoRascunho({
+        placements,
+        logoPreview,
+        logoOpacity,
+        blendMode,
+        surfaceType,
+        shadowEnabled,
+        shadowIntensity,
+        approvedViews,
+        watermarkConfig,
+        selectedClientId,
+      });
+      if (estadoAtual === ultimoSalvoRef.current) {
+        setSaveState("saved");
+        return;
+      }
       setSaveState("saving");
       try {
-        const saved = await saveDraft({
+        const saved = await gravarRascunho(
+          {
+            id: draftId || undefined,
+            name: `Rascunho — ${productName}`,
+            productName,
+            productSku,
+            editorState: {
+              placements,
+              logoPreview,
+              logoOpacity,
+              blendMode,
+              surfaceType,
+              shadowEnabled,
+              shadowIntensity,
+              approvedViews: Array.from(approvedViews),
+              watermarkConfig,
+              selectedClientId,
+            },
+          },
+          contextoDoUsuario(),
+        );
+        ultimoSalvoRef.current = estadoAtual;
+        setCreatedDraftId(saved.id);
+        setSaveState("saved");
+        if (!draftId) {
+          const proximos = new URLSearchParams(searchParams);
+          proximos.set("id", saved.id);
+          setSearchParams(proximos, { replace: true });
+        }
+      } catch (error) {
+        setSaveState("error");
+        ErrorLogger.error("Falha ao salvar o rascunho automaticamente", error);
+        toast.error("Não foi possível salvar o rascunho.");
+      }
+    }, 2000); // 2s debounce
+
+    return () => clearTimeout(timer);
+  }, [
+    podeGravar,
+    placements,
+    logoPreview,
+    logoOpacity,
+    blendMode,
+    surfaceType,
+    shadowEnabled,
+    shadowIntensity,
+    approvedViews,
+    draftId,
+    productName,
+    productSku,
+    watermarkConfig,
+    selectedClientId,
+    searchParams,
+    setSearchParams,
+    contextoDoUsuario,
+  ]);
+
+  /** Persiste o draft atual, cria o token de aprovação via edge e mostra o link. */
+  const handleCreateApproval = async () => {
+    if (!logoPreview) {
+      toast.error("Adicione a arte (logo) antes de enviar para aprovação.");
+      return;
+    }
+    if (isCreatingApproval) return;
+    setIsCreatingApproval(true);
+    try {
+      const saved = await gravarRascunho(
+        {
           id: draftId || undefined,
           name: `Rascunho — ${productName}`,
           productName,
@@ -523,61 +621,9 @@ const MockupEditor = () => {
             watermarkConfig,
             selectedClientId,
           },
-        });
-        setCreatedDraftId(saved.id);
-        setSaveState("saved");
-      } catch (error) {
-        setSaveState("error");
-        ErrorLogger.error("Falha ao salvar o rascunho automaticamente", error);
-        toast.error("Não foi possível salvar o rascunho.");
-      }
-    }, 2000); // 2s debounce
-
-    return () => clearTimeout(timer);
-  }, [
-    placements,
-    logoPreview,
-    logoOpacity,
-    blendMode,
-    surfaceType,
-    shadowEnabled,
-    shadowIntensity,
-    approvedViews,
-    draftId,
-    productName,
-    productSku,
-    saveDraft,
-    watermarkConfig,
-    selectedClientId,
-  ]);
-
-  /** Persiste o draft atual, cria o token de aprovação via edge e mostra o link. */
-  const handleCreateApproval = async () => {
-    if (!logoPreview) {
-      toast.error("Adicione a arte (logo) antes de enviar para aprovação.");
-      return;
-    }
-    if (isCreatingApproval) return;
-    setIsCreatingApproval(true);
-    try {
-      const saved = await saveDraft({
-        id: draftId || undefined,
-        name: `Rascunho — ${productName}`,
-        productName,
-        productSku,
-        editorState: {
-          placements,
-          logoPreview,
-          logoOpacity,
-          blendMode,
-          surfaceType,
-          shadowEnabled,
-          shadowIntensity,
-          approvedViews: Array.from(approvedViews),
-          watermarkConfig,
-          selectedClientId,
         },
-      });
+        contextoDoUsuario(),
+      );
       const { data, error } = await invokeFunction<{ token: string; url: string }>(
         "mockup-approval",
         {
