@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { GitCompareArrows, Package, LayoutTemplate } from "lucide-react";
-import { useMockupDrafts, type MockupDraft } from "@/features/mockup";
+import { useMockupDrafts, useMockupDraft, type MockupDraft } from "@/features/mockup";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
@@ -45,8 +45,16 @@ const MockupCompare = () => {
   // que é como se enxerga deslocamento e tamanho de logo errados.
   const [sobrepor, setSobrepor] = useState(false);
 
-  const left = drafts.find((d) => d.id === leftId) ?? null;
-  const right = drafts.find((d) => d.id === rightId) ?? null;
+  // A lista nao traz `editorState`: comparar pela lista mostrava dois quadros
+  // vazios. O conteudo vem do servidor, um rascunho por lado.
+  const leftLista = drafts.find((d) => d.id === leftId) ?? null;
+  const rightLista = drafts.find((d) => d.id === rightId) ?? null;
+  const leftCompleto = useMockupDraft(leftLista ? leftId : null);
+  const rightCompleto = useMockupDraft(rightLista ? rightId : null);
+  const left = leftCompleto.data ?? null;
+  const right = rightCompleto.data ?? null;
+  const carregando =
+    (!!leftLista && leftCompleto.isLoading) || (!!rightLista && rightCompleto.isLoading);
 
   const selectedIds = useMemo(() => new Set([leftId, rightId]), [leftId, rightId]);
 
@@ -261,7 +269,13 @@ const MockupCompare = () => {
                 )}
               </div>
               {d ? (
-                renderCanvas(d, sobrepor ? (i === 0 ? right : left) : null)
+                carregando ? (
+                  <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
+                    Carregando a arte…
+                  </div>
+                ) : (
+                  renderCanvas(d, sobrepor ? (i === 0 ? right : left) : null)
+                )
               ) : (
                 <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
                   Escolha a versão {i === 0 ? "A" : "B"} no campo acima ou nas imagens abaixo

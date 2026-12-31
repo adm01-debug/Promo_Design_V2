@@ -2,8 +2,8 @@
  * Mockup — barrel export
  * Re-exports all mockup domain modules for clean imports.
  */
-export { useMockupDrafts } from "./hooks/use-mockup-drafts";
-export type { MockupDraft } from "./hooks/use-mockup-drafts";
+export { useMockupDrafts, useMockupDraft } from "./hooks/use-mockup-drafts";
+export type { MockupDraft, MockupDraftResumo } from "./hooks/use-mockup-drafts";
 export {
   useProducts,
   useProduct,

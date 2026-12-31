@@ -6,6 +6,7 @@ import { useOrganizations } from "@/hooks/use-organization";
 
 import type { Json, Tables } from "@/integrations/supabase/types";
 
+/** Linha do rascunho como o editor precisa: com o `editor_state` inteiro. */
 export interface MockupDraft {
   id: string;
   name: string;
@@ -17,6 +18,13 @@ export interface MockupDraft {
   updatedAt: string;
   isTemplate: boolean;
 }
+
+/**
+ * Rascunho na lista. `editorState` NAO existe aqui de proposito: a lista nao
+ * baixa `editor_state` (trazia o logo em base64 inteiro). Quem abre o editor
+ * busca o rascunho completo com `useMockupDraft(id)`.
+ */
+export type MockupDraftResumo = Omit<MockupDraft, "editorState">;
 
 /** Flag persisted inside editor_state.meta — avoids a DDL migration on mockup_drafts. */
 export function isDraftTemplate(editorState: Record<string, unknown> | null): boolean {
@@ -43,21 +51,34 @@ type DraftListRow = Pick<
   | "is_template"
 >;
 
-export function rowToDraft(row: DraftListRow): MockupDraft {
-  const editorState = null as Record<string, unknown> | null;
+/** Linha completa: a mesma da lista mais o `editor_state`. */
+type DraftFullRow = DraftListRow & { editor_state?: Json | null };
+
+/**
+ * Linha da lista: so o que a listagem precisa. Sem a chave `editorState`, para
+ * nao baixar o logo em base64 em toda listagem do dashboard.
+ */
+export function rowToDraft(row: DraftListRow): MockupDraftResumo {
   return {
     id: row.id,
     name: row.name,
     productName: row.product_name,
     productSku: row.product_sku,
     thumbnailUrl: row.thumbnail_url,
-    editorState,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     // A lista do dashboard nao baixa o editor_state; o selo de modelo vem de
     // public.mockup_drafts.is_template (espelhado pelo trigger), senao
     // Templates nasce sempre vazio.
     isTemplate: row.is_template === true,
+  };
+}
+
+/** Linha completa do banco: a mesma da lista mais o `editor_state`. */
+export function rowToDraftCompleto(row: DraftFullRow): MockupDraft {
+  return {
+    ...rowToDraft(row),
+    editorState: (row.editor_state as Record<string, unknown> | null) ?? null,
   };
 }
 
@@ -131,6 +152,35 @@ export async function gravarRascunho(
   return rowToDraft(data);
 }
 
+/**
+ * Rascunho completo para abrir no editor. Separado da lista porque
+ * `editor_state` carrega o logo em base64: quem so lista nao pode pagar isso.
+ */
+/** Busca o rascunho completo fora de hook: serve para quem esta dentro de um handler. */
+export async function fetchMockupDraft(id: string): Promise<MockupDraft | null> {
+  const { data, error } = await supabase.from("mockup_drafts").select().eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data ? rowToDraftCompleto(data) : null;
+}
+
+export function useMockupDraft(id: string | null) {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["mockup-draft", id],
+    queryFn: async () => {
+      if (!id) return null;
+      const { data, error } = await supabase
+        .from("mockup_drafts")
+        .select()
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      return data ? rowToDraftCompleto(data) : null;
+    },
+    enabled: !!user && !!id,
+  });
+}
+
 export function useMockupDrafts() {
   const { user } = useAuth();
   const { currentOrgId } = useOrganizations();
@@ -156,7 +206,10 @@ export function useMockupDrafts() {
     enabled: !!user,
   });
 
-  const invalidate = () => qc.invalidateQueries({ queryKey: ["mockup-drafts"] });
+  const invalidate = () => {
+    qc.invalidateQueries({ queryKey: ["mockup-drafts"] });
+    qc.invalidateQueries({ queryKey: ["mockup-draft"] });
+  };
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
@@ -192,7 +245,7 @@ export function useMockupDrafts() {
         .select()
         .single();
       if (error) throw error;
-      return rowToDraft(data);
+      return rowToDraftCompleto(data);
     },
     onSuccess: invalidate,
   });
@@ -214,6 +267,7 @@ export function useMockupDrafts() {
     deleteDraft,
     setTemplate,
     getDraft,
+    fetchDraft: fetchMockupDraft,
     isSettingTemplate: setTemplateMutation.isPending,
   };
 }
