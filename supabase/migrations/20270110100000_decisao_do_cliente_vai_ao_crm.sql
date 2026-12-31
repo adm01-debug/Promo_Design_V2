@@ -73,10 +73,13 @@ begin
     return;
   end if;
 
+  -- auth.users.email e varchar: sem o cast a funcao devolve 42804 (tipo nao casa
+  -- com o `text` prometido). LEFT JOIN porque a decisao ja gravada vale mesmo que
+  -- o rascunho tenha sido arquivado: a linha sai com o que houver do rascunho.
   return query
     select t.status,
            t.mockup_id,
-           (select u.email from auth.users u where u.id = d.user_id),
+           (select u.email::text from auth.users u where u.id = d.user_id),
            d.name,
            d.product_name,
            d.product_sku,
@@ -84,7 +87,7 @@ begin
            t.decided_at,
            t.decision_note
       from public.approval_tokens t
-      join public.mockup_drafts d on d.id = t.mockup_id
+      left join public.mockup_drafts d on d.id = t.mockup_id
      where t.id = _linha.id;
 end;
 $$;

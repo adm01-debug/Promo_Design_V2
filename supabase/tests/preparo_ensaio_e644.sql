@@ -1,7 +1,18 @@
 -- Estrutura minima (so tabelas/funcao da origem) para o ensaio da E644 rodar em banco
 -- descartavel. Nao e migration: serve apenas ao ensaio local.
 create schema if not exists auth;
-create table if not exists auth.users (id uuid primary key default gen_random_uuid(), email text);
+-- auth.users.email no Supabase e varchar: o ensaio so vale se provar o cast.
+create table if not exists auth.users (id uuid primary key default gen_random_uuid(), email varchar(255));
+-- O Supabase tem gatilho BEFORE DELETE que arquiva o rascunho em vez de apaga-lo.
+-- Sem ele o ensaio nunca veria a linha do token sem rascunho correspondente.
+create or replace function auth.arquivar_rascunho_no_lugar_de_excluir()
+returns trigger language plpgsql as $$
+begin
+  update public.mockup_drafts set archived_at = now() where id = old.id and archived_at is null;
+  return null;
+end $$;
+create trigger trg_arquivar_rascunho before delete on public.mockup_drafts
+  for each row execute function auth.arquivar_rascunho_no_lugar_de_excluir();
 create table if not exists public.organizations (
   id uuid primary key default gen_random_uuid(),
   name text not null, slug text not null unique,
@@ -13,6 +24,7 @@ create table if not exists public.mockup_drafts (
   user_id uuid not null references auth.users(id) on delete cascade,
   name text not null,
   product_name text, product_sku text, thumbnail_url text, editor_state jsonb,
+  archived_at timestamptz, archived_by uuid,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
