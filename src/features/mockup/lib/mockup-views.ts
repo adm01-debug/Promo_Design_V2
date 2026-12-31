@@ -12,6 +12,16 @@ export interface MockupView {
   bgRotation?: number;
 }
 
+/** Lado do quadro do editor, em px. `placement.x/y` são px deste quadro. */
+export const EDITOR_CANVAS_SIZE = 800;
+
+/** Medida da deformação em superfície curva: a mesma no editor e na aprovação. */
+export function warpSize(viewAreaW: number, viewAreaH: number, scale: number) {
+  const lado = (area: number) =>
+    Math.max(64, Math.min(2048, Math.round(area * Math.max(0.01, scale) * 2)));
+  return { width: lado(viewAreaW), height: lado(viewAreaH) };
+}
+
 export const MOCKUP_VIEWS: MockupView[] = [
   { id: "front", label: "Frente", areaPercent: { x: 30, y: 20, w: 40, h: 45 } },
   { id: "back", label: "Costas", areaPercent: { x: 25, y: 15, w: 50, h: 50 } },

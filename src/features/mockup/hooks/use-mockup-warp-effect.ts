@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { getWarpedPreviewWorker as getWarpedPreview, clearWarpCache } from "@/features/mockup";
 import type { SurfaceType } from "@/features/mockup";
+import { warpSize } from "../lib/mockup-views";
 
 interface UseMockupWarpEffectOptions {
   logoPreview: string | null;
@@ -67,9 +68,7 @@ export function useMockupWarpEffect({
     let cancelled = false;
     setIsWarping(true);
 
-    const safeScale = Math.max(0.01, scale);
-    const warpW = Math.max(64, Math.min(2048, Math.round(viewAreaW * safeScale * 2)));
-    const warpH = Math.max(64, Math.min(2048, Math.round(viewAreaH * safeScale * 2)));
+    const { width: warpW, height: warpH } = warpSize(viewAreaW, viewAreaH, scale);
 
     const requestWarp = async () => {
       try {
