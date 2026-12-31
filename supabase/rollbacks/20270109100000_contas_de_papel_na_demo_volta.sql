@@ -17,7 +17,7 @@ begin;
 update public.organization_members m
    set arquivado_em = now(),
        arquivado_por = null
- using auth.users u, public.organizations o
+  from auth.users u, public.organizations o
  where m.user_id = u.id
    and o.id = m.organization_id
    and o.slug = 'promo-design-demo'
