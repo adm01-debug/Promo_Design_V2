@@ -21,7 +21,7 @@ vi.mock("sonner", () => ({
   },
 }));
 
-import { withDeadline } from "../LibraryExportMenu";
+import { withDeadline } from "@/lib/pdf-prazo";
 import { mensagemErro } from "@/lib/mensagem-erro";
 
 describe("Prazo da geração de PDF", () => {

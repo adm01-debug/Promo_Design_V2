@@ -252,3 +252,47 @@ fontes sobre `main` = `6b0ad3a03` e nao encontrou nenhum item novo.
 
 **Criterio de termino do §5: cumprido.** Duas varreduras seguidas sem item novo. O unico
 trabalho real encontrado em toda a operacao continua sendo o G001/G002, ja resgatado na #480.
+
+## Terceira passada (2026-12-31, feita do zero, independente do inventario)
+
+Repetida a varredura completa sobre `main` = `77a1ccea4` (depois das PRs #480..#506), conferindo
+cada fonte pelo **conteudo** contra a `main` de hoje, sem herdar o veredito da tabela anterior.
+
+| Fonte | Medida | Resultado |
+| ----- | ------ | --------- |
+| F1 | PRs fechadas sem merge | 38 — G001..G082 (36) + G083 e G085 abaixo |
+| F1 | PRs abertas | 0 |
+| F1 | PRs mergeadas e revertidas | 0 (nenhum `Revert` na `main`) |
+| F2 | Branches remotas fora da `main` | 0 |
+| F2 | `git stash list` | 0 |
+| F2 | Worktrees | 1 (o proprio clone) |
+| F2 | Tags `arquivo/*` / refs de preservacao | 261 / 446, todas preservacao |
+| F2 | `git fsck --lost-found` | 187 soltos, todos ja catalogados |
+| F3 | Apagados na historia inteira e ausentes hoje em `src/` | 32, todos com veredito G014..G056 e `garimpo_confere.py` = 0 sem veredito |
+| F4 | `.skip(`, `.todo(`, `onClick={() => {}}`, `href="#"` | 0 |
+| F4 | `TODO`/`FIXME` em `src` fora de teste | 2 ocorrencias, ambas a palavra "TODOS" em comentario (sentaoPrivacidade.ts, DownloadMenu.tsx) — nao sao marcadores |
+| F4 | Edge functions sem chamador direto no front | 7 — as 3 de cron (`eventos-despachante`, `eventos-inbox`, `os-webhook-dispatcher` + `external-db-bridge` e `cleanup-expired-data`), ja cobertas por G021/G041/G055; `admin-maintenance`, `asset-ocr`, `brand-guidelines-infer`, `brand-share`, `mockup-approval`, `mockup-ai`, `magic-up-jobs`, `integration-dispatcher`, `video-generate` tem chamador |
+| F5 | Banco de producao | NAO VERIFICADO nesta passada (sem chamada ao MCP nesta sessao); mantido o resultado da 2a passada: 0 tabelas citadas ausentes, 0 colunas bitrix |
+| F6 | Checkboxes `[ ]` em `docs/` (fora `plano-execucao`) | 3, os checklists recorrentes do G034/G037 |
+
+**Itens que a terceira passada abriu (as duas entregas fechadas sem juntar depois da ultima varredura):**
+
+| ID   | Origem | O que faz | Veredito | Evidencia | Destino |
+| ---- | ------ | --------- | -------- | --------- | ------- |
+| G083 | PR #496 | Corrige os dois comentarios com `?` no `StatCard.tsx` (`tra?o`, `cart?o`) | **A** | `git diff origin/main...refs/remotes/pr/496 -- src/components/StatCard.tsx` vazio e `cmp` byte a byte `IGUAL`; `src/components/StatCard.tsx:48,52` na `main` ja tem `traço` e `cartão` | — (fechada com prova) |
+| G085 | PR #492 | Corrige acentos em `StatCard`, `use-magic-up-prompts`, `use-products` e `ServiceOrder` | **A** | 3 de 4 arquivos `IGUAL` byte a byte; o 4o (`use-magic-up-prompts.ts`) `DIFERE` so porque a `main` tem `só` onde a PR tinha `s?` (main melhor: acento certo, `src/features/magic-up/hooks/use-magic-up-prompts.ts:67`); os 4 arquivos na `main` ja com acento correto | — (fechada com prova) |
+
+**Resultado:** nenhum item novo em C ou D. As duas PRs fechadas desde a ultima varredura estavam de fato
+ja incorporadas a `main` (prova byte a byte acima). Contagem final: 84 itens — **A 33, B 26, C 3, D 0, E 21**.
+
+### Conferencia (`garimpo_confere.py`)
+
+```
+Promo_Design_V2: 84 itens {'A': 33, 'B': 26, 'C': 3, 'D': 0, 'E': 21} | NAO VERIFICADO 0
+  F3 apagados na historia inteira e ausentes hoje: 35 | sem veredito: 0
+  F1 entregas fechadas sem juntar: 38 | sem veredito: 0
+  veredito VAZIO: 0
+  fontes ausentes: nenhuma
+```
+
+Criterio de termino do §5 cumprido de novo: **duas varreduras seguidas** (2a e 3a) sem item novo.
