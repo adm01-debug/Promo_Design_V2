@@ -54,7 +54,11 @@ type DraftListRow = Pick<
 /** Linha completa: a mesma da lista mais o `editor_state`. */
 type DraftFullRow = DraftListRow & { editor_state?: Json | null };
 
-function baseDoDraft(row: DraftListRow): MockupDraftResumo {
+/**
+ * Linha da lista: so o que a listagem precisa. Sem a chave `editorState`, para
+ * nao baixar o logo em base64 em toda listagem do dashboard.
+ */
+export function rowToDraft(row: DraftListRow): MockupDraftResumo {
   return {
     id: row.id,
     name: row.name,
@@ -67,6 +71,14 @@ function baseDoDraft(row: DraftListRow): MockupDraftResumo {
     // public.mockup_drafts.is_template (espelhado pelo trigger), senao
     // Templates nasce sempre vazio.
     isTemplate: row.is_template === true,
+  };
+}
+
+/** Linha completa do banco: a mesma da lista mais o `editor_state`. */
+export function rowToDraftCompleto(row: DraftFullRow): MockupDraft {
+  return {
+    ...rowToDraft(row),
+    editorState: (row.editor_state as Record<string, unknown> | null) ?? null,
   };
 }
 
@@ -138,6 +150,35 @@ export async function gravarRascunho(
     .single();
   if (error) throw error;
   return rowToDraft(data);
+}
+
+/**
+ * Rascunho completo para abrir no editor. Separado da lista porque
+ * `editor_state` carrega o logo em base64: quem so lista nao pode pagar isso.
+ */
+/** Busca o rascunho completo fora de hook: serve para quem esta dentro de um handler. */
+export async function fetchMockupDraft(id: string): Promise<MockupDraft | null> {
+  const { data, error } = await supabase.from("mockup_drafts").select().eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data ? rowToDraftCompleto(data) : null;
+}
+
+export function useMockupDraft(id: string | null) {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["mockup-draft", id],
+    queryFn: async () => {
+      if (!id) return null;
+      const { data, error } = await supabase
+        .from("mockup_drafts")
+        .select()
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      return data ? rowToDraftCompleto(data) : null;
+    },
+    enabled: !!user && !!id,
+  });
 }
 
 export function useMockupDrafts() {
@@ -226,7 +267,7 @@ export function useMockupDrafts() {
     deleteDraft,
     setTemplate,
     getDraft,
-    isSettingTemplate: setTemplateMutation.isPending,
     fetchDraft: fetchMockupDraft,
+    isSettingTemplate: setTemplateMutation.isPending,
   };
 }

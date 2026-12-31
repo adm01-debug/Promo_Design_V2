@@ -27,7 +27,7 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 
-import { gravarRascunho, useMockupDrafts, useMockupDraft } from "../hooks/use-mockup-drafts";
+import { gravarRascunho, useMockupDraft } from "../hooks/use-mockup-drafts";
 import { assinaturaDoRascunho } from "../lib/assinatura-do-rascunho";
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
