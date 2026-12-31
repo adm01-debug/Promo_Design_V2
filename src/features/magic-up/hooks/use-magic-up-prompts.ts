@@ -50,10 +50,10 @@ function validate(input: MagicUpPromptInput) {
   const prompt = input.prompt.trim();
   const category = input.category.trim();
   if (category.length === 0 || category.length > CATEGORY_MAX) {
-    throw new Error(`Categoria obrigat?ria (m?ximo de ${CATEGORY_MAX} caracteres)`);
+    throw new Error(`Categoria obrigatória (máximo de ${CATEGORY_MAX} caracteres)`);
   }
   if (title.length < TITLE_MIN || title.length > TITLE_MAX) {
-    throw new Error(`T?tulo deve ter entre ${TITLE_MIN} e ${TITLE_MAX} caracteres`);
+    throw new Error(`Título deve ter entre ${TITLE_MIN} e ${TITLE_MAX} caracteres`);
   }
   if (prompt.length < PROMPT_MIN || prompt.length > PROMPT_MAX) {
     throw new Error(`Prompt deve ter entre ${PROMPT_MIN} e ${PROMPT_MAX} caracteres`);

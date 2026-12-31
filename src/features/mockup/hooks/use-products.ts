@@ -406,7 +406,7 @@ async function fetchProductsWithFallback(opts: {
     const result = await fetchExternalProducts(opts);
     if (!result) {
       // A UI precisa saber que a busca falhou: lista vazia faria o vendedor
-      // concluir que o cat?logo n?o tem produtos.
+      // concluir que o catálogo não tem produtos.
       if (!CATALOG_PLACEHOLDER_ENABLED) {
         throw new Error("Catálogo indisponível");
       }

@@ -709,7 +709,7 @@ const ServiceOrder = () => {
                 >
                   <Input
                     id="os-nome-do-contato"
-                    placeholder="Jo?o Silva"
+                    placeholder="João Silva"
                     value={form.clientName}
                     onChange={(e) => update("clientName", e.target.value)}
                   />
