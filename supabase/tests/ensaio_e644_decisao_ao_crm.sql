@@ -7,12 +7,13 @@
 --   3. psql "$URL" -f supabase/migrations/20270110100000_decisao_do_cliente_vai_ao_crm.sql
 --   4. psql "$URL" -f supabase/tests/ensaio_e644_decisao_ao_crm.sql
 --
--- O QUE ELE PROVA (rodado em 31/12/2026: "ensaio E644: 5 verificacoes ok")
+-- O QUE ELE PROVA (rodado em 31/12/2026: "ensaio E644: 7 verificacoes ok")
 --   1. decide_approval devolve design, vendedor e rascunho NA MESMA transacao;
 --   2. link ja respondido devolve ZERO linhas (o 409 do cliente nao muda);
 --   3. link expirado devolve zero linhas;
 --   4. a fila nao duplica o mesmo evento (coalescencia por design+evento+destino);
---   5. approved e rejected do mesmo design convivem na fila (um nao apaga o outro).
+--   5. approved e rejected do mesmo design convivem na fila (um nao apaga o outro);
+--   6. decisao cujo rascunho ja foi arquivado volta com o rascunho nulo, nao vazia.
 -- Rodar numa base limpa: o proprio ensaio cria a organizacao e o vendedor.
 
 do $bloco$
@@ -42,13 +43,17 @@ begin
     raise exception '1: status errado: %', v_linha.status;
   end if;
 
-  select count(*) into v_n from public.decide_approval(v_token, 'rejected', null);
-  if v_n <> 0 then raise exception '2: segunda decisao devolveu % linhas', v_n; end if;
+  select * into v_linha from public.decide_approval(v_token, 'rejected', null);
+  if v_linha.design_id is not null then
+    raise exception '2: segunda decisao devolveu design %', v_linha.design_id;
+  end if;
 
   insert into public.approval_tokens (token, mockup_id, expires_at)
     values (repeat('b', 48), v_design, now() - interval '1 minute');
-  select count(*) into v_n from public.decide_approval(repeat('b', 48), 'approved', null);
-  if v_n <> 0 then raise exception '3: link expirado devolveu % linhas', v_n; end if;
+  select * into v_linha from public.decide_approval(repeat('b', 48), 'approved', null);
+  if v_linha.design_id is not null then
+    raise exception '3: link expirado devolveu design %', v_linha.design_id;
+  end if;
 
   perform public.integration_enqueue('design', v_design, 'design.approved', 'champions', '{}'::jsonb);
   perform public.integration_enqueue('design', v_design, 'design.approved', 'champions', '{"x":1}'::jsonb);
@@ -60,6 +65,27 @@ begin
   select count(*) into v_n from public.integration_queue where entity_id = v_design;
   if v_n <> 2 then raise exception '5: approved e rejected deveriam coexistir (% linhas)', v_n; end if;
 
-  raise notice 'ensaio E644: 5 verificacoes ok';
+  -- 6. decisao com o rascunho ja arquivado: a linha sai com rascunho nulo (LEFT JOIN).
+  --    O delete arquiva (gatilho do preparo, como no Supabase), entao a cascata nao
+  --    leva o token e decide_approval ve uma linha sem rascunho correspondente.
+  v_design := gen_random_uuid();
+  insert into public.mockup_drafts (id, user_id, name) values (v_design, v_vendedor, 'Rascunho arquivado');
+  insert into public.approval_tokens (token, mockup_id, expires_at)
+    values (repeat('c', 48), v_design, now() + interval '1 day');
+  delete from public.mockup_drafts where id = v_design;
+  select * into v_linha from public.decide_approval(repeat('c', 48), 'approved', null);
+  if v_linha.design_id is distinct from v_design then
+    raise exception '6: sem rascunho a decisao devolveu vazio (design_id %)', v_linha.design_id;
+  end if;
+  if v_linha.product_name is not null then
+    raise exception '6: sem rascunho o produto deveria vir nulo: %', v_linha.product_name;
+  end if;
+
+  -- 7. a funcao devolve exatamente UMA linha (o table() de zero colunas nao serve
+  --    de prova de "nada mudou"; quem separa os casos e o design_id preenchido).
+  select count(*) into v_n from public.decide_approval(repeat('d', 48), 'approved', null);
+  if v_n <> 0 then raise exception '7: token inexistente devolveu % linha(s)', v_n; end if;
+
+  raise notice 'ensaio E644: 7 verificacoes ok';
 end;
 $bloco$;
