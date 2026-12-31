@@ -57,7 +57,7 @@ create table if not exists public.service_orders (
   organization_id uuid,
   os_number text not null,
   date date not null default current_date,
-  delivery_date text,
+  delivery_date date,
   client_name text,
   client_company text,
   product_name text,

@@ -118,6 +118,8 @@ declare
   v_cores     text;
   v_qtd       numeric;
   v_prazo_i   timestamptz;
+  v_entrega   text;
+  v_entrega_data date;
   v_prazo_j   timestamptz;
   v_abertas   jsonb := '[]'::jsonb;
   v_ja        jsonb := '[]'::jsonb;
@@ -254,6 +256,23 @@ begin
                    nullif(btrim(coalesce(v_pers -> 0 ->> 'prazo', '')), '')::timestamptz,
                    v_prazo), v_prazo);
 
+    -- Prazo de entrega (coluna `delivery_date`, DATE na producao): o pedido
+    -- manda a data ISO (`entrega_prometida_ate`), com ou sem hora; o
+    -- `formalizado_em` e o fallback. Texto vazio ou data invalida cai no piso
+    -- (a data de hoje), para a O.S. nunca nascer com prazo quebrado.
+    v_entrega := left(coalesce(
+                   nullif(btrim(coalesce(v_dados #>> '{prazo,entrega_prometida_ate}', '')), ''),
+                   nullif(btrim(coalesce(v_dados ->> 'formalizado_em', '')), '')), 10);
+    begin
+      if v_entrega ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
+        v_entrega_data := v_entrega::date;
+      else
+        v_entrega_data := current_date;
+      end if;
+    exception when others then
+      v_entrega_data := current_date;
+    end;
+
     insert into public.service_orders (
       user_id, organization_id, os_number, date, delivery_date,
       client_name, product_name, product_sku, technique, area_name,
@@ -264,7 +283,7 @@ begin
       v_org,
       v_os_numero,
       current_date,
-      left(coalesce(nullif(btrim(coalesce(v_dados #>> '{prazo,entrega_prometida_ate}', '')), ''), nullif(btrim(coalesce(v_dados ->> 'formalizado_em', '')), '')), 10),
+      v_entrega_data,
       v_cliente,
       v_produto,
       left(nullif(btrim(coalesce(v_item ->> 'sku', '')), ''), 100),
@@ -333,31 +352,3 @@ comment on function public.design_os_dos_itens_do_pedido(uuid) is
 
 revoke all on function public.design_os_dos_itens_do_pedido(uuid) from public, anon, authenticated;
 grant execute on function public.design_os_dos_itens_do_pedido(uuid) to service_role;
-
-create or replace function public.design_os_fechada_dados(_os public.service_orders)
-returns jsonb
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select jsonb_build_object(
-    'arte_url',        coalesce(_os.art_file, _os.art_file_data_url, ''),
-    'mockup_url',      coalesce(_os.mockup_image_url, ''),
-    'cores',           coalesce(public.design_os_cores_em_lista(_os.art_colors), '[]'::jsonb),
-    'pedido_numero',   _os.os_number,
-    'aprovado_em',     to_char(_os.updated_at at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
-    'execucao',        _os.execucao,
-    'cliente_nome',    _os.client_name,
-    'cliente_empresa', _os.client_company,
-    'produto_nome',    _os.product_name,
-    'produto_sku',     _os.product_sku,
-    'tecnica',         _os.technique,
-    'quantidade',      _os.quantity
-  );
-$$;
-
-revoke execute on function public.design_os_fechada_dados(public.service_orders)
-  from public, anon, authenticated;
-grant execute on function public.design_os_fechada_dados(public.service_orders)
-  to service_role;
