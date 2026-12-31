@@ -27,12 +27,8 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 
-<<<<<<< HEAD
-import { gravarRascunho, useMockupDrafts } from "../hooks/use-mockup-drafts";
+import { gravarRascunho, useMockupDrafts, useMockupDraft } from "../hooks/use-mockup-drafts";
 import { assinaturaDoRascunho } from "../lib/assinatura-do-rascunho";
-=======
-import { useMockupDrafts, useMockupDraft } from "../hooks/use-mockup-drafts";
->>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
 import { MOCKUP_VIEWS } from "../lib/mockup-views";
@@ -114,18 +110,15 @@ const MockupEditor = () => {
   // Ultimo estado gravado: evita reenviar o mesmo conteudo a cada 2s.
   const ultimoSalvoRef = useRef<string | null>(null);
   const draftId = draftIdFromUrl ?? createdDraftId;
-<<<<<<< HEAD
   const contextoDoUsuario = useCallback(() => {
     if (!user) throw new Error("Not authenticated");
     return { userId: user.id, organizationId: currentOrgId };
   }, [user, currentOrgId]);
-=======
   // Rascunho aberto pelo endereco: o conteudo vem do servidor, porque a lista
   // nao baixa `editor_state`. Sem ele o autosave gravava o estado vazio por
   // cima do trabalho antigo.
   const rascunhoCompleto = useMockupDraft(draftIdFromUrl);
   const podeGravar = !draftIdFromUrl || !!rascunhoCompleto.data;
->>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 
   const productName = searchParams.get("product") || "Produto";
   const productSku = searchParams.get("sku") || "";

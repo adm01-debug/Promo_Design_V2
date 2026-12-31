@@ -72,44 +72,29 @@ const MockupTemplates = () => {
 
   const handleClone = async (id: string) => {
     const src = drafts.find((d) => d.id === id);
-<<<<<<< HEAD
-    if (!src) return;
+    if (!src || clonando) return;
     if (!user) {
       toast.error("Entre para duplicar um modelo.");
       return;
     }
+    setClonando(id);
     try {
+      // A lista nao traz `editor_state`: sem buscar o modelo completo, a copia
+      // nascia sem logo nem posicoes.
+      const completo = await fetchDraft(id);
       await gravarRascunho(
         {
           name: `${src.name} (cópia)`,
           productName: src.productName,
           productSku: src.productSku,
           thumbnailUrl: src.thumbnailUrl,
-          editorState: src.editorState ?? undefined,
+          editorState: completo?.editorState ?? undefined,
           // A cópia do modelo nasce rascunho comum: sem isso o `editorState`
           // clonado carrega o selo de template e a biblioteca junta duplicatas.
           isTemplate: false,
         },
         { userId: user.id, organizationId: currentOrgId },
       );
-=======
-    if (!src || clonando) return;
-    setClonando(id);
-    try {
-      // A lista nao traz `editor_state`: sem buscar o modelo completo, a copia
-      // nascia sem logo nem posicoes.
-      const completo = await fetchDraft(id);
-      await saveDraft({
-        name: `${src.name} (cópia)`,
-        productName: src.productName,
-        productSku: src.productSku,
-        thumbnailUrl: src.thumbnailUrl,
-        editorState: completo?.editorState ?? undefined,
-        // A cópia do modelo nasce rascunho comum: sem isso o `editorState`
-        // clonado carrega o selo de template e a biblioteca junta duplicatas.
-        isTemplate: false,
-      });
->>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
       toast.success("Cópia criada em seus rascunhos.");
       navigate("/mockup/drafts");
     } catch {

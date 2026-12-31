@@ -70,7 +70,6 @@ function baseDoDraft(row: DraftListRow): MockupDraftResumo {
   };
 }
 
-<<<<<<< HEAD
 export type RascunhoParaGravar = {
   id?: string;
   name: string;
@@ -139,48 +138,6 @@ export async function gravarRascunho(
     .single();
   if (error) throw error;
   return rowToDraft(data);
-=======
-/** Linha da lista: sem `editorState`, para o compilador pegar quem abrir rascunho sem buscar. */
-export function rowToDraft(row: DraftListRow): MockupDraftResumo {
-  return baseDoDraft(row);
-}
-
-/** Linha vinda de `.select()` sem projecao: traz o `editor_state`. */
-export function rowToDraftCompleto(row: DraftFullRow): MockupDraft {
-  return {
-    ...baseDoDraft(row),
-    editorState: (row.editor_state as Record<string, unknown> | null) ?? null,
-  };
-}
-
-/**
- * Rascunho completo para abrir no editor. Separado da lista porque
- * `editor_state` carrega o logo em base64: quem so lista nao pode pagar isso.
- */
-export function useMockupDraft(id: string | null) {
-  const { user } = useAuth();
-  return useQuery({
-    queryKey: ["mockup-draft", id],
-    queryFn: async () => {
-      if (!id) return null;
-      const { data, error } = await supabase
-        .from("mockup_drafts")
-        .select()
-        .eq("id", id)
-        .maybeSingle();
-      if (error) throw error;
-      return data ? rowToDraftCompleto(data) : null;
-    },
-    enabled: !!user && !!id,
-  });
-}
-
-/** Traz o rascunho inteiro (com `editor_state`) sob demanda. */
-export async function fetchMockupDraft(id: string): Promise<MockupDraft | null> {
-  const { data, error } = await supabase.from("mockup_drafts").select().eq("id", id).maybeSingle();
-  if (error) throw error;
-  return data ? rowToDraftCompleto(data) : null;
->>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 }
 
 export function useMockupDrafts() {
@@ -213,69 +170,6 @@ export function useMockupDrafts() {
     qc.invalidateQueries({ queryKey: ["mockup-draft"] });
   };
 
-<<<<<<< HEAD
-=======
-  const saveMutation = useMutation({
-    mutationFn: async (draft: {
-      id?: string;
-      name: string;
-      productName?: string | null;
-      productSku?: string | null;
-      thumbnailUrl?: string | null;
-      editorState?: Record<string, unknown> | null;
-      isTemplate?: boolean;
-    }) => {
-      if (!user) throw new Error("Not authenticated");
-
-      const mergedState: Record<string, unknown> | null =
-        draft.isTemplate !== undefined
-          ? {
-              ...(draft.editorState ?? {}),
-              meta: {
-                ...((draft.editorState?.meta as Record<string, unknown> | undefined) ?? {}),
-                isTemplate: draft.isTemplate,
-              },
-            }
-          : (draft.editorState ?? null);
-
-      if (draft.id) {
-        const { data, error } = await supabase
-          .from("mockup_drafts")
-          .update({
-            name: draft.name,
-            product_name: draft.productName ?? null,
-            product_sku: draft.productSku ?? null,
-            thumbnail_url: draft.thumbnailUrl ?? null,
-            editor_state: mergedState as Json,
-          })
-          .eq("id", draft.id)
-          .select()
-          .single();
-        if (error) throw error;
-        return rowToDraftCompleto(data);
-      }
-
-      const { data, error } = await supabase
-        .from("mockup_drafts")
-        .insert({
-          user_id: user.id,
-          organization_id: currentOrgId,
-          name: draft.name,
-          product_name: draft.productName ?? null,
-          product_sku: draft.productSku ?? null,
-          thumbnail_url: draft.thumbnailUrl ?? null,
-          editor_state: mergedState as Json,
-        })
-
-        .select()
-        .single();
-      if (error) throw error;
-      return rowToDraftCompleto(data);
-    },
-    onSuccess: invalidate,
-  });
-
->>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("mockup_drafts").delete().eq("id", id);
