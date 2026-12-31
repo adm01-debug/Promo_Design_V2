@@ -12,6 +12,9 @@ import { generateApprovalPdf } from "@/features/mockup/lib/pdf-export";
 import { toast } from "sonner";
 import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
 import { useMockupDrafts } from "@/features/mockup";
+import { gravarRascunho } from "./use-mockup-drafts";
+import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";
 import {
   type Placement,
@@ -106,7 +109,10 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     step,
   } = options;
   const [searchParams, setSearchParams] = useSearchParams();
-  const { saveDraft, getDraft, isSaving } = useMockupDrafts();
+  const { getDraft } = useMockupDrafts();
+  const [isSaving, setIsSaving] = useState(false);
+  const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
 
   const [draftId, setDraftId] = useState<string | null>(searchParams.get("draft"));
   const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -548,15 +554,20 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
         const name = selectedProduct
           ? `${selectedProduct.name}${selectedArea ? ` – ${selectedArea.location_name}` : ""}`
           : "Rascunho sem produto";
-        const result = await saveDraft({
-          id: draftId ?? undefined,
-          name,
-          productName: selectedProduct?.name ?? null,
-          productSku: selectedProduct?.sku ?? null,
-          thumbnailUrl: selectedProductImage ?? null,
-          editorState,
-          isTemplate: currentIsTemplate,
-        });
+        if (!user) throw new Error("Not authenticated");
+        setIsSaving(true);
+        const result = await gravarRascunho(
+          {
+            id: draftId ?? undefined,
+            name,
+            productName: selectedProduct?.name ?? null,
+            productSku: selectedProduct?.sku ?? null,
+            thumbnailUrl: selectedProductImage ?? null,
+            editorState,
+            isTemplate: currentIsTemplate,
+          },
+          { userId: user.id, organizationId: currentOrgId },
+        );
         if (!draftId) {
           setDraftId(result.id);
           setSearchParams({ draft: result.id }, { replace: true });
@@ -566,6 +577,8 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
         }
       } catch {
         if (!silent) toast.error("Não foi possível salvar o rascunho. Tente novamente.");
+      } finally {
+        setIsSaving(false);
       }
     },
     [
@@ -590,8 +603,9 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
       selectedVariant,
       selectedProductImage,
       draftId,
-      saveDraft,
       getDraft,
+      user,
+      currentOrgId,
       setSearchParams,
     ],
   );

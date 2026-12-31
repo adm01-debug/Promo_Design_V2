@@ -61,6 +61,76 @@ export function rowToDraft(row: DraftListRow): MockupDraft {
   };
 }
 
+export type RascunhoParaGravar = {
+  id?: string;
+  name: string;
+  productName?: string | null;
+  productSku?: string | null;
+  thumbnailUrl?: string | null;
+  editorState?: Record<string, unknown> | null;
+  isTemplate?: boolean;
+};
+
+/**
+ * Grava o rascunho sem hook: quem chama monta o autosave com isso.
+ *
+ * Mora fora de `useMockupDrafts` de proposito. Antes era uma mutation dentro do
+ * hook, e o objeto da mutation muda a cada renderizacao: cada gravacao devolvia
+ * um `saveDraft` novo, o autosave do editor se reagendava e regravava a logo em
+ * base64 mesmo parado.
+ */
+export async function gravarRascunho(
+  draft: RascunhoParaGravar,
+  contexto: { userId: string; organizationId: string | null },
+): Promise<MockupDraft> {
+  const { userId, organizationId: currentOrgId } = contexto;
+  if (!userId) throw new Error("Not authenticated");
+
+  const mergedState: Record<string, unknown> | null =
+    draft.isTemplate !== undefined
+      ? {
+          ...(draft.editorState ?? {}),
+          meta: {
+            ...((draft.editorState?.meta as Record<string, unknown> | undefined) ?? {}),
+            isTemplate: draft.isTemplate,
+          },
+        }
+      : (draft.editorState ?? null);
+
+  if (draft.id) {
+    const { data, error } = await supabase
+      .from("mockup_drafts")
+      .update({
+        name: draft.name,
+        product_name: draft.productName ?? null,
+        product_sku: draft.productSku ?? null,
+        thumbnail_url: draft.thumbnailUrl ?? null,
+        editor_state: mergedState as Json,
+      })
+      .eq("id", draft.id)
+      .select()
+      .single();
+    if (error) throw error;
+    return rowToDraft(data);
+  }
+
+  const { data, error } = await supabase
+    .from("mockup_drafts")
+    .insert({
+      user_id: userId,
+      organization_id: currentOrgId,
+      name: draft.name,
+      product_name: draft.productName ?? null,
+      product_sku: draft.productSku ?? null,
+      thumbnail_url: draft.thumbnailUrl ?? null,
+      editor_state: mergedState as Json,
+    })
+    .select()
+    .single();
+  if (error) throw error;
+  return rowToDraft(data);
+}
+
 export function useMockupDrafts() {
   const { user } = useAuth();
   const { currentOrgId } = useOrganizations();
@@ -87,66 +157,6 @@ export function useMockupDrafts() {
   });
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ["mockup-drafts"] });
-
-  const saveMutation = useMutation({
-    mutationFn: async (draft: {
-      id?: string;
-      name: string;
-      productName?: string | null;
-      productSku?: string | null;
-      thumbnailUrl?: string | null;
-      editorState?: Record<string, unknown> | null;
-      isTemplate?: boolean;
-    }) => {
-      if (!user) throw new Error("Not authenticated");
-
-      const mergedState: Record<string, unknown> | null =
-        draft.isTemplate !== undefined
-          ? {
-              ...(draft.editorState ?? {}),
-              meta: {
-                ...((draft.editorState?.meta as Record<string, unknown> | undefined) ?? {}),
-                isTemplate: draft.isTemplate,
-              },
-            }
-          : (draft.editorState ?? null);
-
-      if (draft.id) {
-        const { data, error } = await supabase
-          .from("mockup_drafts")
-          .update({
-            name: draft.name,
-            product_name: draft.productName ?? null,
-            product_sku: draft.productSku ?? null,
-            thumbnail_url: draft.thumbnailUrl ?? null,
-            editor_state: mergedState as Json,
-          })
-          .eq("id", draft.id)
-          .select()
-          .single();
-        if (error) throw error;
-        return rowToDraft(data);
-      }
-
-      const { data, error } = await supabase
-        .from("mockup_drafts")
-        .insert({
-          user_id: user.id,
-          organization_id: currentOrgId,
-          name: draft.name,
-          product_name: draft.productName ?? null,
-          product_sku: draft.productSku ?? null,
-          thumbnail_url: draft.thumbnailUrl ?? null,
-          editor_state: mergedState as Json,
-        })
-
-        .select()
-        .single();
-      if (error) throw error;
-      return rowToDraft(data);
-    },
-    onSuccess: invalidate,
-  });
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
@@ -187,11 +197,6 @@ export function useMockupDrafts() {
     onSuccess: invalidate,
   });
 
-  const saveDraft = useCallback(
-    (draft: Parameters<typeof saveMutation.mutateAsync>[0]) => saveMutation.mutateAsync(draft),
-    [saveMutation],
-  );
-
   const deleteDraft = useCallback((id: string) => deleteMutation.mutateAsync(id), [deleteMutation]);
 
   const setTemplate = useCallback(
@@ -206,11 +211,9 @@ export function useMockupDrafts() {
     isLoading,
     isError,
     refetch,
-    saveDraft,
     deleteDraft,
     setTemplate,
     getDraft,
-    isSaving: saveMutation.isPending,
     isSettingTemplate: setTemplateMutation.isPending,
   };
 }
