@@ -45,11 +45,11 @@ export const StatCard = ({
   className,
 }: {
   label: React.ReactNode;
-  /** Nulo ou vazio mostra um traço, nunca zero. */
+  /** Nulo ou vazio mostra um tra?o, nunca zero. */
   value: React.ReactNode;
   icon?: StatCardIcon;
   hint?: React.ReactNode;
-  /** Compatibilidade com o cartão antigo do Dashboard. */
+  /** Compatibilidade com o cart?o antigo do Dashboard. */
   change?: React.ReactNode;
   tone?: StatCardTone;
   index?: number;
