@@ -31,7 +31,7 @@ import { gravarRascunho, useMockupDraft } from "../hooks/use-mockup-drafts";
 import { assinaturaDoRascunho } from "../lib/assinatura-do-rascunho";
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
-import { MOCKUP_VIEWS } from "../lib/mockup-views";
+import { EDITOR_CANVAS_SIZE, MOCKUP_VIEWS } from "../lib/mockup-views";
 import { useMockupEditorAI } from "../hooks/use-mockup-editor-ai";
 import { useMockupEditorExports } from "../hooks/use-mockup-editor-exports";
 import { useMockupEditorShortcuts } from "../hooks/use-mockup-editor-shortcuts";
@@ -93,7 +93,7 @@ const INITIAL_PLACEMENT: Placement = {
   flipH: false,
   flipV: false,
 };
-const VIRTUAL_CANVAS_SIZE = 800;
+const VIRTUAL_CANVAS_SIZE = EDITOR_CANVAS_SIZE;
 
 const MockupEditor = () => {
   const navigate = useNavigate();
@@ -120,9 +120,13 @@ const MockupEditor = () => {
   const rascunhoCompleto = useMockupDraft(draftIdFromUrl);
   const podeGravar = !draftIdFromUrl || !!rascunhoCompleto.data;
 
-  const productName = searchParams.get("product") || "Produto";
-  const productSku = searchParams.get("sku") || "";
-  const productImage = searchParams.get("image") || "/placeholder.svg";
+  // Aberto só pelo id (fila de integração), o endereço não traz o produto: vale o gravado.
+  const gravado = rascunhoCompleto.data;
+  const productName = searchParams.get("product") || gravado?.productName || "Produto";
+  const productSku = searchParams.get("sku") || gravado?.productSku || "";
+  // `undefined` quando não há foto: o placeholder nunca vai para o banco.
+  const fotoDoProduto = searchParams.get("image") || gravado?.thumbnailUrl || undefined;
+  const productImage = fotoDoProduto ?? "/placeholder.svg";
   const areaName = searchParams.get("area") || "Área";
   const areaW = Number(searchParams.get("aw")) || 15;
   const areaH = Number(searchParams.get("ah")) || 15;
@@ -543,6 +547,7 @@ const MockupEditor = () => {
             name: `Rascunho — ${productName}`,
             productName,
             productSku,
+            thumbnailUrl: fotoDoProduto,
             editorState: {
               placements,
               logoPreview,
@@ -587,6 +592,7 @@ const MockupEditor = () => {
     draftId,
     productName,
     productSku,
+    fotoDoProduto,
     watermarkConfig,
     selectedClientId,
     searchParams,
@@ -609,6 +615,7 @@ const MockupEditor = () => {
           name: `Rascunho — ${productName}`,
           productName,
           productSku,
+          thumbnailUrl: fotoDoProduto,
           editorState: {
             placements,
             logoPreview,
@@ -810,7 +817,7 @@ const MockupEditor = () => {
             style={{ touchAction: isDragging ? "none" : undefined }}
           >
             <div
-              className="relative bg-white rounded-xl border border-border shadow-elevated select-none"
+              className="relative shrink-0 bg-white rounded-xl border border-border shadow-elevated select-none"
               style={{
                 width: VIRTUAL_CANVAS_SIZE,
                 height: VIRTUAL_CANVAS_SIZE,

@@ -30,7 +30,11 @@ import { getWarpedPreview } from "@/features/mockup/lib/mesh-warp";
 import type { SurfaceType } from "@/features/mockup";
 import type { Placement } from "@/features/mockup/hooks/use-mockup-editor-state";
 import { ScaledCanvas } from "@/features/mockup/components/ScaledCanvas";
-import { resolveApprovalViews } from "@/features/mockup/lib/mockup-views";
+import {
+  EDITOR_CANVAS_SIZE,
+  resolveApprovalViews,
+  warpSize,
+} from "@/features/mockup/lib/mockup-views";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Label } from "@/components/ui/label";
@@ -55,6 +59,8 @@ interface ApprovalSnapshot {
 }
 
 const TOKEN_RE = /^[0-9a-f]{48}$/;
+/** Lado do quadro na tela do cliente; o conteúdo é o do editor, reduzido por inteiro. */
+const LADO_NA_TELA = 420;
 
 function useApprovalLookup(token: string | undefined) {
   const [state, setState] = useState<{
@@ -131,10 +137,15 @@ const ClientApprovalPage = () => {
       return;
     }
     let cancelled = false;
+    const { width, height } = warpSize(
+      (currentView.areaPercent.w / 100) * EDITOR_CANVAS_SIZE,
+      (currentView.areaPercent.h / 100) * EDITOR_CANVAS_SIZE,
+      placement.scale,
+    );
     getWarpedPreview(
       logoPreview,
-      480,
-      480,
+      width,
+      height,
       surfaceType,
       placement.rotation ?? 0,
       placement.flipH ?? false,
@@ -149,7 +160,7 @@ const ClientApprovalPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [logoPreview, placement, surfaceType]);
+  }, [logoPreview, placement, surfaceType, currentView]);
 
   const handleDecide = async (status: "approved" | "rejected") => {
     if (!token || !TOKEN_RE.test(token)) return;
@@ -351,62 +362,73 @@ const ClientApprovalPage = () => {
               )}
               <div className="relative">
                 <div className="overflow-auto p-6 bg-checkerboard">
-                  <ScaledCanvas size={420} zoom={zoom}>
-                    <div className="relative h-full w-full bg-white rounded-lg border border-border shadow">
-                      {thumbnail && (
-                        <img
-                          src={thumbnail}
-                          alt={data.mockup.product_name ?? "Produto"}
-                          className="w-full h-full object-contain"
-                        />
-                      )}
-                      {logoPreview && placement && (
-                        <div
-                          className="absolute"
-                          style={{
-                            left: `${currentView.areaPercent.x}%`,
-                            top: `${currentView.areaPercent.y}%`,
-                            width: `${currentView.areaPercent.w}%`,
-                            height: `${currentView.areaPercent.h}%`,
-                          }}
-                        >
+                  <ScaledCanvas size={LADO_NA_TELA} zoom={zoom}>
+                    <div className="relative h-full w-full overflow-hidden bg-white rounded-lg border border-border shadow">
+                      <div
+                        data-testid="quadro-do-editor"
+                        className="relative"
+                        style={{
+                          width: EDITOR_CANVAS_SIZE,
+                          height: EDITOR_CANVAS_SIZE,
+                          transform: `scale(${LADO_NA_TELA / EDITOR_CANVAS_SIZE})`,
+                          transformOrigin: "top left",
+                        }}
+                      >
+                        {thumbnail && (
+                          <img
+                            src={thumbnail}
+                            alt={data.mockup.product_name ?? "Produto"}
+                            className="w-full h-full object-contain"
+                          />
+                        )}
+                        {logoPreview && placement && (
                           <div
-                            className="absolute"
+                            className="absolute border-2 border-transparent"
                             style={{
-                              left: placement.x,
-                              top: placement.y,
-                              width: `${placement.scale * 100}%`,
+                              left: `${currentView.areaPercent.x}%`,
+                              top: `${currentView.areaPercent.y}%`,
+                              width: `${currentView.areaPercent.w}%`,
+                              height: `${currentView.areaPercent.h}%`,
                             }}
                           >
-                            <img
-                              src={warpUrl && surfaceType !== "flat" ? warpUrl : logoPreview}
-                              alt="Arte aplicada"
-                              className="w-full h-full object-contain"
+                            <div
+                              className="absolute"
                               style={{
-                                mixBlendMode:
-                                  (editorState?.blendMode as React.CSSProperties["mixBlendMode"]) ??
-                                  "normal",
-                                opacity:
-                                  ((editorState?.logoOpacity as number | undefined) ?? 100) / 100,
-                                filter: editorState?.shadowEnabled
-                                  ? `drop-shadow(3px 3px ${Math.round(
-                                      ((editorState?.shadowIntensity as number | undefined) ?? 0) /
-                                        5,
-                                    )}px rgba(0,0,0,${
-                                      ((editorState?.shadowIntensity as number | undefined) ?? 0) /
-                                      100
-                                    }))`
-                                  : undefined,
-                                ...(surfaceType === "flat"
-                                  ? {
-                                      transform: `rotate(${placement.rotation}deg) scaleX(${placement.flipH ? -1 : 1}) scaleY(${placement.flipV ? -1 : 1})`,
-                                    }
-                                  : {}),
+                                left: placement.x,
+                                top: placement.y,
+                                width: `${placement.scale * 100}%`,
                               }}
-                            />
+                            >
+                              <img
+                                src={warpUrl && surfaceType !== "flat" ? warpUrl : logoPreview}
+                                alt="Arte aplicada"
+                                className="w-full h-full object-contain"
+                                style={{
+                                  mixBlendMode:
+                                    (editorState?.blendMode as React.CSSProperties["mixBlendMode"]) ??
+                                    "normal",
+                                  opacity:
+                                    ((editorState?.logoOpacity as number | undefined) ?? 100) / 100,
+                                  filter: editorState?.shadowEnabled
+                                    ? `drop-shadow(3px 3px ${Math.round(
+                                        ((editorState?.shadowIntensity as number | undefined) ??
+                                          0) / 5,
+                                      )}px rgba(0,0,0,${
+                                        ((editorState?.shadowIntensity as number | undefined) ??
+                                          0) / 100
+                                      }))`
+                                    : undefined,
+                                  ...(surfaceType === "flat"
+                                    ? {
+                                        transform: `rotate(${placement.rotation}deg) scaleX(${placement.flipH ? -1 : 1}) scaleY(${placement.flipV ? -1 : 1})`,
+                                      }
+                                    : {}),
+                                }}
+                              />
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
+                      </div>
                     </div>
                   </ScaledCanvas>
                 </div>
