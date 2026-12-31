@@ -27,7 +27,7 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 
-import { gravarRascunho, useMockupDrafts } from "../hooks/use-mockup-drafts";
+import { gravarRascunho, useMockupDraft } from "../hooks/use-mockup-drafts";
 import { assinaturaDoRascunho } from "../lib/assinatura-do-rascunho";
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
@@ -114,6 +114,11 @@ const MockupEditor = () => {
     if (!user) throw new Error("Not authenticated");
     return { userId: user.id, organizationId: currentOrgId };
   }, [user, currentOrgId]);
+  // Rascunho aberto pelo endereco: o conteudo vem do servidor, porque a lista
+  // nao baixa `editor_state`. Sem ele o autosave gravava o estado vazio por
+  // cima do trabalho antigo.
+  const rascunhoCompleto = useMockupDraft(draftIdFromUrl);
+  const podeGravar = !draftIdFromUrl || !!rascunhoCompleto.data;
 
   const productName = searchParams.get("product") || "Produto";
   const productSku = searchParams.get("sku") || "";
@@ -189,14 +194,12 @@ const MockupEditor = () => {
     setShowRightPanel(!isMobile);
   }, [isMobile]);
 
-  const { drafts } = useMockupDrafts();
-
   // Load draft if draftId is present
   const draftLoadedRef = useRef(false);
   useEffect(() => {
     if (draftLoadedRef.current) return;
-    if (draftId && drafts.length > 0) {
-      const draft = drafts.find((d) => d.id === draftId);
+    if (draftId && rascunhoCompleto.data) {
+      const draft = rascunhoCompleto.data;
       if (draft && draft.editorState) {
         const state = draft.editorState as {
           placements?: Record<string, Placement>;
@@ -231,7 +234,7 @@ const MockupEditor = () => {
     // Callbacks abaixo são omitidas propositalmente: são estáveis do hook e
     // usar draftLoadedRef garante execução única.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draftId, drafts]);
+  }, [draftId, rascunhoCompleto.data]);
 
   const [displayScale, setDisplayScale] = useState(1);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -512,6 +515,8 @@ const MockupEditor = () => {
 
   useEffect(() => {
     if (!logoPreview) return;
+    // Enquanto o rascunho do endereco nao chegar, gravar apagaria o trabalho antigo.
+    if (!podeGravar) return;
 
     const timer = setTimeout(async () => {
       const estadoAtual = assinaturaDoRascunho({
@@ -570,6 +575,7 @@ const MockupEditor = () => {
 
     return () => clearTimeout(timer);
   }, [
+    podeGravar,
     placements,
     logoPreview,
     logoOpacity,
