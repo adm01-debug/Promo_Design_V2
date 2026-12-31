@@ -1,86 +1,121 @@
 -- Desfaz 20270108100000_job_do_fast_leva_arte_e_mockup.sql.
 --
--- Volta as funcoes as versoes de 20270105110000 (guarda sem mockup e sem
--- cores) e 20270104100000 (payload sem mockup/cores/pedido_numero). O adapter
+-- Volta as funcoes as versoes de 20270105170000 (guarda sem mockup e sem cores)
+-- e 20270104100000 (payload sem mockup/cores/pedido_numero). O adapter
 -- `fast_gravacoes.ts` volta junto: e outro commit.
 --
--- Nada e apagado: so `create or replace` das versoes anteriores.
+-- Nada e apagado: so `create or replace` das versoes anteriores. A
+-- design_os_fechada_tentar_publicar(uuid) nao e tocada em nenhum dos dois
+-- sentidos - ela so repassa para a (text).
 
--- 1. Reavaliacao: sem a guarda nova e sem os dois motivos novos.
-create or replace function public.design_os_fechada_tentar_publicar(p_os_id uuid)
+-- 1. Reavaliacao: voltam as duas versoes de 20270105170000 - a (text) que
+--    varre as pendencias com a guarda velha, e a (uuid) que so repassa.
+create or replace function public.design_os_fechada_tentar_publicar(p_chave text)
 returns text
 language plpgsql
 security definer
-set search_path = ''
+set search_path to ''
 as $function$
 declare
-  v_os     public.service_orders;
-  v_chave  text;
   v_aberta record;
+  v_os     public.service_orders;
   v_dados  jsonb;
   v_falta  text;
   v_ids    jsonb;
   v_id     text;
+  v_feitas integer := 0;
+  v_ultima text;
 begin
-  select * into v_os from public.service_orders where id = p_os_id;
-  if not found then
-    return 'os_inexistente';
-  end if;
+  for v_aberta in
+    select f.*
+      from public.evento_publicacao_falha f
+     where f.tipo = 'os.fechada'
+       and f.republicado_em is null
+       and f.motivo in ('arte_ausente', 'vinculo_champions_ausente', 'vinculo_item_ausente')
+       and (p_chave is null or f.chave_negocio = p_chave)
+     order by f.id
+  loop
+    v_id := null;
 
-  v_chave := 'os:' || v_os.id::text || ':v' || coalesce(v_os.lock_version::text, '0');
+    select * into v_os
+      from public.service_orders o
+     where o.deleted_at is null
+       and 'os:' || o.id::text || ':v' || coalesce(o.lock_version::text, '0') = v_aberta.chave_negocio;
 
-  select * into v_aberta
-    from public.evento_publicacao_falha f
-   where f.tipo = 'os.fechada'
-     and f.chave_negocio = v_chave
-     and f.republicado_em is null
-     and f.motivo in ('arte_ausente', 'vinculo_champions_ausente', 'vinculo_item_ausente')
-   order by f.id desc
-   limit 1;
+    if not found then
+      update public.evento_publicacao_falha f
+         set republicado_em = now()
+       where f.id = v_aberta.id;
+      v_ultima := 'ciclo_superado';
+      continue;
+    end if;
 
-  if not found then
+    if exists (
+      select 1 from public.outbox x
+       where x.tipo = 'os.fechada' and x.chave_unica = v_aberta.chave_negocio
+    ) then
+      update public.evento_publicacao_falha f
+         set republicado_em = now()
+       where f.id = v_aberta.id;
+      v_ultima := 'ja_publicado';
+      continue;
+    end if;
+
+    begin
+      v_dados := public.design_os_fechada_dados(v_os);
+      v_falta := case
+        when coalesce(v_dados ->> 'arte_url', '') = '' then 'arte_ausente'
+        when v_os.champions_pedido_id is null then 'vinculo_champions_ausente'
+        when v_os.champions_item_id is null then 'vinculo_item_ausente'
+      end;
+
+      if v_falta is not null then
+        update public.evento_publicacao_falha f
+           set motivo = v_falta, dados = v_dados
+         where f.id = v_aberta.id
+           and (f.motivo is distinct from v_falta or f.dados is distinct from v_dados);
+        v_ultima := 'ainda_falta: ' || v_falta;
+        continue;
+      end if;
+
+      v_ids := jsonb_build_object(
+        'design_os_id',     v_os.id::text,
+        'os_number',        v_os.os_number,
+        'pedido_numero',    v_os.os_number,
+        'champions_pedido_id', v_os.champions_pedido_id,
+        'champions_item_id',   v_os.champions_item_id
+      );
+
+      v_id := public.eventos_publicar('os.fechada', 'Promo_Design_V2', v_dados, v_ids, v_aberta.chave_negocio, 1);
+    exception when others then
+      update public.evento_publicacao_falha f
+         set motivo = left('erro_ao_publicar: ' || sqlerrm, 500), dados = coalesce(v_dados, f.dados)
+       where f.id = v_aberta.id;
+      v_ultima := 'erro_ao_publicar';
+      continue;
+    end;
+
+    if v_id = 'sem_destino_ativo' then
+      v_feitas := v_feitas + 1;
+      v_ultima := 'publicado_sem_destino';
+      continue;
+    end if;
+
+    update public.evento_publicacao_falha f
+       set republicado_em = now(), dados = v_dados, ids = v_ids,
+           evento_id = case when v_id ~ '^[0-9a-f-]{36}' then v_id::uuid else null end
+     where f.id = v_aberta.id;
+    v_feitas := v_feitas + 1;
+    v_ultima := 'publicado';
+  end loop;
+
+  if v_ultima is null then
     return 'sem_falha_aberta';
   end if;
-
-  v_dados := public.design_os_fechada_dados(v_os);
-  v_falta := case
-    when coalesce(v_dados ->> 'arte_url', '') = '' then 'arte_ausente'
-    when v_os.champions_pedido_id is null then 'vinculo_champions_ausente'
-    when v_os.champions_item_id is null then 'vinculo_item_ausente'
-  end;
-
-  if v_falta is not null then
-    if v_falta <> v_aberta.motivo then
-      update public.evento_publicacao_falha
-         set motivo = v_falta, dados = v_dados
-       where id = v_aberta.id;
-    end if;
-    return 'ainda_falta: ' || v_falta;
+  if p_chave is not null then
+    return v_ultima;
   end if;
-
-  v_ids := jsonb_build_object(
-    'design_os_id',     v_os.id::text,
-    'os_number',        v_os.os_number,
-    'pedido_numero',    v_os.os_number,
-    'champions_pedido_id', v_os.champions_pedido_id,
-    'champions_item_id',   v_os.champions_item_id
-  );
-
-  begin
-    v_id := public.eventos_publicar('os.fechada', 'Promo_Design_V2', v_dados, v_ids, v_chave, 1);
-  exception when others then
-    update public.evento_publicacao_falha
-       set motivo = 'erro_ao_publicar: ' || sqlerrm, dados = v_dados
-     where id = v_aberta.id;
-    return 'erro_ao_publicar';
-  end;
-
-  update public.evento_publicacao_falha
-     set republicado_em = now(), dados = v_dados, ids = v_ids,
-         evento_id = case when v_id ~ '^[0-9a-f-]{36}$' then v_id::uuid else null end
-   where id = v_aberta.id;
-
-  return case when v_id = 'sem_destino_ativo' then 'publicado_sem_destino' else 'publicado' end;
+  return 'reparo: ' || v_feitas || ' publicado(s), ultimo ' || v_ultima;
 end;
 $function$;
 
