@@ -29,6 +29,12 @@ const PARAMETROS = new Set([
   "url",
 ]);
 
+/** Arquivo lido em Latin-1 por engano vira "saÃda", "Ã©", "Ã§". */
+const MOJIBAKE = /[\u00C2\u00C3][\u0080-\u00BF]/;
+
+/** Unicode de substituicao: texto que chegou corrompido de outra ferramenta. */
+const SUBSTITUTO = /\uFFFD/;
+
 /** Unico `?` de regex no projeto (`jpe?g` na geracao do PDF da marca). */
 const REGEX_OPCIONAL = "jpe?g";
 
@@ -58,10 +64,13 @@ describe("acentos", () => {
     for (const caminho of arquivos(RAIZ)) {
       const linhas = readFileSync(caminho, "utf8").split("\n");
       linhas.forEach((linha, i) => {
+        const onde = `${caminho.replace(process.cwd(), ".")}:${i + 1}`;
         for (const achado of linha.matchAll(QUEBRADO)) {
           if (ehLegitimo(achado[0], linha)) continue;
-          quebrados.push(`${caminho.replace(process.cwd(), ".")}:${i + 1} ${achado[0]}`);
+          quebrados.push(`${onde} ${achado[0]}`);
         }
+        const mojibake = MOJIBAKE.exec(linha) ?? SUBSTITUTO.exec(linha);
+        if (mojibake) quebrados.push(`${onde} ${mojibake[0]}`);
       });
     }
     expect(quebrados).toEqual([]);

@@ -11,7 +11,8 @@ import { TECHNIQUES } from "./types";
 // acento, espacos colapsados.
 const norm = (s: string) =>
   s
-    .replace(/�/g, "")
+    // Caractere de substituicao (acento perdido na importacao do Fast).
+    .replace(/\uFFFD/g, "")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
@@ -165,7 +166,8 @@ describe("mapa de tecnicas Design -> Fast (RB-059)", () => {
     expect(fg("Laser")).toBe("laser");
     expect(fg("Silk Screen")).toBe("serigrafia");
     expect(fg("Sublimação")).toBe("sublimacao");
-    expect(fg("Sublima��o - Caneca")).toBe("sublimation-mug");
+    // Dado real da producao: o acento chegou como "?" (U+FFFD), nao como "ç".
+    expect(fg("Sublima\uFFFD\uFFFDo - Caneca")).toBe("sublimation-mug");
     expect(fg("Tampografia")).toBe("tampografia");
   });
 
