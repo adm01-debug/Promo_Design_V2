@@ -156,11 +156,17 @@ begin
                  'PEDIDO ' || left(v_pedido_id, 8));
   v_cliente := left(v_cliente, 500);
 
-  -- Prazo da arte: a data prometida ao cliente; sem ela, o evento.
-  v_prazo := coalesce(
-               nullif(btrim(coalesce(v_dados #>> '{prazo,entrega_prometida_ate}', '')), '')::timestamptz,
-               nullif(btrim(coalesce(v_dados ->> 'formalizado_em', '')), '')::timestamptz,
-               now());
+  -- Prazo da arte: a data prometida ao cliente; sem ela, o evento. O pedido
+  -- manda a data ISO, com ou sem hora; texto vazio, data invalida (mes 13, dia
+  -- 45) ou formato livre caem no passo seguinte em vez de derrubar o tratador.
+  begin
+    v_prazo := coalesce(
+                 nullif(btrim(coalesce(v_dados #>> '{prazo,entrega_prometida_ate}', '')), '')::timestamptz,
+                 nullif(btrim(coalesce(v_dados ->> 'formalizado_em', '')), '')::timestamptz,
+                 now());
+  exception when others then
+    v_prazo := now();
+  end;
 
   -- Organizacao e dono: a equipe do Design enxerga a O.S. pelo organization_id.
   -- organizations nao tem arquivamento (nao se exclui pela API, so existe o
@@ -251,10 +257,16 @@ begin
     end if;
 
     -- Prazo da arte: o de hoje, mais o do item quando o pedido o separa
-    -- (personalizacao propria). Nunca antes do prazo do pedido.
-    v_prazo_i := greatest(coalesce(
-                   nullif(btrim(coalesce(v_pers -> 0 ->> 'prazo', '')), '')::timestamptz,
-                   v_prazo), v_prazo);
+    -- (personalizacao propria). Nunca antes do prazo do pedido; prazo do item
+    -- invalido nao quebra, vale o do pedido.
+    v_prazo_i := v_prazo;
+    begin
+      v_prazo_i := greatest(coalesce(
+                    nullif(btrim(coalesce(v_pers -> 0 ->> 'prazo', '')), '')::timestamptz,
+                    v_prazo), v_prazo);
+    exception when others then
+      v_prazo_i := v_prazo;
+    end;
 
     -- Prazo de entrega (coluna `delivery_date`, DATE na producao): o pedido
     -- manda a data ISO (`entrega_prometida_ate`), com ou sem hora; o
