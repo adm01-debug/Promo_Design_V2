@@ -108,7 +108,7 @@ begin
   if v_os.organization_id is distinct from v_org then raise exception '2: org %', v_os.organization_id; end if;
   if v_os.champions_pedido_id <> v_pedido then raise exception '2: pedido vinculo %', v_os.champions_pedido_id; end if;
   if v_os.client_name <> 'ACME' then raise exception '2: cliente %', v_os.client_name; end if;
-  if v_os.delivery_date <> '2027-02-10' then raise exception '2: prazo %', v_os.delivery_date; end if;
+  if v_os.delivery_date is distinct from date '2027-02-10' then raise exception '2: prazo %', v_os.delivery_date; end if;
 
   select * into v_os from public.service_orders where champions_item_id = v_item2;
   if not found then raise exception '2: O.S. do item 2 nao nasceu'; end if;
