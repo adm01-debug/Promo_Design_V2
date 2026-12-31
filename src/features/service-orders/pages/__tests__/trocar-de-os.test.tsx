@@ -172,4 +172,21 @@ describe("trocar de OS com outra aberta", () => {
     await waitFor(() => expect(updateOrder).toHaveBeenCalled());
     expect(updateOrder.mock.calls[0]).toMatchObject(["b", { clientName: "Bruno" }]);
   });
+
+  it("salvamento que termina com a pergunta aberta vai para a OS pedida, sem cruzar", async () => {
+    let concluir: (v: { id: string }) => void = () => {};
+    addOrder.mockImplementationOnce(() => new Promise((r) => (concluir = r)));
+    abrir("/mockup/service-order");
+    fireEvent.change(contato(), { target: { value: "Carla" } });
+    salvar();
+    await waitFor(() => expect(addOrder).toHaveBeenCalled());
+    avisar();
+    await screen.findByRole("alertdialog");
+    await act(async () => concluir({ id: "n" }));
+    await waitFor(() => expect(contato().value).toBe("Bruno"));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    salvar();
+    await waitFor(() => expect(updateOrder).toHaveBeenCalled());
+    expect(updateOrder.mock.calls[0]).toMatchObject(["b", { clientName: "Bruno" }]);
+  });
 });

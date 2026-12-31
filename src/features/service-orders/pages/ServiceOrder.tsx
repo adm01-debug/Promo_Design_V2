@@ -108,6 +108,10 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
   useEffect(() => onAlterado(alterado), [alterado, onAlterado]);
   // Salvamento que termina depois da troca de OS não pode mexer no endereço da outra.
   const montado = useRef(true);
+  const pedidaRef = useRef<string | null>(null);
+  useEffect(() => {
+    pedidaRef.current = searchParams.get("edit");
+  }, [searchParams]);
   useEffect(() => {
     montado.current = true;
     return () => {
@@ -476,7 +480,9 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
         const newOrder = await addOrder(
           formWithoutMeta as unknown as Parameters<typeof addOrder>[0],
         );
-        if (!montado.current) {
+        // Numa OS nova o endereço só tem `edit` se a pessoa já pediu outra: não puxar de volta.
+        if (!montado.current || pedidaRef.current !== null) {
+          setAlterado(false);
           toast.success("Ordem de Serviço salva!");
           return;
         }
@@ -1093,7 +1099,8 @@ const ServiceOrder = () => {
   const [criada, setCriada] = useState<string | null>(null);
 
   const mudou = pedida !== aberta.id;
-  const recemCriada = mudou && pedida !== null && pedida === criada;
+  // Só o formulário em branco vira a OS criada; o de outra OS nunca é reaproveitado.
+  const recemCriada = mudou && aberta.id === null && pedida !== null && pedida === criada;
   if (recemCriada) {
     // Vale uma vez: voltar depois para esta OS é uma troca como outra qualquer.
     setCriada(null);
