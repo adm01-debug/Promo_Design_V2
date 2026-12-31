@@ -121,6 +121,7 @@ export interface MarkAppliedInput {
 export function useMarkInferHistoryApplied() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { avisarSemConexao: true },
     mutationFn: async (input: MarkAppliedInput) => {
       const { error } = await supabase
         .from("brand_guidelines_infer_history")

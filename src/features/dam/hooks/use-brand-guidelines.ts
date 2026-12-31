@@ -63,6 +63,7 @@ export function useBrandGuidelines(organizationId: string | null, clientId: stri
   });
 
   const upsert = useMutation({
+    meta: { avisarSemConexao: true },
     mutationFn: async (input: BrandGuidelinesInput) => {
       if (!organizationId || !clientId) throw new Error("organização/cliente requerido");
       const payload = {

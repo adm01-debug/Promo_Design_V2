@@ -12,9 +12,10 @@ export const criarQueryClient = () =>
       mutations: { networkMode: "always" },
     },
     mutationCache: new MutationCache({
-      // Rede de segurança para as gravações que não têm aviso próprio.
+      // Só para gravação que nenhuma tela avisa: `meta: { avisarSemConexao: true }`.
+      // Nas demais quem chamou já mostra o erro, e um aviso aqui seria repetido.
       onError: (_erro, _variaveis, _contexto, mutation) => {
-        if (navigator.onLine || mutation.options.onError) return;
+        if (navigator.onLine || !mutation.meta?.avisarSemConexao) return;
         toast.error("Sem conexão. Nada foi salvo.", { id: "sem-conexao" });
       },
     }),

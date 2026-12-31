@@ -13,7 +13,10 @@ const semInternet = () => {
   onlineManager.setOnline(false);
 };
 
-const gravar = (opcoes: { mutationFn: () => Promise<unknown>; onError?: () => void }) => {
+const gravar = (opcoes: {
+  mutationFn: () => Promise<unknown>;
+  meta?: { avisarSemConexao: boolean };
+}) => {
   const cliente = criarQueryClient();
   return cliente.getMutationCache().build(cliente, opcoes).execute(undefined);
 };
@@ -30,24 +33,28 @@ describe("gravar sem internet", () => {
     const enviar = vi.fn(async () => {
       throw new TypeError("Failed to fetch");
     });
-    await expect(gravar({ mutationFn: enviar })).rejects.toThrow("Failed to fetch");
+    await expect(gravar({ mutationFn: enviar, meta: { avisarSemConexao: true } })).rejects.toThrow(
+      "Failed to fetch",
+    );
     onlineManager.setOnline(true);
     await new Promise((r) => setTimeout(r, 20));
     expect(enviar).toHaveBeenCalledTimes(1);
     expect(erro).toHaveBeenCalledWith("Sem conexão. Nada foi salvo.", { id: "sem-conexao" });
   });
 
-  it("não repete o aviso de quem já tem o seu", async () => {
+  it("não repete o aviso quando quem chamou já mostra o erro", async () => {
     semInternet();
-    const onError = vi.fn();
-    await expect(
-      gravar({ mutationFn: () => Promise.reject(new Error("x")), onError }),
-    ).rejects.toThrow();
+    await expect(gravar({ mutationFn: () => Promise.reject(new Error("x")) })).rejects.toThrow();
     expect(erro).not.toHaveBeenCalled();
   });
 
   it("com internet, o erro fica por conta de quem chamou", async () => {
-    await expect(gravar({ mutationFn: () => Promise.reject(new Error("x")) })).rejects.toThrow();
+    await expect(
+      gravar({
+        mutationFn: () => Promise.reject(new Error("x")),
+        meta: { avisarSemConexao: true },
+      }),
+    ).rejects.toThrow();
     expect(erro).not.toHaveBeenCalled();
   });
 });

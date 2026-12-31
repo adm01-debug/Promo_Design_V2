@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useAssets, type Asset } from "../hooks/use-assets";
 import { toast } from "sonner";
+import { mensagemErro } from "@/lib/mensagem-erro";
 import { formatBytes } from "@/lib/format";
 import { useOrganizations } from "@/hooks/use-organization";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -281,9 +282,13 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                   variant="outline"
                   size="sm"
                   onClick={async () => {
-                    await archive.mutateAsync(asset.id);
-                    toast.success("Asset arquivado");
-                    onClose();
+                    try {
+                      await archive.mutateAsync(asset.id);
+                      toast.success("Asset arquivado");
+                      onClose();
+                    } catch (err) {
+                      toast.error(mensagemErro(err, "arquivar o asset"));
+                    }
                   }}
                   disabled={archive.isPending}
                 >
@@ -296,9 +301,13 @@ export function AssetDetailDrawer({ asset, onClose, onSelectAsset, searchQuery }
                   variant="outline"
                   size="sm"
                   onClick={async () => {
-                    await restore.mutateAsync(asset.id);
-                    toast.success("Asset restaurado");
-                    onClose();
+                    try {
+                      await restore.mutateAsync(asset.id);
+                      toast.success("Asset restaurado");
+                      onClose();
+                    } catch (err) {
+                      toast.error(mensagemErro(err, "restaurar o asset"));
+                    }
                   }}
                   disabled={restore.isPending}
                 >
