@@ -180,10 +180,37 @@ export async function installSupabaseMock(
     return null;
   };
 
+  // Qualquer outra chamada externa e bloqueada; fontes continuam liberadas.
+  await context.route("**/*", async (rota) => {
+    const url = rota.request().url();
+    if (!url.startsWith("http")) return rota.continue();
+    let host: string;
+    try {
+      host = new URL(url).host;
+    } catch {
+      return rota.continue();
+    }
+    // 127.0.0.1 e "local" para o app, mas pode ser o Supabase local
+    // (.env.local): esse ja foi tratado acima e nao deve cair no continue.
+    const portaDoApp =
+      url.startsWith("http://localhost:8080") || url.startsWith("http://127.0.0.1:8080");
+    const local = host.startsWith("localhost") || portaDoApp;
+    const fonte = /fonts\.(googleapis|gstatic)\.com$/.test(host);
+    if (local || fonte) return rota.continue();
+    return rota.abort();
+  });
   // A URL do projeto vem do .env.local: pode ser o projeto real ou um
   // Supabase local (127.0.0.1:54421). O padrao cobre os dois.
+  const ehSupabase = (url: string): boolean => {
+    try {
+      const { hostname } = new URL(url);
+      return hostname.endsWith(".supabase.co") || hostname === "127.0.0.1";
+    } catch {
+      return false;
+    }
+  };
   await context.route(
-    /^(https:\/\/[^/]*\.supabase\.co|http:\/\/127\.0\.0\.1:\d+)\//,
+    (url) => ehSupabase(url.href),
     async (rota) => {
       const resposta = await responder(rota.request().url(), rota.request().method());
       if (!resposta) return rota.fulfill(json([]));
@@ -201,21 +228,5 @@ export async function installSupabaseMock(
   // Tempo real: aceita a conexao e nao envia nada.
   await context.routeWebSocket("**/realtime/v1/**", (ws) => {
     ws.onMessage(() => undefined);
-  });
-
-  // Qualquer outra chamada externa e bloqueada; fontes continuam liberadas.
-  await context.route("**/*", async (rota) => {
-    const url = rota.request().url();
-    if (!url.startsWith("http")) return rota.continue();
-    let host: string;
-    try {
-      host = new URL(url).host;
-    } catch {
-      return rota.continue();
-    }
-    const local = host.startsWith("localhost") || host.startsWith("127.0.0.1");
-    const fonte = /fonts\.(googleapis|gstatic)\.com$/.test(host);
-    if (local || fonte) return rota.continue();
-    return rota.abort();
   });
 }
