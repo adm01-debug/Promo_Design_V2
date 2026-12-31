@@ -7,6 +7,8 @@ interface UseUnsavedGuardOptions {
   alterado: boolean;
   /** Pergunta mostrada na janela, ex.: `Sair sem salvar a OS 1234?`. */
   titulo: string;
+  /** A própria tela pergunta quando o voltar muda só os parâmetros do endereço. */
+  ignorarVoltarNaMesmaTela?: boolean;
 }
 
 interface UseUnsavedGuardResult {
@@ -32,6 +34,7 @@ interface UseUnsavedGuardResult {
 export function useUnsavedGuard({
   alterado,
   titulo,
+  ignorarVoltarNaMesmaTela = false,
 }: UseUnsavedGuardOptions): UseUnsavedGuardResult {
   const [destino, setDestino] = React.useState<string | null>(null);
   const [destinoGuardado, setDestinoGuardado] = React.useState<string | null>(null);
@@ -51,6 +54,7 @@ export function useUnsavedGuard({
 
   React.useEffect(() => {
     if (!alterado) return;
+    const telaAtual = window.location.pathname;
 
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault();
@@ -87,6 +91,7 @@ export function useUnsavedGuard({
         return;
       }
       if (!alteradoRef.current) return;
+      if (ignorarVoltarNaMesmaTela && window.location.pathname === telaAtual) return;
       // O histórico já saiu: este passo devolve para a tela atual e o
       // popstate gerado por ele é ignorado acima.
       const idx = window.history.state?.idx;
@@ -108,7 +113,7 @@ export function useUnsavedGuard({
       document.removeEventListener("click", onDocumentClick, true);
       window.removeEventListener("popstate", onPopState, true);
     };
-  }, [alterado]);
+  }, [alterado, ignorarVoltarNaMesmaTela]);
 
   const dialogo = (
     <ConfirmDialog
