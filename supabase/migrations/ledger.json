@@ -1223,6 +1223,11 @@
       "arquivo": "20270106100000_guarda_de_organizacao_sem_usuario.sql",
       "aplicada_em": null,
       "sha256": "ccf06937e50c3c1ecafd81ac30837ea238d9ea33d36b749ecddfa71b7a5ae856"
+    },
+    {
+      "arquivo": "20270107100000_selo_de_modelo_do_rascunho.sql",
+      "aplicada_em": null,
+      "sha256": "c21898a441f95d495d25a136321f852b8e7e903e48e731250bdb559db796116d"
     }
   ]
 }

@@ -87,7 +87,7 @@ const HISTORY_KEY = "dam-export-history";
 export const PDF_TIMEOUT_MS = 120_000;
 
 /** Promise de uma tarefa síncrona que nunca pode ser cancelada de fato. */
-async function withDeadline<T>(task: () => T, ms: number): Promise<T> {
+export async function withDeadline<T>(task: () => T, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
@@ -275,7 +275,8 @@ export function LibraryExportMenu({
     try {
       await new Promise((r) => setTimeout(r, 0));
       await withDeadline(
-        () => downloadAssetsPdf(assets, clients, { ...filtersSummary, shown: count, total }, pdfCols),
+        () =>
+          downloadAssetsPdf(assets, clients, { ...filtersSummary, shown: count, total }, pdfCols),
         PDF_TIMEOUT_MS,
       );
       recordExport({

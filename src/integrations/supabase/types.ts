@@ -1808,6 +1808,7 @@ export type Database = {
           created_at: string
           editor_state: Json | null
           id: string
+          is_template: boolean
           last_modified_by: string | null
           lock_version: number | null
           name: string
@@ -1822,6 +1823,7 @@ export type Database = {
           created_at?: string
           editor_state?: Json | null
           id?: string
+          is_template?: boolean
           last_modified_by?: string | null
           lock_version?: number | null
           name: string
@@ -1836,6 +1838,7 @@ export type Database = {
           created_at?: string
           editor_state?: Json | null
           id?: string
+          is_template?: boolean
           last_modified_by?: string | null
           lock_version?: number | null
           name?: string

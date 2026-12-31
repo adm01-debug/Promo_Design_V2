@@ -29,14 +29,21 @@ export function isDraftTemplate(editorState: Record<string, unknown> | null): bo
  * miniatura e datas. Baixar `editor_state` trazia o logo em base64 inteiro.
  */
 const DRAFT_LIST_COLUMNS =
-  "id, name, product_name, product_sku, thumbnail_url, created_at, updated_at";
+  "id, name, product_name, product_sku, thumbnail_url, created_at, updated_at, is_template";
 
 type DraftListRow = Pick<
   Tables<"mockup_drafts">,
-  "id" | "name" | "product_name" | "product_sku" | "thumbnail_url" | "created_at" | "updated_at"
+  | "id"
+  | "name"
+  | "product_name"
+  | "product_sku"
+  | "thumbnail_url"
+  | "created_at"
+  | "updated_at"
+  | "is_template"
 >;
 
-function rowToDraft(row: DraftListRow): MockupDraft {
+export function rowToDraft(row: DraftListRow): MockupDraft {
   const editorState = null as Record<string, unknown> | null;
   return {
     id: row.id,
@@ -47,7 +54,10 @@ function rowToDraft(row: DraftListRow): MockupDraft {
     editorState,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
-    isTemplate: isDraftTemplate(editorState),
+    // A lista do dashboard nao baixa o editor_state; o selo de modelo vem de
+    // public.mockup_drafts.is_template (espelhado pelo trigger), senao
+    // Templates nasce sempre vazio.
+    isTemplate: row.is_template === true,
   };
 }
 

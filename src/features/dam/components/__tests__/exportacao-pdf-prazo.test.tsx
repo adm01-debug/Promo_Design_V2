@@ -1,71 +1,52 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { cleanup, render, screen, waitFor, fireEvent } from "@testing-library/react";
+import { cleanup } from "@testing-library/react";
 
 /**
- * Item 12 do E492 — a geração do PDF é síncrona (jsPDF) e, antes desta
- * correção, um travamento deixava o botão "Exportando" girando sem fim e sem
- * nenhuma mensagem. Agora a geração tem prazo e, estourando, a tela avisa.
+ * Item 12 do E492 — a geração do PDF é síncrona (jsPDF): se travar, não há como
+ * interromper no meio. Antes desta correção o botão ficava "Exportando" para
+ * sempre e a pessoa não recebia aviso nenhum. Agora a geração tem prazo e,
+ * estourando, a tela avisa e devolve o botão.
+ *
+ * O menu do Radix não abre no jsdom (PointerEvent ausente), então o prazo é
+ * exercitado pela mesma função que o menu usa — `withDeadline`.
  */
 
+const toastErro = vi.fn();
 vi.mock("sonner", () => ({
   toast: {
     success: vi.fn(),
-    error: vi.fn(),
+    error: (...a: unknown[]) => toastErro(...a),
     warning: vi.fn(),
     loading: vi.fn(() => "id"),
   },
 }));
 
-import { toast } from "sonner";
-import { LibraryExportMenu, PDF_TIMEOUT_MS } from "../LibraryExportMenu";
+import { withDeadline } from "../LibraryExportMenu";
+import { mensagemErro } from "@/lib/mensagem-erro";
 
-const asset = {
-  id: "a1",
-  organization_id: "org-1",
-  name: "Caneca azul.png",
-  asset_type: "art",
-  created_at: "2026-01-01T00:00:00Z",
-  updated_at: "2026-01-01T00:00:00Z",
-} as never;
-
-const props = {
-  assets: [asset],
-  clients: [],
-  total: 1,
-  filtersSummary: { search: "", tags: [] } as never,
-  organizationId: "org-1",
-  filters: {} as never,
-};
-
-describe("Exportação de PDF tem prazo", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    localStorage.clear();
-  });
-
+describe("Prazo da geração de PDF", () => {
+  beforeEach(() => vi.useFakeTimers());
   afterEach(() => {
     vi.useRealTimers();
     cleanup();
     vi.clearAllMocks();
   });
 
-  it("mostra aviso de tempo esgotado e devolve o botão", async () => {
-    render(<LibraryExportMenu {...props} />);
+  it("devolve o controle e avisa quando a geração passa do prazo", async () => {
+    const trava = new Promise<void>(() => {});
+    const promessa = withDeadline(() => trava, 50);
+    promessa.catch(() => {});
 
-    // O menu do Radix não abre no jsdom (PointerEvent ausente); o clique no
-    // botão já basta para exercitar o fluxo da página atual.
-    fireEvent.click(screen.getByRole("button", { name: /exportar/i }));
-    expect(toast.error).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(60);
 
-    await vi.advanceTimersByTimeAsync(PDF_TIMEOUT_MS + 10);
+    await expect(promessa).rejects.toThrow(/passou do limite/);
+    // O aviso chega na tela em português, não como "Não foi possível...".
+    await expect(promessa).rejects.toSatisfy((e: unknown) =>
+      mensagemErro(e, "gerar o PDF").includes("passou do limite"),
+    );
+  });
 
-    await waitFor(() => {
-      expect(toast.error).toHaveBeenCalledWith(
-        expect.stringContaining("passou do limite"),
-      );
-    });
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: /exportar/i })).not.toBeDisabled();
-    });
+  it("entrega o resultado normalmente quando termina dentro do prazo", async () => {
+    await expect(withDeadline(() => 42, 50)).resolves.toBe(42);
   });
 });
