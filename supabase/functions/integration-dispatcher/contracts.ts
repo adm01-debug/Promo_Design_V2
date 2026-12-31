@@ -130,4 +130,15 @@ export interface DesignPayload extends Record<string, unknown> {
   thumbnail_url: string | null;
   owner_email: string | null;
   updated_at: string | null;
+  /**
+   * Decisao do cliente no link de aprovacao (E644). Ausente nos eventos
+   * design.created/design.updated, que falam do rascunho e nao da aprovacao.
+   * Sem estes tres campos o CRM receberia "design.approved" sem conseguir
+   * dizer ao vendedor o que foi decidido nem quando.
+   */
+  approval?: {
+    status: "approved" | "rejected";
+    decided_at: string | null;
+    note: string | null;
+  } | null;
 }
