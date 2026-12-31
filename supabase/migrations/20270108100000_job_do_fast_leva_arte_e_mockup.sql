@@ -51,7 +51,35 @@
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
--- 1. Payload do job: acrescenta mockup, cores e numero do pedido.
+-- 1. `art_colors` e texto livre ("azul, branco / preto"); o contrato pede
+--    array de string. Vem ANTES do payload, que chama esta funcao.
+-- -----------------------------------------------------------------------------
+create or replace function public.integration_os_cores(_texto text)
+returns jsonb
+language sql
+immutable
+set search_path = ''
+as $function$
+  select coalesce(
+    (
+      select jsonb_agg(trim(c) order by ord)
+        from unnest(
+               regexp_split_to_array(coalesce(_texto, ''), '[,;/\n\r]+')
+             ) with ordinality as t(c, ord)
+       where trim(c) <> ''
+    ),
+    '[]'::jsonb
+  );
+$function$;
+
+comment on function public.integration_os_cores(text) is
+  'Converte art_colors (texto livre) no array de cores do contrato os.fechada@1. Texto vazio vira [].';
+
+revoke execute on function public.integration_os_cores(text) from public, anon, authenticated;
+grant execute on function public.integration_os_cores(text) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- 2. Payload do job: acrescenta mockup, cores e numero do pedido.
 --    O resto fica exatamente igual ao de 20270104100000.
 -- -----------------------------------------------------------------------------
 create or replace function public.integration_os_payload(_os public.service_orders)
@@ -103,35 +131,6 @@ revoke execute on function public.integration_os_payload(public.service_orders)
   from public, anon, authenticated;
 grant execute on function public.integration_os_payload(public.service_orders)
   to service_role;
-
--- -----------------------------------------------------------------------------
--- 2. `art_colors` e texto livre ("azul, branco / preto"); o contrato pede
---    array de string. Quebra por virgula, barra, ponto e virgula e quebra de
---    linha, apara e descarta vazio -- mas nunca inventa cor.
--- -----------------------------------------------------------------------------
-create or replace function public.integration_os_cores(_texto text)
-returns jsonb
-language sql
-immutable
-set search_path = ''
-as $function$
-  select coalesce(
-    (
-      select jsonb_agg(trim(c) order by ord)
-        from unnest(
-               regexp_split_to_array(coalesce(_texto, ''), '[,;/\n\r]+')
-             ) with ordinality as t(c, ord)
-       where trim(c) <> ''
-    ),
-    '[]'::jsonb
-  );
-$function$;
-
-comment on function public.integration_os_cores(text) is
-  'Converte art_colors (texto livre) no array de cores do contrato os.fechada@1. Texto vazio vira [].';
-
-revoke execute on function public.integration_os_cores(text) from public, anon, authenticated;
-grant execute on function public.integration_os_cores(text) to service_role;
 
 -- -----------------------------------------------------------------------------
 -- 3. A guarda confere o que o contrato exige dos DOIS dados que faltavam.
