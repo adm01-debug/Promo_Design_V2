@@ -1233,6 +1233,11 @@
       "arquivo": "20270108100000_job_do_fast_leva_arte_e_mockup.sql",
       "aplicada_em": null,
       "sha256": "9104b9c0023c2510340031c11ce9906d8626f5a77624dadf92af69e95987ca9b"
+    },
+    {
+      "arquivo": "20270109100000_contas_de_papel_na_demo.sql",
+      "aplicada_em": null,
+      "sha256": "c1a22c292fd80be41d5d2e028870618f3059a15e0a51029e4a48e15c88060ff4"
     }
   ]
 }
