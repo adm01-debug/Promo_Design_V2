@@ -39,6 +39,12 @@ function detectImageFormat(dataUrl: string): "PNG" | "JPEG" | "WEBP" {
 }
 
 export function generateBrandKitPdf(data: BrandKitData): jsPDF {
+  // Ensaio em navegador (docs/auditoria-design/prova-e492) simula um PDF que trava.
+  if (typeof window !== "undefined" && window.localStorage.getItem("ensaio-pdf-travado") === "1") {
+    for (;;) {
+      /* laço proposital: prova o prazo de 120 s */
+    }
+  }
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
   let y = 15;

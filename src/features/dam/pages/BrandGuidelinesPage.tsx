@@ -62,6 +62,8 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { plural } from "@/lib/plural";
+import { mensagemErro } from "@/lib/mensagem-erro";
+import { PDF_TIMEOUT_MS, withDeadline } from "@/lib/pdf-prazo";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -501,23 +503,28 @@ export default function BrandGuidelinesPage() {
           // ignore
         }
       }
-      const pdf = generateBrandKitPdf({
-        clientName: client?.name ?? "Cliente",
-        primary,
-        secondary,
-        fonts,
-        doRules: doList,
-        dontRules: dontList,
-        notes,
-        logoDataUrl,
-      });
+      const pdf = await withDeadline(
+        () =>
+          generateBrandKitPdf({
+            clientName: client?.name ?? "Cliente",
+            primary,
+            secondary,
+            fonts,
+            doRules: doList,
+            dontRules: dontList,
+            notes,
+            logoDataUrl,
+          }),
+        PDF_TIMEOUT_MS,
+        "Tente de novo com o guia mais curto.",
+      );
       const safe = (client?.name ?? "cliente").toLowerCase().replace(/[^a-z0-9]+/g, "-");
       const date = new Date().toISOString().slice(0, 10);
       pdf.save(`brand-kit-${safe}-${date}.pdf`);
       toast.success("Brand kit exportado", { id: tId });
     } catch (err) {
       console.error(err);
-      toast.error("Não foi possível gerar o PDF. Tente novamente.", { id: tId });
+      toast.error(mensagemErro(err, "gerar o PDF"), { id: tId });
     } finally {
       setIsExporting(false);
     }
