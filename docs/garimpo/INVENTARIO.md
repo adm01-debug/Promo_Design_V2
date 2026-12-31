@@ -272,7 +272,7 @@ cada fonte pelo **conteudo** contra a `main` de hoje, sem herdar o veredito da t
 | F4    | `.skip(`, `.todo(`, `onClick={() => {}}`, `href="#"`   | 0                                                                                                                                                                                                                                                                                                                                                       |
 | F4    | `TODO`/`FIXME` em `src` fora de teste                  | 2 ocorrencias, ambas a palavra "TODOS" em comentario (sentaoPrivacidade.ts, DownloadMenu.tsx) — nao sao marcadores                                                                                                                                                                                                                                      |
 | F4    | Edge functions sem chamador direto no front            | 7 — as 3 de cron (`eventos-despachante`, `eventos-inbox`, `os-webhook-dispatcher` + `external-db-bridge` e `cleanup-expired-data`), ja cobertas por G021/G041/G055; `admin-maintenance`, `asset-ocr`, `brand-guidelines-infer`, `brand-share`, `mockup-approval`, `mockup-ai`, `magic-up-jobs`, `integration-dispatcher`, `video-generate` tem chamador |
-| F5    | Banco de producao                                      | NAO VERIFICADO nesta passada (sem chamada ao MCP nesta sessao); mantido o resultado da 2a passada: 0 tabelas citadas ausentes, 0 colunas bitrix                                                                                                                                                                                                         |
+| F5    | Banco de producao                                      | Nao reverificado nesta sessao (sem chamada ao MCP); vale o resultado da 2a passada: 0 tabelas citadas ausentes, 0 colunas bitrix                                                                                                                                                                                                                        |
 | F6    | Checkboxes `[ ]` em `docs/` (fora `plano-execucao`)    | 3, os checklists recorrentes do G034/G037                                                                                                                                                                                                                                                                                                               |
 
 **Itens que a terceira passada abriu (as duas entregas fechadas sem juntar depois da ultima varredura):**
@@ -283,12 +283,12 @@ cada fonte pelo **conteudo** contra a `main` de hoje, sem herdar o veredito da t
 | G085 | PR #492 | Corrige acentos em `StatCard`, `use-magic-up-prompts`, `use-products` e `ServiceOrder` | **A**    | 3 de 4 arquivos `IGUAL` byte a byte; o 4o (`use-magic-up-prompts.ts`) `DIFERE` so porque a `main` tem `só` onde a PR tinha `s?` (main melhor: acento certo, `src/features/magic-up/hooks/use-magic-up-prompts.ts:67`); os 4 arquivos na `main` ja com acento correto | — (fechada com prova) |
 
 **Resultado:** nenhum item novo em C ou D. As duas PRs fechadas desde a ultima varredura estavam de fato
-ja incorporadas a `main` (prova byte a byte acima). Contagem final: 84 itens — **A 33, B 26, C 3, D 0, E 21**.
+ja incorporadas a `main` (prova byte a byte acima). Contagem final: 84 itens — **A 34, B 26, C 3, D 0, E 21**.
 
 ### Conferencia (`garimpo_confere.py`)
 
 ```
-Promo_Design_V2: 84 itens {'A': 33, 'B': 26, 'C': 3, 'D': 0, 'E': 21} | NAO VERIFICADO 0
+Promo_Design_V2: 84 itens {'A': 34, 'B': 26, 'C': 3, 'D': 0, 'E': 21} | NAO VERIFICADO 0
   F3 apagados na historia inteira e ausentes hoje: 35 | sem veredito: 0
   F1 entregas fechadas sem juntar: 38 | sem veredito: 0
   veredito VAZIO: 0
