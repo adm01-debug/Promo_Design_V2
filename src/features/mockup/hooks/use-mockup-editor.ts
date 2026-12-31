@@ -11,10 +11,14 @@ import { getWarpedPreview, clearWarpCache, applyMeshWarp } from "@/features/mock
 import { generateApprovalPdf } from "@/features/mockup/lib/pdf-export";
 import { toast } from "sonner";
 import { useRegistrarSaida } from "@/hooks/use-registrar-saida";
+<<<<<<< HEAD
 import { useMockupDrafts } from "@/features/mockup";
 import { gravarRascunho } from "./use-mockup-drafts";
 import { useAuth } from "@/hooks/use-auth";
 import { useOrganizations } from "@/hooks/use-organization";
+=======
+import { useMockupDrafts, useMockupDraft } from "@/features/mockup";
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 import type { DbProduct, DbPrintAreaTechnique, DbProductVariant } from "@/features/mockup";
 import {
   type Placement,
@@ -109,10 +113,27 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     step,
   } = options;
   const [searchParams, setSearchParams] = useSearchParams();
+<<<<<<< HEAD
   const { getDraft } = useMockupDrafts();
   const [isSaving, setIsSaving] = useState(false);
   const { user } = useAuth();
   const { currentOrgId } = useOrganizations();
+=======
+  const { saveDraft, getDraft, isSaving } = useMockupDrafts();
+  // Rascunho aberto pelo endereco (?draft=). A lista NAO traz o editor_state,
+  // entao o conteudo vem daqui, completo. Enquanto ele nao chegar o editor nao
+  // pode gravar: sem isso o autosave mandava o estado vazio por cima do
+  // trabalho antigo e o rascunho salvava por cima de si mesmo.
+  const rascunhoAberto = useMockupDraft(searchParams.get("draft"));
+  const carregandoRascunho =
+    !!searchParams.get("draft") &&
+    (rascunhoAberto.isLoading || rascunhoAberto.isFetching) &&
+    !rascunhoAberto.data;
+  const rascunhoFalhou = !!searchParams.get("draft") && rascunhoAberto.isError;
+  // Trava de gravacao: nao abriu ainda ou nao existe => nao grava.
+  const podeGravar =
+    !searchParams.get("draft") || (!carregandoRascunho && !rascunhoFalhou && !!rascunhoAberto.data);
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 
   const [draftId, setDraftId] = useState<string | null>(searchParams.get("draft"));
   const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -527,6 +548,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
   const autoSaveRef = useRef(false);
   const handleSaveDraft = useCallback(
     async (silent = false, asTemplate = false) => {
+      if (!podeGravar) return;
       const editorState: Record<string, unknown> = {
         placement,
         logoPreview,
@@ -604,8 +626,12 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
       selectedProductImage,
       draftId,
       getDraft,
+<<<<<<< HEAD
       user,
       currentOrgId,
+=======
+      podeGravar,
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
       setSearchParams,
     ],
   );
@@ -616,6 +642,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
   const ultimoSalvoRef = useRef<string | null>(null);
 
   useEffect(() => {
+    if (!podeGravar) return;
     if (!selectedProduct && !logoPreview) return;
     const interval = setInterval(() => {
       const estadoAtual = JSON.stringify({
@@ -648,6 +675,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
     return () => clearInterval(interval);
   }, [
     handleSaveDraft,
+    podeGravar,
     selectedProduct,
     logoPreview,
     placement,
@@ -676,7 +704,7 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
       if (draftRestoredRef.current) return;
       const draftParam = searchParams.get("draft");
       if (!draftParam) return;
-      const draft = getDraft(draftParam);
+      const draft = rascunhoAberto.data;
       if (!draft?.editorState) return;
       draftRestoredRef.current = true;
       setDraftId(draftParam);
@@ -697,11 +725,18 @@ export function useMockupEditor(options: UseMockupEditorOptions) {
       if (s.shadowIntensity !== undefined) setShadowIntensity(s.shadowIntensity as number);
       if (s.step === "canvas" && s.logoPreview) setStep("canvas");
     },
-    [getDraft, searchParams],
+    [rascunhoAberto.data, searchParams],
   );
 
   return {
     draftId,
+    /** Abrindo rascunho: o conteudo ainda nao chegou do servidor. */
+    carregandoRascunho,
+    /** Rascunho do endereco nao pode ser lido: a gravacao esta travada. */
+    rascunhoFalhou,
+    tentarAbrirRascunho: () => {
+      void rascunhoAberto.refetch();
+    },
     logoFile,
     logoPreview,
     logoColors,

@@ -27,8 +27,12 @@ import { useOrganizations } from "@/hooks/use-organization";
 import { countUniqueColors, calculateAutoFit, type SurfaceType } from "@/features/mockup";
 import { clearWarpCache } from "@/features/mockup";
 
+<<<<<<< HEAD
 import { gravarRascunho, useMockupDrafts } from "../hooks/use-mockup-drafts";
 import { assinaturaDoRascunho } from "../lib/assinatura-do-rascunho";
+=======
+import { useMockupDrafts, useMockupDraft } from "../hooks/use-mockup-drafts";
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 import { invokeFunction } from "@/lib/functions-client";
 import { useMockupEditorState, type Placement } from "../hooks/use-mockup-editor-state";
 import { MOCKUP_VIEWS } from "../lib/mockup-views";
@@ -110,10 +114,18 @@ const MockupEditor = () => {
   // Ultimo estado gravado: evita reenviar o mesmo conteudo a cada 2s.
   const ultimoSalvoRef = useRef<string | null>(null);
   const draftId = draftIdFromUrl ?? createdDraftId;
+<<<<<<< HEAD
   const contextoDoUsuario = useCallback(() => {
     if (!user) throw new Error("Not authenticated");
     return { userId: user.id, organizationId: currentOrgId };
   }, [user, currentOrgId]);
+=======
+  // Rascunho aberto pelo endereco: o conteudo vem do servidor, porque a lista
+  // nao baixa `editor_state`. Sem ele o autosave gravava o estado vazio por
+  // cima do trabalho antigo.
+  const rascunhoCompleto = useMockupDraft(draftIdFromUrl);
+  const podeGravar = !draftIdFromUrl || !!rascunhoCompleto.data;
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 
   const productName = searchParams.get("product") || "Produto";
   const productSku = searchParams.get("sku") || "";
@@ -189,14 +201,12 @@ const MockupEditor = () => {
     setShowRightPanel(!isMobile);
   }, [isMobile]);
 
-  const { drafts } = useMockupDrafts();
-
   // Load draft if draftId is present
   const draftLoadedRef = useRef(false);
   useEffect(() => {
     if (draftLoadedRef.current) return;
-    if (draftId && drafts.length > 0) {
-      const draft = drafts.find((d) => d.id === draftId);
+    if (draftId && rascunhoCompleto.data) {
+      const draft = rascunhoCompleto.data;
       if (draft && draft.editorState) {
         const state = draft.editorState as {
           placements?: Record<string, Placement>;
@@ -231,7 +241,7 @@ const MockupEditor = () => {
     // Callbacks abaixo são omitidas propositalmente: são estáveis do hook e
     // usar draftLoadedRef garante execução única.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draftId, drafts]);
+  }, [draftId, rascunhoCompleto.data]);
 
   const [displayScale, setDisplayScale] = useState(1);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -512,6 +522,8 @@ const MockupEditor = () => {
 
   useEffect(() => {
     if (!logoPreview) return;
+    // Enquanto o rascunho do endereco nao chegar, gravar apagaria o trabalho antigo.
+    if (!podeGravar) return;
 
     const timer = setTimeout(async () => {
       const estadoAtual = assinaturaDoRascunho({
@@ -570,6 +582,7 @@ const MockupEditor = () => {
 
     return () => clearTimeout(timer);
   }, [
+    podeGravar,
     placements,
     logoPreview,
     logoOpacity,

@@ -67,8 +67,12 @@ const MockupTemplates = () => {
 
   const handleUse = (id: string) => navigate(`/mockup/new?draft=${id}`);
 
+  const [clonando, setClonando] = useState<string | null>(null);
+  const { fetchDraft } = useMockupDrafts();
+
   const handleClone = async (id: string) => {
     const src = drafts.find((d) => d.id === id);
+<<<<<<< HEAD
     if (!src) return;
     if (!user) {
       toast.error("Entre para duplicar um modelo.");
@@ -88,10 +92,30 @@ const MockupTemplates = () => {
         },
         { userId: user.id, organizationId: currentOrgId },
       );
+=======
+    if (!src || clonando) return;
+    setClonando(id);
+    try {
+      // A lista nao traz `editor_state`: sem buscar o modelo completo, a copia
+      // nascia sem logo nem posicoes.
+      const completo = await fetchDraft(id);
+      await saveDraft({
+        name: `${src.name} (cópia)`,
+        productName: src.productName,
+        productSku: src.productSku,
+        thumbnailUrl: src.thumbnailUrl,
+        editorState: completo?.editorState ?? undefined,
+        // A cópia do modelo nasce rascunho comum: sem isso o `editorState`
+        // clonado carrega o selo de template e a biblioteca junta duplicatas.
+        isTemplate: false,
+      });
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
       toast.success("Cópia criada em seus rascunhos.");
       navigate("/mockup/drafts");
     } catch {
       toast.error("Não foi possível duplicar o modelo. Tente novamente.");
+    } finally {
+      setClonando(null);
     }
   };
 
@@ -213,12 +237,14 @@ const MockupTemplates = () => {
                       variant="ghost"
                       size="xs"
                       className="gap-1"
+                      disabled={clonando === t.id}
                       onClick={(e) => {
                         e.stopPropagation();
                         void handleClone(t.id);
                       }}
                     >
-                      <Copy className="w-4 h-4 shrink-0" /> Duplicar
+                      <Copy className="w-4 h-4 shrink-0" />{" "}
+                      {clonando === t.id ? "Duplicando…" : "Duplicar"}
                     </Button>
                     <Button
                       variant="ghost"

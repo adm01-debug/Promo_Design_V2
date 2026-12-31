@@ -6,6 +6,7 @@ import { useOrganizations } from "@/hooks/use-organization";
 
 import type { Json, Tables } from "@/integrations/supabase/types";
 
+/** Linha do rascunho como o editor precisa: com o `editor_state` inteiro. */
 export interface MockupDraft {
   id: string;
   name: string;
@@ -17,6 +18,13 @@ export interface MockupDraft {
   updatedAt: string;
   isTemplate: boolean;
 }
+
+/**
+ * Rascunho na lista. `editorState` NAO existe aqui de proposito: a lista nao
+ * baixa `editor_state` (trazia o logo em base64 inteiro). Quem abre o editor
+ * busca o rascunho completo com `useMockupDraft(id)`.
+ */
+export type MockupDraftResumo = Omit<MockupDraft, "editorState">;
 
 /** Flag persisted inside editor_state.meta — avoids a DDL migration on mockup_drafts. */
 export function isDraftTemplate(editorState: Record<string, unknown> | null): boolean {
@@ -43,15 +51,16 @@ type DraftListRow = Pick<
   | "is_template"
 >;
 
-export function rowToDraft(row: DraftListRow): MockupDraft {
-  const editorState = null as Record<string, unknown> | null;
+/** Linha completa: a mesma da lista mais o `editor_state`. */
+type DraftFullRow = DraftListRow & { editor_state?: Json | null };
+
+function baseDoDraft(row: DraftListRow): MockupDraftResumo {
   return {
     id: row.id,
     name: row.name,
     productName: row.product_name,
     productSku: row.product_sku,
     thumbnailUrl: row.thumbnail_url,
-    editorState,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     // A lista do dashboard nao baixa o editor_state; o selo de modelo vem de
@@ -61,6 +70,7 @@ export function rowToDraft(row: DraftListRow): MockupDraft {
   };
 }
 
+<<<<<<< HEAD
 export type RascunhoParaGravar = {
   id?: string;
   name: string;
@@ -129,6 +139,48 @@ export async function gravarRascunho(
     .single();
   if (error) throw error;
   return rowToDraft(data);
+=======
+/** Linha da lista: sem `editorState`, para o compilador pegar quem abrir rascunho sem buscar. */
+export function rowToDraft(row: DraftListRow): MockupDraftResumo {
+  return baseDoDraft(row);
+}
+
+/** Linha vinda de `.select()` sem projecao: traz o `editor_state`. */
+export function rowToDraftCompleto(row: DraftFullRow): MockupDraft {
+  return {
+    ...baseDoDraft(row),
+    editorState: (row.editor_state as Record<string, unknown> | null) ?? null,
+  };
+}
+
+/**
+ * Rascunho completo para abrir no editor. Separado da lista porque
+ * `editor_state` carrega o logo em base64: quem so lista nao pode pagar isso.
+ */
+export function useMockupDraft(id: string | null) {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["mockup-draft", id],
+    queryFn: async () => {
+      if (!id) return null;
+      const { data, error } = await supabase
+        .from("mockup_drafts")
+        .select()
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      return data ? rowToDraftCompleto(data) : null;
+    },
+    enabled: !!user && !!id,
+  });
+}
+
+/** Traz o rascunho inteiro (com `editor_state`) sob demanda. */
+export async function fetchMockupDraft(id: string): Promise<MockupDraft | null> {
+  const { data, error } = await supabase.from("mockup_drafts").select().eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data ? rowToDraftCompleto(data) : null;
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
 }
 
 export function useMockupDrafts() {
@@ -156,8 +208,74 @@ export function useMockupDrafts() {
     enabled: !!user,
   });
 
-  const invalidate = () => qc.invalidateQueries({ queryKey: ["mockup-drafts"] });
+  const invalidate = () => {
+    qc.invalidateQueries({ queryKey: ["mockup-drafts"] });
+    qc.invalidateQueries({ queryKey: ["mockup-draft"] });
+  };
 
+<<<<<<< HEAD
+=======
+  const saveMutation = useMutation({
+    mutationFn: async (draft: {
+      id?: string;
+      name: string;
+      productName?: string | null;
+      productSku?: string | null;
+      thumbnailUrl?: string | null;
+      editorState?: Record<string, unknown> | null;
+      isTemplate?: boolean;
+    }) => {
+      if (!user) throw new Error("Not authenticated");
+
+      const mergedState: Record<string, unknown> | null =
+        draft.isTemplate !== undefined
+          ? {
+              ...(draft.editorState ?? {}),
+              meta: {
+                ...((draft.editorState?.meta as Record<string, unknown> | undefined) ?? {}),
+                isTemplate: draft.isTemplate,
+              },
+            }
+          : (draft.editorState ?? null);
+
+      if (draft.id) {
+        const { data, error } = await supabase
+          .from("mockup_drafts")
+          .update({
+            name: draft.name,
+            product_name: draft.productName ?? null,
+            product_sku: draft.productSku ?? null,
+            thumbnail_url: draft.thumbnailUrl ?? null,
+            editor_state: mergedState as Json,
+          })
+          .eq("id", draft.id)
+          .select()
+          .single();
+        if (error) throw error;
+        return rowToDraftCompleto(data);
+      }
+
+      const { data, error } = await supabase
+        .from("mockup_drafts")
+        .insert({
+          user_id: user.id,
+          organization_id: currentOrgId,
+          name: draft.name,
+          product_name: draft.productName ?? null,
+          product_sku: draft.productSku ?? null,
+          thumbnail_url: draft.thumbnailUrl ?? null,
+          editor_state: mergedState as Json,
+        })
+
+        .select()
+        .single();
+      if (error) throw error;
+      return rowToDraftCompleto(data);
+    },
+    onSuccess: invalidate,
+  });
+
+>>>>>>> 42e2b3d2b (fix(mockup): rascunho salvo abre com a arte e nao grava por cima)
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("mockup_drafts").delete().eq("id", id);
@@ -192,7 +310,7 @@ export function useMockupDrafts() {
         .select()
         .single();
       if (error) throw error;
-      return rowToDraft(data);
+      return rowToDraftCompleto(data);
     },
     onSuccess: invalidate,
   });
@@ -215,5 +333,6 @@ export function useMockupDrafts() {
     setTemplate,
     getDraft,
     isSettingTemplate: setTemplateMutation.isPending,
+    fetchDraft: fetchMockupDraft,
   };
 }

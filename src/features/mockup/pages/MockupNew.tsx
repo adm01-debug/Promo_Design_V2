@@ -16,6 +16,8 @@ import MockupAreaStep from "@/features/mockup/components/MockupAreaStep";
 import MockupCanvas from "@/features/mockup/components/MockupCanvas";
 import MockupRightPanel from "@/features/mockup/components/MockupRightPanel";
 import { useUrlFilters } from "@/hooks/use-url-filters";
+import PageContainer from "@/components/PageContainer";
+import ErrorState from "@/components/ErrorState";
 
 const FILTRO_DE_BUSCA_MOCKUPNEW = { q: "" };
 
@@ -95,6 +97,21 @@ const MockupNew = () => {
     editor.restoreDraft(setStep);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editor.restoreDraft]);
+
+  // Rascunho do endereco que nao abriu: a gravacao esta travada de proposito para
+  // nao apagar o trabalho antigo, entao o dono do rascunho precisa saber.
+  if (editor.rascunhoFalhou) {
+    return (
+      <PageContainer variant="largo">
+        <ErrorState
+          size="page"
+          title="Não foi possível abrir este rascunho"
+          description="Nada foi gravado. O rascunho antigo continua intacto — tente abrir de novo."
+          onRetry={editor.tentarAbrirRascunho}
+        />
+      </PageContainer>
+    );
+  }
 
   return (
     <div className="h-[calc(100dvh-var(--app-topbar))] flex flex-col">
