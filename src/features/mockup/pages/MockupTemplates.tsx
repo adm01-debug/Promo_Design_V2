@@ -6,6 +6,9 @@ import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { useNavigate } from "react-router-dom";
 import { useMockupDrafts } from "@/features/mockup";
+import { gravarRascunho } from "@/features/mockup/hooks/use-mockup-drafts";
+import { useAuth } from "@/hooks/use-auth";
+import { useOrganizations } from "@/hooks/use-organization";
 import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -30,7 +33,9 @@ const FILTRO_DE_BUSCA_MOCKUPTEMPLATES = { q: "" };
 
 const MockupTemplates = () => {
   const navigate = useNavigate();
-  const { drafts, isLoading, isError, refetch, deleteDraft, saveDraft } = useMockupDrafts();
+  const { drafts, isLoading, isError, refetch, deleteDraft } = useMockupDrafts();
+  const { user } = useAuth();
+  const { currentOrgId } = useOrganizations();
   const [filtros, mudarFiltros] = useUrlFilters(FILTRO_DE_BUSCA_MOCKUPTEMPLATES);
   const search = filtros.q;
   const setSearch = (v: string) => mudarFiltros({ q: v });
@@ -65,17 +70,24 @@ const MockupTemplates = () => {
   const handleClone = async (id: string) => {
     const src = drafts.find((d) => d.id === id);
     if (!src) return;
+    if (!user) {
+      toast.error("Entre para duplicar um modelo.");
+      return;
+    }
     try {
-      await saveDraft({
-        name: `${src.name} (cópia)`,
-        productName: src.productName,
-        productSku: src.productSku,
-        thumbnailUrl: src.thumbnailUrl,
-        editorState: src.editorState ?? undefined,
-        // A cópia do modelo nasce rascunho comum: sem isso o `editorState`
-        // clonado carrega o selo de template e a biblioteca junta duplicatas.
-        isTemplate: false,
-      });
+      await gravarRascunho(
+        {
+          name: `${src.name} (cópia)`,
+          productName: src.productName,
+          productSku: src.productSku,
+          thumbnailUrl: src.thumbnailUrl,
+          editorState: src.editorState ?? undefined,
+          // A cópia do modelo nasce rascunho comum: sem isso o `editorState`
+          // clonado carrega o selo de template e a biblioteca junta duplicatas.
+          isTemplate: false,
+        },
+        { userId: user.id, organizationId: currentOrgId },
+      );
       toast.success("Cópia criada em seus rascunhos.");
       navigate("/mockup/drafts");
     } catch {
