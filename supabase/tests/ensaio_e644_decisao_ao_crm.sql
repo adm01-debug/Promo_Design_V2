@@ -14,6 +14,12 @@
 --   4. a fila nao duplica o mesmo evento (coalescencia por design+evento+destino);
 --   5. approved e rejected do mesmo design convivem na fila (um nao apaga o outro);
 --   6. decisao cujo rascunho ja foi arquivado volta com o rascunho nulo, nao vazia.
+--   7. approved e rejected do mesmo design convivem na fila, sem duplicar.
+--   8. (ponta a ponta) decidir DE VERDADE, por token pendente, devolve na mesma
+--      transacao status, design e e-mail do vendedor -- que e o que a edge
+--      `mockup-approval` publica como design.approved/design.rejected; repetir
+--      a decisao devolve zero linhas. A publicacao em si (integration_enqueue)
+--      tem prova em supabase/functions/mockup-approval/index_test.ts.
 -- Rodar numa base limpa: o proprio ensaio cria a organizacao e o vendedor.
 
 do $bloco$
@@ -24,6 +30,9 @@ declare
   v_token    text := repeat('a', 48);
   v_linha    record;
   v_n        int;
+  v_status   text;
+  v_id       uuid;
+  v_email    text;
 begin
   insert into auth.users (id, email) values (v_vendedor, 'vendedor.ensaio@promo-design.invalid');
   insert into public.organizations (id, name, slug) values (v_org, 'Ensaio', 'ensaio-e644');
@@ -86,6 +95,33 @@ begin
   select count(*) into v_n from public.decide_approval(repeat('d', 48), 'approved', null);
   if v_n <> 0 then raise exception '7: token inexistente devolveu % linha(s)', v_n; end if;
 
-  raise notice 'ensaio E644: 7 verificacoes ok';
+  -- 8. ponta a ponta: decidir DE VERDADE devolve, na mesma transacao, o que a
+  --    edge publica. O SQL prova a linha; o teste Deno da edge prova o
+  --    integration_enqueue (supabase/functions/mockup-approval/index_test.ts).
+  v_token := gen_random_uuid()::text;
+  insert into public.approval_tokens (token, mockup_id, organization_id, status, expires_at)
+  values (v_token, v_design, v_org, 'pending', now() + interval '7 days');
+  select count(*), max(d.status), max(d.design_id::text)::uuid, max(d.seller_email)
+    into v_n, v_status, v_id, v_email
+    from public.decide_approval(v_token, 'approved', null) d;
+  if v_n <> 1 then raise exception '8: decisao aprovada no fluxo real devolveu % linhas', v_n; end if;
+  if v_status <> 'approved' or v_id <> v_design then
+    raise exception '8: decisao aprovada devolveu status=% design=%', v_status, v_id;
+  end if;
+  if v_email is distinct from 'vendedor.ensaio@promo-design.invalid' then
+    raise exception '8: e-mail do vendedor errado: %', v_email;
+  end if;
+  v_n := (select count(*) from public.decide_approval(v_token, 'approved', null));
+  if v_n <> 0 then raise exception '8: repetir a decisao devolveu % linhas (deveria ser zero)', v_n; end if;
+  v_token := gen_random_uuid()::text;
+  insert into public.approval_tokens (token, mockup_id, organization_id, status, expires_at)
+  values (v_token, v_design, v_org, 'pending', now() + interval '7 days');
+  select count(*), max(d.status) into v_n, v_status
+    from public.decide_approval(v_token, 'rejected', 'arte fora do padrao') d;
+  if v_n <> 1 or v_status <> 'rejected' then
+    raise exception '8: decisao recusada devolveu % linhas, status %', v_n, v_status;
+  end if;
+
+  raise notice 'ensaio E644: 8 verificacoes ok';
 end;
 $bloco$;
