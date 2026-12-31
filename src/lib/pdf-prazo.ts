@@ -31,12 +31,26 @@ function disparaPrazo(ms: number, instrucao: string): { cancelar: () => void } {
   return { cancelar: () => worker.terminate() };
 }
 
-/** Promise de uma tarefa síncrona que nunca pode ser cancelada de fato. */
-export async function withDeadline<T>(task: () => T, ms: number, instrucao = PDF_TIMEOUT_INSTRUCAO): Promise<T> {
+/**
+ * Corre a tarefa guardando o prazo. Devolve o cancelamento: quem estoura o
+ * prazo NUNCA chega a cancelar — a promessa fica pendente e quem manda no
+ * botão é o aviso do worker, que roda fora da thread congelada.
+ */
+export function comPrazo<T>(task: () => T, ms: number, instrucao = PDF_TIMEOUT_INSTRUCAO): {
+  resultado: Promise<T>;
+  cancelar: () => void;
+} {
   const prazo = disparaPrazo(ms, instrucao);
+  const resultado = Promise.resolve().then(task);
+  return { resultado, cancelar: prazo.cancelar };
+}
+
+/** Atalho para quem pode esperar: cancela o prazo quando a tarefa termina. */
+export async function withDeadline<T>(task: () => T, ms: number, instrucao = PDF_TIMEOUT_INSTRUCAO): Promise<T> {
+  const { resultado, cancelar } = comPrazo(task, ms, instrucao);
   try {
-    return await Promise.resolve().then(task);
+    return await resultado;
   } finally {
-    prazo.cancelar();
+    cancelar();
   }
 }

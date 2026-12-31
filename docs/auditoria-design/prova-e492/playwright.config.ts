@@ -18,7 +18,7 @@ export default defineConfig({
     command: "npx vite --port 5181 --host 127.0.0.1",
     cwd: raiz,
     url: "http://127.0.0.1:5181",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 180_000,
   },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],

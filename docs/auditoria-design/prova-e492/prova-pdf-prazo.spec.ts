@@ -35,24 +35,24 @@ test.describe("E492 item 12 - prazo do PDF da marca", () => {
     const botao = page.getByRole("button", { name: /exportar pdf/i });
     await expect(botao).toBeVisible({ timeout: 15000 });
 
+    // A tela congela: so o contexto do navegador (outra thread) responde.
+    await page.evaluate(() => console.log("CHAVE NO MOMENTO DO CLIQUE:", localStorage.getItem("ensaio-pdf-travado")));
     const inicio = Date.now();
-    await botao.click();
-    await page.waitForTimeout(300);
-    const durante = await botao.isDisabled();
-    await page.screenshot({ path: "p2-gerando.png", fullPage: true });
+    await botao.click({ noWaitAfter: true, timeout: 5000 }).catch(() => undefined);
+    await page.waitForTimeout(1500).catch(() => undefined);
+    console.log("CHAVE DEPOIS:", await page.evaluate(() => localStorage.getItem("ensaio-pdf-travado")).catch(() => "congelou"));
 
-    // O prazo tem de devolver o botao e avisar, em vez de travar para sempre.
-    await expect(botao).toBeEnabled({ timeout: 130_000 });
+    const aviso = page.getByText(/passou do limite/i).first();
+    await expect(aviso).toBeVisible({ timeout: 150_000 });
     const decorrido = Date.now() - inicio;
-    
-    await page.screenshot({ path: "p3-devolvido.png", fullPage: true });
-
-    const corpo = await page.locator("body").innerText();
-    console.log("TEMPO:", decorrido, "| corpo:", corpo.slice(0, 600).replace(/\n/g, " | "));
+    const texto = ((await aviso.textContent()) ?? "").trim();
+    await expect(botao).toBeEnabled({ timeout: 10_000 });
+    await page.screenshot({ path: "p2-travou-e-avisou.png", fullPage: true });
+    console.log("TEMPO:", decorrido, "| aviso:", texto);
     expect(decorrido).toBeGreaterThan(110_000);
     expect(decorrido).toBeLessThan(140_000);
     test.info().attach("prova", {
-      body: `botao desabilitado durante=${durante}; devolvido em ${decorrido} ms; aviso="${texto.trim()}"`,
+      body: `devolvido em ${decorrido} ms; aviso="${texto}"`,
       contentType: "text/plain",
     });
   });

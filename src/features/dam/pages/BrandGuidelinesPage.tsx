@@ -65,7 +65,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { plural } from "@/lib/plural";
 import { mensagemErro } from "@/lib/mensagem-erro";
-import { AVISO_PDF, PDF_TIMEOUT_MS, withDeadline } from "@/lib/pdf-prazo";
+import { AVISO_PDF, comPrazo, PDF_TIMEOUT_MS } from "@/lib/pdf-prazo";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -517,7 +517,7 @@ export default function BrandGuidelinesPage() {
           // ignore
         }
       }
-      const pdf = await withDeadline(
+      const { resultado, cancelar } = comPrazo(
         () =>
           generateBrandKitPdf({
             clientName: client?.name ?? "Cliente",
@@ -532,6 +532,8 @@ export default function BrandGuidelinesPage() {
         PDF_TIMEOUT_MS,
         "Tente de novo com o guia mais curto.",
       );
+      const pdf = await resultado;
+      cancelar();
       const safe = (client?.name ?? "cliente").toLowerCase().replace(/[^a-z0-9]+/g, "-");
       const date = new Date().toISOString().slice(0, 10);
       pdf.save(`brand-kit-${safe}-${date}.pdf`);
