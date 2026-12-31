@@ -34,7 +34,33 @@
 -- VOLTA: supabase/rollbacks/20270111100000_os_do_pedido_formalizado_volta.sql
 -- =============================================================================
 
--- 1. Tratador do sistema ------------------------------------------------------
+-- 1. Cores do evento de fechamento como array (o contrato exige) ---------------
+-- `art_colors` e texto livre separado por virgula; o contrato pede lista de
+-- nomes de cor, sem repetir e sem vazio. `null` quando nao ha cor.
+create or replace function public.design_os_cores_em_lista(_texto text)
+returns jsonb
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when coalesce(btrim(_texto), '') = '' then null
+    else coalesce((
+      select jsonb_agg(c order by min_pos)
+        from (
+          select btrim(t.cor) as c, min(t.pos) as min_pos
+            from unnest(string_to_array(_texto, ',')) with ordinality as t(cor, pos)
+           where btrim(t.cor) <> ''
+           group by btrim(t.cor)
+        ) s
+    ), null)
+  end;
+$$;
+
+revoke all on function public.design_os_cores_em_lista(text) from public, anon, authenticated;
+grant execute on function public.design_os_cores_em_lista(text) to service_role;
+
+-- 2. Tratador do sistema ------------------------------------------------------
 create or replace function public.eventos_tratador_do_sistema(p_evento_id uuid)
 returns jsonb
 language plpgsql
@@ -63,7 +89,7 @@ comment on function public.eventos_tratador_do_sistema(uuid) is
 revoke all on function public.eventos_tratador_do_sistema(uuid) from public, anon, authenticated;
 grant execute on function public.eventos_tratador_do_sistema(uuid) to service_role;
 
--- 2. A O.S. por item do pedido -----------------------------------------------
+-- 3. A O.S. por item do pedido -----------------------------------------------
 create or replace function public.design_os_dos_itens_do_pedido(p_evento_id uuid)
 returns jsonb
 language plpgsql
@@ -77,7 +103,7 @@ declare
   v_itens     jsonb;
   v_item      jsonb;
   v_pers      jsonb;
-  v_pedido_id text := nullif(btrim(coalesce(i.ids ->> 'champions_pedido_id', '')), '');
+  v_pedido_id text;
   v_empresa   text;
   v_numero    text;
   v_cliente   text;
@@ -89,7 +115,7 @@ declare
   v_produto   text;
   v_tecnica   text;
   v_area      text;
-  v_cores     text[];
+  v_cores     text;
   v_qtd       numeric;
   v_prazo_i   timestamptz;
   v_prazo_j   timestamptz;
@@ -107,6 +133,7 @@ begin
   v_ids   := coalesce(i.ids, '{}'::jsonb);
   v_dados := coalesce(i.dados, '{}'::jsonb);
   v_itens := v_dados -> 'itens';
+  v_pedido_id := nullif(btrim(coalesce(v_ids ->> 'champions_pedido_id', '')), '');
 
   if v_pedido_id is null then
     raise exception 'pedido.formalizado sem champions_pedido_id' using errcode = '22023';
@@ -122,7 +149,7 @@ begin
   v_cliente := coalesce(
                  nullif(btrim(coalesce(v_dados #>> '{cliente,nome_fantasia}', '')), ''),
                  nullif(btrim(coalesce(v_dados #>> '{cliente,razao_social}', '')), ''),
-                 nullif(btrim(coalesce(v_dados -> 'cliente', '{}'::jsonb ->> 'razao_social')), ''),
+                 nullif(btrim(coalesce((v_dados -> 'cliente'::text) ->> 'razao_social', '')), ''),
                  v_empresa,
                  'PEDIDO ' || left(v_pedido_id, 8));
   v_cliente := left(v_cliente, 500);
@@ -134,9 +161,10 @@ begin
                now());
 
   -- Organizacao e dono: a equipe do Design enxerga a O.S. pelo organization_id.
+  -- organizations nao tem arquivamento (nao se exclui pela API, so existe o
+  -- que esta na tabela); a organizacao mais antiga e a do Design.
   select o.id into v_org
     from public.organizations o
-   where o.arquivado_em is null
    order by o.created_at
    limit 1;
 
@@ -198,11 +226,12 @@ begin
     v_tecnica := null;
     v_area    := null;
     v_cores   := null;
-    if jsonb_typeof(v_pers) = 'array' and jsonb_array_length(v_pers) > 0 then
+    if jsonb_typeof(v_pers) is distinct from 'array' then v_pers := '[]'::jsonb; end if;
+    if jsonb_array_length(v_pers) > 0 then
       v_tecnica := nullif(btrim(coalesce(v_pers -> 0 ->> 'tecnica', '')), '');
       v_area    := nullif(btrim(coalesce(v_pers -> 0 ->> 'local', '')), '');
       if (v_pers -> 0 ->> 'cores') ~ '^\d+$' then
-        v_cores := array['C' || (v_pers -> 0 ->> 'cores')];
+        v_cores := 'C' || (v_pers -> 0 ->> 'cores');
       end if;
     end if;
 
@@ -245,7 +274,7 @@ begin
       v_cores,
       left(
         'Prazo da arte: ' || to_char(v_prazo_i at time zone 'America/Sao_Paulo', 'DD/MM/YYYY')
-        || case when jsonb_typeof(v_pers) = 'array' and jsonb_array_length(v_pers) > 1
+        || case when jsonb_array_length(v_pers) > 1
            then ' | Personalizacoes: ' || (
              select string_agg(coalesce(nullif(btrim(coalesce(p ->> 'tecnica', '')), ''), 'A DEFINIR')
                                || ' em ' || coalesce(nullif(btrim(coalesce(p ->> 'local', '')), ''), 'Personalizacao')
@@ -293,7 +322,8 @@ begin
     'ja_existentes', v_ja,
     'sem_dono', v_sem_dono,
     'ignorados', v_ignorados,
-    'motivo', v_motivo
+    'motivo', v_motivo,
+    'sem_dono', (v_motivo = 'organizacao_sem_membro')
   );
 end;
 $function$;
@@ -304,7 +334,6 @@ comment on function public.design_os_dos_itens_do_pedido(uuid) is
 revoke all on function public.design_os_dos_itens_do_pedido(uuid) from public, anon, authenticated;
 grant execute on function public.design_os_dos_itens_do_pedido(uuid) to service_role;
 
--- 3. Cores do evento de fechamento como array (o contrato exige) ---------------
 create or replace function public.design_os_fechada_dados(_os public.service_orders)
 returns jsonb
 language sql
@@ -332,27 +361,3 @@ revoke execute on function public.design_os_fechada_dados(public.service_orders)
   from public, anon, authenticated;
 grant execute on function public.design_os_fechada_dados(public.service_orders)
   to service_role;
-
--- `art_colors` e texto livre separado por virgula; o contrato pede lista de
--- nomes de cor, sem repetir e sem vazio. `null` quando nao ha cor.
-create or replace function public.design_os_cores_em_lista(_texto text)
-returns jsonb
-language sql
-immutable
-set search_path = ''
-as $$
-  select case
-    when coalesce(btrim(_texto), '') = '' then null
-    else coalesce((
-      select jsonb_agg(c order by min_pos)
-        from (
-          select btrim(t.cor) as c, min(t.pos) as min_pos
-            from unnest(string_to_array(_texto, ',')) with ordinality as t(cor, pos)
-           where btrim(t.cor) <> ''
-           group by btrim(t.cor)
-        ) s
-    ), null)
-  end;
-$$;
-
-revoke all on function public.design_os_cores_em_lista(text) from public, anon, authenticated;

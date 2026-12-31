@@ -1235,9 +1235,19 @@
       "sha256": "9104b9c0023c2510340031c11ce9906d8626f5a77624dadf92af69e95987ca9b"
     },
     {
+      "arquivo": "20270110090000_cores_do_evento_em_lista.sql",
+      "aplicada_em": null,
+      "sha256": "3efe8cc2319ae53a075498958babea82bf5f7aba7275df8f9216dfd9639c103c"
+    },
+    {
       "arquivo": "20270110100000_decisao_do_cliente_vai_ao_crm.sql",
       "aplicada_em": null,
       "sha256": "fb0e5828a04cb28cab1afff408f2e9a132a0bd3f246e31aed1f45042611f5139"
+    },
+    {
+      "arquivo": "20270111100000_os_do_pedido_formalizado.sql",
+      "aplicada_em": null,
+      "sha256": "27b754f6d452c6dd61615be4ed464b68c14b036f0c6df38d8fc9f8062eae855c"
     }
   ]
 }
