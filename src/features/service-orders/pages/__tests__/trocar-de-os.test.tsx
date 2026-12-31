@@ -138,18 +138,23 @@ describe("trocar de OS com outra aberta", () => {
   });
 
   it("voltar para a OS recém-criada mostra os dados dela, não os da outra", async () => {
+    // A lista passa a ter a OS criada, como acontece no sistema.
+    addOrder.mockImplementationOnce(async () => {
+      Object.assign(ordens, { n: ordem("n", "Carla") });
+      return { id: "n" };
+    });
     abrir("/mockup/service-order");
     fireEvent.change(contato(), { target: { value: "Carla" } });
     salvar();
     await waitFor(() => expect(addOrder).toHaveBeenCalled());
-    await waitFor(() => expect(screen.getByRole("button", { name: "salvarTopo" })).toBeTruthy());
+    await waitFor(() => expect(contato().value).toBe("Carla"));
     avisar();
     await waitFor(() => expect(contato().value).toBe("Bruno"));
     fireEvent.click(screen.getByText("voltar"));
-    // "n" não está na lista simulada: a tela não pode continuar com o formulário de Bruno.
-    await waitFor(() =>
-      expect(screen.queryByRole("textbox", { name: /Nome do contato/ })).toBeNull(),
-    );
+    await waitFor(() => expect(contato().value).toBe("Carla"));
+    salvar();
+    await waitFor(() => expect(updateOrder).toHaveBeenCalled());
+    expect(updateOrder.mock.calls[0]).toMatchObject(["n", { clientName: "Carla" }]);
   });
 
   it("salvamento que termina depois da troca não tira a pessoa da outra OS", async () => {
