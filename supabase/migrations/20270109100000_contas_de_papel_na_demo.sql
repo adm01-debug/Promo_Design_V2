@@ -49,3 +49,32 @@ where not exists (
          where m.organization_id = o.id
            and m.user_id = u.id
        );
+
+-- A conta com papel precisa enxergar o PROPRIO papel: o OrganizationContext
+-- (src/contexts/OrganizationContext.tsx:71-83) lista as linhas de
+-- organization_members do usuario para escolher a organizacao. A policy de SELECT
+-- usa is_member_of(auth.uid(), organization_id); trocar a permissiva da tabela
+-- pelo que vale para a linha lida resolve sem mexer na funcao compartilhada.
+DROP POLICY IF EXISTS "Members can view org members" ON public.organization_members;
+CREATE POLICY "Members can view org members" ON public.organization_members
+  FOR SELECT TO authenticated
+  USING (
+    is_member_of((SELECT auth.uid()), organization_id)
+    OR (user_id = (SELECT auth.uid()) AND arquivado_em IS NULL)
+  );
+
+-- Mesmo ciclo no convite (src/pages/Dashboard.tsx:329 -> use-invites.ts:123):
+-- accept_organization_invite() procura o convite pelo token
+-- e e SECURITY DEFINER, mas o FOR UPDATE exige SELECT pela policy. A restritiva
+-- "Arquivado fica fora das listas" (20261231235000:227) nao tem permissiva que a
+-- acompanhe em organization_invites, entao hoje o FOR UPDATE le zero linhas e o
+-- aceite cai sempre em "Convite invalido ou expirado". A permissiva abaixo libera
+-- so a linha do proprio e-mail, no token apresentado.
+DROP POLICY IF EXISTS "Convidado ve o proprio convite" ON public.organization_invites;
+CREATE POLICY "Convidado ve o proprio convite" ON public.organization_invites
+  FOR SELECT TO authenticated
+  USING (
+    accepted_at IS NULL
+    AND expires_at > now()
+    AND lower(email) = lower((SELECT u.email FROM auth.users u WHERE u.id = (SELECT auth.uid())))
+  );
