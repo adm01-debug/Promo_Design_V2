@@ -18,9 +18,13 @@ import { parseJsonBody, parseValue, VALIDATION_STATUS } from "../_shared/validat
 import {
   CreateSchema,
   DecideSchema,
+  eventNameDaDecisao,
+  eventoDaDecisao,
   isCreatePayload,
   isValidToken,
+  payloadDaDecisao,
   podeCompartilharRascunho,
+  registrarDecisao,
   tokenValidationError,
 } from "./lib.ts";
 
@@ -75,16 +79,43 @@ serve(async (req) => {
     if (!isCreate) {
       const decision = parseValue(body, DecideSchema, requestId);
       if (!decision.ok) return json(decision.body, decision.status);
-      const { data, error } = await sb.rpc("decide_approval", {
-        _token: decision.data.token,
-        _status: decision.data.status,
-        _note: decision.data.note ?? null,
-      });
-      if (error) {
-        log.error("[mockup-approval] decide:", error.message);
+      // A decisão e o recado ao CRM saem na mesma chamada: o que publica e o
+      // status que ficou GRAVADO, nao o que o cliente pediu — dois cliques ou
+      // um retry nao publicam o resultado contrario ao registrado (E644).
+      let decisao;
+      try {
+        decisao = await registrarDecisao(sb, {
+          token: decision.data.token,
+          status: decision.data.status,
+          note: decision.data.note ?? null,
+        });
+      } catch (err) {
+        log.error("[mockup-approval] decide:", err instanceof Error ? err.message : String(err));
         return json({ error: "Erro ao registrar decisão", requestId }, 500);
       }
-      if (!data) return json({ error: "Link já respondido ou expirado", requestId }, 409);
+      if (!decisao.registrada) {
+        return json({ error: "Link já respondido ou expirado", requestId }, 409);
+      }
+
+      // Rascunho sem nome nao vira evento (o contrato do Champions exige nome),
+      // mas a decisao ja esta gravada e o cliente NAO pode ver erro por isso.
+      const evento = decisao.linha ? eventoDaDecisao(decisao.linha) : null;
+      if (evento && evento.name !== "") {
+        const eventName = eventNameDaDecisao(evento.status);
+        const { error: enqueueError } = await sb.rpc("integration_enqueue", {
+          _entity: "design",
+          _entity_id: evento.mockupId,
+          _event: eventName,
+          _destination: "champions",
+          _payload: payloadDaDecisao(evento),
+        });
+        // A fila tem coalescencia por (design, evento, destino): o reenvio da
+        // mesma decisao nao duplica. Falha aqui fica no log com o id do design
+        // para o evento ser reenfileirado; o cliente nao perde a resposta.
+        if (enqueueError) {
+          log.error(`[mockup-approval] enqueue ${eventName} ${evento.mockupId}:`, enqueueError.message);
+        }
+      }
       return json({ ok: true, requestId });
     }
 

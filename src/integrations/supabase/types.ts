@@ -2532,7 +2532,17 @@ export type Database = {
       current_user_orgs: { Args: never; Returns: string[] }
       decide_approval: {
         Args: { _note?: string; _status: string; _token: string }
-        Returns: boolean
+        Returns: {
+          status: string
+          design_id: string
+          seller_email: string
+          name: string
+          product_name: string
+          product_sku: string
+          thumbnail_url: string
+          decided_at: string
+          decision_note: string
+        }[]
       }
       dequeue_integration_events: {
         Args: { _destination: string; _limit?: number }

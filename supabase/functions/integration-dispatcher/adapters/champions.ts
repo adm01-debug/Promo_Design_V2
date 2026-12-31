@@ -46,6 +46,15 @@ export async function deliverToChampions(
           thumbnail_url: cleanText(p.thumbnail_url) ?? null,
           seller_email: cleanText(p.owner_email) ?? null,
           updated_at: p.updated_at ?? null,
+          // Decisao do cliente (design.approved / design.rejected). Nos eventos
+          // de rascunho vem ausente e o campo sai null, igual ao fluxo antigo.
+          approval: p.approval
+            ? {
+              status: p.approval.status,
+              decided_at: cleanText(p.approval.decided_at) ?? null,
+              note: cleanText(p.approval.note) ?? null,
+            }
+            : null,
           source: "promo_design",
         },
       },

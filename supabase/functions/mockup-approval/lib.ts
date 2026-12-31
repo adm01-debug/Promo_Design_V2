@@ -108,3 +108,103 @@ export async function podeCompartilharRascunho(
 }
 
 export type ApprovalStatus = "pending" | "approved" | "rejected" | "expired";
+
+/** O que a decisão do cliente publica para o CRM (E644). */
+export interface DecisaoParaPublicar {
+  status: "approved" | "rejected";
+  mockupId: string;
+  /** E-mail do vendedor; `null` quando o rascunho não tem dono legível. */
+  sellerEmail: string | null;
+  name: string;
+  productName: string | null;
+  productSku: string | null;
+  thumbnailUrl: string | null;
+  decidedAt: string;
+  note: string | null;
+}
+
+export interface ResultadoDecisao {
+  /** `false` = link já respondido, expirado ou inexistente: nada a publicar. */
+  registrada: boolean;
+  /** Linha devolvida por `decide_approval` (null quando não registrou). */
+  linha: Record<string, unknown> | null;
+}
+
+/**
+ * Chama a RPC de decisão e devolve o que é preciso para publicar no CRM.
+ *
+ * Antes o retorno era só `boolean`, então o evento para o Champions precisaria
+ * de uma segunda leitura do rascunho, por outra fonte e em outro instante: o
+ * e-mail do vendedor podia ser lido depois de um dono trocado, e uma decisão
+ * registrada sem a segunda chamada ficava sem evento para sempre. A RPC agora
+ * `returns table(...)` e entrega tudo na mesma transação.
+ */
+export async function registrarDecisao(
+  sb: { rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: { message: string } | null }> },
+  entrada: { token: string; status: "approved" | "rejected"; note?: string | null },
+): Promise<ResultadoDecisao> {
+  const { data, error } = await sb.rpc("decide_approval", {
+    _token: entrada.token,
+    _status: entrada.status,
+    _note: entrada.note ?? null,
+  });
+  if (error) throw new Error(`decide_approval: ${error.message}`);
+  const linha = Array.isArray(data) ? (data[0] as Record<string, unknown> | undefined) : null;
+  if (!linha) return { registrada: false, linha: null };
+  return { registrada: true, linha };
+}
+
+function texto(v: unknown): string | null {
+  return typeof v === "string" && v.trim() !== "" ? v : null;
+}
+
+/**
+ * Monta o que vai para o barramento (`integration_enqueue`).
+ *
+ * Contrato da E644, combinado com o Champions: `design.approved` /
+ * `design.rejected` com o id do design e o e-mail do vendedor; o vínculo com
+ * orçamento fica no lado do CRM (o Design não guarda id de orçamento nem de
+ * vendedor). Ficar com o `status` do banco e não com o do pedido impede que uma
+ * corrida (dois cliques, retry) publique o resultado contrário ao registrado.
+ */
+export function eventoDaDecisao(linha: Record<string, unknown>): DecisaoParaPublicar | null {
+  const status = linha.status;
+  if (status !== "approved" && status !== "rejected") return null;
+  const designId = texto(linha.design_id);
+  if (!designId) return null;
+  return {
+    status,
+    mockupId: designId,
+    sellerEmail: texto(linha.seller_email),
+    name: texto(linha.name) ?? "",
+    productName: texto(linha.product_name),
+    productSku: texto(linha.product_sku),
+    thumbnailUrl: texto(linha.thumbnail_url),
+    decidedAt: texto(linha.decided_at) ?? new Date().toISOString(),
+    note: texto(linha.decision_note),
+  };
+}
+
+/**
+ * Payload do evento no formato que o adapter do Champions assina.
+ *
+ * `name` é obrigatório no contrato do destino: rascunho sem nome não vira
+ * evento (o adapter descartaria com `skipped` e o CRM nunca saberia da
+ * decisão), por isso aqui a ausência é motivo para não publicar.
+ */
+export function payloadDaDecisao(ev: DecisaoParaPublicar): Record<string, unknown> {
+  return {
+    design_id: ev.mockupId,
+    name: ev.name,
+    product_name: ev.productName,
+    product_sku: ev.productSku,
+    thumbnail_url: ev.thumbnailUrl,
+    owner_email: ev.sellerEmail,
+    updated_at: ev.decidedAt,
+    approval: { status: ev.status, decided_at: ev.decidedAt, note: ev.note },
+  };
+}
+
+export function eventNameDaDecisao(status: "approved" | "rejected"): string {
+  return status === "approved" ? "design.approved" : "design.rejected";
+}
