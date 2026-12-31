@@ -1,0 +1,39 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+/**
+ * Acento perdido vira `?` no meio da palavra ("cart?o", "tra?o"). Isso ja
+ * chegou a tela do cliente e e sempre acidente de codificacao: o teste varre
+ * `src` e falha no primeiro caso.
+ */
+const RAIZ = join(process.cwd(), "src");
+const QUEBRADO = /\b[A-Za-zÀ-ÿ]{2,}\?[a-zà-ÿ]{1,}\b/g;
+/** `?` legitimo: consulta de URL, import `?raw`, ternario e template. */
+const LEGITIMO = /(?:order|draft|status|edit|redirect|q|id|raw|json|ts|css|url)=?|\?[.:)\s,;\]}]/;
+
+function arquivos(pasta: string): string[] {
+  return readdirSync(pasta).flatMap((nome) => {
+    const caminho = join(pasta, nome);
+    if (statSync(caminho).isDirectory()) {
+      return nome === "__tests__" || nome === "node_modules" ? [] : arquivos(caminho);
+    }
+    return /\.(ts|tsx|css|json)$/.test(nome) ? [caminho] : [];
+  });
+}
+
+describe("acentos", () => {
+  it("nenhuma palavra de src esta com acento perdido", () => {
+    const quebrados: string[] = [];
+    for (const caminho of arquivos(RAIZ)) {
+      const linhas = readFileSync(caminho, "utf8").split("\n");
+      linhas.forEach((linha, i) => {
+        for (const achado of linha.matchAll(QUEBRADO)) {
+          if (LEGITIMO.test(achado[0])) continue;
+          quebrados.push(`${caminho.replace(process.cwd(), ".")}:${i + 1} ${achado[0]}`);
+        }
+      });
+    }
+    expect(quebrados).toEqual([]);
+  });
+});
