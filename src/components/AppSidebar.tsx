@@ -484,10 +484,6 @@ const AppSidebar = ({ collapsed: collapsedProp, onCollapseChange, naGaveta }: Ap
             <Button
               variant="ghost"
               size="icon-sm"
-              onClick={() => {
-                localStorage.removeItem("promo-tour-completed");
-                window.location.href = "/";
-              }}
               aria-label="Sair da conta"
               className="w-full flex items-center gap-3 h-8 px-3 [@media(pointer:coarse)]:h-11 rounded-lg text-destructive hover:bg-destructive/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
