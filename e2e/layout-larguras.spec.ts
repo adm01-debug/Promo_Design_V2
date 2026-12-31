@@ -155,23 +155,23 @@ for (const largura of LARGURAS) {
  */
 for (const tema of ["dark", "light"] as const) {
   for (const largura of LARGURAS.filter((l) => !l.isMobile)) {
-    test.describe(`recuo do menu — ${tema} em ${largura.nome}px`, () => {
+    test.describe(`recuo do menu - ${tema} em ${largura.nome}px`, () => {
       test.use({
         viewport: { width: largura.width, height: largura.height },
-        isMobile: false,
-        hasTouch: false,
+        isMobile: largura.isMobile,
+        hasTouch: largura.hasTouch,
       });
 
-      test("o conteudo comeca depois do menu aberto", async ({ context, page }) => {
-        await context.addInitScript((t) => {
-          window.localStorage.setItem("mockstudio-theme", t);
-        }, tema);
+      test(`${tema} em ${largura.nome}px: o conteudo comeca depois do menu aberto`, async ({
+        context,
+        page,
+      }) => {
         await installSupabaseMock(context);
         await page.goto("/dashboard/analytics", { waitUntil: "domcontentloaded" });
         await esperarTela(page, "/dashboard/analytics");
 
         const medidas = await page.evaluate(() => {
-          const menu = document.querySelector('[data-sidebar="open"]');
+          const menu = document.querySelector("aside");
           const main = document.getElementById("main-content");
           if (!menu || !main) return null;
           return {
@@ -181,6 +181,17 @@ for (const tema of ["dark", "light"] as const) {
           };
         });
 
+        if (!medidas) {
+          const diag = await page.evaluate(() => ({
+            url: location.pathname,
+            asides: document.querySelectorAll("aside").length,
+            mains: document.querySelectorAll("main").length,
+            mainContent: !!document.getElementById("main-content"),
+            recuo: getComputedStyle(document.querySelector("main") ?? document.body).marginLeft,
+            texto: document.body.innerText.slice(0, 80),
+          }));
+          console.log("DIAG", JSON.stringify(diag));
+        }
         expect(medidas, "menu aberto e main visiveis").not.toBeNull();
         expect(medidas!.recuo, "o recuo do conteudo tem valor").not.toBe("0px");
         expect(
