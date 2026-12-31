@@ -8,12 +8,9 @@ import { describe, expect, it } from "vitest";
  * `src` e falha no primeiro caso.
  */
 const RAIZ = join(process.cwd(), "src");
-const QUEBRADO = /\b[A-Za-zÀ-ÿ]{2,}\?[a-zà-ÿ]{1,}\b/g;
-/**
- * `?` legitimo so em tres casos: import `?raw`/`?url`, `?` opcional de regex
- * (`jpe?g`) e consulta de URL cujo parametro esta nesta lista. O resto e
- * acento perdido — `cart?o` nao casa com nenhuma dessas formas.
- */
+const QUEBRADO = /\b[A-Za-zÀ-ÿ]+\?+[a-zà-ÿ]+\b/g;
+
+/** Parametro de URL ou import do Vite que pode vir depois do `?`. */
 const PARAMETROS = new Set([
   "asset",
   "audit",
@@ -26,38 +23,31 @@ const PARAMETROS = new Set([
   "q",
   "raw",
   "redirect",
-  "signed",
   "status",
   "table",
   "token",
   "url",
 ]);
 
+/** Unico `?` de regex no projeto (`jpe?g` na geracao do PDF da marca). */
+const REGEX_OPCIONAL = "jpe?g";
+
 function ehLegitimo(achado: string, linha: string): boolean {
-  // Consulta de URL (`?asset=1`, `?status=aberta`): o `=` fecha o parametro.
+  if (achado === REGEX_OPCIONAL) return true;
+  // `?asset=1`: o `=` logo depois prova que e parametro de consulta.
   const depois = linha.slice(linha.indexOf(achado) + achado.length);
   if (depois.startsWith("=")) return true;
-  // `?asset`, `?draft`, `?raw`: o que segue o `?` e parametro de URL ou de
-  // import do Vite.
   const parametro = /\?([a-z]+)\b/.exec(achado)?.[1];
-  if (parametro !== undefined && PARAMETROS.has(parametro)) return true;
-  // `jpe?g`: `?` opcional de regex entre duas consoantes, nunca entre duas
-  // vogais (ai nao ha acento a perder, e sim letra faltando).
-  return /[bcdfghjklmnpqrstvwxyz]\?[aeiou][bcdfghjklmnpqrstvwxyz]\b/i.test(achado);
+  return parametro !== undefined && PARAMETROS.has(parametro);
 }
-
-/**
- * Acento perdido: o `?` ocupa o lugar de uma vogal acentuada, entao a palavra
- * resultante nao fecha em consoante depois do `?` sem vogal por perto.
- */
-const PERDEU_ACENTO = /[a-z]\?[a-z]*(?:[aeiou]|[a-z]\?\b)/i;
 
 function arquivos(pasta: string): string[] {
   return readdirSync(pasta).flatMap((nome) => {
     const caminho = join(pasta, nome);
     if (statSync(caminho).isDirectory()) {
-      return nome === "__tests__" || nome === "node_modules" ? [] : arquivos(caminho);
+      return nome === "node_modules" ? [] : arquivos(caminho);
     }
+    if (nome === "acentos-nao-quebrados.test.ts") return [];
     return /\.(ts|tsx|css|json)$/.test(nome) ? [caminho] : [];
   });
 }
