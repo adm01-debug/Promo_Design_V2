@@ -477,19 +477,55 @@ Deno.test("FG: declara X-Contract-Version sem mudar o corpo", async () => {
   assertEquals(r.outcome, "delivered");
   assertEquals(calls[0].headers["X-Contract-Version"], OUTBOUND_CONTRACT_VERSION);
   assertEquals(calls[0].headers["x-api-key"], "sekrit");
-  // Corpo intocado: mesmas chaves de antes, nada de versao dentro do JSON.
-  assertEquals(Object.keys(JSON.parse(calls[0].body)).sort(), [
+  // Corpo intocado: mesmas chaves obrigatorias de antes, nada de versao dentro
+  // do JSON. Arte, mockup e cores (E292) so entram quando a O.S. os tem.
+  const corpo = JSON.parse(calls[0].body);
+  for (const chave of [
     "client",
     "external_ref",
     "notes",
     "order_number",
-    "priority",
     "product",
     "quantity",
     "scheduled_date",
     "technique_id",
-  ]);
+  ]) {
+    assertEquals(chave in corpo, true, `falta ${chave}`);
+  }
+  // E292: prioridade nao e mais inventada.
+  assertEquals("priority" in corpo, false);
+  assertEquals("cores" in corpo, false);
+  assertEquals("mockup_url" in corpo, false);
   assertEquals(calls[0].body.includes("ontract"), false);
+});
+
+Deno.test("FG: leva arte, mockup, cores e numero do pedido quando a O.S. tem", async () => {
+  const { calls, fetchImpl } = captureFetch(201);
+  const r = await deliverToFastGravacoes(
+    osEvent({
+      art_asset_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      art_path: "2026/01/arte-17.pdf",
+      art_url: "https://exemplo/arte-17.pdf",
+      mockup_url: "https://exemplo/mockup-17.png",
+      cores: ["azul", " branco ", ""],
+      pedido_numero: "PED-2026-042",
+    }),
+    ctx(fetchImpl),
+  );
+  assertEquals(r.outcome, "delivered");
+  const corpo = JSON.parse(calls[0].body);
+  assertEquals(corpo.art_path, "2026/01/arte-17.pdf");
+  assertEquals(corpo.art_url, "https://exemplo/arte-17.pdf");
+  assertEquals(corpo.mockup_url, "https://exemplo/mockup-17.png");
+  // Apara e descarta vazio: o contrato exige cor com minLength 1.
+  assertEquals(corpo.cores, ["azul", "branco"]);
+  assertEquals(corpo.pedido_numero, "PED-2026-042");
+});
+
+Deno.test("FG: prioridade vem da O.S., nao e mais 'high' fixo", async () => {
+  const { calls, fetchImpl } = captureFetch(201);
+  await deliverToFastGravacoes(osEvent({ priority: "low" }), ctx(fetchImpl));
+  assertEquals(JSON.parse(calls[0].body).priority, "low");
 });
 
 Deno.test("Champions: X-Contract-Version fora do corpo assinado", async () => {

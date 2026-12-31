@@ -98,6 +98,26 @@ export interface OsPayload extends Record<string, unknown> {
   /** Pedido e item do Champions. Ausentes na O.S. aberta à mão ou anterior às colunas. */
   champions_pedido_id?: string | null;
   champions_item_id?: string | null;
+  /**
+   * Arte aprovada. `art_path` e o caminho no bucket privado `assets` (o
+   * consumidor assina); `art_url` cobre `art_file` (texto) e o data URL.
+   * `art_asset_id` e o id no acervo.
+   */
+  art_asset_id?: string | null;
+  art_path?: string | null;
+  art_url?: string | null;
+  /** Mockup aprovado pelo cliente. */
+  mockup_url?: string | null;
+  /** Cores da arte, uma por item. Vazio quando a O.S. nao informa. */
+  cores?: string[] | null;
+  /** Numero do pedido como as pessoas falam. */
+  pedido_numero?: string | null;
+  /**
+   * Prioridade declarada pela O.S. Nao existe coluna de prioridade hoje
+   * (30/12/2026), entao normalmente vem ausente e o destino aplica o padrao
+   * dele. Era `"high"` fixo no adapter ate a E292.
+   */
+  priority?: string | null;
   owner_email: string | null;
 }
 

@@ -55,6 +55,25 @@ export async function deliverToFastGravacoes(
     return { outcome: "skipped", reason: "os_number/product_name ausentes" };
   }
 
+  // Prioridade: a O.S. nao tem coluna de prioridade (conferido em producao,
+  // 30/12/2026). Antes era literal "high" para toda O.S., o que destruia a
+  // ordenacao da fila de gravacao. Sai a prioridade que a O.S. declarar e,
+  // quando ela nao declara nada, nenhuma: o Fast aplica o padrao dele em vez
+  // de receber uma urgencia inventada aqui.
+  const priority = cleanText(p.priority) ?? undefined;
+
+  // Arte e mockup: a O.S. ja os carrega desde 20270104100000/20270108100000,
+  // mas este adapter montava o corpo com lista fixa e os descartava -- o Fast
+  // recebia a O.S. sem como buscar a arte. `art_path` e o caminho no bucket
+  // privado `assets` (o Fast assina com o SDK); `art_url` cobre o arquivo de
+  // texto e o data URL. Mockup e `mockup_url`, que ja e URL assinada publica.
+  const artPath = cleanText(p.art_path);
+  const artUrl = cleanText(p.art_url);
+  const mockupUrl = cleanText(p.mockup_url);
+  const cores = Array.isArray(p.cores)
+    ? (p.cores as unknown[]).map((c) => (typeof c === "string" ? c.trim() : "")).filter(Boolean)
+    : [];
+
   const version = ctx.contractVersion ?? OUTBOUND_CONTRACT_VERSION;
   const body = JSON.stringify(
     outboundBody(
@@ -64,11 +83,18 @@ export async function deliverToFastGravacoes(
         product,
         quantity,
         technique_id: techniqueId,
-        priority: "high",
+        priority,
         scheduled_date: toIsoDate(p.delivery_date),
         // Chave de idempotencia: o erp-api devolve o job existente em vez de
         // duplicar quando o Promo Design reenvia o mesmo evento.
         external_ref: ev.entity_id,
+        // Campos opcionais: so viajam quando existem. Mandar "" faria o Fast
+        // guardar vazio e nao conseguir distinguir "sem arte" de "arte vazia".
+        ...(artPath ? { art_path: artPath } : {}),
+        ...(artUrl ? { art_url: artUrl } : {}),
+        ...(mockupUrl ? { mockup_url: mockupUrl } : {}),
+        ...(cores.length ? { cores } : {}),
+        ...(cleanText(p.pedido_numero) ? { pedido_numero: cleanText(p.pedido_numero) } : {}),
         notes: [
           cleanText(p.product_sku) ? `SKU ${cleanText(p.product_sku)}` : null,
           cleanText(p.product_material) ? `Material ${cleanText(p.product_material)}` : null,
