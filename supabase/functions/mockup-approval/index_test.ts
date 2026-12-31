@@ -4,9 +4,13 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   CreateSchema,
   DecideSchema,
+  eventNameDaDecisao,
+  eventoDaDecisao,
   isCreatePayload,
   isValidToken,
+  payloadDaDecisao,
   podeCompartilharRascunho,
+  registrarDecisao,
   tokenValidationError,
 } from "./lib.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
@@ -259,4 +263,98 @@ Deno.test("o corpo do cliente antigo segue valido no DecideSchema", () => {
     status: "approved",
   });
   assertEquals(r.success, true);
+});
+
+// ---- E644: decisao do cliente vira evento para o CRM -----------------------
+
+const LINHA_DECIDIDA = {
+  status: "approved",
+  design_id: "11111111-1111-4111-8111-111111111111",
+  seller_email: "vendedor@promobrindes.com.br",
+  name: "Caneca do cliente",
+  product_name: "Caneca",
+  product_sku: "XZ-001",
+  thumbnail_url: "https://exemplo/preview.png",
+  decided_at: "2026-12-31T16:00:00+00:00",
+  decision_note: null,
+};
+
+Deno.test("registrarDecisao: linha devolvida pela RPC e o que se publica", async () => {
+  const r = await registrarDecisao(
+    { rpc: () => Promise.resolve({ data: [LINHA_DECIDIDA], error: null }) },
+    { token: "a".repeat(48), status: "approved" },
+  );
+  assertEquals(r.registrada, true);
+  assertEquals(r.linha?.design_id, LINHA_DECIDIDA.design_id);
+});
+
+Deno.test("registrarDecisao: linha sem design_id (decisao arquivada) nao publica", async () => {
+  const r = await registrarDecisao(
+    {
+      rpc: () =>
+        Promise.resolve({
+          data: [{ status: null, design_id: null, seller_email: null, decided_at: null }],
+          error: null,
+        }),
+    },
+    { token: "a".repeat(48), status: "approved" },
+  );
+  assertEquals(r.registrada, false);
+  assertEquals(r.linha, null);
+});
+
+Deno.test("registrarDecisao: zero linhas = link ja respondido, nada a publicar", async () => {
+  const r = await registrarDecisao(
+    { rpc: () => Promise.resolve({ data: [], error: null }) },
+    { token: "a".repeat(48), status: "approved" },
+  );
+  assertEquals(r.registrada, false);
+  assertEquals(r.linha, null);
+});
+
+Deno.test("registrarDecisao: erro da RPC sobe com o nome da funcao", async () => {
+  let mensagem = "";
+  try {
+    await registrarDecisao(
+      { rpc: () => Promise.resolve({ data: null, error: { message: "boom" } }) },
+      { token: "a".repeat(48), status: "rejected" },
+    );
+  } catch (err) {
+    mensagem = err instanceof Error ? err.message : String(err);
+  }
+  assertEquals(mensagem, "decide_approval: boom");
+});
+
+Deno.test("eventoDaDecisao: recusa linha sem status decidido ou sem design", () => {
+  assertEquals(eventoDaDecisao({ ...LINHA_DECIDIDA, status: "pending" }), null);
+  assertEquals(eventoDaDecisao({ ...LINHA_DECIDIDA, design_id: null }), null);
+});
+
+Deno.test("eventoDaDecisao: leva id do design e e-mail do vendedor", () => {
+  const ev = eventoDaDecisao(LINHA_DECIDIDA);
+  assertEquals(ev?.status, "approved");
+  assertEquals(ev?.mockupId, LINHA_DECIDIDA.design_id);
+  assertEquals(ev?.sellerEmail, LINHA_DECIDIDA.seller_email);
+});
+
+Deno.test("payloadDaDecisao: contrato do Champions com a decisao embutida", () => {
+  const ev = eventoDaDecisao({
+    ...LINHA_DECIDIDA,
+    status: "rejected",
+    decision_note: "cor errada",
+  });
+  const p = payloadDaDecisao(ev!);
+  assertEquals(p.design_id, LINHA_DECIDIDA.design_id);
+  assertEquals(p.owner_email, LINHA_DECIDIDA.seller_email);
+  assertEquals(p.approval, {
+    status: "rejected",
+    decided_at: LINHA_DECIDIDA.decided_at,
+    note: "cor errada",
+  });
+  assertEquals(p.name, LINHA_DECIDIDA.name);
+});
+
+Deno.test("eventNameDaDecisao: approved/rejected viram o evento combinado", () => {
+  assertEquals(eventNameDaDecisao("approved"), "design.approved");
+  assertEquals(eventNameDaDecisao("rejected"), "design.rejected");
 });
