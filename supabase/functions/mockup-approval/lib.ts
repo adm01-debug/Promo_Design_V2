@@ -155,7 +155,12 @@ export async function registrarDecisao(
   });
   if (error) throw new Error(`decide_approval: ${error.message}`);
   const linha = Array.isArray(data) ? (data[0] as Record<string, unknown> | undefined) : null;
-  if (!linha) return { registrada: false, linha: null };
+  // Zero linhas = nada gravado. A RPC pode devolver UMA linha de colunas vazias
+  // quando o gatilho arquivou a decisao no lugar de anula-la: nesse caso nao ha
+  // design_id e tambem nao ha o que publicar.
+  if (!linha || !(typeof linha.design_id === "string" && linha.design_id.trim() !== "")) {
+    return { registrada: false, linha: null };
+  }
   return { registrada: true, linha };
 }
 

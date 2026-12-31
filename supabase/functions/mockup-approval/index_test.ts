@@ -288,6 +288,21 @@ Deno.test("registrarDecisao: linha devolvida pela RPC e o que se publica", async
   assertEquals(r.linha?.design_id, LINHA_DECIDIDA.design_id);
 });
 
+Deno.test("registrarDecisao: linha sem design_id (decisao arquivada) nao publica", async () => {
+  const r = await registrarDecisao(
+    {
+      rpc: () =>
+        Promise.resolve({
+          data: [{ status: null, design_id: null, seller_email: null, decided_at: null }],
+          error: null,
+        }),
+    },
+    { token: "a".repeat(48), status: "approved" },
+  );
+  assertEquals(r.registrada, false);
+  assertEquals(r.linha, null);
+});
+
 Deno.test("registrarDecisao: zero linhas = link ja respondido, nada a publicar", async () => {
   const r = await registrarDecisao(
     { rpc: () => Promise.resolve({ data: [], error: null }) },
