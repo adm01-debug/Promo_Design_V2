@@ -132,7 +132,7 @@ export async function gravarRascunho(
       .select()
       .single();
     if (error) throw error;
-    return rowToDraft(data);
+    return rowToDraftCompleto(data);
   }
 
   const { data, error } = await supabase
@@ -149,7 +149,7 @@ export async function gravarRascunho(
     .select()
     .single();
   if (error) throw error;
-  return rowToDraft(data);
+  return rowToDraftCompleto(data);
 }
 
 /**
