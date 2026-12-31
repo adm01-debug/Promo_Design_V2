@@ -16,7 +16,9 @@ import {
   Share2,
   Check,
   X,
+  AlertTriangle,
 } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -63,7 +65,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { plural } from "@/lib/plural";
 import { mensagemErro } from "@/lib/mensagem-erro";
-import { PDF_TIMEOUT_MS, withDeadline } from "@/lib/pdf-prazo";
+import { AVISO_PDF, PDF_TIMEOUT_MS, withDeadline } from "@/lib/pdf-prazo";
 
 function FontLivePreview({ name }: { name: string }) {
   const debounced = useDebounce(name.trim(), 300);
@@ -266,6 +268,7 @@ export default function BrandGuidelinesPage() {
   const [notes, setNotes] = useState<string>("");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [avisoExportacao, setAvisoExportacao] = useState<string | null>(null);
   const [inferOpen, setInferOpen] = useState(false);
   const [shareLink, setShareLink] = useState<string | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
@@ -367,6 +370,16 @@ export default function BrandGuidelinesPage() {
     setCurrentHistoryId(row.id);
     setInferOpen(true);
   };
+
+  // O prazo do PDF vem de um trabalhador (o jsPDF travado congela a tela inteira).
+  useEffect(() => {
+    const aoEstourar = (e: Event) => {
+      setAvisoExportacao((e as CustomEvent<string>).detail);
+      setIsExporting(false);
+    };
+    window.addEventListener(AVISO_PDF, aoEstourar);
+    return () => window.removeEventListener(AVISO_PDF, aoEstourar);
+  }, []);
 
   useEffect(() => {
     if (!guidelines) return;
@@ -484,6 +497,7 @@ export default function BrandGuidelinesPage() {
       }))
     )
       return;
+    setAvisoExportacao(null);
     setIsExporting(true);
     const tId = toast.loading("Gerando PDF…");
     try {
@@ -587,6 +601,18 @@ export default function BrandGuidelinesPage() {
               </Button>
             )}
           </div>
+        {avisoExportacao && (
+          <Alert variant="destructive" role="alert">
+            <AlertTriangle className="w-4 h-4 " />
+            <AlertTitle>Não foi possível gerar o PDF</AlertTitle>
+            <AlertDescription className="flex items-center justify-between gap-3">
+              <span>{avisoExportacao}</span>
+              <Button variant="outline" size="sm" onClick={() => setAvisoExportacao(null)}>
+                Fechar
+              </Button>
+            </AlertDescription>
+          </Alert>
+        )}
         </div>
 
         {isLoading ? (
