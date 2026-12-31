@@ -113,7 +113,10 @@ serve(async (req) => {
         // mesma decisao nao duplica. Falha aqui fica no log com o id do design
         // para o evento ser reenfileirado; o cliente nao perde a resposta.
         if (enqueueError) {
-          log.error(`[mockup-approval] enqueue ${eventName} ${evento.mockupId}:`, enqueueError.message);
+          log.error(
+            `[mockup-approval] enqueue ${eventName} ${evento.mockupId}:`,
+            enqueueError.message,
+          );
         }
       }
       return json({ ok: true, requestId });

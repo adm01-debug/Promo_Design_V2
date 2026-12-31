@@ -50,10 +50,10 @@ export async function deliverToChampions(
           // de rascunho vem ausente e o campo sai null, igual ao fluxo antigo.
           approval: p.approval
             ? {
-              status: p.approval.status,
-              decided_at: cleanText(p.approval.decided_at) ?? null,
-              note: cleanText(p.approval.note) ?? null,
-            }
+                status: p.approval.status,
+                decided_at: cleanText(p.approval.decided_at) ?? null,
+                note: cleanText(p.approval.note) ?? null,
+              }
             : null,
           source: "promo_design",
         },
