@@ -62,9 +62,9 @@ function validate(input: MagicUpPromptInput) {
 }
 
 /**
- * Banco de prompts do Magic Up por organiza??o.
+ * Banco de prompts do Magic Up por organização.
  *
- * A tela listava s? os templates fixos de `SAMPLE_PROMPTS` (que continuam como
+ * A tela listava só os templates fixos de `SAMPLE_PROMPTS` (que continuam como
  * fallback de leitura); aqui ficam os prompts que o time cria, edita e exclui.
  */
 export function useMagicUpPrompts() {
@@ -91,7 +91,7 @@ export function useMagicUpPrompts() {
 
   const create = useMutation({
     mutationFn: async (input: MagicUpPromptInput) => {
-      if (!currentOrgId) throw new Error("Organiza??o ausente");
+      if (!currentOrgId) throw new Error("Organização ausente");
       const payload = validate(input);
       const { data, error } = await supabase
         .from("magic_up_prompts")
