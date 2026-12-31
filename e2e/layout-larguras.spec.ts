@@ -153,55 +153,63 @@ for (const largura of LARGURAS) {
  * --app-sidebar so existia no tema claro; no escuro (o padrao) o margin-left do
  * main ficava sem valor e virava 0, e ~240 px de cada tela ficavam sob o menu.
  */
-for (const tema of ["dark", "light"] as const) {
-  for (const largura of LARGURAS.filter((l) => !l.isMobile)) {
-    test.describe(`recuo do menu - ${tema} em ${largura.nome}px`, () => {
-      test.use({
-        viewport: { width: largura.width, height: largura.height },
-        isMobile: largura.isMobile,
-        hasTouch: largura.hasTouch,
-      });
-
-      test(`${tema} em ${largura.nome}px: o conteudo comeca depois do menu aberto`, async ({
-        context,
-        page,
-      }) => {
-        await installSupabaseMock(context);
-        await page.goto("/dashboard/analytics", { waitUntil: "domcontentloaded" });
-        await esperarTela(page, "/dashboard/analytics");
-
-        const medidas = await page.evaluate(() => {
-          const menu = document.querySelector("aside");
-          const main = document.getElementById("main-content");
-          if (!menu || !main) return null;
-          return {
-            menuDireita: menu.getBoundingClientRect().right,
-            mainEsquerda: main.getBoundingClientRect().left,
-            recuo: getComputedStyle(main).marginLeft,
-          };
+test.describe("recuo do menu", () => {
+  for (const tema of ["dark", "light"] as const) {
+    for (const largura of LARGURAS.filter((l) => !l.isMobile)) {
+      test.describe(`${tema} em ${largura.nome}px`, () => {
+        test.use({
+          viewport: { width: largura.width, height: largura.height },
+          isMobile: largura.isMobile,
+          hasTouch: largura.hasTouch,
         });
 
-        if (!medidas) {
-          const diag = await page.evaluate(() => ({
-            url: location.pathname,
-            asides: document.querySelectorAll("aside").length,
-            mains: document.querySelectorAll("main").length,
-            mainContent: !!document.getElementById("main-content"),
-            recuo: getComputedStyle(document.querySelector("main") ?? document.body).marginLeft,
-            texto: document.body.innerText.slice(0, 80),
-          }));
-          console.log("DIAG", JSON.stringify(diag));
-        }
-        expect(medidas, "menu aberto e main visiveis").not.toBeNull();
-        expect(medidas!.recuo, "o recuo do conteudo tem valor").not.toBe("0px");
-        expect(
-          medidas!.mainEsquerda,
-          `main em ${medidas!.mainEsquerda}px x menu termina em ${medidas!.menuDireita}px`,
-        ).toBeGreaterThanOrEqual(medidas!.menuDireita);
+        test(`${tema} em ${largura.nome}px: o conteudo comeca depois do menu aberto`, async ({
+          context,
+          page,
+        }) => {
+          await installSupabaseMock(context);
+          await page.goto("/dashboard/analytics", { waitUntil: "domcontentloaded" });
+          await esperarTela(page, "/dashboard/analytics");
+          await page.evaluate((t) => {
+            window.localStorage.setItem("mockstudio-theme", t);
+            document.documentElement.classList.toggle("dark", t === "dark");
+            document.documentElement.classList.toggle("light", t === "light");
+          }, tema);
+          await page.waitForTimeout(100);
+
+          const medidas = await page.evaluate(() => {
+            const menu = document.querySelector("aside");
+            const main = document.getElementById("main-content");
+            if (!menu || !main) return null;
+            return {
+              menuDireita: menu.getBoundingClientRect().right,
+              mainEsquerda: main.getBoundingClientRect().left,
+              recuo: getComputedStyle(main).marginLeft,
+            };
+          });
+
+          if (!medidas) {
+            const diag = await page.evaluate(() => ({
+              url: location.pathname,
+              asides: document.querySelectorAll("aside").length,
+              mains: document.querySelectorAll("main").length,
+              mainContent: !!document.getElementById("main-content"),
+              recuo: getComputedStyle(document.querySelector("main") ?? document.body).marginLeft,
+              texto: document.body.innerText.slice(0, 80),
+            }));
+            console.log("DIAG", JSON.stringify(diag));
+          }
+          expect(medidas, "menu aberto e main visiveis").not.toBeNull();
+          expect(medidas!.recuo, "o recuo do conteudo tem valor").not.toBe("0px");
+          expect(
+            medidas!.mainEsquerda,
+            `main em ${medidas!.mainEsquerda}px x menu termina em ${medidas!.menuDireita}px`,
+          ).toBeGreaterThanOrEqual(medidas!.menuDireita);
+        });
       });
-    });
+    }
   }
-}
+});
 
 test.describe("lista de rotas", () => {
   test("toda rota do App.tsx esta coberta", () => {
