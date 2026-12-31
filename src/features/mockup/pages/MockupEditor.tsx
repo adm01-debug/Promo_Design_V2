@@ -94,7 +94,7 @@ const VIRTUAL_CANVAS_SIZE = 800;
 
 const MockupEditor = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { saveDraft } = useMockupDrafts();
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const isMobile = useIsMobile();
@@ -103,6 +103,8 @@ const MockupEditor = () => {
   // Guardado em estado para o primeiro autosave fixar o id criado; sem isso
   // cada edicao seguinte criava outro rascunho.
   const [createdDraftId, setCreatedDraftId] = useState<string | null>(null);
+  // Ultimo estado gravado: evita reenviar o mesmo conteudo a cada 2s.
+  const ultimoSalvoRef = useRef<string | null>(null);
   const draftId = draftIdFromUrl ?? createdDraftId;
 
   const productName = searchParams.get("product") || "Produto";
@@ -504,6 +506,22 @@ const MockupEditor = () => {
     if (!logoPreview) return;
 
     const timer = setTimeout(async () => {
+      const estadoAtual = JSON.stringify({
+        placements,
+        logoPreview,
+        logoOpacity,
+        blendMode,
+        surfaceType,
+        shadowEnabled,
+        shadowIntensity,
+        approvedViews: Array.from(approvedViews),
+        watermarkConfig,
+        selectedClientId,
+      });
+      if (estadoAtual === ultimoSalvoRef.current) {
+        setSaveState("saved");
+        return;
+      }
       setSaveState("saving");
       try {
         const saved = await saveDraft({
@@ -524,8 +542,14 @@ const MockupEditor = () => {
             selectedClientId,
           },
         });
+        ultimoSalvoRef.current = estadoAtual;
         setCreatedDraftId(saved.id);
         setSaveState("saved");
+        if (!draftId) {
+          const proximos = new URLSearchParams(searchParams);
+          proximos.set("id", saved.id);
+          setSearchParams(proximos, { replace: true });
+        }
       } catch (error) {
         setSaveState("error");
         ErrorLogger.error("Falha ao salvar o rascunho automaticamente", error);
@@ -549,6 +573,8 @@ const MockupEditor = () => {
     saveDraft,
     watermarkConfig,
     selectedClientId,
+    searchParams,
+    setSearchParams,
   ]);
 
   /** Persiste o draft atual, cria o token de aprovação via edge e mostra o link. */

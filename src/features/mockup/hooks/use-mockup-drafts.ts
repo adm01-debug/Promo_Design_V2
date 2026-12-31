@@ -187,9 +187,13 @@ export function useMockupDrafts() {
     onSuccess: invalidate,
   });
 
+  // `mutateAsync` e estavel entre renderizacoes; o objeto da mutation nao e.
+  // Dependendo dele, cada gravacao criava um novo saveDraft, o que reagendava o
+  // autosave do editor e regravava a logo em base64 mesmo parado.
+  const { mutateAsync: salvarRascunho } = saveMutation;
   const saveDraft = useCallback(
-    (draft: Parameters<typeof saveMutation.mutateAsync>[0]) => saveMutation.mutateAsync(draft),
-    [saveMutation],
+    (draft: Parameters<typeof saveMutation.mutateAsync>[0]) => salvarRascunho(draft),
+    [salvarRascunho],
   );
 
   const deleteDraft = useCallback((id: string) => deleteMutation.mutateAsync(id), [deleteMutation]);
