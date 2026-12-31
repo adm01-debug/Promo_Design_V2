@@ -55,12 +55,26 @@ graph LR
 - **Escopo — NÃO fazer:** Não executar UPDATE antes da autorização e não copiar a imagem das logos para documento ou PR. Não apagar linha da auditoria (regra do dono) e não mudar o gatilho sem autorização.
 - **Arquivos/objetos esperados:** só o registro neste plano
 - **Checklist de conclusão:**
-  - [ ] Os dois números estão registrados no plano com data e hora
-  - [ ] Se o primeiro for 0, a etapa termina aí; se for maior, existe a lista por rascunho com a coluna recuperável sim/não
-  - [ ] Número de linhas e tamanho registrados no plano, com data
+  - [x] Os dois números estão registrados no plano com data e hora
+  - [x] Se o primeiro for 0, a etapa termina aí; se for maior, existe a lista por rascunho com a coluna recuperável sim/não
+  - [x] Número de linhas e tamanho registrados no plano, com data
   - [ ] 7 dias depois da correção, a contagem diária de UPDATE por rascunho é menor que a dos 7 dias anteriores
-  - [ ] Resultado registrado no plano + decisão de fluxo (seguir ou fechar o item)
-  - [ ] Matriz atualizada: parte desta etapa feita
+  - [x] Resultado registrado no plano + decisão de fluxo (seguir ou fechar o item)
+  - [x] Matriz atualizada: parte desta etapa feita
+
+- **Resultado da medição (31/12/2026, 03:20, leitura no Supabase `fygxlswpkjtjpcefjfty`):**
+
+  | Pergunta | Resultado |
+  |---|---|
+  | Rascunhos esvaziados desde 27/12 19:38 UTC | **0** |
+  | Recuperáveis pela auditoria (`old_values` ainda com a montagem) | **0** |
+  | Linhas de auditoria de `mockup_drafts` | **272** |
+  | Tamanho da auditoria de `mockup_drafts` | **658 kB** |
+  | Rascunhos hoje / sem logo | **1 / 1** |
+
+  **Decisão de fluxo:** o primeiro número é **0**, então a etapa termina aqui, como o próprio escopo previa. **Nenhum trabalho foi perdido.** O banco é o de demonstração e tem só 1 rascunho, por isso não houve o que esvaziar.
+  **Auditoria:** 658 kB está 760 vezes abaixo do limite de 500 MB. **Não** se propõe trocar o conteúdo da logo por marcador — a migration não se justifica.
+  **Pendente:** a contagem diária de gravações nos 7 dias seguintes à correção da E006 (PR #497), que só o tempo resolve. O autosave já não grava quando nada mudou (guardas `ultimoSalvoRef` no editor do Studio e `podeGravar` no editor legado), então a tendência é cair.
 - **Evidência a anexar:** saída dos comandos ou consultas, com data · **Rollback:** não se aplica, só leitura · **Se travar:** registrar o bloqueio aqui e parar (regra 10).
 
 ### E008 — Salvar o rascunho só quando algo muda, sempre no mesmo registro
