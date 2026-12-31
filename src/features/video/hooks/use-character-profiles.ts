@@ -119,12 +119,13 @@ export function useCharacterProfiles() {
   });
 
   useEffect(() => {
-    if (!currentOrgId || !query.isSuccess || migrate.isPending || migrate.isSuccess) return;
+    // Falhou (sem permissão ou sem internet): tenta de novo só na próxima visita, sem laço.
+    if (!currentOrgId || !query.isSuccess || !migrate.isIdle) return;
     const legacy = readStored();
     if (legacy.length === 0) return;
     migrate.mutate(legacy);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentOrgId, query.isSuccess, migrate.isPending, migrate.isSuccess]);
+  }, [currentOrgId, query.isSuccess, migrate.isIdle]);
 
   const add = useMutation({
     mutationFn: async (character: CharacterProfile) => {

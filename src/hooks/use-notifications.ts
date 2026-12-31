@@ -136,6 +136,7 @@ export function useNotifications() {
   };
 
   const markReadMutation = useMutation({
+    meta: { avisarSemConexao: true },
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("notifications").update({ read: true }).eq("id", id);
       if (error) throw error;
@@ -144,6 +145,7 @@ export function useNotifications() {
   });
 
   const markAllReadMutation = useMutation({
+    meta: { avisarSemConexao: true },
     mutationFn: async () => {
       if (!user) return;
       const { error } = await supabase
@@ -157,6 +159,7 @@ export function useNotifications() {
   });
 
   const clearAllMutation = useMutation({
+    meta: { avisarSemConexao: true },
     mutationFn: async () => {
       if (!user) return;
       const { error } = await supabase.from("notifications").delete().eq("user_id", user.id);
