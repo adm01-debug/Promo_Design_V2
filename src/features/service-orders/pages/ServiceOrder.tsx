@@ -65,6 +65,7 @@ import { usePageTitle } from "@/hooks/use-page-title";
 import { maskPhone } from "@/lib/format";
 import { mensagemErro } from "@/lib/mensagem-erro";
 import { FormField } from "@/components/FormField";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PageTitle } from "../../../components/PageHeader";
 import PageContainer from "../../../components/PageContainer";
 
@@ -75,7 +76,13 @@ const ORDEM_CAMPOS = [
   ["quantity", "os-quantidade-pe-as"],
 ] as const;
 
-const ServiceOrder = () => {
+interface FormularioProps {
+  editId: string | null;
+  onAlterado: (alterado: boolean) => void;
+  onCriada: (id: string) => void;
+}
+
+const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
   const registrarSaida = useRegistrarSaida();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -85,7 +92,6 @@ const ServiceOrder = () => {
     useServiceOrders({ fetchAll: true });
   const { uploadFile } = useFileUpload();
   const [uploading, setUploading] = useState(false);
-  const editId = searchParams.get("edit");
   const existingOrder = editId ? getOrder(editId) : null;
   const numeroDaOs = existingOrder?.osNumber?.trim();
   usePageTitle(numeroDaOs ? `${numeroDaOs} · Promo Design` : "Ordem de Serviço");
@@ -99,6 +105,7 @@ const ServiceOrder = () => {
   const [salvando, setSalvando] = useState(false);
   // Diferente de `saved`: a OS nova já nasce com saved = false, o que não é alteração.
   const [alterado, setAlterado] = useState(false);
+  useEffect(() => onAlterado(alterado), [alterado, onAlterado]);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const { dialogo: dialogoSaida } = useUnsavedGuard({
     alterado,
@@ -463,6 +470,7 @@ const ServiceOrder = () => {
         // A OS acabou de ser criada com o que esta no formulario: marcar como carregada
         // impede o efeito de hidratacao de sobrescrever o que o usuario digitar em seguida.
         loadedRef.current = true;
+        onCriada(newOrder.id);
         navigate(`/mockup/service-order?edit=${newOrder.id}`, { replace: true });
         toast.success("Ordem de Serviço salva!");
         setSaved(true);
@@ -484,6 +492,7 @@ const ServiceOrder = () => {
     addOrder,
     navigate,
     mostrarErros,
+    onCriada,
   ]);
 
   // PDF recebe a URL resolvida (assinatura nova), nunca o caminho cru do Storage.
@@ -1052,6 +1061,54 @@ const ServiceOrder = () => {
         />
       </div>
       {dialogoSaida}
+    </>
+  );
+};
+
+/**
+ * Uma OS por formulário: trocar o `?edit=` monta outro. Reaproveitado, o formulário
+ * mantinha os dados da OS anterior e salvava por cima da nova.
+ */
+const ServiceOrder = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const pedida = searchParams.get("edit");
+  const [aberta, setAberta] = useState({ id: pedida, vez: 0 });
+  const [alterado, setAlterado] = useState(false);
+  // A OS que acabou de nascer neste formulário não é uma troca.
+  const [criada, setCriada] = useState<string | null>(null);
+
+  const mudou = pedida !== aberta.id;
+  const recemCriada = mudou && pedida !== null && pedida === criada;
+  if (recemCriada) setAberta({ id: pedida, vez: aberta.vez });
+  else if (mudou && !alterado) setAberta({ id: pedida, vez: aberta.vez + 1 });
+
+  return (
+    <>
+      <FormularioDaOs
+        key={aberta.vez}
+        editId={aberta.id}
+        onAlterado={setAlterado}
+        onCriada={setCriada}
+      />
+      {/* Busca rápida e notificação trocam de OS sem passar pela guarda de saída. */}
+      <ConfirmDialog
+        open={mudou && !recemCriada && alterado}
+        onOpenChange={(abrir) => {
+          if (abrir) return;
+          const volta = aberta.id ? `?edit=${aberta.id}` : "";
+          navigate(`/mockup/service-order${volta}`, { replace: true });
+        }}
+        title="Sair sem salvar esta ordem de serviço?"
+        description="O que você alterou será perdido."
+        confirmLabel="Descartar"
+        cancelLabel="Continuar editando"
+        variant="destructive"
+        onConfirm={() => {
+          setAlterado(false);
+          setAberta({ id: pedida, vez: aberta.vez + 1 });
+        }}
+      />
     </>
   );
 };
