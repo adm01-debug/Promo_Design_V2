@@ -140,7 +140,12 @@ export interface ResultadoDecisao {
  * `returns table(...)` e entrega tudo na mesma transação.
  */
 export async function registrarDecisao(
-  sb: { rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: { message: string } | null }> },
+  sb: {
+    rpc(
+      fn: string,
+      args: Record<string, unknown>,
+    ): PromiseLike<{ data: unknown; error: { message: string } | null }>;
+  },
   entrada: { token: string; status: "approved" | "rejected"; note?: string | null },
 ): Promise<ResultadoDecisao> {
   const { data, error } = await sb.rpc("decide_approval", {

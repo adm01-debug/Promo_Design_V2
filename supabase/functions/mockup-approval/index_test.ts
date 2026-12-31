@@ -323,7 +323,11 @@ Deno.test("eventoDaDecisao: leva id do design e e-mail do vendedor", () => {
 });
 
 Deno.test("payloadDaDecisao: contrato do Champions com a decisao embutida", () => {
-  const ev = eventoDaDecisao({ ...LINHA_DECIDIDA, status: "rejected", decision_note: "cor errada" });
+  const ev = eventoDaDecisao({
+    ...LINHA_DECIDIDA,
+    status: "rejected",
+    decision_note: "cor errada",
+  });
   const p = payloadDaDecisao(ev!);
   assertEquals(p.design_id, LINHA_DECIDIDA.design_id);
   assertEquals(p.owner_email, LINHA_DECIDIDA.seller_email);
