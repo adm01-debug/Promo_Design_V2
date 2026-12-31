@@ -16,7 +16,8 @@ create table if not exists auth.users (
   email varchar(255),
   created_at timestamptz default now()
 );
--- no supabase real vem do GoTrue; aqui basta devolver nulo
+-- stub do GoTrue: auth.uid() devolve nulo aqui (o ensaio nao usa RLS)
+-- (a funcao real is_member_of entra depois da tabela)
 create or replace function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
 
 do $$ begin
@@ -42,6 +43,16 @@ create table if not exists public.organization_members (
   primary key (organization_id, user_id)
 );
 alter table public.organization_members enable row level security;
+
+-- a producao tem a funcao e a policy real (20261231235000); o preparo antigo
+-- nao a montava e a migration quebrava com "function is_member_of does not exist"
+create or replace function public.is_member_of(_user_id uuid, _org_id uuid)
+returns boolean language sql stable security definer set search_path = 'public' as $function$
+  select exists (select 1 from public.organization_members
+    where user_id = _user_id and organization_id = _org_id and arquivado_em is null);
+$function$;
+grant execute on function public.is_member_of(uuid, uuid) to authenticated;
+
 
 create table if not exists public.organization_invites (
   id uuid primary key default gen_random_uuid(),
