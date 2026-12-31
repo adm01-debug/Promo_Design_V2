@@ -366,7 +366,8 @@ const ClientApprovalPage = () => {
                     <div className="relative h-full w-full overflow-hidden bg-white rounded-lg border border-border shadow">
                       <div
                         data-testid="quadro-do-editor"
-                        className="relative"
+                        // O branco fica aqui: o transform isola a mistura da arte, como no editor.
+                        className="relative bg-white"
                         style={{
                           width: EDITOR_CANVAS_SIZE,
                           height: EDITOR_CANVAS_SIZE,

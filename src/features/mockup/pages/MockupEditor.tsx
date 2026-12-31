@@ -216,6 +216,7 @@ const MockupEditor = () => {
           approvedViews?: string[];
           watermarkConfig?: typeof watermarkConfig;
           selectedClientId?: string | null;
+          canvas?: number;
         };
         if (state.placements) {
           setPlacements(state.placements);
@@ -232,7 +233,14 @@ const MockupEditor = () => {
         if (state.selectedClientId !== undefined) setSelectedClientId(state.selectedClientId);
 
         draftLoadedRef.current = true;
-        toast.success("Rascunho carregado", { position: "bottom-left", duration: 2000 });
+        // Sem `canvas`, a arte foi posicionada quando o quadro encolhia em tela menor.
+        if (state.logoPreview && !state.canvas) {
+          toast.warning("Confira a posição da arte antes de enviar para aprovação.", {
+            duration: 8000,
+          });
+        } else {
+          toast.success("Rascunho carregado", { position: "bottom-left", duration: 2000 });
+        }
       }
     }
     // Callbacks abaixo são omitidas propositalmente: são estáveis do hook e
@@ -549,6 +557,7 @@ const MockupEditor = () => {
             productSku,
             thumbnailUrl: fotoDoProduto,
             editorState: {
+              canvas: VIRTUAL_CANVAS_SIZE,
               placements,
               logoPreview,
               logoOpacity,
@@ -617,6 +626,7 @@ const MockupEditor = () => {
           productSku,
           thumbnailUrl: fotoDoProduto,
           editorState: {
+            canvas: VIRTUAL_CANVAS_SIZE,
             placements,
             logoPreview,
             logoOpacity,
