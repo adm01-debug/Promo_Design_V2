@@ -1,4 +1,6 @@
 import type { BrowserContext } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 /**
  * Deixa a tela abrir sem banco: sessao falsa no storage e resposta local para
@@ -6,7 +8,31 @@ import type { BrowserContext } from "@playwright/test";
  * Nenhuma requisicao chega ao projeto real; os dados sao inventados.
  */
 
-export const AUTH_KEY = "sb-fygxlswpkjtjpcefjfty-auth-token";
+/**
+ * Chave de storage do supabase-js: `sb-<primeiro rotulo do host>-auth-token`.
+ * Com VITE_SUPABASE_URL=https://fygxlswpkjtjpcefjfty.supabase.co e
+ * `sb-fygxlswpkjtjpcefjfty-auth-token`; com um Supabase local em
+ * 127.0.0.1:54421 e `sb-127-auth-token`. Errar a chave deixa o SDK sem sessao
+ * e todo teste autenticado cai em /auth.
+ */
+export function chaveDeSessao(): string {
+  const doEnv = (arquivo: string): string | undefined => {
+    try {
+      const texto = readFileSync(resolve(process.cwd(), arquivo), "utf8");
+      return /^VITE_SUPABASE_URL=(.+)$/m
+        .exec(texto)?.[1]
+        ?.trim()
+        .replace(/^["']|["']$/g, "");
+    } catch {
+      return undefined;
+    }
+  };
+  // O Vite carrega .env.local por cima de .env: mesma ordem aqui.
+  const url = doEnv(".env.local") ?? doEnv(".env") ?? "https://fygxlswpkjtjpcefjfty.supabase.co";
+  return `sb-${new URL(url).hostname.split(".")[0]}-auth-token`;
+}
+
+export const AUTH_KEY = chaveDeSessao();
 const USER_ID = "00000000-0000-4000-8000-000000000001";
 
 const NOMES_LONGOS = [
@@ -92,9 +118,14 @@ function json(corpo: unknown): { status: number; contentType: string; body: stri
 const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90"><rect width="120" height="90" fill="#334155"/><text x="60" y="50" font-size="12" fill="#e2e8f0" text-anchor="middle">exemplo</text></svg>`;
 
 /** Instala a sessao falsa e as respostas locais. Chame antes do `page.goto`. */
-export async function installSupabaseMock(context: BrowserContext): Promise<void> {
+export async function installSupabaseMock(
+  context: BrowserContext,
+  opcoes: { tema?: "dark" | "light" } = {},
+): Promise<void> {
   const sessao = {
-    access_token: "mock-access-token",
+    // JWT de verdade (assinatura falsa): o SDK e o mfa leem o payload.
+    access_token:
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwicm9sZSI6ImF1dGhlbnRpY2F0ZWQiLCJhYWwiOiJhYWwxIiwiZXhwIjoxOTgzODEyOTk2LCJpYXQiOjE3MDAwMDAwMDB9.5ptrQT4OJ2_N1dNnU2zk15sU6wp2hVf4SwdjFV23JZY",
     refresh_token: "mock-refresh-token",
     token_type: "bearer",
     expires_in: 3600,
@@ -117,8 +148,9 @@ export async function installSupabaseMock(context: BrowserContext): Promise<void
   };
 
   await context.addInitScript(
-    ([chave, valor]) => {
+    ([chave, valor, tema]) => {
       window.sessionStorage.setItem(chave, valor);
+      if (tema) window.localStorage.setItem("mockstudio-theme", tema);
       window.localStorage.setItem("promo.currentOrgId", "00000000-0000-4000-8000-0000000000ff");
       window.localStorage.setItem("promo-design-onboarded", "true");
       window.localStorage.setItem(
@@ -126,7 +158,7 @@ export async function installSupabaseMock(context: BrowserContext): Promise<void
         JSON.stringify({ version: 1, completedAt: new Date().toISOString() }),
       );
     },
-    [AUTH_KEY, JSON.stringify(sessao)],
+    [AUTH_KEY, JSON.stringify(sessao), opcoes.tema ?? ""],
   );
 
   const responder = async (url: string, metodo: string) => {
@@ -148,11 +180,16 @@ export async function installSupabaseMock(context: BrowserContext): Promise<void
     return null;
   };
 
-  await context.route(/^https:\/\/[^/]*\.supabase\.co\//, async (rota) => {
-    const resposta = await responder(rota.request().url(), rota.request().method());
-    if (!resposta) return rota.fulfill(json([]));
-    return rota.fulfill(resposta);
-  });
+  // A URL do projeto vem do .env.local: pode ser o projeto real ou um
+  // Supabase local (127.0.0.1:54421). O padrao cobre os dois.
+  await context.route(
+    /^(https:\/\/[^/]*\.supabase\.co|http:\/\/127\.0\.0\.1:\d+)\//,
+    async (rota) => {
+      const resposta = await responder(rota.request().url(), rota.request().method());
+      if (!resposta) return rota.fulfill(json([]));
+      return rota.fulfill(resposta);
+    },
+  );
 
   // Em modo dev as Edge Functions saem pelo proprio endereco do app.
   await context.route("**/functions/v1/**", async (rota) => {
