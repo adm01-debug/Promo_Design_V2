@@ -147,6 +147,51 @@ for (const largura of LARGURAS) {
   });
 }
 
+/**
+ * E010 — o recuo do conteudo nao pode depender do tema.
+ *
+ * --app-sidebar so existia no tema claro; no escuro (o padrao) o margin-left do
+ * main ficava sem valor e virava 0, e ~240 px de cada tela ficavam sob o menu.
+ */
+for (const tema of ["dark", "light"] as const) {
+  for (const largura of LARGURAS.filter((l) => !l.isMobile)) {
+    test.describe(`recuo do menu — ${tema} em ${largura.nome}px`, () => {
+      test.use({
+        viewport: { width: largura.width, height: largura.height },
+        isMobile: false,
+        hasTouch: false,
+      });
+
+      test("o conteudo comeca depois do menu aberto", async ({ context, page }) => {
+        await context.addInitScript((t) => {
+          window.localStorage.setItem("mockstudio-theme", t);
+        }, tema);
+        await installSupabaseMock(context);
+        await page.goto("/dashboard/analytics", { waitUntil: "domcontentloaded" });
+        await esperarTela(page, "/dashboard/analytics");
+
+        const medidas = await page.evaluate(() => {
+          const menu = document.querySelector('[data-sidebar="open"]');
+          const main = document.getElementById("main-content");
+          if (!menu || !main) return null;
+          return {
+            menuDireita: menu.getBoundingClientRect().right,
+            mainEsquerda: main.getBoundingClientRect().left,
+            recuo: getComputedStyle(main).marginLeft,
+          };
+        });
+
+        expect(medidas, "menu aberto e main visiveis").not.toBeNull();
+        expect(medidas!.recuo, "o recuo do conteudo tem valor").not.toBe("0px");
+        expect(
+          medidas!.mainEsquerda,
+          `main em ${medidas!.mainEsquerda}px x menu termina em ${medidas!.menuDireita}px`,
+        ).toBeGreaterThanOrEqual(medidas!.menuDireita);
+      });
+    });
+  }
+}
+
 test.describe("lista de rotas", () => {
   test("toda rota do App.tsx esta coberta", () => {
     const cobertas = new Set([
