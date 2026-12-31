@@ -109,6 +109,8 @@ const MockupEditor = () => {
   const [createdDraftId, setCreatedDraftId] = useState<string | null>(null);
   // Ultimo estado gravado: evita reenviar o mesmo conteudo a cada 2s.
   const ultimoSalvoRef = useRef<string | null>(null);
+  // Rascunho antigo: só ganha `canvas` quando a pessoa mexe na arte ou a envia.
+  const posicaoAConferirRef = useRef(false);
   const draftId = draftIdFromUrl ?? createdDraftId;
   const contextoDoUsuario = useCallback(() => {
     if (!user) throw new Error("Not authenticated");
@@ -235,6 +237,7 @@ const MockupEditor = () => {
         draftLoadedRef.current = true;
         // Sem `canvas`, a arte foi posicionada quando o quadro encolhia em tela menor.
         if (state.logoPreview && !state.canvas) {
+          posicaoAConferirRef.current = true;
           toast.warning("Confira a posição da arte antes de enviar para aprovação.", {
             duration: 8000,
           });
@@ -291,6 +294,7 @@ const MockupEditor = () => {
       const isHistoryChange = Object.keys(update).some((k) =>
         ["rotation", "flipH", "flipV", "scale"].includes(k),
       );
+      posicaoAConferirRef.current = false;
       updatePlacementCore(activeView, update, isHistoryChange);
     },
     [activeView, updatePlacementCore],
@@ -557,7 +561,7 @@ const MockupEditor = () => {
             productSku,
             thumbnailUrl: fotoDoProduto,
             editorState: {
-              canvas: VIRTUAL_CANVAS_SIZE,
+              canvas: posicaoAConferirRef.current ? undefined : VIRTUAL_CANVAS_SIZE,
               placements,
               logoPreview,
               logoOpacity,
@@ -617,6 +621,7 @@ const MockupEditor = () => {
     }
     if (isCreatingApproval) return;
     setIsCreatingApproval(true);
+    posicaoAConferirRef.current = false;
     try {
       const saved = await gravarRascunho(
         {
@@ -626,7 +631,7 @@ const MockupEditor = () => {
           productSku,
           thumbnailUrl: fotoDoProduto,
           editorState: {
-            canvas: VIRTUAL_CANVAS_SIZE,
+            canvas: posicaoAConferirRef.current ? undefined : VIRTUAL_CANVAS_SIZE,
             placements,
             logoPreview,
             logoOpacity,
