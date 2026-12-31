@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { MemoryRouter, useNavigate } from "react-router-dom";
 
 import ServiceOrder from "../ServiceOrder";
@@ -65,7 +65,12 @@ vi.mock("@/hooks/use-file-upload", () => ({
 /** Faz o papel da notificação: navega por código, sem link. */
 const Notificacao = () => {
   const navigate = useNavigate();
-  return <button onClick={() => navigate("/mockup/service-order?edit=b")}>avisoB</button>;
+  return (
+    <>
+      <button onClick={() => navigate("/mockup/service-order?edit=b")}>avisoB</button>
+      <button onClick={() => navigate(-1)}>voltar</button>
+    </>
+  );
 };
 
 const abrir = (endereco = "/mockup/service-order?edit=a") =>
@@ -130,5 +135,36 @@ describe("trocar de OS com outra aberta", () => {
       expect(updateOrder).toHaveBeenCalled();
     });
     expect(updateOrder.mock.calls[0]).toMatchObject(["n", { clientName: "Carla" }]);
+  });
+
+  it("voltar para a OS recém-criada mostra os dados dela, não os da outra", async () => {
+    abrir("/mockup/service-order");
+    fireEvent.change(contato(), { target: { value: "Carla" } });
+    salvar();
+    await waitFor(() => expect(addOrder).toHaveBeenCalled());
+    await waitFor(() => expect(screen.getByRole("button", { name: "salvarTopo" })).toBeTruthy());
+    avisar();
+    await waitFor(() => expect(contato().value).toBe("Bruno"));
+    fireEvent.click(screen.getByText("voltar"));
+    // "n" não está na lista simulada: a tela não pode continuar com o formulário de Bruno.
+    await waitFor(() =>
+      expect(screen.queryByRole("textbox", { name: /Nome do contato/ })).toBeNull(),
+    );
+  });
+
+  it("salvamento que termina depois da troca não tira a pessoa da outra OS", async () => {
+    let concluir: (v: { id: string }) => void = () => {};
+    addOrder.mockImplementationOnce(() => new Promise((r) => (concluir = r)));
+    abrir("/mockup/service-order");
+    fireEvent.change(contato(), { target: { value: "Carla" } });
+    salvar();
+    await waitFor(() => expect(addOrder).toHaveBeenCalled());
+    avisar();
+    fireEvent.click(await screen.findByRole("button", { name: "Descartar" }));
+    await waitFor(() => expect(contato().value).toBe("Bruno"));
+    await act(async () => concluir({ id: "n" }));
+    salvar();
+    await waitFor(() => expect(updateOrder).toHaveBeenCalled());
+    expect(updateOrder.mock.calls[0]).toMatchObject(["b", { clientName: "Bruno" }]);
   });
 });

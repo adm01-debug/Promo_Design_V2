@@ -106,10 +106,20 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
   // Diferente de `saved`: a OS nova já nasce com saved = false, o que não é alteração.
   const [alterado, setAlterado] = useState(false);
   useEffect(() => onAlterado(alterado), [alterado, onAlterado]);
+  // Salvamento que termina depois da troca de OS não pode mexer no endereço da outra.
+  const montado = useRef(true);
+  useEffect(() => {
+    montado.current = true;
+    return () => {
+      montado.current = false;
+    };
+  }, []);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const { dialogo: dialogoSaida } = useUnsavedGuard({
     alterado,
     titulo: "Sair sem salvar esta ordem de serviço?",
+    // Trocar só o `?edit=` é tratado por quem monta este formulário.
+    ignorarVoltarNaMesmaTela: true,
   });
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -466,6 +476,10 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
         const newOrder = await addOrder(
           formWithoutMeta as unknown as Parameters<typeof addOrder>[0],
         );
+        if (!montado.current) {
+          toast.success("Ordem de Serviço salva!");
+          return;
+        }
         setAbertaId(newOrder.id);
         // A OS acabou de ser criada com o que esta no formulario: marcar como carregada
         // impede o efeito de hidratacao de sobrescrever o que o usuario digitar em seguida.
@@ -1080,8 +1094,11 @@ const ServiceOrder = () => {
 
   const mudou = pedida !== aberta.id;
   const recemCriada = mudou && pedida !== null && pedida === criada;
-  if (recemCriada) setAberta({ id: pedida, vez: aberta.vez });
-  else if (mudou && !alterado) setAberta({ id: pedida, vez: aberta.vez + 1 });
+  if (recemCriada) {
+    // Vale uma vez: voltar depois para esta OS é uma troca como outra qualquer.
+    setCriada(null);
+    setAberta({ id: pedida, vez: aberta.vez });
+  } else if (mudou && !alterado) setAberta({ id: pedida, vez: aberta.vez + 1 });
 
   return (
     <>
