@@ -120,7 +120,7 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90"><re
 /** Instala a sessao falsa e as respostas locais. Chame antes do `page.goto`. */
 export async function installSupabaseMock(
   context: BrowserContext,
-  opcoes: { tema?: "dark" | "light" } = {},
+  opcoes: { tema?: "dark" | "light"; localStorage?: Record<string, string> } = {},
 ): Promise<void> {
   const sessao = {
     // JWT de verdade (assinatura falsa): o SDK e o mfa leem o payload.
@@ -148,8 +148,11 @@ export async function installSupabaseMock(
   };
 
   await context.addInitScript(
-    ([chave, valor, tema]) => {
+    ([chave, valor, tema, extra]) => {
       window.sessionStorage.setItem(chave, valor);
+      for (const [k, v] of Object.entries(JSON.parse(extra) as Record<string, string>)) {
+        window.localStorage.setItem(k, v);
+      }
       if (tema) window.localStorage.setItem("mockstudio-theme", tema);
       window.localStorage.setItem("promo.currentOrgId", "00000000-0000-4000-8000-0000000000ff");
       window.localStorage.setItem("promo-design-onboarded", "true");
@@ -158,7 +161,7 @@ export async function installSupabaseMock(
         JSON.stringify({ version: 1, completedAt: new Date().toISOString() }),
       );
     },
-    [AUTH_KEY, JSON.stringify(sessao), opcoes.tema ?? ""],
+    [AUTH_KEY, JSON.stringify(sessao), opcoes.tema ?? "", JSON.stringify(opcoes.localStorage ?? {})],
   );
 
   const responder = async (url: string, metodo: string) => {
