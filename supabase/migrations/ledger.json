@@ -1235,6 +1235,11 @@
       "sha256": "9104b9c0023c2510340031c11ce9906d8626f5a77624dadf92af69e95987ca9b"
     },
     {
+      "arquivo": "20270109100000_contas_de_papel_na_demo.sql",
+      "aplicada_em": null,
+      "sha256": "a9906cd5aeaa0d462aef80987fb235a3d51fb2dddd2379f879ef611cefc17738"
+    },
+    {
       "arquivo": "20270110100000_decisao_do_cliente_vai_ao_crm.sql",
       "aplicada_em": null,
       "sha256": "fb0e5828a04cb28cab1afff408f2e9a132a0bd3f246e31aed1f45042611f5139"
