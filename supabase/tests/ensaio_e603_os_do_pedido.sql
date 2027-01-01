@@ -371,7 +371,7 @@ begin
     raise exception '10: dados do os.fechada sem pedido_numero/cores: %', v_cor;
   end if;
 
-  raise notice 'ensaio E603: 13 verificacoes ok (2 O.S., idempotente, sem_tratador, cores em array, sem cor sem a chave, personalizacoes, prazo, ignorados, erro, sem_dono)';
+  raise notice 'ensaio E603: 13 verificacoes ok (2 O.S., idempotente, sem_tratador, cores em array, sem cor sem a chave, personalizacoes, prazo, ignorados, erro, sem_dono, ids do contrato)';
 
   -- Banco de ensaio nao guarda dado de ensaio.
   raise exception using errcode = 'P0001', message = '__rollback_ensaio__';
