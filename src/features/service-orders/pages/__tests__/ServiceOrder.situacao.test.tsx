@@ -129,17 +129,15 @@ const escolher = async (rotulo: string) => {
   const opcao = Array.from(lista.querySelectorAll<HTMLElement>('[role="option"]')).find(
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
-  // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
-  // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
-  // Dentro de um act(assincrono) o React drena a fila ate zerar; o fechamento do Radix agenda um
-  // setImmediate que nunca esvazia sozinho e cada caso gastava ~20s. Com act sincrono + espera da lista
-  // sumir, os updates do fechamento ainda sao processados dentro do mesmo turno.
+  // Sincrono de proposito: o Radix fecha a lista num efeito posterior ao Enter; dentro de um
+  // act(assincrono) o React fica re-enfileirando o flush do fechamento e cada caso gastava ~20s.
+  // Os avisos "not wrapped in act" sao esperados e o fechamento e esperado explicitamente abaixo.
   act(() => {
     opcao.focus();
     fireEvent.keyDown(opcao, { key: "Enter" });
   });
   await vi.waitFor(() => {
-    expect(document.querySelector("[role=listbox]")).toBeNull();
+    expect(document.querySelector('[role="listbox"]')).toBeNull();
   });
 };
 
