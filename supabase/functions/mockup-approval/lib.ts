@@ -209,6 +209,8 @@ export function payloadDaDecisao(ev: DecisaoParaPublicar): Record<string, unknow
     product_name: ev.productName,
     product_sku: ev.productSku,
     thumbnail_url: ev.thumbnailUrl,
+    // O CRM (Champions) le `seller_email`; `owner_email` fica para quem ja o lia.
+    seller_email: ev.sellerEmail,
     owner_email: ev.sellerEmail,
     updated_at: ev.decidedAt,
     approval: { status: ev.status, decided_at: ev.decidedAt, note: ev.note },
