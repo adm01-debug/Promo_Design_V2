@@ -113,7 +113,7 @@ export default function DamLibraryPage() {
 
   const availableTags = useMemo(() => {
     const set = new Set<string>();
-    displayedAssets.forEach((a) => a.tags.forEach((t) => set.add(t)));
+    displayedAssets.forEach((a) => (a.tags ?? []).forEach((t) => set.add(t)));
     return Array.from(set);
   }, [displayedAssets]);
 

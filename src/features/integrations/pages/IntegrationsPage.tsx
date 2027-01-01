@@ -31,7 +31,7 @@ const IntegrationsPage = () => {
       </header>
 
       <Tabs value={filtros.aba || "erp"} onValueChange={mudarAba} className="space-y-4">
-        <TabsList>
+        <TabsList className="h-auto max-w-full flex-wrap justify-start coarse:h-auto">
           <TabsTrigger value="erp">ERP (ordens de serviço)</TabsTrigger>
           <TabsTrigger value="sistemas">Champions, Supply e Fast Gravações</TabsTrigger>
         </TabsList>
