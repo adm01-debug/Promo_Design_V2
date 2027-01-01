@@ -1,6 +1,5 @@
 import { describe, expect, it, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -125,11 +124,6 @@ const escolher = async (rotulo: string) => {
   const opcao = Array.from(lista.querySelectorAll<HTMLElement>('[role="option"]')).find(
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
-  console.log("DBG opcao", opcao.outerHTML.slice(0,120));
-  const before = Date.now();
-  const u = userEvent.setup();
-  await u.click(opcao);
-  console.log("DBG clicked after", Date.now()-before, "ms");
   // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
   await act(async () => {
     opcao.focus();
