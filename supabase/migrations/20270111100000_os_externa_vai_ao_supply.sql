@@ -65,7 +65,7 @@ set search_path = ''
 as $function$
   select coalesce(array_agg(f.codigo order by f.ordem), '{}'::text[])
     from (
-      select c.ord, c.codigo
+      select c.ord as ordem, c.codigo
         from (values
           (1, 'arquivo_final'),
           (2, 'mockup'),
@@ -138,8 +138,8 @@ as $function$
       'tecnica', _os.technique,
       'area', jsonb_strip_nulls(jsonb_build_object(
         'nome', nullif(_os.area_name, ''),
-        'largura_cm', nullif(_os.area_width, ''),
-        'altura_cm', nullif(_os.area_height, ''),
+        'largura_cm', _os.area_width,
+        'altura_cm', _os.area_height,
         'forma', nullif(_os.area_shape, '')
       )),
       'prazo_entrega', _os.delivery_date,
