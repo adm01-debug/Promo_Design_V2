@@ -22,6 +22,10 @@ function banco() {
     thumbnail_path: null,
     description: null,
     tags: [],
+    dominant_colors: [],
+    ocr_text: null,
+    ocr_status: "done",
+    is_favorite: false,
     is_archived: false,
     created_at: "2027-01-01T12:00:00.000Z",
     updated_at: "2027-01-01T12:00:00.000Z",
@@ -152,10 +156,11 @@ test("E413 em tela: filtros, favoritos, rascunho sem duplicar e busca com virgul
   test.setTimeout(180_000);
   const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-setuid-sandbox"] });
   const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, locale: "pt-BR" });
-  await context.addInitScript(() => {
+  await context.addInitScript(([USER]) => {
     const TTL = 3600 * 1000;
     const exp = Math.floor((Date.now() + TTL) / 1000);
-    const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString("base64url");
+    const b64 = (o: unknown) =>
+      btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
     const token = [b64({ alg: "HS256", typ: "JWT" }), b64({ sub: USER, aud: "authenticated", role: "authenticated", exp, aal: "aal1" }), "c2ln"].join(".");
     const sessao = {
       access_token: token,
@@ -171,20 +176,22 @@ test("E413 em tela: filtros, favoritos, rascunho sem duplicar e busca com virgul
         updated_at: new Date().toISOString(), factors: [],
       },
     };
-    window.localStorage.setItem(`sb-${new URL("https://fygxlswpkjtjpcefjfty.supabase.co").hostname.split(".")[0]}-auth-token`, JSON.stringify(sessao));
+    window.localStorage.setItem("sb-fygxlswpkjtjpcefjfty-auth-token", JSON.stringify(sessao));
+    window.localStorage.setItem("promo-design-remember-device", "true");
     window.localStorage.setItem("promo.currentOrgId", "00000000-0000-4000-8000-0000000000ff");
     window.localStorage.setItem("promo-design-onboarded", "true");
     window.localStorage.setItem("promo-tour-completed", JSON.stringify({ version: 1, completedAt: new Date().toISOString() }));
-  });
+  }, [USER]);
   const b = banco();
   await ligarBanco(context, b);
   const page = await context.newPage();
   const erros: string[] = [];
-  page.on("pageerror", (e) => erros.push(String(e).slice(0, 200)));
+  page.on("pageerror", (e) => { erros.push(String(e).slice(0, 300)); console.log("PAGEERROR", String(e).slice(0, 300)); });
+  page.on("console", (m) => { if (m.type() === "error") console.log("CONSOLE", m.text().slice(0, 300)); });
   try {
     // ---------- Altos 3 e 4: filtros do DAM ----------
     await page.goto(`${BASE}/dam?size=gt20mb&client=none`, { waitUntil: "domcontentloaded" });
-    await expect(page.getByPlaceholder(/Buscar por nome/)).toBeVisible({ timeout: 60000 });
+    await expect(page.getByPlaceholder(/Buscar por nome ou/)).toBeVisible({ timeout: 60000 });
     await expect(page.getByText("Caneca azul").first()).toBeVisible({ timeout: 20000 });
     const pedidosAssets = b.pedidos.filter((p) => p.url.includes("/rest/v1/assets?"));
     const ultimo = pedidosAssets.at(-1)?.url ?? "";
