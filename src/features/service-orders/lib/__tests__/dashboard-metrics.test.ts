@@ -242,4 +242,40 @@ describe("isOverdue", () => {
     expect(m.overdue.length).toBe(orders.filter((o) => isOverdue(o, REF)).length);
     expect(m.overdue.length).toBe(2);
   });
+
+  it("does not mark an order already delivered as overdue (D11 = A)", () => {
+    expect(isOverdue(makeOrder({ status: "entregue", deliveryDate: "2025-06-10" }), REF)).toBe(
+      false,
+    );
+    const m = computeDashboardMetrics(
+      [makeOrder({ status: "entregue", deliveryDate: "2025-06-10" })],
+      REF,
+    );
+    expect(m.overdue).toEqual([]);
+  });
+
+  it("does not mark an order due today as overdue, at any hour of the day", () => {
+    const dueToday = makeOrder({ status: "aberta", deliveryDate: "2025-06-15" });
+    const startOfDay = new Date(2025, 5, 15, 0, 1, 0);
+    const endOfDay = new Date(2025, 5, 15, 23, 59, 0);
+    expect(isOverdue(dueToday, startOfDay)).toBe(false);
+    expect(isOverdue(dueToday, endOfDay)).toBe(false);
+  });
+
+  it("marks an order due yesterday as overdue right after midnight", () => {
+    const dueYesterday = makeOrder({ status: "aberta", deliveryDate: "2025-06-14" });
+    expect(isOverdue(dueYesterday, new Date(2025, 5, 15, 0, 1, 0))).toBe(true);
+  });
+});
+
+describe("computeDashboardMetrics ? deliveries this month in local time (America/Sao_Paulo)", () => {
+  it("counts a delivery due on the 1st of the month in the reference month", () => {
+    const firstDay = new Date(2025, 6, 1, 0, 30, 0); // July 1st, 00:30 local
+    const orders = [
+      makeOrder({ id: "first-day", deliveryDate: "2025-07-01" }),
+      makeOrder({ id: "last-of-june", deliveryDate: "2025-06-30" }),
+    ];
+    const m = computeDashboardMetrics(orders, firstDay);
+    expect(m.deliveriesThisMonth.map((o) => o.id)).toEqual(["first-day"]);
+  });
 });

@@ -118,6 +118,7 @@ Responda pelo número, por exemplo "D01 A, D02 B". Sem resposta, vale a última 
 - **Recomendação:** A.
 - **Etapas bloqueadas:** E057 (outras 4 dependem delas)
 - **Se não houver resposta:** corrige-se só a ordem que vence hoje, que não é atraso em nenhuma das opções.
+- **Decidido em 31/12/2026 (recomendação, sem outra resposta do dono):** A — a ordem Entregue não conta como atrasada; e a que vence hoje só passa a contar amanhã (dia local). Entregue em E057.
 
 ### D12 — Trocar a situação dentro da ordem deve gravar na hora?
 
