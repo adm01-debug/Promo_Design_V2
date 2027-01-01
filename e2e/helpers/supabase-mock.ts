@@ -83,12 +83,29 @@ const TABELAS: Record<string, Record<string, unknown>> = {
     mime_type: "image/png",
     file_size: 2048,
     storage_path: "org/logo-principal.png",
+    tags: ["exemplo", "marca"],
+    dominant_colors: ["#334155"],
+    ocr_text: null,
+    metadata: {},
+    width: 120,
+    height: 90,
+    version: 1,
+    client_id: null,
+    parent_asset_id: null,
+    is_archived: false,
+    created_by: USER_ID,
     created_at: new Date(2025, 0, 2).toISOString(),
     updated_at: new Date(2025, 0, 2).toISOString(),
   },
   products: { id: "00000000-0000-4000-8000-0000000000a1", name: "Produto de exemplo" },
   clients: { id: "00000000-0000-4000-8000-0000000000b1", name: "Cliente de exemplo" },
-  service_orders: { id: "00000000-0000-4000-8000-0000000000c1", code: "OS-0001" },
+  service_orders: {
+    id: "00000000-0000-4000-8000-0000000000c1",
+    os_number: "OS-0001",
+    code: "OS-0001",
+    client_name: "Cliente de exemplo",
+  },
+  os_webhook_queue: { event_id: "00000000-0000-4000-8000-0000000000e1", event: "os.created", attempts: 0, last_error: null, delivered_at: null },
   organizations: { id: USER_ID, name: "Organizacao de exemplo" },
 };
 
@@ -103,6 +120,15 @@ function linhas(tabela: string): Record<string, unknown>[] {
     status: "aberta",
     created_at: new Date(2026, 0, i + 1).toISOString(),
     updated_at: new Date(2026, 0, i + 1).toISOString(),
+    // campos que o app le como nao-nulos (fila de webhooks da OS)
+    ...(tabela === "os_webhook_queue"
+      ? {
+          event_id: `00000000-0000-4000-8000-${String(i).padStart(12, "0")}e1`,
+          os_id: "00000000-0000-4000-8000-0000000000c1",
+          status: i % 2 === 0 ? "pending" : "delivered",
+          next_attempt_at: new Date(2026, 0, i + 2).toISOString(),
+        }
+      : {}),
   }));
 }
 
