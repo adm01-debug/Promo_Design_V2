@@ -106,12 +106,6 @@ const acharSeletor = () =>
 const listaAberta = () => document.querySelector<HTMLElement>('[role="listbox"]')!;
 
 // O Radix le `event.pointerType`; o jsdom nao define PointerEvent, entao o wrapper o cria para nos.
-const __origAct = act;
-const __act = (async (cb) => {
-  const t = performance.now(); let n = 0; const iv = setInterval(() => { n++; }, 50);
-  try { const r = await __origAct(async () => { await cb(); }); return r; } finally { clearInterval(iv); console.error("ACT ms=" + Math.round(performance.now() - t) + " ticks=" + n); }
-}) as typeof act;
-
 const pointer = (type: string) => {
   const Ctor =
     (window as unknown as { PointerEvent?: typeof MouseEvent }).PointerEvent ?? MouseEvent;
@@ -136,10 +130,15 @@ const escolher = async (rotulo: string) => {
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
   // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
-  await __act(async () => {
+  const __t = performance.now();
+  act(() => {
     opcao.focus();
     fireEvent.keyDown(opcao, { key: "Enter" });
   });
+  console.error("SYNC ms=" + Math.round(performance.now() - __t));
+  const __t2 = performance.now();
+  await vi.waitFor(() => { expect(opcao.isConnected).toBe(false); }, { timeout: 30000 });
+  console.error("DRENO ms=" + Math.round(performance.now() - __t2));
 };
 
 const seletor = () => acharSeletor()!;
