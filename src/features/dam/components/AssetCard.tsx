@@ -119,18 +119,18 @@ export function AssetCard({
             {asset.ocr_text}
           </p>
         )}
-        {asset.tags.length > 0 && (
+        {(asset.tags ?? []).length > 0 && (
           <div className="flex flex-wrap gap-1">
-            {asset.tags.slice(0, 3).map((t) => (
+            {(asset.tags ?? []).slice(0, 3).map((t) => (
               <Badge key={t} variant="outline" className="px-2 .5">
                 {t}
               </Badge>
             ))}
           </div>
         )}
-        {asset.dominant_colors.length > 0 && (
+        {(asset.dominant_colors ?? []).length > 0 && (
           <div className="flex gap-1">
-            {asset.dominant_colors.slice(0, 4).map((c, i) => (
+            {(asset.dominant_colors ?? []).slice(0, 4).map((c, i) => (
               <div
                 key={i}
                 className="w-4 h-4 rounded border border-border"

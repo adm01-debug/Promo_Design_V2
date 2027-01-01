@@ -14,6 +14,7 @@ const inSpy = vi.fn();
 const containsSpy = vi.fn();
 const overlapsSpy = vi.fn();
 const orSpy = vi.fn();
+const isSpy = vi.fn();
 const orderSpy = vi.fn();
 const rangeSpy = vi.fn();
 const fromSpy = vi.fn();
@@ -44,6 +45,10 @@ function makeBuilder() {
   };
   builder.or = (...args: unknown[]) => {
     orSpy(...args);
+    return chain();
+  };
+  builder.is = (...args: unknown[]) => {
+    isSpy(...args);
     return chain();
   };
   builder.range = (...args: unknown[]) => {
@@ -95,6 +100,28 @@ beforeEach(() => {
   vi.clearAllMocks();
   terminalResult = { data: [], error: null, count: 0 };
   rpcResult = { data: [], error: null };
+});
+
+describe("useAssets - busca com virgula", () => {
+  it("a virgula do termo chega escapada ao filtro or()", async () => {
+    terminalResult = { data: [], error: null, count: 0 };
+    const { result } = renderUseAssets({ search: "Caneca, azul, preta", sortBy: "name" });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    const [filtro] = (orSpy.mock.calls[0] ?? [""]) as [string];
+    expect(filtro).toContain("Caneca");
+    expect(filtro).toContain("azul");
+    expect(filtro).toContain("preta");
+    const termos = filtro.split(",");
+    expect(termos).toHaveLength(2);
+    expect(termos.every((x) => x.includes("Caneca") && x.includes("preta"))).toBe(true);
+  });
+
+  it("termo so de virgulas vira busca vazia, sem filtro quebrado", async () => {
+    terminalResult = { data: [], error: null, count: 0 };
+    const { result } = renderUseAssets({ search: ",,", sortBy: "name" });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(orSpy).not.toHaveBeenCalled();
+  });
 });
 
 describe("useAssets — tagsMode", () => {
@@ -200,6 +227,14 @@ describe("useAssets — relevance sorting", () => {
     expect(fromSpy).toHaveBeenCalledWith("assets");
     const [col] = (orderSpy.mock.calls[0] ?? []) as [string, unknown];
     expect(col).toBe("created_at");
+  });
+
+  it("manda 'sem cliente' como client_id is null no ramo do builder (clientId null da tela)", async () => {
+    const { result } = renderUseAssets({ clientId: null });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(rpcSpy).not.toHaveBeenCalled();
+    expect(isSpy).toHaveBeenCalledWith("client_id", null);
+    expect(eqSpy).not.toHaveBeenCalledWith("client_id", null);
   });
 });
 

@@ -415,21 +415,26 @@ export default function BrandGuidelinesPage() {
     }
     setPrimary(cleanPrimary);
     setSecondary(cleanSecondary);
-    await upsert.mutateAsync({
-      primary_colors: cleanPrimary,
-      secondary_colors: cleanSecondary,
-      fonts,
-      do_rules: doRules
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      dont_rules: dontRules
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      logo_asset_id: logoId,
-      notes: notes || null,
-    });
+    try {
+      await upsert.mutateAsync({
+        primary_colors: cleanPrimary,
+        secondary_colors: cleanSecondary,
+        fonts,
+        do_rules: doRules
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        dont_rules: dontRules
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        logo_asset_id: logoId,
+        notes: notes || null,
+      });
+    } catch (err) {
+      toast.error(mensagemErro(err, "salvar as diretrizes"));
+      return;
+    }
     toast.success("Brand guidelines salvas");
   };
 

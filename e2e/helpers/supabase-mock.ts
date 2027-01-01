@@ -83,12 +83,35 @@ const TABELAS: Record<string, Record<string, unknown>> = {
     mime_type: "image/png",
     file_size: 2048,
     storage_path: "org/logo-principal.png",
+    tags: ["exemplo", "marca"],
+    dominant_colors: ["#334155"],
+    ocr_text: null,
+    metadata: {},
+    width: 120,
+    height: 90,
+    version: 1,
+    client_id: null,
+    parent_asset_id: null,
+    is_archived: false,
+    created_by: USER_ID,
     created_at: new Date(2025, 0, 2).toISOString(),
     updated_at: new Date(2025, 0, 2).toISOString(),
   },
   products: { id: "00000000-0000-4000-8000-0000000000a1", name: "Produto de exemplo" },
   clients: { id: "00000000-0000-4000-8000-0000000000b1", name: "Cliente de exemplo" },
-  service_orders: { id: "00000000-0000-4000-8000-0000000000c1", code: "OS-0001" },
+  service_orders: {
+    id: "00000000-0000-4000-8000-0000000000c1",
+    os_number: "OS-0001",
+    code: "OS-0001",
+    client_name: "Cliente de exemplo",
+  },
+  os_webhook_queue: {
+    event_id: "00000000-0000-4000-8000-0000000000e1",
+    event: "os.created",
+    attempts: 0,
+    last_error: null,
+    delivered_at: null,
+  },
   organizations: { id: USER_ID, name: "Organizacao de exemplo" },
 };
 
@@ -103,6 +126,15 @@ function linhas(tabela: string): Record<string, unknown>[] {
     status: "aberta",
     created_at: new Date(2026, 0, i + 1).toISOString(),
     updated_at: new Date(2026, 0, i + 1).toISOString(),
+    // campos que o app le como nao-nulos (fila de webhooks da OS)
+    ...(tabela === "os_webhook_queue"
+      ? {
+          event_id: `00000000-0000-4000-8000-${String(i).padStart(12, "0")}e1`,
+          os_id: "00000000-0000-4000-8000-0000000000c1",
+          status: i % 2 === 0 ? "pending" : "delivered",
+          next_attempt_at: new Date(2026, 0, i + 2).toISOString(),
+        }
+      : {}),
   }));
 }
 
@@ -191,20 +223,24 @@ export async function installSupabaseMock(
       return rota.continue();
     }
     // 127.0.0.1 e "local" para o app, mas pode ser o Supabase local
-    // (.env.local): esse ja foi tratado acima e nao deve cair no continue.
-    const portaDoApp =
-      url.startsWith("http://localhost:8080") || url.startsWith("http://127.0.0.1:8080");
-    const local = host.startsWith("localhost") || portaDoApp;
+    // (.env.local): a rota do Supabase (registrada depois, tem prioridade)
+    // atende esse; aqui o resto de 127.0.0.1 segue para o dev server.
+    const local = host.startsWith("localhost") || new URL(url).hostname === "127.0.0.1";
     const fonte = /fonts\.(googleapis|gstatic)\.com$/.test(host);
     if (local || fonte) return rota.continue();
     return rota.abort();
   });
   // A URL do projeto vem do .env.local: pode ser o projeto real ou um
-  // Supabase local (127.0.0.1:54421). O padrao cobre os dois.
+  // Supabase local (127.0.0.1:54421). O padrao cobre os dois. Num host
+  // 127.0.0.1 o path decide: so os caminhos da API sao do Supabase; o
+  // documento e os modulos do app (qualquer que seja a porta) seguem para o
+  // dev server, senao a tela vira o JSON "[]" da resposta do mock.
+  const CAMINHOS_SUPABASE = /^\/(rest|auth|storage|realtime|functions)\/v1\//;
   const ehSupabase = (url: string): boolean => {
     try {
-      const { hostname } = new URL(url);
-      return hostname.endsWith(".supabase.co") || hostname === "127.0.0.1";
+      const { hostname, pathname } = new URL(url);
+      if (hostname.endsWith(".supabase.co")) return true;
+      return hostname === "127.0.0.1" && CAMINHOS_SUPABASE.test(pathname);
     } catch {
       return false;
     }

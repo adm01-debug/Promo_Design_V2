@@ -125,7 +125,8 @@ export async function gravarRascunho(
         name: draft.name,
         product_name: draft.productName ?? null,
         product_sku: draft.productSku ?? null,
-        thumbnail_url: draft.thumbnailUrl ?? null,
+        // Quem não informa a foto não apaga a que já está gravada.
+        ...(draft.thumbnailUrl !== undefined && { thumbnail_url: draft.thumbnailUrl }),
         editor_state: mergedState as Json,
       })
       .eq("id", draft.id)

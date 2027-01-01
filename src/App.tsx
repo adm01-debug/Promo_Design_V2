@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import { MotionConfig } from "framer-motion";
 import { AuthProvider } from "./contexts/AuthContext";
 import { OrganizationProvider } from "./contexts/OrganizationContext";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { criarQueryClient } from "@/lib/query-client";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -85,10 +86,7 @@ const ClientApprovalPage = lazyWithRetry(
   () => import("./features/mockup/pages/ClientApprovalPage"),
 );
 
-// "always": sem internet a consulta falha e a tela mostra o erro, em vez de ficar parada e parecer vazia.
-const queryClient = new QueryClient({
-  defaultOptions: { queries: { networkMode: "always", refetchOnReconnect: true } },
-});
+const queryClient = criarQueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

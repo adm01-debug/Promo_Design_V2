@@ -101,6 +101,7 @@ export function useOrganizationInvites(organizationId: string | null) {
   });
 
   const deleteInvite = useMutation({
+    meta: { avisarSemConexao: true },
     mutationFn: async (inviteId: string) => {
       const requestId = crypto.randomUUID();
       const { error } = await supabase.from("organization_invites").delete().eq("id", inviteId);

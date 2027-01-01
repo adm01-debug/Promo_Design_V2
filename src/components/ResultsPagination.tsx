@@ -128,8 +128,8 @@ export function ResultsPagination({
         </div>
       )}
       {totalPages > 1 && (
-        <Pagination className="mx-0 w-auto justify-end">
-          <PaginationContent>
+        <Pagination className="mx-0 w-auto max-w-full justify-end">
+          <PaginationContent className="flex-wrap justify-end">
             <PaginationItem>
               <PaginationPrevious
                 disabled={isFirst}

@@ -94,7 +94,7 @@ export function AssetUploadDialog({
 
   const tagSuggestions = useMemo(() => {
     const set = new Set<string>();
-    assets.forEach((a) => a.tags.forEach((t) => set.add(t)));
+    assets.forEach((a) => (a.tags ?? []).forEach((t) => set.add(t)));
     return Array.from(set).sort();
   }, [assets]);
 
