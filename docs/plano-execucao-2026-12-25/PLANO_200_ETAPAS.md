@@ -124,7 +124,7 @@ Responda pelo número, por exemplo "D01 A, D02 B". Sem resposta, vale a última 
 
 - **Itens afetados:** FE-03, DS-O66
 - **Opções:** (A) Sim, como já acontece na lista, com aviso de sucesso ou erro. (B) Não: espera o Salvar, com o aviso Alterações não salvas.
-- **Recomendação:** A.
+- **Decisão:** A (aplicada na E058: grava na hora, com aviso; cancelar pede confirmação).
 - **Etapas bloqueadas:** E058 (outras 4 dependem delas)
 - **Se não houver resposta:** fica o Salvar, com o aviso escrito (opção B, que não muda a regra).
 

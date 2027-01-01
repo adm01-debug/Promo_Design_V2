@@ -8,7 +8,12 @@ import {
   isInlineArt,
 } from "@/hooks/use-file-upload";
 import { motion } from "framer-motion";
-import { useServiceOrders, type OsStatus, type ValidationErrors } from "@/features/service-orders";
+import {
+  STATUS_CONFIG,
+  useServiceOrders,
+  type OsStatus,
+  type ValidationErrors,
+} from "@/features/service-orders";
 import { ProductPicker } from "@/features/catalog";
 import {
   FileText,
@@ -24,6 +29,16 @@ import {
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -88,7 +103,7 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { addOrder, getOrder, updateOrder, isLoading, isError, isFetching, refetch } =
+  const { addOrder, getOrder, updateOrder, updateStatus, isLoading, isError, isFetching, refetch } =
     useServiceOrders({ fetchAll: true });
   const { uploadFile } = useFileUpload();
   const [uploading, setUploading] = useState(false);
@@ -183,6 +198,7 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
         execucao: existingOrder.execucao ?? "",
       });
       setCurrentStatus(existingOrder.status);
+      setSavedState({ situacao: existingOrder.status });
       setSaved(true);
     }
   }, [existingOrder]);
@@ -304,6 +320,13 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
   });
 
   const [currentStatus, setCurrentStatus] = useState<OsStatus>(existingOrder?.status || "aberta");
+  /** Situação gravada no banco (base do seletor e do desfazer), atualizada junto com o estado do formulário. */
+  const [savedState, setSavedState] = useState(() => ({
+    situacao: existingOrder?.status || ("aberta" as OsStatus),
+  }));
+  const situacaoGravada = savedState.situacao;
+  /** Situação que está no banco: base do último passo válido e do desfazer. */
+  const [cancelandoStatus, setCancelandoStatus] = useState(false);
 
   // A assinatura do Storage expira em 1h: renova ao abrir a OS e ao trocar de arte.
   useEffect(() => {
@@ -454,6 +477,28 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
     return { ...base, execucao: base.execucao || undefined };
   }, [form, artPreviewUrl]);
 
+  /** E058/D12=A: trocar a situação grava na hora. Cancelar pede confirmação; falha volta o seletor. */
+  const handleChangeStatus = async (novo: OsStatus) => {
+    if (!editId || novo === situacaoGravada) return;
+    try {
+      await updateStatus(editId, novo);
+      setSavedState({ situacao: novo });
+      setCurrentStatus(novo);
+      toast.success(`Situação atualizada para "${STATUS_CONFIG[novo].label}"`);
+    } catch (err) {
+      setCurrentStatus(situacaoGravada);
+      toast.error(mensagemErro(err, "mudar a situação"));
+    }
+  };
+
+  const pedirTrocaDeSituacao = (novo: OsStatus) => {
+    if (novo === "cancelada") {
+      setCancelandoStatus(true);
+      return;
+    }
+    void handleChangeStatus(novo);
+  };
+
   const handleSave = useCallback(async () => {
     if (salvando) return;
     const validationErrors = validateForm(form);
@@ -464,9 +509,9 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
     setSalvando(true);
     try {
       if (editId) {
+        // E058: a situação é gravada no próprio seletor; o Salvar cuida do resto do formulário.
         await updateOrder(editId, {
           ...(formParaSalvar() as unknown as Partial<StoredServiceOrder>),
-          status: currentStatus,
         });
         toast.success("Ordem de Serviço atualizada!");
         setSaved(true);
@@ -507,7 +552,6 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
     form,
     formParaSalvar,
     editId,
-    currentStatus,
     updateOrder,
     addOrder,
     navigate,
@@ -667,12 +711,9 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
           clientName={form.clientName}
           productName={form.productName}
           currentStatus={currentStatus}
-          setCurrentStatus={(novo) => {
-            setCurrentStatus(novo);
-            setAlterado(true);
-          }}
+          savedStatus={situacaoGravada}
+          onChangeStatus={pedirTrocaDeSituacao}
           saved={saved}
-          setSaved={setSaved}
           onSave={handleSave}
           onPreviewPdf={handlePreviewPdf}
           onPrint={handlePrint}
@@ -1002,7 +1043,7 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-border">
                 <FormField
                   id="os-execu-o"
-                  label="Execu\u00e7\u00e3o"
+                  label="Execução"
                   hint="Define quem produz: o Fast grava ou a compra vai para o Supply."
                 >
                   <Select
@@ -1012,10 +1053,10 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
                     }
                   >
                     <SelectTrigger id="os-execu-o">
-                      <SelectValue placeholder="N\u00e3o informada" />
+                      <SelectValue placeholder="Não informada" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="nao-informada">N\u00e3o informada</SelectItem>
+                      <SelectItem value="nao-informada">Não informada</SelectItem>
                       <SelectItem value="interna">{EXECUCAO_LABELS.interna}</SelectItem>
                       <SelectItem value="externa">{EXECUCAO_LABELS.externa}</SelectItem>
                     </SelectContent>
@@ -1081,6 +1122,28 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
         />
       </div>
       {dialogoSaida}
+      <AlertDialog open={cancelandoStatus} onOpenChange={setCancelandoStatus}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancelar a OS {form.osNumber}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A ordem sai da produção. Você ainda poderá consultá-la na lista.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() => {
+                setCancelandoStatus(false);
+                void handleChangeStatus("cancelada");
+              }}
+            >
+              Cancelar OS
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 };
