@@ -117,6 +117,8 @@ const opcoes = async () => {
   );
 };
 
+const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 const escolher = async (rotulo: string) => {
   const combo = acharSeletor()!;
   abrirSeletor(combo);
@@ -124,17 +126,24 @@ const escolher = async (rotulo: string) => {
   const opcao = Array.from(lista.querySelectorAll<HTMLElement>('[role="option"]')).find(
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
-  // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
-  await act(async () => {
-    opcao.focus();
-    fireEvent.keyDown(opcao, { key: "Enter" });
-  });
+  // Mouse de verdade: o Radix confirma a opcao no pointerup e so fecha o menu no click.
+  // A troca de situacao e assincrona (vai ao banco); espera o menu fechar antes de seguir.
+  fireEvent(opcao, pointer("pointerup"));
+  fireEvent.click(opcao);
+  await esperar(0);
+  for (let i = 0; i < 60 && document.querySelector('[role="listbox"]'); i++) await esperar(25);
 };
-
 const seletor = () => acharSeletor()!;
 
 describe("trocar a situacao dentro da OS", () => {
   beforeAll(() => {
+    // O floating-ui consulta `:modal` a cada posicionamento; no jsdom 20 isso custa ~300 ms por
+    // chamada (procura no documento todo) e estoura o timeout. No navegador e nativo; aqui, false.
+    const matches = Element.prototype.matches;
+    Element.prototype.matches = function (this: Element, sel: string) {
+      if (sel.trim() === ":modal") return false;
+      return matches.call(this, sel);
+    };
     // O Radix rola a opcao ativa para a vista e usa captura de ponteiro; o jsdom nao tem isso.
     Element.prototype.scrollIntoView = Element.prototype.scrollIntoView ?? (() => {});
     Element.prototype.hasPointerCapture = Element.prototype.hasPointerCapture ?? (() => false);
