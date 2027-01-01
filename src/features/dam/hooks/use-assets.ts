@@ -80,11 +80,9 @@ function sanitizeSearchTerm(term: string): string {
   return term.replace(/[%,()]/g, " ").trim();
 }
 
-/**
- * Opcao "Sem cliente" da UI: assets cujo `client_id` esta vazio.
- * `useDamLibraryResults` ja converte "none" em `null`, entao o nulo tambem e "sem cliente".
- */
+/** Opcao "Sem cliente" da UI: assets cujo `client_id` esta vazio. */
 function onlyWithoutClient(clientId: string | null | undefined): boolean {
+  // A tela traduz "Sem cliente" para null antes de chamar o hook (use-dam-library-results).
   return clientId === "none" || clientId === null;
 }
 

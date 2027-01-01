@@ -46,23 +46,3 @@ O teste novo (`src/features/dam/hooks/__tests__/use-assets.test.ts`, casos da
 busca com virgula) foi comprovado: com `sanitizeSearchTerm` removido, o caso
 `Caneca, azul, preta` falha com 5 condicoes em vez de 2; o codigo foi restaurado
 em seguida.
-
-## Medicao em tela de 2027-01-02 (main b2e869465, PR #529)
-
-Roteiro executado por `e2e/prova-e413-tela.spec.ts`: Chromium de verdade contra o app
-local (`vite`, porta 5198) e um banco descartavel em memoria que responde como o
-PostgREST (assets, historico do Magic Up, rascunhos, catalogo externo). Nenhuma
-requisicao saiu para a internet. Resultado: `1 passed (14.9s)`, sem erro de console.
-
-| Alto | O que foi visto na tela                                                                                 | Captura                  |
-| ---- | ------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 3    | `/dam?size=gt20mb&client=none` pede `file_size=gte.20971520` e `client_id=is.null`                      | (pedido HTTP registrado) |
-| 4    | "Sem cliente" passou a filtrar: antes da correcao o app pedia so o tamanho e ignorava o cliente         | (pedido HTTP registrado) |
-| 5    | Historico do Magic Up: clicar na estrela envia `PATCH magicup_history {"favorite":true}` e o botao muda | `e413-p4-favorito.png`   |
-| 6    | Editor: salvar cria 1 rascunho (`POST`), salvar de novo faz `PATCH` no mesmo id - nao duplica           | `05-rascunho.png`        |
-| 7    | Busca `Caneca, azul` vira `or=(name.ilike.%...%...)`, cada termo entre `%`; nenhuma virgula crua        | `06-busca-virgula.png`   |
-| 7    | `/mockup/templates` abre com o estado vazio de modelos                                                  | `07-modelos.png`         |
-
-Defeito real encontrado por esta prova e consertado em `src/features/dam/hooks/use-assets.ts`:
-`useDamLibraryResults` converte o filtro "none" em `null`, e `onlyWithoutClient` so
-comparava com `"none"` - a opcao "Sem cliente" nunca chegava ao banco.
