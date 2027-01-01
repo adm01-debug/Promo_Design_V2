@@ -69,6 +69,12 @@ export interface DestinationConfig {
    * credencial real do destino continua sendo `secret` (x-api-key/HMAC).
    */
   anonKey?: string;
+  /**
+   * Destino do kit `promo-tarefas` (tarefas-inbox do Supply, E343). Ausente =
+   * usa `url`/`secret` (SUPPLY_WEBHOOK_URL/SECRET).
+   */
+  kitUrl?: string;
+  kitSecret?: string;
 }
 
 /** Snapshot de OS que chega em `payload` para os eventos os.closed/os.completed. */

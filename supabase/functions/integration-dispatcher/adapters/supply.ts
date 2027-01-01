@@ -1,30 +1,191 @@
 /**
  * Adapter Promo Supply (compras).
  *
- * Destino: `receive-os-sync`. Envelope {event, correlation_key, payload} com
- * HMAC hex em `x-webhook-signature: sha256=<hex>` — mesmo padrao dos outros
- * destinos, para o validador de assinatura do destino ser um so.
+ * Dois formatos, escolhidos pelo formato do que esta na fila:
  *
- * Regras de negocio do destino que este payload precisa respeitar (lidas do
- * schema vivo, `20251220181110_*.sql:90-125`):
- *  - `solicitacoes.tipo` so aceita material|servico|equipamento|urgente|
- *    contrato. Quem grava 'material' e o receptor, nao este adapter: a OS de
- *    personalizacao consome material, e inventar um vocabulario novo aqui
- *    quebraria o CHECK e o filtro da tela de compras.
- *  - `solicitacoes.tenant_id` e NOT NULL e o trigger fill_tenant_id_from_profile
- *    nao age sob service_role (nao ha auth.uid()), entao mandamos
- *    `solicitante_email` para o receptor resolver o tenant pelo perfil.
- *  - Nao existe coluna `vendedor`: o CRM de vendedor e o Promo Champions. Aqui
- *    o que importa e qual material comprar e para quando.
+ *  1. Kit `promo-tarefas` -> `tarefas-inbox` do Supply (E343, O.S. EXTERNA).
+ *     A linha da fila traz o envelope montado no banco por
+ *     `integration_os_externa_payload`: { evento_id, tipo: "os.fechada",
+ *     versao: 1, origem: "Promo_Design_V2", ocorrido_em, correlacao_id, ids,
+ *     dados }. Aqui ele e validado (EnvelopeSchema + contrato os.fechada@1 do
+ *     kit), a quantidade efetiva de compra e resolvida (R91/R100: 2% a mais,
+ *     3% para vidro/porcelana, arredondado para cima; peca lisa usa a
+ *     quantidade liberada pela triagem) e o corpo sai assinado como o kit
+ *     confere: `x-timestamp` + `x-webhook-signature: sha256=<hex>` sobre
+ *     `${ts}.${corpo}`. O `evento_id` e o da fila (idempotencia em
+ *     `tarefa_inbox.evento_id`).
+ *
+ *  2. Formato antigo `receive-os-sync` (sem `tipo` no payload): O.S. INTERNA
+ *     ou linha legada. Envelope {event, correlation_key, payload} com HMAC
+ *     hex do corpo em `x-webhook-signature: sha256=<hex>`. Preservado byte a
+ *     byte para nao quebrar quem ainda le a fila nesse formato.
+ *
+ * Config: `SUPPLY_TAREFAS_INBOX_URL`/`SUPPLY_TAREFAS_INBOX_SECRET` para o kit
+ * (ausente = cai em SUPPLY_WEBHOOK_URL/SECRET). Segredos so no env da function.
  */
 import { OUTBOUND_CONTRACT_VERSION, outboundBody } from "../../_shared/contract-version.ts";
+import { cabecalhosAssinados } from "../../_shared/promo-tarefas/assinatura.ts";
+import { EnvelopeSchema } from "../../_shared/promo-tarefas/eventos.ts";
+import { validarContrato } from "../../_shared/promo-tarefas/contrato.ts";
+import { lerModoEnvelope, normalizarIds } from "../../_shared/promo-tarefas/envelope.ts";
 import type { AdapterContext, AdapterResult, OsPayload, QueuedEvent } from "../contracts.ts";
 import { cleanText, positiveNumber, postJson, signBody, toIsoDate } from "../lib.ts";
+
+// ---------------------------------------------------------------------------
+// Quantidade de compra (R91/R100): 2% a mais, 3% vidro/porcelana, sempre para
+// cima; tambem na gravacao externa. Peca lisa usa a quantidade liberada pela
+// triagem. Mesma regra do trigger `quantidade_a_comprar` do Supply.
+// ---------------------------------------------------------------------------
+function lerEnvSeguro(nome: string): string | undefined {
+  try {
+    return Deno.env.get(nome);
+  } catch {
+    return undefined;
+  }
+}
+
+export const ACRESCIMO_PADRAO = 0.02;
+export const ACRESCIMO_VIDRO_PORCELANA = 0.03;
+
+export function grupoMaterial(material: unknown): "vidro" | "outro" {
+  const m = (typeof material === "string" ? material : "").toLowerCase();
+  return m.includes("vidro") || m.includes("porcelana") ? "vidro" : "outro";
+}
+
+export function grupoProducao(detalhe: unknown): "gravacao_externa" | "fabricado_personalizado" {
+  const d = (typeof detalhe === "string" ? detalhe : "").toLowerCase();
+  return d.includes("peça lisa") || d.includes("peca lisa") ? "gravacao_externa" : "fabricado_personalizado";
+}
+
+/** Quantidade liberada pela triagem (texto livre "100" ou "100 peças"). */
+export function quantidadeLiberada(value: unknown): number | undefined {
+  if (typeof value === "number") return Number.isFinite(value) && value > 0 ? Math.floor(value) : undefined;
+  if (typeof value !== "string") return undefined;
+  const m = value.trim().match(/^(\d+)/);
+  if (!m) return undefined;
+  const n = Number(m[1]);
+  return n > 0 ? n : undefined;
+}
+
+export function quantidadeDeCompra(opts: {
+  pedida: number;
+  liberada?: number;
+  grupo: string;
+}): number {
+  if (opts.grupo === "gravacao_externa" && opts.liberada && opts.liberada > 0) return opts.liberada;
+  const taxa = opts.grupo === "vidro" ? ACRESCIMO_VIDRO_PORCELANA : ACRESCIMO_PADRAO;
+  // 10 * 1.02 = 10.2 -> 11; evita 100 * 1.02 = 102.00000000000001 subir para 103.
+  return Math.ceil(Number((opts.pedida * (1 + taxa)).toFixed(6)));
+}
+
+const FALTA_PT: Record<string, string> = {
+  arte_url: "arte final obrigatoria (arte_url min 1)",
+  mockup_url: "mockup obrigatorio (mockup_url min 1)",
+  cores: "cores da arte obrigatorias (cores min 1)",
+  design_os_id: "design_os_id ausente",
+  champions_pedido_id: "vinculo com o pedido do Champions ausente",
+  champions_item_id: "vinculo com o item do Champions ausente",
+  os_id: "os_id ausente",
+  os_number: "os_number ausente",
+  produto: "product_name ausente",
+  product_name: "produto ausente",
+  quantity: "quantity ausente ou nao positiva",
+  quantidade: "quantidade ausente ou nao positiva",
+  execucao: "execucao ausente",
+  prazo_entrega: "prazo de entrega ausente",
+};
+
+function motivoDasFaltas(campos: string[]): string {
+  const nomes = campos.map((c) => FALTA_PT[c] ?? `campo obrigatorio ausente: ${c}`);
+  return nomes.join("; ");
+}
+
+function ehEnvelopeDoKit(p: unknown): p is Record<string, unknown> {
+  return !!p && typeof p === "object" && !Array.isArray(p) && typeof (p as Record<string, unknown>).tipo === "string";
+}
 
 export async function deliverToSupply(
   ev: QueuedEvent,
   ctx: AdapterContext,
 ): Promise<AdapterResult> {
+  if (ehEnvelopeDoKit(ev.payload)) return deliverKit(ev, ctx);
+  return deliverLegado(ev, ctx);
+}
+
+async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<AdapterResult> {
+  const bruto = ev.payload as Record<string, unknown>;
+  if (bruto.tipo !== "os.fechada") {
+    return { outcome: "skipped", reason: `supply tarefas-inbox: tipo ${String(bruto.tipo)} nao tratado` };
+  }
+
+  const parsed = EnvelopeSchema.safeParse({ ...bruto, evento_id: ev.event_id });
+  if (!parsed.success) {
+    const campos = [...new Set(parsed.error.issues.map((i) => i.path.join(".") || "envelope"))];
+    return { outcome: "skipped", reason: `supply tarefas-inbox: envelope invalido (${motivoDasFaltas(campos)})` };
+  }
+  const envelope = parsed.data;
+  const ids = normalizarIds(envelope.ids);
+  // Mesma conferencia do recebedor `tarefas-inbox` (modo contrato `exigir`):
+  // os.fechada@1 exige ids (design_os_id, champions_pedido_id,
+  // champions_item_id) e dados (arte_url, mockup_url, cores min 1).
+  const generico = validarContrato(envelope.tipo, envelope.versao ?? 1, { ids, dados: envelope.dados });
+  if (!generico.ok) {
+    const campos = [...new Set(generico.falhas.map((c) => c.campo))];
+    return { outcome: "skipped", reason: `supply tarefas-inbox: ${motivoDasFaltas(campos)}` };
+  }
+  // Envelope v2 e degrau de migracao: em `v2` cobra correlacao_id, versao
+  // explicita, ocorrido_em e ids. Nasce em v1 (como o recebedor em modo padrao).
+  const modoEnvelope = lerModoEnvelope(lerEnvSeguro("PROMO_EVENTOS_ENVELOPE"));
+  if (modoEnvelope === "v2") {
+    if (!envelope.correlacao_id || !envelope.ocorrido_em || envelope.ids === undefined) {
+      return { outcome: "skipped", reason: "supply tarefas-inbox: envelope v2 exige correlacao_id, ocorrido_em e ids" };
+    }
+  }
+
+  const d = envelope.dados as Record<string, unknown>;
+  const pedida = positiveNumber(d.qtd_pedida);
+  if (!pedida) return { outcome: "skipped", reason: motivoDasFaltas(["quantidade"]) };
+  const grupoMat = d.grupo_material === "vidro" ? "vidro" : grupoMaterial(d.produto_material);
+  const grupoProd = d.grupo_producao === "gravacao_externa" ? "gravacao_externa" : grupoProducao(d.gravacao_detalhe);
+  const liberada = quantidadeLiberada(d.qtd_liberada);
+  const quantidade = quantidadeDeCompra({ pedida, liberada, grupo: grupoProd === "gravacao_externa" ? "gravacao_externa" : grupoMat });
+
+  const corpo = JSON.stringify({
+    ...envelope,
+    ids,
+    dados: {
+      ...d,
+      quantidade_compra: quantidade,
+      acrescimo_percentual: grupoProd === "gravacao_externa" && liberada && liberada > 0
+        ? 0
+        : grupoMat === "vidro" ? 3 : 2,
+      grupo_material: grupoMat,
+      grupo_producao: grupoProd,
+    },
+  });
+
+  const config = ctx.config.kitUrl ? { url: ctx.config.kitUrl, secret: ctx.config.kitSecret || ctx.config.secret } : ctx.config;
+  let headers: Record<string, string>;
+  try {
+    headers = await cabecalhosAssinados(config.secret, corpo);
+  } catch (_e) {
+    return { outcome: "retry", reason: "supply tarefas-inbox sem segredo configurado" };
+  }
+  const res = await postJson(config.url.replace(/\/+$/, ""), corpo, {
+    ...headers,
+    "x-evento-contrato": `${envelope.tipo}@${envelope.versao}`,
+    "x-correlation-key": envelope.correlacao_id ?? cleanText(d.os) ?? "",
+  }, ctx.fetchImpl);
+
+  if (res.ok) return { outcome: "delivered", status: res.status };
+  if (res.status === 409) return { outcome: "delivered", status: 409 };
+  if (res.status === 422) {
+    return { outcome: "skipped", status: 422, reason: `supply tarefas-inbox 422: ${res.body}` };
+  }
+  return { outcome: "retry", status: res.status, reason: `supply tarefas-inbox ${res.status}: ${res.body}` };
+}
+
+async function deliverLegado(ev: QueuedEvent, ctx: AdapterContext): Promise<AdapterResult> {
   const p = ev.payload as unknown as OsPayload;
 
   const osNumber = cleanText(p.os_number);
