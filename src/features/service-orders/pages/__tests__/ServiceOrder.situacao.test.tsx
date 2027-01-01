@@ -119,15 +119,17 @@ const opcoes = async () => {
 
 const escolher = async (rotulo: string) => {
   const combo = acharSeletor()!;
-  abrirSeletor(combo);
+  if (combo.getAttribute("aria-expanded") !== "true") abrirSeletor(combo);
   const lista = listaAberta();
   const opcao = Array.from(lista.querySelectorAll<HTMLElement>('[role="option"]')).find(
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
-  // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
+  // Clique de mouse: pointerup + click. O Enter sozinho nao fecha o menu no
+  // jsdom (o Radix espera o teclado completo por itemTypeahead), e o menu preso
+  // mantem o overlay modal na tela e trava o teste.
   await act(async () => {
-    opcao.focus();
-    fireEvent.keyDown(opcao, { key: "Enter" });
+    fireEvent(combo, pointer("pointerup"));
+    fireEvent.click(opcao);
   });
 };
 
