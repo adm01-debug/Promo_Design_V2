@@ -202,6 +202,7 @@ as $function$
 $function$;
 
 revoke execute on function public.integration_os_e_externa(public.service_orders) from public, anon, authenticated;
+grant execute on function public.integration_os_e_externa(public.service_orders) to service_role;
 
 create or replace function public.tg_os_integration_enqueue()
 returns trigger

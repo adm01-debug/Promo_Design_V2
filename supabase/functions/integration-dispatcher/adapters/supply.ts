@@ -36,6 +36,14 @@ import { cleanText, positiveNumber, postJson, signBody, toIsoDate } from "../lib
 // cima; tambem na gravacao externa. Peca lisa usa a quantidade liberada pela
 // triagem. Mesma regra do trigger `quantidade_a_comprar` do Supply.
 // ---------------------------------------------------------------------------
+function lerEnvSeguro(nome: string): string | undefined {
+  try {
+    return Deno.env.get(nome);
+  } catch {
+    return undefined;
+  }
+}
+
 export const ACRESCIMO_PADRAO = 0.02;
 export const ACRESCIMO_VIDRO_PORCELANA = 0.03;
 
@@ -127,7 +135,7 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   }
   // Envelope v2 e degrau de migracao: em `v2` cobra correlacao_id, versao
   // explicita, ocorrido_em e ids. Nasce em v1 (como o recebedor em modo padrao).
-  const modoEnvelope = lerModoEnvelope(Deno.env.get("PROMO_EVENTOS_ENVELOPE"));
+  const modoEnvelope = lerModoEnvelope(lerEnvSeguro("PROMO_EVENTOS_ENVELOPE"));
   if (modoEnvelope === "v2") {
     if (!envelope.correlacao_id || !envelope.ocorrido_em || envelope.ids === undefined) {
       return { outcome: "skipped", reason: "supply tarefas-inbox: envelope v2 exige correlacao_id, ocorrido_em e ids" };
@@ -140,7 +148,7 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   const grupoMat = d.grupo_material === "vidro" ? "vidro" : grupoMaterial(d.produto_material);
   const grupoProd = d.grupo_producao === "gravacao_externa" ? "gravacao_externa" : grupoProducao(d.gravacao_detalhe);
   const liberada = quantidadeLiberada(d.qtd_liberada);
-  const quantidade = quantidadeDeCompra({ pedida, liberada, grupo: grupoProd });
+  const quantidade = quantidadeDeCompra({ pedida, liberada, grupo: grupoProd === "gravacao_externa" ? "gravacao_externa" : grupoMat });
 
   const corpo = JSON.stringify({
     ...envelope,
