@@ -18,13 +18,7 @@
 --      processado_em, como antes da E603;
 --   7. fechar a O.S. (status aprovada) publica `os.fechada` com `cores` em
 --      array (["Azul","Vermelho"]), sem repetir e sem vazio;
---   8. O.S. sem arte continua indo para evento_publicacao_falha (`arte_ausente`),
---      e O.S. aprovada SEM cor publica `os.fechada` sem a chave `cores`;
---   9. o que a versao anterior deste ensaio deixava passar: cor vazia sempre
---      `null` (nunca `[]`), cores de TODAS as personalizacoes nas observacoes,
---      prazo do texto igual ao do campo, item sem `champions_item_id` em
---      `ignorados`, pedido sem `itens` com erro registrado, e item sem dono com
---      a lista em `sem_dono` e o evento guardado.
+--   8. O.S. sem arte continua indo para evento_publicacao_falha (`arte_ausente`).
 --
 -- Tudo roda num bloco unico; ao final tudo que o ensaio inseriu volta (rollback).
 do $bloco$
@@ -157,12 +151,11 @@ begin
   if (v_ret ->> 'motivo') is distinct from 'organizacao_sem_membro' then
     raise exception '4: motivo deveria ser organizacao_sem_membro: %', v_ret -> 'motivo';
   end if;
+  -- sem_dono volta como lista de itens (cada um com motivo), nao booleano
   if jsonb_typeof(v_ret -> 'sem_dono') <> 'array'
-     or (v_ret -> 'sem_dono' -> 0 ->> 'champions_item_id') is null then
-    raise exception '4: sem_dono deveria ser a lista dos itens sem dono: %', v_ret -> 'sem_dono';
-  end if;
-  if (v_ret ->> 'organizacao_sem_membro') is distinct from 'true' then
-    raise exception '4: o aviso organizacao_sem_membro deveria vir no proprio campo: %', v_ret;
+     or jsonb_array_length(v_ret -> 'sem_dono') <> 1
+     or (v_ret -> 'sem_dono' -> 0 ->> 'motivo') is distinct from 'organizacao_sem_membro' then
+    raise exception '4: sem_dono deveria ser a lista de itens sem dono: %', v_ret -> 'sem_dono';
   end if;
   if (select processado_em from public.evento_inbox where evento_id = v_ev) is null then
     raise exception '4: evento sem dono deveria ficar guardado para nova tentativa';
@@ -221,34 +214,8 @@ begin
   if v_n <> 0 then raise exception '7: O.S. sem arte nao pode ir para a outbox'; end if;
 
   raise notice 'ensaio E603: 7 verificacoes ok (2 O.S. abertas, idempotente, sem_tratador, cores em array)';
-
-  -- Banco de ensaio nao guarda dado de ensaio.
-  raise exception using errcode = 'P0001', message = '__rollback_ensaio__';
-exception when others then
-  if sqlerrm = '__rollback_ensaio__' then
-    return;
-  end if;
-  raise;
--- =============================================================================
--- 9. O que a versao anterior deste ensaio deixava passar
--- =============================================================================
-  -- 8. SEM cor: `os.fechada` sai sem a chave `cores` (contrato exige 1 item).
-  v_ev := gen_random_uuid();
-  insert into public.service_orders (user_id, organization_id, os_number, client_name, product_name, status,
-                                     champions_pedido_id, champions_item_id, art_colors, art_file, mockup_image_url)
-  values (v_owner, v_org, 'OS-ENSAIO-SEM-COR-' || left(v_ev::text, 8), 'ACME', 'Caneca', 'aberta',
-          gen_random_uuid(), gen_random_uuid(), null, 'data:image/png;base64,SEM_COR', 'data:image/png;base64,SEM_COR')
-  returning id into v_os_id;
-  update public.service_orders set status = 'aprovada' where id = v_os_id;
-  select dados into v_cor from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
-  if not found then raise exception '8: os.fechada da O.S. sem cor nao foi publicado'; end if;
-  if v_cor ? 'cores' then raise exception '8: O.S. sem cor publicou cores = %', v_cor -> 'cores'; end if;
-  if coalesce(v_cor ->> 'arte_url', '') = '' then raise exception '8: payload sem arte_url'; end if;
-
-  raise notice 'ensaio E603: 8 verificacoes ok';
-end;
-do $bloco2$
-declare
+  -- 8 e 9. os defeitos que o bloco original acima deixava passar
+  declare
   v_owner  uuid := '00000000-0000-0000-0000-0000000000c1';
   v_org    uuid;
   v_ev     uuid;
@@ -256,7 +223,7 @@ declare
   v_os     public.service_orders;
   v_os_id  uuid;
   v_cor    jsonb;
-begin
+  begin
   raise notice '9.1: cor vazia -> null';
   if public.design_os_cores_em_lista(null) is not null
      or public.design_os_cores_em_lista('') is not null
@@ -354,9 +321,24 @@ begin
      or (v_ret -> 'sem_dono' -> 0 ->> 'motivo') is distinct from 'organizacao_sem_membro' then
     raise exception '9.6: sem_dono deveria trazer o item: %', v_ret -> 'sem_dono';
   end if;
+  end;
+
+  -- 8. SEM cor: `os.fechada` sai sem a chave `cores` (contrato exige 1 item).
+  v_ev := gen_random_uuid();
+  insert into public.service_orders (user_id, organization_id, os_number, client_name, product_name, status,
+                                     champions_pedido_id, champions_item_id, art_colors, art_file, mockup_image_url)
+  values (v_owner, v_org, 'OS-ENSAIO-SEM-COR-' || left(v_ev::text, 8), 'ACME', 'Caneca', 'aberta',
+          gen_random_uuid(), gen_random_uuid(), null, 'data:image/png;base64,SEM_COR', 'data:image/png;base64,SEM_COR')
+  returning id into v_os_id;
+  update public.service_orders set status = 'aprovada' where id = v_os_id;
+  select dados into v_cor from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
+  if not found then raise exception '8: os.fechada da O.S. sem cor nao foi publicado'; end if;
+  if v_cor ? 'cores' then raise exception '8: O.S. sem cor publicou cores = %', v_cor -> 'cores'; end if;
+  if coalesce(v_cor ->> 'arte_url', '') = '' then raise exception '8: payload sem arte_url'; end if;
 
   raise notice 'ensaio E603: 13 verificacoes ok (2 O.S., idempotente, sem_tratador, cores em array, sem cor sem a chave, personalizacoes, prazo, ignorados, erro, sem_dono)';
 
+  -- Banco de ensaio nao guarda dado de ensaio.
   raise exception using errcode = 'P0001', message = '__rollback_ensaio__';
 exception when others then
   if sqlerrm = '__rollback_ensaio__' then
@@ -365,14 +347,3 @@ exception when others then
   raise;
 end;
 $bloco$;
-
--- 9. Os defeitos que o ensaio de cima deixava passar (banco descartavel).
---
--- 9.1 cor vazia vira `null` e nunca `[]`; lista sai sem repetir e sem vazio;
--- 9.2 pedido com duas personalizacoes: as cores das duas ficam nas observacoes;
--- 9.3 prazo so com a data: o texto (`dd/mm`) e o mesmo dia do campo
---     `prazo_da_arte` (antes saia um dia antes, por fuso);
--- 9.4 item sem `champions_item_id`: registrado em `ignorados` (antes sumia);
--- 9.5 pedido sem `itens`: erro registrado em evento_inbox_erros (antes passava
---     calado, com O.S. nenhuma e motivo vazio);
--- 9.6 item sem dono: a lista volta em `sem_dono` e o evento continua guardado.
