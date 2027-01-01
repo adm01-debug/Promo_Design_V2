@@ -1253,6 +1253,11 @@
       "arquivo": "20270112100000_cores_do_evento_em_lista.sql",
       "aplicada_em": null,
       "sha256": "99e4531c7f130dc0f512c1482a1e6647bb375f311d84f2536c4c2c1491f8037d"
+    },
+    {
+      "arquivo": "20270113100000_os_fechada_so_com_ids_do_contrato.sql",
+      "aplicada_em": null,
+      "sha256": "be8dc4ff82b09b9b4815bbfbe8becf695bc2163307d6d0d6dfdb6dd7c7840444"
     }
   ]
 }
