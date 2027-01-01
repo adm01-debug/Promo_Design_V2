@@ -1,0 +1,377 @@
+-- Ensaio da E603: o item do pedido formalizado abre a O.S. de arte sozinha.
+--
+-- COMO RODAR (banco descartavel, nunca producao):
+--   pg-descartavel subir --imagem postgres:17
+--   psql < supabase/tests/preparo_ensaio_e603.sql
+--   psql < supabase/migrations/20270111100000_os_do_pedido_formalizado.sql
+--   psql < supabase/tests/ensaio_e603_os_do_pedido.sql
+--
+-- O QUE ELE PROVA:
+--   1. a migration aplica sobre o schema da main (organizations SEM arquivado_em);
+--   2. pedido.formalizado@2 com 2 itens abre 2 O.S. 'aberta' ja preenchidas
+--      (dono = owner vivo, produto, qtd, tecnica, area, cores C2, prazo);
+--   3. reprocessar nao duplica: `ja_existentes` com o mesmo os_id;
+--   4. item com quantidade 0 nao abre O.S. (`quantidade_zero`);
+--   5. organizacao sem membro vivo nao abre nada e o motivo volta no jsonb
+--      (`organizacao_sem_membro`);
+--   6. tipo desconhecido responde `{"sem_tratador": true}` e fica sem
+--      processado_em, como antes da E603;
+--   7. fechar a O.S. (status aprovada) publica `os.fechada` com `cores` em
+--      array (["Azul","Vermelho"]), sem repetir e sem vazio;
+--   8. O.S. sem arte continua indo para evento_publicacao_falha (`arte_ausente`),
+--      e O.S. aprovada SEM cor publica `os.fechada` sem a chave `cores`;
+--   9. o que a versao anterior deste ensaio deixava passar: cor vazia sempre
+--      `null` (nunca `[]`), cores de TODAS as personalizacoes nas observacoes,
+--      prazo do texto igual ao do campo, item sem `champions_item_id` em
+--      `ignorados`, pedido sem `itens` com erro registrado, e item sem dono com
+--      a lista em `sem_dono` e o evento guardado.
+--
+-- Tudo roda num bloco unico; ao final tudo que o ensaio inseriu volta (rollback).
+do $bloco$
+declare
+  v_org      uuid;
+  v_owner    uuid := '00000000-0000-0000-0000-0000000000a1';
+  v_owner2   uuid := '00000000-0000-0000-0000-0000000000a2';
+  v_pedido   uuid := gen_random_uuid();
+  v_item1    uuid := gen_random_uuid();
+  v_item2    uuid := gen_random_uuid();
+  v_item3    uuid := gen_random_uuid();
+  v_ev       uuid;
+  v_ret      jsonb;
+  v_os       public.service_orders;
+  v_n        int;
+  v_cor      jsonb;
+  v_os_id    uuid;
+begin
+  -- 1. estado base: organizacao com dois membros vivos (owner + designer)
+  --    e um membro arquivado (nao pode ser escolhido como dono).
+  insert into public.organizations (id, name, slug)
+  values (gen_random_uuid(), 'Promo Design', 'promo-design') returning id into v_org;
+  insert into public.organization_members (organization_id, user_id, role) values
+    (v_org, v_owner, 'owner'),
+    (v_org, v_owner2, 'designer'),
+    (v_org, '00000000-0000-0000-0000-0000000000a3', 'owner');
+  update public.organization_members set arquivado_em = now()
+   where user_id = '00000000-0000-0000-0000-0000000000a3';
+
+  -- 2. pedido.formalizado@2 com 2 itens + 1 item de quantidade zero.
+  v_ev := gen_random_uuid();
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  values (v_ev, 'pedido.formalizado@2', 'Promo_Champions_V2.1', now(),
+    jsonb_build_object('champions_pedido_id', v_pedido::text,
+                       'singu_empresa_id', '00000000-0000-0000-0000-00000000e001',
+                       'singu_contato_id', '00000000-0000-0000-0000-00000000c001',
+                       'dp_colaborador_id', '00000000-0000-0000-0000-00000000d001'),
+    jsonb_build_object(
+      'numero', 'PED-2027-0042',
+      'formalizado_em', '2027-01-15T12:00:00Z',
+      'meio', 'whatsapp', 'tipo', 'brinde', 'valor_total', 1234.56,
+      'cliente', jsonb_build_object('razao_social', 'ACME LTDA', 'nome_fantasia', 'ACME'),
+      'prazo', jsonb_build_object('entrega_prometida_ate', '2027-02-10T00:00:00Z', 'prioridade', 'normal'),
+      'entregas', '[]'::jsonb,
+      'itens', jsonb_build_array(
+        jsonb_build_object('champions_item_id', v_item1::text, 'gifts_produto_id', 'P1',
+          'nome', 'Caneca 325ml', 'fornecimento', 'estoque', 'quantidade', 50, 'valor_unitario', 12.5,
+          'sku', 'CAN-325', 'cor', 'Azul', 'tamanho', 'unico',
+          'personalizacoes', jsonb_build_array(
+            jsonb_build_object('tecnica', 'Laser', 'local', 'Frente', 'cores', 2, 'quantidade', 50))),
+        jsonb_build_object('champions_item_id', v_item2::text, 'gifts_produto_id', 'P2',
+          'nome', 'Squeeze 500ml', 'fornecimento', 'compra', 'quantidade', 25.4, 'valor_unitario', 30,
+          'cliente_aprova_primeira_peca', true,
+          'personalizacoes', jsonb_build_array(
+            jsonb_build_object('tecnica', 'UV Digital', 'local', 'Corpo', 'cores', 1, 'quantidade', 24),
+            jsonb_build_object('tecnica', 'Laser', 'local', 'Tampa', 'cores', 1, 'quantidade', 25))),
+        jsonb_build_object('champions_item_id', v_item3::text, 'gifts_produto_id', 'P3',
+          'nome', 'Brinde Devolvido', 'fornecimento', 'estoque', 'quantidade', 0, 'valor_unitario', 1)
+      )));
+  v_ret := public.evento_inbox_processar(v_ev, null);
+  if v_ret is null then
+    raise exception '2: tratador deu erro: %', (select erro from public.evento_inbox_erros where evento_id = v_ev);
+  end if;
+  if (v_ret ->> 'tratador') is distinct from 'design_os_dos_itens_do_pedido' then
+    raise exception '2: tratador errado: %', v_ret;
+  end if;
+  if jsonb_array_length(v_ret -> 'abertas') <> 2 then
+    raise exception '2: deveria abrir 2 O.S., abriu %: %', jsonb_array_length(v_ret -> 'abertas'), v_ret;
+  end if;
+  if (v_ret -> 'motivo') <> 'null'::jsonb then
+    raise exception '2: motivo deveria ser null, veio %', v_ret -> 'motivo';
+  end if;
+  if jsonb_array_length(v_ret -> 'ignorados') <> 1
+     or (v_ret -> 'ignorados' -> 0 ->> 'motivo') <> 'quantidade_zero' then
+    raise exception '2: item de quantidade zero deveria ser ignorado: %', v_ret -> 'ignorados';
+  end if;
+
+  select * into v_os from public.service_orders where champions_item_id = v_item1;
+  if not found then raise exception '2: O.S. do item 1 nao nasceu'; end if;
+  if v_os.user_id <> v_owner then raise exception '2: dono deveria ser owner (% veio %)', v_owner, v_os.user_id; end if;
+  if v_os.status <> 'aberta' then raise exception '2: status %', v_os.status; end if;
+  if v_os.product_name <> 'Caneca 325ml' then raise exception '2: produto %', v_os.product_name; end if;
+  if coalesce(v_os.product_sku, '') <> 'CAN-325' then raise exception '2: sku %', v_os.product_sku; end if;
+  if v_os.quantity <> 50 then raise exception '2: qtd %', v_os.quantity; end if;
+  if v_os.technique <> 'Laser' then raise exception '2: tecnica %', v_os.technique; end if;
+  if v_os.area_name <> 'Frente' then raise exception '2: area %', v_os.area_name; end if;
+  if coalesce(v_os.art_colors, '') <> 'C2' then raise exception '2: cores %', v_os.art_colors; end if;
+  if v_os.organization_id is distinct from v_org then raise exception '2: org %', v_os.organization_id; end if;
+  if v_os.champions_pedido_id <> v_pedido then raise exception '2: pedido vinculo %', v_os.champions_pedido_id; end if;
+  if v_os.client_name <> 'ACME' then raise exception '2: cliente %', v_os.client_name; end if;
+  if v_os.delivery_date is distinct from date '2027-02-10' then raise exception '2: prazo %', v_os.delivery_date; end if;
+
+  select * into v_os from public.service_orders where champions_item_id = v_item2;
+  if not found then raise exception '2: O.S. do item 2 nao nasceu'; end if;
+  if v_os.quantity <> 26 then raise exception '2: qtd do item 2 arredonda para cima: %', v_os.quantity; end if;
+  if v_os.technique <> 'UV Digital' then raise exception '2: tecnica do item 2 %', v_os.technique; end if;
+  if coalesce(v_os.observations, '') not like '%Cliente aprova a primeira peca%' then
+    raise exception '2: observacoes sem a aprovacao da 1a peca: %', v_os.observations;
+  end if;
+
+  select count(*) into v_n from public.service_orders where champions_item_id = v_item3;
+  if v_n <> 0 then raise exception '2: item de quantidade zero abriu O.S.'; end if;
+  if (select motivo from public.evento_inbox where evento_id = v_ev) is not null then
+    raise exception '2: o evento tratado ficou com motivo';
+  end if;
+
+  -- 3. reprocessar: nada duplica; os mesmos ids voltam como ja_existentes.
+  update public.evento_inbox set processado_em = null where evento_id = v_ev;
+  v_ret := public.evento_inbox_processar(v_ev, null);
+  if jsonb_array_length(v_ret -> 'abertas') <> 0 then
+    raise exception '3: reprocessar abriu % O.S. novas', jsonb_array_length(v_ret -> 'abertas');
+  end if;
+  if jsonb_array_length(v_ret -> 'ja_existentes') <> 2 then
+    raise exception '3: reprocessar deveria devolver 2 ja_existentes: %', v_ret -> 'ja_existentes';
+  end if;
+  select count(*) into v_n from public.service_orders where champions_item_id in (v_item1, v_item2);
+  if v_n <> 2 then raise exception '3: duplicou O.S. (% linhas)', v_n; end if;
+
+  -- 4. organizacao sem membro vivo: nenhuma O.S. nasce e o motivo volta.
+  update public.organization_members set arquivado_em = now()
+   where organization_id = v_org and arquivado_em is null;
+  v_ev := gen_random_uuid();
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  values (v_ev, 'pedido.formalizado@2', 'Promo_Champions_V2.1', now(),
+    jsonb_build_object('champions_pedido_id', gen_random_uuid()::text),
+    jsonb_build_object('itens', jsonb_build_array(
+      jsonb_build_object('champions_item_id', gen_random_uuid()::text, 'nome', 'Sem dono',
+                         'fornecimento', 'estoque', 'quantidade', 5, 'valor_unitario', 1))));
+  v_ret := public.evento_inbox_processar(v_ev, null);
+  if (v_ret ->> 'motivo') is distinct from 'organizacao_sem_membro' then
+    raise exception '4: motivo deveria ser organizacao_sem_membro: %', v_ret -> 'motivo';
+  end if;
+  if jsonb_typeof(v_ret -> 'sem_dono') <> 'array'
+     or (v_ret -> 'sem_dono' -> 0 ->> 'champions_item_id') is null then
+    raise exception '4: sem_dono deveria ser a lista dos itens sem dono: %', v_ret -> 'sem_dono';
+  end if;
+  if (v_ret ->> 'organizacao_sem_membro') is distinct from 'true' then
+    raise exception '4: o aviso organizacao_sem_membro deveria vir no proprio campo: %', v_ret;
+  end if;
+  if (select processado_em from public.evento_inbox where evento_id = v_ev) is null then
+    raise exception '4: evento sem dono deveria ficar guardado para nova tentativa';
+  end if;
+  update public.evento_inbox set processado_em = null, motivo = null where evento_id = v_ev;
+  update public.organization_members set arquivado_em = null
+   where organization_id = v_org and user_id in (v_owner, v_owner2);
+
+  -- 5. tipo desconhecido: continua guardado, sem tratador, sem processado_em.
+  v_ev := gen_random_uuid();
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  values (v_ev, 'outro.evento@1', 'Promo_Champions_V2.1', now(), '{}'::jsonb, '{}'::jsonb);
+  v_ret := public.evento_inbox_processar(v_ev, null);
+  if coalesce((v_ret ->> 'sem_tratador')::boolean, false) is not true then
+    raise exception '5: tipo desconhecido deveria responder sem_tratador: %', v_ret;
+  end if;
+  if (select motivo from public.evento_inbox where evento_id = v_ev) is distinct from 'sem_tratador'
+     or (select processado_em from public.evento_inbox where evento_id = v_ev) is not null then
+    raise exception '5: tipo desconhecido mexeu no carimbo';
+  end if;
+  update public.evento_inbox set motivo = null where evento_id = v_ev;  -- limpa rastro do 5
+
+  -- 6. agora o direito: O.S. do item 1 ganha arte + vinculo e fecha -> publica.
+  insert into public.evento_destinos (nome, url, tipos, segredo_env, nome_chave)
+  values ('design.os-fechada', 'https://exemplo.invalid/fast/webhooks/design', array['os.fechada'], 'FAST_WEBHOOK_SECRET', 'X-Webhook-Secret');
+  update public.service_orders
+     set art_file = 'data:image/png;base64,ENSAIO_E603',
+         mockup_image_url = 'data:image/png;base64,MOCKUP_E603',
+         art_colors = 'Azul, Vermelho ,Azul',
+         status = 'aprovada'
+   where champions_item_id = v_item1;
+
+  select count(*) into v_n from public.outbox where tipo = 'os.fechada';
+  if v_n <> 1 then raise exception '6: os.fechada NAO foi publicado (% linhas na outbox)', v_n; end if;
+  select dados, ids into v_cor, v_ret from public.outbox where tipo = 'os.fechada' limit 1;
+  if v_cor -> 'cores' <> '["Azul","Vermelho"]'::jsonb then
+    raise exception '6: cores deveriam ser ["Azul","Vermelho"] e vieram %', v_cor -> 'cores';
+  end if;
+  if (v_cor ->> 'arte_url') <> 'data:image/png;base64,ENSAIO_E603' then raise exception '6: arte_url %', v_cor ->> 'arte_url'; end if;
+  if (v_cor ->> 'mockup_url') <> 'data:image/png;base64,MOCKUP_E603' then raise exception '6: mockup_url %', v_cor ->> 'mockup_url'; end if;
+  if (v_ret ->> 'champions_item_id') <> v_item1::text or (v_ret ->> 'design_os_id') is null then
+    raise exception '6: ids do evento %', v_ret;
+  end if;
+  select count(*) into v_n from public.outbox_entregas e join public.outbox o on o.evento_id = e.evento_id
+   where o.tipo = 'os.fechada' and e.destino = 'design.os-fechada';
+  if v_n <> 1 then raise exception '6: entrega do os.fechada (%)', v_n; end if;
+
+  -- 7. O.S. sem arte: fecha e vai para falha com `arte_ausente` (nada na outbox).
+  update public.service_orders set status = 'aprovada' where champions_item_id = v_item2;
+  select count(*) into v_n from public.evento_publicacao_falha
+   where tipo = 'os.fechada' and motivo = 'arte_ausente';
+  if v_n <> 1 then raise exception '7: O.S. sem arte deveria registrar arte_ausente (% linhas)', v_n; end if;
+  select count(*) into v_n from public.outbox o
+    join public.evento_publicacao_falha f on f.ids ->> 'design_os_id' = o.ids ->> 'design_os_id'
+   where o.tipo = 'os.fechada' and f.motivo = 'arte_ausente';
+  if v_n <> 0 then raise exception '7: O.S. sem arte nao pode ir para a outbox'; end if;
+
+  raise notice 'ensaio E603: 7 verificacoes ok (2 O.S. abertas, idempotente, sem_tratador, cores em array)';
+
+  -- Banco de ensaio nao guarda dado de ensaio.
+  raise exception using errcode = 'P0001', message = '__rollback_ensaio__';
+exception when others then
+  if sqlerrm = '__rollback_ensaio__' then
+    return;
+  end if;
+  raise;
+-- =============================================================================
+-- 9. O que a versao anterior deste ensaio deixava passar
+-- =============================================================================
+  -- 8. SEM cor: `os.fechada` sai sem a chave `cores` (contrato exige 1 item).
+  v_ev := gen_random_uuid();
+  insert into public.service_orders (user_id, organization_id, os_number, client_name, product_name, status,
+                                     champions_pedido_id, champions_item_id, art_colors, art_file, mockup_image_url)
+  values (v_owner, v_org, 'OS-ENSAIO-SEM-COR-' || left(v_ev::text, 8), 'ACME', 'Caneca', 'aberta',
+          gen_random_uuid(), gen_random_uuid(), null, 'data:image/png;base64,SEM_COR', 'data:image/png;base64,SEM_COR')
+  returning id into v_os_id;
+  update public.service_orders set status = 'aprovada' where id = v_os_id;
+  select dados into v_cor from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
+  if not found then raise exception '8: os.fechada da O.S. sem cor nao foi publicado'; end if;
+  if v_cor ? 'cores' then raise exception '8: O.S. sem cor publicou cores = %', v_cor -> 'cores'; end if;
+  if coalesce(v_cor ->> 'arte_url', '') = '' then raise exception '8: payload sem arte_url'; end if;
+
+  raise notice 'ensaio E603: 8 verificacoes ok';
+end;
+$bloco$;
+
+-- 9. Os defeitos que o ensaio de cima deixava passar (banco descartavel).
+--
+-- 9.1 cor vazia vira `null` e nunca `[]`; lista sai sem repetir e sem vazio;
+-- 9.2 pedido com duas personalizacoes: as cores das duas ficam nas observacoes;
+-- 9.3 prazo so com a data: o texto (`dd/mm`) e o mesmo dia do campo
+--     `prazo_da_arte` (antes saia um dia antes, por fuso);
+-- 9.4 item sem `champions_item_id`: registrado em `ignorados` (antes sumia);
+-- 9.5 pedido sem `itens`: erro registrado em evento_inbox_erros (antes passava
+--     calado, com O.S. nenhuma e motivo vazio);
+-- 9.6 item sem dono: a lista volta em `sem_dono` e o evento continua guardado.
+do $bloco2$
+declare
+  v_owner  uuid := '00000000-0000-0000-0000-0000000000c1';
+  v_org    uuid;
+  v_ev     uuid;
+  v_ret    jsonb;
+  v_os     public.service_orders;
+  v_os_id  uuid;
+  v_cor    jsonb;
+begin
+  raise notice '9.1: cor vazia -> null';
+  if public.design_os_cores_em_lista(null) is not null
+     or public.design_os_cores_em_lista('') is not null
+     or public.design_os_cores_em_lista(' , ,') is not null then
+    raise exception '9.1: cor vazia deveria ser null';
+  end if;
+  if public.design_os_cores_em_lista('Azul,  vermelho,Azul') <> '["Azul","vermelho"]'::jsonb then
+    raise exception '9.1: lista com repeticao/vazio: %', public.design_os_cores_em_lista('Azul,  vermelho,Azul');
+  end if;
+  v_cor := public.design_os_fechada_dados(jsonb_populate_record(null::public.service_orders,
+             jsonb_build_object('art_colors', ' , ,', 'os_number', 'OS-9', 'quantity', 1)));
+  if v_cor ? 'cores' then raise exception '9.1: payload de O.S. sem cor levou cores = %', v_cor -> 'cores'; end if;
+  v_cor := public.design_os_fechada_dados(jsonb_populate_record(null::public.service_orders,
+             jsonb_build_object('art_colors', 'C2', 'os_number', 'OS-9', 'quantity', 1)));
+  if v_cor -> 'cores' <> '["C2"]'::jsonb then raise exception '9.1: payload de O.S. com cor: %', v_cor -> 'cores'; end if;
+
+  insert into public.organizations (id, name, slug)
+  values (gen_random_uuid(), 'Promo Design 9', 'promo-design-9-' || substr(gen_random_uuid()::text, 1, 8))
+  returning id into v_org;
+  insert into public.organization_members (organization_id, user_id, role) values (v_org, v_owner, 'owner');
+
+  raise notice '9.2 / 9.3: cores das duas personalizacoes e o prazo do texto';
+  v_ev := gen_random_uuid();
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  values (v_ev, 'pedido.formalizado@2', 'Promo_Champions_V2.1', now(),
+    jsonb_build_object('champions_pedido_id', '00000000-0000-4000-8000-0000000000a9'),
+    jsonb_build_object('numero', 'PED-9',
+      'prazo', jsonb_build_object('entrega_prometida_ate', '2027-02-15T00:00:00Z'),
+      'itens', jsonb_build_array(jsonb_build_object('champions_item_id', '00000000-0000-4000-8000-0000000000b9',
+        'nome', 'Caneca', 'fornecimento', 'estoque', 'quantidade', 10, 'valor_unitario', 1,
+        'personalizacoes', jsonb_build_array(
+          jsonb_build_object('tecnica', 'Silk', 'local', 'Frente', 'cores', 2, 'prazo', '2027-02-12'),
+          jsonb_build_object('tecnica', 'Bordado', 'local', 'Verso', 'cores', 3, 'prazo', '2027-02-16'))))));
+  v_ret := public.evento_inbox_processar(v_ev, null);
+  select * into v_os from public.service_orders where champions_item_id = '00000000-0000-4000-8000-0000000000b9';
+  if not found then raise exception '9.2: O.S. do pedido nao nasceu: %', v_ret; end if;
+  if position('Frente em C2 cores' in v_os.observations) = 0
+     or position('Verso em C3 cores' in v_os.observations) = 0 then
+    raise exception '9.2: cores das personalizacoes: %', v_os.observations;
+  end if;
+  -- 12/02 e a data mais apertada; 15/02 e a do pedido. Antes o texto dizia
+  -- 11/02 (um dia antes) por causa do fuso na conversao.
+  if (v_ret -> 'abertas' -> 0 ->> 'prazo_da_arte')::timestamptz <> date '2027-02-12'::timestamptz then
+    raise exception '9.3: prazo_da_arte: %', v_ret -> 'abertas' -> 0 ->> 'prazo_da_arte';
+  end if;
+  if v_os.observations not like '%Prazo da arte: 12/02/2027%' then
+    raise exception '9.3: texto do prazo: %', v_os.observations;
+  end if;
+  if v_os.delivery_date is distinct from date '2027-02-16' then raise exception '9.3: entrega %', v_os.delivery_date; end if;
+
+  raise notice '9.4: item sem vinculo entra em ignorados';
+  v_ev := gen_random_uuid();
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  values (v_ev, 'pedido.formalizado@2', 'Promo_Champions_V2.1', now(),
+    jsonb_build_object('champions_pedido_id', '00000000-0000-4000-8000-0000000000aa'),
+    jsonb_build_object('itens', jsonb_build_array(jsonb_build_object(
+      'nome', 'Caneca sem vinculo', 'fornecimento', 'estoque', 'quantidade', 5, 'valor_unitario', 1))));
+  v_ret := public.evento_inbox_processar(v_ev, null);
+  if (v_ret -> 'ignorados' -> 0 ->> 'motivo') is distinct from 'sem_champions_item_id'
+     or (v_ret -> 'ignorados' -> 0 ->> 'nome') is distinct from 'Caneca sem vinculo' then
+    raise exception '9.4: item sem vinculo deveria estar em ignorados: %', v_ret -> 'ignorados';
+  end if;
+
+  raise notice '9.5: pedido sem itens falha e fica registrado';
+  v_ev := gen_random_uuid();
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  values (v_ev, 'pedido.formalizado@2', 'Promo_Champions_V2.1', now(), '{}'::jsonb,
+          jsonb_build_object('numero', 'PED-SEM-ITENS'));
+  if public.evento_inbox_processar(v_ev, null) is not null then
+    raise exception '9.5: pedido sem itens deveria falhar';
+  end if;
+  if not exists (select 1 from public.evento_inbox_erros where evento_id = v_ev and resolvido_em is null) then
+    raise exception '9.5: falha do pedido sem itens nao foi registrada';
+  end if;
+
+  raise notice '9.6: item sem dono devolve a lista e o evento fica guardado';
+  update public.organization_members set arquivado_em = now()
+   where organization_id = v_org and user_id = v_owner;
+  v_ev := gen_random_uuid();
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  values (v_ev, 'pedido.formalizado@2', 'Promo_Champions_V2.1', now(),
+    jsonb_build_object('champions_pedido_id', '00000000-0000-4000-8000-0000000000ab'),
+    jsonb_build_object('itens', jsonb_build_array(jsonb_build_object(
+      'champions_item_id', '00000000-0000-4000-8000-0000000000ba',
+      'nome', 'Caneca', 'fornecimento', 'estoque', 'quantidade', 5, 'valor_unitario', 1))));
+  v_ret := public.evento_inbox_processar(v_ev, null);
+  if (v_ret ->> 'motivo') is distinct from 'organizacao_sem_membro' then
+    raise exception '9.6: motivo: %', v_ret ->> 'motivo';
+  end if;
+  if jsonb_typeof(v_ret -> 'sem_dono') <> 'array'
+     or (v_ret -> 'sem_dono' -> 0 ->> 'champions_item_id') is distinct from '00000000-0000-4000-8000-0000000000ba'
+     or (v_ret -> 'sem_dono' -> 0 ->> 'motivo') is distinct from 'organizacao_sem_membro' then
+    raise exception '9.6: sem_dono deveria trazer o item: %', v_ret -> 'sem_dono';
+  end if;
+
+  raise notice 'ensaio E603: 13 verificacoes ok (2 O.S., idempotente, sem_tratador, cores em array, sem cor sem a chave, personalizacoes, prazo, ignorados, erro, sem_dono)';
+
+  raise exception using errcode = 'P0001', message = '__rollback_ensaio__';
+exception when others then
+  if sqlerrm = '__rollback_ensaio__' then
+    return;
+  end if;
+  raise;
+end;
+$bloco2$;
+$bloco$;
