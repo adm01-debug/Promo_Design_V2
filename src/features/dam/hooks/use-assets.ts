@@ -80,9 +80,12 @@ function sanitizeSearchTerm(term: string): string {
   return term.replace(/[%,()]/g, " ").trim();
 }
 
-/** Opcao "Sem cliente" da UI: assets cujo `client_id` esta vazio. */
+/**
+ * Opcao "Sem cliente" da UI: assets cujo `client_id` esta vazio.
+ * `useDamLibraryResults` ja converte "none" em `null`, entao o nulo tambem e "sem cliente".
+ */
 function onlyWithoutClient(clientId: string | null | undefined): boolean {
-  return clientId === "none";
+  return clientId === "none" || clientId === null;
 }
 
 export function useAssets(organizationId: string | null, filters: AssetFilters = {}) {
