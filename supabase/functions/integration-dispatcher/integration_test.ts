@@ -13,7 +13,16 @@ import { OUTBOUND_CONTRACT_VERSION } from "../_shared/contract-version.ts";
 import { cleanText, positiveNumber, postJson, signBody, toIsoDate } from "./lib.ts";
 import { deliverToChampions } from "./adapters/champions.ts";
 import { deliverToFastGravacoes } from "./adapters/fast_gravacoes.ts";
-import { deliverToSupply } from "./adapters/supply.ts";
+import {
+  deliverToSupply,
+  grupoMaterial,
+  grupoProducao,
+  quantidadeDeCompra,
+  quantidadeLiberada,
+} from "./adapters/supply.ts";
+import { conferirAssinatura } from "../_shared/promo-tarefas/assinatura.ts";
+import { EnvelopeSchema } from "../_shared/promo-tarefas/eventos.ts";
+import { validarContrato } from "../_shared/promo-tarefas/contrato.ts";
 
 const CONFIG = { url: "https://dest.example", secret: "sekrit" };
 
@@ -636,4 +645,167 @@ Deno.test("marcar linha invalida e protegido: falha no banco nao derruba o lote"
     true,
     "mark_integration_failed sem try/catch derruba o serve e os destinos seguintes",
   );
+});
+
+// ---------------------------------------------------------------------------
+// E343: O.S. externa vai ao Supply como envelope os.fechada@1 do kit.
+// ---------------------------------------------------------------------------
+function osExternaEvent(over: Record<string, unknown> = {}): QueuedEvent {
+  const designOsId = "11111111-1111-4111-8111-111111111111";
+  const payload = {
+    evento_id: "22222222-2222-4222-8222-222222222222",
+    tipo: "os.fechada",
+    versao: 1,
+    origem: "Promo_Design_V2",
+    ocorrido_em: "2026-12-01T10:00:00Z",
+    correlacao_id: "OS-2026-001",
+    ids: {
+      design_os_id: designOsId,
+      champions_pedido_id: "55555555-5555-4555-8555-555555555555",
+      champions_item_id: "66666666-6666-4666-8666-666666666666",
+    },
+    dados: {
+      arte_url: "https://cdn.example/arte.pdf",
+      mockup_url: "https://cdn.example/mockup.png",
+      cores: ["azul"],
+      pedido_numero: "OS-2026-001",
+      aprovado_em: "2026-12-01T10:00:00Z",
+      execucao: "externa",
+      os: "OS-2026-001",
+      design_os_id: designOsId,
+      produto_nome: "Caneca",
+      produto_sku: "SKU-1",
+      produto_material: "Ceramica",
+      tecnica: "Sublimacao",
+      qtd_pedida: 100,
+      grupo_material: "outro",
+      grupo_producao: "fabricado_personalizado",
+      prazo_entrega: "2026-12-20",
+      solicitante_email: "vendedor@promo.com",
+      source: "promo_design",
+      ...over,
+    },
+  };
+  return {
+    event_id: "22222222-2222-4222-8222-222222222222",
+    entity: "service_order",
+    entity_id: designOsId,
+    event: "os.closed",
+    destination: "supply",
+    payload,
+    attempts: 1,
+  };
+}
+
+const KIT_CONFIG = { url: "https://supply.example/tarefas-inbox", secret: "segredo-supply" };
+
+Deno.test("E343: externa completa sai como envelope os.fechada@1 assinado pelo kit", async () => {
+  const { calls, fetchImpl } = captureFetch(200, "{\"ok\":true}");
+  const r = await deliverToSupply(osExternaEvent(), ctx(fetchImpl, KIT_CONFIG));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(calls.length, 1);
+  const headers = calls[0].headers as Record<string, string>;
+  const corpo = calls[0].body;
+  const ts = headers["x-timestamp"];
+  const sig = headers["x-webhook-signature"];
+  assertEquals(typeof ts, "string");
+  assertEquals(typeof sig, "string");
+  const conf = await conferirAssinatura({ segredos: [KIT_CONFIG.secret], assinatura: sig, timestamp: ts, corpo });
+  assertEquals(conf.ok, true);
+  const env = EnvelopeSchema.parse(JSON.parse(corpo));
+  assertEquals(env.tipo, "os.fechada");
+  assertEquals(env.ids.champions_pedido_id, "55555555-5555-4555-8555-555555555555");
+  const contrato = validarContrato("os.fechada", 1, { ids: env.ids, dados: env.dados });
+  assertEquals(contrato.ok, true);
+  const d = env.dados as Record<string, unknown>;
+  assertEquals(d.produto_nome, "Caneca");
+  assertEquals(d.quantidade_compra, 102);
+  assertEquals(d.acrescimo_percentual, 2);
+  assertEquals(d.grupo_material, "outro");
+  assertEquals(headers["x-evento-contrato"], "os.fechada@1");
+});
+
+Deno.test("E343: quantidade de compra — 2% (3% vidro/porcelana) para cima; lisa usa liberada", () => {
+  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "outro" }), 102);
+  assertEquals(quantidadeDeCompra({ pedida: 101, grupo: "outro" }), 104);
+  assertEquals(quantidadeDeCompra({ pedida: 1, grupo: "outro" }), 2);
+  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "vidro" }), 103);
+  assertEquals(quantidadeDeCompra({ pedida: 101, grupo: "vidro" }), 105);
+  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "gravacao_externa", liberada: 80 }), 80);
+  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "gravacao_externa", liberada: undefined }), 102);
+  assertEquals(quantidadeLiberada("100 peças"), 100);
+  assertEquals(quantidadeLiberada("  "), undefined);
+  assertEquals(grupoMaterial("Porcelana"), "vidro");
+  assertEquals(grupoMaterial("Vidro temperado"), "vidro");
+  assertEquals(grupoMaterial("Metal"), "outro");
+  assertEquals(grupoProducao("Peça lisa"), "gravacao_externa");
+  assertEquals(grupoProducao("Bordado colorido"), "fabricado_personalizado");
+});
+
+Deno.test("E343: vidro/porcelana leva grupo_material vidro e quantidade 3% a mais", async () => {
+  const { calls, fetchImpl } = captureFetch(200);
+  const ev = osExternaEvent({ produto_material: "Porcelana", grupo_material: undefined });
+  const r = await deliverToSupply(ev, ctx(fetchImpl, KIT_CONFIG));
+  assertEquals(r.outcome, "delivered");
+  const d = JSON.parse(calls[0].body).dados;
+  assertEquals(d.grupo_material, "vidro");
+  assertEquals(d.quantidade_compra, 103);
+  assertEquals(d.acrescimo_percentual, 3);
+});
+
+Deno.test("E343: peca lisa usa a quantidade liberada pela triagem", async () => {
+  const { calls, fetchImpl } = captureFetch(200);
+  const ev = osExternaEvent({ gravacao_detalhe: "Peça lisa", qtd_liberada: "80" });
+  const r = await deliverToSupply(ev, ctx(fetchImpl, KIT_CONFIG));
+  assertEquals(r.outcome, "delivered");
+  const d = JSON.parse(calls[0].body).dados;
+  assertEquals(d.grupo_producao, "gravacao_externa");
+  assertEquals(d.quantidade_compra, 80);
+  assertEquals(d.acrescimo_percentual, 0);
+});
+
+Deno.test("E343: falta mockup/arte/cores -> skipped com motivo, sem chamar o Supply", async () => {
+  const { calls, fetchImpl } = captureFetch(200);
+  for (const [campo, msg] of [
+    ["arte_url", /arte_url/],
+    ["mockup_url", /mockup_url/],
+    ["cores", /cores/],
+  ] as const) {
+    const ev = osExternaEvent({ [campo]: campo === "cores" ? [] : "" });
+    const r = await deliverToSupply(ev, ctx(fetchImpl, KIT_CONFIG));
+    assertEquals(r.outcome, "skipped", campo);
+    assertEquals(msg.test(r.reason ?? ""), true, `${campo}: ${r.reason}`);
+  }
+  assertEquals(calls.length, 0);
+});
+
+Deno.test("E343: sem item do pedido ou sem quantidade -> skipped sem chamar o Supply", async () => {
+  const { calls, fetchImpl } = captureFetch(200);
+  const semItem = osExternaEvent();
+  delete (semItem.payload.ids as Record<string, unknown>).champions_item_id;
+  const r1 = await deliverToSupply(semItem, ctx(fetchImpl, KIT_CONFIG));
+  assertEquals(r1.outcome, "skipped");
+  assertEquals(/champions_item_id/.test(r1.reason ?? ""), true, r1.reason);
+  const semQtd = osExternaEvent({ qtd_pedida: 0 });
+  const r2 = await deliverToSupply(semQtd, ctx(fetchImpl, KIT_CONFIG));
+  assertEquals(r2.outcome, "skipped");
+  assertEquals(/quantidade/.test(r2.reason ?? ""), true, r2.reason);
+  assertEquals(calls.length, 0);
+});
+
+Deno.test("E343: tarefas-inbox 422 -> skipped; 500 -> retry; 409 -> delivered", async () => {
+  const ev = osExternaEvent();
+  for (const [status, esperado] of [[422, "skipped"], [500, "retry"], [409, "delivered"]] as const) {
+    const { fetchImpl } = captureFetch(status, "{\"erro\":\"x\"}");
+    const r = await deliverToSupply(ev, ctx(fetchImpl, KIT_CONFIG));
+    assertEquals(r.outcome, esperado, String(status));
+    if (status === 422) assertEquals(/tarefas-inbox 422/.test(r.reason ?? ""), true);
+  }
+});
+
+Deno.test("E343: sem kit configurado cai na URL legada SUPPLY_WEBHOOK_URL/SECRET", async () => {
+  const { calls, fetchImpl } = captureFetch(200);
+  const r = await deliverToSupply(osExternaEvent(), ctx(fetchImpl, { url: "https://legado.example/receive", secret: "s2" }));
+  assertEquals(r.outcome, "delivered");
+  assertEquals(calls[0].url, "https://legado.example/receive");
 });
