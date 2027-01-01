@@ -56,6 +56,10 @@ function destinationConfig(destination: Destination): DestinationConfig {
       return {
         url: Deno.env.get("SUPPLY_WEBHOOK_URL") ?? "",
         secret: Deno.env.get("SUPPLY_WEBHOOK_SECRET") ?? "",
+        // E343: tarefas-inbox (kit promo-tarefas) e o destino da O.S. externa.
+        // Vazio = cai em SUPPLY_WEBHOOK_URL/SECRET, como antes.
+        kitUrl: Deno.env.get("SUPPLY_TAREFAS_INBOX_URL") ?? "",
+        kitSecret: Deno.env.get("SUPPLY_TAREFAS_INBOX_SECRET") ?? "",
       };
   }
 }
