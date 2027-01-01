@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { STATUS_CONFIG } from "@/features/service-orders/hooks/use-service-orders";
+import { STATUS_CONFIG, getNextStatuses } from "@/features/service-orders/hooks/use-service-orders";
 import type { OsStatus } from "@/features/service-orders/hooks/use-service-orders";
 import {
   DropdownMenu,
@@ -25,9 +25,10 @@ interface ServiceOrderTopBarProps {
   clientName?: string;
   productName?: string;
   currentStatus: OsStatus;
-  setCurrentStatus: (s: OsStatus) => void;
+  /** Situação gravada no banco: é ela que diz quais passos podem ser escolhidos. */
+  savedStatus: OsStatus;
+  onChangeStatus: (s: OsStatus) => void;
   saved: boolean;
-  setSaved: (s: boolean) => void;
   onSave: () => void;
   onPreviewPdf: () => void;
   onPrint: () => void;
@@ -41,9 +42,9 @@ const ServiceOrderTopBar = ({
   clientName,
   productName,
   currentStatus,
-  setCurrentStatus,
+  savedStatus,
+  onChangeStatus,
   saved,
-  setSaved,
   onSave,
   onPreviewPdf,
   onPrint,
@@ -53,6 +54,11 @@ const ServiceOrderTopBar = ({
   const [copied, setCopied] = useState(false);
 
   const summary = [clientName, productName].filter(Boolean).join(" · ");
+  // E059: só os próximos passos válidos a partir da situação gravada.
+  const statusOpcoes = [
+    savedStatus,
+    ...getNextStatuses(savedStatus).filter((s) => s !== savedStatus),
+  ];
 
   const handleCopyOs = () => {
     navigator.clipboard.writeText(osNumber);
@@ -93,13 +99,7 @@ const ServiceOrderTopBar = ({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {editId && (
-          <Select
-            value={currentStatus}
-            onValueChange={(v) => {
-              setCurrentStatus(v as OsStatus);
-              setSaved(false);
-            }}
-          >
+          <Select value={currentStatus} onValueChange={(v) => onChangeStatus(v as OsStatus)}>
             <SelectTrigger
               className={`w-40 h-9 text-sm font-medium ${STATUS_CONFIG[currentStatus].bg} ${STATUS_CONFIG[currentStatus].color}`}
               aria-label="Situação da OS"
@@ -107,13 +107,11 @@ const ServiceOrderTopBar = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {(Object.entries(STATUS_CONFIG) as [OsStatus, { label: string }][]).map(
-                ([key, cfg]) => (
-                  <SelectItem key={key} value={key}>
-                    {cfg.label}
-                  </SelectItem>
-                ),
-              )}
+              {statusOpcoes.map((key) => (
+                <SelectItem key={key} value={key}>
+                  {STATUS_CONFIG[key].label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         )}

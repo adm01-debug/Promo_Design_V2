@@ -21,7 +21,8 @@ const ordem = (id: string, clientName: string) => ({
   status: "aberta",
 });
 const ordens = { a: ordem("a", "Ana"), b: ordem("b", "Bruno") };
-const updateOrder = vi.fn(async () => {});
+const updateOrder = vi.fn(async (_id: string, _patch: Record<string, unknown>) => {});
+const updateStatus = vi.fn(async () => {});
 const addOrder = vi.fn(async () => ({ id: "n" }));
 
 vi.mock("@/features/service-orders", async () => ({
@@ -29,6 +30,7 @@ vi.mock("@/features/service-orders", async () => ({
     getOrder: (id: string) => ordens[id as "a" | "b"],
     addOrder,
     updateOrder,
+    updateStatus,
     isLoading: false,
     isError: false,
     isFetching: false,
@@ -90,6 +92,8 @@ describe("trocar de OS com outra aberta", () => {
   beforeEach(() => {
     addOrder.mockClear();
     updateOrder.mockClear();
+    updateStatus.mockClear();
+    updateStatus.mockResolvedValue(undefined);
   });
 
   it("mostra a OS pedida e salva nela", async () => {
@@ -100,6 +104,8 @@ describe("trocar de OS com outra aberta", () => {
     salvar();
     await waitFor(() => expect(updateOrder).toHaveBeenCalled());
     expect(updateOrder.mock.calls[0]).toMatchObject(["b", { clientName: "Bruno" }]);
+    // E058: a situacao vai pelo seletor, nao pelo Salvar.
+    expect(updateOrder.mock.calls[0][1]).not.toHaveProperty("status");
   });
 
   it("com alteração não salva, pergunta; continuar editando fica na primeira", async () => {
