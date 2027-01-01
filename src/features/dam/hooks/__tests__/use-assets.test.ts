@@ -97,6 +97,28 @@ beforeEach(() => {
   rpcResult = { data: [], error: null };
 });
 
+describe("useAssets - busca com virgula", () => {
+  it("a virgula do termo chega escapada ao filtro or()", async () => {
+    terminalResult = { data: [], error: null, count: 0 };
+    const { result } = renderUseAssets({ search: "Caneca, azul, preta", sortBy: "name" });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    const [filtro] = (orSpy.mock.calls[0] ?? [""]) as [string];
+    expect(filtro).toContain("Caneca");
+    expect(filtro).toContain("azul");
+    expect(filtro).toContain("preta");
+    const termos = filtro.split(",");
+    expect(termos).toHaveLength(2);
+    expect(termos.every((x) => x.includes("Caneca") && x.includes("preta"))).toBe(true);
+  });
+
+  it("termo so de virgulas vira busca vazia, sem filtro quebrado", async () => {
+    terminalResult = { data: [], error: null, count: 0 };
+    const { result } = renderUseAssets({ search: ",,", sortBy: "name" });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(orSpy).not.toHaveBeenCalled();
+  });
+});
+
 describe("useAssets — tagsMode", () => {
   it("uses .contains when tagsMode is 'all'", async () => {
     terminalResult = { data: [{ id: "a1" }, { id: "a2" }], error: null, count: 2 };
