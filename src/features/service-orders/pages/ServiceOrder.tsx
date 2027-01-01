@@ -59,6 +59,7 @@ import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
 import type { Asset } from "@/features/dam";
 import AssetVersionUpdateBanner from "@/features/service-orders/components/AssetVersionUpdateBanner";
 import StatusHistoryPanel from "@/features/service-orders/components/StatusHistoryPanel";
+import EnvioSupplyPanel from "@/features/service-orders/components/EnvioSupplyPanel";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { usePageTitle } from "@/hooks/use-page-title";
@@ -1049,7 +1050,12 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
               />
             </section>
 
-            {editId && <StatusHistoryPanel serviceOrderId={editId} />}
+            {editId && (
+              <>
+                <EnvioSupplyPanel serviceOrderId={editId} execucao={form.execucao} />
+                <StatusHistoryPanel serviceOrderId={editId} />
+              </>
+            )}
 
             <div className="flex justify-end pb-6">
               <Button
