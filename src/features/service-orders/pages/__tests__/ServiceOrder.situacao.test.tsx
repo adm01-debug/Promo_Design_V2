@@ -1,8 +1,13 @@
 import { describe, expect, it, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react";
-import * as ReactDOM from "react-dom";
 import { MemoryRouter } from "react-router-dom";
 import { toast } from "sonner";
+
+// O Radix mede os itens com ReactDOM.flushSync ao abrir; dentro de um act() ele renderiza nanossegundos.
+vi.mock("react-dom", async (importOriginal) => {
+  const real = await importOriginal<typeof import("react-dom")>();
+  return { ...real, flushSync: (fn: unknown) => (fn as () => void)() };
+});
 
 vi.mock("sonner", () => ({
   toast: { success: vi.fn(), error: vi.fn(), message: vi.fn(), info: vi.fn() },
@@ -99,11 +104,6 @@ const acharSeletor = () =>
   );
 
 const listaAberta = () => document.querySelector<HTMLElement>('[role="listbox"]')!;
-/** Opcoes do seletor como o usuario as le (o texto de cada item, sem os marcadores internos do Radix). */
-const rotulos = (lista: HTMLElement) =>
-  Array.from(lista.querySelectorAll<HTMLElement>('[role="option"]')).map((o) =>
-    (o.textContent ?? "").trim(),
-  );
 
 // O Radix le `event.pointerType`; o jsdom nao define PointerEvent, entao o wrapper o cria para nos.
 const pointer = (type: string) => {
@@ -117,7 +117,9 @@ const pointer = (type: string) => {
 /** Abre o seletor de situacao e devolve as opcoes oferecidas. */
 const opcoes = async () => {
   abrirSeletor(acharSeletor()!);
-  return rotulos(listaAberta());
+  return Array.from(listaAberta().querySelectorAll<HTMLElement>('[role="option"]')).map((o) =>
+    (o.textContent ?? "").trim(),
+  );
 };
 
 const escolher = async (rotulo: string) => {
@@ -128,19 +130,10 @@ const escolher = async (rotulo: string) => {
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
   // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
-  // O Radix mede os itens com flushSync ao abrir: dentro de um act() essa medicao renderizaria nanossegundos.
-  const flush = ReactDOM.flushSync;
-  const espiar = vi.spyOn(ReactDOM, "flushSync").mockImplementation(((fn: () => void) =>
-    act(() => fn())) as unknown as typeof ReactDOM.flushSync);
-  try {
-    await act(async () => {
-      opcao.focus();
-      fireEvent.keyDown(opcao, { key: "Enter" });
-    });
-  } finally {
-    espiar.mockRestore();
-    void flush;
-  }
+  await act(async () => {
+    opcao.focus();
+    fireEvent.keyDown(opcao, { key: "Enter" });
+  });
 };
 
 const seletor = () => acharSeletor()!;
