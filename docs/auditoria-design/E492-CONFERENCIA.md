@@ -338,33 +338,34 @@ Atenção: a lista de 43 itens (`E492-LISTA.md`) é de outra fonte (`AUDITORIA-C
 e já está conferida em `E492-CONFERENCIA.md` nos números 1–43; esta tabela cobre os 57 achados
 da auditoria de telas (`auditoria-front-2026-12-26.md`) citados na ordem `E492.md`.
 
-## 3. Como a conta dos 57 fecha (acrescimo de 01/01/2027)
+## 3. Como a conta dos 57 fecha (acréscimo de 01/01/2027)
 
-A auditoria de telas (\) confirma **71 problemas**: 2 criticos, 12 altos,
-**35 medios e 22 baixos**. Os 57 desta etapa sao os 35 + 22 de \ e \.
+A auditoria de telas (`docs/auditoria-front-2026-12-26.md`) confirma **71 problemas**: 2 críticos, 12 altos,
+**35 médios e 22 baixos**. Os 57 desta etapa são os 35 + 22 de `## Médios` e `## Baixos`.
 
-A lista anterior (\) trazia **43** itens com gravidade media ou baixa, mas de **outra** auditoria
-(\, secao 1.5): 28 medios + 15 baixos, com sequencia propria.
-Os 14 que faltavam para 57 tem numero da auditoria de telas e nao aparecem naquela sequencia (ou aparecem com
-outro texto). O cruzamento foi feito pelo texto do achado e pelo arquivo citado, nunca so pelo numero.
+A lista anterior (`E492-LISTA.md`) trazia **43** itens com gravidade média ou baixa, mas de **outra** auditoria
+(`docs/auditoria-design/AUDITORIA-COMPLETA.md`, seção 1.5): 28 médios + 15 baixos, com sequência própria.
+Os 14 que faltavam para 57 têm número da auditoria de telas e não aparecem naquela sequência (ou aparecem com
+outro texto). O cruzamento foi feito pelo texto do achado e pelo arquivo citado, nunca só pelo número.
 
-| #   | Achado (auditoria de telas) | Gravidade | Por que entra |
-| --- | --------------------------- | --------- | ------------- |
-| 12 | Ordenar por relevancia ignora o filtro "modificado em" e erra o total de arquivados | Medio | \; nao consta da sequencia de 43 |
-| 23 | Com o menu recolhido, clicar em um modulo nao faz nada | Medio | \; nao consta da sequencia de 43 |
-| 44 | Cards de status do Dashboard parecem clicaveis mas levam a lista sem filtro | Baixo | \; nao consta da sequencia de 43 |
-| 45 | Cliente exibe selo "Inativo", mas nenhuma tela grava \ | Baixo | \; nao consta da sequencia de 43 |
-| 46 | "Clonar template" gera outro template, nao um rascunho comum | Baixo | \; nao consta da sequencia de 43 |
-| 47 | Convite vencido continua com o botao "Aceitar Convite" e falha calado | Baixo | \; nao consta da sequencia de 43 |
-| 48 | Filtro de tabelas do log de auditoria baixa ate 2.000 linhas e pode vir incompleto | Baixo | \; nao consta da sequencia de 43 |
-| 55 | Cinco exclusoes usam o \ do navegador em vez do AlertDialog | Baixo | conjunto \; nao consta da sequencia de 43 |
-| 56 | "Adicionar a colecao" nao atualiza o botao e o 2o clique da erro | Baixo | \; nao consta da sequencia de 43 |
-| 57 | Nome do produto cortado no catalogo sem \ | Baixo | \; nao consta da sequencia de 43 |
-| 14 | Botoes do editor ficam fora da tela em janelas menores | Medio | grupo de layout da auditoria de telas (\) |
-| 26 | Grafico Atividade do Historico de Videos mostra barras inventadas | Medio | \; nao consta da sequencia de 43 |
-| 38 | Tela de modelos da duas instrucoes diferentes e mistura termos | Medio | \; nao consta da sequencia de 43 |
-| 43 | Aviso que surge com janela aberta consome o primeiro Esc | Baixo | \; nao consta da sequencia de 43 |
+| #   | Achado (auditoria de telas)                                                         | Gravidade | Por que entra                                               |
+| --- | ----------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------- |
+| 12  | Ordenar por relevância ignora o filtro "modificado em" e erra o total de arquivados | Médio     | `use-assets.ts:107`; não consta da sequência de 43          |
+| 23  | Com o menu recolhido, clicar em um módulo não faz nada                              | Médio     | `AppSidebar.tsx:148`; não consta da sequência de 43         |
+| 44  | Cards de status do Dashboard parecem clicáveis mas levam à lista sem filtro         | Baixo     | `ServiceOrderDashboard.tsx`; não consta da sequência de 43  |
+| 45  | Cliente exibe selo "Inativo", mas nenhuma tela grava `is_active`                    | Baixo     | `ClientsPage.tsx`; não consta da sequência de 43            |
+| 46  | "Clonar template" gera outro template, não um rascunho comum                        | Baixo     | `MockupTemplates.tsx:55-71`; não consta da sequência de 43  |
+| 47  | Convite vencido continua com o botão "Aceitar Convite" e falha calado               | Baixo     | `Dashboard.tsx:85-90`; não consta da sequência de 43        |
+| 48  | Filtro de tabelas do log de auditoria baixa até 2.000 linhas e pode vir incompleto  | Baixo     | `use-audit-log.ts`; não consta da sequência de 43           |
+| 55  | Cinco exclusões usam o `confirm()` do navegador em vez do AlertDialog               | Baixo     | conjunto `src/**`; não consta da sequência de 43            |
+| 56  | "Adicionar à coleção" não atualiza o botão e o 2º clique dá erro                    | Baixo     | `AddToCollectionDialog.tsx`; não consta da sequência de 43  |
+| 57  | Nome do produto cortado no catálogo sem `title`                                     | Baixo     | `CatalogProductGrid.tsx:108`; não consta da sequência de 43 |
+| 14  | Botões do editor ficam fora da tela em janelas menores                              | Médio     | `EditorTopBar.tsx`; não consta da sequência de 43           |
+| 26  | Gráfico Atividade do Histórico de Vídeos mostra barras inventadas                   | Médio     | `video`; não consta da sequência de 43                      |
+| 38  | Tela de modelos dá duas instruções diferentes e mistura termos                      | Médio     | `MockupTemplates`; não consta da sequência de 43            |
+| 43  | Aviso que surge com janela aberta consome o primeiro Esc                            | Baixo     | `ui/dialog.tsx`; não consta da sequência de 43              |
 
-Conferencia final da tabela acima de \: **57 linhas**, **57 com situacao e evidencia ou
-motivo**, **0 em aberto**. Os arquivos citados existem na main de hoje (59 de 59 arquivos distintos, por
-\), \ continua "publico" e os testes citados passam.
+Conferência final da tabela de `## Fechamento dos 57`: **57 linhas**, **57 com situação e evidência ou
+motivo**, **0 em aberto**. Os arquivos citados existem na main de hoje (56 dos 57 itens apontam arquivo
+existente por `git ls-files`; o item 55 é o conjunto `src/**`), `AGENTS.md:25` continua "público" e os
+testes citados passam.
