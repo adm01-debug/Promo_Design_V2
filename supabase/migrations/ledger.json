@@ -1243,6 +1243,16 @@
       "arquivo": "20270110100000_decisao_do_cliente_vai_ao_crm.sql",
       "aplicada_em": null,
       "sha256": "fb0e5828a04cb28cab1afff408f2e9a132a0bd3f246e31aed1f45042611f5139"
+    },
+    {
+      "arquivo": "20270110090000_cores_do_evento_em_lista.sql",
+      "aplicada_em": null,
+      "sha256": "99e4531c7f130dc0f512c1482a1e6647bb375f311d84f2536c4c2c1491f8037d"
+    },
+    {
+      "arquivo": "20270111100000_os_do_pedido_formalizado.sql",
+      "aplicada_em": null,
+      "sha256": "a3982f80f62e281ba2dde5511a01eaa2ce6de563d6db45cf52146fc29f437cb6"
     }
   ]
 }
