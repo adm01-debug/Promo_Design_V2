@@ -346,6 +346,8 @@ Deno.test("payloadDaDecisao: contrato do Champions com a decisao embutida", () =
   const p = payloadDaDecisao(ev!);
   assertEquals(p.design_id, LINHA_DECIDIDA.design_id);
   assertEquals(p.owner_email, LINHA_DECIDIDA.seller_email);
+  // O adapter do Champions le `seller_email`; o evento tem que trazer esse nome.
+  assertEquals(p.seller_email, LINHA_DECIDIDA.seller_email);
   assertEquals(p.approval, {
     status: "rejected",
     decided_at: LINHA_DECIDIDA.decided_at,
