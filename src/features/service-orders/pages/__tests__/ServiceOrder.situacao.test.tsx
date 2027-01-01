@@ -117,6 +117,8 @@ const opcoes = async () => {
   );
 };
 
+const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 const escolher = async (rotulo: string) => {
   const combo = acharSeletor()!;
   abrirSeletor(combo);
@@ -124,14 +126,13 @@ const escolher = async (rotulo: string) => {
   const opcao = Array.from(lista.querySelectorAll<HTMLElement>('[role="option"]')).find(
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
-  // O Radix seleciona a opcao clicando nela (pointerdown + click), como o mouse faz.
-  await act(async () => {
-    fireEvent(opcao, pointer("pointerdown"));
-    fireEvent(opcao, pointer("pointerup"));
-    fireEvent.click(opcao);
-  });
+  // Mouse de verdade: o Radix confirma a opcao no pointerup e so fecha o menu no click.
+  // A troca de situacao e assincrona (vai ao banco); espera o menu fechar antes de seguir.
+  fireEvent(opcao, pointer("pointerup"));
+  fireEvent.click(opcao);
+  await esperar(0);
+  for (let i = 0; i < 60 && document.querySelector('[role="listbox"]'); i++) await esperar(25);
 };
-
 const seletor = () => acharSeletor()!;
 
 describe("trocar a situacao dentro da OS", () => {
