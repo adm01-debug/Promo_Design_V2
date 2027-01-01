@@ -18,7 +18,8 @@
 --      processado_em, como antes da E603;
 --   7. fechar a O.S. (status aprovada) publica `os.fechada` com `cores` em
 --      array (["Azul","Vermelho"]), sem repetir e sem vazio;
---   8. O.S. sem arte continua indo para evento_publicacao_falha (`arte_ausente`).
+--   8. O.S. sem arte continua indo para evento_publicacao_falha (`arte_ausente`);
+--  10. `ids` do os.fechada so com os ids do contrato os.fechada@1 (sem os_number/pedido_numero).
 --
 -- Tudo roda num bloco unico; ao final tudo que o ensaio inseriu volta (rollback).
 do $bloco$
@@ -343,6 +344,32 @@ begin
   if not found then raise exception '8: os.fechada da O.S. sem cor nao foi publicado'; end if;
   if v_cor ? 'cores' then raise exception '8: O.S. sem cor publicou cores = %', v_cor -> 'cores'; end if;
   if coalesce(v_cor ->> 'arte_url', '') = '' then raise exception '8: payload sem arte_url'; end if;
+
+  -- 10. (conserto do contrato) A O.S. nascida do pedido formalizado, fechada
+  -- com arte, mockup e cores, publica `os.fechada` cujo `ids` so tem os campos
+  -- do contrato os.fechada@1 (design_os_id, champions_pedido_id,
+  -- champions_item_id): sem `os_number` e sem `pedido_numero` (esses ficam em
+  -- `dados.pedido_numero`). A prova contra o contrato em si e feita fora
+  -- (validarContrato); aqui garante-se o formato gravado no outbox.
+  v_ev := gen_random_uuid();
+  insert into public.service_orders (user_id, organization_id, os_number, client_name, product_name, status,
+                                     champions_pedido_id, champions_item_id, art_colors, art_file, mockup_image_url)
+  values (v_owner, v_org, 'OS-ENSAIO-IDS-' || left(v_ev::text, 8), 'ACME', 'Caneca', 'aberta',
+          gen_random_uuid(), gen_random_uuid(), 'Azul, Vermelho', 'data:image/png;base64,ARTE_IDS', 'data:image/png;base64,MOCK_IDS')
+  returning id into v_os_id;
+  update public.service_orders set status = 'aprovada' where id = v_os_id;
+  select ids, dados into v_ret, v_cor from public.outbox
+   where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
+  if not found then raise exception '10: os.fechada da O.S. com ids do contrato nao foi publicado'; end if;
+  if v_ret ? 'os_number' or v_ret ? 'pedido_numero' then
+    raise exception '10: ids do os.fechada ainda leva campo fora do contrato: %', v_ret;
+  end if;
+  if coalesce(v_ret ->> 'champions_pedido_id', '') = '' or coalesce(v_ret ->> 'champions_item_id', '') = '' then
+    raise exception '10: ids do os.fechada sem os dois ids do pedido: %', v_ret;
+  end if;
+  if (v_cor ->> 'pedido_numero') is null or (v_cor -> 'cores') <> '["Azul","Vermelho"]'::jsonb then
+    raise exception '10: dados do os.fechada sem pedido_numero/cores: %', v_cor;
+  end if;
 
   raise notice 'ensaio E603: 13 verificacoes ok (2 O.S., idempotente, sem_tratador, cores em array, sem cor sem a chave, personalizacoes, prazo, ignorados, erro, sem_dono)';
 
