@@ -130,15 +130,17 @@ const escolher = async (rotulo: string) => {
     (o) => (o.textContent ?? "").trim() === rotulo,
   )!;
   // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
-  const __t = performance.now();
+  // Teclado: foca a opcao, como as setas fazem, e confirma com Enter (como num usuario real).
+  // Dentro de um act(assincrono) o React drena a fila ate zerar; o fechamento do Radix agenda um
+  // setImmediate que nunca esvazia sozinho e cada caso gastava ~20s. Com act sincrono + espera da lista
+  // sumir, os updates do fechamento ainda sao processados dentro do mesmo turno.
   act(() => {
     opcao.focus();
     fireEvent.keyDown(opcao, { key: "Enter" });
   });
-  console.error("SYNC ms=" + Math.round(performance.now() - __t));
-  const __t2 = performance.now();
-  await vi.waitFor(() => { expect(opcao.isConnected).toBe(false); }, { timeout: 30000 });
-  console.error("DRENO ms=" + Math.round(performance.now() - __t2));
+  await vi.waitFor(() => {
+    expect(document.querySelector("[role=listbox]")).toBeNull();
+  });
 };
 
 const seletor = () => acharSeletor()!;
