@@ -14,6 +14,7 @@ const inSpy = vi.fn();
 const containsSpy = vi.fn();
 const overlapsSpy = vi.fn();
 const orSpy = vi.fn();
+const isSpy = vi.fn();
 const orderSpy = vi.fn();
 const rangeSpy = vi.fn();
 const fromSpy = vi.fn();
@@ -44,6 +45,10 @@ function makeBuilder() {
   };
   builder.or = (...args: unknown[]) => {
     orSpy(...args);
+    return chain();
+  };
+  builder.is = (...args: unknown[]) => {
+    isSpy(...args);
     return chain();
   };
   builder.range = (...args: unknown[]) => {
@@ -222,6 +227,14 @@ describe("useAssets — relevance sorting", () => {
     expect(fromSpy).toHaveBeenCalledWith("assets");
     const [col] = (orderSpy.mock.calls[0] ?? []) as [string, unknown];
     expect(col).toBe("created_at");
+  });
+
+  it("manda 'sem cliente' como client_id is null no ramo do builder (clientId null da tela)", async () => {
+    const { result } = renderUseAssets({ clientId: null });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(rpcSpy).not.toHaveBeenCalled();
+    expect(isSpy).toHaveBeenCalledWith("client_id", null);
+    expect(eqSpy).not.toHaveBeenCalledWith("client_id", null);
   });
 });
 
