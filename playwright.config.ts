@@ -2,6 +2,9 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
+  // prova-e413-tela.spec.ts e prova de aceite apontada para um app vivo em
+  // PROVA_BASE_URL (padrao 127.0.0.1:5198); fora do CI ela nao tem alvo.
+  testIgnore: ["**/prova-e413-tela.spec.ts"],
   timeout: 30000,
   retries: 1,
   use: {
