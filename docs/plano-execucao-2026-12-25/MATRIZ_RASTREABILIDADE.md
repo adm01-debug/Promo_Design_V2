@@ -7,14 +7,14 @@
 | --- | --- | --- | --- | --- | --- |
 | EX-03 | Ir de uma OS para outra sem fechar a tela mantém os dados da primeira e Salvar grava na segunda | ❌ aberto | E016 | - | |
 | EX-06 | O que se digita enquanto a OS está salvando fica marcado como salvo | 🟨 parcial | E017 | - | |
-| EX-08 | OS já entregue e OS que vence hoje aparecem como atrasadas no painel e na lista | ❌ aberto | E057 | D11 | |
+| EX-08 | OS já entregue e OS que vence hoje aparecem como atrasadas no painel e na lista | resolvido | E057 | D11 | E057
 | EX-11 | Quando o servidor falha ao buscar a organização, as telas mandam criar uma ou parecem vazias | 🟨 parcial | E019 | - | |
 | EX-15 | Com o servidor fora, o mapa de atividade mostra o mês apagado e total zero | 🟨 parcial | E089 | - | |
 | EX-18 | Se as categorias falham em segundo plano, buscar no Catálogo não muda a lista e nada avisa | ❌ aberto | E085 | - | |
 | EX-22 | Tentar novamente e Limpar filtros fazem o teclado perder o lugar em várias telas | 🟨 parcial | E161 | - | |
 | EX-24 | O teste da tela de redefinir senha pode falhar ao acaso | ❌ aberto | E053 | - | |
-| FE-01 | OS já entregue conta como atrasada | ❌ aberto | E057 | D11 | |
-| FE-02 | OS com entrega hoje já aparece como atrasada | ❌ aberto | E057 | - | |
+| FE-01 | OS já entregue conta como atrasada | resolvido | E057 | D11 | E057
+| FE-02 | OS com entrega hoje já aparece como atrasada | resolvido | E057 | - | E057
 | FE-03 | Mudar a situação dentro da OS só vale depois de Salvar, e a tela não diz isso | 🟨 parcial | E058 | D12 | |
 | FE-04 | Dentro da OS dá para escolher qualquer situação, mesmo pulando etapas | ❌ aberto | E059, E060 | - | |
 | FE-05 | OS duplicada sai com -COPY no número e a segunda cópia falha | ❌ aberto | E061 | D13 | |

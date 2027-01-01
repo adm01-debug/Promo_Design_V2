@@ -28,6 +28,24 @@ export interface StatusPieSlice {
   [key: string]: string | number;
 }
 
+/** Meia-noite local do dia de referencia. */
+function startOfDay(reference: Date): Date {
+  return new Date(reference.getFullYear(), reference.getMonth(), reference.getDate());
+}
+
+const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})/;
+
+/**
+ * Dia de entrega lido como data local ("aaaa-mm-dd" ou ISO com hora).
+ * 31/12/2026: redesenhado para aceitar ISO completo tambem; data pura vira
+ * meia-noite local. Texto fora do padrao devolve "Invalid Date" (nunca atrasa
+ * uma ordem por causa de sujeira).
+ */
+function deliveryDay(deliveryDate: string): Date {
+  const m = DATE_ONLY.exec(deliveryDate.trim());
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(NaN);
+}
+
 export interface DashboardMetrics {
   byStatus: Record<OsStatus, number>;
   techniqueBarData: TechniqueBar[];
@@ -44,10 +62,17 @@ export interface DashboardMetrics {
  * mesma função.
  */
 export function isOverdue(order: StoredServiceOrder, reference: Date = new Date()): boolean {
-  if (!order.deliveryDate || order.status === "concluida" || order.status === "cancelada") {
+  if (
+    !order.deliveryDate ||
+    order.status === "concluida" ||
+    order.status === "cancelada" ||
+    order.status === "entregue"
+  ) {
     return false;
   }
-  return new Date(order.deliveryDate) < reference;
+  // Compara dia com dia no horario local: "aaaa-mm-dd" vira meia-noite local,
+  // entao uma entrega para hoje so conta como atrasada a partir de amanha.
+  return deliveryDay(order.deliveryDate) < startOfDay(reference);
 }
 
 /**
@@ -84,7 +109,7 @@ export function computeDashboardMetrics(
 
   const deliveriesThisMonth = orders.filter((o) => {
     if (!o.deliveryDate) return false;
-    const d = new Date(o.deliveryDate);
+    const d = deliveryDay(o.deliveryDate);
     return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
   });
 
