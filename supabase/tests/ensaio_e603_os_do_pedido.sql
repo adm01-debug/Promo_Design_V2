@@ -247,18 +247,6 @@ exception when others then
 
   raise notice 'ensaio E603: 8 verificacoes ok';
 end;
-$bloco$;
-
--- 9. Os defeitos que o ensaio de cima deixava passar (banco descartavel).
---
--- 9.1 cor vazia vira `null` e nunca `[]`; lista sai sem repetir e sem vazio;
--- 9.2 pedido com duas personalizacoes: as cores das duas ficam nas observacoes;
--- 9.3 prazo so com a data: o texto (`dd/mm`) e o mesmo dia do campo
---     `prazo_da_arte` (antes saia um dia antes, por fuso);
--- 9.4 item sem `champions_item_id`: registrado em `ignorados` (antes sumia);
--- 9.5 pedido sem `itens`: erro registrado em evento_inbox_erros (antes passava
---     calado, com O.S. nenhuma e motivo vazio);
--- 9.6 item sem dono: a lista volta em `sem_dono` e o evento continua guardado.
 do $bloco2$
 declare
   v_owner  uuid := '00000000-0000-0000-0000-0000000000c1';
@@ -300,8 +288,8 @@ begin
       'itens', jsonb_build_array(jsonb_build_object('champions_item_id', '00000000-0000-4000-8000-0000000000b9',
         'nome', 'Caneca', 'fornecimento', 'estoque', 'quantidade', 10, 'valor_unitario', 1,
         'personalizacoes', jsonb_build_array(
-          jsonb_build_object('tecnica', 'Silk', 'local', 'Frente', 'cores', 2, 'prazo', '2027-02-12'),
-          jsonb_build_object('tecnica', 'Bordado', 'local', 'Verso', 'cores', 3, 'prazo', '2027-02-16'))))));
+          jsonb_build_object('tecnica', 'Silk', 'local', 'Frente', 'cores', 2, 'prazo', '2027-02-25'),
+          jsonb_build_object('tecnica', 'Bordado', 'local', 'Verso', 'cores', 3, 'prazo', '2027-02-28'))))));
   v_ret := public.evento_inbox_processar(v_ev, null);
   select * into v_os from public.service_orders where champions_item_id = '00000000-0000-4000-8000-0000000000b9';
   if not found then raise exception '9.2: O.S. do pedido nao nasceu: %', v_ret; end if;
@@ -309,15 +297,18 @@ begin
      or position('Verso em C3 cores' in v_os.observations) = 0 then
     raise exception '9.2: cores das personalizacoes: %', v_os.observations;
   end if;
-  -- 12/02 e a data mais apertada; 15/02 e a do pedido. Antes o texto dizia
-  -- 11/02 (um dia antes) por causa do fuso na conversao.
-  if (v_ret -> 'abertas' -> 0 ->> 'prazo_da_arte')::timestamptz <> date '2027-02-12'::timestamptz then
+  -- 25/02 e o prazo da arte (o da 1a personalizacao); 15/02 e a entrega.
+  -- Antes o texto dizia 24/02, um dia antes, por causa do fuso na conversao.
+  -- no dia: meia-noite de Sao Paulo, que em UTC cai as 03:00 do mesmo dia.
+  if (v_ret -> 'abertas' -> 0 ->> 'prazo_da_arte')::timestamptz is distinct from
+     ((date '2027-02-25'::timestamp) at time zone 'America/Sao_Paulo') then
     raise exception '9.3: prazo_da_arte: %', v_ret -> 'abertas' -> 0 ->> 'prazo_da_arte';
   end if;
-  if v_os.observations not like '%Prazo da arte: 12/02/2027%' then
+
+  if v_os.observations not like '%Prazo da arte: 25/02/2027%' then
     raise exception '9.3: texto do prazo: %', v_os.observations;
   end if;
-  if v_os.delivery_date is distinct from date '2027-02-16' then raise exception '9.3: entrega %', v_os.delivery_date; end if;
+  if v_os.delivery_date is distinct from date '2027-02-15' then raise exception '9.3: entrega %', v_os.delivery_date; end if;
 
   raise notice '9.4: item sem vinculo entra em ignorados';
   v_ev := gen_random_uuid();
@@ -373,5 +364,15 @@ exception when others then
   end if;
   raise;
 end;
-$bloco2$;
 $bloco$;
+
+-- 9. Os defeitos que o ensaio de cima deixava passar (banco descartavel).
+--
+-- 9.1 cor vazia vira `null` e nunca `[]`; lista sai sem repetir e sem vazio;
+-- 9.2 pedido com duas personalizacoes: as cores das duas ficam nas observacoes;
+-- 9.3 prazo so com a data: o texto (`dd/mm`) e o mesmo dia do campo
+--     `prazo_da_arte` (antes saia um dia antes, por fuso);
+-- 9.4 item sem `champions_item_id`: registrado em `ignorados` (antes sumia);
+-- 9.5 pedido sem `itens`: erro registrado em evento_inbox_erros (antes passava
+--     calado, com O.S. nenhuma e motivo vazio);
+-- 9.6 item sem dono: a lista volta em `sem_dono` e o evento continua guardado.

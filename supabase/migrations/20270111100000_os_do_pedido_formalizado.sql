@@ -99,6 +99,7 @@ declare
   v_entrega   text;
   v_entrega_data date;
   v_prazo_j   timestamptz;
+  v_prazo_tem_hora boolean := false;
   v_abertas   jsonb := '[]'::jsonb;
   v_ja        jsonb := '[]'::jsonb;
   v_sem_dono  jsonb := '[]'::jsonb;
@@ -251,11 +252,12 @@ begin
     exception when others then
       v_prazo_i := v_prazo;
     end;
-    -- Data sem hora (o pedido manda o dia prometido) e dia de calendario: fica
-    -- a meia-noite de Sao Paulo. Como timestamptz, meia-noite UTC cairia no dia
-    -- anterior ao escrever em America/Sao_Paulo, e a O.S. sairia com dois prazos.
-    if v_prazo_i = date_trunc('day', v_prazo_i) then
-      v_prazo_j := date_trunc('day', v_prazo_i) at time zone 'America/Sao_Paulo';
+    -- Data do pedido (sem hora): o dia prometido e o que o pedido leva
+    -- escrito. Virar meia-noite UTC cruzaria o fuso para o dia anterior no
+    -- texto da O.S.; fica meia-noite de Sao Paulo (03:00 UTC) do mesmo dia.
+    v_prazo_tem_hora := v_prazo_i <> date_trunc('day', v_prazo_i);
+    if not v_prazo_tem_hora then
+      v_prazo_j := (v_prazo_i at time zone 'UTC')::date::timestamp at time zone 'America/Sao_Paulo';
       if v_prazo_j >= v_prazo then v_prazo_i := v_prazo_j; end if;
     end if;
 
@@ -296,7 +298,8 @@ begin
       greatest(ceil(v_qtd)::int, 1),
       v_cores,
       left(
-        'Prazo da arte: ' || to_char(v_prazo_i at time zone 'America/Sao_Paulo', 'DD/MM/YYYY')
+        'Prazo da arte: ' || to_char(case when v_prazo_tem_hora then v_prazo_i
+                                            else v_prazo_i at time zone 'America/Sao_Paulo' end, 'DD/MM/YYYY')
         || case when jsonb_array_length(v_pers) > 1
            then ' | Personalizacoes: ' || (
              select string_agg(coalesce(nullif(btrim(coalesce(p ->> 'tecnica', '')), ''), 'A DEFINIR')
