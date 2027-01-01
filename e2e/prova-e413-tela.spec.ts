@@ -14,6 +14,8 @@ const MB = 1024 * 1024;
 
 type Reg = { id: string; [k: string]: unknown };
 
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#334155"/></svg>';
+
 function banco() {
   const base = {
     organization_id: ORG,
@@ -32,10 +34,10 @@ function banco() {
   };
   return {
     assets: [
-      { ...base, id: "a1", name: "Caneca azul", file_size: 0.5 * MB, client_id: null, storage_path: "a1.svg" },
-      { ...base, id: "a2", name: "Caneca preta", file_size: 3 * MB, client_id: "c1", storage_path: "a2.svg" },
-      { ...base, id: "a3", name: "Camiseta branca", file_size: 10 * MB, client_id: null, storage_path: "a3.svg" },
-      { ...base, id: "a4", name: "Garrafa inox", file_size: 25 * MB, client_id: "c1", storage_path: "a4.svg" },
+      { ...base, id: "a1", name: "Caneca azul", file_size: 0.5 * MB, client_id: null, storage_path: "a1.svg", file_path: "a1.svg" },
+      { ...base, id: "a2", name: "Caneca preta", file_size: 3 * MB, client_id: "c1", storage_path: "a2.svg", file_path: "a2.svg" },
+      { ...base, id: "a3", name: "Camiseta branca", file_size: 10 * MB, client_id: null, storage_path: "a3.svg", file_path: "a3.svg" },
+      { ...base, id: "a4", name: "Garrafa inox", file_size: 25 * MB, client_id: "c1", storage_path: "a4.svg", file_path: "a4.svg" },
     ] as Reg[],
     historico: [
       {
@@ -71,6 +73,10 @@ function filtrar(linhas: Reg[], params: URLSearchParams) {
       if (v.startsWith("lte.")) return Number(l[col]) <= Number(v.slice(4));
       if (v === "is.null") return l[col] === null || l[col] === undefined;
       if (v.startsWith("in.(")) return v.slice(4, -1).split(",").includes(val);
+      if (k === "or") {
+        const partes = v.replace(/^\(|\)$/g, "").split(",");
+        return partes.some((p) => { const m = /^(\w+)\.ilike\.(.*)$/.exec(p); if (!m) return true; return String(l[m[1]] ?? "").toLowerCase().includes(m[2].replace(/%/g, "").toLowerCase()); });
+      }
       if (v.startsWith("ilike.")) {
         const alvo = v.slice(6).replace(/%/g, "").toLowerCase();
         return val.toLowerCase().includes(alvo);
@@ -96,12 +102,23 @@ async function ligarBanco(context: import("@playwright/test").BrowserContext, b:
       }
       const tabela = u.pathname.replace("/rest/v1/", "");
       const q = u.searchParams;
+      if (u.pathname.startsWith("/storage/v1/object/sign/")) {
+        const obj = decodeURIComponent(u.pathname.split("/storage/v1/object/sign/assets/")[1] ?? "x.svg");
+        return json(rota, { signedURL: `/object/sign/assets/${obj}?token=fake`, signedUrl: `${u.origin}/storage/v1/object/sign/assets/${obj}?token=fake` });
+      }
+      if (u.pathname.startsWith("/storage/v1/object/")) {
+        return rota.fulfill({ status: 200, contentType: "image/svg+xml", body: SVG });
+      }
       if (tabela === "assets") {
         if (metodo !== "GET") return json(rota, null);
         const linhas = filtrar(b.assets, q);
+        const total = linhas.length;
+        const contentRange = linhas.length === 0 ? "*/0" : `0-${total - 1}/${total}`;
         return json(rota, linhas, 200, {
-          "content-range": `0-${linhas.length - 1}/${linhas.length}`,
+          "content-range": contentRange,
           "content-profile": "public",
+          "access-control-expose-headers": "content-range",
+          "access-control-allow-origin": "*",
         });
       }
       if (tabela === "magicup_history") {
@@ -186,13 +203,15 @@ test("E413 em tela: filtros, favoritos, rascunho sem duplicar e busca com virgul
   await ligarBanco(context, b);
   const page = await context.newPage();
   const erros: string[] = [];
-  page.on("pageerror", (e) => { erros.push(String(e).slice(0, 300)); console.log("PAGEERROR", String(e).slice(0, 300)); });
+  page.on("pageerror", (e) => { erros.push(String(e).slice(0, 300)); console.log("PAGEERROR", String(e).slice(0, 300), (e.stack ?? "").split("\n").slice(0, 6).join(" <- ").slice(0, 700)); });
   page.on("console", (m) => { if (m.type() === "error") console.log("CONSOLE", m.text().slice(0, 300)); });
   try {
     // ---------- Altos 3 e 4: filtros do DAM ----------
     await page.goto(`${BASE}/dam?size=gt20mb&client=none`, { waitUntil: "domcontentloaded" });
     await expect(page.getByPlaceholder(/Buscar por nome ou/)).toBeVisible({ timeout: 60000 });
     await expect(page.getByText("Caneca azul").first()).toBeVisible({ timeout: 20000 });
+    await page.waitForTimeout(1500);
+    await page.waitForTimeout(2000);
     const pedidosAssets = b.pedidos.filter((p) => p.url.includes("/rest/v1/assets?"));
     const ultimo = pedidosAssets.at(-1)?.url ?? "";
     test.info().annotations.push({ type: "assets-url", description: ultimo.slice(0, 500) });
