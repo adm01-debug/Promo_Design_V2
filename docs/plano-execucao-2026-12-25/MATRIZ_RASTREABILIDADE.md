@@ -15,12 +15,12 @@
 | EX-24 | O teste da tela de redefinir senha pode falhar ao acaso | ❌ aberto | E053 | - | |
 | FE-01 | OS já entregue conta como atrasada | resolvido | E057 | D11 | E057
 | FE-02 | OS com entrega hoje já aparece como atrasada | resolvido | E057 | - | E057
-| FE-03 | Mudar a situação dentro da OS só vale depois de Salvar, e a tela não diz isso | 🟨 parcial | E058 | D12 | |
-| FE-04 | Dentro da OS dá para escolher qualquer situação, mesmo pulando etapas | ❌ aberto | E059, E060 | - | |
+| FE-03 | Mudar a situação dentro da OS só vale depois de Salvar, e a tela não diz isso | ✅ resolvido | E058 | D12=A | ServiceOrder.tsx (grava na hora, com aviso; cancelar pede confirmação) |
+| FE-04 | Dentro da OS dá para escolher qualquer situação, mesmo pulando etapas | 🟨 parcial | E059, E060 | - | E059: seletor só oferece a situação atual e os próximos passos válidos; falta E060 (trigger no banco) |
 | FE-05 | OS duplicada sai com -COPY no número e a segunda cópia falha | ❌ aberto | E061 | D13 | |
 | FE-11 | Ativos, inativos e gráficos do Catálogo contam só a página aberta | 🟨 parcial | E086, E087 | - | |
 | DS-O79 | A escolha entre grade e lista nos Projetos Recentes some ao recarregar | 🟨 parcial | E183 | - | |
-| DS-O66 | Mudar a situação dentro da OS não grava e não avisa | 🟨 parcial | E058 | D12 | |
+| DS-O66 | Mudar a situação dentro da OS não grava e não avisa | ✅ resolvido | E058 | D12=A | ServiceOrder.tsx, ServiceOrderTopBar.tsx |
 | DS-O96 | O cartão da OS tem três caminhos para a mesma tela: o cartão, o lápis e o primeiro item do menu | ❌ aberto | E065 | - | |
 | DS-O112 | O botão Testar cria um erro falso no registro de diagnóstico | 🟨 parcial | E183 | - | |
 | DS-O114 | O nível de segurança ainda aparece com a sigla AAL2 em dois textos | 🟨 parcial | E183 | - | |
