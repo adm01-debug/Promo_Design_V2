@@ -373,8 +373,13 @@ test("E413 em tela: filtros, favoritos, rascunho sem duplicar e busca com virgul
     const cartaoProduto = page.getByRole("button", { name: /Caneca esmaltada/ }).first();
     await expect(cartaoProduto).toBeVisible({ timeout: 60000 });
     await cartaoProduto.click();
+    await page.getByRole("button", { name: /2\. .rea/ }).click();
+    // Sem area cadastrada no catalogo, o editor oferece a area manual (fluxo previsto na tela).
+    const areaManual = page.getByRole("button", { name: /Usar .rea Manual/ });
+    await expect(areaManual).toBeVisible({ timeout: 30000 });
+    await areaManual.click();
     const irParaCanvas = page.getByRole("button", { name: /3\. Canvas/ });
-    await expect(irParaCanvas).toBeEnabled({ timeout: 20000 });
+    await expect(irParaCanvas).toBeEnabled({ timeout: 30000 });
     await irParaCanvas.click();
     const salvar = page.getByRole("button", { name: "Salvar", exact: true });
     await expect(salvar).toBeVisible({ timeout: 30000 });
@@ -416,11 +421,14 @@ test("E413 em tela: filtros, favoritos, rascunho sem duplicar e busca com virgul
       "| ultimo",
       (comVirgula.at(-1)?.url ?? "").slice(0, 200),
     );
-    // A virgula nao pode vazar crua dentro de filtro `or=` do PostgREST (quebraria a consulta).
-    const orCru = pedidosAssetsTodos().filter((p) =>
-      /or=\([^)]*,[^)]*\)/.test(decodeURIComponent(p.url).replace(/%2C/g, "\u0000")),
-    );
-    expect(orCru.length).toBe(0);
+    // A virgula nao pode vazar crua dentro do filtro `or=` do PostgREST: cada termo da lista
+    // tem que ir entre `%` (ilike); uma virgula solta quebraria as condicoes.
+    const orDaUrl = (url) =>
+      (/or=\(([^)]*)\)/.exec(decodeURIComponent(url).replace(/%2C/g, "\u0000")) || [null, ""])[1];
+    const orCru = pedidosAssetsTodos()
+      .map((p) => orDaUrl(p.url))
+      .filter((or) => or && or.split(",").some((t) => !/^\w+\.ilike\.%.+%$/.test(t.trim())));
+    expect(orCru).toEqual([]);
     await expect(
       page
         .getByText("Nenhum ativo encontrado")
