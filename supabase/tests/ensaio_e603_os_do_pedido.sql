@@ -332,7 +332,12 @@ begin
   end if;
   end;
 
-  -- 8. SEM cor: `os.fechada` sai sem a chave `cores` (contrato exige 1 item).
+  -- 8. SEM cor: o contrato os.fechada@1 exige `cores` com pelo menos 1 item, e
+  -- depois da guarda de cor (20270112100000) a O.S. sem cor NAO publica: fica
+  -- com falha aberta `cores_ausentes` na chave `os:<id>:v<lock_version>`. A cor
+  -- chegando depois, o gatilho trg_os_fechada_arte_chegou republica sozinho a
+  -- MESMA chave (uma linha a mais, nunca duas).
+  raise notice '8: O.S. sem cor nao publica e a cor que chega depois republica';
   v_ev := gen_random_uuid();
   insert into public.service_orders (user_id, organization_id, os_number, client_name, product_name, status,
                                      champions_pedido_id, champions_item_id, art_colors, art_file, mockup_image_url)
@@ -340,10 +345,22 @@ begin
           gen_random_uuid(), gen_random_uuid(), null, 'data:image/png;base64,SEM_COR', 'data:image/png;base64,SEM_COR')
   returning id into v_os_id;
   update public.service_orders set status = 'aprovada' where id = v_os_id;
+  select count(*) into v_n from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
+  if v_n <> 0 then raise exception '8: O.S. sem cor publicou % linha(s) na outbox', v_n; end if;
+  select count(*) into v_n from public.evento_publicacao_falha
+   where tipo = 'os.fechada' and motivo = 'cores_ausentes'
+     and chave_negocio = 'os:' || v_os_id || ':v' || (select lock_version from public.service_orders where id = v_os_id);
+  if v_n <> 1 then raise exception '8: falta cores_ausentes na chave da O.S. (% linhas)', v_n; end if;
+
+  update public.service_orders set art_colors = 'Azul' where id = v_os_id;
+  select count(*) into v_n from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
+  if v_n <> 1 then raise exception '8: a cor que chega depois deveria publicar 1 linha na outbox (% linhas)', v_n; end if;
   select dados into v_cor from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
-  if not found then raise exception '8: os.fechada da O.S. sem cor nao foi publicado'; end if;
-  if v_cor ? 'cores' then raise exception '8: O.S. sem cor publicou cores = %', v_cor -> 'cores'; end if;
+  if v_cor -> 'cores' <> '["Azul"]'::jsonb then raise exception '8: cores da republicacao: %', v_cor -> 'cores'; end if;
   if coalesce(v_cor ->> 'arte_url', '') = '' then raise exception '8: payload sem arte_url'; end if;
+  select count(*) into v_n from public.evento_publicacao_falha
+   where tipo = 'os.fechada' and chave_negocio like 'os:' || v_os_id || ':v%' and republicado_em is not null;
+  if v_n <> 1 then raise exception '8: a falha da O.S. deveria ficar marcada como republicada (% linhas)', v_n; end if;
 
   -- 10. (conserto do contrato) A O.S. nascida do pedido formalizado, fechada
   -- com arte, mockup e cores, publica `os.fechada` cujo `ids` so tem os campos
