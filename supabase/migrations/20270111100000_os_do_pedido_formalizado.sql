@@ -35,7 +35,7 @@
 -- =============================================================================
 
 -- 1. `design_os_cores_em_lista` e a nova versao de `design_os_fechada_dados`
---    vivem em 20270110090000_cores_do_evento_em_lista.sql (a dona da mudanca).
+--    vivem em 20270112100000_cores_do_evento_em_lista.sql (a dona da mudanca).
 --    Aqui so o tratador do pedido; assim a ordem das duas migrations nao importa.
 
 -- 2. Tratador do sistema ------------------------------------------------------

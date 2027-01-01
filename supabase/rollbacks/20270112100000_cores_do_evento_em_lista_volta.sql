@@ -1,4 +1,4 @@
--- Volta da 20270110090000_cores_do_evento_em_lista.sql.
+-- Volta da 20270112100000_cores_do_evento_em_lista.sql.
 --
 -- Devolve `design_os_fechada_dados` a versao da main (20270104100000) e
 -- remove `design_os_cores_em_lista(text)`, que so esta migration criou. A

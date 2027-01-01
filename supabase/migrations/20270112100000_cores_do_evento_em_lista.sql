@@ -16,7 +16,7 @@
 --   precisa inventar cor. O resto do payload continua exatamente igual ao da
 --   versao em vigor.
 --
--- VOLTA: supabase/rollbacks/20270110090000_cores_do_evento_em_lista_volta.sql
+-- VOLTA: supabase/rollbacks/20270112100000_cores_do_evento_em_lista_volta.sql
 -- =============================================================================
 
 create or replace function public.design_os_cores_em_lista(_texto text)

@@ -7,8 +7,8 @@
 -- `os.fechada` ja publicados na outbox nao mudam.
 --
 -- `design_os_fechada_dados` NAO e tocada aqui: a versao com `cores` em lista
--- vem da 20270110090000, e a volta dela restaura a versao da main. Rodando
--- esta volta e depois a da 20270110090000, o banco fica igual ao que esta no ar.
+-- vem da 20270112100000, e a volta dela restaura a versao da main. Rodando
+-- esta volta e depois a da 20270112100000, o banco fica igual ao que esta no ar.
 begin;
 
 drop function if exists public.design_os_dos_itens_do_pedido(uuid);
