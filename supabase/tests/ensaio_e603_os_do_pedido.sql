@@ -1,10 +1,34 @@
 -- Ensaio da E603: o item do pedido formalizado abre a O.S. de arte sozinha.
 --
--- COMO RODAR (banco descartavel, nunca producao):
+-- COMO RODAR (banco descartavel, nunca producao). A ordem importa: sao as
+-- proprias migrations da main, e o preparo so cria as tabelas/colunas base.
+-- Copiar funcao para dentro do preparo foi o que escondeu a quebra (E603,
+-- devolucao 4): o ensaio passava com uma copia e o caminho real estava morto.
+--
 --   pg-descartavel subir --imagem postgres:17
 --   psql < supabase/tests/preparo_ensaio_e603.sql
+--   psql < supabase/migrations/20261125120000_integration_multi_destino.sql   (para no mockup_drafts: tabela do front, fora deste caminho)
+--   psql < supabase/migrations/20261127020000_mapa_tecnicas_editavel.sql
+--   psql < supabase/migrations/20261231120000_os_fechada_no_barramento.sql   (cria trg_os_fechada_publicar)
+--   psql < supabase/migrations/20270105110000_arte_ausente_nao_fica_perdida.sql   (cria design_os_fechada_tentar_publicar(uuid))
+--   psql < supabase/migrations/20270105170000_falha_de_os_volta_para_a_fila.sql
+--   psql < supabase/migrations/20270108100000_job_do_fast_leva_arte_e_mockup.sql
 --   psql < supabase/migrations/20270111100000_os_do_pedido_formalizado.sql
+--   psql < supabase/migrations/20270112100000_cores_do_evento_em_lista.sql
+--   psql < supabase/migrations/20270113100000_os_fechada_so_com_ids_do_contrato.sql
 --   psql < supabase/tests/ensaio_e603_os_do_pedido.sql
+--
+-- Ao final, as 10 funcoes do caminho tem de bater com producao (len/md5):
+--   design_os_fechada_falta(service_orders)          506/18bc2eaa
+--   design_os_fechada_dados(service_orders)         1530/21cf061b
+--   design_os_fechada_tentar_publicar(text)         3885/069d048d
+--   design_os_fechada_tentar_publicar(uuid)          343/46755599
+--   tg_os_fechada_arte_chegou()                      832/d1ad2793
+--   tg_os_fechada_publicar()                        1557/8f8250e4
+--   integration_os_cores(text)                       264/48c080fc
+--   integration_os_payload(service_orders)          1699/814c7976
+--   design_os_dos_itens_do_pedido(uuid)            11878/6e4c5455
+--   eventos_tratador_do_sistema(uuid)                426/07f72150
 --
 -- O QUE ELE PROVA:
 --   1. a migration aplica sobre o schema da main (organizations SEM arquivado_em);
@@ -19,6 +43,9 @@
 --   7. fechar a O.S. (status aprovada) publica `os.fechada` com `cores` em
 --      array (["Azul","Vermelho"]), sem repetir e sem vazio;
 --   8. O.S. sem arte continua indo para evento_publicacao_falha (`arte_ausente`);
+--   9. O.S. sem cor NAO publica (falha `cores_ausentes` na chave
+--      `os:<id>:v<lock>`); a cor que chega depois republica a mesma chave pela
+--      versao uuid de design_os_fechada_tentar_publicar (20270105110000);
 --  10. `ids` do os.fechada so com os ids do contrato os.fechada@1 (sem os_number/pedido_numero).
 --
 -- Tudo roda num bloco unico; ao final tudo que o ensaio inseriu volta (rollback).
@@ -332,7 +359,12 @@ begin
   end if;
   end;
 
-  -- 8. SEM cor: `os.fechada` sai sem a chave `cores` (contrato exige 1 item).
+  -- 8. SEM cor: o contrato os.fechada@1 exige `cores` com pelo menos 1 item, e
+  -- depois da guarda de cor (20270112100000) a O.S. sem cor NAO publica: fica
+  -- com falha aberta `cores_ausentes` na chave `os:<id>:v<lock_version>`. A cor
+  -- chegando depois, o gatilho trg_os_fechada_arte_chegou republica sozinho a
+  -- MESMA chave (uma linha a mais, nunca duas).
+  raise notice '8: O.S. sem cor nao publica e a cor que chega depois republica';
   v_ev := gen_random_uuid();
   insert into public.service_orders (user_id, organization_id, os_number, client_name, product_name, status,
                                      champions_pedido_id, champions_item_id, art_colors, art_file, mockup_image_url)
@@ -340,10 +372,22 @@ begin
           gen_random_uuid(), gen_random_uuid(), null, 'data:image/png;base64,SEM_COR', 'data:image/png;base64,SEM_COR')
   returning id into v_os_id;
   update public.service_orders set status = 'aprovada' where id = v_os_id;
+  select count(*) into v_n from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
+  if v_n <> 0 then raise exception '8: O.S. sem cor publicou % linha(s) na outbox', v_n; end if;
+  select count(*) into v_n from public.evento_publicacao_falha
+   where tipo = 'os.fechada' and motivo = 'cores_ausentes'
+     and chave_negocio = 'os:' || v_os_id || ':v' || (select lock_version from public.service_orders where id = v_os_id);
+  if v_n <> 1 then raise exception '8: falta cores_ausentes na chave da O.S. (% linhas)', v_n; end if;
+
+  update public.service_orders set art_colors = 'Azul' where id = v_os_id;
+  select count(*) into v_n from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
+  if v_n <> 1 then raise exception '8: a cor que chega depois deveria publicar 1 linha na outbox (% linhas)', v_n; end if;
   select dados into v_cor from public.outbox where tipo = 'os.fechada' and ids ->> 'design_os_id' = v_os_id::text;
-  if not found then raise exception '8: os.fechada da O.S. sem cor nao foi publicado'; end if;
-  if v_cor ? 'cores' then raise exception '8: O.S. sem cor publicou cores = %', v_cor -> 'cores'; end if;
+  if v_cor -> 'cores' <> '["Azul"]'::jsonb then raise exception '8: cores da republicacao: %', v_cor -> 'cores'; end if;
   if coalesce(v_cor ->> 'arte_url', '') = '' then raise exception '8: payload sem arte_url'; end if;
+  select count(*) into v_n from public.evento_publicacao_falha
+   where tipo = 'os.fechada' and chave_negocio like 'os:' || v_os_id || ':v%' and republicado_em is not null;
+  if v_n <> 1 then raise exception '8: a falha da O.S. deveria ficar marcada como republicada (% linhas)', v_n; end if;
 
   -- 10. (conserto do contrato) A O.S. nascida do pedido formalizado, fechada
   -- com arte, mockup e cores, publica `os.fechada` cujo `ids` so tem os campos
@@ -371,7 +415,7 @@ begin
     raise exception '10: dados do os.fechada sem pedido_numero/cores: %', v_cor;
   end if;
 
-  raise notice 'ensaio E603: 13 verificacoes ok (2 O.S., idempotente, sem_tratador, cores em array, sem cor sem a chave, personalizacoes, prazo, ignorados, erro, sem_dono, ids do contrato)';
+  raise notice 'ensaio E603: 13 verificacoes ok (2 O.S. do pedido, idempotente, sem_tratador, cores em array, sem arte -> arte_ausente, sem cor -> nao publica e republica com a cor, personalizacoes, prazo, ignorados, sem itens, sem_dono, ids do contrato)';
 
   -- Banco de ensaio nao guarda dado de ensaio.
   raise exception using errcode = 'P0001', message = '__rollback_ensaio__';
