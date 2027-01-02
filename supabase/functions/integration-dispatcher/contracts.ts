@@ -69,6 +69,12 @@ export interface DestinationConfig {
    * credencial real do destino continua sendo `secret` (x-api-key/HMAC).
    */
   anonKey?: string;
+  /**
+   * `eventos-inbox` do Supply (O.S. externa, E343). Sem os dois, o envelope
+   * nao e enviado.
+   */
+  kitUrl?: string;
+  kitSecret?: string;
 }
 
 /** Snapshot de OS que chega em `payload` para os eventos os.closed/os.completed. */
