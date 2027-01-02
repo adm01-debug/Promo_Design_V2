@@ -9,6 +9,8 @@ interface EnvioSupplyPanelProps {
   serviceOrderId: string;
   /** Execucao marcada no formulario; so a externa vai ao Supply. */
   execucao?: string | null;
+  /** Muda quando a O.S. e gravada, para reler a situacao. */
+  marca?: string;
 }
 
 function formatDate(iso: string | null): string {
@@ -16,8 +18,8 @@ function formatDate(iso: string | null): string {
   return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 }
 
-const EnvioSupplyPanel = ({ serviceOrderId, execucao }: EnvioSupplyPanelProps) => {
-  const { data, isLoading, isError, error } = useEnvioSupply(serviceOrderId);
+const EnvioSupplyPanel = ({ serviceOrderId, execucao, marca }: EnvioSupplyPanelProps) => {
+  const { data, isLoading, isError, error } = useEnvioSupply(serviceOrderId, marca);
   const reenviar = useReenviarSupply(serviceOrderId);
   const [aviso, setAviso] = useState<string | null>(null);
 
@@ -70,7 +72,8 @@ const EnvioSupplyPanel = ({ serviceOrderId, execucao }: EnvioSupplyPanelProps) =
               </p>
               {data.delivered_at && (
                 <p className="text-muted-foreground">
-                  Entregue em <time dateTime={data.delivered_at}>{formatDate(data.delivered_at)}</time>
+                  Entregue em{" "}
+                  <time dateTime={data.delivered_at}>{formatDate(data.delivered_at)}</time>
                 </p>
               )}
               {data.attempts != null && data.status !== "delivered" && (

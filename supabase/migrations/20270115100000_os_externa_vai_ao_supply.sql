@@ -27,10 +27,13 @@
 --      corrida; cada O.S. tem o seu (3 itens externos = 3 eventos).
 --   4. A O.S. externa `pronta` que ainda nao tem o que o Supply exige nao e
 --      enfileirada: a fila guarda a linha `skipped` com
---      last_error = 'falta para o Supply: <codigos>' e o painel da O.S. mostra o
---      que falta. Quando o que falta chega (UPDATE que muda arquivo, mockup,
---      cores, itens do pedido, entrega, execucao ou texto com status pronta)
---      o gatilho reavalia e troca a linha para 'pending'.
+--      last_error = 'falta para o Supply: <codigos>' e o painel mostra o que
+--      falta. Enquanto nao foi entregue, qualquer UPDATE no que vai no evento
+--      reavalia a linha (manda os dados atuais, ou volta a `skipped`).
+--      O.S. que passa a externa tira do Fast o aviso ainda nao entregue.
+--   O "arquivo final" e uma referencia (caminho no Storage, acervo ou URL):
+--   so o nome do arquivo, ou o arquivo em base64, nao serve (contrato
+--   os.fechada@1: nunca o arquivo dentro do evento).
 --   5. `integration_os_supply_envio(_os_id)` devolve a situacao do envio ao
 --      painel (security definer; so dono ou membro da organizacao da O.S.).
 --
@@ -47,11 +50,34 @@
 --     ordem E343 nao traz o texto; nada foi inventado (ver PR).
 --
 -- IMPACTO EM PRODUCAO
---   DDL em producao: PR aguardando o dono. Idempotente (create or replace,
---   create or replace trigger, drop policy if exists). O reparo das linhas
---   'supply' pendentes antigas (formato receive-os-sync, sem `tipo`) ignora as
---   novas, que sempre tem `tipo`.
+--   Aplicada ao juntar. Idempotente (create or replace, drop trigger if
+--   exists). Nao altera linha existente, tabela nem policy.
 -- ============================================================================
+
+-- ---------------------------------------------------------------------------
+-- 0. Referencia do arquivo final que o Supply consegue localizar. NULL quando
+--    so ha o nome do arquivo ou o arquivo em base64.
+-- ---------------------------------------------------------------------------
+create or replace function public.integration_os_arte_ref(_os public.service_orders)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $function$
+  select coalesce(
+    case
+      when coalesce(_os.art_file_data_url, '') = '' or _os.art_file_data_url like 'data:%' then null
+      when _os.art_file_data_url ~* '^https?://' then _os.art_file_data_url
+      else 'art-uploads/' || _os.art_file_data_url
+    end,
+    (select 'assets/' || a.file_path from public.assets a where a.id = _os.art_asset_id),
+    case when _os.art_file ~* '^https?://' then _os.art_file end
+  );
+$function$;
+
+revoke execute on function public.integration_os_arte_ref(public.service_orders)
+  from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 1. Guarda unica: o que falta para a O.S. externa ir ao Supply.
@@ -78,9 +104,7 @@ as $function$
           (9, 'tecnica')
         ) as c(ord, codigo)
        where
-         (c.codigo = 'arquivo_final'
-           and coalesce(nullif(_os.art_file, ''), nullif(_os.art_file_data_url, '')) is null
-           and _os.art_asset_id is null)
+         (c.codigo = 'arquivo_final' and public.integration_os_arte_ref(_os) is null)
          or (c.codigo = 'mockup' and coalesce(nullif(_os.mockup_image_url, ''), '') = '')
          or (c.codigo = 'cores_da_arte'
            and coalesce(public.integration_os_cores(_os.art_colors), '[]'::jsonb) = '[]'::jsonb)
@@ -106,7 +130,7 @@ revoke execute on function public.integration_os_externa_faltas(public.service_o
 create or replace function public.integration_os_externa_payload(_os public.service_orders)
 returns jsonb
 language sql
-stable
+volatile
 security definer
 set search_path = ''
 as $function$
@@ -124,7 +148,8 @@ as $function$
     ),
     'dados', c.base || jsonb_build_object(
       -- contrato os.fechada@1 (obrigatorios)
-      'arte_url', coalesce(nullif(_os.art_file, ''), nullif(_os.art_file_data_url, ''), 'acervo:' || _os.art_asset_id::text),
+      'arte_url', public.integration_os_arte_ref(_os),
+      'arte_nome', nullif(_os.art_file, ''),
       'mockup_url', _os.mockup_image_url,
       'cores', public.integration_os_cores(_os.art_colors),
       'pedido_numero', _os.os_number,
@@ -144,6 +169,13 @@ as $function$
       )),
       'prazo_entrega', _os.delivery_date,
       'solicitante_email', (select u.email from auth.users u where u.id = _os.user_id),
+      -- Condicoes padrao de toda O.S. a fabricante/gravadora (DOMINIO C2-22).
+      -- O texto da clausula e do Supply; a consequencia de defeito ainda nao
+      -- tem texto aprovado e por isso nao vai.
+      'condicoes', jsonb_build_object(
+        'proibido_marca_do_fornecedor', true,
+        'proibido_divulgar_projeto_ou_marca_do_cliente', true
+      ),
       'source', 'promo_design'
     )
   )
@@ -157,8 +189,6 @@ as $function$
       'observacoes', nullif(_os.observations, ''),
       'cliente_nome', nullif(_os.client_name, ''),
       'cliente_empresa', nullif(_os.client_company, ''),
-      'cliente_email', nullif(_os.client_email, ''),
-      'cliente_telefone', nullif(_os.client_phone, ''),
       'qtd_pedida', _os.quantity,
       'qtd_liberada', nullif(trim(coalesce(_os.qtd_liberada, '')), ''),
       'qtd_compra', nullif(trim(coalesce(_os.qtd_compra, '')), ''),
@@ -167,8 +197,10 @@ as $function$
                             or lower(coalesce(_os.product_material, '')) like '%porcelana%' then 'vidro'
                           else 'outro'
                         end,
+      -- Qtd. liberada pela triagem so existe na peca lisa.
       'grupo_producao', case
-                          when lower(coalesce(_os.gravacao_detalhe, '')) like '%peça lisa%'
+                          when trim(coalesce(_os.qtd_liberada, '')) ~ '^[1-9]'
+                            or lower(coalesce(_os.gravacao_detalhe, '')) like '%peça lisa%'
                             or lower(coalesce(_os.gravacao_detalhe, '')) like '%peca lisa%'
                           then 'gravacao_externa'
                           else 'fabricado_personalizado'
@@ -216,23 +248,7 @@ declare
   v_faltas  text[];
 begin
   if new.status is not distinct from old.status then
-    -- A O.S. externa continua em `pronta`: o que faltava para o Supply pode
-    -- ter chegado num UPDATE que nao muda o status.
-    if new.status = 'pronta'
-       and v_externa
-       and not coalesce(new.deleted_at is not null, false)
-       and not coalesce(new.eh_teste, false)
-       and public.integration_os_externa_faltas(new) = '{}'::text[]
-       and exists (
-         select 1 from public.integration_queue q
-          where q.entity = 'service_order' and q.entity_id = new.id
-            and q.event = 'os.closed' and q.destination = 'supply'
-            and q.status = 'skipped'
-       ) then
-      perform public.integration_enqueue('service_order', new.id, 'os.closed', 'supply',
-                                         public.integration_os_externa_payload(new));
-    end if;
-    return new;
+    return new; -- mudanca sem trocar a situacao: tg_os_integration_reevalua_externa
   end if;
 
   if new.status = 'pronta' then
@@ -295,15 +311,6 @@ begin
   end if;
 end $$;
 
--- Reaplicacao: so as linhas antigas (receive-os-sync, sem `tipo`) do destino
--- supply seguem ignoradas. As novas (envelope com `tipo`) ficam intactas.
-update public.integration_queue
-   set status = 'skipped',
-       last_error = coalesce(last_error, 'destino supply antigo: OS externa usa o tarefas-inbox')
- where destination = 'supply'
-   and status = 'pending'
-   and not (payload ? 'tipo');
-
 -- ---------------------------------------------------------------------------
 -- 4. O que falta chegar tambem reavalia O.S. externa `pronta`.
 --    (UPDATE que nao muda `status`: status nao e listado entre as colunas.)
@@ -315,47 +322,43 @@ security definer
 set search_path = ''
 as $function$
 declare
-  v_os public.service_orders;
   v_faltas text[];
+  v_status text;
 begin
   if new.status <> 'pronta'
      or coalesce(new.execucao, 'interna') <> 'externa'
-     or coalesce(new.deleted_at is not null, false)
+     or new.deleted_at is not null
      or coalesce(new.eh_teste, false) then
     return new;
   end if;
   if (to_jsonb(new) - 'updated_at' - 'lock_version') = (to_jsonb(old) - 'updated_at' - 'lock_version') then
     return new; -- nada do que o Supply usa mudou
   end if;
+
+  -- Fast so recebe O.S. interna: o que ainda nao saiu para ele nao sai mais.
+  update public.integration_queue
+     set status = 'skipped', last_error = 'O.S. passou a execucao externa'
+   where entity = 'service_order' and entity_id = new.id
+     and event = 'os.closed' and destination = 'fast_gravacoes'
+     and status in ('pending', 'failed', 'dead');
+
+  select q.status into v_status from public.integration_queue q
+   where q.entity = 'service_order' and q.entity_id = new.id
+     and q.event = 'os.closed' and q.destination = 'supply';
+  if v_status = 'delivered' then
+    return new;
+  end if;
+
   v_faltas := public.integration_os_externa_faltas(new);
   if v_faltas = '{}'::text[] then
-    if exists (
-      select 1 from public.integration_queue q
-       where q.entity = 'service_order' and q.entity_id = new.id
-         and q.event = 'os.closed' and q.destination = 'supply'
-         and q.status = 'skipped'
-    ) then
-      perform public.integration_enqueue('service_order', new.id, 'os.closed', 'supply',
-                                         public.integration_os_externa_payload(new));
-    elsif not exists (
-      select 1 from public.integration_queue q
-       where q.entity = 'service_order' and q.entity_id = new.id
-         and q.event = 'os.closed' and q.destination = 'supply'
-    ) then
-      -- Ficou `pronta` externa por outro caminho (import/restauracao): envia.
-      perform public.integration_enqueue('service_order', new.id, 'os.closed', 'supply',
-                                         public.integration_os_externa_payload(new));
-    end if;
-  elsif exists (
-    select 1 from public.integration_queue q
-     where q.entity = 'service_order' and q.entity_id = new.id
-       and q.event = 'os.closed' and q.destination = 'supply'
-       and q.status = 'skipped'
-  ) then
+    perform public.integration_enqueue('service_order', new.id, 'os.closed', 'supply',
+                                       public.integration_os_externa_payload(new));
+  elsif v_status is not null then
     update public.integration_queue
-       set last_error = 'falta para o Supply: ' || array_to_string(v_faltas, ', ')
+       set status = 'skipped', payload = '{}'::jsonb,
+           last_error = 'falta para o Supply: ' || array_to_string(v_faltas, ', ')
      where entity = 'service_order' and entity_id = new.id
-       and event = 'os.closed' and destination = 'supply' and status = 'skipped';
+       and event = 'os.closed' and destination = 'supply';
   end if;
   return new;
 end;
@@ -367,7 +370,7 @@ create trigger tg_os_integration_reevalua_externa
                   champions_pedido_id, champions_item_id, delivery_date, quantity, product_name,
                   product_sku, product_material, product_colors, technique, gravacao_detalhe,
                   area_name, area_width, area_height, area_shape, art_dpi, observations,
-                  client_name, client_company, client_email, client_phone, identificacao_caixa,
+                  client_name, client_company, identificacao_caixa, os_number,
                   faz_parte_kit, material_evento, aprovar_primeira_peca, qtd_compra, qtd_liberada,
                   execucao, deleted_at
   on public.service_orders
@@ -379,46 +382,7 @@ revoke execute on function public.tg_os_integration_reevalua_externa() from publ
 grant execute on function public.tg_os_integration_reevalua_externa() to service_role;
 
 -- ---------------------------------------------------------------------------
--- 5. A fila e `integration_queue` (a mesma do adapter supply); a leitura ja e
---    liberada ao dono/membro da org pela policy "Org members can view
---    integration queue" (20261127010000). Reafirmada aqui so para a PR provar
---    que a tela le com RLS e nao com service_role.
--- ---------------------------------------------------------------------------
-drop policy if exists "Org members can view integration queue" on public.integration_queue;
-grant select on public.integration_queue to authenticated;
-create policy "Org members can view integration queue"
-  on public.integration_queue
-  for select
-  to authenticated
-  using (
-    (
-      entity = 'service_order'
-      and exists (
-        select 1
-          from public.service_orders so
-         where so.id = integration_queue.entity_id
-           and (
-             so.user_id = auth.uid()
-             or (
-               so.organization_id is not null
-               and public.is_member_of(auth.uid(), so.organization_id)
-             )
-           )
-      )
-    )
-    or (
-      entity = 'design'
-      and exists (
-        select 1
-          from public.mockup_drafts d
-         where d.id = integration_queue.entity_id
-           and d.user_id = auth.uid()
-      )
-    )
-  );
-
--- ---------------------------------------------------------------------------
--- 6. Situacao do envio ao Supply para o painel da O.S.
+-- 5. Situacao do envio ao Supply para o painel da O.S.
 --    (uma RPC so: fila + faltas atuais, sem expor payload ao cliente)
 --    SECURITY DEFINER: le integration_queue por dentro; recusa quem nao e
 --    dono nem membro da organisacao da O.S.

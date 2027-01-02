@@ -6,7 +6,7 @@ export interface EnvioSupply {
   externa: boolean;
   faltas: string[];
   event_id: string | null;
-  status: "pending" | "delivered" | "skipped" | "failed" | null;
+  status: "pending" | "delivered" | "skipped" | "failed" | "dead" | null;
   attempts: number | null;
   last_error: string | null;
   delivered_at: string | null;
@@ -19,9 +19,11 @@ export interface EnvioSupply {
  * os.fechada@1). So a O.S. externa tem linha em integration_queue destino
  * supply; a resposta traz tambem o que ainda falta preencher.
  */
-export function useEnvioSupply(serviceOrderId: string | null | undefined) {
+export function useEnvioSupply(serviceOrderId: string | null | undefined, marca = "") {
   return useQuery({
-    queryKey: ["envio-supply", serviceOrderId],
+    // `marca` muda a cada gravacao da O.S.: a fila foi reavaliada no banco.
+    queryKey: ["envio-supply", serviceOrderId, marca],
+    refetchInterval: (q) => (q.state.data?.status === "pending" ? 15_000 : false),
     enabled: Boolean(serviceOrderId),
     retry: false,
     queryFn: async (): Promise<EnvioSupply> => {
@@ -51,5 +53,3 @@ export function useReenviarSupply(serviceOrderId: string | null | undefined) {
     },
   });
 }
-
-export { motivoDaRecusa };

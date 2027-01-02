@@ -20,8 +20,10 @@
  *     hex do corpo em `x-webhook-signature: sha256=<hex>`. Preservado byte a
  *     byte para nao quebrar quem ainda le a fila nesse formato.
  *
- * Config: `SUPPLY_TAREFAS_INBOX_URL`/`SUPPLY_TAREFAS_INBOX_SECRET` para o kit
- * (ausente = cai em SUPPLY_WEBHOOK_URL/SECRET). Segredos so no env da function.
+ * Config: `SUPPLY_TAREFAS_INBOX_URL`/`SUPPLY_TAREFAS_INBOX_SECRET` para o kit.
+ * Sem os dois, o envelope NAO vai para a porta antiga (formato que ela nao
+ * entende): fica `skipped` com o motivo, reenviavel depois do cadastro.
+ * Segredos so no env da function.
  */
 import { OUTBOUND_CONTRACT_VERSION, outboundBody } from "../../_shared/contract-version.ts";
 import { cabecalhosAssinados } from "../../_shared/promo-tarefas/assinatura.ts";
@@ -44,8 +46,8 @@ function lerEnvSeguro(nome: string): string | undefined {
   }
 }
 
-export const ACRESCIMO_PADRAO = 0.02;
-export const ACRESCIMO_VIDRO_PORCELANA = 0.03;
+export const ACRESCIMO_PADRAO_PCT = 2;
+export const ACRESCIMO_VIDRO_PORCELANA_PCT = 3;
 
 export function grupoMaterial(material: unknown): "vidro" | "outro" {
   const m = (typeof material === "string" ? material : "").toLowerCase();
@@ -54,16 +56,20 @@ export function grupoMaterial(material: unknown): "vidro" | "outro" {
 
 export function grupoProducao(detalhe: unknown): "gravacao_externa" | "fabricado_personalizado" {
   const d = (typeof detalhe === "string" ? detalhe : "").toLowerCase();
-  return d.includes("peça lisa") || d.includes("peca lisa") ? "gravacao_externa" : "fabricado_personalizado";
+  return d.includes("peça lisa") || d.includes("peca lisa")
+    ? "gravacao_externa"
+    : "fabricado_personalizado";
 }
 
 /** Quantidade liberada pela triagem (texto livre "100" ou "100 peças"). */
 export function quantidadeLiberada(value: unknown): number | undefined {
-  if (typeof value === "number") return Number.isFinite(value) && value > 0 ? Math.floor(value) : undefined;
+  if (typeof value === "number")
+    return Number.isFinite(value) && value > 0 ? Math.floor(value) : undefined;
   if (typeof value !== "string") return undefined;
-  const m = value.trim().match(/^(\d+)/);
+  // "1.000 pecas" e mil, nao um.
+  const m = value.trim().match(/^(\d{1,3}(?:\.\d{3})+|\d+)/);
   if (!m) return undefined;
-  const n = Number(m[1]);
+  const n = Number(m[1].replace(/\./g, ""));
   return n > 0 ? n : undefined;
 }
 
@@ -73,9 +79,9 @@ export function quantidadeDeCompra(opts: {
   grupo: string;
 }): number {
   if (opts.grupo === "gravacao_externa" && opts.liberada && opts.liberada > 0) return opts.liberada;
-  const taxa = opts.grupo === "vidro" ? ACRESCIMO_VIDRO_PORCELANA : ACRESCIMO_PADRAO;
-  // 10 * 1.02 = 10.2 -> 11; evita 100 * 1.02 = 102.00000000000001 subir para 103.
-  return Math.ceil(Number((opts.pedida * (1 + taxa)).toFixed(6)));
+  const pct = opts.grupo === "vidro" ? ACRESCIMO_VIDRO_PORCELANA_PCT : ACRESCIMO_PADRAO_PCT;
+  // Conta em inteiros: 100 -> 102 exato, 101 -> 104.
+  return Math.ceil((opts.pedida * (100 + pct)) / 100);
 }
 
 const FALTA_PT: Record<string, string> = {
@@ -101,7 +107,12 @@ function motivoDasFaltas(campos: string[]): string {
 }
 
 function ehEnvelopeDoKit(p: unknown): p is Record<string, unknown> {
-  return !!p && typeof p === "object" && !Array.isArray(p) && typeof (p as Record<string, unknown>).tipo === "string";
+  return (
+    !!p &&
+    typeof p === "object" &&
+    !Array.isArray(p) &&
+    typeof (p as Record<string, unknown>).tipo === "string"
+  );
 }
 
 export async function deliverToSupply(
@@ -115,20 +126,29 @@ export async function deliverToSupply(
 async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<AdapterResult> {
   const bruto = ev.payload as Record<string, unknown>;
   if (bruto.tipo !== "os.fechada") {
-    return { outcome: "skipped", reason: `supply tarefas-inbox: tipo ${String(bruto.tipo)} nao tratado` };
+    return {
+      outcome: "skipped",
+      reason: `supply tarefas-inbox: tipo ${String(bruto.tipo)} nao tratado`,
+    };
   }
 
   const parsed = EnvelopeSchema.safeParse({ ...bruto, evento_id: ev.event_id });
   if (!parsed.success) {
     const campos = [...new Set(parsed.error.issues.map((i) => i.path.join(".") || "envelope"))];
-    return { outcome: "skipped", reason: `supply tarefas-inbox: envelope invalido (${motivoDasFaltas(campos)})` };
+    return {
+      outcome: "skipped",
+      reason: `supply tarefas-inbox: envelope invalido (${motivoDasFaltas(campos)})`,
+    };
   }
   const envelope = parsed.data;
   const ids = normalizarIds(envelope.ids);
   // Mesma conferencia do recebedor `tarefas-inbox` (modo contrato `exigir`):
   // os.fechada@1 exige ids (design_os_id, champions_pedido_id,
   // champions_item_id) e dados (arte_url, mockup_url, cores min 1).
-  const generico = validarContrato(envelope.tipo, envelope.versao ?? 1, { ids, dados: envelope.dados });
+  const generico = validarContrato(envelope.tipo, envelope.versao ?? 1, {
+    ids,
+    dados: envelope.dados,
+  });
   if (!generico.ok) {
     const campos = [...new Set(generico.falhas.map((c) => c.campo))];
     return { outcome: "skipped", reason: `supply tarefas-inbox: ${motivoDasFaltas(campos)}` };
@@ -138,7 +158,10 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   const modoEnvelope = lerModoEnvelope(lerEnvSeguro("PROMO_EVENTOS_ENVELOPE"));
   if (modoEnvelope === "v2") {
     if (!envelope.correlacao_id || !envelope.ocorrido_em || envelope.ids === undefined) {
-      return { outcome: "skipped", reason: "supply tarefas-inbox: envelope v2 exige correlacao_id, ocorrido_em e ids" };
+      return {
+        outcome: "skipped",
+        reason: "supply tarefas-inbox: envelope v2 exige correlacao_id, ocorrido_em e ids",
+      };
     }
   }
 
@@ -146,9 +169,17 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   const pedida = positiveNumber(d.qtd_pedida);
   if (!pedida) return { outcome: "skipped", reason: motivoDasFaltas(["quantidade"]) };
   const grupoMat = d.grupo_material === "vidro" ? "vidro" : grupoMaterial(d.produto_material);
-  const grupoProd = d.grupo_producao === "gravacao_externa" ? "gravacao_externa" : grupoProducao(d.gravacao_detalhe);
   const liberada = quantidadeLiberada(d.qtd_liberada);
-  const quantidade = quantidadeDeCompra({ pedida, liberada, grupo: grupoProd === "gravacao_externa" ? "gravacao_externa" : grupoMat });
+  // A triagem so libera peca lisa: quantidade liberada preenchida ja diz qual e.
+  const grupoProd =
+    d.grupo_producao === "gravacao_externa" || liberada
+      ? "gravacao_externa"
+      : grupoProducao(d.gravacao_detalhe);
+  const quantidade = quantidadeDeCompra({
+    pedida,
+    liberada,
+    grupo: grupoProd === "gravacao_externa" ? "gravacao_externa" : grupoMat,
+  });
 
   const corpo = JSON.stringify({
     ...envelope,
@@ -156,33 +187,46 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
     dados: {
       ...d,
       quantidade_compra: quantidade,
-      acrescimo_percentual: grupoProd === "gravacao_externa" && liberada && liberada > 0
-        ? 0
-        : grupoMat === "vidro" ? 3 : 2,
+      acrescimo_percentual:
+        grupoProd === "gravacao_externa" && liberada && liberada > 0
+          ? 0
+          : grupoMat === "vidro"
+            ? 3
+            : 2,
       grupo_material: grupoMat,
       grupo_producao: grupoProd,
     },
   });
 
-  const config = ctx.config.kitUrl ? { url: ctx.config.kitUrl, secret: ctx.config.kitSecret || ctx.config.secret } : ctx.config;
-  let headers: Record<string, string>;
-  try {
-    headers = await cabecalhosAssinados(config.secret, corpo);
-  } catch (_e) {
-    return { outcome: "retry", reason: "supply tarefas-inbox sem segredo configurado" };
+  const { kitUrl, kitSecret } = ctx.config;
+  if (!kitUrl || !kitSecret) {
+    return {
+      outcome: "skipped",
+      reason: "supply tarefas-inbox nao cadastrado; reenviar depois do cadastro",
+    };
   }
-  const res = await postJson(config.url.replace(/\/+$/, ""), corpo, {
-    ...headers,
-    "x-evento-contrato": `${envelope.tipo}@${envelope.versao}`,
-    "x-correlation-key": envelope.correlacao_id ?? cleanText(d.os) ?? "",
-  }, ctx.fetchImpl);
+  const headers = await cabecalhosAssinados(kitSecret, corpo);
+  const res = await postJson(
+    kitUrl.replace(/\/+$/, ""),
+    corpo,
+    {
+      ...headers,
+      "x-evento-contrato": `${envelope.tipo}@${envelope.versao}`,
+      "x-correlation-key": envelope.correlacao_id ?? cleanText(d.os) ?? "",
+    },
+    ctx.fetchImpl,
+  );
 
   if (res.ok) return { outcome: "delivered", status: res.status };
   if (res.status === 409) return { outcome: "delivered", status: 409 };
   if (res.status === 422) {
     return { outcome: "skipped", status: 422, reason: `supply tarefas-inbox 422: ${res.body}` };
   }
-  return { outcome: "retry", status: res.status, reason: `supply tarefas-inbox ${res.status}: ${res.body}` };
+  return {
+    outcome: "retry",
+    status: res.status,
+    reason: `supply tarefas-inbox ${res.status}: ${res.body}`,
+  };
 }
 
 async function deliverLegado(ev: QueuedEvent, ctx: AdapterContext): Promise<AdapterResult> {

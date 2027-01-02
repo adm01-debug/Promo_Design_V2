@@ -697,20 +697,31 @@ function osExternaEvent(over: Record<string, unknown> = {}): QueuedEvent {
   };
 }
 
-const KIT_CONFIG = { url: "https://supply.example/tarefas-inbox", secret: "segredo-supply" };
+const KIT_CONFIG = {
+  url: "https://supply.example/receive-os-sync",
+  secret: "segredo-porta-antiga",
+  kitUrl: "https://supply.example/tarefas-inbox",
+  kitSecret: "segredo-supply",
+};
 
 Deno.test("E343: externa completa sai como envelope os.fechada@1 assinado pelo kit", async () => {
-  const { calls, fetchImpl } = captureFetch(200, "{\"ok\":true}");
+  const { calls, fetchImpl } = captureFetch(200, '{"ok":true}');
   const r = await deliverToSupply(osExternaEvent(), ctx(fetchImpl, KIT_CONFIG));
   assertEquals(r.outcome, "delivered");
   assertEquals(calls.length, 1);
+  assertEquals(calls[0].url, KIT_CONFIG.kitUrl);
   const headers = calls[0].headers as Record<string, string>;
   const corpo = calls[0].body;
   const ts = headers["x-timestamp"];
   const sig = headers["x-webhook-signature"];
   assertEquals(typeof ts, "string");
   assertEquals(typeof sig, "string");
-  const conf = await conferirAssinatura({ segredos: [KIT_CONFIG.secret], assinatura: sig, timestamp: ts, corpo });
+  const conf = await conferirAssinatura({
+    segredos: [KIT_CONFIG.kitSecret],
+    assinatura: sig,
+    timestamp: ts,
+    corpo,
+  });
   assertEquals(conf.ok, true);
   const env = EnvelopeSchema.parse(JSON.parse(corpo));
   assertEquals(env.tipo, "os.fechada");
@@ -725,22 +736,29 @@ Deno.test("E343: externa completa sai como envelope os.fechada@1 assinado pelo k
   assertEquals(headers["x-evento-contrato"], "os.fechada@1");
 });
 
-Deno.test("E343: quantidade de compra — 2% (3% vidro/porcelana) para cima; lisa usa liberada", () => {
-  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "outro" }), 102);
-  assertEquals(quantidadeDeCompra({ pedida: 101, grupo: "outro" }), 104);
-  assertEquals(quantidadeDeCompra({ pedida: 1, grupo: "outro" }), 2);
-  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "vidro" }), 103);
-  assertEquals(quantidadeDeCompra({ pedida: 101, grupo: "vidro" }), 105);
-  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "gravacao_externa", liberada: 80 }), 80);
-  assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "gravacao_externa", liberada: undefined }), 102);
-  assertEquals(quantidadeLiberada("100 peças"), 100);
-  assertEquals(quantidadeLiberada("  "), undefined);
-  assertEquals(grupoMaterial("Porcelana"), "vidro");
-  assertEquals(grupoMaterial("Vidro temperado"), "vidro");
-  assertEquals(grupoMaterial("Metal"), "outro");
-  assertEquals(grupoProducao("Peça lisa"), "gravacao_externa");
-  assertEquals(grupoProducao("Bordado colorido"), "fabricado_personalizado");
-});
+Deno.test(
+  "E343: quantidade de compra — 2% (3% vidro/porcelana) para cima; lisa usa liberada",
+  () => {
+    assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "outro" }), 102);
+    assertEquals(quantidadeDeCompra({ pedida: 101, grupo: "outro" }), 104);
+    assertEquals(quantidadeDeCompra({ pedida: 1, grupo: "outro" }), 2);
+    assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "vidro" }), 103);
+    assertEquals(quantidadeDeCompra({ pedida: 101, grupo: "vidro" }), 105);
+    assertEquals(quantidadeDeCompra({ pedida: 100, grupo: "gravacao_externa", liberada: 80 }), 80);
+    assertEquals(
+      quantidadeDeCompra({ pedida: 100, grupo: "gravacao_externa", liberada: undefined }),
+      102,
+    );
+    assertEquals(quantidadeLiberada("100 peças"), 100);
+    assertEquals(quantidadeLiberada("1.000 peças"), 1000);
+    assertEquals(quantidadeLiberada("  "), undefined);
+    assertEquals(grupoMaterial("Porcelana"), "vidro");
+    assertEquals(grupoMaterial("Vidro temperado"), "vidro");
+    assertEquals(grupoMaterial("Metal"), "outro");
+    assertEquals(grupoProducao("Peça lisa"), "gravacao_externa");
+    assertEquals(grupoProducao("Bordado colorido"), "fabricado_personalizado");
+  },
+);
 
 Deno.test("E343: vidro/porcelana leva grupo_material vidro e quantidade 3% a mais", async () => {
   const { calls, fetchImpl } = captureFetch(200);
@@ -755,7 +773,7 @@ Deno.test("E343: vidro/porcelana leva grupo_material vidro e quantidade 3% a mai
 
 Deno.test("E343: peca lisa usa a quantidade liberada pela triagem", async () => {
   const { calls, fetchImpl } = captureFetch(200);
-  const ev = osExternaEvent({ gravacao_detalhe: "Peça lisa", qtd_liberada: "80" });
+  const ev = osExternaEvent({ qtd_liberada: "80" });
   const r = await deliverToSupply(ev, ctx(fetchImpl, KIT_CONFIG));
   assertEquals(r.outcome, "delivered");
   const d = JSON.parse(calls[0].body).dados;
@@ -795,17 +813,28 @@ Deno.test("E343: sem item do pedido ou sem quantidade -> skipped sem chamar o Su
 
 Deno.test("E343: tarefas-inbox 422 -> skipped; 500 -> retry; 409 -> delivered", async () => {
   const ev = osExternaEvent();
-  for (const [status, esperado] of [[422, "skipped"], [500, "retry"], [409, "delivered"]] as const) {
-    const { fetchImpl } = captureFetch(status, "{\"erro\":\"x\"}");
+  for (const [status, esperado] of [
+    [422, "skipped"],
+    [500, "retry"],
+    [409, "delivered"],
+  ] as const) {
+    const { fetchImpl } = captureFetch(status, '{"erro":"x"}');
     const r = await deliverToSupply(ev, ctx(fetchImpl, KIT_CONFIG));
     assertEquals(r.outcome, esperado, String(status));
     if (status === 422) assertEquals(/tarefas-inbox 422/.test(r.reason ?? ""), true);
   }
 });
 
-Deno.test("E343: sem kit configurado cai na URL legada SUPPLY_WEBHOOK_URL/SECRET", async () => {
-  const { calls, fetchImpl } = captureFetch(200);
-  const r = await deliverToSupply(osExternaEvent(), ctx(fetchImpl, { url: "https://legado.example/receive", secret: "s2" }));
-  assertEquals(r.outcome, "delivered");
-  assertEquals(calls[0].url, "https://legado.example/receive");
-});
+Deno.test(
+  "E343: sem tarefas-inbox cadastrada nao manda o envelope para a porta antiga",
+  async () => {
+    const { calls, fetchImpl } = captureFetch(200);
+    const r = await deliverToSupply(
+      osExternaEvent(),
+      ctx(fetchImpl, { url: KIT_CONFIG.url, secret: "s2" }),
+    );
+    assertEquals(r.outcome, "skipped");
+    assertEquals(/nao cadastrado/.test(r.reason ?? ""), true, r.reason);
+    assertEquals(calls.length, 0);
+  },
+);

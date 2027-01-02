@@ -381,6 +381,7 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
           setForm((prev) => ({
             ...prev,
             artFile: file.name,
+            // PDF/AI/CDR tambem: e o arquivo final que vai ao Supply (E343).
             artFileDataUrl: isImage ? storagePath : "",
             ...(opts?.keepAssetId ? {} : { artAssetId: null }),
           }));
@@ -1091,12 +1092,15 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
               />
             </section>
 
-            {editId && (
-              <>
-                <EnvioSupplyPanel serviceOrderId={editId} execucao={form.execucao} />
-                <StatusHistoryPanel serviceOrderId={editId} />
-              </>
+            {editId && form.execucao === "externa" && (
+              <EnvioSupplyPanel
+                serviceOrderId={editId}
+                execucao={form.execucao}
+                marca={`${existingOrder?.updatedAt ?? ""}|${situacaoGravada}`}
+              />
             )}
+
+            {editId && <StatusHistoryPanel serviceOrderId={editId} />}
 
             <div className="flex justify-end pb-6">
               <Button
