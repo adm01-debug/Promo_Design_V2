@@ -74,6 +74,7 @@ import { AssetPicker, downloadAssetAsFile } from "@/features/dam";
 import type { Asset } from "@/features/dam";
 import AssetVersionUpdateBanner from "@/features/service-orders/components/AssetVersionUpdateBanner";
 import StatusHistoryPanel from "@/features/service-orders/components/StatusHistoryPanel";
+import EnvioSupplyPanel from "@/features/service-orders/components/EnvioSupplyPanel";
 import { ErrorLogger } from "@/lib/error-logger";
 import { useUnsavedGuard } from "@/hooks/use-unsaved-guard";
 import { usePageTitle } from "@/hooks/use-page-title";
@@ -380,7 +381,8 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
           setForm((prev) => ({
             ...prev,
             artFile: file.name,
-            artFileDataUrl: isImage ? storagePath : "",
+            // PDF/AI/CDR tambem: e o arquivo final que vai ao Supply (E343).
+            artFileDataUrl: storagePath,
             ...(opts?.keepAssetId ? {} : { artAssetId: null }),
           }));
           setSaved(false);
@@ -1089,6 +1091,14 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
                 onChange={(e) => update("observations", e.target.value)}
               />
             </section>
+
+            {editId && form.execucao === "externa" && (
+              <EnvioSupplyPanel
+                serviceOrderId={editId}
+                execucao={form.execucao}
+                marca={`${existingOrder?.updatedAt ?? ""}|${situacaoGravada}`}
+              />
+            )}
 
             {editId && <StatusHistoryPanel serviceOrderId={editId} />}
 
