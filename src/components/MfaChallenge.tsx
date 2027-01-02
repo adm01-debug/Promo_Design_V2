@@ -127,7 +127,7 @@ const MfaChallenge = ({ onSuccess, onCancel }: MfaChallengeProps) => {
           {onCancel && (
             <Button
               variant="ghost"
-              onClick={onCancel}
+              onClick={handleSignOut}
               disabled={loading || leaving}
               className="w-full text-xs"
             >
