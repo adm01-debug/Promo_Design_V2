@@ -1,0 +1,170 @@
+-- Ensaio da E343: a O.S. externa vai ao Supply completa; so a interna vai ao Fast.
+--
+-- Rodar SO em banco descartavel com a estrutura real e a migration
+-- 20270115100000 aplicada:  psql "$URL" -v ON_ERROR_STOP=1 -f <este arquivo>
+-- Tudo o que o ensaio insere volta no rollback do fim.
+begin;
+
+insert into auth.users (id, email) values
+  ('00000000-0000-4000-8000-0000000000a1', 'dono@ensaio.invalid'),
+  ('00000000-0000-4000-8000-0000000000b2', 'outro@ensaio.invalid');
+insert into public.organizations (id, name, slug, created_by) values
+  ('00000000-0000-4000-8000-00000000000e', 'Ensaio E343', 'ensaio-e343', '00000000-0000-4000-8000-0000000000a1');
+insert into public.organization_members (organization_id, user_id, role) values
+  ('00000000-0000-4000-8000-00000000000e', '00000000-0000-4000-8000-0000000000a1', 'owner')
+on conflict do nothing;
+
+-- O.S. externa completa; `n` distingue numero e item.
+create function pg_temp.nova(n int, p_execucao text) returns uuid language sql as $$
+  insert into public.service_orders
+    (user_id, organization_id, os_number, client_name, client_company, product_name, product_sku,
+     product_material, product_colors, technique, gravacao_detalhe, area_name, area_width, area_height,
+     area_shape, art_colors, art_dpi, art_file, art_file_data_url, quantity, delivery_date,
+     observations, mockup_image_url, identificacao_caixa, execucao, champions_pedido_id, champions_item_id)
+  values
+    ('00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-00000000000e', 'E343-' || n,
+     'Contato', 'Empresa', 'Caneca', 'SKU-1', 'Porcelana', 'Branca', 'Laser', 'Laser escuro', 'Frente',
+     '5', '3', 'retangular', 'Azul, Preto', '300', 'arte.pdf', 'u/art-files/arte.pdf', 101,
+     current_date + 10, 'Sem brilho', 'https://ensaio.invalid/mockup.png', 'Caixa ' || n, p_execucao,
+     '00000000-0000-4000-8000-0000000000c1', gen_random_uuid())
+  returning id;
+$$;
+create function pg_temp.fechar(p uuid) returns void language sql as $$
+  update public.service_orders set status = 'pronta' where id = p;
+$$;
+create function pg_temp.fila(p uuid, d text) returns public.integration_queue language sql as $$
+  select * from public.integration_queue
+   where entity_id = p and event = 'os.closed' and destination = d;
+$$;
+create function pg_temp.ok(c boolean, nome text) returns void language plpgsql as $$
+begin
+  if c is not true then raise exception 'FALHOU: %', nome; end if;
+  raise notice 'ok: %', nome;
+end $$;
+
+do $t$
+declare
+  a uuid; b uuid; c uuid; v uuid; q public.integration_queue; os public.service_orders;
+  d jsonb; ev uuid; n int;
+begin
+  -- 1. externa completa: 1 ao Supply, 0 ao Fast, campo a campo
+  a := pg_temp.nova(1, 'externa'); perform pg_temp.fechar(a);
+  q := pg_temp.fila(a, 'supply'); d := q.payload -> 'dados';
+  select * into os from public.service_orders where id = a;
+  perform pg_temp.ok(q.status = 'pending', 'externa completa entra pendente para o Supply');
+  perform pg_temp.ok(q.payload ->> 'origem' = 'design' and q.payload ->> 'tipo' = 'os.fechada', 'envelope que a eventos-inbox do Supply aceita');
+  perform pg_temp.ok((pg_temp.fila(a, 'fast_gravacoes')).event_id is null, 'externa nao vai ao Fast');
+  perform pg_temp.ok(q.payload -> 'ids' = jsonb_build_object('design_os_id', a,
+    'champions_pedido_id', os.champions_pedido_id, 'champions_item_id', os.champions_item_id), 'ids do contrato');
+  select count(*) into n from (values
+    (d ->> 'os', os.os_number), (d ->> 'design_os_id', a::text), (d ->> 'pedido_numero', null),
+    (d ->> 'execucao', os.execucao), (d ->> 'cliente_nome', os.client_name),
+    (d ->> 'cliente_empresa', os.client_company), (d ->> 'produto_nome', os.product_name),
+    (d ->> 'produto_sku', os.product_sku), (d ->> 'produto_material', os.product_material),
+    (d ->> 'cores_produto', os.product_colors), (d ->> 'tecnica', os.technique),
+    (d ->> 'gravacao_detalhe', os.gravacao_detalhe), (d #>> '{area,nome}', os.area_name),
+    (d #>> '{area,largura_cm}', os.area_width), (d #>> '{area,altura_cm}', os.area_height),
+    (d #>> '{area,forma}', os.area_shape), (d ->> 'cores', '["Azul", "Preto"]'),
+    (d ->> 'art_dpi', os.art_dpi), (d ->> 'arte_nome', os.art_file),
+    (d ->> 'arte_url', 'art-uploads/' || os.art_file_data_url), (d ->> 'mockup_url', os.mockup_image_url),
+    (d ->> 'qtd_pedida', os.quantity::text), (d ->> 'prazo_entrega', os.delivery_date::text),
+    (d ->> 'observacoes', os.observations), (d ->> 'identificacao_caixa', os.identificacao_caixa),
+    (d ->> 'solicitante_email', 'dono@ensaio.invalid'), (d ->> 'grupo_material', 'vidro'),
+    (d ->> 'grupo_producao', 'fabricado_personalizado'),
+    (d #>> '{condicoes,proibido_marca_do_fornecedor}', 'true'),
+    (d #>> '{condicoes,proibido_divulgar_projeto_ou_marca_do_cliente}', 'true')
+  ) as x(veio, devia) where veio is distinct from devia;
+  perform pg_temp.ok(n = 0, '30 campos iguais aos da O.S.');
+
+  -- 2. interna e "nao informada": Fast, nada ao Supply; entregue externa tambem nao avisa o Fast
+  b := pg_temp.nova(2, 'interna'); perform pg_temp.fechar(b);
+  c := pg_temp.nova(3, null); perform pg_temp.fechar(c);
+  perform pg_temp.ok((pg_temp.fila(b, 'fast_gravacoes')).status = 'pending'
+    and (pg_temp.fila(b, 'supply')).event_id is null, 'interna vai so ao Fast');
+  perform pg_temp.ok((pg_temp.fila(c, 'fast_gravacoes')).status = 'pending'
+    and (pg_temp.fila(c, 'supply')).event_id is null, 'sem execucao segue para o Fast, como antes');
+  update public.service_orders set status = 'entregue' where id = a;
+  perform pg_temp.ok(not exists (select 1 from public.integration_queue
+    where entity_id = a and destination = 'fast_gravacoes'), 'externa entregue nao avisa o Fast');
+
+  -- 3. repetido: um so registro, mesmo evento_id
+  ev := q.event_id;
+  update public.service_orders set status = 'pronta' where id = a;
+  update public.service_orders set status = 'pronta' where id = a;
+  select count(*) into n from public.integration_queue where entity_id = a;
+  perform pg_temp.ok(n = 1 and (pg_temp.fila(a, 'supply')).event_id = ev, 'repetido: 1 linha, mesmo evento');
+
+  -- 4. vazio: sem arquivo (so o nome), sem prazo e sem item nao envia e diz o que falta
+  v := pg_temp.nova(4, 'externa');
+  update public.service_orders set art_file_data_url = null, delivery_date = null,
+    champions_pedido_id = null, champions_item_id = null where id = v;
+  perform pg_temp.fechar(v);
+  q := pg_temp.fila(v, 'supply');
+  perform pg_temp.ok(q.status = 'skipped' and q.payload = '{}'::jsonb and q.last_error =
+    'falta para o Supply: arquivo_final, item_do_pedido, prazo_entrega', 'vazio: nao envia e informa');
+  update public.service_orders set art_file_data_url = 'data:application/pdf;base64,AA==',
+    delivery_date = current_date + 5, champions_pedido_id = gen_random_uuid(),
+    champions_item_id = gen_random_uuid() where id = v;
+  perform pg_temp.ok((pg_temp.fila(v, 'supply')).last_error = 'falta para o Supply: arquivo_final',
+    'arquivo em base64 nao vale como arquivo final');
+  update public.service_orders set art_file_data_url = 'u/art-files/final.cdr' where id = v;
+  q := pg_temp.fila(v, 'supply');
+  perform pg_temp.ok(q.status = 'pending' and q.payload #>> '{dados,arte_url}' = 'art-uploads/u/art-files/final.cdr',
+    'completou: segue sozinha');
+
+  -- 5. mudou antes de sair: vai o dado atual; perdeu o arquivo: nao sai; entregue nao muda
+  update public.service_orders set quantity = 200, qtd_liberada = '180' where id = v;
+  d := (pg_temp.fila(v, 'supply')).payload -> 'dados';
+  perform pg_temp.ok(d ->> 'qtd_pedida' = '200' and d ->> 'grupo_producao' = 'gravacao_externa',
+    'edicao antes do envio atualiza; qtd liberada marca peca lisa');
+  update public.service_orders set mockup_image_url = null where id = v;
+  perform pg_temp.ok((pg_temp.fila(v, 'supply')).status = 'skipped', 'falta que volta segura o envio');
+  update public.service_orders set mockup_image_url = 'https://ensaio.invalid/m2.png' where id = v;
+  update public.integration_queue set status = 'delivered' where entity_id = v;
+  update public.service_orders set quantity = 300 where id = v;
+  q := pg_temp.fila(v, 'supply');
+  perform pg_temp.ok(q.status = 'delivered' and q.payload #>> '{dados,qtd_pedida}' = '200', 'entregue nao e reescrito');
+
+  -- 6. interna que vira externa antes de o aviso sair: o do Fast nao sai
+  update public.service_orders set execucao = 'externa' where id = b;
+  perform pg_temp.ok((pg_temp.fila(b, 'fast_gravacoes')).status = 'skipped'
+    and (pg_temp.fila(b, 'supply')).status = 'pending', 'virou externa: so o Supply');
+
+  -- 7. tres itens do mesmo pedido: tres eventos, sem misturar
+  for n in 11..13 loop perform pg_temp.fechar(pg_temp.nova(n, 'externa')); end loop;
+  perform pg_temp.ok((
+    select count(*) = 3 and count(distinct q2.payload #>> '{ids,champions_item_id}') = 3
+       and bool_and(q2.payload #>> '{ids,champions_item_id}' = s.champions_item_id::text
+                    and q2.payload #>> '{dados,os}' = s.os_number)
+      from public.service_orders s join public.integration_queue q2 on q2.entity_id = s.id
+     where s.os_number in ('E343-11', 'E343-12', 'E343-13')), '3 itens = 3 eventos');
+end $t$;
+
+-- 8. sem permissao: gente de outra organizacao nao fecha, nao ve e nao gera evento
+create temp table alvo as select pg_temp.nova(20, 'externa') as id;
+grant select on alvo to authenticated;
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-0000000000b2","role":"authenticated"}';
+set local role authenticated;
+do $t$
+declare n int;
+begin
+  update public.service_orders set status = 'pronta' where id = (select id from alvo);
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'FALHOU: estranho alterou a O.S.'; end if;
+  begin
+    perform public.integration_os_supply_envio((select id from alvo));
+    raise exception 'FALHOU: estranho leu o envio';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform public.integration_os_externa_payload(s) from public.service_orders s limit 1;
+    raise exception 'FALHOU: authenticated executou a montagem do evento';
+  exception when insufficient_privilege then null;
+  end;
+  raise notice 'ok: outra organizacao nao altera nem le o envio';
+end $t$;
+reset role;
+select pg_temp.ok(not exists (select 1 from public.integration_queue where entity_id = (select id from alvo)),
+  'sem permissao: nenhum evento');
+
+rollback;

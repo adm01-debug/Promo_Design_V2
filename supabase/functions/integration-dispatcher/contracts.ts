@@ -70,8 +70,8 @@ export interface DestinationConfig {
    */
   anonKey?: string;
   /**
-   * Destino do kit `promo-tarefas` (tarefas-inbox do Supply, E343). Ausente =
-   * usa `url`/`secret` (SUPPLY_WEBHOOK_URL/SECRET).
+   * `eventos-inbox` do Supply (O.S. externa, E343). Sem os dois, o envelope
+   * nao e enviado.
    */
   kitUrl?: string;
   kitSecret?: string;

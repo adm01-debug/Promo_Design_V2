@@ -2725,6 +2725,7 @@ export type Database = {
         Returns: Json
       }
       is_any_org_admin: { Args: { _user_id: string }; Returns: boolean }
+      integration_os_supply_envio: { Args: { _os_id: string }; Returns: Json }
       is_member_of: {
         Args: { _org_id: string; _user_id: string }
         Returns: boolean

@@ -67,29 +67,58 @@ describe("EnvioSupplyPanel", () => {
     expect(screen.queryByText("Reenviar ao Supply")).not.toBeInTheDocument();
   });
 
-  it("externa com faltas: lista o que falta e reenvia pelo event_id", () => {
-    mocks.state.data = { ...base, status: "skipped", attempts: 0, faltas: ["mockup", "cores_da_arte"], last_error: "falta para o Supply: mockup, cores_da_arte" };
+  it("externa com faltas: lista o que falta, sem botao de reenvio", () => {
+    mocks.state.data = {
+      ...base,
+      status: "skipped",
+      attempts: 0,
+      faltas: ["mockup", "cores_da_arte"],
+      last_error: "falta para o Supply: mockup, cores_da_arte",
+    };
     render(<EnvioSupplyPanel serviceOrderId="os-1" execucao="externa" />);
     expect(screen.getByText("Não enviada: falta preencher")).toBeInTheDocument();
     expect(screen.getByText(rotuloFalta("mockup"))).toBeInTheDocument();
     expect(screen.getByText(rotuloFalta("cores_da_arte"))).toBeInTheDocument();
+    expect(screen.queryByText("Reenviar ao Supply")).not.toBeInTheDocument();
+  });
+
+  it("recusada pelo Supply: mostra o motivo e reenvia pelo event_id", () => {
+    mocks.state.data = {
+      ...base,
+      status: "skipped",
+      faltas: [],
+      last_error: "supply eventos-inbox 422: x",
+    };
+    render(<EnvioSupplyPanel serviceOrderId="os-1" execucao="externa" />);
+    expect(screen.getByText("supply eventos-inbox 422: x")).toBeInTheDocument();
     fireEvent.click(screen.getByText("Reenviar ao Supply"));
-    expect(mocks.mutate).toHaveBeenCalledTimes(1);
     expect(mocks.mutate.mock.calls[0][0]).toBe("ev-1");
   });
 
-  it("falha: diz que sera tentado de novo e permite reenviar", () => {
-    mocks.state.data = { ...base, status: "failed", delivered_at: null, attempts: 3 };
+  it("falha: diz que sera tentado de novo, mostra o erro e permite reenviar", () => {
+    mocks.state.data = {
+      ...base,
+      status: "failed",
+      delivered_at: null,
+      attempts: 3,
+      last_error: "500",
+    };
     render(<EnvioSupplyPanel serviceOrderId="os-1" execucao="externa" />);
-    expect(screen.getByText("Falha no envio; sera tentado de novo")).toBeInTheDocument();
+    expect(screen.getByText("Falha no envio; será tentado de novo")).toBeInTheDocument();
+    expect(screen.getByText("500")).toBeInTheDocument();
     expect(screen.getByText("Reenviar ao Supply")).toBeInTheDocument();
   });
 });
 
 describe("resumoEnvio", () => {
-  it("usa o motivo tecnico quando skipped sem faltas e cai no codigo cru", () => {
-    expect(resumoEnvio({ status: "skipped", faltas: [] }).motivo).toMatch(/recusou/);
+  it("tentativas esgotadas nao promete nova tentativa; codigo desconhecido aparece cru", () => {
+    expect(resumoEnvio({ status: "dead", faltas: [] }).statusTexto).toBe(
+      "Falha no envio; tentativas esgotadas",
+    );
     expect(rotuloFalta("codigo_novo")).toBe("codigo_novo");
-    expect(resumoEnvio({ status: "pending", faltas: ["os_number"] })).toMatchObject({ statusTexto: "Na fila do Supply", podeReenviar: false });
+    expect(resumoEnvio({ status: "pending", faltas: ["os_number"] })).toMatchObject({
+      statusTexto: "Na fila do Supply",
+      podeReenviar: false,
+    });
   });
 });

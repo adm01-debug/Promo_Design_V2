@@ -56,12 +56,21 @@ function destinationConfig(destination: Destination): DestinationConfig {
       return {
         url: Deno.env.get("SUPPLY_WEBHOOK_URL") ?? "",
         secret: Deno.env.get("SUPPLY_WEBHOOK_SECRET") ?? "",
-        // E343: tarefas-inbox (kit promo-tarefas) e o destino da O.S. externa.
-        // Vazio = cai em SUPPLY_WEBHOOK_URL/SECRET, como antes.
-        kitUrl: Deno.env.get("SUPPLY_TAREFAS_INBOX_URL") ?? "",
-        kitSecret: Deno.env.get("SUPPLY_TAREFAS_INBOX_SECRET") ?? "",
+        // E343: eventos-inbox (kit promo-tarefas) e o destino da O.S. externa.
+        kitUrl: Deno.env.get("SUPPLY_EVENTOS_INBOX_URL") ?? "",
+        kitSecret: Deno.env.get("SUPPLY_EVENTOS_INBOX_SECRET") ?? "",
       };
   }
+}
+
+/** O Supply tem duas portas; basta uma cadastrada para drenar a fila dele. */
+function configurado(c: {
+  url: string;
+  secret: string;
+  kitUrl?: string;
+  kitSecret?: string;
+}): boolean {
+  return Boolean((c.url && c.secret) || (c.kitUrl && c.kitSecret));
 }
 
 async function deliverOne(
@@ -69,7 +78,7 @@ async function deliverOne(
   fetchImpl: typeof fetch,
 ): Promise<{ outcome: "delivered" | "skipped" | "retry"; reason?: string }> {
   const config = destinationConfig(ev.destination);
-  if (!config.url || !config.secret) {
+  if (!configurado(config)) {
     return { outcome: "retry", reason: `destino ${ev.destination} sem configuracao` };
   }
   // INTEGRATION_CONTRACT_VERSION: v1 (padrao, corpo inalterado) | v2 (declara
@@ -119,7 +128,7 @@ serve(async (req) => {
     const config = destinationConfig(destination);
     // Destino nao configurado: nao drenar, senao os eventos entram em backoff
     // e queimam tentativas enquanto ninguem pode entrega-los.
-    if (!config.url || !config.secret) continue;
+    if (!configurado(config)) continue;
 
     const { data: events, error } = await admin.rpc("dequeue_integration_events", {
       _destination: destination,

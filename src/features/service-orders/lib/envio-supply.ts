@@ -1,11 +1,12 @@
 /**
  * Codigos de "falta para o Supply" devolvidos por
- * `integration_os_externa_faltas` (migration 20270111100000) e a mensagem
+ * `integration_os_externa_faltas` (migration 20270115100000) e a mensagem
  * para o usuario. Espelha a guarda SQL: o que esta aqui e o que a migration
  * recusa antes de enfileirar.
  */
 export const MOTIVOS_FALTA_SUPPLY: Record<string, string> = {
-  arquivo_final: "Arte final anexada (PDF, AI, CDR ou imagem do arquivo final)",
+  arquivo_final:
+    "Arquivo final anexado (anexe o arquivo; só o nome ou a prévia do editor não serve)",
   mockup: "Mockup aprovado",
   cores_da_arte: "Cores da arte",
   item_do_pedido: "Item do pedido (vinculo com o Champions)",
@@ -22,13 +23,14 @@ export function rotuloFalta(codigo: string): string {
 }
 
 export interface EnvioResumo {
-  status: "pending" | "delivered" | "skipped" | "failed" | null;
+  status: "pending" | "delivered" | "skipped" | "failed" | "dead" | null;
   faltas: string[];
+  last_error?: string | null;
 }
 
 /**
- * O que o painel mostra: status em portugues, se pode reenviar e o motivo
- * da recusa (as faltas tem prioridade sobre o last_error tecnico).
+ * O que o painel mostra: status em portugues, se pode reenviar e o motivo.
+ * Com falta de dado nao ha botao: a O.S. segue sozinha quando for completada.
  */
 export function resumoEnvio(envio: EnvioResumo): {
   statusTexto: string;
@@ -36,28 +38,33 @@ export function resumoEnvio(envio: EnvioResumo): {
   motivo: string | null;
 } {
   const faltas = envio.faltas ?? [];
-  const status = envio.status;
-  if (!status) {
-    return {
-      statusTexto: envio.faltas?.length ? "Não enviada ao Supply" : "Sem envio ao Supply",
-      podeReenviar: false,
-      motivo: null,
-    };
+  const erro = envio.last_error ?? null;
+  switch (envio.status) {
+    case "delivered":
+      return { statusTexto: "Entregue ao Supply", podeReenviar: false, motivo: null };
+    case "pending":
+      return { statusTexto: "Na fila do Supply", podeReenviar: false, motivo: erro };
+    case "failed":
+      return {
+        statusTexto: "Falha no envio; será tentado de novo",
+        podeReenviar: true,
+        motivo: erro,
+      };
+    case "dead":
+      return {
+        statusTexto: "Falha no envio; tentativas esgotadas",
+        podeReenviar: true,
+        motivo: erro,
+      };
+    case "skipped":
+      return faltas.length
+        ? { statusTexto: "Não enviada: falta preencher", podeReenviar: false, motivo: null }
+        : { statusTexto: "Não enviada ao Supply", podeReenviar: true, motivo: erro };
+    default:
+      return {
+        statusTexto: faltas.length ? "Não enviada ao Supply" : "Sem envio ao Supply",
+        podeReenviar: false,
+        motivo: null,
+      };
   }
-  if (status === "delivered") {
-    return { statusTexto: "Entregue ao Supply", podeReenviar: false, motivo: null };
-  }
-  if (status === "pending") {
-    return { statusTexto: "Na fila do Supply", podeReenviar: false, motivo: null };
-  }
-  if (status === "skipped") {
-    return {
-      statusTexto: "Não enviada: falta preencher",
-      podeReenviar: true,
-      motivo: faltas.length
-        ? faltas.map(rotuloFalta).join("; ")
-        : "O Supply recusou a O.S.; confira os dados e reenvie.",
-    };
-  }
-  return { statusTexto: "Falha no envio; sera tentado de novo", podeReenviar: true, motivo: null };
 }

@@ -1,4 +1,4 @@
--- Desfaz 20270111100000_os_externa_vai_ao_supply.sql.
+-- Desfaz 20270115100000_os_externa_vai_ao_supply.sql.
 --
 -- Volta tg_os_integration_enqueue() a versao de 20261203160000 (so Fast em
 -- pronta/entregue; supply desligado), remove os objetos novos (guarda, payload,
@@ -38,7 +38,7 @@ drop function if exists public.tg_os_integration_reevalua_externa();
 drop function if exists public.integration_os_supply_envio(uuid);
 drop function if exists public.integration_os_externa_payload(public.service_orders);
 drop function if exists public.integration_os_externa_faltas(public.service_orders);
-drop function if exists public.integration_os_e_externa(public.service_orders);
+drop function if exists public.integration_os_arte_ref(public.service_orders);
 
 -- Linhas que o gatilho novo gravou (envelope com `tipo`) voltam a 'skipped'
 -- pelo motivo do PND-10; as antigas ja estavam skipped.

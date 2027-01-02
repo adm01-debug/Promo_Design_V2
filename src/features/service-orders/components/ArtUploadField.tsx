@@ -28,7 +28,10 @@ const ArtUploadField = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const previewSrc = previewUrl || artFileDataUrl;
   // Sem URL resolvida (assinatura expirada) nem base64: não quebra <img> com o caminho.
-  const showPreview = previewSrc.startsWith("data:") || /^(https?:|blob:)/i.test(previewSrc);
+  // PDF/AI/CDR nao viram <img>: fica o icone de arquivo.
+  const showPreview =
+    (previewSrc.startsWith("data:") || /^(https?:|blob:)/i.test(previewSrc)) &&
+    !/\.(pdf|ai|eps|cdr)(\?|#|$)/i.test(previewSrc);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
