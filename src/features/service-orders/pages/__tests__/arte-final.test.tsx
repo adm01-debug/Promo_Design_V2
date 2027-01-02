@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 import ServiceOrder from "../ServiceOrder";
@@ -69,13 +69,18 @@ describe("arquivo final da O.S.", () => {
         <ServiceOrder />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "anexarPdf" }));
-    await waitFor(() => {
+    // Envio e assinatura da URL sao assincronos: deixa assentar antes de salvar.
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "anexarPdf" }));
+    });
+    await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "salvarTopo" }));
-      expect(updateOrder.mock.calls[updateOrder.mock.calls.length - 1]?.[1]).toMatchObject({
-        artFile: "logo.pdf",
-        artFileDataUrl: "u1/art-files/logo.pdf",
-      });
+    });
+
+    expect(updateOrder).toHaveBeenCalled();
+    expect(updateOrder.mock.calls[0][1]).toMatchObject({
+      artFile: "logo.pdf",
+      artFileDataUrl: "u1/art-files/logo.pdf",
     });
   });
 });

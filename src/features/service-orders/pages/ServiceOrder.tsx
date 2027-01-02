@@ -382,7 +382,7 @@ const FormularioDaOs = ({ editId, onAlterado, onCriada }: FormularioProps) => {
             ...prev,
             artFile: file.name,
             // PDF/AI/CDR tambem: e o arquivo final que vai ao Supply (E343).
-            artFileDataUrl: isImage ? storagePath : "",
+            artFileDataUrl: storagePath,
             ...(opts?.keepAssetId ? {} : { artAssetId: null }),
           }));
           setSaved(false);
