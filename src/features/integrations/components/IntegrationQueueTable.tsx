@@ -39,6 +39,7 @@ const DESTINATION_LABEL: Record<IntegrationDestination, string> = {
 const EVENT_LABEL: Record<string, string> = {
   "os.closed": "OS pronta",
   "os.completed": "OS concluída",
+  "os.revisar": "OS mudou após o envio",
   "design.created": "Design criado",
   "design.updated": "Design alterado",
 };

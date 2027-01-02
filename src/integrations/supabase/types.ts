@@ -1520,6 +1520,7 @@ export type Database = {
           last_error: string | null
           next_attempt_at: string
           payload: Json
+          payload_em_envio: Json | null
           status: string
         }
         Insert: {
@@ -1534,6 +1535,7 @@ export type Database = {
           last_error?: string | null
           next_attempt_at?: string
           payload?: Json
+          payload_em_envio?: Json | null
           status?: string
         }
         Update: {
@@ -1548,6 +1550,7 @@ export type Database = {
           last_error?: string | null
           next_attempt_at?: string
           payload?: Json
+          payload_em_envio?: Json | null
           status?: string
         }
         Relationships: []

@@ -16,30 +16,29 @@
 --      { evento_id, tipo: 'os.fechada', versao: 1, origem: 'design',
 --      ocorrido_em, ids: { design_os_id, champions_pedido_id, champions_item_id },
 --      dados: { ...caracteristicas... } }.
---   3. `tg_os_integration_enqueue()` (mesmo trigger trg_os_integration_enqueue):
---      - `pronta` + execucao 'externa' -> SO ao Supply (`integration_queue`,
---        destino 'supply', evento 'os.closed'); NADA para o Fast;
---      - `pronta` + interna/nao informada -> Fast como antes;
---      - `entregue` + interna/nao informada -> Fast como antes; externa nao
---        gera evento para o Fast.
---      A UNIQUE (entity, entity_id, event, destination) + ON CONFLICT de
---      `integration_enqueue` garantem UM evento por O.S. mesmo em repeticao ou
---      corrida; cada O.S. tem o seu (3 itens externos = 3 eventos).
+--   3. `tg_os_integration_enqueue()` e a UNICA funcao que acerta as duas filas,
+--      em qualquer UPDATE ou DELETE da O.S.:
+--      - externa apta vai SO ao Supply; interna/nao informada SO ao Fast;
+--      - linha viva (pendente, em envio, falhada, esgotada) so existe com a
+--        O.S. apta agora, com o conteudo atual; reaberta, cancelada, excluida,
+--        de teste ou trocada de execucao sai da fila (Supply e Fast);
+--      - a linha nasce ou renasce so em `pronta` (os.closed) ou `entregue`
+--        (os.completed); repetir nao duplica (3 itens externos = 3 eventos).
 --   4. A O.S. externa `pronta` que ainda nao tem o que o Supply exige nao e
 --      enfileirada: a fila guarda a linha `skipped` com
 --      last_error = 'falta para o Supply: <codigos>' e o painel mostra o que
---      falta. Enquanto nao foi entregue, qualquer UPDATE no que vai no evento
---      reavalia a linha (manda os dados atuais, ou volta a `skipped`).
---      O.S. que passa a externa tira do Fast o aviso ainda nao entregue.
---      O que deixa de valer nao sai: O.S. que volta a interna, e excluida,
---      marcada de teste ou cancelada tira da fila o envio ao Supply ainda nao
---      entregue; a que volta a interna ja `pronta` passa a ir ao Fast. Reenvio
---      manual ou falha atrasada nao devolve a linha para a fila.
---      O que ja foi entregue nao e desfeito por aqui.
+--      falta; completou, segue sozinha.
+--   5. Linha entregue nunca e alterada. O.S. que mudou depois do envio ganha a
+--      linha `os.revisar` (skipped) no mesmo destino, para uma pessoa decidir;
+--      se mudou de porta, a linha da outra porta fica `skipped` ate alguem
+--      reenviar. Nada sai duas vezes sozinho.
+--   6. A coluna `integration_queue.payload_em_envio` guarda o que saiu na
+--      reserva do despachante; gatilhos na fila conferem o que ele e o reenvio
+--      manual escrevem (falha atrasada nao devolve O.S. que nao vale mais).
 --   O "arquivo final" e uma referencia (caminho no Storage, acervo ou URL):
 --   so o nome do arquivo, ou o arquivo em base64, nao serve (contrato
 --   os.fechada@1: nunca o arquivo dentro do evento).
---   5. `integration_os_supply_envio(_os_id)` devolve a situacao do envio ao
+--   7. `integration_os_supply_envio(_os_id)` devolve a situacao do envio ao
 --      painel (security definer; so dono ou membro da organizacao da O.S.).
 --
 -- NAO MUDA
@@ -51,7 +50,10 @@
 --
 -- IMPACTO EM PRODUCAO
 --   Aplicada ao juntar. Idempotente (create or replace, drop trigger if
---   exists). Nao altera linha existente, tabela nem policy.
+--   exists, add column if not exists). Acrescenta uma coluna anulavel a
+--   integration_queue; nao altera linha existente nem policy. Passa a valer
+--   tambem para o Fast: O.S. de teste, excluida, cancelada ou reaberta nao fica
+--   na fila.
 -- ============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -220,8 +222,152 @@ revoke execute on function public.integration_os_externa_payload(public.service_
   from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
--- 3. O gatilho sabe a execucao. `service_orders.execucao` e texto livre; NULL
---    ou vazio segue como interna.
+-- 3. As regras, uma vez so: quem pode receber o que, e o que e "mudou".
+-- ---------------------------------------------------------------------------
+create or replace function public.integration_os_apta(
+  _os public.service_orders, _destination text, _event text
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $function$
+  select coalesce(
+    _os.deleted_at is null
+    and not coalesce(_os.eh_teste, false)
+    and case
+          when _destination = 'supply' and _event = 'os.closed' then
+            _os.status in ('pronta', 'entregue', 'concluida')
+            and coalesce(_os.execucao, 'interna') = 'externa'
+          when _destination = 'fast_gravacoes' and _event = 'os.closed' then
+            _os.status in ('pronta', 'entregue', 'concluida')
+            and coalesce(_os.execucao, 'interna') <> 'externa'
+          when _destination = 'fast_gravacoes' and _event = 'os.completed' then
+            _os.status in ('entregue', 'concluida')
+            and coalesce(_os.execucao, 'interna') <> 'externa'
+          else false
+        end,
+    false);
+$function$;
+
+create or replace function public.integration_os_motivo(
+  _os public.service_orders, _destination text, _event text
+)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $function$
+  select case
+    when _os.id is null or _os.deleted_at is not null then 'O.S. excluida'
+    when coalesce(_os.eh_teste, false) then 'O.S. marcada de teste'
+    when _os.status = 'cancelada' then 'O.S. cancelada'
+    when _os.status not in ('pronta', 'entregue', 'concluida')
+      or (_event = 'os.completed' and _os.status = 'pronta') then 'O.S. reaberta'
+    when _destination = 'fast_gravacoes' and _os.execucao = 'externa'
+      then 'O.S. passou a execucao externa'
+    when _destination = 'supply' and coalesce(_os.execucao, 'interna') <> 'externa'
+      then 'O.S. passou a execucao interna'
+    else 'O.S. mudou'
+  end;
+$function$;
+
+create or replace function public.integration_os_evento_payload(
+  _os public.service_orders, _destination text
+)
+returns jsonb
+language sql
+volatile
+security definer
+set search_path = ''
+as $function$
+  select case when _destination = 'supply' then public.integration_os_externa_payload(_os)
+              else public.integration_os_payload(_os) end;
+$function$;
+
+-- O que o destino recebe, sem o que muda sozinho (id do envelope e datas) nem
+-- a situacao da O.S. (pronta -> entregue nao e mudanca do pedido).
+create or replace function public.integration_os_conteudo(_payload jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = ''
+as $function$
+  select (_payload - 'evento_id' - 'ocorrido_em' - 'status' - 'updated_at') #- '{dados,aprovado_em}';
+$function$;
+
+-- Compara so as chaves que foram enviadas: linha antiga com menos campos nao
+-- vira "mudou".
+create or replace function public.integration_os_divergiu(_enviado jsonb, _atual jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $function$
+  select exists (
+    select 1 from jsonb_each(public.integration_os_conteudo(_enviado)) k
+     where k.value is distinct from public.integration_os_conteudo(_atual) -> k.key
+  );
+$function$;
+
+-- Ja foi entregue a este destino? (Supply antigo, sem `tipo`, nao conta.)
+create or replace function public.integration_os_entregue_a(_os_id uuid, _destination text)
+returns boolean
+language sql
+volatile
+security definer
+set search_path = ''
+as $function$
+  select exists (
+    select 1 from public.integration_queue q
+     where q.entity = 'service_order' and q.entity_id = _os_id
+       and q.destination = _destination and q.event in ('os.closed', 'os.completed')
+       and q.status = 'delivered'
+       and (_destination <> 'supply' or q.payload ? 'tipo')
+  );
+$function$;
+
+-- Ja enviada e mudou: fica registrado para uma pessoa decidir. Nunca sai sozinho.
+create or replace function public.integration_os_registrar_revisao(
+  _os_id uuid, _destination text, _motivo text, _payload jsonb
+)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $function$
+  insert into public.integration_queue
+    (entity, entity_id, event, destination, payload, status, last_error)
+  values
+    ('service_order', _os_id, 'os.revisar', _destination, _payload, 'skipped',
+     'mudou depois do envio, decidir: ' || _motivo)
+  on conflict (entity, entity_id, event, destination) do update
+    set payload = excluded.payload,
+        last_error = excluded.last_error,
+        created_at = now();
+$function$;
+
+revoke execute on function public.integration_os_apta(public.service_orders, text, text)
+  from public, anon, authenticated;
+revoke execute on function public.integration_os_motivo(public.service_orders, text, text)
+  from public, anon, authenticated;
+revoke execute on function public.integration_os_evento_payload(public.service_orders, text)
+  from public, anon, authenticated;
+revoke execute on function public.integration_os_conteudo(jsonb) from public, anon, authenticated;
+revoke execute on function public.integration_os_divergiu(jsonb, jsonb)
+  from public, anon, authenticated;
+revoke execute on function public.integration_os_entregue_a(uuid, text)
+  from public, anon, authenticated;
+revoke execute on function public.integration_os_registrar_revisao(uuid, text, text, jsonb)
+  from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 4. UMA funcao recebe a O.S. e acerta as duas filas, em qualquer UPDATE ou
+--    DELETE. A linha nasce (ou renasce) so quando a O.S. esta em `pronta`
+--    (os.closed) ou `entregue` (os.completed); linha viva acompanha a O.S.
 -- ---------------------------------------------------------------------------
 create or replace function public.tg_os_integration_enqueue()
 returns trigger
@@ -230,233 +376,334 @@ security definer
 set search_path = ''
 as $function$
 declare
-  v_externa boolean := coalesce(new.execucao, 'interna') = 'externa';
+  f         record;
+  q         public.integration_queue;
+  v_viva    boolean;
+  v_apta    boolean;
+  v_antes   boolean;
+  v_mudou   boolean;
+  v_retida  boolean;
   v_payload jsonb;
   v_faltas  text[];
 begin
-  if new.status is not distinct from old.status then
-    return new; -- mudanca sem trocar a situacao: tg_os_integration_reevalua_externa
+  if tg_op = 'DELETE' then
+    update public.integration_queue
+       set status = 'skipped', last_error = 'O.S. excluida'
+     where entity = 'service_order' and entity_id = old.id
+       and event in ('os.closed', 'os.completed')
+       and status in ('pending', 'failed', 'dead');
+    perform public.integration_os_registrar_revisao(old.id, x.destination, 'O.S. excluida', x.payload)
+       from public.integration_queue x
+      where x.entity = 'service_order' and x.entity_id = old.id and x.status = 'delivered'
+        and x.event in ('os.closed', 'os.completed')
+        and (x.destination <> 'supply' or x.payload ? 'tipo')
+        and public.integration_os_apta(old, x.destination, x.event);
+    return old;
   end if;
 
-  if new.status = 'cancelada' then
-    update public.integration_queue
-       set status = 'skipped', last_error = 'O.S. cancelada'
-     where entity = 'service_order' and entity_id = new.id
-       and event = 'os.closed' and destination = 'supply'
-       and status in ('pending', 'failed', 'dead');
-  elsif new.status = 'pronta' then
-    if v_externa then
-      -- SO o Supply. Nada de fast_gravacoes: a peca e fabricada/gravadora.
-      if coalesce(new.deleted_at is not null, false) or coalesce(new.eh_teste, false) then
-        return new;
-      end if;
-      update public.integration_queue
-         set status = 'skipped', last_error = 'O.S. passou a execucao externa'
-       where entity = 'service_order' and entity_id = new.id
-         and event = 'os.closed' and destination = 'fast_gravacoes'
-         and status in ('pending', 'failed', 'dead');
-      v_faltas := public.integration_os_externa_faltas(new);
-      if v_faltas = '{}'::text[] then
-        v_payload := public.integration_os_externa_payload(new);
-        perform public.integration_enqueue('service_order', new.id, 'os.closed', 'supply', v_payload);
-      else
-        -- Nao enfileira: a linha diz o que falta (visivel no painel da OS).
-        -- Nao toca envio entregue: se ja foi ao Supply, a falta e de edicao.
-        if not exists (
-          select 1 from public.integration_queue q
-           where q.entity = 'service_order' and q.entity_id = new.id
-             and q.event = 'os.closed' and q.destination = 'supply'
-             and q.status = 'delivered'
-        ) then
-          insert into public.integration_queue (entity, entity_id, event, destination, payload, status, last_error)
-          values ('service_order', new.id, 'os.closed', 'supply', '{}'::jsonb, 'skipped',
-                  'falta para o Supply: ' || array_to_string(v_faltas, ', '))
-          on conflict (entity, entity_id, event, destination) do update
-            set payload = '{}'::jsonb,
-                status = 'skipped',
-                last_error = excluded.last_error,
-                delivered_at = null
-            where public.integration_queue.status <> 'delivered';
+  -- Trava as linhas ANTES de decidir: o despachante que esta marcando o
+  -- resultado termina primeiro, ou espera esta transacao.
+  perform 1 from public.integration_queue
+    where entity = 'service_order' and entity_id = new.id
+    order by destination, event
+    for update;
+
+  for f in
+    select * from (values
+      ('supply', 'os.closed', 'pronta'),
+      ('fast_gravacoes', 'os.closed', 'pronta'),
+      ('fast_gravacoes', 'os.completed', 'entregue')
+    ) as t(destino, evento, nasce)
+  loop
+    select * into q from public.integration_queue x
+     where x.entity = 'service_order' and x.entity_id = new.id
+       and x.event = f.evento and x.destination = f.destino;
+    v_viva := coalesce(q.status in ('pending', 'failed', 'dead'), false);
+    v_apta := public.integration_os_apta(new, f.destino, f.evento);
+    v_antes := public.integration_os_apta(old, f.destino, f.evento);
+
+    if q.status = 'delivered' then
+      -- Linha entregue nunca muda.
+      if (f.destino <> 'supply' or q.payload ? 'tipo')
+         and (v_apta <> v_antes
+              or public.integration_os_conteudo(public.integration_os_evento_payload(old, f.destino))
+                 is distinct from
+                 public.integration_os_conteudo(public.integration_os_evento_payload(new, f.destino)))
+      then
+        v_payload := public.integration_os_evento_payload(new, f.destino);
+        if not v_apta or public.integration_os_divergiu(q.payload, v_payload) then
+          perform public.integration_os_registrar_revisao(
+            new.id, f.destino, public.integration_os_motivo(new, f.destino, f.evento), v_payload);
         end if;
       end if;
-    else
-      update public.integration_queue
-         set status = 'skipped', last_error = 'O.S. passou a execucao interna'
-       where entity = 'service_order' and entity_id = new.id
-         and event = 'os.closed' and destination = 'supply'
-         and status in ('pending', 'failed', 'dead');
-      v_payload := public.integration_os_payload(new);
-      perform public.integration_enqueue('service_order', new.id, 'os.closed', 'fast_gravacoes', v_payload);
+      continue;
     end if;
-  elsif new.status = 'entregue' then
-    if not v_externa then
-      v_payload := public.integration_os_payload(new);
-      perform public.integration_enqueue('service_order', new.id, 'os.completed', 'fast_gravacoes', v_payload);
+
+    if not v_apta then
+      if v_viva then
+        update public.integration_queue
+           set status = 'skipped',
+               last_error = public.integration_os_motivo(new, f.destino, f.evento)
+         where event_id = q.event_id and status <> 'delivered';
+      end if;
+      continue;
     end if;
-  end if;
+
+    v_payload := public.integration_os_evento_payload(new, f.destino);
+    v_mudou := old.status is distinct from new.status
+      or not v_antes
+      or public.integration_os_conteudo(public.integration_os_evento_payload(old, f.destino))
+         is distinct from public.integration_os_conteudo(v_payload);
+
+    if not v_viva then
+      if new.status <> f.nasce or not v_mudou then
+        continue;
+      end if;
+      -- Sem linha, edicao so cria quando a O.S. passou a estar apta agora, e so
+      -- o os.closed: nada de reenviar O.S. antiga nem concluir sem ter fechado.
+      if q.event_id is null and old.status = new.status
+         and (v_antes or f.evento = 'os.completed') then
+        continue;
+      end if;
+    end if;
+
+    v_faltas := '{}'::text[];
+    if f.destino = 'supply' then
+      v_faltas := public.integration_os_externa_faltas(new);
+    end if;
+    if v_faltas <> '{}'::text[] then
+      -- Nao enfileira: a linha diz o que falta (visivel no painel da OS).
+      insert into public.integration_queue
+        (entity, entity_id, event, destination, payload, status, last_error)
+      values ('service_order', new.id, f.evento, f.destino, '{}'::jsonb, 'skipped',
+              'falta para o Supply: ' || array_to_string(v_faltas, ', '))
+      on conflict (entity, entity_id, event, destination) do update
+        set payload = '{}'::jsonb, status = 'skipped',
+            last_error = excluded.last_error, delivered_at = null
+        where public.integration_queue.status <> 'delivered';
+      continue;
+    end if;
+
+    if v_viva
+       and public.integration_os_conteudo(q.payload)
+           is not distinct from public.integration_os_conteudo(v_payload) then
+      -- Pedido igual: so a situacao e a data do aviso ao Fast acompanham.
+      if f.destino <> 'supply' then
+        update public.integration_queue set payload = v_payload
+         where event_id = q.event_id;
+      end if;
+      continue;
+    end if;
+
+    -- Outra porta ja recebeu esta O.S.: a linha espera uma pessoa reenviar.
+    v_retida := not v_viva
+      and not public.integration_os_entregue_a(new.id, f.destino)
+      and public.integration_os_entregue_a(
+            new.id, case f.destino when 'supply' then 'fast_gravacoes' else 'supply' end);
+
+    insert into public.integration_queue
+      (entity, entity_id, event, destination, payload, status, last_error)
+    values ('service_order', new.id, f.evento, f.destino, v_payload,
+            case when v_retida then 'skipped' else 'pending' end,
+            case when v_retida then 'ja enviada ao outro destino: decidir antes de reenviar' end)
+    on conflict (entity, entity_id, event, destination) do update
+      set payload = excluded.payload,
+          status = excluded.status,
+          last_error = excluded.last_error,
+          delivered_at = null,
+          -- envio no ar: nao adiantar a proxima tentativa
+          attempts = case when public.integration_queue.payload_em_envio is null
+                          then 0 else public.integration_queue.attempts end,
+          next_attempt_at = case when public.integration_queue.payload_em_envio is null
+                                 then now() else public.integration_queue.next_attempt_at end
+      where public.integration_queue.status <> 'delivered';
+  end loop;
 
   return new;
 end;
 $function$;
 
--- O gatilho de 20261203160000 (trg_os_integration_enqueue) aponta para esta
--- funcao pelo nome; nada mais a criar. Garantia de que existe mesmo:
-do $$
-begin
-  if not exists (
-    select 1 from pg_trigger t
-     where t.tgrelid = 'public.service_orders'::regclass
-       and t.tgname = 'trg_os_integration_enqueue'
-       and not t.tgisinternal
-  ) then
-    execute 'create trigger trg_os_integration_enqueue after update of status on public.service_orders
-               for each row execute function public.tg_os_integration_enqueue()';
-  end if;
-end $$;
+drop trigger if exists trg_os_integration_enqueue on public.service_orders;
+create trigger trg_os_integration_enqueue
+  after update or delete on public.service_orders
+  for each row
+  execute function public.tg_os_integration_enqueue();
+
+revoke execute on function public.tg_os_integration_enqueue() from public, anon, authenticated;
+grant execute on function public.tg_os_integration_enqueue() to service_role;
 
 -- ---------------------------------------------------------------------------
--- 4. O que falta chegar tambem reavalia O.S. externa `pronta`.
---    (UPDATE que nao muda `status`: status nao e listado entre as colunas.)
+-- 5. Guardas na propria fila, para o que o despachante e o reenvio escrevem.
+--    `payload_em_envio` guarda o que saiu na reserva: a linha entregue registra
+--    o que foi enviado mesmo que a O.S. mude com o envio no ar.
 -- ---------------------------------------------------------------------------
-create or replace function public.tg_os_integration_reevalua_externa()
+alter table public.integration_queue add column if not exists payload_em_envio jsonb;
+
+create or replace function public.tg_integration_queue_os_envio()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if old.status = 'delivered' then
+    return null; -- linha entregue nunca muda (falha atrasada, resposta repetida)
+  end if;
+  if new.attempts > old.attempts then
+    new.payload_em_envio := old.payload;
+  end if;
+  return new;
+end;
+$function$;
+
+create or replace function public.tg_integration_queue_os_conferir()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
 as $function$
 declare
-  v_faltas text[];
-  v_status text;
+  v_os     public.service_orders;
+  v_atual  jsonb;
+  v_faltas text[] := '{}'::text[];
 begin
-  if (to_jsonb(new) - 'updated_at' - 'lock_version') = (to_jsonb(old) - 'updated_at' - 'lock_version') then
-    return new; -- nada do que o Supply usa mudou
+  if new.status = 'delivered' then
+    new.payload := coalesce(new.payload_em_envio, new.payload);
+    new.payload_em_envio := null;
+    return new;
   end if;
-
-  if coalesce(new.execucao, 'interna') <> 'externa'
-     or new.deleted_at is not null
-     or coalesce(new.eh_teste, false) then
-    -- Deixou de valer para o Supply: o que ainda nao saiu nao sai mais.
-    update public.integration_queue
-       set status = 'skipped', last_error = 'O.S. deixou de ser externa ou foi excluida'
-     where entity = 'service_order' and entity_id = new.id
-       and event = 'os.closed' and destination = 'supply'
-       and status in ('pending', 'failed', 'dead');
-    -- Voltou a interna ja pronta: o Fast precisa do aviso que nao recebeu.
-    if old.status = 'pronta' and new.status = 'pronta'
-       and coalesce(old.execucao, 'interna') = 'externa'
-       and coalesce(new.execucao, 'interna') <> 'externa'
-       and new.deleted_at is null
-       and not coalesce(new.eh_teste, false)
-       and not exists (
-         select 1 from public.integration_queue q
-          where q.entity = 'service_order' and q.entity_id = new.id
-            and q.event = 'os.closed' and q.destination = 'fast_gravacoes'
-            and q.status = 'delivered'
-       ) then
-      perform public.integration_enqueue('service_order', new.id, 'os.closed', 'fast_gravacoes',
-                                         public.integration_os_payload(new));
+  if pg_trigger_depth() > 1 then
+    return new; -- escrita dos gatilhos acima: ja decidida
+  end if;
+  if new.event = 'os.revisar' then
+    if new.status <> 'skipped' then
+      new.status := 'skipped';
     end if;
     return new;
   end if;
 
-  if new.status <> 'pronta' then
+  -- O despachante respondeu sobre um conteudo que ja nao e o atual: o atual
+  -- ainda nao foi tentado.
+  if new.payload_em_envio is not null
+     and public.integration_os_conteudo(new.payload_em_envio)
+         is distinct from public.integration_os_conteudo(new.payload) then
+    new.status := 'pending';
+    new.attempts := 0;
+    new.next_attempt_at := now();
+  end if;
+  new.payload_em_envio := null;
+  if new.status = 'skipped' then
+    return new;
+  end if;
+  -- Falha atrasada (escreve o erro) nao solta linha ja retirada ou retida. O
+  -- reenvio feito por uma pessoa limpa o erro.
+  if tg_op = 'UPDATE' and old.status = 'skipped' and new.last_error is not null then
+    new.status := 'skipped';
+    new.last_error := old.last_error;
     return new;
   end if;
 
-  -- Fast so recebe O.S. interna: o que ainda nao saiu para ele nao sai mais.
-  update public.integration_queue
-     set status = 'skipped', last_error = 'O.S. passou a execucao externa'
-   where entity = 'service_order' and entity_id = new.id
-     and event = 'os.closed' and destination = 'fast_gravacoes'
-     and status in ('pending', 'failed', 'dead');
-
-  select q.status into v_status from public.integration_queue q
-   where q.entity = 'service_order' and q.entity_id = new.id
-     and q.event = 'os.closed' and q.destination = 'supply';
-  if v_status = 'delivered' then
+  select * into v_os from public.service_orders where id = new.entity_id;
+  if not public.integration_os_apta(v_os, new.destination, new.event) then
+    new.status := 'skipped';
+    new.last_error := public.integration_os_motivo(v_os, new.destination, new.event);
     return new;
   end if;
-
-  v_faltas := public.integration_os_externa_faltas(new);
-  if v_faltas = '{}'::text[] then
-    perform public.integration_enqueue('service_order', new.id, 'os.closed', 'supply',
-                                       public.integration_os_externa_payload(new));
-  elsif v_status is not null then
-    update public.integration_queue
-       set status = 'skipped', payload = '{}'::jsonb,
-           last_error = 'falta para o Supply: ' || array_to_string(v_faltas, ', ')
-     where entity = 'service_order' and entity_id = new.id
-       and event = 'os.closed' and destination = 'supply';
+  if new.destination = 'supply' then
+    v_faltas := public.integration_os_externa_faltas(v_os);
+  end if;
+  if v_faltas <> '{}'::text[] then
+    new.status := 'skipped';
+    new.payload := '{}'::jsonb;
+    new.last_error := 'falta para o Supply: ' || array_to_string(v_faltas, ', ');
+    return new;
+  end if;
+  v_atual := public.integration_os_evento_payload(v_os, new.destination);
+  if new.destination <> 'supply'
+     or public.integration_os_conteudo(new.payload)
+        is distinct from public.integration_os_conteudo(v_atual) then
+    new.payload := v_atual;
   end if;
   return new;
 end;
 $function$;
 
-drop trigger if exists tg_os_integration_reevalua_externa on public.service_orders;
-create trigger tg_os_integration_reevalua_externa
-  after update of art_file, art_file_data_url, art_asset_id, mockup_image_url, art_colors,
-                  champions_pedido_id, champions_item_id, delivery_date, quantity, product_name,
-                  product_sku, product_material, product_colors, technique, gravacao_detalhe,
-                  area_name, area_width, area_height, area_shape, art_dpi, observations,
-                  client_name, client_company, identificacao_caixa, os_number,
-                  faz_parte_kit, material_evento, aprovar_primeira_peca, qtd_compra, qtd_liberada,
-                  execucao, deleted_at, eh_teste
-  on public.service_orders
-  for each row
-  execute function public.tg_os_integration_reevalua_externa();
-revoke execute on function public.tg_os_integration_enqueue() from public, anon, authenticated;
-grant execute on function public.tg_os_integration_enqueue() to service_role;
-revoke execute on function public.tg_os_integration_reevalua_externa() from public, anon, authenticated;
-grant execute on function public.tg_os_integration_reevalua_externa() to service_role;
-
--- ---------------------------------------------------------------------------
--- 5. Guarda na propria fila: linha do Supply de O.S. que nao vale mais nao
---    volta a `pending`, venha do reenvio manual ou de falha atrasada do
---    despachante. So em escrita de `status` (a reserva do despachante nao).
--- ---------------------------------------------------------------------------
-create or replace function public.integration_os_supply_apta(_os public.service_orders)
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $function$
-  select _os.status in ('pronta', 'entregue', 'concluida')
-     and coalesce(_os.execucao, 'interna') = 'externa'
-     and _os.deleted_at is null
-     and not coalesce(_os.eh_teste, false);
-$function$;
-
-revoke execute on function public.integration_os_supply_apta(public.service_orders)
-  from public, anon, authenticated;
-
-create or replace function public.tg_integration_queue_supply_apta()
+create or replace function public.tg_integration_queue_os_entregue()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
 as $function$
+declare
+  v_os    public.service_orders;
+  v_apta  boolean;
+  v_atual jsonb;
 begin
-  if not exists (
-    select 1 from public.service_orders s
-     where s.id = new.entity_id and public.integration_os_supply_apta(s)
-  ) then
-    new.status := 'skipped';
-    new.last_error := 'O.S. nao vale mais para o Supply (interna, cancelada, excluida ou reaberta)';
+  if new.destination = 'supply' and not (new.payload ? 'tipo') then
+    return null;
   end if;
-  return new;
+  select * into v_os from public.service_orders where id = new.entity_id;
+  if not found then
+    return null;
+  end if;
+  v_apta := public.integration_os_apta(v_os, new.destination, new.event);
+  v_atual := public.integration_os_evento_payload(v_os, new.destination);
+  if not v_apta or public.integration_os_divergiu(new.payload, v_atual) then
+    perform public.integration_os_registrar_revisao(
+      new.entity_id, new.destination,
+      public.integration_os_motivo(v_os, new.destination, new.event), v_atual);
+  end if;
+  -- Trocou de porta com o envio no ar: a outra linha, ainda nao enviada, espera.
+  -- skip locked: se a O.S. esta sendo alterada agora, e ela que decide.
+  if not v_apta then
+    update public.integration_queue
+       set status = 'skipped',
+           last_error = 'ja enviada ao outro destino: decidir antes de reenviar'
+     where event_id in (
+       select q.event_id from public.integration_queue q
+        where q.entity = 'service_order' and q.entity_id = new.entity_id
+          and q.destination <> new.destination
+          and q.destination in ('supply', 'fast_gravacoes')
+          and q.event in ('os.closed', 'os.completed')
+          and q.status in ('pending', 'failed', 'dead')
+          for update skip locked
+     );
+  end if;
+  return null;
 end;
 $function$;
 
-revoke execute on function public.tg_integration_queue_supply_apta() from public, anon, authenticated;
+revoke execute on function public.tg_integration_queue_os_envio() from public, anon, authenticated;
+revoke execute on function public.tg_integration_queue_os_conferir()
+  from public, anon, authenticated;
+revoke execute on function public.tg_integration_queue_os_entregue()
+  from public, anon, authenticated;
 
-drop trigger if exists trg_integration_queue_supply_apta on public.integration_queue;
-create trigger trg_integration_queue_supply_apta
-  before update of status on public.integration_queue
+-- Os nomes ordenam os gatilhos: `a_` barra a linha entregue antes de `b_`.
+drop trigger if exists trg_integration_queue_a_os_envio on public.integration_queue;
+create trigger trg_integration_queue_a_os_envio
+  before update on public.integration_queue
   for each row
-  when (new.destination = 'supply' and new.entity = 'service_order' and new.event = 'os.closed'
-        and new.status in ('pending', 'failed', 'dead'))
-  execute function public.tg_integration_queue_supply_apta();
+  when (old.entity = 'service_order' and old.destination in ('supply', 'fast_gravacoes')
+        and old.event in ('os.closed', 'os.completed'))
+  execute function public.tg_integration_queue_os_envio();
+
+drop trigger if exists trg_integration_queue_b_os_conferir on public.integration_queue;
+create trigger trg_integration_queue_b_os_conferir
+  before insert or update of status on public.integration_queue
+  for each row
+  when (new.entity = 'service_order' and new.destination in ('supply', 'fast_gravacoes')
+        and new.event in ('os.closed', 'os.completed', 'os.revisar'))
+  execute function public.tg_integration_queue_os_conferir();
+
+drop trigger if exists trg_integration_queue_c_os_entregue on public.integration_queue;
+create trigger trg_integration_queue_c_os_entregue
+  after update of status on public.integration_queue
+  for each row
+  when (new.status = 'delivered' and old.status <> 'delivered'
+        and new.entity = 'service_order' and new.destination in ('supply', 'fast_gravacoes')
+        and new.event in ('os.closed', 'os.completed'))
+  execute function public.tg_integration_queue_os_entregue();
 
 -- ---------------------------------------------------------------------------
 -- 6. Situacao do envio ao Supply para o painel da O.S.
@@ -499,7 +746,7 @@ begin
   return jsonb_build_object(
     'os_id', _os_id,
     'externa', coalesce(v_os.execucao, 'interna') = 'externa',
-    'apta', public.integration_os_supply_apta(v_os),
+    'apta', public.integration_os_apta(v_os, 'supply', 'os.closed'),
     'faltas', public.integration_os_externa_faltas(v_os),
     'event_id', v_q.event_id,
     'status', v_q.status,
