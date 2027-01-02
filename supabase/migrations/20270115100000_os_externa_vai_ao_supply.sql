@@ -28,17 +28,17 @@
 --      enfileirada: a fila guarda a linha `skipped` com
 --      last_error = 'falta para o Supply: <codigos>' e o painel mostra o que
 --      falta; completou, segue sozinha.
---   6. Linha entregue nunca e alterada. O.S. que mudou depois do envio ganha a
+--   5. Linha entregue nunca e alterada. O.S. que mudou depois do envio ganha a
 --      linha `os.revisar` (skipped) no mesmo destino, para uma pessoa decidir;
 --      se mudou de porta, a linha da outra porta fica `skipped` ate alguem
 --      reenviar. Nada sai duas vezes sozinho.
---   7. A coluna `integration_queue.payload_em_envio` guarda o que saiu na
+--   6. A coluna `integration_queue.payload_em_envio` guarda o que saiu na
 --      reserva do despachante; gatilhos na fila conferem o que ele e o reenvio
 --      manual escrevem (falha atrasada nao devolve O.S. que nao vale mais).
 --   O "arquivo final" e uma referencia (caminho no Storage, acervo ou URL):
 --   so o nome do arquivo, ou o arquivo em base64, nao serve (contrato
 --   os.fechada@1: nunca o arquivo dentro do evento).
---   5. `integration_os_supply_envio(_os_id)` devolve a situacao do envio ao
+--   7. `integration_os_supply_envio(_os_id)` devolve a situacao do envio ao
 --      painel (security definer; so dono ou membro da organizacao da O.S.).
 --
 -- NAO MUDA
@@ -392,6 +392,12 @@ begin
      where entity = 'service_order' and entity_id = old.id
        and event in ('os.closed', 'os.completed')
        and status in ('pending', 'failed', 'dead');
+    perform public.integration_os_registrar_revisao(old.id, x.destination, 'O.S. excluida', x.payload)
+       from public.integration_queue x
+      where x.entity = 'service_order' and x.entity_id = old.id and x.status = 'delivered'
+        and x.event in ('os.closed', 'os.completed')
+        and (x.destination <> 'supply' or x.payload ? 'tipo')
+        and public.integration_os_apta(old, x.destination, x.event);
     return old;
   end if;
 
@@ -453,8 +459,10 @@ begin
       if new.status <> f.nasce or not v_mudou then
         continue;
       end if;
-      -- O.S. que ja estava apta e nunca teve linha nao e reenviada por edicao.
-      if q.event_id is null and old.status = new.status and v_antes then
+      -- Sem linha, edicao so cria quando a O.S. passou a estar apta agora, e so
+      -- o os.closed: nada de reenviar O.S. antiga nem concluir sem ter fechado.
+      if q.event_id is null and old.status = new.status
+         and (v_antes or f.evento = 'os.completed') then
         continue;
       end if;
     end if;
@@ -585,6 +593,13 @@ begin
   end if;
   new.payload_em_envio := null;
   if new.status = 'skipped' then
+    return new;
+  end if;
+  -- Falha atrasada (escreve o erro) nao solta linha ja retirada ou retida. O
+  -- reenvio feito por uma pessoa limpa o erro.
+  if tg_op = 'UPDATE' and old.status = 'skipped' and new.last_error is not null then
+    new.status := 'skipped';
+    new.last_error := old.last_error;
     return new;
   end if;
 

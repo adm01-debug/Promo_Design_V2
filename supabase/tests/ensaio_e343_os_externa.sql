@@ -196,7 +196,14 @@ begin
   update public.integration_queue set status = 'delivered' where entity_id = a;
   update public.service_orders set execucao = 'interna' where id = a;
   perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'delivered'
-    and (pg_temp.fila(a, 'fast_gravacoes')).status = 'pending', 'entregue + interna: Supply intacto, Fast avisado');
+    and (pg_temp.fila(a, 'fast_gravacoes')).status = 'skipped'
+    and exists (select 1 from public.integration_queue where entity_id = a and event = 'os.revisar'),
+    'entregue + interna: Supply intacto, Fast retido e registrado');
+  perform set_config('request.jwt.claims',
+    '{"sub":"00000000-0000-4000-8000-0000000000a1","role":"authenticated"}', true);
+  perform public.requeue_integration_event((pg_temp.fila(a, 'fast_gravacoes')).event_id);
+  perform set_config('request.jwt.claims', '', true);
+  perform pg_temp.ok((pg_temp.fila(a, 'fast_gravacoes')).status = 'pending', 'a pessoa decide: reenvio solta');
   a := pg_temp.nova(34, 'externa'); perform pg_temp.fechar(a);
   update public.integration_queue set status = 'delivered' where entity_id = a;
   update public.service_orders set deleted_at = now() where id = a;
@@ -251,5 +258,286 @@ end $t$;
 reset role;
 select pg_temp.ok(not exists (select 1 from public.integration_queue where entity_id = (select id from alvo)),
   'sem permissao: nenhum evento');
+
+
+-- ===========================================================================
+-- 10. TABELA INTEIRA, em laco.
+--     Situacao da O.S.: aberta, aprovada, em_producao, pronta, entregue,
+--     concluida, cancelada. execucao: vazia, interna, externa. deleted_at:
+--     vazio, preenchido. eh_teste: false, true. = 84 O.S. de partida.
+--     Filas: supply/os.closed, fast/os.closed, fast/os.completed.
+--     Estado da linha: sem, pending, envio, failed, dead, delivered, skipped.
+--     Mudancas: cada situacao, cada execucao, excluir/restaurar, teste,
+--     quantidade, mockup retirado, UPDATE sem mudanca, DELETE.
+--     `apta` = nao excluida, nao teste e: Supply = externa em pronta, entregue
+--     ou concluida; Fast os.closed = nao externa nas mesmas; Fast os.completed
+--     = nao externa em entregue ou concluida. `pedido` = o conteudo enviado
+--     mudou. `renasce` = O.S. em pronta (closed) ou entregue (completed) por
+--     mudanca de situacao, de aptidao ou (linha skipped) de pedido. `outro` = a
+--     outra porta ja recebeu. NULL = tanto faz.
+-- ===========================================================================
+create temp table regra (
+  ordem int, antes text[], apta boolean, falta boolean, pedido boolean,
+  renasce boolean, outro boolean, esperado text
+) on commit drop;
+insert into regra values
+  ( 1, '{delivered}',               null,  null,  null,  null,  null,  'intacta'),
+  ( 2, '{pending,envio,failed,dead}', false, null, null,  null,  null,  'retirada'),
+  ( 3, '{pending,envio,failed,dead}', true,  true, null,  null,  null,  'falta'),
+  ( 4, '{pending,envio}',           true,  false, null,  null,  null,  'viva_atual'),
+  ( 5, '{failed,dead}',             true,  false, true,  null,  null,  'viva_atual'),
+  ( 6, '{failed,dead}',             true,  false, false, null,  null,  'mesma_situacao_atual'),
+  ( 7, '{sem,skipped}',             false, null,  null,  null,  null,  'nada'),
+  ( 8, '{sem,skipped}',             true,  null,  null,  false, null,  'nada'),
+  ( 9, '{sem,skipped}',             true,  true,  null,  true,  null,  'falta'),
+  (10, '{sem,skipped}',             true,  false, null,  true,  true,  'retida'),
+  (11, '{sem,skipped}',             true,  false, null,  true,  false, 'viva_atual');
+
+create function pg_temp.apta(d text, e text, st text, ex text, del boolean, teste boolean)
+returns boolean language sql immutable as $$
+  select not del and not teste and case
+    when d = 'supply' then st in ('pronta', 'entregue', 'concluida') and coalesce(ex, '') = 'externa'
+    when e = 'os.closed' then st in ('pronta', 'entregue', 'concluida') and coalesce(ex, '') <> 'externa'
+    else st in ('entregue', 'concluida') and coalesce(ex, '') <> 'externa' end;
+$$;
+-- o pedido, sem id de envelope e datas geradas
+create function pg_temp.limpo(p jsonb) returns jsonb language sql immutable as $$
+  select (p - 'evento_id' - 'ocorrido_em' - 'updated_at') #- '{dados,aprovado_em}';
+$$;
+create function pg_temp.atual(p uuid, d text) returns jsonb language sql volatile as $$
+  select pg_temp.limpo(case when d = 'supply' then public.integration_os_externa_payload(s)
+                            else public.integration_os_payload(s) end)
+    from public.service_orders s where s.id = p;
+$$;
+
+create sequence pg_temp.n;
+-- O.S. de partida + linha da fila no estado pedido, sem disparar gatilhos.
+create function pg_temp.montar(st text, ex text, del boolean, teste boolean,
+                               d text, e text, antes text) returns uuid language plpgsql as $$
+declare a uuid; p jsonb; s public.service_orders;
+begin
+  perform set_config('session_replication_role', 'replica', true);
+  a := pg_temp.nova(1000 + nextval('pg_temp.n')::int, ex);
+  update public.service_orders
+     set status = st, deleted_at = case when del then now() end, eh_teste = teste,
+         updated_at = now() - interval '1 day'
+   where id = a returning * into s;
+  if antes <> 'sem' then
+    p := case when d = 'supply' then public.integration_os_externa_payload(s)
+              else public.integration_os_payload(s) end;
+    insert into public.integration_queue (entity, entity_id, event, destination, payload,
+      status, attempts, next_attempt_at, last_error, delivered_at, payload_em_envio)
+    values ('service_order', a, e, d, p,
+      case antes when 'envio' then 'pending' else antes end,
+      case antes when 'envio' then 1 when 'failed' then 2 when 'dead' then 8 when 'delivered' then 1 else 0 end,
+      now() + interval '1 hour',
+      case when antes in ('failed', 'dead', 'skipped') then 'antes' end,
+      case when antes = 'delivered' then now() end,
+      case when antes = 'envio' then p end);
+  end if;
+  perform set_config('session_replication_role', 'origin', true);
+  return a;
+end $$;
+
+create temp table falha (caso text) on commit drop;
+create temp table visto (ordem int) on commit drop;
+
+do $t$
+declare
+  b record; f record; m text; q text; a uuid; antes text;
+  x public.service_orders; y public.service_orders;
+  old_q public.integration_queue; r public.integration_queue; g record; v record;
+  apt0 boolean; apt1 boolean; v_pedido boolean; v_falta boolean; v_renasce boolean; v_outro boolean;
+  rev boolean; ok boolean; casos int := 0; recusas int := 0; caso text;
+begin
+  for b in
+    select st, ex, del, teste
+      from unnest(array['aberta','aprovada','em_producao','pronta','entregue','concluida','cancelada']) st,
+           unnest(array[null,'interna','externa']::text[]) ex,
+           unnest(array[false,true]) del, unnest(array[false,true]) teste
+  loop
+    for f in select * from (values
+      ('supply','os.closed'), ('fast_gravacoes','os.closed'), ('fast_gravacoes','os.completed')
+    ) as t(d, e) loop
+      foreach antes in array array['sem','pending','envio','failed','dead','delivered','skipped'] loop
+        -- "sem linha" e o mesmo cenario nas tres filas: roda uma vez.
+        continue when antes = 'sem' and f.e <> 'os.completed';
+        -- linha viva so existe com a O.S. apta (o resto e o laco do despachante)
+        continue when antes in ('pending','envio','failed','dead')
+          and not pg_temp.apta(f.d, f.e, b.st, b.ex, b.del, b.teste);
+        foreach m in array array['st:aberta','st:aprovada','st:em_producao','st:pronta','st:entregue',
+          'st:concluida','st:cancelada','ex:','ex:interna','ex:externa','excluir','teste','qtd',
+          'mockup','toque','apagar'] loop
+          continue when m = 'st:' || b.st or m = 'ex:' || coalesce(b.ex, '');
+          continue when m = 'apagar' and b.del;
+          a := pg_temp.montar(b.st, b.ex, b.del, b.teste, f.d, f.e, antes);
+          select * into x from public.service_orders where id = a;
+          select * into old_q from public.integration_queue
+           where entity_id = a and destination = f.d and event = f.e;
+          caso := format('%s/%s/del=%s/teste=%s fila=%s.%s antes=%s mudanca=%s',
+                         b.st, b.ex, b.del, b.teste, f.d, f.e, antes, m);
+          begin
+            if m like 'st:%' then update public.service_orders set status = substr(m, 4) where id = a;
+            elsif m like 'ex:%' then update public.service_orders set execucao = nullif(substr(m, 4), '') where id = a;
+            elsif m = 'excluir' then update public.service_orders
+              set deleted_at = case when deleted_at is null then now() end where id = a;
+            elsif m = 'teste' then update public.service_orders set eh_teste = not eh_teste where id = a;
+            elsif m = 'qtd' then update public.service_orders set quantity = 555 where id = a;
+            elsif m = 'mockup' then update public.service_orders set mockup_image_url = null where id = a;
+            elsif m = 'toque' then update public.service_orders set quantity = quantity where id = a;
+            else delete from public.service_orders where id = a;
+            end if;
+          exception when check_violation then
+            -- unica recusa aceita: a guarda de edicao de concluida/cancelada
+            if b.st not in ('concluida','cancelada') or sqlerrm not like 'ERR_ORDER_EDIT%' then
+              insert into falha values (caso || ': recusada: ' || sqlerrm);
+            end if;
+            recusas := recusas + 1;
+            continue;
+          end;
+          casos := casos + 1;
+          select * into y from public.service_orders where id = a;
+
+          for g in select * from (values
+            ('supply','os.closed','pronta'), ('fast_gravacoes','os.closed','pronta'),
+            ('fast_gravacoes','os.completed','entregue')
+          ) as t(d, e, nasce) loop
+            q := case when g.d = f.d and g.e = f.e then antes else 'sem' end;
+            apt0 := pg_temp.apta(g.d, g.e, x.status, x.execucao, x.deleted_at is not null, x.eh_teste);
+            apt1 := y.id is not null
+              and pg_temp.apta(g.d, g.e, y.status, y.execucao, y.deleted_at is not null, y.eh_teste);
+            v_pedido := m in ('qtd','mockup') or (m like 'ex:%' and g.d <> 'supply');
+            v_falta := g.d = 'supply' and m = 'mockup';
+            v_renasce := coalesce(y.status = g.nasce, false) and case q
+              when 'sem' then y.status <> x.status or (not apt0 and g.e = 'os.closed')
+              else y.status <> x.status or not apt0 or v_pedido end;
+            v_outro := antes = 'delivered' and g.d <> f.d;
+            select * into v from regra t
+             where q = any (t.antes)
+               and (t.apta is null or t.apta = apt1) and (t.falta is null or t.falta = v_falta)
+               and (t.pedido is null or t.pedido = v_pedido) and (t.renasce is null or t.renasce = v_renasce)
+               and (t.outro is null or t.outro = v_outro)
+             order by t.ordem limit 1;
+            insert into visto values (v.ordem);
+            select * into r from public.integration_queue
+             where entity_id = a and destination = g.d and event = g.e;
+            ok := case v.esperado
+              when 'intacta' then r is not distinct from old_q
+              when 'retirada' then r.status = 'skipped' and r.last_error is not null
+              when 'falta' then r.status = 'skipped' and r.payload = '{}'::jsonb
+                and r.last_error like 'falta para o Supply:%'
+              when 'viva_atual' then r.status = 'pending' and pg_temp.limpo(r.payload) = pg_temp.atual(a, g.d)
+              when 'mesma_situacao_atual' then r.status = old_q.status
+                and pg_temp.limpo(r.payload) - 'status' = pg_temp.atual(a, g.d) - 'status'
+              when 'retida' then r.status = 'skipped' and r.last_error like 'ja enviada ao outro destino%'
+                and pg_temp.limpo(r.payload) = pg_temp.atual(a, g.d)
+              when 'nada' then case when q = 'sem' then r.event_id is null else r is not distinct from old_q end
+              end;
+            -- envio no ar: o que saiu continua guardado e a tentativa nao adianta
+            if q = 'envio' then
+              ok := ok and r.payload_em_envio = old_q.payload and r.next_attempt_at = old_q.next_attempt_at;
+            end if;
+            if ok is not true then
+              insert into falha values (format('%s => %s.%s esperado %s veio %s %s',
+                caso, g.d, g.e, v.esperado, r.status, r.last_error));
+            end if;
+          end loop;
+
+          -- registro para uma pessoa decidir
+          apt0 := pg_temp.apta(f.d, f.e, x.status, x.execucao, x.deleted_at is not null, x.eh_teste);
+          apt1 := y.id is not null
+            and pg_temp.apta(f.d, f.e, y.status, y.execucao, y.deleted_at is not null, y.eh_teste);
+          v_pedido := m in ('qtd','mockup') or (m like 'ex:%' and f.d <> 'supply');
+          rev := antes = 'delivered' and (apt0 <> apt1 or v_pedido) and (not apt1 or v_pedido);
+          if (select coalesce(string_agg(i.destination || ':' || i.status, ','), '')
+                from public.integration_queue i where i.entity_id = a and i.event = 'os.revisar')
+             <> (case when rev then f.d || ':skipped' else '' end) then
+            insert into falha values (caso || ' => registro de revisao errado, esperado ' || rev);
+          end if;
+        end loop;
+      end loop;
+    end loop;
+  end loop;
+  raise notice 'laco da O.S.: % mudancas rodadas, % recusadas pela guarda de edicao', casos, recusas;
+end $t$;
+
+-- 11. Despachante e reenvio, em cada estado e cada O.S. (inclui linha viva de
+--     O.S. que nao vale mais: envio no ar quando ela mudou, ou linha antiga).
+--     entregue: nada muda. delivered: vira entregue com o que saiu e, se a
+--     O.S. nao vale, registra. skipped: fica. failed/reenvio: O.S. nao apta =
+--     skipped; apta = pending (failed com 8 tentativas = dead); linha skipped
+--     so volta por reenvio de pessoa.
+do $t$
+declare
+  b record; f record; antes text; ev text; a uuid; old_q public.integration_queue;
+  r public.integration_queue; apt boolean; ok boolean; casos int := 0; quer text;
+begin
+  perform set_config('request.jwt.claims',
+    '{"sub":"00000000-0000-4000-8000-0000000000a1","role":"authenticated"}', true);
+  for b in
+    select st, ex, del, teste
+      from unnest(array['aberta','aprovada','em_producao','pronta','entregue','concluida','cancelada']) st,
+           unnest(array[null,'interna','externa']::text[]) ex,
+           unnest(array[false,true]) del, unnest(array[false,true]) teste
+  loop
+    for f in select * from (values
+      ('supply','os.closed'), ('fast_gravacoes','os.closed'), ('fast_gravacoes','os.completed')
+    ) as t(d, e) loop
+      apt := pg_temp.apta(f.d, f.e, b.st, b.ex, b.del, b.teste);
+      foreach antes in array array['pending','envio','failed','dead','delivered','skipped'] loop
+        foreach ev in array array['delivered','failed','skipped','reenvio'] loop
+          a := pg_temp.montar(b.st, b.ex, b.del, b.teste, f.d, f.e, antes);
+          select * into old_q from public.integration_queue where entity_id = a;
+          casos := casos + 1;
+          if ev = 'reenvio' then
+            begin
+              perform public.requeue_integration_event(old_q.event_id);
+            exception when raise_exception then
+              if antes <> 'delivered' or sqlerrm <> 'ERR_ALREADY_DELIVERED' then raise; end if;
+            end;
+          else
+            perform set_config('role', 'service_role', true);
+            if ev = 'delivered' then perform public.mark_integration_delivered(old_q.event_id);
+            elsif ev = 'failed' then perform public.mark_integration_failed(old_q.event_id, 'erro');
+            else perform public.mark_integration_skipped(old_q.event_id, 'adaptador');
+            end if;
+            perform set_config('role', 'none', true);
+          end if;
+          select * into r from public.integration_queue where event_id = old_q.event_id;
+          quer := case
+            when antes = 'delivered' then 'intacta'
+            when ev = 'delivered' then 'delivered'
+            when ev = 'skipped' or not apt or (ev = 'failed' and antes = 'skipped') then 'skipped'
+            when ev = 'failed' and antes = 'dead' then 'dead'
+            else 'pending' end;
+          ok := case quer
+            when 'intacta' then r is not distinct from old_q
+            when 'delivered' then r.status = 'delivered' and r.payload = old_q.payload
+              and r.payload_em_envio is null
+              and exists (select 1 from public.integration_queue i
+                           where i.entity_id = a and i.event = 'os.revisar') = (not apt)
+            else r.status = quer end;
+          if ok is not true then
+            insert into falha values (format('%s/%s/del=%s/teste=%s %s.%s antes=%s evento=%s esperado %s veio %s %s',
+              b.st, b.ex, b.del, b.teste, f.d, f.e, antes, ev, quer, r.status, r.last_error));
+          end if;
+        end loop;
+      end loop;
+    end loop;
+  end loop;
+  perform set_config('request.jwt.claims', '', true);
+  raise notice 'laco do despachante: % casos', casos;
+end $t$;
+
+do $t$
+declare l record; n int;
+begin
+  select count(*) into n from falha;
+  for l in select caso from falha limit 15 loop raise notice 'FALHOU: %', l.caso; end loop;
+  if n > 0 then raise exception 'FALHOU: % casos da tabela', n; end if;
+  select count(*) into n from regra where ordem not in (select ordem from visto);
+  if n > 0 then raise exception 'FALHOU: % regras da tabela nunca exercitadas', n; end if;
+  raise notice 'ok: tabela inteira (11 regras) sem divergencia';
+end $t$;
 
 rollback;
