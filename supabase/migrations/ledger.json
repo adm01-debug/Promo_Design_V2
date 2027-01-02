@@ -1258,6 +1258,11 @@
       "arquivo": "20270113100000_os_fechada_so_com_ids_do_contrato.sql",
       "aplicada_em": null,
       "sha256": "be8dc4ff82b09b9b4815bbfbe8becf695bc2163307d6d0d6dfdb6dd7c7840444"
+    },
+    {
+      "arquivo": "20270115100000_os_externa_vai_ao_supply.sql",
+      "aplicada_em": null,
+      "sha256": "b1bcc8184bd6c2ca8b56c96a4cf77e1b262c9b203b567a592f76d6c47cecf022"
     }
   ]
 }

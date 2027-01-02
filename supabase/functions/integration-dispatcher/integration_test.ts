@@ -656,7 +656,7 @@ function osExternaEvent(over: Record<string, unknown> = {}): QueuedEvent {
     evento_id: "22222222-2222-4222-8222-222222222222",
     tipo: "os.fechada",
     versao: 1,
-    origem: "Promo_Design_V2",
+    origem: "design",
     ocorrido_em: "2026-12-01T10:00:00Z",
     correlacao_id: "OS-2026-001",
     ids: {
@@ -700,7 +700,7 @@ function osExternaEvent(over: Record<string, unknown> = {}): QueuedEvent {
 const KIT_CONFIG = {
   url: "https://supply.example/receive-os-sync",
   secret: "segredo-porta-antiga",
-  kitUrl: "https://supply.example/tarefas-inbox",
+  kitUrl: "https://supply.example/eventos-inbox",
   kitSecret: "segredo-supply",
 };
 
@@ -811,7 +811,7 @@ Deno.test("E343: sem item do pedido ou sem quantidade -> skipped sem chamar o Su
   assertEquals(calls.length, 0);
 });
 
-Deno.test("E343: tarefas-inbox 422 -> skipped; 500 -> retry; 409 -> delivered", async () => {
+Deno.test("E343: eventos-inbox 422 -> skipped; 500 -> retry; 409 -> delivered", async () => {
   const ev = osExternaEvent();
   for (const [status, esperado] of [
     [422, "skipped"],
@@ -821,12 +821,12 @@ Deno.test("E343: tarefas-inbox 422 -> skipped; 500 -> retry; 409 -> delivered", 
     const { fetchImpl } = captureFetch(status, '{"erro":"x"}');
     const r = await deliverToSupply(ev, ctx(fetchImpl, KIT_CONFIG));
     assertEquals(r.outcome, esperado, String(status));
-    if (status === 422) assertEquals(/tarefas-inbox 422/.test(r.reason ?? ""), true);
+    if (status === 422) assertEquals(/eventos-inbox 422/.test(r.reason ?? ""), true);
   }
 });
 
 Deno.test(
-  "E343: sem tarefas-inbox cadastrada nao manda o envelope para a porta antiga",
+  "E343: sem eventos-inbox cadastrada nao manda o envelope para a porta antiga",
   async () => {
     const { calls, fetchImpl } = captureFetch(200);
     const r = await deliverToSupply(

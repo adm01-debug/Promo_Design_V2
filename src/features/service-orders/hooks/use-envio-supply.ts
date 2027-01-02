@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 export interface EnvioSupply {
   os_id: string;
   externa: boolean;
+  apta?: boolean;
   faltas: string[];
   event_id: string | null;
   status: "pending" | "delivered" | "skipped" | "failed" | "dead" | null;
@@ -15,7 +16,7 @@ export interface EnvioSupply {
 }
 
 /**
- * Situacao do envio de uma O.S. ao Supply (tarefas-inbox, envelope
+ * Situacao do envio de uma O.S. ao Supply (eventos-inbox, envelope
  * os.fechada@1). So a O.S. externa tem linha em integration_queue destino
  * supply; a resposta traz tambem o que ainda falta preencher.
  */

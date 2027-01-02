@@ -3,24 +3,24 @@
  *
  * Dois formatos, escolhidos pelo formato do que esta na fila:
  *
- *  1. Kit `promo-tarefas` -> `tarefas-inbox` do Supply (E343, O.S. EXTERNA).
+ *  1. Kit `promo-tarefas` -> `eventos-inbox` do Supply (E343, O.S. EXTERNA).
  *     A linha da fila traz o envelope montado no banco por
  *     `integration_os_externa_payload`: { evento_id, tipo: "os.fechada",
- *     versao: 1, origem: "Promo_Design_V2", ocorrido_em, correlacao_id, ids,
+ *     versao: 1, origem: "design", ocorrido_em, correlacao_id, ids,
  *     dados }. Aqui ele e validado (EnvelopeSchema + contrato os.fechada@1 do
  *     kit), a quantidade efetiva de compra e resolvida (R91/R100: 2% a mais,
  *     3% para vidro/porcelana, arredondado para cima; peca lisa usa a
  *     quantidade liberada pela triagem) e o corpo sai assinado como o kit
  *     confere: `x-timestamp` + `x-webhook-signature: sha256=<hex>` sobre
  *     `${ts}.${corpo}`. O `evento_id` e o da fila (idempotencia em
- *     `tarefa_inbox.evento_id`).
+ *     `evento_inbox.evento_id`).
  *
  *  2. Formato antigo `receive-os-sync` (sem `tipo` no payload): O.S. INTERNA
  *     ou linha legada. Envelope {event, correlation_key, payload} com HMAC
  *     hex do corpo em `x-webhook-signature: sha256=<hex>`. Preservado byte a
  *     byte para nao quebrar quem ainda le a fila nesse formato.
  *
- * Config: `SUPPLY_TAREFAS_INBOX_URL`/`SUPPLY_TAREFAS_INBOX_SECRET` para o kit.
+ * Config: `SUPPLY_EVENTOS_INBOX_URL`/`SUPPLY_EVENTOS_INBOX_SECRET` para o kit.
  * Sem os dois, o envelope NAO vai para a porta antiga (formato que ela nao
  * entende): fica `skipped` com o motivo, reenviavel depois do cadastro.
  * Segredos so no env da function.
@@ -128,7 +128,7 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   if (bruto.tipo !== "os.fechada") {
     return {
       outcome: "skipped",
-      reason: `supply tarefas-inbox: tipo ${String(bruto.tipo)} nao tratado`,
+      reason: `supply eventos-inbox: tipo ${String(bruto.tipo)} nao tratado`,
     };
   }
 
@@ -137,12 +137,12 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
     const campos = [...new Set(parsed.error.issues.map((i) => i.path.join(".") || "envelope"))];
     return {
       outcome: "skipped",
-      reason: `supply tarefas-inbox: envelope invalido (${motivoDasFaltas(campos)})`,
+      reason: `supply eventos-inbox: envelope invalido (${motivoDasFaltas(campos)})`,
     };
   }
   const envelope = parsed.data;
   const ids = normalizarIds(envelope.ids);
-  // Mesma conferencia do recebedor `tarefas-inbox` (modo contrato `exigir`):
+  // Mesma conferencia do recebedor `eventos-inbox` (modo contrato `exigir`):
   // os.fechada@1 exige ids (design_os_id, champions_pedido_id,
   // champions_item_id) e dados (arte_url, mockup_url, cores min 1).
   const generico = validarContrato(envelope.tipo, envelope.versao ?? 1, {
@@ -151,7 +151,7 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   });
   if (!generico.ok) {
     const campos = [...new Set(generico.falhas.map((c) => c.campo))];
-    return { outcome: "skipped", reason: `supply tarefas-inbox: ${motivoDasFaltas(campos)}` };
+    return { outcome: "skipped", reason: `supply eventos-inbox: ${motivoDasFaltas(campos)}` };
   }
   // Envelope v2 e degrau de migracao: em `v2` cobra correlacao_id, versao
   // explicita, ocorrido_em e ids. Nasce em v1 (como o recebedor em modo padrao).
@@ -160,7 +160,7 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
     if (!envelope.correlacao_id || !envelope.ocorrido_em || envelope.ids === undefined) {
       return {
         outcome: "skipped",
-        reason: "supply tarefas-inbox: envelope v2 exige correlacao_id, ocorrido_em e ids",
+        reason: "supply eventos-inbox: envelope v2 exige correlacao_id, ocorrido_em e ids",
       };
     }
   }
@@ -202,7 +202,7 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   if (!kitUrl || !kitSecret) {
     return {
       outcome: "skipped",
-      reason: "supply tarefas-inbox nao cadastrado; reenviar depois do cadastro",
+      reason: "supply eventos-inbox nao cadastrado; reenviar depois do cadastro",
     };
   }
   const headers = await cabecalhosAssinados(kitSecret, corpo);
@@ -220,12 +220,12 @@ async function deliverKit(ev: QueuedEvent, ctx: AdapterContext): Promise<Adapter
   if (res.ok) return { outcome: "delivered", status: res.status };
   if (res.status === 409) return { outcome: "delivered", status: 409 };
   if (res.status === 422) {
-    return { outcome: "skipped", status: 422, reason: `supply tarefas-inbox 422: ${res.body}` };
+    return { outcome: "skipped", status: 422, reason: `supply eventos-inbox 422: ${res.body}` };
   }
   return {
     outcome: "retry",
     status: res.status,
-    reason: `supply tarefas-inbox ${res.status}: ${res.body}`,
+    reason: `supply eventos-inbox ${res.status}: ${res.body}`,
   };
 }
 

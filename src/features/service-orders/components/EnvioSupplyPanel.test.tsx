@@ -87,12 +87,25 @@ describe("EnvioSupplyPanel", () => {
       ...base,
       status: "skipped",
       faltas: [],
-      last_error: "supply tarefas-inbox 422: x",
+      last_error: "supply eventos-inbox 422: x",
     };
     render(<EnvioSupplyPanel serviceOrderId="os-1" execucao="externa" />);
-    expect(screen.getByText("supply tarefas-inbox 422: x")).toBeInTheDocument();
+    expect(screen.getByText("supply eventos-inbox 422: x")).toBeInTheDocument();
     fireEvent.click(screen.getByText("Reenviar ao Supply"));
     expect(mocks.mutate.mock.calls[0][0]).toBe("ev-1");
+  });
+
+  it("O.S. cancelada ou excluida: nao oferece reenvio", () => {
+    mocks.state.data = {
+      ...base,
+      status: "skipped",
+      faltas: [],
+      apta: false,
+      last_error: "O.S. cancelada",
+    };
+    render(<EnvioSupplyPanel serviceOrderId="os-1" execucao="externa" />);
+    expect(screen.getByText("O.S. cancelada")).toBeInTheDocument();
+    expect(screen.queryByText("Reenviar ao Supply")).not.toBeInTheDocument();
   });
 
   it("falha: diz que sera tentado de novo, mostra o erro e permite reenviar", () => {

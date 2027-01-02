@@ -26,6 +26,8 @@ export interface EnvioResumo {
   status: "pending" | "delivered" | "skipped" | "failed" | "dead" | null;
   faltas: string[];
   last_error?: string | null;
+  /** false: a O.S. nao vale mais para o Supply (cancelada, excluida, reaberta). */
+  apta?: boolean;
 }
 
 /**
@@ -57,6 +59,8 @@ export function resumoEnvio(envio: EnvioResumo): {
         motivo: erro,
       };
     case "skipped":
+      if (envio.apta === false)
+        return { statusTexto: "Não enviada ao Supply", podeReenviar: false, motivo: erro };
       return faltas.length
         ? { statusTexto: "Não enviada: falta preencher", podeReenviar: false, motivo: null }
         : { statusTexto: "Não enviada ao Supply", podeReenviar: true, motivo: erro };
