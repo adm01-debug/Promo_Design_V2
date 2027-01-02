@@ -140,6 +140,91 @@ begin
      where s.os_number in ('E343-11', 'E343-12', 'E343-13')), '3 itens = 3 eventos');
 end $t$;
 
+-- 9. deixou de valer: interna, excluida, teste ou cancelada sai da fila do Supply
+do $t$
+declare
+  a uuid; q public.integration_queue; s text; caso text;
+begin
+  -- externa -> interna antes do envio: sai do Supply e vai ao Fast; e de volta
+  a := pg_temp.nova(30, 'externa'); perform pg_temp.fechar(a);
+  update public.service_orders set execucao = 'interna' where id = a;
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'skipped'
+    and (pg_temp.fila(a, 'fast_gravacoes')).status = 'pending', 'voltou a interna: so o Fast');
+  update public.service_orders set execucao = 'externa' where id = a;
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'pending'
+    and (pg_temp.fila(a, 'fast_gravacoes')).status = 'skipped', 'externa de novo: so o Supply');
+
+  -- excluida, marcada de teste ou cancelada: pendente, falhada e esgotada saem
+  for caso, s in
+    select c, st from unnest(array['excluida', 'teste', 'cancelada']) c,
+                      unnest(array['pending', 'failed', 'dead']) st
+  loop
+    a := pg_temp.nova(100 + (random() * 1000000)::int, 'externa'); perform pg_temp.fechar(a);
+    update public.integration_queue set status = s where entity_id = a;
+    if caso = 'excluida' then update public.service_orders set deleted_at = now() where id = a;
+    elsif caso = 'teste' then update public.service_orders set eh_teste = true where id = a;
+    else update public.service_orders set status = 'cancelada' where id = a;
+    end if;
+    perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'skipped'
+      and (pg_temp.fila(a, 'fast_gravacoes')).event_id is null, caso || ' com ' || s || ': fora da fila');
+    -- falha atrasada e reenvio manual nao ressuscitam
+    update public.integration_queue set status = 'pending' where entity_id = a;
+    perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'skipped', caso || ': nao volta a pending');
+  end loop;
+
+  -- restaurada: segue sozinha
+  a := pg_temp.nova(31, 'externa'); perform pg_temp.fechar(a);
+  update public.service_orders set deleted_at = now() where id = a;
+  update public.service_orders set deleted_at = null where id = a;
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'pending', 'restaurada volta a fila');
+
+  -- saiu de pronta, trocou a execucao e voltou: um destino so
+  a := pg_temp.nova(32, 'externa'); perform pg_temp.fechar(a);
+  update public.service_orders set status = 'em_producao' where id = a;
+  update public.service_orders set execucao = 'interna' where id = a;
+  perform pg_temp.fechar(a);
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'skipped'
+    and (pg_temp.fila(a, 'fast_gravacoes')).status = 'pending', 'reaberta como interna: so o Fast');
+  update public.service_orders set status = 'em_producao' where id = a;
+  update public.service_orders set execucao = 'externa' where id = a;
+  perform pg_temp.fechar(a);
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'pending'
+    and (pg_temp.fila(a, 'fast_gravacoes')).status = 'skipped', 'reaberta como externa: so o Supply');
+
+  -- ja entregue: o registro do envio fica; interna depois disso avisa o Fast
+  a := pg_temp.nova(33, 'externa'); perform pg_temp.fechar(a);
+  update public.integration_queue set status = 'delivered' where entity_id = a;
+  update public.service_orders set execucao = 'interna' where id = a;
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'delivered'
+    and (pg_temp.fila(a, 'fast_gravacoes')).status = 'pending', 'entregue + interna: Supply intacto, Fast avisado');
+  a := pg_temp.nova(34, 'externa'); perform pg_temp.fechar(a);
+  update public.integration_queue set status = 'delivered' where entity_id = a;
+  update public.service_orders set deleted_at = now() where id = a;
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'delivered', 'entregue + excluida: intacto');
+  a := pg_temp.nova(36, 'externa'); perform pg_temp.fechar(a);
+  update public.integration_queue set status = 'delivered' where entity_id = a;
+  update public.service_orders set status = 'cancelada' where id = a;
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'delivered', 'entregue + cancelada: intacto');
+
+  -- reenvio manual (o botao do painel) em O.S. cancelada: continua fora da fila
+  a := pg_temp.nova(37, 'externa'); perform pg_temp.fechar(a);
+  update public.service_orders set status = 'cancelada' where id = a;
+  perform set_config('request.jwt.claims',
+    '{"sub":"00000000-0000-4000-8000-0000000000a1","role":"authenticated"}', true);
+  perform public.requeue_integration_event((pg_temp.fila(a, 'supply')).event_id);
+  perform pg_temp.ok((pg_temp.fila(a, 'supply')).status = 'skipped'
+    and public.integration_os_supply_envio(a) ->> 'apta' = 'false', 'reenvio de cancelada nao entra na fila');
+  perform set_config('request.jwt.claims', '', true);
+
+  -- interna com aviso ja entregue ao Fast: ida e volta nao repete
+  a := pg_temp.nova(35, 'interna'); perform pg_temp.fechar(a);
+  update public.integration_queue set status = 'delivered' where entity_id = a;
+  update public.service_orders set execucao = 'externa' where id = a;
+  update public.service_orders set execucao = 'interna' where id = a;
+  perform pg_temp.ok((pg_temp.fila(a, 'fast_gravacoes')).status = 'delivered'
+    and (pg_temp.fila(a, 'supply')).status = 'skipped', 'Fast entregue nao repete');
+end $t$;
+
 -- 8. sem permissao: gente de outra organizacao nao fecha, nao ve e nao gera evento
 create temp table alvo as select pg_temp.nova(20, 'externa') as id;
 grant select on alvo to authenticated;

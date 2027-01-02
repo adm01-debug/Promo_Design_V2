@@ -6,28 +6,29 @@
 -- 'skipped' com 'falta para o Supply: ...' ficam como historico e nao sao
 -- entregues porque o adapter do Supply so envia o formato novo com `tipo`.
 
-create or replace function public.tg_os_integration_enqueue()
-returns trigger
-language plpgsql security definer
-set search_path = 'public'
-as $$
-declare
+-- Corpo copiado letra por letra (caixa inclusive) de 20261203160000.
+CREATE OR REPLACE FUNCTION public.tg_os_integration_enqueue()
+RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = 'public'
+AS $$
+DECLARE
   v_payload jsonb;
-begin
-  if new.status is not distinct from old.status then
-    return new;
-  end if;
+BEGIN
+  IF NEW.status IS NOT DISTINCT FROM OLD.status THEN
+    RETURN NEW;
+  END IF;
 
-  if new.status = 'pronta' then
-    v_payload := public.integration_os_payload(new);
-    perform public.integration_enqueue('service_order', new.id, 'os.closed', 'fast_gravacoes', v_payload);
-  elsif new.status = 'entregue' then
-    v_payload := public.integration_os_payload(new);
-    perform public.integration_enqueue('service_order', new.id, 'os.completed', 'fast_gravacoes', v_payload);
-  end if;
+  IF NEW.status = 'pronta' THEN
+    v_payload := public.integration_os_payload(NEW);
+    PERFORM public.integration_enqueue('service_order', NEW.id, 'os.closed', 'fast_gravacoes', v_payload);
+  ELSIF NEW.status = 'entregue' THEN
+    v_payload := public.integration_os_payload(NEW);
+    PERFORM public.integration_enqueue('service_order', NEW.id, 'os.completed', 'fast_gravacoes', v_payload);
+  END IF;
 
-  return new;
-end;
+  RETURN NEW;
+END;
 $$;
 
 revoke execute on function public.tg_os_integration_enqueue() from public, anon, authenticated;
@@ -36,6 +37,9 @@ grant execute on function public.tg_os_integration_enqueue() to service_role;
 drop trigger if exists tg_os_integration_reevalua_externa on public.service_orders;
 drop function if exists public.tg_os_integration_reevalua_externa();
 drop function if exists public.integration_os_supply_envio(uuid);
+drop trigger if exists trg_integration_queue_supply_apta on public.integration_queue;
+drop function if exists public.tg_integration_queue_supply_apta();
+drop function if exists public.integration_os_supply_apta(public.service_orders);
 drop function if exists public.integration_os_externa_payload(public.service_orders);
 drop function if exists public.integration_os_externa_faltas(public.service_orders);
 drop function if exists public.integration_os_arte_ref(public.service_orders);

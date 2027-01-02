@@ -95,6 +95,19 @@ describe("EnvioSupplyPanel", () => {
     expect(mocks.mutate.mock.calls[0][0]).toBe("ev-1");
   });
 
+  it("O.S. cancelada ou excluida: nao oferece reenvio", () => {
+    mocks.state.data = {
+      ...base,
+      status: "skipped",
+      faltas: [],
+      apta: false,
+      last_error: "O.S. cancelada",
+    };
+    render(<EnvioSupplyPanel serviceOrderId="os-1" execucao="externa" />);
+    expect(screen.getByText("O.S. cancelada")).toBeInTheDocument();
+    expect(screen.queryByText("Reenviar ao Supply")).not.toBeInTheDocument();
+  });
+
   it("falha: diz que sera tentado de novo, mostra o erro e permite reenviar", () => {
     mocks.state.data = {
       ...base,

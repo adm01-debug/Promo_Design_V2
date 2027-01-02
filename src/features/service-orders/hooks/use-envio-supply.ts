@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 export interface EnvioSupply {
   os_id: string;
   externa: boolean;
+  apta?: boolean;
   faltas: string[];
   event_id: string | null;
   status: "pending" | "delivered" | "skipped" | "failed" | "dead" | null;
