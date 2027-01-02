@@ -85,6 +85,10 @@ const Auth = () => {
     }
   };
 
+  // Aqui `user` só existe com fator verificado e sessão AAL1: pede o código mesmo
+  // sem passar pelo formulário (página recarregada, link direto, login social).
+  const tela = user ? "mfa" : mode;
+
   const headingText: Record<string, string> = {
     login: "Bem-vindo de volta",
     forgot: "Recupere sua senha",
@@ -121,15 +125,15 @@ const Auth = () => {
 
           <div>
             <h1 className="text-2xl sm:text-3xl font-display font-semibold text-foreground">
-              {headingText[mode]}
+              {headingText[tela]}
             </h1>
             <p className="text-sm text-foreground mt-1" id="auth-description">
-              {subtitleText[mode]}
+              {subtitleText[tela]}
             </p>
           </div>
 
           <AnimatePresence mode="wait">
-            {mode === "mfa" ? (
+            {tela === "mfa" ? (
               <motion.div
                 key="mfa-challenge"
                 initial={{ opacity: 0, x: 20 }}
